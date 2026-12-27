@@ -1,0 +1,13 @@
+--- a/tests/journey-file.cjs
++++ b/tests/journey-file.cjs
+@@ -32,3 +32,5 @@
+       p.set('discoveries',[{id:'flood-pressure-chart',title:'The worker’s pressure chart',line:'da_f_chart2'}]);
+-      p.set('tapes',[1,2]);p.set('ends',['hand']);p.set('epic.chapelKnockMs',314);p.leave();
++      p.set('tapes',[1,2]);p.set('ends',['hand']);
++      p.enter(16);p.set('epic.chapelLessonClue',true);p.set('epic.chapelKnockMs',314);
++      p.enter(19);p.leave();
+     });
+@@ -120,2 +122,3 @@
+       assert.equal(await page.evaluate(()=>PB.caseNotes.state().count),original.checkpoint.values.caseNotes.length);
++      if(!seed)assert.equal(await page.evaluate(()=>PB.progress.get('epic.chapelKnockMs')),314);
+     }

@@ -1,0 +1,97 @@
+--- a/engine.js
++++ b/engine.js
+@@ -564,3 +564,3 @@
+     const addressed = this.voiceLane==='script'||this.voiceLane==='hint';
+-    if (this.mode === 'poi' && !this.ownFoot && (this.secret || (!addressed&&this.voiceRole!=='ear'))) {
++    if (this.mode === 'poi' && !this.ownFoot && !this.footResidue && (this.secret || (!addressed&&this.voiceRole!=='ear'))) {
+       const beam = Math.exp(-Math.pow(p.a / .32, 2)); this.beam = beam;
+--- a/game.js
++++ b/game.js
+@@ -826,2 +826,31 @@
+ }
++const waterOnSole=new Map();
++const soleSounds=['film','grate'].flatMap(kind=>{
++  const stem='sole_'+kind;
++  return STEP_SETS[stem]=Array.from({length:6},(_,i)=>stem+i);
++});
++// Water belongs to the foot which touched it. A single step into a
++// puddle wets only one tread. Absorbent ground dries it at once. Track
++// contact and game time, independent of reverb, the sky and the menu.
++function wetSole(side,surface,turn,source){
++  const t=source.startedAt;
++  if(surface==='wet'){
++    waterOnSole.set(side,{at:t,amount:turn?.69:1});
++    return;
++  }
++  const sole=waterOnSole.get(side);
++  if(!sole)return;
++  if(surface==='soft'||surface==='wrapped'||surface==='grit'||t-sole.at>=16){
++    waterOnSole.delete(side);return;
++  }
++  const strength=sole.amount*Math.exp(-(t-sole.at)/9);
++  sole.amount*=turn?.37:.49;
++  if(sole.amount<.17)waterOnSole.delete(side);
++  if(strength<.145||!source.g)return;
++  fx(nextFoot(surface==='metal'?'sole_grate':'sole_film'),{
++    fix:true,mode:'poi',footResidue:true,invariant:true,
++    x:source.x,y:source.y,z:source.z,ref:source.ref,wet:source.wet*.65,
++    at:t+(turn?.023:.047),g:source.g*strength*(turn?.36:.70),rate:source.rate
++  });
++}
+ function footstep(side,{surface='stone',g=1,wet=.2,rate=1,turn=false,run=false,sample=null}={}){
+@@ -833,7 +862,9 @@
+   // the listener and sits below them, separate from the directional lens.
+-  const reach=turn?.11:run?.39:.26;
++  const reach=(turn?.11:run?.39:.26)*(test?1:rnd(.9,1.09));
+   const weight=g*levels.footsteps*1.19*(1-.32*PB.focus)*(test?1:rnd(.947,1.046));
+-  return fx(n,{fix:true,mode:'poi',ownFoot:true,invariant:true,
+-    x:side*(turn?.205:.145),y:-1.43,z:-reach,ref:3.4,wet:Math.min(.49,wet*.89),
++  const s=fx(n,{fix:true,mode:'poi',ownFoot:true,invariant:true,
++    x:side*(turn?.205:.145)*(test?1:rnd(.90,1.08)),y:-1.43,z:-reach,ref:3.4,wet:Math.min(.49,wet*.89),
+     g:weight,rate:clamp(rate,.958,1.045)*(test?1:rnd(.984,1.017))});
++  if(!test&&!s.dead)wetSole(side,surface,turn,s);
++  return s;
+ }
+@@ -851,3 +882,3 @@
+   let foot=1, bump=0, was=null, pendingZone=null, zoneAt=0, zoom=false;
+-  let pivot=0,nextPivot=.22,travel=0,nextPlant=.055,lastPlant=-Infinity,walking=false;
++  let pivot=0,nextPivot=.22,travel=0,nextPlant=.055,lastPlant=-Infinity,walking=false,lastMove=-Infinity;
+   const loud=Math.sqrt(stepGain/.48);
+@@ -875,3 +906,5 @@
+     if(!held.F||z){
+-      if(walking&&!turn&&!z&&travel>nextPlant*.69&&t-lastPlant>.31)plant(t,here,.65);
++      // Settle a long last stride on release. Pushing into a wall and
++      // letting go later must never produce another contact.
++      if(walking&&!turn&&!z&&travel>nextPlant*.76&&t-lastPlant>.264&&t-lastMove<.127)plant(t,here,.63);
+       travel=0;walking=false;nextPlant=.055;return;
+@@ -898,2 +931,4 @@
+       const distance=Math.hypot(me.x-x,me.z-z0);
++      if(t-lastMove>.25){travel=0;nextPlant=.055;walking=false;}
++      lastMove=t;
+       travel+=distance;
+@@ -901,6 +936,12 @@
+         const floor=map.zone(me.x,me.z);
+-        plant(t,floor,walking?1:.91);
+-        const interval=floor?.stepInterval??clamp(.487/Math.sqrt(floor?.rate??1),.407,.58);
+-        travel=Math.min(.06,travel-nextPlant);
+-        nextPlant=speed*interval*(foot<0?1.018:.982)*rnd(.958,1.04);
++        const launch=!walking;
++        // Faster movement shortens the time on each foot. Start with
++        // one shorter step. Slow along an obstruction by measuring only
++        // the distance actually covered. The controls retain their speed.
++        const interval=floor?.stepInterval??clamp(.64/Math.sqrt(speed*(floor?.rate??1)),.33,.52);
++        const share=clamp(distance/(speed*Math.max(dt,.001)),0,1);
++        const level=(launch?.89:1)*(.73+.27*share)*clamp(Math.sqrt(interval/.47),.85,1.04);
++        plant(t,floor,level);
++        travel=Math.min(.075,travel-nextPlant);
++        nextPlant=speed*interval*(launch?.87:1)*(foot<0?1.016:.984)*rnd(.972,1.032);
+         walking=true;
+@@ -3817,2 +3858,3 @@
+   const names=stems.flatMap(s=>STEP_SETS['st_'+s]);
++  if(stems.includes('wet'))names.push(...soleSounds);
+   if(stems.length)names.push('heart','cloth');
+@@ -3849,3 +3891,3 @@
+       Object.assign(S,store.enter(i,step));
+-      me.x=me.z=me.h=0;PB.tone(20000,.05);
++      me.x=me.z=me.h=0;waterOnSole.clear();PB.tone(20000,.05);
+       mode('none');caption('');PB.musicVol(.5,.1);PB.duck(1,.1);PB.zoomOn=false;PB.zoom=0;

@@ -11,7 +11,7 @@ import sys,json
 v=json.load(open(sys.argv[1]))['result'];sys.exit(0 if v.get('passcodeRequired') is False else 1)
 PY
   then
-    "$ROOT/overnight/native-verify.sh" "$VERSION" "$BUILD"
+    "$ROOT/overnight/verify-install.sh" "$VERSION" "$BUILD"
     exit $?
   fi
  fi

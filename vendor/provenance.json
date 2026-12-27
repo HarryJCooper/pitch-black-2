@@ -11,7 +11,7 @@
     "emscripten-LICENSE.txt": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
     "libflac.min.wasm.js": "76892e974c95adc489910bc991e1d234bb48fb9f1bcc3f76ab471a1493c30f7e",
     "libflac-BSD.txt": "fa27cb11f13f97b0c5f3ff363b1e2610c6efe87ed175779cb2a78e44eb19d34c",
-    "flac-bridge.js": "2b84991eaff64b58d1c553e84d2674759d1d2d94c071da083ac48c9300c7648e"
+    "flac-bridge.js": "2b10aac46df8bb1569e3951b7e3d0b235841d7a950d0edf36e4c2974f4c51420"
   },
   "licences": {
     "wrapper": "MIT",

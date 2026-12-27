@@ -1,6 +1,6 @@
 # Pitch Black 2
 
-An audio-first adventure of about an hour: 20 chapters, played by ear with headphones. The game is plain JavaScript; the iPhone app is a thin wrapper around it. The tag `1.4.1` is the version installed on the test iPhone on 27 December 2026, build 22.
+An audio-first adventure of about an hour: 20 chapters, played by ear with headphones. The game is plain JavaScript; the iPhone app is a thin wrapper around it. The newest version is 1.5.1. Tags mark each version.
 
 ## Play it
 ```sh
@@ -17,13 +17,16 @@ Open http://127.0.0.1:8771/. Do not open `index.html` directly: sounds load over
 | `rights/` | Where every sound came from, and the release check |
 | `ios/` | The iPhone project |
 | `pass8/`, `tests/`, `overnight/` | Tools, playthrough tests, build script and research |
-| `pass8/README.md` | Latest changes and what is waiting |
+| `CHANGES.md` | What changed in 1.5.1, and what was checked |
+| `unfinished/` | Ideas started after 1.5.1, not in the game |
 | `CREDITS.md` | Credits and licences |
 
 ## The notes
 | Read | For |
 |---|---|
-| [pass8/README.md](pass8/README.md) | Newest work, what was checked, and what is waiting |
+| [CHANGES.md](CHANGES.md) | Newest version |
+| [unfinished/README.md](unfinished/README.md) | What to pick up next |
+| [pass8/README.md](pass8/README.md) | Version 1.4.1 in detail, and the tools |
 | [PITCH_BLACK_EPISODE_2_HANDOVER.md](PITCH_BLACK_EPISODE_2_HANDOVER.md) | Creative brief, state on 26 December, evidence, outstanding work |
 | [overnight/research/](overnight/research/) | Research on 3D sound, hearing, speech, exploration, story and pacing |
 | [overnight/DRAMATIC-SPINE.md](overnight/DRAMATIC-SPINE.md) | The story, chapter by chapter |
@@ -45,12 +48,12 @@ Every new sound needs an entry in `rights/asset-register.json`. Keep the saved-p
 ## Put it on an iPhone
 Needs a Mac with Xcode and an Apple developer team.
 ```sh
-PB_TEAM=<your team ID> PB_DEVICE=<your iPhone's identifier> overnight/build-install.sh 1.4.2 23 install
+PB_TEAM=<your team ID> PB_DEVICE=<your iPhone's identifier> overnight/build-install.sh 1.5.2 24 install
 ```
 Use a new build number every time. `build` instead of `install` stops after signing. `xcrun devicectl list devices` shows the identifier.
 
 ## Not included
-The voice-making models, the separate voice recordings (the finished ones are in `audio/`), the 62-minute listening recording, which is over GitHub's size limit, and the older change history. Some older authoring scripts expect files from the original Mac.
+The voice-making models, the separate voice recordings (the finished ones are in `audio/`), the `pass9/` scripts that `CREDITS.md` mentions, the 62-minute listening recording, which is over GitHub's size limit, and the older change history. Some older authoring scripts expect files from the original Mac.
 
 ---
 # Earlier history

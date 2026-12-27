@@ -62,7 +62,8 @@ struct GameView: UIViewRepresentable {
         deinit {
             if let memoryWarning { NotificationCenter.default.removeObserver(memoryWarning) }
         }
-        /// Pauses the game when headphones are unplugged or a Bluetooth pair drops out.
+        /// Tells the page when headphones are unplugged or a Bluetooth pair drops out. Neither game pauses for this.
+        /// Play carries on, possibly through the speaker; Pause has "Reconnect & check sound" in episode 2.
         func watchHeadphones(_ v: WKWebView) {
             NotificationCenter.default.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak v] n in
                 let why = (n.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt).flatMap(AVAudioSession.RouteChangeReason.init)

@@ -1,0 +1,40 @@
+--- a/tests/controls.cjs
++++ b/tests/controls.cjs
+@@ -40,4 +40,10 @@
+         const longest=Object.keys(PB.lines).sort((a,b)=>PB.lines[b][1].length-PB.lines[a][1].length)[0];
+-        for(const name of Object.keys(api.MODES)){
+-          api.mode(name);api.caption(longest);
++        for(const name of [...Object.keys(api.MODES),'brothers','brothers Q','brothers E','brothers QE']){
++          if(name.startsWith('brothers')){
++            const keys=name.split(' ')[1]||'';
++            const memories=[{key:'Q',label:'Recall the vault'},{key:'E',label:'Recall tape two'}].filter(v=>keys.includes(v.key));
++            PB.state.choiceKind='brothers';PB.state.world={knockGap:.7,memories};
++            api.mode('choice',["Take Charlie's hand",'Take the tape and run']);api.caption('nr_door_twice');
++            if(!$('kZ')||$('pad').children.length!==keys.length+3)problems.push(name+' missing buttons');
++          }else{api.mode(name);api.caption(longest);}
+           const cap=$('cap').getBoundingClientRect(),pad=$('pad').getBoundingClientRect(),top=$('top').getBoundingClientRect();
+@@ -56,2 +62,3 @@
+         }
++        PB.state.choiceKind=PB.state.world=null;
+         return problems;
+--- a/tests/nave.cjs
++++ b/tests/nave.cjs
+@@ -22,3 +22,3 @@
+     await page.evaluate(()=>{
+-      const seen=new WeakSet();window.events=[];window.buffered=[];
++      const seen=new WeakSet();window.events=[];window.buffered=[];window.patrolCalls=[];
+       const analyser=PB.ctx.createAnalyser();analyser.fftSize=2048;PB.end.connect(analyser);
+@@ -29,2 +29,7 @@
+         if(mode==='skip')document.getElementById('kskip')?.click();
++        if(mode==='nave'&&world.guards)for(const s of PB.srcs){
++          if(!s.voiceLane||!['w1','w2'].includes(s.voiceRole)||s.dead||s.stopping)continue;
++          const distances=world.guards.map((w,i)=>((i===1)===(s.voiceRole==='w2'))?Math.hypot(s.x-w.x,s.z-w.z):Infinity);
++          patrolCalls.push({name:s.n,x:s.x,z:s.z,d:Math.min(...distances)});
++        }
+         for(const s of PB.srcs)if(!seen.has(s)){
+@@ -82,2 +87,5 @@
+     await page.waitForTimeout(1320);
++    const calls=await page.evaluate(()=>patrolCalls);
++    assert.ok(calls.length>2&&calls.every(v=>v.d<.001),'patrol speech must travel with the correct guard');
++    assert.ok(calls.some((v,i)=>i&&v.name===calls[i-1].name&&Math.hypot(v.x-calls[i-1].x,v.z-calls[i-1].z)>.001));
+     assert.equal((await state()).falls,0,'a latched press escaped the warning');

@@ -15,9 +15,12 @@ BUILD_ROOT="${PB_BUILD:-/Volumes/PBBuild}"; [ -d "$BUILD_ROOT" ] || { BUILD_ROOT
 STAGE="$IOS/games/episode2-overnight-stage"
 mkdir -p "$STAGE"
 for d in audio fonts hrtf vendor pb3d;do mkdir -p "$STAGE/$d";rsync -a --delete --delete-excluded --exclude "*.py" --exclude "*.pyc" --exclude ".*" --exclude "README.md" "$ROOT/$d/" "$STAGE/$d/";done
-for f in index.html calibration.js data.js engine.js case-notes.js game.js epic-part-a.js epic-part-b.js epic-part-c.js epic-part-d.js hrtf-demo.js hrtf-renderer.js hrtf-settings.js;do cp "$ROOT/$f" "$STAGE/$f"; done
+# Everything index.html loads from the top folder, so a new script can never be left out of the app.
+rm -f "$STAGE"/*.js "$STAGE"/*.css "$STAGE"/*.html
+for f in index.html $(cd "$ROOT" && python3 -c "import re;print(*sorted({x for x in re.findall(r'(?:src|href)=\"([^\":#]+)\"',open('index.html').read()) if '/' not in x}))");do cp "$ROOT/$f" "$STAGE/$f";done
+cp "$ROOT/CREDITS.md" "$STAGE/CREDITS.md"
 mkdir -p "$STAGE/rights"
-for f in asset-register.json technical-gate.json COMMERCIAL_RELEASE_GATE.md Apache-2.0.txt CC0-1.0.txt game-sound-effects-MIT.txt game-sound-effects-README.md Qwen-model-card.md Qwen-MLX-pinned-model-card.md Qwen-Base-MLX-pinned-model-card.md living-effect-manifest.json epic-voice-manifest.json paced-voice-manifest.json epic-sfx-manifest.json; do
+for f in asset-register.json technical-gate.json COMMERCIAL_RELEASE_GATE.md Apache-2.0.txt CC0-1.0.txt game-sound-effects-MIT.txt game-sound-effects-README.md Qwen-model-card.md Qwen-MLX-pinned-model-card.md Qwen-Base-MLX-pinned-model-card.md living-effect-manifest.json epic-voice-manifest.json paced-voice-manifest.json epic-sfx-manifest.json field-recordings.json original-effects.json retakes.json; do
   test ! -f "$ROOT/rights/$f" || cp "$ROOT/rights/$f" "$STAGE/rights/$f"
 done
 cp "$ROOT/overnight/voice-manifest.json" "$STAGE/rights/overnight-voice-manifest.json"
@@ -59,5 +62,5 @@ def update(m):
 s,n=re.subn(r'B1000000000000000000000[89] = \{isa = XCBuildConfiguration;[^\n]+',update,s);assert n==2;p.write_text(s)
 PY
 date -u > "$OUT/installed-at.txt"
-"$ROOT/overnight/native-verify.sh" "$VERSION" "$BUILD"
+"$ROOT/overnight/verify-install.sh" "$VERSION" "$BUILD"
 echo "Installed and verified $VERSION ($BUILD)"

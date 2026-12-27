@@ -1,0 +1,57 @@
+--- a/epic-part-c.js
++++ b/epic-part-c.js
+@@ -876,3 +876,3 @@
+  // weight in stages, so a one-finger player can release to recover.
+- async function catches(){
++ async function catches(knockGap){
+    const world=state('hand-brace',{index:1,len:1,y:0,lean:0,windSide:-1,windOn:true,slips:0,weight:0,charlieLoad:0,knocks:0,ready:false});
+@@ -895,3 +895,3 @@
+          pulse('pass_tap0',-.86,-.58,world.knocks?.88:1,.11,-.29);
+-         world.knocks++;next=t+.286;
++         world.knocks++;next=t+(knockGap||.286);
+          if(world.knocks===2){world.ready=true;readyAt=t;S.aid='nf_hand_release';}
+@@ -931,3 +931,3 @@
+  }
+- async function handRail(){
++ async function handRail(recognised){
+    const sections=[{side:-1,len:9},{side:1,len:12}];
+@@ -1010,4 +1010,4 @@
+        // one sit beside that fact. No running commentary on his motives.
+-       await say('nf_hand_ask',null,{gap:.76});
+-       await say(id('h17'),c,{gap:.194});
++       await say(recognised?'nr_knock_hand':'nf_hand_ask',null,{gap:recognised?.61:.76});
++       await say(recognised?'nr_knock_hall':id('h17'),c,{gap:recognised?.68:.194});
+      }
+@@ -1129,3 +1129,3 @@
+  }
+- async function finalEscape(hand){
++ async function finalEscape(hand,knockGap=0){
+     PB.map=null;S.surveyLandmarks=[];store.set('epic.charlieSharedLoad',false);store.set('epic.finnYardHold',false);
+@@ -1134,3 +1134,3 @@
+       PB.setRoom(2,.52,3500,.09);
+-      await underBells();await catches();
++      await underBells();await catches(knockGap);
+       const charPos={fix:true,x:-.63,z:-.89,g:1.15,wet:.115};
+@@ -1146,3 +1146,3 @@
+       await say('nf_hand_rail',charPos,{gap:.15});water.stop(.25);
+-      await handRail();
++      await handRail(!!knockGap);
+       const sigh=fx('last_steady',{fix:true,x:-.73,z:-.58,g:.39,mode:'poi',wet:.115});
+@@ -1159,7 +1159,14 @@
+       await yardLane(0,vehicle);
+-      // The warden's order keeps the stair physically occupied.
++      // The same guard approaches from the stairs. If Charlie sent him
++      // back up, follow his boots as he goes. The hoists keep their cycle.
+       for(const i of [0,1,2]){
+-        fx('boot'+i,{x:-5-.64*i,z:-12-.58*i,g:.51,y:-1.21,ref:6.3,wet:.183});await wait(.318);
++        fx('boot'+i,{x:-6.28+.64*i,z:-13.16+.58*i,g:.51,y:-1.21,ref:6.3,wet:.183});await wait(.318);
+       }
+-      await sayc('r10',near(-5,-8.5,1.46));
++      if(knockGap){
++        await say('nr_stairs_order',near(-5,-8.5,1.46),{gap:.143});
++        for(const [i,n] of [4,3,1,0,2].entries()){
++          fx('boot'+n,{x:-5-.74*i,z:-9-.68*i,g:.77-i*.073,y:-1.13+.24*i,rate:1.05+.03*(i%2),ref:7.7,wet:.26});
++          await wait([.294,.34,.27,.317,.39][i]);
++        }
++      }else await sayc('r10',near(-5,-8.5,1.46));
+       await yardLane(1,vehicle);

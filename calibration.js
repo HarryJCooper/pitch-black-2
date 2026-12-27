@@ -12,10 +12,10 @@ let active=false,busy=false,session=0,sequence=[],trial=0,score=0,sounds=new Set
 const valid=g=>active&&g===session&&PB.state.scene<0;
 function enable(on){busy=!on;for(const b of controls)b.disabled=!on;}
 function stopOwn(){for(const s of sounds)s.stop(.06);sounds.clear();}
-function close(reset=true){const was=active;active=false;session++;stopOwn();panel.hidden=true;launch.disabled=false;$('audio-check').disabled=false;if(was&&reset&&PB.state.scene<0){PB.cancel();PB.me.x=PB.me.z=PB.me.h=0;launch.focus();}}
+function close(reset=true){const was=active;active=false;session++;stopOwn();panel.hidden=true;if(was){launch.disabled=false;$('audio-check').disabled=false;}if(was&&reset&&PB.state.scene<0){PB.cancel();PB.me.x=PB.me.z=PB.me.h=0;launch.focus();}}
 async function emit(name,options,g){if(!valid(g))return;const s=PB.play(name,options);sounds.add(s);await PB.wait(s.dur+.15);sounds.delete(s);}
 const speak=(key,g)=>emit('v_'+key,{mode:'self',g:.95,wet:0},g);
-async function replay(g){if(!valid(g))return;const q=sequence[trial];status.textContent='Sound '+(trial+1)+' of 4. Which direction?';await emit('lw_throw',{...q,g:1,ref:3,mode:'poi',wet:.03},g);}
+async function replay(g){if(!valid(g))return;const q=sequence[trial];status.textContent='Sound '+(trial+1)+' of 4. Which direction?';await emit('lw_throw',{...q,g:1,ref:3,mode:'poi',wet:.03,invariant:true},g);}
 function correct(){const q=sequence[trial],a=PB.rel(q.x,q.z).a;if(Math.abs(a)<Math.PI/4)return 2;if(Math.abs(a)>Math.PI*3/4)return 3;return a<0?0:1;}
 async function act(action){if(!active||busy||PB.state.scene>=0)return;const g=session;enable(false);
   try{
@@ -38,11 +38,11 @@ async function act(action){if(!active||busy||PB.state.scene>=0)return;const g=se
   }catch(e){if(!(e instanceof PB.Stop)&&valid(g)){status.textContent='Spatial practice could not load. Try again.';close();}}
   finally{if(valid(g))enable(true);}
 }
-launch.onclick=async()=>{if(active||PB.state.scene>=0||$('audio-check').disabled)return;active=true;const g=++session;sequence=[...locations].map(v=>({...v}));for(let i=sequence.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[sequence[i],sequence[j]]=[sequence[j],sequence[i]];}trial=score=0;launch.disabled=true;$('audio-check').disabled=true;panel.hidden=false;status.textContent='Loading spatial practice…';enable(false);$('cal-exit').focus();
+launch.onclick=async()=>{if(active||PB.state.scene>=0||$('audio-check').disabled||!PB.beginTitleMedia())return;active=true;const g=++session;sequence=[...locations].map(v=>({...v}));for(let i=sequence.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[sequence[i],sequence[j]]=[sequence[j],sequence[i]];}trial=score=0;launch.disabled=true;$('audio-check').disabled=true;panel.hidden=false;status.textContent='Loading spatial practice…';enable(false);$('cal-exit').focus();
  try{await PB.start();if(!valid(g))return;PB.cancel();PB.me.x=PB.me.z=PB.me.h=0;PB.setRoom(.5,.06,4000,.018);await PB.need(PB.calibrationNeeds);await speak('n5o_cal_intro',g);await replay(g);if(valid(g)){enable(true);controls[0].focus();}}
  catch(e){if(valid(g)){status.textContent='Spatial practice could not load. Try again.';close();}}
 };
-addEventListener('pb-stop-title-media',()=>{if(active)close(false);});
+addEventListener('pb-stop-title-media',()=>{if(!panel.hidden||active)close(false);});
 for(const b of controls)b.onclick=()=>act(b.dataset.action);
 $('cal-exit').onclick=()=>close();
 addEventListener('keydown',e=>{if(!active||PB.state.scene>=0||e.repeat)return;if(e.key==='Escape'){e.preventDefault();close();return;}const a={'1':'0','2':'1','3':'2','4':'3',r:'repeat',t:'turn',y:'sweep'}[e.key.toLowerCase()];if(a!==undefined){e.preventDefault();act(a);}});

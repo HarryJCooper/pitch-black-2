@@ -3,11 +3,11 @@ from pathlib import Path
 import re,json,hashlib,collections,sys
 root=Path(__file__).resolve().parent.parent
 reg=json.loads((root/'rights/asset-register.json').read_text());s=(root/'data.js').read_text();idx=json.loads(re.findall(r'PB.index = (\{.*?\});',s,re.S)[-1]);assert set(idx)==set(reg);assert len(idx)>=935
-counts=collections.Counter();packs={};ranges=collections.defaultdict(list)
+original=json.loads((root/'rights/original-effects.json').read_text());counts=collections.Counter();packs={};ranges=collections.defaultdict(list)
 for n,(i,o,l) in idx.items():
  row=reg[n];p=root/'audio'/f'scene{i+1}.flac';b=packs[i] if i in packs else packs.setdefault(i,p.read_bytes());cut=b[o:o+l];assert len(cut)==l and cut[:4]==b'fLaC' and hashlib.sha256(cut).hexdigest()==row['encoded_sha256'],n; assert int.from_bytes(cut[18:26],'big')&((1<<36)-1)==row['frames'];ranges[i].append((o,o+l));counts[row['class']]+=1
  if row['class'].startswith('inherited'):assert row['license']=='CC0-1.0' and row['match_score']>=.92 and row['sha256']
- if row.get('replaces_unverified'):assert all(k['license']=='CC0-1.0' and k['sha256'] for k in row['source'])
+ if row.get('replaces_unverified'):assert all(k['sha256'] and (k.get('license')=='CC0-1.0' or original.get(k['id'],{}).get('sha256')==k['sha256']) for k in row['source']),n
 for i,rs in ranges.items():
  start=0
  for a,b in sorted(rs):assert a==start;start=b

@@ -1,25 +1,39 @@
 'use strict';
 PB.epicParts ||= [];
 PB.epicParts.push(api=>{
- const {PB,S,store,mode,held,take,registerMode,clearInput,say,bark,play,fx,me_,put,tick,wait,until,rel,acousticMap,navigateMap,routeCue,choose,clamp,V,arena,FIGHTFX}=api;
+ const {PB,S,store,proximityHint,mode,held,take,registerMode,clearInput,releaseLatch,say,bark,caption,play,fx,me_,strides,put,tick,wait,until,rel,acousticMap,navigateMap,routeCue,choose,chosen,V,arena,FIGHTFX}=api;
  const line=n=>'epd'+String(n).padStart(2,'0');
  const talk=(n,o,opts)=>say(line(n),o,opts);
- const dc=(id,o)=>say(id,o,{skip:false}),p3=(id,o)=>say('n3c_ward_'+id,o,{skip:false}),nc=(id,o)=>say('nc_w_'+id,o,{skip:false}),journal=(id,title,line)=>{const j=store.get('discoveries',[]);if(!j.some(x=>x.id===id))store.set('discoveries',[...j,{id,title,line}]);};
- const effects=['ns3_correction_stamp','ep_clockwork','ep_archive_paper','ep_waterpump','ep_platform_creak','ep_comms_static','ep_hatch','ep_alarm_distant','ep_valve_clunk','ep_water_rise','ep_shutter','ep_bell_air','lw_vault','lw_crypt','step0','step1','step2','step3','step4','bump','zin','zout','ok','good','no','boot0','boot1','boot2','boot3','boot4','tapehiss','tapeon','cloth','crunch'];
- registerMode('epD-record',[['L','First account'],['M','Replay evidence'],['R','Second account']],{space:'M',ArrowUp:'M',ArrowLeft:'L',ArrowRight:'R'});
+ const dc=(id,o)=>say(id,o),p3=(id,o)=>say('n3c_ward_'+id,o),nc=(id,o)=>say('nc_w_'+id,o),journal=(id,title,line)=>{const j=store.get('discoveries',[]);if(!j.some(x=>x.id===id))store.set('discoveries',[...j,{id,title,line}]);};
+ const effects=['st_stone_turn0','paper_fare0','ward_clock','ward_rewind','ward_tab','ward_gate','ward_destroy','ward_keep','ns3_correction_stamp','doorc','ep_clockwork','ep_archive_paper','ep_waterpump','ep_platform_creak','ep_comms_static','ep_hatch','ep_alarm_distant','ep_valve_clunk','ep_water_rise','ep_shutter','ep_bell_air','lw_vault','bump','zin','zout','ok','good','no','boot0','boot1','boot2','boot3','boot4','tapehiss','tapeon','cloth'];
+ registerMode('epD-record',[
+   ['L','Footsteps, then alarm'],['M','Replay evidence'],['R','Alarm, then footsteps'],
+   ['Q','Hear footsteps'],['E','Hear alarm']
+ ],{space:'M',ArrowUp:'M',ArrowLeft:'L',ArrowRight:'R',q:'Q',e:'E'});
  const SFX=[
-  {x:-10,z:-12,sound:'ep_clockwork',room:[.31,.09,5200,.012],name:'Admitting room',rate:1.1},
+  {x:-10,z:-12,sound:'ward_clock',room:[.31,.09,5200,.012],name:'Admitting room',rate:1.1},
   {x:11,z:-23,sound:'ep_archive_paper',room:[1.1,.42,2300,.025],name:'Paper archive',rate:.91},
   {x:-13,z:-35,sound:'ep_waterpump',room:[2.45,.58,1700,.039],name:'Service room',rate:.8},
   {x:12,z:-47,sound:'ep_platform_creak',room:[3.0,.65,3000,.055],name:'Examination hall',rate:1.04},
   {x:0,z:-64,sound:'ep_comms_static',room:[.8,.32,2400,.024],name:'Records station',rate:.9}
  ];
+ // The actual recording and the two index buttons share these placements.
+ // Only the recording determines the answer. The buttons have a stable
+ // order, so their position never hints at which sound was first.
+ const positions={
+   ward_gate:{x:1.32,z:-1.18},doorc:{x:1.32,z:-1.18,rate:.83,g:.83},
+   ep_alarm_distant:{x:-1.34,z:-1.63,y:.8,g:1.03,limit:1.43},
+   ep_archive_paper:{x:.2,z:-.87,limit:1.05},ep_water_rise:{x:-.88,z:-1.2,g:1.16,offset:1.7,limit:1.68},
+   ep_clockwork:{x:-.12,z:-1.49,g:1.34,limit:1.2},ep_valve_clunk:{x:-1.26,z:-.88,g:1.1},
+   boot2:{x:-1.94,z:-1.7,y:-1.09,g:1.12},boot4:{x:-.28,z:-1.56,y:-1.09,g:1.18},
+   boot0:{x:1.06,z:-1.38,y:-1.09,g:1.09},ep_cross_signal:{x:-1.12,z:-2.12}
+ };
  const order=[
-  {question:8,statement:7,first:'ep_hatch',second:'ep_alarm_distant',events:['ep_alarm_distant','ep_archive_paper','ep_hatch'],left:'Gate, then alarm',right:'Alarm, then gate'},
-  {question:12,statement:11,first:'ep_valve_clunk',second:'ep_water_rise',events:['ep_water_rise','ep_clockwork','ep_valve_clunk'],left:'Valve, then water',right:'Water, then valve'},
-  {question:17,statement:16,first:'boot2',second:'ep_alarm_distant',events:['boot2','boot4','ep_hatch','ep_alarm_distant'],left:'Footsteps, then alarm',right:'Alarm, then footsteps'},
-  {question:22,statement:21,first:'ep_valve_clunk',second:'ep_hatch',events:['ep_archive_paper','ep_valve_clunk','ep_hatch'],left:'Valve, then gate',right:'Gate, then valve'},
-  {question:27,statement:26,first:'ep_cross_signal',second:'ep_hatch',events:['ep_hatch','ep_clockwork','ep_cross_signal'],left:'Signal, then door',right:'Door, then signal'}
+  {question:'nc_w_alarm',statement:'nc_w_gate',first:'ward_gate',second:'ep_alarm_distant',events:['ep_alarm_distant','ep_archive_paper','ward_gate'],names:['Gate','Alarm']},
+  {question:line(12),statement:'nc_w_water',first:'ep_valve_clunk',second:'ep_water_rise',events:['ep_water_rise','ep_clockwork','ep_valve_clunk'],names:['Valve','Water']},
+  {question:line(17),statement:'nc_w_worker',first:'boot2',second:'ep_alarm_distant',events:['boot2','boot4','boot0','ward_gate','ep_alarm_distant'],names:['Footsteps','Alarm']},
+  {question:line(22),statement:'nc_w_machinery',first:'ep_valve_clunk',second:'ward_gate',events:['ep_archive_paper','ep_valve_clunk','ward_gate'],names:['Valve','Gate']},
+  {question:line(27),statement:'nc_w_door',first:'ep_cross_signal',second:'doorc',events:['doorc','ep_clockwork','ep_cross_signal'],names:['Signal','Door']}
  ];
  // An actual acoustic room traversable in either direction between stations;
  // the pawing of archive paper, clock and motor are truthful world sources.
@@ -33,14 +47,18 @@ PB.epicParts.push(api=>{
    [10,22,-66,-62],[19,27,-70,-58]
   ],[{name:'Unlisted recording booth',test:(x,z)=>x<-18&&z>-15,room:[.48,.16,3000,.014],rate:.83,stepWet:.18},{name:'Maintenance correction office',test:(x,z)=>x>19&&z<-58,room:[.42,.12,3300,.012],rate:.89,stepWet:.13},{name:'Maintenance bypass',test:(x,z)=>x>19&&z<-22,room:[.8,.34,2200,.02],rate:.91,stepWet:.3},...SFX.map(p=>({name:p.name,test:(x,z)=>Math.hypot(x-p.x,z-p.z)<8,room:p.room,stepWet:.4,rate:p.rate})).concat([{name:'Padded passage',test:()=>true,room:[.28,.07,4600,.012],rate:.86,stepWet:.08}])]);
   PB.map=map;S.surveyLandmarks=[];S.world={part:'d',chapter:'Examination Ward',phase:'arrival',stage:0,solved:0,errors:0,near:null,discoveries:[],optionalExams:[],corrections:[],evidencePlate:{x:24,z:-64,ready:false,posted:false}};store.set('epic.wardCorrectionRelay',false);store.set('epic.wardWitness',false);store.set('epic.wardBypass',false);store.set('epic.wardTrace',false);store.set('epic.wardOptional2',false);store.set('epic.wardOptional4',false);
-  const ambience=play('lw_vault',{mode:'bed',loop:true,g:.06}),low=play('ep_clockwork',{x:-10,z:-12,loop:true,g:.12,ref:4,wet:.07});
+  const ambience=play('lw_vault',{mode:'bed',loop:true,g:.06});
   const sides=[
    {id:'ward-witness',title:'An unofficial register',x:-22,z:-10,mouth:{x:-13,z:-9},n:'tapehiss',line:'dc_ward_testimony',flag:'epic.wardWitness'},
    {id:'ward-bypass',title:'The maintenance bypass',x:23,z:-28,mouth:{x:15,z:-26},n:'ep_hatch',line:'dc_ward_service',flag:'epic.wardBypass'},
    {id:'ward-exam-two',title:'Unscheduled examination: water',...SFX[1],mouth:{x:5,z:-21},n:SFX[1].sound,exam:1,flag:'epic.wardOptional2'},
    {id:'ward-exam-four',title:'Unscheduled examination: machinery',...SFX[3],mouth:{x:5,z:-46},n:SFX[3].sound,exam:3,flag:'epic.wardOptional4'},
    {id:'ward-correction',title:'Maintenance corrections',x:24,z:-64,mouth:{x:13,z:-64},n:'ep_valve_clunk',line:'n3c_ward_post',flag:'epic.wardCorrectionRelay',plate:true}
-  ].map(v=>({...v,done:false,src:play(v.n,{x:v.x,z:v.z,mode:'poi',loop:true,g:v.n==='tapehiss'?.52:.7,ref:4,wet:.18,secret:false}),leak:play(v.n,{...v.mouth,mode:'poi',loop:true,g:.15,ref:3,wet:.15})}));
+  ].map(v=>{
+    const src=play(v.n,{x:v.x,z:v.z,mode:'poi',loop:true,g:0,ref:4,wet:.18});
+    const leak=play(v.n,{...v.mouth,mode:'poi',loop:true,g:0,ref:3,wet:.15,routeFrom:src});
+    return {...v,done:false,src,leak};
+  });
   const surveyNames={'ward-witness':'Faint recording','ward-bypass':'Service latch','ward-exam-two':'Paper station','ward-exam-four':'Overhead creaking','ward-correction':'Small valve office'};const sideSurvey=sides.map(v=>({id:v.id,title:surveyNames[v.id],x:v.x,z:v.z,found:false}));
   const survey=goal=>{S.surveyLandmarks=[{id:'ward-main-'+S.world.stage,title:'Current examination',x:goal.x,z:goal.z,found:false},...sideSurvey];};
   S.world.discoveryClues=sides.filter(v=>v.exam===undefined&&!v.plate).map(v=>({id:v.id,x:v.x,z:v.z}));S.world.optionalClues=sides.filter(v=>v.exam!==undefined).map(v=>({id:v.id,x:v.x,z:v.z}));
@@ -62,7 +80,7 @@ PB.epicParts.push(api=>{
       S.choiceKind='ward-correction';const decision=await choose('Post anonymous timing corrections','Leave the plate untouched');S.choiceKind=null;
       if(decision!=='L'){S.world.discovery=null;return;}
       mode('none');me_('cloth',.24);fx('ep_archive_paper',{fix:true,x:-.32,z:-.4,g:.58,wet:.04});await wait(.26);
-      fx('ns3_correction_stamp',{fix:true,x:.22,z:-.7,g:.96,wet:.035});me_('good',.28);
+      fx('ns3_correction_stamp',{fix:true,x:.22,z:-.7,g:.96,wet:.035,mode:'poi'});await wait(.48);
       store.set(v.flag,true);S.world.evidencePlate.posted=true;
       await p3('post');v.done=true;const found=sideSurvey.find(s=>s.id===v.id);if(found){found.found=true;found.title=v.title;}
       v.src.stop(.2);v.leak.stop(.2);journal(v.id,v.title,v.line);S.world.discoveries.push(v.id);S.world.discovery=null;return;
@@ -87,95 +105,201 @@ PB.epicParts.push(api=>{
   const stopMove=navigateMap(map,{speed:3.35,free:()=>S.mode==='walk',onZone:z=>{S.area=z.name;PB.setRoom(...z.room);}});
   // Enter the room before explaining its whole history. Let the first
   // actual examination disclose the institution's voice and memory.
-  await nc('entry');await talk(2);
+  await nc('entry');
+  const nextAid=['epd06',null,'nc_w_pump',null,'epd25'];
   async function hearStation(q,i){
-    S.world.stage=i;S.world.phase='walk';S.world.destination=q.name;S.goal={x:q.x,z:q.z};S.aid=line([6,10,15,20,25][i]);
-    if(i===0)await nc('guidance');survey(q);mode('walk');
-    // Later instructions are delivered on the move, rather than stopping at every door.
-    if(i!==0)bark(S.aid);
+    S.world.stage=i;S.world.phase='walk';S.world.destination=q.name;S.goal={x:q.x,z:q.z};S.aid=nextAid[i];
+    survey(q);mode('walk');
+    // Offer the route when the reference starts. Both the full explanation
+    // and the doorway are still available after visiting an optional room.
+    bark(i===0?'nc_w_tick':S.aid);
     const sound=play(q.sound,{x:q.x,z:q.z,loop:true,mode:'poi',g:q.sound==='ep_waterpump'?.85:1.4,ref:5,wet:.2});
     const end=routeCue(map,q,sound,{name:q.sound});
-    let lastProgress=PB.now(),best=Infinity,nearPrompted=null,nearVoice=null;
-    let destination=false;
+    function guide(){
+      if(S.world.near){bark('da_near');return;}
+      if(S.goal?.listen){bark('nc_w_here');return;}
+      const p=map.route(q),angle=rel(p.x,p.z).a;
+      bark(Math.abs(angle)<.42?'hf':Math.abs(angle)>2.34?'hb':angle<0?'hl':'hr');
+    }
+    S.replayAction=guide;
+    const offer=proximityHint();let lastProgress=PB.now(),best=Infinity,nearVoice=null;
+    let destination=false,last=PB.now();S.world.focused=0;
     while(!destination){
       const answer=await until(()=>{
         if(S.mode!=='walk')return false;
+        const t=PB.now(),dt=Math.min(.1,t-last);last=t;
         const p=rel(q.x,q.z),nav=S.nav,waypoint=nav?rel(nav.x,nav.z).d:p.d;
         const side=sides.find(v=>!v.done&&rel(v.x,v.z).d<2.6&&map.sight(PB.me,v));
         S.world.near=side?.id||null;
         const admit=take('I'); // consume once even when no interactable is nearby
-        if(side&&admit)return {side};
-        if(side&&nearPrompted!==side.id&&(PB.focusEnd||0)<=PB.now()&&PB.focus<.18){nearPrompted=side.id;nearVoice=bark('da_near');}
-        if(!side)nearPrompted=null;
+        if(side&&admit){S.world.focused=0;return {side};}
         // Holding Listen interrogates the current station from the right
         // side of its actual wall. Optional records always require Interact.
         const atMain=p.d<2.5&&map.sight(PB.me,q);
-        if(atMain){S.goal={x:q.x,z:q.z,listen:true};if(held.Z&&Math.abs(p.a)<.60)return {destination:true};}
-        else if(S.goal?.listen)S.goal={x:q.x,z:q.z};
+        if(atMain&&!S.goal.listen){
+          S.goal={x:q.x,z:q.z,listen:true};S.aid='nc_w_here';
+          releaseLatch('F');
+        }else if(!atMain&&S.goal.listen){S.goal={x:q.x,z:q.z};S.aid=nextAid[i];}
+        if(offer(atMain?'station-'+i:S.world.near))nearVoice=bark(atMain?'nc_w_here':'da_near');
+        // A partial examination belongs to this station. Moving away
+        // returns full exploration and never accrues time through a wall.
+        if(atMain&&held.Z&&(p.d<.42||Math.abs(p.a)<.55))S.world.focused+=dt;
+        else S.world.focused=atMain?Math.max(0,S.world.focused-dt*.6):0;
+        if(S.world.focused>=(i===0?1.16:.83))return {destination:true};
         if(admit&&!side){if(atMain)bark(S.aid);else me_('no',.13);}
         if(waypoint<best-.7||nav&&waypoint>best+5){best=waypoint;lastProgress=PB.now();}
         if(!side&&PB.now()-lastProgress>22&&!PB.zoomOn&&PB.focus<.25){lastProgress=PB.now();bark(S.aid);}
         return false;});
-      if(answer.side){if(nearVoice&&!nearVoice.dead)nearVoice.stop(.06);sound.g=.15;await discover(answer.side);sound.g=q.sound==='ep_waterpump'?.85:1.4;S.world.phase='walk';S.world.stage=i;S.world.destination=q.name;S.goal={x:q.x,z:q.z};S.aid=line([6,10,15,20,25][i]);survey(q);lastProgress=PB.now();best=Infinity;nearPrompted=answer.side.done?null:answer.side.id;mode('walk');}
+      if(answer.side){
+        if(nearVoice&&!nearVoice.dead)nearVoice.stop(.06);
+        nearVoice=null;sound.g=0;
+        S.replayAction=null;await discover(answer.side);S.replayAction=guide;
+        sound.g=q.sound==='ep_waterpump'?.85:1.4;
+        S.world.phase='walk';S.world.stage=i;S.world.destination=q.name;
+        S.goal={x:q.x,z:q.z};S.aid=nextAid[i];
+        // The proximity helper tracks previous hints itself. Keep it
+        // for the whole walk, including a return from an unopened plate.
+        survey(q);lastProgress=PB.now();best=Infinity;mode('walk');
+      }
       else destination=true;
     }
-    end();S.world.near=null;S.surveyLandmarks=[];
-    S.world.phase='listen';S.goal={...S.goal,listen:true};S.nav=null;let listened=0;
-    const off=tick(dt=>{if(held.Z&&Math.abs(rel(q.x,q.z).a)<.55)listened+=dt;else listened=Math.max(0,listened-dt*.4);S.world.focused=listened;});
-    try{await until(()=>listened>(i===0?1.2:.85));}finally{off();sound.stop(.16);}
-    me_('good',.3);mode('none');PB.zoomOn=false;S.goal=null;const tail=Math.max(0,(PB.focusEnd||0)-PB.now());if(tail>.10)await wait(tail);await wait(.18);
+    S.replayAction=null;end();S.world.near=null;S.surveyLandmarks=[];
+    S.world.phase='listen';S.nav=null;sound.stop(.14);
+    me_('ward_tab',.56);mode('none');PB.zoomOn=false;S.goal=null;
+    const tail=Math.max(0,(PB.focusEnd||0)-PB.now());
+    await wait(Math.max(tail,.26));
   }
   async function record(q,i){
-    await talk(q.statement,{fix:true,x:.35,z:-.62,g:1.12,wet:.025});
-    S.world.phase='evidence';S.world.stage=i;S.world.record={first:q.first,second:q.second,played:[]};
+    const w=S.world;
+    await say(q.statement,{fix:true,x:.35,z:-.62,g:1.12,wet:.025});
+    w.phase='evidence';w.stage=i;
+    const r=w.record={first:q.first,second:q.second,played:[],misses:0,reference:null,isolated:false};
     const expected=q.events.indexOf(q.first)<q.events.indexOf(q.second)?'L':'R';
-    let replay=false;
-    const perform=async()=>{mode('none');S.world.phase='play-record';S.world.record.played=[];ambience.fade(0,.13);low.fade(0,.13);me_('tapeon',.27);await wait(.22);
-      for(let j=0;j<q.events.length;j++){const n=q.events[j],x=j%2?-1.4:1.4,z=-.8-j*.24;soundsStop();
-        // Recognisable middle of the actual water surge, not the quiet lead-in.
-        const s=play(n,{invariant:true,fix:true,x,z,offset:n==='ep_water_rise'?1.7:0,g:n==='ep_alarm_distant'||n==='ep_water_rise'?1.2:1.0,mode:'poi',ref:3,wet:.045});
-        S.world.record.played.push(n);await wait(Math.min(j===0&&i===0?2.2:1.75,s.dur));s.stop(.04);await wait(j===q.events.length-1?.12:[.17,.26,.14,.32][i%4]);
-      }await wait(.24);
-    };
-    function soundsStop(){for(const s of PB.srcs)if(/^ep_/.test(s.n)&&s.fix&&!s.loop&&s.g)s.stop(.08);}
-    await perform();await talk(q.question,null,{skip:false});
-    while(true){mode('epD-record',[q.left,'Replay evidence',q.right]);S.world.phase='answer';S.aid=line(q.question);S.replayAction=()=>{replay=true;clearInput();};
-      const r=await until(()=>replay?'repeat':take('LMR'));S.replayAction=null;
-      if(r==='repeat'||r.k==='M'){replay=false;await perform();continue;}
-      if(r.k===expected){S.world.solved++;ambience.fade(.18,.9);low.fade(.14,.9); // the room comes back; the recording is over
-        if((i===0||i===2)&&!S.world.corrections.includes(i)){
-          S.world.corrections.push(i);S.world.evidencePlate.ready=S.world.corrections.length===2;
-          if(S.world.evidencePlate.ready){const plate=sides.find(v=>v.plate);S.world.discoveryClues.push({id:plate.id,x:plate.x,z:plate.z});}
+    const [a,b]=q.names,labels=[a+', then '+b.toLowerCase(),'Replay evidence',b+', then '+a.toLowerCase(),
+                               'Hear '+a.toLowerCase(),'Hear '+b.toLowerCase()];
+    const belongs=(n,ref)=>n===ref||(ref==='boot2'&&n.startsWith('boot'));
+    // The same takes and positions every time, including the intervening
+    // sounds. After two mistakes only the next pass drops the distractors.
+    // Replay always returns the unedited evidence.
+    async function perform({reference=null,rewind=false,isolated=false}={}){
+      const list=q.events.filter(n=>reference?belongs(n,reference):!isolated||belongs(n,q.first)||belongs(n,q.second));
+      mode('none');w.phase=reference?'reference':'play-record';r.reference=reference;
+      if(!reference){r.played=[];r.isolated=isolated;}
+      ambience.fade(0,.13);
+      if(rewind){me_('ward_rewind',.55);await wait(.62);}
+      else {me_('ward_tab',.48);await wait(.37);}
+      for(let j=0;j<list.length;j++){
+        const n=list[j],{limit=Infinity,...position}=positions[n];
+        const sound=play(n,{invariant:true,fix:true,g:1,mode:'poi',ref:3,wet:.045,...position});
+        if(!reference)r.played.push(n);
+        const next=list[j+1];
+        // One running person passes across the room. Preserve the footfall
+        // rhythm on a slower comparison, adding space only between events.
+        const stride=next?.startsWith('boot')&&n.startsWith('boot');
+        await wait(stride?(n==='boot2'?.34:.316):Math.min(limit,sound.dur));
+        if(!stride){
+          sound.stop(n==='ep_water_rise'||n==='ep_archive_paper'?.184:.056);
+          await wait(!next ? .14 : isolated ? .78 : .265);
         }
-        me_('good',.34);fx('ep_valve_clunk',{fix:true,x:.45,z:-.5,g:.45,wet:.05});mode('none');await wait(.95);if(i===0)await nc('stamp',{fix:true,x:.35,z:-.65,g:1.08,wet:.025});else await wait(.12);break;}
-      S.world.errors++;me_('no',.32);mode('none');await talk(38);await perform();
+      }
     }
+    await perform();
+    let speak=true;
+    while(true){
+      w.phase='answer';S.aid=q.question;r.reference=null;
+      mode('epD-record',labels);
+      let prompt=null,replay=false,askAt=PB.now()+(speak?.22:8);
+      S.replayAction=()=>{replay=true;clearInput();};
+      let answer;
+      try{
+        answer=await until(()=>{
+          if(replay)return 'M';
+          const key=take('LRMQE');
+          if(key)return key.k;
+          if(PB.now()>=askAt){
+            prompt=bark(q.question,{priority:'critical'});
+            askAt=PB.now()+prompt.dur+23;
+          }
+          return false;
+        });
+      }finally{
+        S.replayAction=null;prompt?.stop(.06);caption('');
+      }
+      mode('none');
+      if(answer==='M'){speak=true;await perform({rewind:true});continue;}
+      if(answer==='Q'||answer==='E'){
+        speak=false;
+        await perform({reference:answer==='Q'?q.first:q.second});
+        continue;
+      }
+      if(answer===expected)break;
+      w.errors++;r.misses++;speak=true;
+      me_('no',.25);await nc('wrong');
+      await perform({rewind:true,isolated:r.misses>=2});
+    }
+    S.aid=null;w.solved++;w.phase='verified';ambience.fade(.08,.9);
+    if((i===0||i===2)&&!w.corrections.includes(i)){
+      w.corrections.push(i);w.evidencePlate.ready=w.corrections.length===2;
+      if(w.evidencePlate.ready){
+        const plate=sides.find(v=>v.plate);w.discoveryClues.push({id:plate.id,x:plate.x,z:plate.z});
+      }
+    }
+    fx('ns3_correction_stamp',{fix:true,x:.45,z:-.5,mode:'poi',g:.87,wet:.05});
+    await wait(.56);
+    if(i===0)await nc('stamp',{fix:true,x:.35,z:-.65,g:1.08,wet:.025});
   }
   // Three essential examinations: teach, expose, identify. The other
   // two old exams remain available by physically visiting their sound sources,
   // but no longer force the same answer loop five times.
   for(const i of [0,2,4]){
-    ambience.fade([.08,.06,.14,.05,.015][i],.65);low.fade(i===0?.14:i===2?.075:.025,.5);
+    ambience.fade([.08,.06,.14,.05,.015][i],.65);
     await hearStation(SFX[i],i);
-    if(i===0){await talk(3,{fix:true,x:-.55,z:.38,g:1.05,ref:4,wet:.035});await nc('intake',{fix:true,x:.15,z:-.7,g:1.15,wet:.025});if(store.get('epic.chapelPrivate',false))await nc('private');}
+    if(i===0){
+      await talk(3,{fix:true,x:-.55,z:.38,g:1.05,ref:4,wet:.035});
+      await nc('candidate',{fix:true,x:.15,z:-.7,g:1.15,wet:.025});
+      if(store.get('epic.chapelPrivate',false))await nc('memory');
+    }
     await record(order[i],i);
-    if(i===0){await nc('false_one');await wait(.6);await talk(5);}
+    if(i===0){await nc('false_one');await wait(.37);await nc('dates');}
     if(i===2){await nc('false_two');await talk(19);}
   }
   await talk(23,{fix:true,x:-.25,z:.55,g:1.05,wet:.025});
-  stopMove();S.surveyLandmarks=[];sideLeaks();sides.forEach(v=>{v.src.stop(.15);v.leak.stop(.15);});PB.map=null;S.goal=S.nav=null;S.world.phase='names';await talk(28);fx('ep_archive_paper',{fix:true,x:.2,z:-.55,g:.55,wet:.03});await wait(1.0);await talk(29,{fix:true,x:.15,z:-.6,g:1.18,wet:.025});await wait(1.1);await talk(30);
-  if(store.get('epic.wardWitness',false))await dc('dc_ward_names');if(store.get('epic.registerRubbing',false))await nc('rubbing');
-  await talk(31,null,{skip:false});
-  S.choiceKind='ward-record';const c=await choose('Keep the names','Destroy the record');S.choiceKind=null;const keep=c==='L';
+  stopMove();S.surveyLandmarks=[];sideLeaks();sides.forEach(v=>{v.src.stop(.15);v.leak.stop(.15);});
+  PB.map=null;S.goal=S.nav=null;S.world.phase='names';
+  await nc('list');fx('ep_archive_paper',{fix:true,x:.2,z:-.55,g:.55,wet:.03});await wait(.89);
+  await talk(29,{fix:true,x:.15,z:-.6,g:1.18,wet:.025});await wait(.68);
+  const rubbing=store.get('epic.registerRubbing',false),witness=store.get('epic.wardWitness',false);
+  if(rubbing)await nc('rubbing');
+  if(witness)await dc('dc_ward_names');
+  // If a copy survived, avoid saying that no one would ever know.
+  if(rubbing||store.get('epic.registerDuplicate',false))await nc('trace_risk');
+  else await talk(30);
+  async function decide(id,kind,labels){
+    S.choiceKind=kind;
+    await talk(id,null,{answer:{after:.01,labels}});
+    const {k}=await chosen();
+    S.choiceKind=null;mode('none');caption('');
+    return k;
+  }
+  const keep=await decide(31,'ward-record',['Keep the names','Destroy the record'])==='L';
   store.set('epic.wardRecord',keep?'keep':'destroy');store.set('epic.wardTrace',keep);store.set('epic.wardDone',true);S.world.choice=keep?'keep':'destroy';
   if(keep){
-    fx('ep_archive_paper',{fix:true,x:-.45,z:-.35,g:.62,wet:.03});me_('cloth',.33);await nc('keep');
-    // Removing a live register is recorded by the institutional mechanism.
-    fx('ep_alarm_distant',{fix:true,x:1.4,z:-4,g:.58,wet:.23});await nc('trace');
+    fx('ward_keep',{fix:true,x:-.45,z:-.35,g:.96,mode:'poi',wet:.03});
+    await wait(1.26);await nc('keep');
+    fx('ep_alarm_distant',{fix:true,x:1.4,z:-4,g:.58,wet:.23});await wait(.63);await nc('trace');
   }else{
-    fx('ep_archive_paper',{fix:true,x:.3,z:-.42,g:.85,wet:.02});me_('crunch',.34);await wait(.3);await nc('destroy');await nc('norecord');
+    fx('ward_destroy',{fix:true,x:.3,z:-.42,g:.98,mode:'poi',wet:.02});
+    await wait(2.91);await nc('destroy');
+    // A scrap trapped under the sole. Pick it up on the same side as
+    // the tear and let the radio wait for the movement.
+    const foot={fix:true,x:.27,z:-.33,y:-1.34,mode:'poi',wet:.07};
+    fx('st_stone_turn0',{...foot,g:.70,rate:.87});
+    await wait(.29);
+    fx('paper_fare0',{...foot,g:.61,rate:.92});
+    await wait(.65);await nc('norecord');
   }
-  await talk(39);await talk(40,null,{skip:false});S.choiceKind='ward-exit';const exit=await choose('Slip through the hatch','Confront the warden');S.choiceKind=null;
+  await talk(39);
+  const exit=await decide(40,'ward-exit',['Slip through the hatch','Confront the warden']);
  let fought=false;
  if(exit==='R'){
    S.world.phase='fight';S.aid=line(41);await talk(41);await talk(44,{x:0,z:-3,g:1.25,ref:5,wet:.1});mode('arena');const a=arena({phase:0,hp:6,foe:4,assist:1});
@@ -187,8 +311,19 @@ PB.epicParts.push(api=>{
    const escape=acousticMap(bypass?[[-4,4,-6,4],[1,10,-7,-3],[5,10,-12,-5]]:[[-4,4,-6,4],[1,10,-7,-3],[7,12,-19,-5]],[{name:'Maintenance passage',test:()=>true,room:[.7,.36,2400,.022],rate:.88,stepWet:.4}]);
    PB.map=escape;const off=navigateMap(escape,{speed:3.35,free:()=>S.mode==='walk'});const h=play('ep_hatch',{...hatch,loop:true,mode:'poi',g:1.05,ref:5,wet:.3});await talk(43);S.aid=line(43);S.goal=hatch;mode('walk');const end=routeCue(escape,hatch,h,{name:'ep_hatch'});await until(()=>rel(hatch.x,hatch.z).d<2.2);end();off();h.stop(.15);mode('none');PB.map=null;S.goal=S.nav=S.aid=null;store.set('epic.wardExit',exit==='R'?'flee':'stealth');fx('ep_hatch',{fix:true,x:0,z:-1,g:.7});
  }
- S.aid=null;await talk(34);S.world.phase='complete';ambience.stop(.15);low.stop(.15);await wait(.4);
+ // All routes have reached the same threshold. Let the chamber answer
+ // the player's heels before Finn identifies it through the receiver.
+ S.aid=null;PB.map=null;S.world.phase='threshold';ambience.fade(.013,.35);
+ await wait(.59);
+ PB.setRoom(3.9,.57,2200,.061);
+ await strides(3,{surface:'stone',g:1.04,wet:.55,every:.56});
+ await wait(.36);await talk(34);
+ S.world.phase='complete';ambience.stop(.15);await wait(.4);
  }
- const need=()=>[...effects,...FIGHTFX,'ep_cross_signal',...V(/^dc_ward_/,/^nc_w_/ ,/^n3c_ward_/,'da_near',...[2,3,5,6,7,8,10,11,12,13,14,15,16,17,19,20,21,22,23,24,25,26,27,28,29,30,31,34,38,39,40,41,42,43,44,45,46].map(line))];
- return {chapters:[{id:'epD-ward',after:6,name:'The Examination Ward',need,go}],wardCoda:async()=>{const q=store.get('epic.wardRecord',null);if(q)await talk(q==='keep'?35:36);},wardCodaNeed:()=>V(line(35),line(36))};
+ const need=()=>[...effects,...FIGHTFX,'ep_cross_signal',...V(
+   'dc_ward_testimony','dc_ward_testimony_pro','dc_ward_service','dc_ward_names',
+   ...['entry','tick','memory','candidate','gate','alarm','water','machinery','dates','worker','door','list','trace_risk',
+     'pump','stamp','wrong','here','false_one','false_two','rubbing','keep','destroy','trace','norecord'].map(id=>'nc_w_'+id),
+   /^n3c_ward_/,'da_near',/^h[lrbf]$/,...[3,6,12,13,14,17,19,22,23,24,25,27,29,30,31,34,39,40,41,42,43,44,45,46].map(line))];
+ return {chapters:[{id:'epD-ward',after:6,name:'The Examination Ward',need,go}],wardCoda:async(at=null)=>{const q=store.get('epic.wardRecord',null);if(q==='keep'||q==='destroy')await say(q==='keep'?'nf_coda_kept':'nf_coda_torn',at,{gap:.27});},wardCodaNeed:()=>V('nf_coda_kept','nf_coda_torn')};
 });

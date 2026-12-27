@@ -2,7 +2,7 @@
 'use strict';
 PB.epicParts ||= [];
 PB.epicParts.push(api => {
-  const { PB, S, store, mode, held, take, registerMode, clearInput, say, bark, play, fx, me_, put, tick, wait, until, rel, acousticMap, navigateMap, routeCue, choose, clamp, rnd, pick, soft, V, setConfirmGoal, confirmArrival } = api;
+  const { PB, S, store, listenHere, proximityHint, mode, held, take, registerMode, clearInput, releaseLatch, caption, say, bark, play, fx, me_, put, tick, wait, until, rel, acousticMap, navigateMap, routeCue, choose, chosen, clamp, rnd, pick, soft, V, setConfirmGoal, confirmArrival } = api;
   const line = (p, i) => 'epb'+p+String(i).padStart(2,'0');
   // Each line gets a deliberate beat. A breath after a reveal or decision,
 // brisk short turn-taking in practical instructions, no fixed metronomic gap.
@@ -13,8 +13,8 @@ PB.epicParts.push(api => {
   const steps = ['step0','step1','step2','step3','step4','bump','zin','zout','ok','good','no','door','doorc','clunk','chain'];
   // Only preload surviving lines from the previous chapter pass. Keeping
   // the old full dialogue families decoded would inflate mobile startup.
-  const oldVoice={r:[9,12,14,15,19,25,26],w:[4,7,8,11,15,17,18,21,23,24,28],c:[4,9,11,12,14,16,17,18,19,21,22,25,27]};
-  const need = (p,...sound) => [...new Set([...V(...oldVoice[p].map(i=>line(p,i)),new RegExp('^nb_'+p),new RegExp('^n3b_'+p),'db_near','nb_exit','nb_use',...(p==='r'?['nb_dup_bypass']:[])),...steps,...sound])];
+  const oldVoice={r:[12,14,25,26],w:[4,7,8,11,15,17,18,21,23,24,28],c:[4,9,11,12,14,17,18,19,21,22,25,27]};
+  const need = (p,...sound) => [...new Set([...V(...oldVoice[p].map(i=>line(p,i)),new RegExp('^nb_'+p),new RegExp('^n3b_'+p),'db_near','nb_exit','nb_use',...(p==='r'?['nb_dup_bypass']:[])),...steps,...sound])].filter(n=>p!=='c'||!['v_nb_c04','v_nb_cx1'].includes(n));
   // Compact travel distances but preserve room topology, sight-lines, source locations
   // and distinct reverb zones. Every puzzle target is still reached by walking.
   const SCALE=.72;
@@ -40,10 +40,12 @@ PB.epicParts.push(api => {
   const foundLandmark=(id,title,x,z)=>S.surveyLandmarks?.push({id,title,x:x*SCALE,z:z*SCALE,found:true});
   const worldCue=(n,x,z,opts)=>cue(n,x*SCALE,z*SCALE,opts);
   const pos=(x,z,opts)=>({x:x*SCALE,z:z*SCALE,...opts});
-  registerMode('epb-classify',[['L','Retained'],['M','Transferred'],['R','Pending'],['Z','Replay pattern']],{space:'M',ArrowUp:'M',r:'Z'});
+  registerMode('epb-classify',[['L','Retained'],['M','Transferred'],['R','Pending'],['Z','Replay pattern'],['C','Compare desks']],{space:'M',ArrowUp:'M',r:'Z',c:'C'});
+  registerMode('epb-compare',[['L','Mara Venn'],['M','Ivo Tern'],['R','Edda Sorn'],['Z','Back to seal']],{space:'M',ArrowUp:'M',r:'Z'});
   registerMode('epb-pressure',[['L','Hold to fill'],['R','Hold to drain']],{ArrowLeft:'L',ArrowRight:'R'});
   registerMode('epb-balance',[['L','Open street valve'],['R','Open lower valve']],{ArrowLeft:'L',ArrowRight:'R'});
   registerMode('epb-latch',[['A','Pull counterweight']],{space:'A',Enter:'A'});
+  registerMode('epb-knock',[['I','Knock on the door']],{space:'I',e:'I'});
   registerMode('epb-echo',[['L','Clear on left'],['R','Clear on right'],['Z','Replay pair']],{space:'Z',ArrowUp:'Z'});
   registerMode('epb-bearing',[['L','Turn left'],['R','Turn right'],['Z','Hold to listen'],['A','Mark direction']],{space:'A',ArrowUp:'Z'});
   function makeWorld(area, map, start, room) {
@@ -61,7 +63,7 @@ PB.epicParts.push(api => {
   // flattening the space. These updates run only while freely walking.
   const mixAt=(w,z)=>{if(z)ZONE_MIXES.get(w)?.(z.name);};
   function discovery(w,map,def){
-    const d={...def,found:false,prompted:false,voice:null,proxy:null};
+    const d={...def,found:false,voice:null,proxy:null},offer=proximityHint(.48);
     const src=cue(d.sound,d.goal.x,d.goal.z,{g:d.gain??.42,ref:4,wet:d.wet??.26,rate:d.rate??1});
     w.optional={id:d.id,name:d.goal.name,found:false,near:false};
     const landmark={id:d.id,title:d.heardAs||'An unfamiliar sound',x:d.goal.x,z:d.goal.z,found:false};
@@ -70,17 +72,16 @@ PB.epicParts.push(api => {
     const stop=tick((dt,t)=>{
       if(d.found)return;
       if(S.mode!=='walk'||w.task!=='navigate'){
-        src.g=.035;if(d.proxy){d.proxy.stop(.12);d.proxy=null;}w.optional.near=false;w.optionalNav=null;return;
+        src.g=.035;if(d.proxy){d.proxy.stop(.12);d.proxy=null;}w.optional.near=false;offer(null);w.optionalNav=null;return;
       }
       src.g=d.gain??.42;
       if(t<next)return;next=t+.26;
       const actual=rel(d.goal.x,d.goal.z),blocked=!map.sight(PB.me,d.goal);
-      if(actual.d>=25){src.mapOcc=blocked?.58:0;w.optional.near=false;w.optionalNav=null;if(d.proxy){d.proxy.stop(.15);d.proxy=null;}return;}
+      if(actual.d>=25){src.mapOcc=blocked?.58:0;w.optional.near=false;offer(null);w.optionalNav=null;if(d.proxy){d.proxy.stop(.15);d.proxy=null;}return;}
       const portal=map.sideRoute(d.goal);
       w.optionalNav={...portal,final:{x:d.goal.x,z:d.goal.z}};
       w.optional.near=!blocked&&actual.d<2.1;
-      if(w.optional.near&&!d.prompted&&PB.focus<.23&&![...PB.srcs].some(v=>v.n.startsWith('v_')&&!v.dead&&!v.stopping&&v.g)){d.prompted=true;d.voice=bark('db_near');}
-      if(!w.optional.near&&actual.d>3.3)d.prompted=false;
+      if(offer(w.optional.near?d.id:null))d.voice=bark('db_near');
       src.mapOcc=blocked?.56:0;
       // Never let the optional source drown the primary route. Leakage keeps
       // the landmark local and makes the choice to investigate genuinely free.
@@ -91,7 +92,7 @@ PB.epicParts.push(api => {
       }else if(d.proxy){d.proxy.stop(.15);d.proxy=null;}
     });
     async function visit(){
-      d.found=true;landmark.found=true;landmark.title=d.goal.name;w.optional.found=true;w.optional.near=false;w.optionalNav=null;
+      d.found=true;landmark.found=true;landmark.title=d.goal.name;w.optional.found=true;w.optional.near=false;offer(null);w.optionalNav=null;
       if(d.voice&&!d.voice.dead)d.voice.stop(.08);src.stop(.25);if(d.proxy)d.proxy.stop(.15);
       w.task='discovery';mode('none');clearInput();PB.zoomOn=false;me_('good',.26);await wait(.22);
       await d.go();
@@ -164,33 +165,83 @@ PB.epicParts.push(api => {
     landmark.found=true;w.reached.push(goal.name);w.stage++;if(confirmUse)w.usePromptCount=(w.usePromptCount||0)+1;if(enterSound)me_(enterSound,.32);await wait(.14);
   }
   const at=(x,z,name)=>({x:x*SCALE,z:z*SCALE,name});
-  async function chimePattern(pattern) {
-    for (const count of pattern) {
-      for (let j=0;j<count;j++){const b=play('bell0',{fix:true,x:0,z:-.8,g:.72,mode:'poi',wet:.03,invariant:true});await wait(.21);b.stop(.035);await wait(.10);}
-      await wait(.7);
-    }
-  }
   const seals=[[1,1,2],[2,1,1],[1,2,1]];
   const sealKeys=['L','M','R'];
+  const desks=['Mara Venn','Ivo Tern','Edda Sorn'];
+  function bellCaption(description,counts){
+    if(!S.caps)return;
+    const c=document.getElementById('cap');
+    delete c.dataset.id;
+    c.textContent=description+'  ·  '+counts.map(n=>n===1?'one':'two').join('   /   ');
+  }
+  async function chimePattern(w,index,fromDesk=false){
+    const counts=[];
+    w.playingPattern=true;
+    for(const count of seals[index]){
+      counts.push(0);
+      for(let j=0;j<count;j++){
+        play('clerk_bell'+j,{fix:true,x:0,z:-.8,g:j?.73:.83,mode:'poi',wet:.044,invariant:true,priority:'critical'});
+        counts[counts.length-1]++;
+        bellCaption(fromDesk?desks[index]:'Dispatch seal',counts);
+        await wait(j===0&&count===2?.291:.73);
+      }
+    }
+    w.playingPattern=false;
+    if(fromDesk)w.heardDesks[index]=true;
+  }
+  async function compareDesks(w){
+    // The choices are the three records the player has opened, in
+    // the same order as the drawer. No guesses and no extra penalty.
+    w.comparisons=(w.comparisons||0)+1;w.task='compare';
+    let repeat=false,last=-1;
+    try{
+      for(;;){
+        mode('epb-compare');
+        S.replayAction=()=>{repeat=true;};
+        const p=await until(()=>take('LMRZ')||(repeat&&{k:sealKeys[last]||'Z'}));
+        mode('none');repeat=false;S.replayAction=null;
+        if(p.k==='Z')return;
+        last=sealKeys.indexOf(p.k);
+        if(!w.heardDesks[last])continue;
+        await beat('nb_r0'+(4+last),.18,{fix:true,x:0,z:-1.25,wet:.07});
+        await chimePattern(w,last,true);
+      }
+    }finally{caption('');S.replayAction=null;w.task='classify';}
+  }
   async function classify(w,rounds) {
-    const available=[0,1,2]; for(let i=available.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[available[i],available[j]]=[available[j],available[i]];}
+    const available=[0,1,2];
+    for(let i=available.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[available[i],available[j]]=[available[j],available[i]];}
     for(let i=0;i<rounds;i++){
-      const index=available[i%3]; w.task='classify';w.round=i+1;w.seal=seals[index].join('-');w.expected=sealKeys[index];S.aid=line('r',14);
-      while(true){
-        mode('none'); await chimePattern(seals[index]); mode('epb-classify');
+      const index=available[i];w.task='classify';w.round=i+1;
+      w.seal=seals[index].join('-');w.expected=sealKeys[index];S.aid=line('r',14);
+      let misses=0;
+      for(;;){
+        mode('none');await chimePattern(w,index);
+        mode('epb-classify');
         let replay=false;S.replayAction=()=>{replay=true;};
-        const p=await until(()=>take('LMRZ')||(replay&&{k:'Z'}));S.replayAction=null;mode('none');
+        const p=await until(()=>take('LMRZC')||(replay&&{k:'Z'}));
+        S.replayAction=null;mode('none');caption('');
+        if(p.k==='C'){await compareDesks(w);continue;}
         if(p.k==='Z'){w.replays=(w.replays||0)+1;continue;}
         if(p.k===sealKeys[index]){
-          // Wax/stamp contact is close and dry; a small catch or the final
-          // heavy drawer answers in the world. This replaces repeated
-          // identical latch gestures without lengthening the puzzle.
           const final=i===rounds-1;
-          fx('ns3_correction_stamp',{fix:true,x:-.24,z:-.47,g:.36,wet:.035,rate:1.08});await wait(.10);
-          fx(final?'ns3_shutter_slide':'ep_shutter',{fix:true,x:final?.25:-.38,z:-.77,g:final?.65:.43,wet:final?.11:.07,rate:final?.82:1.22});
-          await wait(i===0?.19:.38);break;
+          fx('ns3_correction_stamp',{fix:true,x:-.24,z:-.47,g:.36,wet:.035,rate:1.08,mode:'poi'});
+          await wait(.149);
+          fx(final?'ns3_shutter_slide':'desk_catch',{fix:true,x:final?.25:-.38,z:-.77,g:final?.65:.58,wet:final?.11:.07,mode:'poi'});
+          w.catches++;
+          await wait(final?.62:.42);break;
         }
-        w.errors++;me_('no',.4);await speak('r',15);
+        w.errors++;misses++;me_('no',.38);await wait(.187);
+        if(misses===1)await beat('nb_r_replay',.13);
+        else{
+          // Let the player hear how their answer actually sounded.
+          // Follow it with the unchanged target. The other bolt stays open.
+          const pressed=sealKeys.indexOf(p.k);
+          await beat('nb_r0'+(4+pressed),.18,{fix:true,x:0,z:-1.25,wet:.07});
+          await chimePattern(w,pressed,true);await wait(.35);caption('');
+          fx('ns3_correction_stamp',{fix:true,x:-.26,z:-.55,g:.39,mode:'poi'});
+          await wait(.48);
+        }
       }
     }
   }
@@ -208,6 +259,7 @@ PB.epicParts.push(api => {
       zone(()=>true,'Registry corridors',[.63,.24,2150,.014],1,.48)
     ],[[-19,-13,-35,-19],[-19,0,-24,-19]]);
     const w=makeWorld('Register of the Lost',map,[0,2,0],[.56,.22,2050,.015]);
+    w.heardDesks=[false,false,false];w.catches=0;
     // These are campaign facts, not journal achievements. A replay must earn
     // the evidence again rather than falsely carrying a past attempt forward.
     store.set('epic.registerDuplicate',false);store.set('epic.registerRubbing',false);
@@ -234,22 +286,22 @@ PB.epicParts.push(api => {
       // The stamping precedes the thought. A close door and distant clerk
       // create a small, oppressive office rather than a cathedral of voices.
       fx('doorc',{fix:true,x:.1,z:1.1,g:.5,wet:.13});await wait(.38);
-      fx('ep_shutter',{...pos(-4,-2,{g:.57,wet:.09,ref:3,rate:1.28})});await wait(.47);
-      await beat('nb_r01',.44);await record('nb_r02',pos(-2,-2,{wet:.12,g:.97,ref:4}),.56);
+      fx('ns3_correction_stamp',pos(-2,-2,{g:.71,wet:.09,ref:3,mode:'poi'}));await wait(.33);
+      await record('nb_r_desk',pos(-2,-2,{wet:.12,g:.97,ref:4}),.52);
       await beat('nb_r03',.03);
       await walkTo(w,map,at(-29,-9,'Retained registry'),'ep_clockwork','nb_r03',{gain:.96,stepGain:.36,enterSound:null,confirmUse:true,stopDist:1.85});
       // Hand on counter, clerk recorder physically ahead and below the voice.
       fx('ep_archive_paper',{fix:true,x:.22,z:-.38,g:.42,wet:.05});await wait(.24);
-      await record('nb_r04',pos(-28,-10,{wet:.11,g:1.12}),.31);await chimePattern(seals[0]);
-      await beat(line('r',9),.03);
-      await walkTo(w,map,at(31,-11,'Custodial ledger'),'chain',line('r',9),{gain:.8,stepGain:.39,enterSound:null,confirmUse:true,stopDist:1.85});
+      await record('nb_r04',pos(-28,-10,{wet:.11,g:1.12}),.31);await chimePattern(w,0,true);
+      await beat('nb_r_chain',.03);
+      await walkTo(w,map,at(31,-11,'Custodial ledger'),'chain','nb_r_chain',{gain:.8,stepGain:.39,enterSound:null,confirmUse:true,stopDist:1.85});
       fx('chain',{fix:true,x:-.4,z:-.8,g:.3,wet:.1});await wait(.25);
-      await record('nb_r05',pos(32,-12,{wet:.16,g:1.05}),.46);await chimePattern(seals[1]);
+      await record('nb_r05',pos(32,-12,{wet:.16,g:1.05}),.46);await chimePattern(w,1,true);
       // No spoken explanation of what the clerks have just revealed.
       await wait(.32);await beat(line('r',12),.03);
       await walkTo(w,map,at(-17,-37,'Pending dispatch'),'ep_bell_air',line('r',12),{gain:.95,stepGain:.34,enterSound:null,confirmUse:true,stopDist:1.85});
-      await record('nb_r06',pos(-18,-37,{wet:.15,g:1.1}),.53);await chimePattern(seals[2]);await wait(.32);
-      await beat('nb_r07',.76);await beat('nb_r08',.12);await beat(line('r',14),.03);
+      await record('nb_r06',pos(-18,-37,{wet:.15,g:1.1}),.53);await chimePattern(w,2,true);await wait(.32);
+      await beat('nb_r07',.76);await beat('nb_r08',.22);
       // Matching the seals physically releases the two catches, rather than
       // earning an unrelated success jingle. Reveal the warning only after.
       const old=beds.map(v=>v.g);beds.forEach(v=>v.fade(.025,.14));
@@ -258,22 +310,24 @@ PB.epicParts.push(api => {
         // one physical catch, not merely a diary point. A direct route still
         // learns both codes and obtains the core evidence.
         fx('ep_archive_paper',{fix:true,x:-.32,z:-.4,g:.56,wet:.03});await wait(.15);
-        await beat('nb_dup_bypass',.06);fx('ep_shutter',{fix:true,x:-.38,z:-.77,g:.47,wet:.07,rate:1.18});
+        await beat('nb_dup_bypass',.06);fx('desk_catch',{fix:true,x:-.38,z:-.77,g:.58,wet:.07,mode:'poi'});w.catches++;
         w.duplicateCatch=true;await wait(.30);
       }
       await classify(w,w.duplicate?1:2);beds.forEach((v,i)=>v.fade(old[i],.38));
       await wait(.28);fx('ep_archive_paper',{fix:true,x:.18,z:-.45,g:.46,wet:.04});
       await record('nb_r09',pos(-17,-37,{y:1.7,wet:.28,g:1.03}),.58);
-      await beat('nb_r10',.34);await beat(line('r',19),.06);
-      w.task='evidence-choice'; S.aid=line('r',19);
+      await beat('nb_r10',.34);await beat('nb_r_decision',.055);
+      w.task='evidence-choice'; S.aid='nb_r_decision';
       const preserved=(await choose(w.duplicate?'Copy the original names as well':'Take a rubbing of names',w.duplicate?'Keep only the copied appeal':'Leave records untouched'))==='L';
       store.set('epic.registerRubbing',preserved); w.evidence.push(preserved?'names copied':w.duplicate?'original untouched; appeal retained':'ledger left intact');
       if(preserved){
-        fx('ep_archive_paper',{fix:true,x:.2,z:-.4,g:.74,wet:.04});await wait(.26);
-        w.auditActive=true;const alarm=worldCue('ep_alarm_distant',-17,-37,{g:.72,ref:7,wet:.27,mode:'world'});
-        await wait(.12);await beat('nb_r11',.02);
+        fx('graphite',{fix:true,x:.2,z:-.4,g:.69,wet:.045,mode:'poi'});await wait(2.39);
+        w.auditActive=true;
+        const alarm=worldCue('ep_alarm_distant',-17,-37,{g:.67,ref:7,wet:.27,mode:'poi',sync:true});
+        await wait(1.02);alarm.fade(.147,.23);
+        await beat('nb_r11',.02);alarm.fade(.45,.28);
         await walkTo(w,map,at(11,-21,'Audit latch'),'ep_clockwork','nb_r11',{gain:1.12,speed:3.35,stepGain:.44,enterSound:null,confirmUse:true,stopDist:1.6});
-        fx('ep_shutter',{fix:true,x:.3,z:-.5,g:.82,wet:.09});alarm.stop(.25);w.auditActive=false;await wait(.5);
+        fx('desk_catch',{fix:true,x:.3,z:-.5,g:.81,wet:.09,mode:'poi'});alarm.stop(.14);w.auditActive=false;await wait(.5);
         // The sudden absence of the audit bell is the release. No extra
         // cheer or repeated explanation of the decision.
       }else{
@@ -285,7 +339,10 @@ PB.epicParts.push(api => {
         await wait(.22);map.openAnnex();w.quietPassageOpen=true;
         foundLandmark('register-staff-passage','Unalarmed staff passage',-16,-27);
       }
-      await beat(line('r',25),.45);
+      // The second clerk has just declared his name unnecessary.
+      // Keep the exit hint on Repeat while the two remember him.
+      await beat(line('r',25),.46);
+      await beat('nr_drawer_throat',.68);
       await walkTo(w,map,at(1,-20,'Lower stair'),'ep_hatch',line('r',26),{gain:.92,stepGain:.37,enterSound:null,confirmExit:true,stopDist:1.8});
       fx('door',{fix:true,x:0,z:-1.1,g:.57,wet:.15});w.task='complete';
     } finally {side.close();S.replayAction=null;S.surveyLandmarks=null;beds.forEach(s=>s.stop(.3));PB.map=null;PB.zoomOn=false;}
@@ -295,97 +352,148 @@ PB.epicParts.push(api => {
   // no invisible pressure/charge loss while instructions are audible.
   function puzzleHelp(w){
     let untilTime=-1;const previous=S.replayAction;
-    const prompt=id=>{clearInput();const v=bark(id,{priority:'critical'});if(v?.dur){untilTime=PB.now()+v.dur+.09;w.repeating=true;}};
+    const prompt=id=>{
+      if(PB.now()<untilTime)return;
+      clearInput();
+      const v=bark(id,{priority:'critical'});
+      if(v?.dur){
+        untilTime=PB.now()+v.dur+.09;w.repeating=true;
+        w.hydraulicHelp=(w.hydraulicHelp||0)+1;
+      }
+    };
     S.replayAction=()=>prompt(S.aid);
     const frozen=()=>{if(untilTime<0)return false;if(PB.now()<untilTime)return true;untilTime=-1;w.repeating=false;clearInput();return false;};
     return {prompt,frozen,close:()=>{S.replayAction=previous;w.repeating=false;}};
   }
   // A continuously evolving hydraulic head, audible as whistle above the safe band
   // and low mechanical knocks below. Overpressure opens the bypass, not a death/reload.
+  // One small metal movement as the hand takes up slack. A wheel
+  // kept under load makes no second attack until the hand changes.
+  function handwheel(){
+    let turned=0;
+    return function turn(){
+      const direction=(held.L?1:0)-(held.R?1:0);
+      if(direction&&turned!==direction){
+        fx(direction>0?'valve_grip0':'valve_grip1',{fix:true,x:-direction*.49,z:-.36,y:-.33,mode:'poi',g:.52,wet:.067});
+      }
+      return turned=direction;
+    };
+  }
   async function pressure(w){
-    let value=w.bypass?.37:.27,stable=0,cooldown=0,nextKnock=0;
+    let value=w.bypass?.37:.27,stable=0,cooldown=0,nextKnock=0,seated=false,knock=null;
     w.task='pressure';S.aid='nb_w03';mode('epb-pressure');
     const high=cue('ns4_pressure_high',.58,-.82,{fix:true,g:0,wet:.08,priority:'critical',invariant:true});
-    const help=puzzleHelp(w);const stop=tick((dt,t)=>{if(help.frozen()){high.g=0;return;}
-      value=clamp(value + dt*((held.L?.12:0)-(held.R?.14:0)-(w.bypass?.005:.009)),0,1);
-      const inBand=value>=.46 && value<=.64;
-      stable=inBand?stable+dt:Math.max(0,stable-dt*.55);
-      // A literal low mechanical knock and separate high hiss, both quiet
-      // in the taught safe band. Neither competes with the correction voice.
-      if(value<.46&&t>=nextKnock){
-        fx('clunk',{fix:true,mode:'poi',x:-.58,z:-.82,g:clamp(.30+(.46-value)*1.9,.30,.72),wet:.055,rate:.70,priority:'critical',invariant:true});
-        nextKnock=t+.67+value*.48;
+    const turn=handwheel(),help=puzzleHelp(w);
+    const stop=tick((dt,t)=>{
+      if(help.frozen()){high.g=0;knock?.stop(.059);knock=null;return;}
+      const motion=turn();
+      const escape=seated&&!motion?0:w.bypass?.005:.009;
+      value=clamp(value+dt*(motion*(motion>0?.12:.14)-escape),0,1);
+      const inBand=value>=.46&&value<=.64;
+      // The seal holds as soon as the listener releases the control
+      // in response to the click. A deliberate longer pull can overshoot.
+      if(inBand&&!seated){
+        knock?.stop(.094);knock=null;
+        fx('valve_seat',{fix:true,x:0,z:-.59,mode:'poi',g:.66,wet:.06});
+        releaseLatch(motion>0?'L':'R');
       }
-      high.g=clamp((value-.64)*4,0,.72);
-      w.pressure=value;w.stable=stable;w.expected=value<.51?'L':value>.59?'R':'';
+      seated=inBand;
+      stable=inBand?stable+dt:Math.max(0,stable-dt*.55);
+      if(value<.46&&t>=nextKnock){
+        knock=fx('intake_low0',{fix:true,mode:'poi',x:-.58,z:-.82,g:clamp(.43+(.46-value)*1.45,.43,.79),wet:.078,priority:'critical'});
+        nextKnock=t+.57+value*.49;
+      }
+      high.g=value>.64?clamp(.22+(value-.64)*2.54,.22,.72):0;
+      w.pressure=value;w.stable=stable;w.seated=seated;w.expected=inBand?'':value<.46?'L':'R';
       cooldown=Math.max(0,cooldown-dt);
-      if(value>.92&&cooldown===0){value=.7;stable=0;w.errors++;me_('ep_valve_clunk',.95);high.g=0;help.prompt(line('w',7));cooldown=3.5;}
-      if(value<.06&&cooldown===0){value=.23;stable=0;w.errors++;me_('clunk',.8);high.g=0;help.prompt(line('w',8));cooldown=3.5;}
+      const tooHigh=value>.92;
+      if((tooHigh||value<.06)&&cooldown===0){
+        value=tooHigh?.7:.23;stable=0;w.errors++;high.g=0;cooldown=3.5;
+        me_(tooHigh?'ep_valve_clunk':'clunk',.68);
+        help.prompt(line('w',tooHigh?7:8));
+      }
     });
-    try{await until(()=>stable>=(w.bypass?3.9:5.2)/soft());}finally{stop();help.close();high.stop();mode('none');}
-    fx('ep_valve_clunk',{fix:true,x:.27,z:-.54,g:.77,wet:.05});
+    try{await until(()=>stable>=(w.bypass?2.12:3.02)/soft());}
+    finally{stop();help.close();high.stop();knock?.stop(.104);mode('none');}
+    fx('ep_valve_clunk',{fix:true,x:.27,z:-.54,g:.77,wet:.05,mode:'poi'});
   }
-  async function balance(w,preserve) {
-    let street=.72,lower=.28,charged=0,warning=2.5,engaged=false,midLatch=false;
-    // Same continuous sample on two acoustically distinct pipes, rather
-    // than an intermittent flood ambience which can masquerade as starvation.
-    const streetCue=cue('ns5_water_steady',-2,-1.2,{fix:true,g:.68,ref:3,wet:.15,rate:1.08,priority:'critical',invariant:true});
-    const lowerCue=cue('ns5_water_steady',2,-1.2,{fix:true,g:.2,ref:3,wet:.18,rate:.86,priority:'critical',invariant:true});
+  async function balance(w,preserve,streetLife){
+    let street=.72,charged=0,idle=0,engaged=false,midLatch=false;
+    const turn=handwheel();
+    const streetCue=cue('ns5_water_steady',-2,-1.2,{fix:true,g:.68,ref:3,wet:.105,rate:1.08,priority:'critical',invariant:true});
+    const lowerCue=cue('ns5_water_steady',2,-1.2,{fix:true,g:.2,ref:3,wet:.12,rate:.86,priority:'critical',invariant:true});
     w.task='balance';S.aid=preserve?'nb_w06':line('w',15);mode('epb-balance');
-    const help=puzzleHelp(w);const stop=tick(dt=>{if(help.frozen()){streetCue.g=0;lowerCue.g=0;return;}
-      const change=(held.L?1:0)-(held.R?1:0);
-      street=clamp(street+dt*.10*change,0,1);
-      // Sending ALL water below must actually seat the upper valve. Snap
-      // the last tiny reserve shut only when turning toward the lower pipe;
-      // the player can still reopen the street valve by choosing left.
+    const help=puzzleHelp(w),began=PB.now();
+    const stop=tick(dt=>{
+      if(help.frozen()){streetCue.g=0;lowerCue.g=0;return;}
+      const change=turn(),before=street;
+      // Opening the full diversion gate moves more water than trimming
+      // two valves. It must genuinely buy time, even with the bypass open.
+      street=clamp(street+dt*(preserve?.106:.218)*change,0,1);
       if(!preserve&&change<0&&street<.045)street=0;
-      lower=1-street;
-      const good=preserve?street>=.35&&street<=.57:street===0;
-      charged=good?Math.min(1,charged+dt/(preserve?(w.bypass?8.2:10):6)):Math.max(0,charged-dt*.017);
-      streetCue.g=street*.85; lowerCue.g=lower*.85;
+      const lower=1-street;
+      const good=preserve?street>=.39&&street<=.563:street===0;
+      // Let the water continue to lift the shutter once seated. The two
+      // pipes and the street above are a live consequence of turning back.
+      if(good){
+        charged=Math.min(1,charged+dt/(preserve?(w.bypass?7.38:9.72):3.29));
+      }else charged=Math.max(0,charged-dt*.017);
+      streetCue.g=street*.94;lowerCue.g=lower*.94;
+      streetLife.occ=.86-.63*street;streetLife.g=.031+.143*street;
       if(good&&!engaged){
-        fx('ep_valve_clunk',{fix:true,mode:'poi',x:preserve?0:-1.8,z:-1.3,g:.42,wet:.12,rate:1.16});
+        fx('valve_seat',{fix:true,mode:'poi',x:preserve?0:-1.8,z:-.95,g:.79,wet:.12});
+        releaseLatch(change>0?'L':'R');
         engaged=true;
       }else if(!good)engaged=false;
-      // The distant sluice physically begins to yield halfway through the
-      // charging period. A single quiet progress movement, not an extra line.
-      if(charged>=.5&&!midLatch){midLatch=true;fx('ep_shutter',{fix:true,x:0,z:-3,y:-1,g:.30,ref:3,wet:.32,rate:.76});}
+      if(charged>=.5&&!midLatch){
+        midLatch=true;
+        fx('ep_shutter',{fix:true,x:0,z:-3,y:-1,g:.35,ref:3,wet:.24,rate:.86,mode:'poi'});
+      }
       w.street=street;w.lower=lower;w.charge=charged;
-      w.expected=preserve?(street>.51?'R':street<.41?'L':''):(street>0?'R':'');
-      warning=Math.max(0,warning-dt);
-      if(warning===0&&!good){
-        streetCue.g=0;lowerCue.g=0;help.prompt(line('w',!preserve?15:street>.57?17:18));warning=6.5;
+      w.expected=preserve?(street>.51?'R':street<.43?'L':''):(street>0?'R':'');
+      const goal=preserve?.5:0;
+      const improving=Math.abs(street-goal)<Math.abs(before-goal);
+      idle=good||improving?0:idle+dt;
+      if(idle>=6.5){
+        streetCue.g=0;lowerCue.g=0;
+        help.prompt(line('w',!preserve?15:street>.563?17:18));idle=0;
       }
     });
-    try{await until(()=>charged>=1);}finally{stop();help.close();streetCue.stop();lowerCue.stop();mode('none');}
-    me_('ep_hatch',.85);
+    try{await until(()=>charged>=1);}
+    finally{stop();help.close();streetCue.stop();lowerCue.stop();mode('none');}
+    w.balanceDuration=PB.now()-began;me_('ep_hatch',.82);
   }
   async function counterweight(w){
-    // sustained tension shifts a heavy gate; chain rattle indicates the slipping
-    // region. Letting go resets tension without discarding achieved ratchet teeth.
     let tension=0,notches=0,ready=true,slipWarned=false;
-    const chain=cue('ns4_chain_tension',.4,-1,{fix:true,g:0,ref:3,wet:.34,priority:'critical',invariant:true});
+    const chain=cue('ns4_chain_tension',.4,-1,{fix:true,g:0,ref:3,wet:.27,priority:'critical',invariant:true});
     w.task='counterweight';w.notches=0;S.aid=line('w',23);mode('epb-latch');
-    const help=puzzleHelp(w);const stop=tick(dt=>{if(help.frozen()){chain.g=0;return;}
+    const help=puzzleHelp(w);const stop=tick(dt=>{
+      if(help.frozen()){chain.g=0;return;}
       if(held.A){
-        tension=clamp(tension+dt*.40,0,1);
-        // Silence begins at the *actual catch*, not before it. The former
-        // quiet-at-.56 cue told a careful listener to let go too early.
-        if(ready&&tension>=.62){ready=false;notches++;fx('ep_valve_clunk',{fix:true,mode:'poi',x:.4,z:-1,g:.74,wet:.09});}
-        chain.g=ready?.64:tension>=.84?.82:0;
-        if(tension>=.96&&!slipWarned){slipWarned=true;w.errors++;chain.g=0;help.prompt(line('w',24));}
+        tension=clamp(tension+dt*.4,0,1);
+        if(ready&&tension>=.62){
+          ready=false;notches++;
+          fx('works_tooth'+(notches-1),{fix:true,mode:'poi',x:.4,z:-1,g:.85,wet:.11});
+        }
+        chain.g=ready?.67:tension>=.85?.82:0;
+        if(tension>=.96&&!slipWarned){
+          slipWarned=true;w.errors++;chain.g=0;help.prompt(line('w',24));
+        }
       }else{
-        tension=Math.max(0,tension-dt*.7);chain.g=0;
+        tension=Math.max(0,tension-dt*.76);chain.g=0;
         if(tension<.15&&!ready){
           ready=true;slipWarned=false;
-          // Different small return detent means another pull is possible.
-          fx('clunk',{fix:true,mode:'poi',x:.4,z:-1,g:.24,wet:.065,rate:1.24});
+          fx('pawl_return',{fix:true,mode:'poi',x:.4,z:-1,g:.56,wet:.067});
         }
       }
-      w.tension=tension;w.notches=notches;w.chainReady=ready;w.expected=ready&&tension<.63?'A':'';
+      w.tension=tension;w.notches=notches;w.chainReady=ready;
+      w.expected=ready&&notches<3?'A':'';
     });
-    try{await until(()=>notches>=3);}finally{stop();help.close();chain.stop();mode('none');}
-    me_('ep_hatch',.85);
+    // The last release matters too. Don't drop the shutter while the
+    // player still has their fingers under the load.
+    try{await until(()=>notches===3&&ready);}
+    finally{stop();help.close();chain.stop();mode('none');}
+    await wait(.21);me_('ep_hatch',.78);
   }
   async function works(){
     const map=compactMap([
@@ -447,7 +555,7 @@ PB.epicParts.push(api => {
       factory.fade(.47,.7);await wait(.67);
       await beat(store.get('epic.registerRubbing',false)?'nb_w01':'nb_w02',.47);
       await beat(line('w',4),.03);
-      await walkTo(w,map,at(-26,-14,'Intake pump'),'ep_valve_clunk',line('w',4),{gain:.92,speed:2.8,approachSpeed:true,stepGain:.58,enterSound:null,confirmUse:true,stopDist:1.85});
+      await walkTo(w,map,at(-26,-14,'Intake pump'),'intake_locator',line('w',4),{gain:.92,speed:2.8,approachSpeed:true,stepGain:.58,enterSound:null,confirmUse:true,stopDist:1.85});
       if(servicePump){servicePump.stop(.24);servicePump=null;}
       fx('ep_platform_creak',{fix:true,x:-.7,z:-.55,y:-1.2,g:.42,wet:.16});await wait(.32);
       await beat('nb_w03',.05);pump.fade(.10,.23);factory.fade(.05,.28);flood.fade(.08,.25);
@@ -456,27 +564,48 @@ PB.epicParts.push(api => {
       await wait(.30);fx('ep_hatch',{...pos(-25,-37,{y:-4,g:.82,ref:12,wet:.65})});
       pump.fade(.39,.7);factory.fade(.29,.75);flood.fade(.36,.8);await wait(.38);
       await beat(line('w',11),.03);
-      await walkTo(w,map,at(6,-22,'Distribution bridge'),'ep_valve_clunk',line('w',11),{gain:1.1,speed:2.8,stepGain:.56,enterSound:null,confirmUse:true,stopDist:1.85});
+      await walkTo(w,map,at(6,-22,'Distribution bridge'),'bridge_locator',line('w',11),{gain:1.1,speed:2.8,stepGain:.56,enterSound:null,confirmUse:true,stopDist:1.85});
       streetLife=worldCue('lw_market',2,-19,{mode:'world',y:5,g:.28,ref:6,wet:.44,occ:.28});
       streetFlow=worldCue('ns5_water_steady',2,-21,{mode:'world',y:3,g:.31,ref:4,rate:1.05,wet:.24,invariant:true});
       lowerFlow=worldCue('ns5_water_steady',10,-23,{mode:'world',y:-4,g:.12,ref:4,rate:.81,wet:.42,invariant:true});
-      await wait(.4);await record('nb_w04',pos(7,-22,{y:2,wet:.24,ref:4}),.62);
+      // A bucket lands on the supply pipe before anyone tells us whose
+      // water this is. Keep its position when either valve is changed.
+      const upstairs=pos(2,-21,{y:3.1,mode:'poi',ref:6.3,wet:.095,occ:.20});
+      await wait(.33);fx('pail_wait',{...upstairs,g:1.18});await wait(1.58);
+      await record('nb_w04',pos(7,-22,{y:2,wet:.24,ref:4}),.41);
       await beat('nb_w05',.44);w.task='water-choice';S.aid='nb_w05';
       const preserve=(await choose('Keep both branches supplied','Send all water below'))==='L';
       store.set('epic.waterAllocation',preserve?'shared':'lower');w.evidence.push(preserve?'street supply preserved':'street supply diverted');
-      await beat('nb_w06',preserve?.05:.09);
+      // On diversion, identify the pipes but omit the balancing advice.
+      await beat(preserve?'nb_w06':'nb_w_branches',preserve?.05:.09);
       // Establish left/right first, then the chosen exception. Never end
       // the instructions by telling a diverted-water player to balance.
       if(!preserve)await beat(line('w',15),.05);
       flood.fade(.06,.22);pump.fade(.09,.22);factory.fade(.05,.22);streetLife.fade(.035,.22);streetFlow.fade(.018,.22);lowerFlow.fade(.018,.22);
-      await balance(w,preserve);w.waterSet=preserve?'shared':'lower';
+      await balance(w,preserve,streetLife);w.waterSet=preserve?'shared':'lower';
       // The upper pipe is a physical acoustic path to lives above, not
       // merely a volume meter. Closing it seals the water source and makes
       // *the same* far-off people sound occluded, without implying they died.
       streetFlow.fade(preserve?.38:0,.5);lowerFlow.fade(preserve?.34:.58,.45);
       streetLife.occ=preserve?.28:.76;streetLife.fade(preserve?.22:.095,.55);
-      flood.fade(.38,.6);factory.fade(.24,.7);pump.fade(.26,.66);await wait(.56);
-      await beat(preserve?'nb_w07':'nb_w08',.66);await beat(line('w',21),.03);
+      w.task='upstairs';w.expected='';S.aid=null;
+      await wait(.68);
+      const reply=fx(preserve?'pail_fill':'pail_empty',{...upstairs,g:preserve?1.21:1.31});
+      const started=PB.now();
+      w.listenedUpstairs=await listenHere('Listen upstairs',2.52,{detail:true});
+      await wait(Math.max(.045,started+reply.dur-PB.now()));
+      if(w.listenedUpstairs){
+        // Taking time here reveals whether the pail was heavy or light
+        // when the person above picked it up. It never alters the choice.
+        const leaving=fx(preserve?'pail_lift':'pail_rattle',{...upstairs,g:1.12});
+        const move=tick(()=>{
+          const u=clamp((PB.now()-leaving.startedAt)/leaving.dur,0,1);
+          leaving.x=upstairs.x-u*(preserve?1.03:1.98);leaving.z=upstairs.z+u*.92;
+        });
+        try{await wait(leaving.dur+.08);}finally{move();}
+      }
+      flood.fade(.38,.6);factory.fade(.24,.7);pump.fade(.26,.66);await wait(.12);
+      await beat(preserve?'nb_w07':'nb_w08',.42);await beat(line('w',21),.03);
       await walkTo(w,map,at(40,-41,'Drain catwalk'),'ep_water_rise',line('w',21),{gain:.98,speed:2.8,stepGain:.62,enterSound:null,confirmUse:true,stopDist:1.85});
       fx('ep_platform_creak',{fix:true,x:.2,z:-.34,y:-1.1,g:.53,wet:.15});await wait(.33);
       await beat(line('w',23),.04);
@@ -488,7 +617,7 @@ PB.epicParts.push(api => {
       fx('ep_water_rise',{fix:true,x:1.5,z:-2.6,y:-2.7,g:.79,ref:6,wet:.70});
       flood.fade(.025,.9);pump.fade(.02,.8);factory.fade(.025,.8);if(lowerFlow)lowerFlow.fade(.04,.8);
       PB.setRoom(3.6,.73,2500,.063);await wait(.8);
-      fx('ep_bell_air',{fix:true,x:-1.3,z:-4.1,y:-3.8,g:.47,ref:5,wet:.77,rate:.93});await wait(1.1);
+      fx('ep_bell_air',{fix:true,x:-1.3,z:-4.1,y:-3.8,g:.72,ref:5,wet:.51,rate:.84,mode:'poi'});await wait(1.62);
       await record('nb_w09',pos(41,-40,{y:1.5,wet:.41,g:1.05,ref:3}),.65);await beat('nb_w10',.72);
       await beat(line('w',28),.03);
       await walkTo(w,map,at(23,-20,'Lower walkway'),'ep_hatch',line('w',28),{gain:.8,speed:2.8,stepGain:.43,enterSound:null,confirmExit:true,stopDist:1.8});
@@ -496,60 +625,134 @@ PB.epicParts.push(api => {
     }finally{side.close();S.replayAction=null;S.surveyLandmarks=null;[pump,factory,flood,streetLife,streetFlow,lowerFlow,servicePump].filter(Boolean).forEach(s=>s.stop(.3));PB.map=null;PB.zoomOn=false;}
   }
 
-  async function echoPuzzle(w) {
-    // The same bell recording twice, with acoustic wall occlusion and distinctly
-    // different reflection tails (not two unrelated sounds).
+  // The learner's request is the only way to get a reply from the far
+  // side. No time window, and a held button can only make one knock.
+  async function practiceDoor(w){
+    const desk=pos(18,16,{wet:.10,ref:3,radio:true});
+    await record('nb_c_tap',desk,.08);
+    w.task='knock';w.knocks=0;S.aid='nb_c_tap';
+    mode('epb-knock');
+    let reminder;
+    S.replayAction=()=>{reminder=bark('nb_c_tap',{...desk,priority:'critical'});};
+    try{
+      while(w.knocks<2){
+        await until(()=>take('I'));
+        fx('chapel_tap'+w.knocks,{fix:true,x:.18,z:-.54,mode:'poi',g:.71,wet:.16});
+        w.knocks++;w.knocksAt=PB.now();
+        if(w.knocks===1)await wait(.152);
+      }
+    }finally{reminder?.stop(.07);mode('none');S.replayAction=null;}
+    await wait(.36);
+    await record('nb_c_response',desk,.08);
+    fx('chapel_key',{fix:true,x:-.22,z:1.5,g:.79,ref:3,mode:'poi',wet:.23,occ:.16});
+    await wait(1.41);
+    await beat('nb_cx2',.45);
+    // Only after hearing the rule and asking to leave do we hear the cost.
+    await record('nb_c_rules',desk,.52);
+    w.lessonClue=true;store.set('epic.chapelLessonClue',true);
+  }
+
+  async function echoPuzzle(w){
+    // The same source on both sides. A timber screen filters the direct
+    // path and swallows its reflection. A wrong comparison keeps its order.
     for(let i=0;i<2;i++){
-      const clear=i%2===0?(Math.random()<.5?'L':'R'):(w.expected==='L'?'R':'L');
+      const clear=Math.random()<.5?'L':'R';
       w.task='echo';w.round=i+1;w.expected=clear;S.aid='nb_c05';
-      while(true){
+      let slow=false;
+      for(;;){
         mode('none');
         for(const side of ['L','R']){
           const open=side===clear;
-          const b=play('ep_bell_air',{fix:true,x:side==='L'?-2:2,z:-2,mode:'poi',ref:3,g:open?.9:.62,occ:open?0:.85,wet:open?.75:.09,invariant:true});
-          await wait(1.53);b.stop(.09);await wait(.62);
+          const b=play('ep_bell_air',{fix:true,x:side==='L'?-2:2,z:-2,mode:'poi',ref:3,g:open?.81:.705,occ:open?0:.79,wet:open?.79:.09,earlyReflections:open?.85:.14,invariant:true});
+          await wait(slow?2.1:1.52);b.stop(.19);await wait(slow?.62:.45);
         }
-        mode('epb-echo');let replay=false;S.replayAction=()=>{replay=true;};let p=await until(()=>take('LRZ')||(replay&&{k:'Z'}));S.replayAction=null;mode('none');
+        mode('epb-echo');let replay=false,p;S.replayAction=()=>{replay=true;};
+        try{p=await until(()=>take('LRZ')||(replay&&{k:'Z'}));}
+        finally{S.replayAction=null;mode('none');}
+        slow=true;
         if(p.k==='Z'){w.replays=(w.replays||0)+1;continue;}
-        if(p.k===clear){fx('ep_bell_air',{fix:true,x:clear==='L'?-1.7:1.7,z:-1.8,g:.36,wet:.31,rate:.95});await wait(.55);break;}
+        if(p.k===clear){
+          // Leave silence after the physical confirmation. A third
+          // pitched strike here is easily mistaken for the next pair.
+          fx('chapel_slide0',{fix:true,x:clear==='L'?-1.7:1.7,z:-1.8,g:.72,ref:3,mode:'poi',wet:.21});
+          await wait(.97);break;
+        }
         w.errors++;await speak('c',9);
       }
     }
   }
   async function bearing(w){
-    // The target exists in room coordinates, moves to a new recessed alcove
-    // after being found, and is muted/muffled outside the open acoustic path.
-    // Player has to rotate the listener, not select an abstract number.
-    const headings=[-1.05,2.95];
-    let wrong=0;
+    // Use two actual recesses in the test booth. The player arrives at the
+    // bench from different directions. Anchor the first target to that
+    // approach so falling straight onto the correct answer is impossible.
+    const m=PB.me,sign=Math.random()<.5?-1:1;
+    const headings=[m.h+sign*1.13,m.h-sign*1.26];
     for(let i=0;i<headings.length;i++){
-      const h=headings[i],m=PB.me,target={x:m.x+Math.sin(h)*5,z:m.z-Math.cos(h)*5};
-      // This is a close fixed test array within the lesson booth, above screens.
-      let voice,againAt=0,hintUntil=-1;
+      const h=headings[i],target={x:m.x+Math.sin(h)*5,z:m.z-Math.cos(h)*5};
+      const origin={...target,mode:'poi',ref:4,skipMap:true,invariant:true};
+      let voice,hint,next=PB.now(),follow=false,misses=0;
       const markLimit=.33*soft()*(w.lessonClue?1.20:1);
-      const shade=a=>.68*clamp((Math.abs(a)-markLimit)/1.35,0,1);
-      const emit=t=>{voice=play('v_nb_c04',{x:target.x,z:target.z,mode:'poi',g:2.1,ref:4,wet:.42,occ:shade(rel(target.x,target.z).a),skipMap:true,invariant:true});againAt=t+(voice.dur||2)+.55;};
-      const explain=id=>{
-        voice?.stop(.08);clearInput();PB.zoomOn=false;
-        const info=bark(id,{priority:'critical'});hintUntil=PB.now()+(info?.dur||0)+.20;againAt=hintUntil+.2;w.repeating=true;
+      const shade=a=>.69*clamp((Math.abs(a)-markLimit*.71)/1.39,0,1);
+      const spin=play('cylinder_spin',{...origin,g:.29,wet:.22,priority:'critical',loop:true});
+      const emit=t=>{
+        // The original take has a full breath after "Here". Let the next
+        // phrase start only if the learner is still searching for it.
+        const id=follow?'nb_c_follow':'nb_c_here';
+        voice=play('v_'+id,{...origin,g:2.04,wet:.45,radio:true,occ:shade(w.angle)});
+        caption(id);next=t+voice.dur+(follow?.73:.602);follow=!follow;
       };
-      emit(PB.now?PB.now():0);
-      w.task='bearing';w.round=i+1; w.target=target;S.aid=line('c',17);
-      w.angle=rel(target.x,target.z).a;w.expected=Math.abs(w.angle)<.20?'A':w.angle<0?'L':'R';mode('epb-bearing');
+      const explain=id=>{
+        if(w.repeating)return;
+        voice?.stop(.062);clearInput();PB.zoomOn=false;spin.fade(.082);
+        hint=bark(id,{priority:'critical'});next=PB.now()+(hint?.dur||0)+.21;
+        follow=false;w.repeating=true;
+      };
+      w.task='bearing';w.round=i+1;w.target=target;w.repeating=false;S.aid=line('c',17);
+      function orient(){
+        const a=rel(target.x,target.z).a;w.angle=a;
+        w.expected=Math.abs(a)<.20?'A':a<0?'L':'R';
+        if(voice&&!voice.dead)voice.occ=shade(a);
+        // A stylus catches the light opening in the screen. It can be
+        // located between phrases, even with the ambience slider at zero.
+        spin.occ=shade(a);
+        if(!w.repeating)spin.g=.3+.37*Math.exp(-Math.pow(a/markLimit,2));
+      }
+      orient();mode('epb-bearing');emit(PB.now());
       S.replayAction=()=>explain(line('c',17));
       const stop=tick((dt,t)=>{
-        if(hintUntil>=0){if(t<hintUntil)return;hintUntil=-1;w.repeating=false;clearInput();}
-        if(t>=againAt)emit(t);
-        PB.me.h+=((held.R?1:0)-(held.L?1:0))*dt*(held.Z?.8:1.32);
-        PB.zoomOn=!!held.Z;
-        const a=rel(target.x,target.z).a;w.angle=a;if(voice&&!voice.dead)voice.occ=shade(a);
-        w.expected=Math.abs(a)<.20?'A':a<0?'L':'R';
+        if(w.repeating){
+          if(t<next)return;
+          w.repeating=false;clearInput();
+        }
+        const prev=w.angle;
+        PB.me.h+=((held.R?1:0)-(held.L?1:0))*dt*(held.Z?.72:misses>=2?.89:1.32);
+        PB.zoomOn=!!held.Z;orient();
+        if(Math.abs(w.angle)<.12&&Math.abs(prev)>=.12){
+          releaseLatch('L');releaseLatch('R');
+        }
+        if(t>=next)emit(t);
+        else if(voice?.dead)caption('');
       });
+      let success=false;
       try{
-        for(;;){const p=await until(()=>{const press=take('A');return hintUntil<0&&press;});if(Math.abs(rel(target.x,target.z).a)<markLimit)break;
-          w.errors++;wrong++;me_('no',.3);explain(line('c',18));}
-      }finally{S.replayAction=null;stop();voice?.stop(.15);w.repeating=false;PB.zoomOn=false;mode('none');}
-      me_('good',.19);fx('chime1',{x:target.x,z:target.z,g:.27,ref:4,mode:'poi',wet:.22,skipMap:true});await wait(.68);
+        for(;;){
+          await until(()=>{const press=take('A');return !w.repeating&&press;});
+          if(Math.abs(rel(target.x,target.z).a)<markLimit){
+            success=true;break;
+          }
+          misses++;w.errors++;explain(line('c',18));
+        }
+      }finally{
+        S.replayAction=null;stop();w.repeating=false;PB.zoomOn=false;mode('none');
+        spin.stop(.13);hint?.stop(.08);
+        if(!success){voice?.stop(.08);caption('');}
+      }
+      // A mark makes immediate contact. The drive runs out to the end of
+      // the phrase before the shutter returns, even for a very fast turn.
+      fx('cylinder_trip',{...origin,g:.8,wet:.13});
+      const remainder=voice.startedAt+voice.dur-PB.now();
+      await wait(Math.max(.32,remainder+.065));caption('');
+      fx('chapel_slide1',{...origin,g:.92,wet:.26});await wait(.85);
     }
   }
   async function chapel(){
@@ -598,13 +801,7 @@ PB.epicParts.push(api => {
     const side=discovery(w,map,{
       id:'chapel-practice',title:'A door from the outside',journal:'nb_cx1',sound:'ep_clockwork',heardAs:'Faint clockwork tick',
       goal:at(18,15,'Practice room'),gain:.43,rate:.7,go:async()=>{
-        await record('nb_cx1',pos(18,16,{wet:.10}),.78);await beat('nb_cx2',.65);
-        // The lesson's locked-door rule is physical: two little taps, then
-        // a latch from the outer side, rather than exposition from Finn.
-        fx('bump',{fix:true,x:.2,z:-.65,g:.27,wet:.08,rate:1.18});await wait(.29);
-        fx('bump',{fix:true,x:.2,z:-.65,g:.27,wet:.08,rate:1.18});await wait(.42);
-        fx('clunk',{fix:true,x:-.2,z:1.2,g:.38,wet:.14});await wait(.3);
-        w.lessonClue=true;store.set('epic.chapelLessonClue',true);
+        await practiceDoor(w);
         // The lesson described a release from OUTSIDE: operating it opens
         // a low side arcade linking the lesson room, bench and carved screen.
         // However, the earlier water allocation is now a material fact.
@@ -629,47 +826,63 @@ PB.epicParts.push(api => {
       // if the street supply was diverted, the lower pipe remains louder.
       chapelAir.fade(.045,.5);bell.fade(.065,.6);
       fx('doorc',{fix:true,x:0,z:1.2,g:.35,wet:.10});waterBehind.fade(diverted?.025:.005,1.05);
-      await wait(.92);await beat('nb_c01',.7);await beat(line('c',4),.03);
-      await walkTo(w,map,at(-29,-7,'First opening'),'lw_drip',line('c',4),{gain:1.02,speed:2.72,stepGain:.34,enterSound:null,confirmUse:true,stopDist:1.85});
+      await wait(.92);await beat('nb_c01',.7);await beat('nb_c_drip',.05);
+      await walkTo(w,map,at(-29,-7,'First opening'),'chapel_drops',line('c',4),{gain:1.09,speed:2.72,stepGain:.34,enterSound:null,confirmUse:true,stopDist:1.85});
       await wait(.42);await record('nb_c02',pos(-29,-5,{wet:.23,g:1.1,ref:3}),.74);
       // The previous lock's user-provided three-chime sequence is heard as
       // a mechanical lesson recording. Identical supplied cue order, not
       // an added musical score; make recognition happen before dialogue.
-      let prior=null;for (const i of [0,1,2,1,0]) {
-        prior?.stop(.08);const x=[-1.3,0,1.3][i],z=[-.55,-1.45,-.55][i];
-        prior=play('chime'+i,{fix:true,x,z,g:.44,ref:3,mode:'poi',wet:.18,invariant:true});await wait(.52);
+      for (const i of [0,1,2,1,0]) {
+        const x=[-1.3,0,1.3][i],z=[-.55,-1.45,-.55][i];
+        fx('key_touch'+i,{fix:true,x,z,g:.35,ref:3,mode:'poi',wet:.12,invariant:true});
+        const prior=play('chime'+i,{fix:true,x,z,g:.44,ref:3,mode:'poi',wet:.137,invariant:true});
+        await wait(.371);prior.stop(.084);await wait(.149);
       }
-      prior?.stop(.12);
-      w.recognizedTune=true;await wait(.58);await beat('nb_c03',.52);await beat('nb_c05',.05);
+      w.recognizedTune=true;await wait(.58);await beat('nb_c03',.52);await beat('nb_c_clear',.05);
       quietChapel();await echoPuzzle(w);
       chapelAir.fade(.048,.45);bell.fade(.065,.45);await beat(line('c',11),.03);
       await walkTo(w,map,at(-8,-24,'Ringing steps'),'chain',line('c',11),{gain:.86,speed:2.72,stepGain:.36,enterSound:null,confirmUse:true,stopDist:1.85});
       // A pause on the bench is a human memory, not another instructional block.
-      fx('ep_platform_creak',{fix:true,x:.55,z:-.5,g:.22,wet:.07,rate:.84});await wait(.34);
-      await beat(line('c',12),.70);await beat(line('c',14),.98);await api.strides(4,{surface:'wood',wet:.34});await wait(.3);
-      await record(line('c',16),pos(-8,-25,{wet:.16,ref:4}),.32);await beat(line('c',17),.06);
-      quietChapel();await bearing(w);
-      await beat(line('c',19),.4);w.task='archive-choice';S.aid=line('c',19);
-      const listen=(await choose('Listen to private cylinder','Leave private record alone'))==='L';
+      fx('chapel_seat',{fix:true,x:.55,z:-.5,g:.51,wet:.11});await wait(.48);
+      await beat(line('c',12),.49);
+      if(store.get('epic.listening.bench',false)){
+        // A habit borrowed from the woman in the queue. The answering
+        // taps are under our own hand here, at her uneven intervals.
+        const hand={fix:true,x:.44,z:-.43,y:-.48,g:.57,mode:'poi',wet:.095};
+        const outside={fix:true,x:3.8,z:-8.5,y:5.34,g:.37,ref:7.8,wet:.41,mode:'poi',occ:.33};
+        fx('ep_bell_air',outside);await wait(.298);fx('queue_count0',hand);
+        await wait(.933);fx('ep_bell_air',{...outside,g:.328});
+        await wait(.634);fx('queue_count1',hand);await wait(.46);
+      }
+      await beat(line('c',14),.75);
+      fx('cylinder_set',{fix:true,x:-.45,z:-.73,g:.48,wet:.13});await wait(.94);
+      await record('nb_c_instruction',pos(-8,-25,{wet:.16,ref:4,radio:true}),.25);
+      await beat('nb_c_mark',.09);quietChapel();await bearing(w);
+      w.task='archive-choice';S.aid=line('c',19);
+      await say(line('c',19),null,{skip:false,answer:{after:3.79,labels:['Hear private cylinder','Leave it alone']}});
+      const listen=(await chosen()).k==='L';mode('none');caption('');S.aid=null;
       store.set('epic.chapelPrivate',listen);w.evidence.push(listen?'private lesson heard':'private lesson left unheard');
       if(listen){
-        fx('ep_clockwork',{fix:true,x:.3,z:-.62,g:.24,wet:.04,rate:1.12});await wait(.3);
-        await beat(line('c',22),.78,{fix:true,x:.3,z:-.8,wet:.09});
+        const near={fix:true,x:.32,z:-.73,mode:'poi',wet:.08};
+        fx('cylinder_set',{...near,g:.56});await wait(1.054);
+        const spin=play('cylinder_spin',{...near,g:.46,loop:true,priority:'critical'});
+        try{await beat(line('c',22),.28,{...near,radio:true});}finally{spin.stop(.12);}
+        fx('cylinder_trip',{...near,g:.46});await wait(.64);
         await beat('nb_c06',.95);
       }else await beat(line('c',21),.57);
       // The cylinder is covered whether heard or respected. One small
       // physical movement instead of a generic completion chime. The scene
       // remains hushed until the player takes the onward path.
       fx('ns3_screen_latch',{fix:true,x:.28,z:-.54,g:.19,wet:.035,rate:1.16});
-      w.exitGuideActive=true;quietChapel();await beat(line('c',25),.04);
+      w.exitGuideActive=true;quietChapel();await beat('nb_c_screen',.04);
       await walkTo(w,map,at(31,-36,'Carved screen opening'),'ep_bell_air',line('c',25),{gain:1.1,speed:2.8,stepGain:.37,enterSound:null,confirmExit:true,stopDist:1.8});
       await beat('nb_c07',.53);await beat(line('c',27),.8);
       fx('ep_hatch',{fix:true,x:.1,z:-1.1,g:.47,wet:.12});w.task='complete';
     }finally{side.close();S.replayAction=null;S.surveyLandmarks=null;chapelAir.stop();bell.stop();waterBehind.stop();if(thresholdWater)thresholdWater.stop(.25);PB.map=null;PB.zoomOn=false;}
   }
   return {chapters:[
-    {id:'epb-register',after:4,name:'Register of the Lost',need:()=>need('r','ns3_correction_stamp','ns3_shutter_slide','lw_vault','ep_clockwork','ep_archive_paper','ep_bell_air','bell0','ep_alarm_distant','ep_shutter','ep_hatch','cloth'),go:archive},
-    {id:'epb-works',after:5,name:'The Drowned Works',need:()=>need('w','ep_shutter','ns_pump_cavitation','ns4_pressure_high','ns4_chain_tension','ns5_water_steady','ep_waterpump','ep_valve_clunk','ep_flood_amb','ep_water_rise','ep_hatch','whistle','ep_factory','ep_platform_creak','ep_bell_air','lw_market'),go:works},
-    {id:'epb-chapel',after:6,name:'The Listening Chapel',need:()=>need('c','ep_shutter','ns3_screen_latch','lw_church','lw_drip','ep_bell_air','ep_clockwork','ep_hatch','ep_flood_amb','ep_platform_creak','chime0','chime1','chime2'),go:chapel}
+    {id:'epb-register',after:4,name:'Register of the Lost',need:()=>need('r','v_nr_drawer_throat','clerk_bell0','clerk_bell1','desk_catch','graphite','ns3_correction_stamp','ns3_shutter_slide','lw_vault','ep_clockwork','ep_archive_paper','ep_bell_air','ep_alarm_distant','ep_shutter','ep_hatch','cloth'),go:archive},
+    {id:'epb-works',after:5,name:'The Drowned Works',need:()=>need('w','pail_wait','pail_empty','pail_fill','pail_lift','pail_rattle','intake_low0','intake_locator','bridge_locator','valve_grip0','valve_grip1','valve_seat','works_tooth0','works_tooth1','works_tooth2','pawl_return','ep_shutter','ns_pump_cavitation','ns4_pressure_high','ns4_chain_tension','ns5_water_steady','ep_waterpump','ep_valve_clunk','ep_flood_amb','ep_water_rise','ep_hatch','whistle','ep_factory','ep_platform_creak','ep_bell_air','lw_market'),go:works},
+    {id:'epb-chapel',after:6,name:'The Listening Chapel',need:()=>need('c','queue_count0','queue_count1','ns3_screen_latch','lw_church','chapel_drops','chapel_tap0','chapel_tap1','chapel_key','chapel_seat','chapel_slide0','chapel_slide1','cylinder_set','cylinder_spin','cylinder_trip','key_touch0','key_touch1','key_touch2','ep_bell_air','ep_clockwork','ep_hatch','ep_flood_amb','chime0','chime1','chime2'),go:chapel}
   ]};
 });

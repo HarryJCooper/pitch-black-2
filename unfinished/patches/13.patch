@@ -1,0 +1,28 @@
+--- a/tests/reconnect-samples.cjs
++++ b/tests/reconnect-samples.cjs
+@@ -37,2 +37,5 @@
+             process([input]){
++              // A device may suspend an idle graph between blocks. Keep
++              // the sample coordinates on the device clock across a gap.
++              if(this.n&&this.start+this.n!==currentFrame)this.flush();
+               if(!this.n)this.start=currentFrame;
+@@ -73,4 +76,3 @@
+       const windows=[];
+-      // Focus on the most energetic quarter of a second near each of
+-      // three independent points in the remaining line.
++      // Compare the strongest 140 ms in each third of the remaining line.
+       const length=Math.floor((clip.duration-elapsed)*rate),span=Math.floor(length/3);
+@@ -100,5 +102,11 @@
+         }
+-        windows.push({ms:Math.round(lag*1000/rate),match:Math.round(score*1000)/1000});
++        windows.push({fromMs:Math.round(chosen*1000/rate),ms:Math.round(lag*1000/rate),match:Math.round(score*1000)/1000});
++      }
++      const discontinuities=[];
++      for(let i=1;i<printed.length;i++){
++        const expected=printed[i-1].start+printed[i-1].samples.length;
++        if(printed[i].samples.length&&printed[i].start!==expected)discontinuities.push([expected-at,printed[i].start-expected]);
+       }
+-      return {rate,profile:PBHRTF.selected,elapsed,endEventMs:Math.round(observedEnd*1000),windows};
++      return {rate,profile:PBHRTF.selected,elapsed,endEventMs:Math.round(observedEnd*1000),
++        captureLead:at-printed[0].start,discontinuities,windows};
+     });

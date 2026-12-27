@@ -11,12 +11,22 @@ const PB3D=(()=>{
   async function table(rate,{profile=0,ear=1}){const f=await get(),m=maker||=(async()=>{const x=(await WebAssembly.instantiate(f[0],{})).instance.exports;x._initialize?.();return x})(),x=await m,N=37*72,p=f[1+profile];
     new Float32Array(x.memory.buffer,x.packitd.value,N).set(new Float32Array(p,4,N));new Int16Array(x.memory.buffer,x.pack.value,N*128).set(new Int16Array(p,4+N*4,N*128));x.build(rate,ear,new Float32Array(p,0,1)[0]);return new Float32Array(x.memory.buffer,x.table.value,x.tablesize()).slice()}
   const say=(ctx,m)=>{const s=at.get(ctx);if(!s)return;Object.assign(s.set,m);if(s.up)s.host.port.postMessage(m)};
-  function load(ctx,fitting={}){
+  // AudioWorkletNodes emit silence for the rest of their life after a
+  // processor error. Report a live failure once, scoped to this context.
+  function fail(ctx,st){
+    if(!st.up||at.get(ctx)!==st||ctx.state==='closed')return;
+    st.up=false;at.delete(ctx);
+    for(const {v} of st.dest)try{v.disconnect();}catch{}
+    try{st.host.disconnect();}catch{}
+    st.failed?.(ctx);
+  }
+  function load(ctx,fitting={},failed){
     if(at.has(ctx))return at.get(ctx).ready;if(!ctx.audioWorklet)return Promise.reject(new Error('This browser has no AudioWorklet'));const st={set:{},dest:[],fit:{profile:0,ear:1,head:1,...fitting}};
     st.ready=(async()=>{const [f,t]=await Promise.all([get(),table(ctx.sampleRate,st.fit),addModule(ctx)]);
       const n=st.host=new AudioWorkletNode(ctx,'pb3d-host',{numberOfInputs:0,numberOfOutputs:4,outputChannelCount:[2,2,2,2],processorOptions:{wasm:f[0]}});
-      await new Promise((ok,no)=>{const k=setTimeout(()=>no(new Error('The 3D sound took too long to start')),8000);n.port.onmessage=()=>{clearTimeout(k);ok()};n.onprocessorerror=()=>no(new Error('The 3D sound could not start'));n.port.postMessage({table:t,head:st.fit.head,ping:1},[t.buffer])});
-      const mute=ctx.createGain();mute.gain.value=0;n.connect(mute);mute.connect(ctx.destination);st.up=true;n.port.postMessage(st.set)})();
+      await new Promise((ok,no)=>{const k=setTimeout(()=>no(new Error('The 3D sound took too long to start')),8000);n.port.onmessage=()=>{clearTimeout(k);ok()};n.addEventListener('processorerror',()=>{clearTimeout(k);if(st.up)fail(ctx,st);else no(new Error('The 3D sound could not start'));},{once:true});n.port.postMessage({table:t,head:st.fit.head,ping:1},[t.buffer])});
+      const mute=ctx.createGain();mute.gain.value=0;n.connect(mute);mute.connect(ctx.destination);
+      st.up=true;st.failed=failed;n.port.postMessage(st.set)})();
     at.set(ctx,st);st.ready.catch(()=>at.delete(ctx));return st.ready}
   const ready=ctx=>!!at.get(ctx)?.up;
   /* fit to the player: profile 0 or 1 (two measured heads), head .85-1.15 (time between the ears), ear .85-1.2 (size of the outer ear) */
@@ -29,6 +39,7 @@ const PB3D=(()=>{
   function create(ctx){
     const st=at.get(ctx);if(!st?.up)return null;const w=new AudioWorkletNode(ctx,'pb3d',{numberOfInputs:1,outputChannelCount:[2],channelCount:1,channelCountMode:'explicit',channelInterpretation:'speakers'}),out=ctx.createGain(),n={pb3d:true,input:w,output:out};
     for(const k of ['positionX','positionY','positionZ','echo','width','travel'])n[k]=w.parameters.get(k);out.gain.value=LEVEL;w.connect(out);let dead=false,routed=false;
+    w.addEventListener('processorerror',()=>{if(!dead)fail(ctx,st);},{once:true});
     n.connect=(d,...a)=>{if(!routed){routed=true;w.port.postMessage({group:group(st,ctx,d)})}return out.connect(d,...a)};
     n.disconnect=()=>{if(dead)return;dead=true;setTimeout(()=>{try{w.port.postMessage({end:1});w.disconnect();out.disconnect()}catch(e){}},220)}; // let the last echoes land
     return n}

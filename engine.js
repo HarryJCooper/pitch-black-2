@@ -11,7 +11,53 @@ const levels = { master: .8, ambience: 1, music: 1, clarity: 0 };
 const raw = {}, buf = {}, waits = new Set(), srcs = new Set();
 let run = 0;                                   // bumping this cancels every running scene
 class Stop extends Error {}
-const now = () => ctx.currentTime;
+// Gameplay follows an audio clock from which time spent in the menu is
+// removed. Web Audio parameter deadlines still use the real device clock.
+let lostTime=0,frozen=null,gate,holdSupported=false,mixer,roomSpec;
+const now=()=>frozen?.time??(ctx.currentTime-lostTime);
+const isFrozen=()=>frozen!==null;
+
+// Some engines ignore a playback rate of zero. Test a tiny ramp offline,
+// with no connection to the speakers. In those engines use suspend/resume.
+async function supportsHold(){
+  try{
+    const ac=new OfflineAudioContext(1,4096,44100),source=ac.createBufferSource();
+    const b=ac.createBuffer(1,4096,44100),p=b.getChannelData(0);
+    for(let i=0;i<p.length;i++)p[i]=i/p.length;
+    source.buffer=b;source.connect(ac.destination);
+    source.playbackRate.setValueAtTime(0,1024/44100);
+    source.playbackRate.setValueAtTime(1,3072/44100);source.start();
+    const out=(await ac.startRendering()).getChannelData(0);
+    holdSupported=Math.abs(out[3584]-.375)<.02;
+  }catch{}
+}
+supportsHold();
+
+function rampGate(value){
+  const g=gate.gain,t=ctx.currentTime,at=g.value;
+  g.cancelScheduledValues(t);g.setValueAtTime(at,t);g.linearRampToValueAtTime(value,t+.006);
+}
+function freezeGame(){
+  if(!ctx||frozen)return;
+  const at=ctx.currentTime;
+  frozen={time:at-lostTime,hold:holdSupported};
+  rampGate(0);
+  if(frozen.hold){
+    for(const s of srcs)s.hold(at);
+  }else ctx.suspend().catch(()=>{});
+}
+function thawGame(){
+  if(!ctx||!frozen)return;
+  const at=ctx.currentTime;
+  lostTime=at-frozen.time;
+  for(const s of srcs){
+    if(s.pendingStart)s.startRestored(at);
+    else if(frozen.hold)s.release(at);
+  }
+  frozen=null;
+  rampGate(1);
+}
+
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -27,34 +73,100 @@ function rel(x, z) {                           // world position to head positio
   return { r, f, d: Math.hypot(dx, dz), a: Math.atan2(r, f) };
 }
 
-/* iOS can hold the audio system (a call, an alarm, Siri) so that resume() never settles.
-   Nobody may wait on it for ever: it either runs, or fails after a few seconds. */
-function resumeAudio(ms = 4000) {
-  try { webkit.messageHandlers.playing.postMessage(1); } catch (e) {}   // lets the app hear about headphones being unplugged
-  if (ctx.state === 'running') return Promise.resolve();
-  let timer; const late = new Promise((ok, no) => { timer = setTimeout(() => ctx.state === 'running' ? ok() : no(new Error('Audio did not resume')), ms); });
-  return Promise.race([ctx.resume(), late]).finally(() => clearTimeout(timer));
+// During a route change a browser may report 'running' before any samples
+// move, or restart a clock without settling the old resume promise. Check
+// the clock itself. Only ask the OS for an audio route when it is stalled.
+function resumeAudio(ms=4000) { return wakeClock(ctx,ms); }
+function wakeClock(ctx,ms) {
+  const at=ctx.currentTime,started=performance.now();
+  let asked=false,reason=null;
+  const wake=()=>{
+    if(asked)return;
+    asked=true;
+    window.webkit?.messageHandlers?.playing?.postMessage(1);
+    if(ctx.state!=='closed'){
+      try{ctx.resume().catch(e=>{reason=e;});}catch(e){reason=e;}
+    }
+  };
+  if(ctx.state!=='running')wake(); // keep the original user activation
+  return new Promise((resolve,reject)=>{
+    const check=()=>{
+      if(ctx.state==='running'&&ctx.currentTime>at){resolve();return;}
+      const elapsed=performance.now()-started;
+      if(elapsed>=ms||ctx.state==='closed'){
+        reject(reason||new Error('Audio clock did not restart'));return;
+      }
+      if(elapsed>=120||ctx.state!=='running')wake();
+      setTimeout(check,elapsed<125?13:55);
+    };
+    check();
+  });
 }
 /* The whole game runs on the audio clock, so a clock that stops without a pause is a frozen game.
    Counts only time the page is really drawing, then tells the game, which shows its pause menu. */
 let clockSeen = -1, clockStill = 0, clockWall = 0;
 function watchClock() {
   const w = performance.now(), step = Math.min(100, w - clockWall); clockWall = w;
-  if (!ctx) return;
+  if (!ctx||isFrozen()) {clockStill=0;return;}
   if (ctx.currentTime !== clockSeen) { clockSeen = ctx.currentTime; clockStill = 0; return; }
   if ((clockStill += step) < 1500) return;
   clockStill = 0; PB.onStall?.();
 }
-function start() {
-  if (ctx) return resumeAudio();
-  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
-  ctx = PB.ctx = new AC({ latencyHint: 'interactive' });
+// Some browsers build their native HRTF tables on first use. Until then
+// the panner can return silence or a centred dry signal. Exercise a real panner
+// while loading the first clips. The probe ends at a zero-gain sink,
+// bypasses the game mix, and never uses the microphone.
+let spatialReady;
+async function prepareNative(ctx){
+  let tone,pan,split,left,right,sink;
+  try{
+    tone=ctx.createOscillator();tone.frequency.value=3203;
+    pan=ctx.createPanner();pan.panningModel='HRTF';
+    if(pan.positionZ){pan.positionX.value=-1;pan.positionZ.value=-.2;}
+    else pan.setPosition(-1,0,-.2);
+    split=ctx.createChannelSplitter(2);
+    left=ctx.createAnalyser();left.fftSize=512;
+    right=ctx.createAnalyser();right.fftSize=512;
+    sink=ctx.createGain();sink.gain.value=0;
+    tone.connect(pan);pan.connect(split);split.connect(left,0);split.connect(right,1);
+    left.connect(sink);right.connect(sink);sink.connect(ctx.destination);
+    const signal=new Float32Array(512);
+    const power=meter=>{
+      meter.getFloatTimeDomainData(signal);
+      let sum=0;
+      for(const amplitude of signal)sum+=amplitude*amplitude;
+      return sum;
+    };
+    let consecutive=0;
+    const started=performance.now();
+    tone.start();tone.stop(ctx.currentTime+2.3);
+    while(performance.now()-started<2200&&ctx.state!=='closed'){
+      await new Promise(ok=>setTimeout(ok,17));
+      const l=power(left),r=power(right);
+      // A working head shadow puts more energy on the left. Require a
+      // live far ear too, so a single-channel fallback cannot pass.
+      consecutive=l>.04&&r>.0001&&l>r*1.7?consecutive+1:0;
+      if(consecutive>=3)return;
+    }
+  }catch{
+    // Older browsers may not implement an analyser. Continue loading.
+  }finally{
+    try{tone?.stop();}catch{}
+    for(const node of [tone,pan,split,left,right,sink])node?.disconnect();
+  }
+}
+
+// A replacement graph stays silent and private until it has a running
+// clock and all of the current sources can be attached to it.
+function makeMixer(ctx,muted){
+  let master,world,poi,self,music,worldLP,worldG,musLP,roomIn,ambientRoomIn,
+    ambientRoomLP,ambientRoomGain,ambienceLevel,musicLevel,musicSpeech,gate;
   master = ctx.createDynamicsCompressor();
   master.threshold.value = -14; master.ratio.value = 5; master.attack.value = .004; master.release.value = .18;
-  const out = PB.out = ctx.createGain(); out.gain.value = levels.master; master.connect(out);
+  const out = ctx.createGain(); out.gain.value = levels.master; master.connect(out);
   const lim = ctx.createWaveShaper(), cv = new Float32Array(2049);   // rounds off peaks so nothing can clip
   for (let i = 0; i < 2049; i++) { const x = i / 1024 - 1, a = Math.abs(x); cv[i] = Math.pow(10,-2.5/20) * Math.sign(x) * (a < .6 ? a : .6 + .36 * Math.tanh((a - .6) / .36)); }
-  lim.curve = cv; out.connect(lim); lim.connect(ctx.destination); PB.end = lim;
+  lim.curve = cv; gate=ctx.createGain();out.connect(gate);gate.connect(lim); gate.gain.value=muted?0:1;lim.connect(ctx.destination);
   const bus = to => { const g = ctx.createGain(); g.connect(to); return g; };
   ambienceLevel = bus(master); ambienceLevel.gain.value = levels.ambience; worldG = bus(ambienceLevel); worldLP = ctx.createBiquadFilter(); worldLP.frequency.value = 20000; worldLP.connect(worldG);
   world = bus(worldLP); poi = bus(master); self = bus(master); musLP = ctx.createBiquadFilter(); musLP.frequency.value = 20000; musicLevel = bus(master); musicLevel.gain.value = levels.music; musLP.connect(musicLevel); musicSpeech=bus(musLP); musicSpeech.gain.value=1; music = bus(musicSpeech); music.gain.value = .5;
@@ -62,16 +174,44 @@ function start() {
   ambientRoomIn=ctx.createGain();ambientRoomLP=ctx.createBiquadFilter();ambientRoomLP.frequency.value=20000;
   ambientRoomGain=ctx.createGain();ambientRoomGain.gain.value=levels.ambience;
   ambientRoomIn.connect(ambientRoomLP);ambientRoomLP.connect(ambientRoomGain);ambientRoomGain.connect(roomIn);
-  return resumeAudio();
+  return {ctx,master,world,poi,self,music,worldLP,worldG,musLP,roomIn,
+    ambientRoomIn,ambientRoomLP,ambientRoomGain,ambienceLevel,musicLevel,
+    musicSpeech,gate,out,end:lim};
+}
+function useMixer(graph){
+  mixer=graph;
+  ({ctx,master,world,poi,self,music,worldLP,worldG,musLP,roomIn,ambientRoomIn,
+    ambientRoomLP,ambientRoomGain,ambienceLevel,musicLevel,musicSpeech,gate}=graph);
+  PB.ctx=ctx;PB.out=graph.out;PB.end=graph.end;
+}
+
+function start() {
+  // Play, title media and Restart begin a new scene. A closed device can
+  // never be resumed. In-scene Resume uses reconnectAudio to keep the take.
+  if(ctx?.state==='closed'){
+    for(const s of [...srcs])s.dispose();
+    ctx=null;room=roomG=roomSpec=retiringRoom=frozen=null;
+    lostTime=last=clockStill=0;clockSeen=lastSpatial=-1;
+  }
+  if (ctx) return resumeAudio().then(()=>{if(PB.state?.scene<0)thawGame();});
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  ctx = PB.ctx = new AC({ latencyHint: 'interactive' });
+  useMixer(makeMixer(ctx,false));
+  const live=resumeAudio();
+  const device=ctx;
+  spatialReady=live.then(()=>prepareNative(device),()=>{});
+  return live;
 }
 
 /* A room is an impulse response: a few early echoes, each reaching one ear before the
    other, then a tail that is different in each ear. */
 function setLevels(values) {
   for (const k of Object.keys(levels)) if (Number.isFinite(values[k])) levels[k] = clamp(values[k], 0, 1);
-  if (ctx) for (const [node, k] of [[PB.out, "master"], [ambienceLevel, "ambience"], [musicLevel, "music"]]) node.gain.setTargetAtTime(levels[k], now(), .025);
+  if (ctx) for (const [node, k] of [[PB.out, "master"], [ambienceLevel, "ambience"], [musicLevel, "music"]]) node.gain.setTargetAtTime(levels[k], ctx.currentTime, .025);
 }
-function setRoom(secs, wet, dark = 4000, size = .02) {
+function impulse(ctx,secs,wet,dark,size){
+  const custom=PBHRTF.room?.(ctx,secs,wet,dark,size);
+  if(custom)return custom;
   const sr = ctx.sampleRate, n = Math.floor(Math.max(.15, secs) * sr), b = ctx.createBuffer(2, n, sr);
   const L = b.getChannelData(0), R = b.getChannelData(1), a = Math.exp(-2 * Math.PI * dark / sr);
   // Consistent architectural signature on returning to exactly the same
@@ -90,16 +230,21 @@ function setRoom(secs, wet, dark = 4000, size = .02) {
     const i = Math.floor(t * sr), j = Math.floor((t + itd) * sr);
     if (i < n) L[i] += g * (side < 0 ? 1 : .6); if (j < n && j > 0) R[j] += g * (side > 0 ? 1 : .6);
   }
+  return b;
+}
+function setRoom(secs, wet, dark = 4000, size = .02) {
+  roomSpec=[secs,wet,dark,size];
+  const b=impulse(ctx,...roomSpec);
   // Crossfade between spaces to preserve the preceding tail through an archway.
-  const old=room, oldG=roomG, t=now();
+  const old=room, oldG=roomG, t=ctx.currentTime;
   // A fast turn across zone boundaries cannot accumulate many long IRs.
   // Retain one previous tail, retire any older crossfade immediately.
   if(retiringRoom){const [n,g]=retiringRoom;try{roomIn.disconnect(n);n.disconnect();g.disconnect();}catch(e){}retiringRoom=null;}
-  room=ctx.createConvolver();room.buffer=PBHRTF.room?.(ctx,secs,wet,dark,size)||b;roomG=ctx.createGain();roomG.connect(master);roomG.gain.value=old?0:wet;roomIn.connect(room);room.connect(roomG);
+  room=ctx.createConvolver();room.buffer=b;roomG=ctx.createGain();roomG.connect(master);roomG.gain.value=old?0:wet;roomIn.connect(room);room.connect(roomG);
   if(old){
     roomG.gain.setTargetAtTime(wet,t,.12);oldG.gain.setTargetAtTime(0,t,.18);
-    const retiring=[old,oldG];retiringRoom=retiring;
-    setTimeout(()=>{try{roomIn.disconnect(old);old.disconnect();oldG.disconnect();}catch(e){}if(retiringRoom===retiring)retiringRoom=null;},1100);
+    const retiring=[old,oldG],inlet=roomIn;retiringRoom=retiring;
+    setTimeout(()=>{try{inlet.disconnect(old);old.disconnect();oldG.disconnect();}catch(e){}if(retiringRoom===retiring)retiringRoom=null;},1100);
   }
 
 }
@@ -133,8 +278,20 @@ function trimIdleCompressed(){
 PB.trimIdleCompressed=trimIdleCompressed;
 async function getPack(i) {
   for (let t = 0; ; t++) {
-    try { const r = await fetch('audio/scene' + (i + 1) + '.flac'); if (!r.ok) throw new Error(r.status); return await r.arrayBuffer(); }
-    catch (e) { if (t > 2) throw e; await new Promise(r => setTimeout(r, 500 * (t + 1))); }
+    // A stalled mobile connection must not leave Play suspended forever.
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),30000);
+    try {
+      // The first request can use the immutable pack cache. A retry
+      // must be able to replace an incomplete cached download.
+      const r=await fetch('audio/scene'+(i+1)+'.flac',{signal:controller.signal,cache:t?'reload':'default'});
+      if(!r.ok) throw new Error('Sound pack '+(i+1)+' returned '+r.status);
+      const b=await r.arrayBuffer();
+      if(PB.packSizes && b.byteLength!==PB.packSizes[i])throw new Error('Incomplete sound pack '+(i+1));
+      return b;
+    }
+    catch (e) { if (t >= 2) throw e; await new Promise(r => setTimeout(r, 500 * (t + 1))); }
+    finally { clearTimeout(timeout); }
   }
 }
 function pack(i){
@@ -171,12 +328,19 @@ function groups(){
   for(const g of family.values())g.pool=[...new Set([...g.bases,...g.alternatives])];
   return variationGroups;
 }
+// A story beat has a stable ID across campaigns. Resolve the performance
+// at preload and playback, while old notes still address the original clip.
+PB.lineTake=id=>id&&Object.hasOwn(PB.retakes||{},id)?PB.retakes[id]:id;
+const takeFor=n=>n.startsWith('v_')?'v_'+PB.lineTake(n.slice(2)):n;
 function expandVariants(names){
-  const g=groups(), q=new Set(names);
-  for(const n of names)for(const a of (g.get(n)?.pool||[]))q.add(a);
+  const g=groups(), q=new Set([...names].map(takeFor));
+  // An edited line can replace a family of stock barks. Do not preload
+  // the old words or their alternates when the chapter uses its new take.
+  for(const n of names)for(const a of (g.get(takeFor(n))?.pool||[]))q.add(a);
   return [...q];
 }
 function selectTake(n,o={}){
+  n=takeFor(n);
   if(o.invariant)return n;
   const g=groups().get(n);if(!g)return n;
   const pool=g.pool.filter(a=>buf[a]);if(pool.length<2)return n;
@@ -189,8 +353,25 @@ function selectTake(n,o={}){
 }
 PB.expandVariants=expandVariants;
 async function fetchAll(names, prog) {
-  const expanded=expandVariants(names);let done=0;const q=[...expanded];
-  await Promise.all(Array.from({ length: 6 }, async () => { while (q.length) { await fetchOne(q.shift()); prog && prog(++done / expanded.length); } }));
+  // Schedule packs together. Several adjacent dialogue clips often share a
+  // pack and previously occupied every worker waiting on the same request.
+  const batches=new Map();
+  let total=0,done=0;
+  for(const name of expandVariants(names)){
+    const entry=PB.index[name];
+    if(!entry)throw Error('No such sound '+name);
+    const [i,,size]=entry;
+    if(!batches.has(i))batches.set(i,[]);
+    batches.get(i).push(name);total+=size;
+  }
+  const queue=[...batches.values()];
+  await Promise.all(Array.from({length:Math.min(6,queue.length)},async()=>{
+    while(queue.length){
+      const names=queue.shift();
+      await Promise.all(names.map(fetchOne));
+      if(prog){for(const name of names)done+=PB.index[name][2];prog(done/total);}
+    }
+  }));
 }
 // Native lossless FLAC slices; optional permissively licensed libFLAC fallback for browsers with unavailable decoding.
 function bounded(p,ms,label){let timer;return Promise.race([p,new Promise((_,no)=>timer=setTimeout(()=>no(new Error(label+' timed out')),ms))]).finally(()=>clearTimeout(timer));}
@@ -207,17 +388,42 @@ async function need(names) {
     while(cursor<q.length){const n=q[cursor++];const b=await decode(n);if(r!==run)throw new Stop();if(!buf[n]){buf[n]=b;decodedTotal+=b.length*b.numberOfChannels*4;peakDecodedBytes=Math.max(peakDecodedBytes,decodedTotal);}}
   }));
   if(r!==run)throw new Stop();
+  if(PBHRTF.selected==='native'&&spatialReady){
+    await spatialReady;
+    if(r!==run)throw new Stop();
+    spatialReady=null;
+  }
   // Only undecoded future-prefetch slices benefit from the compressed copy;
   // currently decoded clips are already playable, so discard their duplicates.
   for(const n of keep){if(raw[n]){rawBytes-=raw[n].byteLength;delete raw[n];rawTouch.delete(n);}}
   pinned=new Set();pruneRaw();prunePacks();
 }
 function decodedBytes(){return decodedTotal;}
-PB.memorySnapshot=()=>({rawBytes,packBytes,decodedBytes:decodedBytes(),peakRawBytes,peakPackBytes,peakDecodedBytes,packCount:packs.size,decodedClips:Object.keys(buf).length,activeSources:srcs.size,peakSources,hrtf:PBHRTF.selected});
+PB.memorySnapshot=()=>({rawBytes,packBytes,decodedBytes:decodedBytes(),peakRawBytes,peakPackBytes,peakDecodedBytes,packCount:packs.size,decodedClips:Object.keys(buf).length,activeSources:srcs.size,peakSources,hrtf:PBHRTF.deviceFailed?.(ctx)?'native':PBHRTF.selected});
 
 /* A sound with a place in the world. mode: 'world' (muffled by the zoom), 'poi' (what the
    zoom is for), 'self' (in the player's own head, no panning), 'head' (fixed to the head). */
-const CRITICAL=new Set(['mega','ball','ping','ep_train_pass','ns4_train_roll','ns4_pressure_high','ns4_chain_tension','ns5_water_steady','ns6_radio_carrier','ep_cross_signal','ep_water_rise','draft','husk','dial','ep_waterpump','whistle','ep_rope','swoop','charge','grab','rattle','bell0','bell1','bell2']);
+const CRITICAL=new Set(['mega','ball','ping','ep_train_pass','ns4_train_roll','ns4_pressure_high','ns4_chain_tension','ns5_water_steady','ns6_radio_carrier','ep_cross_signal','ep_water_rise','draft','husk','dial','ep_waterpump','captain_whistle','ep_rope','swoop','charge','grab','rattle','bell0','bell1','bell2']);
+function standardPanner(device){
+  const pan=device.createPanner();
+  pan.panningModel='HRTF';pan.distanceModel='linear';pan.rolloffFactor=0;
+  return pan;
+}
+PB.replaceFailedPanners=device=>{
+  if(device!==ctx||device.state==='closed')return;
+  // Preserve each playing or held buffer and its filter. Replace just the
+  // broken stage, including its feed to the current room and dry bus.
+  for(const s of srcs){
+    if(!s.pan?.pb3d||s.stopping||s.dead)continue;
+    const old=s.pan;
+    s.pan=standardPanner(device);
+    delete s.lastPos;delete s.params;
+    s.place(true,device);
+    s.vol.disconnect();s.vol.connect(s.pan);
+    s.pan.connect(s.mode==='poi'?poi:world);s.pan.connect(s.send);
+    old.disconnect();
+  }
+};
 class Src {
   constructor(n, o = {}) {
     Object.assign(this, { n, x: 0, z: 0, y: 0, g: 1, ref: 2.5, mode: 'world', wet: .25, rate: 1, loop: false, fix: false }, o);
@@ -226,13 +432,33 @@ class Src {
     // keeps its own position, low-pass, gain and room send.
     const origin=this.routeFrom;
     if(origin&&(!origin.input||origin.dead||origin.stopping)){this.dur=0;this.dead=true;return;}
-    const chosen=this.asset=origin?origin.asset:selectTake(n,o);const role=chosen.startsWith('v_')?PB.lines?.[chosen.slice(2)]?.[0]:null;
+    const chosen=this.asset=origin?origin.asset:selectTake(n,o);const speaker=chosen.startsWith('v_')?PB.lines?.[chosen.slice(2)]?.[0]:null;
+    const role=o.inPerson&&speaker==='ear'?'finn':speaker;
     this.trim=chosen.startsWith('v_')?PB.voiceTrim?.[chosen.slice(2)]??1:1;this.voiceRole=role;if(role&&!this.voiceLane)this.voiceLane=this.mode==='poi'?'direct':this.mode==='world'?'ambient':null;const b=origin?origin.s.buffer:buf[chosen]||buf[n]; if (!b) { console.warn('missing sound', n); this.dur = 0; return; }
     const sampleOffset=!this.loop&&Number.isFinite(o.offset)?clamp(o.offset,0,Math.max(0,b.duration-.02)):0;
-    this.dur = (b.duration-sampleOffset) / this.rate;this.startedAt=ctx.currentTime;
+    this.dur = (b.duration-sampleOffset) / this.rate;this.startedAt=now();this.deviceStart=ctx.currentTime;
+    const P=PB.loops[chosen]||PB.loops[n];
+    const off = o.loop && P && !o.sync ? Math.random() * P : sampleOffset;
+    this.position=off;
+    this.positionAt=Math.max(this.startedAt,o.at||0);
+    this.connectAudio(mixer,b,origin);
+    if(origin){(origin.routeTaps ||= new Set()).add(this);}
+    else {
+      // A scene may finish decoding while the menu is open. Defer this
+      // start entirely, including the case of a running replacement graph.
+      if(frozen)this.pendingStart=true;
+      else this.s.start(o.at?ctx.currentTime+Math.max(0,o.at-now()):0,off);
+    }
+    srcs.add(this);peakSources=Math.max(peakSources,srcs.size);
+  }
+  connectAudio(graph,b,origin){
+    const {ctx,self,world,poi,music}=graph,role=this.voiceRole;
+    const P=PB.loops[this.asset]||PB.loops[this.n];
     const s = this.s = origin?origin.s:ctx.createBufferSource();
-    if(!origin){s.buffer=b;s.playbackRate.value=this.rate;}
-    const P = PB.loops[chosen]||PB.loops[n];
+    if(!origin){
+      s.buffer=b;s.playbackRate.value=this.rate;
+      s.onended=()=>{if(this.s===s)this.dispose();};
+    }
     if (this.loop&&!origin) { s.loop = true; if (P) { s.loopStart = .12; s.loopEnd = .12 + P; } }
     this.vol = ctx.createGain();
     // Actor recordings remain clean originals. The acoustic channel carries
@@ -240,24 +466,65 @@ class Src {
     // Gentle band shaping is intentionally intelligible, never a telephone
     // effect on required left/right or combat cues.
     let input=origin?origin.input:s;
-    if(!origin&&(role==='ear'||role==='tan'||role==='tape')){
+    if(!origin&&(role==='ear'||role==='tan'||role==='tape'||this.radio)){
       const hp=this.voiceHP=ctx.createBiquadFilter();hp.type='highpass';hp.Q.value=.55;
-      hp.frequency.value=role==='tan'?180:role==='ear'?105:75;s.connect(hp);input=hp;
+      hp.frequency.value=this.radio?194:role==='tan'?180:role==='ear'?105:75;s.connect(hp);input=hp;
     }
     this.input=input;
-    if (this.mode === 'self') { this.vol.gain.value = this.g*this.trim; input.connect(this.vol); this.vol.connect(self); this.tail(.5); }
+    if (this.mode === 'self') { this.vol.gain.value = this.g*this.trim; input.connect(this.vol); this.vol.connect(self); this.tail(.5,graph); }
     else if (this.mode === 'bed') { this.vol.gain.value = this.g; input.connect(this.vol); this.vol.connect(world); }
     else if (this.mode === 'music') { this.vol.gain.value = this.g; input.connect(this.vol); this.vol.connect(music); }
     else {
       this.lp = ctx.createBiquadFilter(); this.lp.type = 'lowpass'; this.lp.Q.value = .3;
-      this.pan = PBHRTF.create(ctx,this); if(!this.pan){this.pan=ctx.createPanner();this.pan.panningModel='HRTF';this.pan.distanceModel='linear';this.pan.rolloffFactor=0;}
-      input.connect(this.lp); this.lp.connect(this.vol); this.vol.connect(this.pan.input||this.pan); this.pan.connect(this.mode === 'poi' ? poi : world); this.tail(1);
-      this.place(true);
+      this.pan=PBHRTF.create(ctx,this)||standardPanner(ctx);
+      input.connect(this.lp); this.lp.connect(this.vol); this.vol.connect(this.pan.input||this.pan); this.pan.connect(this.mode === 'poi' ? poi : world); this.tail(1,graph);
+      this.place(true,ctx);
     }
-    const off = o.loop && P && !o.sync ? Math.random() * P : sampleOffset;
-    if(origin){(origin.routeTaps ||= new Set()).add(this);}
-    else {s.start(o.at || 0, off);s.onended=()=>this.dispose();}
-    srcs.add(this);peakSources=Math.max(peakSources,srcs.size);
+  }
+  // Integrate changes in engine and creature pitch on the game clock.
+  // Constant-rate speech stays sample-aligned, including clips with offsets.
+  cursor(t){
+    const elapsed=Math.max(0,t-this.positionAt), target=this.targetRate??this.rate;
+    const decay=this.rateDecay||.025;
+    const start=this.rateFrom??this.rate, k=-Math.expm1(-elapsed/decay);
+    let position=this.position+target*elapsed+(start-target)*decay*k;
+    if(this.loop){
+      const from=this.s.loopStart, end=this.s.loopEnd||this.s.buffer.duration;
+      if(position>=end&&end>from)position=from+(position-from)%(end-from);
+    }
+    return {position,rate:start+(target-start)*k};
+  }
+  startRestored(t){
+    const start=t+Math.max(0,this.positionAt-now());
+    const speed=this.s.playbackRate;
+    speed.setValueAtTime(this.rateFrom??this.rate,start);
+    if(this.targetRate!==undefined)speed.setTargetAtTime(this.targetRate,start,this.rateDecay||.025);
+    this.s.start(start,this.position);
+    this.deviceStart=start;
+    delete this.pendingStart;
+  }
+  hold(t){
+    if(this.routeFrom||this.dead||this.stopping||this.pendingStart||this.heldRate!==undefined)return;
+    const r=this.s.playbackRate;
+    this.heldRate=r.value||this.targetRate||this.rate;
+    if(this.targetRate!==undefined){
+      const time=now();
+      this.position=this.cursor(time).position;
+      this.positionAt=Math.max(time,this.positionAt);
+      this.rateFrom=this.heldRate;this.rateDecay=.025;
+    }
+    r.cancelScheduledValues(t);
+    r.setValueAtTime(0,t);
+  }
+  release(t){
+    if(this.routeFrom||this.dead||this.stopping||this.heldRate===undefined)return;
+    // A latch or other source scheduled just ahead of the pause must
+    // still wait the rest of that interval before becoming audible.
+    const start=t+Math.max(0,(this.at||0)-now()),r=this.s.playbackRate;
+    r.cancelScheduledValues(t);
+    r.setValueAtTime(this.heldRate,start);
+    r.setTargetAtTime(this.targetRate??this.rate,start,.025);
+    delete this.heldRate;
   }
   dispose(){
     if(this.dead)return;
@@ -271,8 +538,8 @@ class Src {
     }
     for(const n of [this.lp,this.vol,this.pan,this.send])try{n?.disconnect();}catch(e){}
   }
-  tail(k) { this.send = ctx.createGain(); this.send.gain.value = this.wet * k; (this.pan || this.vol).connect(this.send); this.send.connect(this.mode==='world'?ambientRoomIn:roomIn); }
-  place(snap) {
+  tail(k,{ctx,ambientRoomIn,roomIn}) { this.send = ctx.createGain(); this.send.gain.value = this.wet * k; (this.pan || this.vol).connect(this.send); this.send.connect(this.mode==='world'?ambientRoomIn:roomIn); }
+  place(snap,device=ctx) {
     if(this.disposeAt!==undefined&&now()>=this.disposeAt){this.dispose();return;}
     if (!this.pan || this.dead || this.stopping) return;
     const p = this.fix ? { r: this.x, f: -this.z, d: Math.hypot(this.x, this.z), a: Math.atan2(this.x, -this.z) } : rel(this.x, this.z);
@@ -295,14 +562,14 @@ class Src {
     // location, occlusion, distance and room; exempt only script/hint from
     // the extra artificial spotlight. Physical testimony still requires aim.
     const addressed = this.voiceLane==='script'||this.voiceLane==='hint';
-    if (this.mode === 'poi' && (this.secret || (!addressed&&this.voiceRole!=='ear'))) {
+    if (this.mode === 'poi' && !this.ownFoot && (this.secret || (!addressed&&this.voiceRole!=='ear'))) {
       const beam = Math.exp(-Math.pow(p.a / .32, 2)); this.beam = beam;
       const z = PB.zoom; g *= (1 - z) + z * (.12 + 3.2 * beam); if (this.secret) g *= z * beam;
     }
     if(this.voiceLane==='ambient')g*=1-.83*PB.focus;
     if (this.loop && !(this.mode==='poi'&&CRITICAL.has(this.n)) && this.priority!=='critical') g *= 1 - .6 * PB.focus;                           // ambience steps back while someone speaks
     // very close sounds sit just off the head, never inside it
-    const m = Math.max(d, .35), k = m < 1 && !this.pan.pb3d ? 1 / m : 1, t = now(), tc = snap ? 0 : .025;
+    const m = Math.max(d, .35), k = m < 1 && !this.pan.pb3d ? 1 / m : 1, t = device.currentTime, tc = snap ? 0 : .025;
     this.params ||= new Map();
     const set = (ap, v) => {
       const old=this.params.get(ap);
@@ -317,7 +584,8 @@ class Src {
       // cache only when accepted, so a turn which stops is retried in place.
       if(this.pan.setPosition(X,Y,Z||-.001)!==false)this.lastPos=[X,Y,Z];
     }
-    if(this.voiceRole==='ear')f=Math.min(f,6800);
+    if(this.radio)f=Math.min(f,5200);
+    else if(this.voiceRole==='ear')f=Math.min(f,6800);
     else if(this.voiceRole==='tan')f=Math.min(f,4800);
     else if(this.voiceRole==='tape')f=Math.min(f,6300);
     set(this.vol.gain, g); set(this.lp.frequency, clamp(f, 180, 20000));
@@ -330,25 +598,121 @@ class Src {
   }
   stop(f = .08) {
     if (!this.s || this.dead || this.stopping) return;
-    this.stopping=true;const t=now(),duration=Math.max(.005,f);
+    this.stopping=true;const t=ctx.currentTime,duration=Math.max(.005,f);
     try{this.vol.gain.cancelScheduledValues(t);this.vol.gain.setTargetAtTime(0,t,duration/3);
-      if(this.routeFrom){this.disposeAt=t+duration*1.6+.02;}
+      if(this.routeFrom){this.disposeAt=now()+duration*1.6+.02;}
       else this.s.stop(t+duration*1.6+.02);
     }catch(e){if(this.routeFrom)this.dispose();}
     for(const tap of [...(this.routeTaps||[])])tap.stop(duration);
-    this.g=0;if(this.voiceRole)PB.onVoiceStop?.();
+    this.g=0;if(this.voiceRole)PB.onVoiceStop?.(this);
   }
   // Immediate cut is reserved for interrupted title audio. Shared doorway
   // taps must never stop their physical source unless the source itself is cut.
   cut() {
-    if(!this.s||this.dead)return;this.stopping=true;this.g=0;const t=now();
+    if(!this.s||this.dead)return;this.stopping=true;this.g=0;const t=ctx.currentTime;
     try{this.vol.gain.cancelScheduledValues(t);this.vol.gain.setValueAtTime(0,t);}catch(e){}
     if(this.routeFrom){this.dispose();return;}
     for(const tap of [...(this.routeTaps||[])])tap.cut();
     try{this.s.stop(t);}catch(e){}
   }
-  fade(g, s = .5) { this.g = g; if (!this.pan && this.vol) this.vol.gain.setTargetAtTime(g, now(), s / 3); }
-  speed(r, s = .1) { !this.routeFrom && this.s && this.s.playbackRate.setTargetAtTime(r, now(), s); }
+  fade(g, s = .5) { this.g = g; if (!this.pan && this.vol) this.vol.gain.setTargetAtTime(g, ctx.currentTime, s / 3); }
+  speed(r, s = .1) {
+    if(this.routeFrom||!this.s)return;
+    const t=now(),cursor=this.cursor(t);
+    this.position=cursor.position;this.positionAt=Math.max(t,this.positionAt);
+    this.rateFrom=cursor.rate;this.rateDecay=s;this.targetRate=r;
+    if(this.heldRate===undefined)this.s.playbackRate.setTargetAtTime(r,ctx.currentTime,s);
+  }
+}
+// A running AudioContext can lose its route without losing its clock.
+// Only a player request may replace it. Build everything with the old
+// graph intact. Keep the exact Src objects used by the scene's closures.
+function copySound(source,graph,replacements){
+  const origin=source.routeFrom&&replacements.get(source.routeFrom);
+  if(source.dead||source.stopping||source.routeFrom&&!origin)return;
+  const t=now(),cursor=origin?null:source.cursor(t);
+  if(cursor&&!source.loop&&cursor.position>=source.s.buffer.duration)return;
+  const clone=Object.assign(Object.create(Src.prototype),source);
+  // No live graph objects from the old context may be reused, except
+  // immutable decoded samples. In particular, portal taps share one input.
+  for(const key of ['s','voiceHP','lp','vol','pan','send','input','params','lastPos','heldRate','pendingStart'])delete clone[key];
+  if(cursor){
+    clone.position=cursor.position;clone.positionAt=Math.max(t,source.positionAt);
+    clone.rateFrom=cursor.rate;clone.pendingStart=true;
+  }
+  clone.connectAudio(graph,source.s.buffer,origin);
+  if(!clone.pan)clone.vol.gain.value=source.vol.gain.value;
+  replacements.set(source,clone);
+}
+function commitSources(replacements){
+  for(const s of [...srcs]){
+    const other=replacements.get(s);
+    if(!other){s.dispose();continue;}
+    if(!s.routeFrom){
+      s.s.onended=null;
+      for(const node of [s.s,s.voiceHP])try{node?.disconnect();}catch{}
+    }
+    for(const node of [s.lp,s.vol,s.pan,s.send])try{node?.disconnect();}catch{}
+    delete s.heldRate;delete s.lastPos;delete s.params;delete s.pendingStart;
+    Object.assign(s,other);
+    if(!s.routeFrom){
+      const audio=s.s;
+      audio.onended=()=>{if(s.s===audio)s.dispose();};
+    }
+  }
+}
+function closeDevice(device){
+  if(!device||device.state==='closed')return;
+  try{device.close().catch(()=>{});}catch{}
+}
+async function reconnectAudio(current){
+  if(!ctx||!frozen||!current())throw new Stop();
+  const held=frozen,previous=mixer,revision=run;
+  const valid=()=>current()&&held===frozen&&revision===run&&previous===mixer;
+  const next=new AC({latencyHint:'interactive'});
+  try{
+    window.webkit?.messageHandlers?.playing?.postMessage(1);
+    await wakeClock(next,3500);
+    if(!valid())throw new Stop();
+    if(PBHRTF.selected==='native')await prepareNative(next);
+    else if(PBHRTF.selected==='pb3d'){
+      try{await PBHRTF.prepareDevice(next);}
+      catch{
+        if(!valid())throw new Stop();
+        PBHRTF.markUnavailable(next);
+        await prepareNative(next);
+      }
+    }
+    else await PBHRTF.load(PBHRTF.selected,next.sampleRate);
+    if(!valid())throw new Stop();
+    const graph=makeMixer(next,true);
+    for(const name of ['music','musicSpeech','world','worldG','ambientRoomGain']){
+      graph[name].gain.value=previous[name].gain.value;
+    }
+    for(const name of ['musLP','worldLP','ambientRoomLP']){
+      graph[name].frequency.value=previous[name].frequency.value;
+    }
+    let space=null,returnGain=null;
+    if(roomSpec){
+      space=next.createConvolver();space.buffer=impulse(next,...roomSpec);
+      returnGain=next.createGain();returnGain.gain.value=roomSpec[1];
+      graph.roomIn.connect(space);space.connect(returnGain);returnGain.connect(graph.master);
+    }
+    const replacements=new Map();
+    for(const source of srcs)if(!source.routeFrom)copySound(source,graph,replacements);
+    for(const source of srcs)if(source.routeFrom)copySound(source,graph,replacements);
+    if(!valid())throw new Stop();
+    commitSources(replacements);
+    useMixer(graph);
+    PBHRTF.deviceChanged?.(next);
+    room=space;roomG=returnGain;retiringRoom=null;spatialReady=null;
+    clockSeen=-1;clockStill=0;
+    closeDevice(previous.ctx);
+    return next;
+  }catch(error){
+    if(next!==ctx)closeDevice(next);
+    throw error;
+  }
 }
 const play = (n, o) => new Src(n, o);
 function silence(f = .3) { for (const s of [...srcs]) s.stop(f); }
@@ -356,13 +720,13 @@ function silence(f = .3) { for (const s of [...srcs]) s.stop(f); }
 // its trajectory. Do not enqueue identical Web Audio events every display
 // frame for an hour. Speech preparation writes through the same cache.
 const busTargets=new WeakMap();
-function busTarget(param,value,t,tc){
+function busTarget(param,value,tc){
   const row=busTargets.get(param);
   if(row&&row.value===value&&row.tc===tc)return;
-  param.setTargetAtTime(value,t,tc);
+  param.setTargetAtTime(value,ctx.currentTime,tc);
   if(row){row.value=value;row.tc=tc;}else busTargets.set(param,{value,tc});
 }
-function prepareSpeech(seconds=.12){if(!ctx)return;PB.focus=Math.max(PB.focus,.75);PB.focusEnd=Math.max(PB.focusEnd,now()+seconds);busTarget(worldG.gain,.44-.17*levels.clarity,now(),.034);busTarget(ambientRoomGain.gain,levels.ambience*(.44-.17*levels.clarity)*world.gain.value,now(),.034);busTarget(musicSpeech.gain,.53-.22*levels.clarity,now(),.034);}
+function prepareSpeech(seconds=.12){if(!ctx)return;PB.focus=Math.max(PB.focus,.75);PB.focusEnd=Math.max(PB.focusEnd,now()+seconds);busTarget(worldG.gain,.44-.17*levels.clarity,.034);busTarget(ambientRoomGain.gain,levels.ambience*(.44-.17*levels.clarity)*world.gain.value,.034);busTarget(musicSpeech.gain,.53-.22*levels.clarity,.034);}
 
 // ---- time: scenes wait on the audio clock, so pausing the sound pauses the story
 function wait(s) {
@@ -376,20 +740,20 @@ function until(fn, max = 1e9) {
 let last = 0, lastSpatial = -1; const ticks = new Set();
 function frame() {
   requestAnimationFrame(frame); watchClock();
-  if (!ctx || ctx.state !== 'running') return;
+  if (!ctx || isFrozen() || ctx.state !== 'running') return;
   const t = now(), dt = Math.min(.1, t - last); if (dt <= 0) return; last = t;
   for (const f of [...ticks]) f(dt, t);
   const z = PB.zoomOn ? 1 : 0; PB.zoom += clamp(z - PB.zoom, -dt * 4, dt * 4);
   PB.focus += clamp((t < PB.focusEnd ? 1 : 0) - PB.focus, -dt * 2.2, dt * 6);
   const worldTone=20000*Math.pow(420/20000,PB.zoom),worldFocus=(1-.45*PB.zoom)*(1-(.55+.19*levels.clarity)*PB.focus)*(1-.09*levels.clarity);
-  busTarget(worldLP.frequency,worldTone,t,.03);
-  busTarget(worldG.gain,worldFocus,t,.03);
+  busTarget(worldLP.frequency,worldTone,.03);
+  busTarget(worldG.gain,worldFocus,.03);
   // One shared wet convolver, but a separate world send filter/fader before
   // it ensures ambience and zoom never erase close, positional cue depth.
-  busTarget(ambientRoomLP.frequency,worldTone,t,.03);
-  busTarget(ambientRoomGain.gain,levels.ambience*worldFocus*world.gain.value,t,.04);
+  busTarget(ambientRoomLP.frequency,worldTone,.03);
+  busTarget(ambientRoomGain.gain,levels.ambience*worldFocus*world.gain.value,.04);
   // Independent speech gain preserves the player fader and chapter score automation.
-  busTarget(musicSpeech.gain,1-(.47+.24*levels.clarity)*PB.focus,t,PB.focus>0.25?.045:.12);
+  busTarget(musicSpeech.gain,1-(.47+.24*levels.clarity)*PB.focus,PB.focus>0.25?.045:.12);
   // AudioParams smooth between updates. Keep game/input ticks at display rate;
   // 30Hz spatial updates avoid redundant HRTF convolution churn on A15.
   if(t-lastSpatial>=.029){lastSpatial=t;for(const s of srcs)s.place();}
@@ -402,10 +766,10 @@ function frame() {
 requestAnimationFrame(frame);
 function cancel(immediate=false) { run++; pinned=new Set();pruneRaw(); variationState.clear(); for (const w of [...waits]) { waits.delete(w); w.ok(); } ticks.clear(); if(immediate){for(const s of [...srcs])s.cut();}else silence(.1); PB.zoomOn = false; PB.focusEnd = 0; PB.focus = 0; PB.map=null; }
 
-Object.assign(PB, { start, resumeAudio, prepareSpeech, busy: () => waits.size > 0, setRoom, setLevels, need, fetchAll, play, silence, wait, until, cancel, Stop, me, rel, clamp, rnd, pick, ticks, srcs, now,
+Object.assign(PB, { start, resumeAudio, reconnectAudio, freezeGame, thawGame, isFrozen, prepareSpeech, busy: () => waits.size > 0, setRoom, setLevels, need, fetchAll, play, silence, wait, until, cancel, Stop, me, rel, clamp, rnd, pick, ticks, srcs, now,
   mixSnapshot:()=>({voiceFocus:PB.focus,scoreVoiceGain:musicSpeech?.gain?.value??1,scoreSceneGain:music?.gain?.value??.5,playerMusic:levels.music,worldSpeechGain:worldG?.gain?.value??1,ambientWetGain:ambientRoomGain?.gain?.value??1,clarity:levels.clarity,renderTrimDb:-2.5}),
   // Diagnostic hash of actual sampled impulse data, computed only on explicit QA request.
   roomFingerprint:()=>{if(!room?.buffer)return null;let h=2166136261;for(let i=0;i<room.buffer.numberOfChannels;i++){const a=room.buffer.getChannelData(i);for(let j=0;j<a.length;j+=127)h=Math.imul(h^Math.round(a[j]*1000000),16777619)>>>0;}return {length:room.buffer.length,hash:h};},
-  tone: (f, s = .4) => musLP.frequency.setTargetAtTime(f, now(), s / 3),              // closes or opens the music
-  duck: (g, s = .4) => { world.gain.setTargetAtTime(g, now(), s / 3); }, musicVol: (g, s = .5) => music.gain.setTargetAtTime(g, now(), s / 3) });
+  tone: (f, s = .4) => musLP.frequency.setTargetAtTime(f, ctx.currentTime, s / 3),              // closes or opens the music
+  duck: (g, s = .4) => { world.gain.setTargetAtTime(g, ctx.currentTime, s / 3); }, musicVol: (g, s = .5) => music.gain.setTargetAtTime(g, ctx.currentTime, s / 3) });
 }

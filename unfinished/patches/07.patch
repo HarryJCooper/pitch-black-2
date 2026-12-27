@@ -1,0 +1,60 @@
+--- a/game.js
++++ b/game.js
+@@ -1716,2 +1716,3 @@
+ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_screen_latch',
++  ...V(/^nr_watch_/),
+   'warden_turn','warden_keys0','warden_keys1','warden_keys2','pebble_pouch','bolt_toss','catch_breath',...V('l3','l4','lc','lcr','lh1','lh2','lh3',/^nm_church_/,/^n3m_church_/,/^h[lrbf]$/,'dr_lantern_gate','lw_churchIntro','lw_churchBonus','lw_churchEmpty','da_near'), ...BOOTS, 'lw_church','lw_creak','lw_throw','step0', 'step1', 'step2', 'step3', 'step4', 'nave', 'bell0', 'bell1', 'bell2', 'heart', 'baton', 'creak', 'doorc', 'chain', 'good', 'woosh','bump','zin','zout','ok','coins','lw_vault','wind','no','breath','clunk','ns3_brass_key','ns3_shutter_slide'], async go() {
+@@ -1875,2 +1876,15 @@
+   const near=()=>W.reduce((a,b)=>distance(a)<distance(b)?a:b);
++  // The middle beat is the second warden's. Never swap the two voices
++  // just because the player overtook one of them. A reply, a warning
++  // and a scuff should all come from the same moving body.
++  function guardCall(w,line,opts){
++    const voice=bark(line,{x:w.x,z:w.z,...opts});
++    if(!voice.dead&&voice.dur)w.voice=voice;
++    return voice;
++  }
++  function watchPair(){
++    const first=distance(W[0])<=distance(W[2])?W[0]:W[2];
++    const pair=world.serviceUsed?['nr_watch_post','nr_watch_turn']:['l3','l4'];
++    return [[first,pair[0]],[W[1],pair[1]]];
++  }
+   const done=()=>me.z<=END;
+@@ -1903,2 +1917,6 @@
+     }
++    if(w.voice){
++      if(w.voice.dead||w.voice.stopping)w.voice=null;
++      else{w.voice.x=w.x;w.voice.z=w.z;}
++    }
+     const travel=Math.hypot(w.x-px,w.z-pz);
+@@ -1923,3 +1941,4 @@
+     chatVoice?.stop(.067);turn(w,1.04);me_('catch_breath',.35);
+-    alarm=bark(w.id===1?'lh2':'lh1',{x:w.x,z:w.z,g:1.92,ref:8,wet:.23,priority:'critical'});
++    const line=w.id===1?(world.heardCount%2?'lh2':'nr_watch_there'):(world.heardCount%2?'lh1':'nr_watch_listen');
++    alarm=guardCall(w,line,{g:1.92,ref:8,wet:.23,priority:'critical'});
+     // A latched press is released for the warning. The player can
+@@ -1949,3 +1968,3 @@
+           cutOff=false;
+-          const voice=bark('lh2',{x:w.x,z:w.z,g:1.59,ref:7.2,wet:.25});
++          const voice=guardCall(w,w.id===1?'lh2':'lh1',{g:1.59,ref:7.2,wet:.25});
+           replyUntil=time+voice.dur+.14;
+@@ -2057,6 +2076,5 @@
+           chat=true;await waitNave(.59,()=>!quiet());
+-          const pair=W.slice().sort((a,b)=>distance(a)-distance(b));
+-          for(const [k,id] of ['l3','l4'].entries()){
++          for(const [w,id] of watchPair()){
+             if(caught||done()||!quiet())break;
+-            const w=pair[k];chatVoice=bark(id,{x:w.x,z:w.z,wet:.23,g:1.56,ref:7.3});
++            chatVoice=guardCall(w,id,{wet:.23,g:1.56,ref:7.3});
+             await waitNave(chatVoice.dur+.09,()=>!quiet()||chatVoice.stopping);
+@@ -2070,3 +2088,3 @@
+           if(!caught&&!stone&&time>=distraction&&alertGuard&&!done()){
+-            const q=bark('lh3',{x:alertGuard.x,z:alertGuard.z,g:1.69,ref:8,wet:.22});
++            const q=guardCall(alertGuard,alertGuard.id===1?'nr_watch_reset':'lh3',{g:1.69,ref:8,wet:.22});
+             chatVoice=q;await waitNave(q.dur+.14,()=>!!stone||q.stopping);
+@@ -2078,3 +2096,4 @@
+         for(const src of PB.srcs)if(/^bell[012]$/.test(src.n))src.stop(.08);
+-        const w=near();await say('lc',{x:w.x*.3,z:me.z-2,g:1.42},{skip:false});
++        const w=alertGuard||near();
++        await say(w.id===1?'lc':'nr_watch_grab',{x:w.x,z:w.z,g:1.54,ref:8,wet:.23},{skip:false});
+         fx('baton',{x:me.x,z:me.z-1,g:.91});fx('bump',{x:me.x,z:me.z-.5,g:1});me_('woosh',.31);await wait(.75);

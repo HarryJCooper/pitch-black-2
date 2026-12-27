@@ -48,8 +48,10 @@ const PBHRTF=(()=>{
   class Node{
     constructor(ctx,ds){
       this.ctx=ctx;this.ds=ds;this.input=ctx.createGain();this.input.channelCount=1;this.input.channelCountMode='explicit';this.input.channelInterpretation='speakers';this.output=ctx.createGain();this.output.channelCount=2;this.output.channelCountMode='explicit';
-      // Common, direction-invariant gain matched to averaged browser-native horizontal impulse energy.
-      this.output.gain.value=ds.id==='D1'?.42:.35;
+      // Use the same trim at every angle. The earlier match on impulse
+      // energy put real voices and shoes 4 to 6 dB below the browser
+      // panner. Leave a little headroom for sharper mechanical transients.
+      this.output.gain.value=ds.id==='D1'?.60:.55;
       this.cv=[ctx.createConvolver(),ctx.createConvolver()];this.g=[ctx.createGain(),ctx.createGain()];
       this.cv.forEach((c,i)=>{c.normalize=false;this.input.connect(c);c.connect(this.g[i]);this.g[i].connect(this.output);this.g[i].gain.value=0});
       created++;this.active=0;this.last=-1;this.nextAt=0;this.profile=ds.id;this.dead=false;

@@ -1,0 +1,22 @@
+--- a/tests/shoes.cjs
++++ b/tests/shoes.cjs
+@@ -63,9 +63,16 @@
+   const run=await page.evaluate(async()=>{
+-    await PB.need(['st_stone1','st_soft1']);
++    const sets=PB.footsteps.sets;
++    await PB.need([...PB.chapterSounds(11),...sets.st_stone,...sets.st_soft,'boot0']);
+     const step=(side,surface,sample=null)=>PB.footsteps.perform(side,{surface,sample});
+     const start=shoes.length;
+-    step(-1,'wet');step(1,'wet');step(1,'soft',1);step(-1,'stone',1);
++    step(1,'soft');step(-1,'wet');step(1,'stone');step(-1,'stone',1);
++    step(-1,'stone');step(-1,'stone');step(-1,'stone');step(-1,'stone');
++    step(1,'wet');step(1,'soft');step(1,'stone');
+     return shoes.slice(start);
+   });
+-  assert.ok(run.length===4&&run.every(s=>!s.residue),'calibration samples never affect live soles');
++  assert.ok(run.slice(0,4).every(s=>!s.residue),'calibration samples never affect live soles');
++  const traces=run.filter(s=>s.residue);
++  assert.equal(traces.length,3);
++  assert.ok(traces.every(s=>s.x<0&&/^sole_film/.test(s.clip)));
++  assert.ok(traces[0].g>traces[1].g&&traces[1].g>traces[2].g);
+   console.log('PASS',kind,steps.length,'contacts,',wet.length,'decaying water traces, mute, wall and release');

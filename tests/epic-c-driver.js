@@ -39,6 +39,9 @@ window.epicQADrivers.c=({G,held,src,fresh,t,tap,set,release,PB,opts={}})=>{
   return true;
  }
  if(m==='epc-signal'){if(w.ready&&t-d.last>.65){tap('LMR'[w.order.indexOf(w.target)]);d.last=t;}return true;}
+ // 1.5: walk under the bells together, then share the counterweight and let go after two knocks.
+ if(m==='epc-passage'){axes(false,false,true);return true;}
+ if(w.phase==='hand-brace'&&w.ready){release();return true;}
  if(m==='epc-span'){
    const lean=w.lean||0, correction=Math.abs(lean)>.18;
    axes(correction&&lean>0,correction&&lean<0,Math.abs(lean)<.32);
@@ -47,7 +50,7 @@ window.epicQADrivers.c=({G,held,src,fresh,t,tap,set,release,PB,opts={}})=>{
  if(m==='epc-catch'){if(w.ready&&w.target&&t-d.last>.64){tap(w.target);d.last=t;}return true;}
  if(m==='epc-rail'&&w.phase==='handrail'){
   const target=w.side*2.4;
-  axes(w.x>target+.25,w.x<target-.25,Math.abs(w.x-target)<.6&&w.canTap!==false);
+  axes(w.x>target+.25,w.x<target-.25,Math.abs(w.x-target)<.6&&w.canTap!==false&&!w.waitingForRelease);
   return true;
  }
  if(m==='epc-cross'){

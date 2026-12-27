@@ -1,0 +1,71 @@
+--- a/tests/finale.cjs
++++ b/tests/finale.cjs
+@@ -4,2 +4,3 @@
+ const phone=require('./phone.cjs'),run=process.env.CHOICE==='R';
++const knock=process.env.KNOCK==='1',gap=run?263:712;
+ phone(10,async({page,assert,kind,wait,state,touch,mode,events})=>{
+@@ -17,3 +18,3 @@
+   await touch('Z');
+-  await wait(()=>document.getElementById('cap').dataset.id==='e1');
++  await wait(()=>document.getElementById('cap').dataset.id===PB.lineTake('e1'));
+   assert.match(await page.locator('#cap').textContent(),/^Captain/);
+@@ -22,2 +23,14 @@
+   await mode('choice');
++  const prompt=knock?'nr_door_twice':'nr_door_directions';
++  assert.equal((await seen('v_nr_door_phone')).length,1);
++  assert.equal(await page.locator('#kZ').count(),knock?1:0);
++  if(knock){
++    assert.equal((await state()).world.knockGap,gap/1000);
++    await page.focus('#game');await page.keyboard.press('Space');
++    await wait(()=>events.some(e=>e.name==='chapel_tap0'));
++    await page.tap('#repeat');
++    await wait(id=>document.getElementById('cap').dataset.id===id,prompt);
++    assert.equal((await state()).world.answered,false);
++    assert.equal(await page.evaluate(()=>[...PB.srcs].filter(s=>/^(chapel_tap|pass_tap)/.test(s.n)&&!s.stopping&&!s.dead).length),0);
++  }
+   for(const k of ['Q','E']){
+@@ -30,5 +43,19 @@
+   await touch('E');
+-  await wait(()=>document.getElementById('cap').dataset.id==='e7');
++  await wait(id=>document.getElementById('cap').dataset.id===id,prompt);
++  if(knock){
++    await touch('Z');
++    await wait(()=>events.filter(e=>e.name==='chapel_tap0').length===2);
++    await pause();
++    await wait(()=>document.getElementById('cap').dataset.id==='nr_knock_answer');
++    await wait(()=>PB.state.world.answered);
++    assert.equal(await page.evaluate(()=>PB.state.hand),null);
++    const pair=(await events()).filter(e=>/^(chapel_tap|pass_tap)/.test(e.name)).slice(-4);
++    assert.deepEqual(pair.map(e=>e.name),['chapel_tap0','chapel_tap1','pass_tap0','pass_tap0']);
++    for(const i of [0,2])assert.ok(Math.abs(pair[i+1].scheduled-pair[i].scheduled-gap/1000)<.005);
++    assert.ok(pair[0].x>0&&pair[2].x<0);
++    assert.equal((await seen('v_nr_knock_answer')).length,1);
++  }
++  const before=(await seen('v_'+prompt)).length;
+   await page.tap('#repeat');
+-  await wait(()=>events.filter(e=>e.name==='v_e7').length>1);
++  await wait(([id,n])=>events.filter(e=>e.name==='v_'+id).length>n,[prompt,before]);
+   await touch(run?'R':'L');
+@@ -74,2 +101,5 @@
+     assert.equal((await seen('yard_buzz')).length,5);
++    assert.equal((await seen('v_nr_knock_door')).length,Number(knock));
++    assert.equal((await seen('v_nr_stairs_order')).length,Number(knock));
++    assert.equal((await seen('v_epc_r10')).length,Number(!knock));
+   }else{
+@@ -88,2 +118,4 @@
+     assert.equal((await state()).world.knocks,2);
++    const taps=(await seen('pass_tap0')).slice(-2);
++    assert.ok(Math.abs(taps[1].at-taps[0].at-(knock?gap/1000:.286))<.18);
+     await pause();
+@@ -110,2 +142,4 @@
+     assert.equal((await seen('last_offer')).length,1);
++    for(const id of ['hand','hall'])assert.equal((await seen('v_nr_knock_'+id)).length,Number(knock));
++    assert.equal((await seen('v_nf_hand_ask')).length,Number(!knock));
+   }
+@@ -120,3 +154,4 @@
+   assert.equal((await state()).falls,0);
+-  console.log('PASS',kind,run?'tape':'hand',(await events()).length,'cues');
+-},{diff:2,story:{'epic.wardRecord':run?'destroy':'keep','epic.finnExposed':true,'epic.wardWitness':true}}).catch(e=>{console.error(e);process.exitCode=1;});
++  console.log('PASS',kind,run?'tape':'hand',knock?gap+' ms knock':'no knock',(await events()).length,'cues');
++},{diff:2,story:{'epic.wardRecord':run?'destroy':'keep','epic.finnExposed':true,'epic.wardWitness':true,
++  'epic.chapelLessonClue':knock,'epic.chapelKnockMs':knock?gap:null}}).catch(e=>{console.error(e);process.exitCode=1;});

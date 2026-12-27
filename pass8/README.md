@@ -35,7 +35,7 @@ Both shell scripts stop with `WRONG SERVER` unless the page comes from the copy 
 
 ## Not checked
 - Nobody has listened to this. Everything was measured from recordings.
-- The phone was locked all night, so the on-phone sound check and any test of our own 3D sound on the phone are still to do: `./overnight/native-verify.sh 1.4.1 22` with the phone unlocked.
+- The phone was locked all night, so the on-phone sound check and any test of our own 3D sound on the phone are still to do: `./overnight/verify-install.sh 1.4.1 22` with the phone unlocked.
 
 ## Waiting for the next build
 - Newer "Our own 3D sound" with a choice of measured ears: project library file `binaural-renderer/pb3d-for-episode-2.zip`, installed with `node pb3d-for-episode-2/install.mjs <episode 2 folder>`. It replaces `pb3d/`; reported to keep the loudness matching (check `quad|wind` x0.8 and `st_` x1.2 in `pb3d-ep2.js`). Not in 1.4.1.
