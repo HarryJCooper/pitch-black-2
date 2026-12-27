@@ -1,0 +1,128 @@
+--- a/game.js
++++ b/game.js
+@@ -425,7 +425,10 @@
+     if(moved){st-=dt;if(st<=0){
+       const gait=here?.stepInterval??clamp(.43/Math.sqrt(here?.rate??1),.35,.53);
+       st=gait*rnd(.95,1.06);foot^=1;
+-      fx('step'+Math.floor(rnd(0,5)),{fix:true,x:foot?.29:-.29,z:-.1,y:-1.3,g:stepGain,wet:here?.stepWet??.28,rate:here?.rate??1});
++      // The actual moved-to surface chooses a single contact footprint.
++      // No additional fake splash while blocked or standing still.
++      const contact=map.zone(me.x,me.z)||here,material=contact?.stepMaterial;
++      fx(material||'step'+Math.floor(rnd(0,5)),{fix:true,x:foot?.29:-.29,z:-.1,y:-1.3,g:typeof stepGain==='function'?stepGain(contact):stepGain,wet:contact?.stepWet??.28,rate:contact?.rate??1});
+     }}
+   });
+   return stop;
+@@ -465,7 +468,7 @@
+ }
+ 
+ // ------------------------------------------------------------------ 2. district five: a living district
+-SC.push({ name:'District Five',need:()=>[...V(/^m/,/^h[lrbf]$/,'pz','x','navmarket','lw_intro','lw_sellerCall','lw_helpChoice','lw_coinhunt','lw_return','lw_reward','lw_courierChoice','lw_useClue','lw_tail','lw_wait','lw_password','lw_archive','lw_crowd1','lw_crowd2','lw_crowdHelp','lw_crowdBroke','lw_archiveCall','lw_archiveStory','lw_nearPerson','lw_courierNear','lw_courierEscape','lw_courierOffer','nm_mid_seller_return',/^dm_market_/,/^nm_market_/,/^nm_post_/,/^nm_memorial(?:_|$)/,/^n3m_(?:archive|works)_/,'n4m_tape_near', 'dr_market_gate'),'market','cab','fountain','fire','zin','zout','ok','no','good','bump','door','doorc','creak','coins','step0','step1','step2','step3','step4','bell0','mbox','siren','cloth',...V('pm','pt','x1'),'tapeon','tapehiss','lw_market','lw_market_rustle','lw_cart','lw_creak','lw_vault','lw_throw','chain','clunk','drip0','bell1','bell2','wind','ns3_shutter_slide','ns3_brass_key'],async go(){
++SC.push({ name:'District Five',need:()=>['ns8_step_grit',...V(/^m/,/^h[lrbf]$/,'pz','x','navmarket','lw_intro','lw_sellerCall','lw_helpChoice','lw_coinhunt','lw_return','lw_reward','lw_courierChoice','lw_useClue','lw_tail','lw_wait','lw_password','lw_archive','lw_crowd1','lw_crowd2','lw_crowdHelp','lw_crowdBroke','lw_archiveCall','lw_archiveStory','lw_nearPerson','lw_courierNear','lw_courierEscape','lw_courierOffer','nm_mid_seller_return',/^dm_market_/,/^nm_market_/,/^nm_post_/,/^nm_memorial(?:_|$)/,/^n3m_(?:archive|works)_/,'n4m_tape_near', 'dr_market_gate'),'market','cab','fountain','fire','zin','zout','ok','no','good','bump','door','doorc','creak','coins','step0','step1','step2','step3','step4','bell0','mbox','siren','cloth',...V('pm','pt','x1'),'tapeon','tapehiss','lw_market','lw_market_rustle','lw_cart','lw_creak','lw_vault','lw_throw','chain','clunk','drip0','bell1','bell2','wind','ns3_shutter_slide','ns3_brass_key'],async go(){
+   PB.setRoom(.7,.22,4500,.018);put(0,2);
+   const ARC={x:14,z:-24},FTN={x:-9,z:-24},STALL={x:4.4,z:-1.8},COINS={x:23,z:-7},ARCHIVE={x:-19,z:-13},POST={x:-22,z:-1},MEMORIAL={x:-11,z:-36},WORKS={x:-29,z:-25};
+   const streetRects=[
+@@ -477,11 +480,11 @@
+     // Reconnection paths turn former dead ends into a small street network.
+     [-22,-19,-10,-4],[-6,1,-36,-31],[-2,4,-34,-27]
+   ], streetZones=[
+-    {test:(x,z)=>x<-20&&z<-18,name:'Covered works passage',room:[.46,.48,1850,.016],rate:.82,stepWet:.76},
++    {test:(x,z)=>x<-20&&z<-18,name:'Covered works passage',stepMaterial:'ns8_step_grit',room:[.46,.48,1850,.016],rate:.82,stepWet:.76},
+     {test:(x,z)=>z<-31,name:'Workers’ memorial',room:[1.6,.59,3000,.034],rate:.88,stepWet:.48},
+     {test:(x,z)=>x<-17&&z>-6,name:'Disused listening post',room:[.36,.23,2050,.015],rate:1.08,stepWet:.32},
+     {test:(x,z)=>x>19,name:'Cart workshop',room:[.72,.48,2700,.020],rate:1.06,stepWet:.46},
+-    {test:(x,z)=>x<-16,name:'Forgotten archive',room:[2.0,.63,2200,.042],rate:.8,stepWet:.85},
++    {test:(x,z)=>x<-16,name:'Forgotten archive',stepMaterial:'ns8_step_grit',room:[2.0,.63,2200,.042],rate:.8,stepWet:.85},
+     {test:(x,z)=>z<-19,name:'Courtyard',room:[1.35,.34,3300,.032],rate:.92,stepWet:.58},
+     {test:(x,z)=>z<-5,name:'Covered passage',room:[.86,.45,2700,.024],rate:1.05,stepWet:.66},
+     {test:()=>true,name:'Market square',room:[.55,.16,4800,.014],stepWet:.12}
+@@ -738,14 +741,14 @@
+ } });
+ 
+ // ------------------------------------------------------------------ 3. slater's arcade
+-SC.push({ name: "Slater's arcade", need: () => [...V(/^a(?!v_)/,/^dm_arcade_/,/^nm_arcade_/, 'n3m_arcade_latch', /^h[lrbf]$/,'da_near','nm_mid_arcade_left','dr_arcade_gate'), 'bar', 'cab', 'ball', 'ping', 'smack', 'win', 'point', 'lose', 'no', 'coins', 'applause', 'swing', 'good', 'woosh', ...V('x2'), 'tapeon','tapehiss','zin','zout','bump','ok','step0','step1','step2','step3','step4','chain','creak','doorc','lw_vault','clunk','lw_market','ep_archive_paper'], async go() {
++SC.push({ name: "Slater's arcade", need: () => ['ns8_step_metal',...V(/^a(?!v_)/,/^dm_arcade_/,/^nm_arcade_/, 'n3m_arcade_latch', /^h[lrbf]$/,'da_near','nm_mid_arcade_left','dr_arcade_gate'), 'bar', 'cab', 'ball', 'ping', 'smack', 'win', 'point', 'lose', 'no', 'coins', 'applause', 'swing', 'good', 'woosh', ...V('x2'), 'tapeon','tapehiss','zin','zout','bump','ok','step0','step1','step2','step3','step4','chain','creak','doorc','lw_vault','clunk','lw_market','ep_archive_paper'], async go() {
+   // Start outside the game room. An actual acoustic floor plan connects
+   // a radio alcove and a training machine to Slater's main hall.
+   PB.setRoom(.48,.29,4200,.018);put(0,2);
+   const MAIN={x:0,z:-16},RADIO={x:-10,z:-7},TRAIN={x:10,z:-7};
+   const map=acousticMap([[-4,4,-4,5],[-4,4,-12,-3],[-13,-3,-11,-4],[3,13,-11,-4],[-7,7,-20,-11]],[
+     {test:(x,z)=>x<-4,name:'Receiver alcove',room:[.32,.20,2900,.012],stepWet:.24,rate:.85},
+-    {test:(x,z)=>x>4,name:'Machine workshop',room:[.8,.46,3000,.025],stepWet:.50,rate:1.03},
++    {test:(x,z)=>x>4,name:'Machine workshop',stepMaterial:'ns8_step_metal',room:[.8,.46,3000,.025],stepWet:.50,rate:1.03},
+     {test:(x,z)=>z<-11,name:'Slater’s main hall',room:[.86,.38,4200,.026],stepWet:.45,rate:1},
+     {test:()=>true,name:'Arcade entrance',room:[.48,.29,4200,.018],stepWet:.24,rate:.94}
+   ]);PB.map=map;
+@@ -1116,17 +1119,17 @@
+ const cryptGalleryRects=[[-4.5,4.5,-12,5],[-11,-3,-1.8,2.2],[-14,-8,-3.5,4],[3,11,-4,0],[9,14,-6.5,3],[7,11,-11,-4.5],[2.5,10,-10.5,-7.5],[-18,-12,-1.8,2.2],[-20,-16,-4.8,3]];
+ const cryptShortcutRects=[[-19.7,-16.3,-12.5,-3.5],[-19,-3,-12,-9.1]];
+ const cryptGalleryZones=[
+-  {test:(x,z)=>x<-4.8&&z<-6.2,name:'Dry service conduit',room:[.39,.17,3000,.012],rate:.83,stepWet:.085},
++  {test:(x,z)=>x<-4.8&&z<-6.2,name:'Dry service conduit',stepMaterial:'ns8_step_grit',room:[.39,.17,3000,.012],rate:.83,stepWet:.085},
+   {test:(x,z)=>x<-15.8,name:'Sluice chamber',room:[.72,.32,2600,.016],rate:1.03,stepWet:.27},
+-  {test:(x,z)=>x<-7,name:'Old sleeping alcove',room:[.45,.22,1250,.013],rate:.88,stepWet:.36},
+-  {test:(x,z)=>x>7&&z<-5.8,name:'Abandoned drainage room',room:[1.48,.42,1850,.024],rate:.97,stepWet:.76},
++  {test:(x,z)=>x<-7,name:'Old sleeping alcove',stepMaterial:'ns8_step_grit',room:[.45,.22,1250,.013],rate:.88,stepWet:.36},
++  {test:(x,z)=>x>7&&z<-5.8,name:'Abandoned drainage room',stepMaterial:'ns8_step_wet',room:[1.48,.42,1850,.024],rate:.97,stepWet:.76},
+   {test:(x,z)=>x>8,name:'Names gallery',room:[1.85,.49,1700,.032],rate:.91,stepWet:.84},
+-  {test:()=>true,name:'Water gallery',room:[.92,.37,1700,.019],stepWet:.45}
++  {test:()=>true,name:'Water gallery',stepMaterial:'ns8_step_wet',room:[.92,.37,1700,.019],stepWet:.45}
+ ];
+ const makeCryptGallery=open=>acousticMap(open?[...cryptGalleryRects,...cryptShortcutRects]:cryptGalleryRects,cryptGalleryZones);
+ const cryptPull=(count,last,k)=>k==='L'||k==='R'?(k!==last?{count:count+1,last:k}:{count,last}):{count,last};
+ const cryptQuietLimit=(wrapped,drained,K,ease)=>((wrapped?.33:.42)-(drained?.07:0))/(K*ease);
+-SC.push({ name: 'The crypt', need: () => [...V(/^u/, 'x3', 'pt', /^nu_c_/, /^n3u_c_/, /^h[lrbf]$/, 'dr_crypt_gate','da_near'), 'lw_crypt','lw_drip','lw_grit','lw_creak','lw_vault','ep_comms_static','ep_flood_amb','ep_waterpump','ep_valve_clunk','ep_platform_creak','ep_shutter','ns3_sluice_release','grind','husk', 'draft', 'drip0', 'drip1', 'slap0', 'slap1', 'slap2', 'trip', 'breath', 'heart', 'bump', 'bell1', 'whistle', 'doorc', 'creak', 'clunk', 'chain', 'woosh', 'tapeon', 'tapehiss', 'mbox', 'mride', 'good','no','ok','cloth','glass','zin','zout', 'step0', 'step1', 'step2', 'step3', 'step4'], async go() {
++SC.push({ name: 'The crypt', need: () => ['ns8_step_grit','ns8_step_wet',...V(/^u/, 'x3', 'pt', /^nu_c_/, /^n3u_c_/, /^h[lrbf]$/, 'dr_crypt_gate','da_near'), 'lw_crypt','lw_drip','lw_grit','lw_creak','lw_vault','ep_comms_static','ep_flood_amb','ep_waterpump','ep_valve_clunk','ep_platform_creak','ep_shutter','ns3_sluice_release','grind','husk', 'draft', 'drip0', 'drip1', 'slap0', 'slap1', 'slap2', 'trip', 'breath', 'heart', 'bump', 'bell1', 'whistle', 'doorc', 'creak', 'clunk', 'chain', 'woosh', 'tapeon', 'tapehiss', 'mbox', 'mride', 'good','no','ok','cloth','glass','zin','zout', 'step0', 'step1', 'step2', 'step3', 'step4'], async go() {
+   // A saturated, suffocating lower world. The first sound is real water
+   // just below the feet; no generic suspense score over the loss of contact.
+   PB.setRoom(.84,.38,1650,.018);put(0,0);
+@@ -1184,16 +1187,11 @@
+   const flood=play('ep_flood_amb',{x:8.8,z:-9.6,y:-1.2,loop:true,g:.29,ref:2.7,wet:.37});
+   const alcove=play('lw_vault',{x:-11.5,z:1.4,loop:true,g:.105,ref:3,wet:.15,rate:.86});
+   const servicePump=play('ep_waterpump',{x:-18.3,z:-2.7,loop:true,g:.32,ref:3.5,wet:.17,rate:.78});
+-  let wetStepAt=0;
+-  const wetSteps=tick((dt,t)=>{
+-    if(S.mode!=='walk'||!held.F||!free||t<wetStepAt||S.area!=='Abandoned drainage room')return;
+-    wetStepAt=t+rnd(.49,.77);fx('slap'+pick([0,1,2]),{fix:true,x:pick([-.25,.25]),z:-.2,y:-1.28,g:.19,ref:2.2,wet:.34,rate:.84});
+-  });
+   let free=true;world.phase='search';const draught=play('draft',{...exit,loop:true,mode:'poi',g:.83,ref:4,wet:.23});
+   let walk=null,endRoute=null;
+   const attachGallery=()=>{
+     walk?.();endRoute?.();PB.map=galleries;
+-    walk=navigateMap(galleries,{free:()=>free,speed:3.2,stepGain:.48,onZone:z=>{
++    walk=navigateMap(galleries,{free:()=>free,speed:3.2,stepGain:()=>wrapped?.32:.48,onZone:z=>{
+       if(!z)return;S.area=world.area=z.name;PB.setRoom(...z.room);
+       if(z.name==='Dry service conduit'&&world.sluiceOpened&&!world.shortcutUsed){
+         world.shortcutUsed=true;store.set('epic.crypt.shortcutUsed',true);
+@@ -1279,7 +1277,7 @@
+     me_('good',.19);
+     free=true;draught.fade(.83,.28);mode('walk');
+   }
+-  endRoute();walk();wetSteps();discoveryTick();draught.stop(.16);flood.stop(.35);alcove.stop(.35);servicePump.stop(.30);S.surveyLandmarks=null;S.replayAction=null;S.goal=null;S.nav=null;PB.map=null;world.near=null;world.part=null;world.phase='lesson';
++  endRoute();walk();discoveryTick();draught.stop(.16);flood.stop(.35);alcove.stop(.35);servicePump.stop(.30);S.surveyLandmarks=null;S.replayAction=null;S.goal=null;S.nav=null;PB.map=null;world.near=null;world.part=null;world.phase='lesson';
+   mode('none');put(0,0);water.fix=true;water.x=-2.2;water.z=-4;water.g=world.sluiceOpened?.12:.29;PB.setRoom(.78,.33,1650,.016);
+   await say('nu_c_step',mum,{skip:false,gap:.06});S.aid='nu_c_step';mode('feet');W.on=true;W.steps=0;
+   // The lesson waits for the player; no fixed-duration teleport.
+@@ -1500,7 +1498,7 @@
+ registerMode('vault-ring',[['L','Turn left'],['R','Turn right'],['A','Fit stop'],['I','Leave the bench']],{ArrowLeft:'L',ArrowRight:'R',space:'A',e:'I'});
+ const vaultStopDelta=(target,angle)=>{const d=(target-angle)%360;return d>180?d-360:d< -180?d+360:d;};
+ const vaultPinRange=(indexed,done)=>indexed&&done===0?[18,30]:[60,140];
+-SC.push({ name: 'The vault', need: () => [...V(/^s/,/^t\d/,/^h[lrbf]$/,'navvault',/^nu_v_/, /^n3u_v_/, 'dr_vault_gate','da_near'), 'lw_vault','lw_creak','lw_grit','ep_archive_paper','ep_valve_clunk','ep_factory','ep_clockwork','ns3_wheel_ratchet','vault', 'tick', 'dial', 'clunk','no','good', 'whistle', 'vaultopen', 'tapeon', 'tapehiss','zin','zout','bump','step0','step1','step2','step3','step4',...BOOTS], async go() {
++SC.push({ name: 'The vault', need: () => ['ns8_step_grit','ns8_step_metal',...V(/^s/,/^t\d/,/^h[lrbf]$/,'navvault',/^nu_v_/, /^n3u_v_/, 'dr_vault_gate','da_near'), 'lw_vault','lw_creak','lw_grit','ep_archive_paper','ep_valve_clunk','ep_factory','ep_clockwork','ns3_wheel_ratchet','vault', 'tick', 'dial', 'clunk','no','good', 'whistle', 'vaultopen', 'tapeon', 'tapehiss','zin','zout','bump','step0','step1','step2','step3','step4',...BOOTS], async go() {
+   PB.setRoom(3.9,.57,2200,.061);put(0,0);
+   const world=S.world={part:'vault-explore',area:'Entrance passage',phase:'search',near:null,discoveries:[],wedge:false,stopRing:false,stopRingCentered:false,stopRingFitAttempts:0,pins:0};store.set('epic.vault.stopRing',false);
+   // Long, sparse, cold fields with a distinct left/right material.
+@@ -1509,11 +1507,11 @@
+   const archivalAir=play('lw_vault',{x:-7,z:-12,y:2.1,loop:true,g:.28,ref:5,wet:.66});
+   const machineAir=play('ep_factory',{x:12,z:-7,y:-.8,loop:true,g:.13,ref:4,wet:.36,rate:.87});
+   const vaultMap=acousticMap([[-5,5,-5,4],[3,10,-3,1],[7,13,-12,1],[1,10,-15,-10],[-5,4,-19,-10],[-2,2,-23,-16],[-11,-3,-3,1],[-12,-8,-14,1],[-11,-3,-17,-12],[-16,-10,-11,-6],[11,17,-9,-4],[13,17,-13.5,-8]],[
+-    {test:(x,z)=>x>13&&z<-9.1,name:'Service calibration bay',room:[.34,.12,3900,.009],stepWet:.12,rate:.97},
++    {test:(x,z)=>x>13&&z<-9.1,name:'Service calibration bay',stepMaterial:'ns8_step_metal',room:[.34,.12,3900,.009],stepWet:.12,rate:.97},
+     {test:(x,z)=>x<-11.8,name:'Records alcove',room:[.58,.24,1800,.016],stepWet:.28,rate:.89},
+-    {test:(x,z)=>x>12.7,name:'Maintenance room',room:[.69,.29,3700,.018],stepWet:.48,rate:1.08},
++    {test:(x,z)=>x>12.7,name:'Maintenance room',stepMaterial:'ns8_step_metal',room:[.69,.29,3700,.018],stepWet:.48,rate:1.08},
+     {test:(x,z)=>z<-16,name:'Safe chamber',room:[.84,.23,1950,.016],stepWet:.35,rate:.89},
+-    {test:(x,z)=>z<-8,name:'Stone archive',room:[3.6,.62,2250,.054],stepWet:.85,rate:.95},
++    {test:(x,z)=>z<-8,name:'Stone archive',stepMaterial:'ns8_step_grit',room:[3.6,.62,2250,.054],stepWet:.85,rate:.95},
+     {test:()=>true,name:'Entrance passage',room:[3.4,.54,2200,.054],stepWet:.38,rate:1.05}
+   ]);
+   PB.map=vaultMap;const goal={x:0,z:-21},secrets=[

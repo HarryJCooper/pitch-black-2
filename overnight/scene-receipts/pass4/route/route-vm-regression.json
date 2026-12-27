@@ -1,0 +1,618 @@
+{
+  "method": "exact frozen game.js acousticMap and navigateMap, exact frozen relief loop rectangles, exact logged t=120 player state; headless Node VM with held inputs and actual physics ticks only; no browser or audio playback",
+  "seed": {
+    "x": -5.47223864218887,
+    "z": -8.611818094688832,
+    "h": -74.46833333333332
+  },
+  "goal": {
+    "x": 6.8,
+    "z": -7.6
+  },
+  "cases": [
+    {
+      "name": "baseline",
+      "initial": {
+        "target": {
+          "x": -4,
+          "z": -9
+        },
+        "visible": false
+      },
+      "passed": 13,
+      "hiddenWaypoints": 369,
+      "maxSuccessfulSeconds": 14.05,
+      "runs": [
+        {
+          "driverDt": 0.025,
+          "engineDt": 0.016,
+          "time": 6.5,
+          "changes": 7,
+          "notVisible": 36,
+          "x": 4.934,
+          "z": -8.275
+        },
+        {
+          "driverDt": 0.025,
+          "engineDt": 0.032,
+          "time": 4,
+          "changes": 4,
+          "notVisible": 24,
+          "x": 4.941,
+          "z": -8.262
+        },
+        {
+          "driverDt": 0.025,
+          "engineDt": 0.064,
+          "time": 4.03,
+          "changes": 4,
+          "notVisible": 14,
+          "x": 5.04,
+          "z": -8.125
+        },
+        {
+          "driverDt": 0.06,
+          "engineDt": 0.016,
+          "time": 9.23,
+          "changes": 8,
+          "notVisible": 4,
+          "x": 4.899,
+          "z": -8.144
+        },
+        {
+          "driverDt": 0.06,
+          "engineDt": 0.032,
+          "time": 4.06,
+          "changes": 4,
+          "notVisible": 14,
+          "x": 4.933,
+          "z": -8.124
+        },
+        {
+          "driverDt": 0.06,
+          "engineDt": 0.064,
+          "time": 4.03,
+          "changes": 4,
+          "notVisible": 14,
+          "x": 5.04,
+          "z": -8.125
+        },
+        {
+          "driverDt": 0.1,
+          "engineDt": 0.016,
+          "time": 4.19,
+          "changes": 3,
+          "notVisible": 10,
+          "x": 4.81,
+          "z": -7.801
+        },
+        {
+          "driverDt": 0.1,
+          "engineDt": 0.032,
+          "time": 4.19,
+          "changes": 3,
+          "notVisible": 10,
+          "x": 4.93,
+          "z": -8.072
+        },
+        {
+          "driverDt": 0.1,
+          "engineDt": 0.064,
+          "time": 5.57,
+          "changes": 4,
+          "notVisible": 24,
+          "x": 5.051,
+          "z": -8.125
+        },
+        {
+          "driverDt": 0.2,
+          "engineDt": 0.016,
+          "time": 10.19,
+          "changes": 3,
+          "notVisible": 15,
+          "x": 4.887,
+          "z": -8.067
+        },
+        {
+          "driverDt": 0.2,
+          "engineDt": 0.032,
+          "time": 14.05,
+          "changes": 4,
+          "notVisible": 18,
+          "x": 4.856,
+          "z": -7.94
+        },
+        {
+          "driverDt": 0.2,
+          "engineDt": 0.064,
+          "time": 5.82,
+          "changes": 5,
+          "notVisible": 11,
+          "x": 5.026,
+          "z": -8.066
+        },
+        {
+          "driverDt": 0.35,
+          "engineDt": 0.016,
+          "stuck": true,
+          "changes": 2,
+          "notVisible": 73,
+          "x": -3.763,
+          "z": -9.001,
+          "h": -74.048
+        },
+        {
+          "driverDt": 0.35,
+          "engineDt": 0.032,
+          "stuck": true,
+          "changes": 2,
+          "notVisible": 81,
+          "x": -3.853,
+          "z": -9.001,
+          "h": -74.076
+        },
+        {
+          "driverDt": 0.35,
+          "engineDt": 0.064,
+          "time": 12.61,
+          "changes": 3,
+          "notVisible": 21,
+          "x": 5.027,
+          "z": -8.065
+        }
+      ]
+    },
+    {
+      "name": "fallback",
+      "initial": {
+        "target": {
+          "x": -5,
+          "z": -9
+        },
+        "visible": true
+      },
+      "passed": 13,
+      "hiddenWaypoints": 0,
+      "maxSuccessfulSeconds": 10.11,
+      "runs": [
+        {
+          "driverDt": 0.025,
+          "engineDt": 0.016,
+          "time": 4.14,
+          "changes": 4,
+          "notVisible": 0,
+          "x": 4.923,
+          "z": -8.265
+        },
+        {
+          "driverDt": 0.025,
+          "engineDt": 0.032,
+          "time": 3.87,
+          "changes": 4,
+          "notVisible": 0,
+          "x": 4.961,
+          "z": -8.257
+        },
+        {
+          "driverDt": 0.025,
+          "engineDt": 0.064,
+          "time": 3.78,
+          "changes": 4,
+          "notVisible": 0,
+          "x": 4.92,
+          "z": -8.136
+        },
+        {
+          "driverDt": 0.06,
+          "engineDt": 0.016,
+          "time": 4,
+          "changes": 4,
+          "notVisible": 0,
+          "x": 4.91,
+          "z": -8.141
+        },
+        {
+          "driverDt": 0.06,
+          "engineDt": 0.032,
+          "time": 3.84,
+          "changes": 4,
+          "notVisible": 0,
+          "x": 4.919,
+          "z": -8.126
+        },
+        {
+          "driverDt": 0.06,
+          "engineDt": 0.064,
+          "time": 3.78,
+          "changes": 4,
+          "notVisible": 0,
+          "x": 4.92,
+          "z": -8.136
+        },
+        {
+          "driverDt": 0.1,
+          "engineDt": 0.016,
+          "time": 3.76,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.849,
+          "z": -8.022
+        },
+        {
+          "driverDt": 0.1,
+          "engineDt": 0.032,
+          "time": 3.9,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.838,
+          "z": -7.81
+        },
+        {
+          "driverDt": 0.1,
+          "engineDt": 0.064,
+          "time": 3.9,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.917,
+          "z": -8.126
+        },
+        {
+          "driverDt": 0.2,
+          "engineDt": 0.016,
+          "time": 8.03,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.883,
+          "z": -8.054
+        },
+        {
+          "driverDt": 0.2,
+          "engineDt": 0.032,
+          "time": 10.11,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.859,
+          "z": -7.937
+        },
+        {
+          "driverDt": 0.2,
+          "engineDt": 0.064,
+          "time": 5.89,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.865,
+          "z": -7.715
+        },
+        {
+          "driverDt": 0.35,
+          "engineDt": 0.016,
+          "stuck": true,
+          "changes": 4,
+          "notVisible": 0,
+          "x": -2.355,
+          "z": -9.005,
+          "h": -73.88
+        },
+        {
+          "driverDt": 0.35,
+          "engineDt": 0.032,
+          "stuck": true,
+          "changes": 4,
+          "notVisible": 0,
+          "x": -2.388,
+          "z": -9.036,
+          "h": -73.908
+        },
+        {
+          "driverDt": 0.35,
+          "engineDt": 0.064,
+          "time": 5.76,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 5.046,
+          "z": -8.151
+        }
+      ]
+    },
+    {
+      "name": "fallback_adaptive_driver",
+      "initial": {
+        "target": {
+          "x": -5,
+          "z": -9
+        },
+        "visible": true
+      },
+      "passed": 15,
+      "hiddenWaypoints": 0,
+      "maxSuccessfulSeconds": 5.62,
+      "runs": [
+        {
+          "driverDt": 0.025,
+          "engineDt": 0.016,
+          "time": 4.14,
+          "changes": 4,
+          "notVisible": 0,
+          "x": 4.923,
+          "z": -8.265
+        },
+        {
+          "driverDt": 0.025,
+          "engineDt": 0.032,
+          "time": 3.87,
+          "changes": 4,
+          "notVisible": 0,
+          "x": 4.961,
+          "z": -8.257
+        },
+        {
+          "driverDt": 0.025,
+          "engineDt": 0.064,
+          "time": 3.78,
+          "changes": 4,
+          "notVisible": 0,
+          "x": 4.92,
+          "z": -8.136
+        },
+        {
+          "driverDt": 0.06,
+          "engineDt": 0.016,
+          "time": 4,
+          "changes": 4,
+          "notVisible": 0,
+          "x": 4.91,
+          "z": -8.141
+        },
+        {
+          "driverDt": 0.06,
+          "engineDt": 0.032,
+          "time": 3.84,
+          "changes": 4,
+          "notVisible": 0,
+          "x": 4.919,
+          "z": -8.126
+        },
+        {
+          "driverDt": 0.06,
+          "engineDt": 0.064,
+          "time": 3.78,
+          "changes": 4,
+          "notVisible": 0,
+          "x": 4.92,
+          "z": -8.136
+        },
+        {
+          "driverDt": 0.1,
+          "engineDt": 0.016,
+          "time": 3.76,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.849,
+          "z": -8.022
+        },
+        {
+          "driverDt": 0.1,
+          "engineDt": 0.032,
+          "time": 3.9,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.838,
+          "z": -7.81
+        },
+        {
+          "driverDt": 0.1,
+          "engineDt": 0.064,
+          "time": 3.9,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.917,
+          "z": -8.126
+        },
+        {
+          "driverDt": 0.2,
+          "engineDt": 0.016,
+          "time": 3.87,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.86,
+          "z": -8.062
+        },
+        {
+          "driverDt": 0.2,
+          "engineDt": 0.032,
+          "time": 3.84,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.821,
+          "z": -7.874
+        },
+        {
+          "driverDt": 0.2,
+          "engineDt": 0.064,
+          "time": 4.03,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.828,
+          "z": -7.912
+        },
+        {
+          "driverDt": 0.35,
+          "engineDt": 0.016,
+          "time": 5.62,
+          "changes": 5,
+          "notVisible": 0,
+          "x": 5.075,
+          "z": -8.509
+        },
+        {
+          "driverDt": 0.35,
+          "engineDt": 0.032,
+          "time": 4.45,
+          "changes": 6,
+          "notVisible": 0,
+          "x": 4.955,
+          "z": -8.212
+        },
+        {
+          "driverDt": 0.35,
+          "engineDt": 0.064,
+          "time": 4.54,
+          "changes": 5,
+          "notVisible": 0,
+          "x": 4.966,
+          "z": -8.058
+        }
+      ]
+    },
+    {
+      "name": "fallback_adaptive_widened",
+      "initial": {
+        "target": {
+          "x": -1,
+          "z": -9
+        },
+        "visible": true
+      },
+      "passed": 15,
+      "hiddenWaypoints": 0,
+      "maxSuccessfulSeconds": 4.7,
+      "runs": [
+        {
+          "driverDt": 0.025,
+          "engineDt": 0.016,
+          "time": 3.68,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.945,
+          "z": -8.206
+        },
+        {
+          "driverDt": 0.025,
+          "engineDt": 0.032,
+          "time": 3.65,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.893,
+          "z": -8.179
+        },
+        {
+          "driverDt": 0.025,
+          "engineDt": 0.064,
+          "time": 3.58,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.885,
+          "z": -8.034
+        },
+        {
+          "driverDt": 0.06,
+          "engineDt": 0.016,
+          "time": 3.62,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.887,
+          "z": -8.027
+        },
+        {
+          "driverDt": 0.06,
+          "engineDt": 0.032,
+          "time": 3.62,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.884,
+          "z": -8.034
+        },
+        {
+          "driverDt": 0.06,
+          "engineDt": 0.064,
+          "time": 3.58,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.885,
+          "z": -8.034
+        },
+        {
+          "driverDt": 0.1,
+          "engineDt": 0.016,
+          "time": 4.7,
+          "changes": 6,
+          "notVisible": 0,
+          "x": 4.883,
+          "z": -8.08
+        },
+        {
+          "driverDt": 0.1,
+          "engineDt": 0.032,
+          "time": 4.32,
+          "changes": 4,
+          "notVisible": 0,
+          "x": 4.923,
+          "z": -7.894
+        },
+        {
+          "driverDt": 0.1,
+          "engineDt": 0.064,
+          "time": 3.58,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.893,
+          "z": -8.033
+        },
+        {
+          "driverDt": 0.2,
+          "engineDt": 0.016,
+          "time": 3.6,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.867,
+          "z": -7.932
+        },
+        {
+          "driverDt": 0.2,
+          "engineDt": 0.032,
+          "time": 3.58,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.871,
+          "z": -7.915
+        },
+        {
+          "driverDt": 0.2,
+          "engineDt": 0.064,
+          "time": 3.97,
+          "changes": 4,
+          "notVisible": 0,
+          "x": 4.811,
+          "z": -7.546
+        },
+        {
+          "driverDt": 0.35,
+          "engineDt": 0.016,
+          "time": 3.95,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.877,
+          "z": -7.998
+        },
+        {
+          "driverDt": 0.35,
+          "engineDt": 0.032,
+          "time": 3.94,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.886,
+          "z": -8.028
+        },
+        {
+          "driverDt": 0.35,
+          "engineDt": 0.064,
+          "time": 3.52,
+          "changes": 3,
+          "notVisible": 0,
+          "x": 4.923,
+          "z": -8.288
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+[
+  {
+    "id": "nc_p_shared",
+    "speaker": "ear",
+    "text": "You kept both water branches supplied. The street cisterns are still running. Down here the current is low, but your footsteps are easier to hear.",
+    "direction": "Matter of fact, no praise or punishment.",
+    "extraDirection": "Natural connected conversational warning, no silence mid-sentence, target 7-9 seconds."
+  },
+  {
+    "id": "no_now",
+    "speaker": "finn",
+    "text": "Hold tight!",
+    "direction": "Sharp instinctive immediate warning, not screaming.",
+    "extraDirection": "Single crisp urgent command, just two words; articulate Hold tight, not a shout or any surrounding words."
+  },
+  {
+    "id": "na_f13",
+    "speaker": "pro",
+    "text": "Freight docket. Force Nine. Sealed papers. Destination scratched off. But they marked the collection point with a stamp.",
+    "direction": "Close tactile examination, fragments spoken naturally as details are uncovered.",
+    "extraDirection": "Quietly reads a real docket under pressure, not spaced fragments. Coherent connected phrases; target around seven seconds, no dead air. Pronounce Force Nine clearly."
+  },
+  {
+    "id": "no_queen",
+    "speaker": "finn",
+    "text": "Queen. Behind us! Get ready!",
+    "direction": "Recognition, escalating urgent short phrases with urgency but clear.",
+    "extraDirection": "One rapid urgent breath, no gap longer than 0.12 seconds; whole line in 1.5 to 2.3 seconds. Sharp recognition then command."
+  },
+  {
+    "id": "nb_r04",
+    "speaker": "archivist",
+    "text": "Mara Venn. Retained. Household confirmed; retain name on record. One bell, one bell, two bells.",
+    "direction": "Near desk intercom. Clerical routine, every bell group articulated distinctly.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "no_dodge",
+    "speaker": "finn",
+    "text": "That scraping? Megapedes. Hear it left, lean right. Hear it right, lean left.",
+    "direction": "Voice shifts from listening to concise instruction, urgent, clear sides and words.",
+    "extraDirection": "Brisk precise orientation instruction, smoothly linked like a friend warning while driving, emphasize left/right contrast. 130-170 words/minute."
+  },
+  {
+    "id": "nm_arcade_arrival",
+    "speaker": "ear",
+    "text": "Listen. We're inside. That's the cabinet in Slater's back room. Find him when you're ready; the Ministry can't hear over all this racket.",
+    "direction": "A breath of relief, bemused warmth, not hurried. Radio intimacy.",
+    "extraDirection": "Quietly guide a friend casually; natural conversational phrasing, no pauses between ordinary phrases."
+  },
+  {
+    "id": "nb_r06",
+    "speaker": "archivist",
+    "text": "Edda Sorn. Pending verification. No household verified. No personal record will be issued. One bell, two bells, one bell.",
+    "direction": "Distant dispatch terminal. Precise formal tone, unfeeling finality. Distinct bell groups.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nb_r05",
+    "speaker": "archivist",
+    "text": "Ivo Tern. Transferred. Recipient: custodial service. Name not required after handover. Two bells, one bell, one bell.",
+    "direction": "Recorded official, same neutral cadence but unnerving lack of concern. Distinct bell groups.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nu_k_recognize",
+    "speaker": "pro",
+    "text": "That was Mother's song. Why is it in a lock?",
+    "direction": "Uncanny recognition, very small voice, a question not an exposition.",
+    "extraDirection": "Confused realization immediately, articulate the whole exact question, not uncertain mumbling."
+  },
+  {
+    "id": "no_sound",
+    "speaker": "pro",
+    "text": "Listen. It’s stopped.",
+    "direction": "Barely above breeze, tension caused by sudden silence.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "na_r08",
+    "speaker": "passer",
+    "text": "The medicine. That's it. Thank you. Here, a Lantern quarter token. If the gate asks where you've been, tell them you helped us.",
+    "direction": "Surprised, relief almost too great to speak. A small sincere gift, no reward voice.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "no_left_pro",
+    "speaker": "pro",
+    "text": "No. We don’t.",
+    "direction": "Low and troubled, then agrees, a little breath between.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nu_v_instruction",
+    "speaker": "pro",
+    "text": "Three pins. Turn towards the ticking. When it's dead centre, press. Then find the next one.",
+    "direction": "Simple calm self-instruction; clearly distinguish turn from press.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nb_c02",
+    "speaker": "mum",
+    "text": "When you hear the little bell, stop. Turn towards the voice. You must be able to find the door yourself.",
+    "direction": "Gentle recorded instruction, almost a lullaby in manner but spoken, not sung. No named relationship.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nf_run_listen",
+    "speaker": "pro",
+    "text": "Listen.",
+    "direction": "Short hush, dread as the tape goes on.",
+    "extraDirection": "One word in a single quiet breath, then stop; no trailing breath or other voiced sound."
+  },
+  {
+    "id": "nf_cap_cost",
+    "speaker": "mask",
+    "text": "You have no idea what those names cost.",
+    "direction": "Suppressing something personal under institutional coldness; no shouting.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nc_b_safe",
+    "speaker": "pro",
+    "text": "I'm across. Find yourself another hiding place. Please.",
+    "direction": "Care, urgent but not theatrical.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "no_mother",
+    "speaker": "mum",
+    "text": "Shh. Listen. There you are.",
+    "direction": "Almost inaudible intimate recognition, loving on surface but with disturbing certainty. Pause meaningfully after listen; not whispered theatrically.",
+    "extraDirection": "Uncanny close, one short pause after Listen, no other long silence."
+  },
+  {
+    "id": "nf_rec_no",
+    "speaker": "cha",
+    "text": "Not now. Please.",
+    "direction": "Torn between fear and genuine urgency; no answer, not villainous.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nf_cap_locked",
+    "speaker": "pro",
+    "text": "I heard him too.",
+    "direction": "Conscience exposed, almost whispered; no self-justification.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nf_run_finn",
+    "speaker": "finn",
+    "text": "We'll find another way.",
+    "direction": "Soft, deliberately reassuring, but not enough; leave uncertainty.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "na_l09",
+    "speaker": "archivist",
+    "text": "She's through. Look at that. One name missing from their queue. Go, before the next patrol.",
+    "direction": "Relief kept quiet, one last practical instruction. No extended moralising.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nu_k_radio",
+    "speaker": "ear",
+    "text": "I'm back. Hear what the lock plays, then copy it. Left, middle, right. I'll stay quiet.",
+    "direction": "Relieved but disciplined, short practical direction then stop.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "na_r07",
+    "speaker": "ear",
+    "text": "If you carry it, there's one extra crossing. If not, the courier can try the other way. Take the tin, or leave it with him.",
+    "direction": "Neutral, honest tradeoff. No guilt.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nu_c_tradeoff_pro",
+    "speaker": "pro",
+    "text": "And if I lock it? There is nothing down here but that water.",
+    "direction": "Regaining composure, moral horror.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "no_question",
+    "speaker": "pro",
+    "text": "Then we find Slater. Before they make those papers disappear.",
+    "direction": "A decision now, practical resolve, not exposition.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nu_c_tradeoff",
+    "speaker": "mum",
+    "text": "If you leave it open, he could follow. He might hurt someone else. Lock it and you can walk away.",
+    "direction": "Calm reasoning, insidiously protective. Not a judgment screamed at the player.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "no_quiet",
+    "speaker": "finn",
+    "text": "That is not good news.",
+    "direction": "Dry but genuinely anxious, deliberately low.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nb_w08",
+    "speaker": "pro",
+    "text": "The street pipe's stopped. I won't pretend that doesn't matter.",
+    "direction": "A moment of guilt, grim and restrained.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nb_r03",
+    "speaker": "ear",
+    "text": "Three desks. Each clerk has a different bell code. Follow the ticking one first. You might learn where the papers went.",
+    "direction": "Quiet practical collaboration. Emphasize the actionable ticking sound; then leave room to move.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nc_p_valve",
+    "speaker": "w1",
+    "text": "Pressure fault. Shut the service sluice. Nobody comes through until the gauge settles.",
+    "direction": "Remote authority, shouted over industrial noise.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "no_docs",
+    "speaker": "finn",
+    "text": "Force Nine took the pumping station papers to Dusklight. Slater knows where they went.",
+    "direction": "Brisk while driving, matter-of-fact, specific stakes, not an announcement.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nf_run_reason",
+    "speaker": "pro",
+    "text": "I need to know what they did.",
+    "direction": "Trying to make an impossible choice coherent; no triumph.",
+    "extraDirection": "Quiet firm decision, not rushing, conversational target 2.5–3 seconds."
+  },
+  {
+    "id": "nf_hand_trust",
+    "speaker": "pro",
+    "text": "If I let go?",
+    "direction": "Childlike vulnerability under adult restraint; quick quiet question.",
+    "extraDirection": "Soft vulnerable question, let it land, about 1.3–2 seconds."
+  },
+  {
+    "id": "no_saved",
+    "speaker": "pro",
+    "text": "I can still feel his hand.",
+    "direction": "Very soft, remembering the effort, private, no melodrama.",
+    "extraDirection": "A small natural remembering statement in two to three seconds, not drawn out."
+  },
+  {
+    "id": "nc_b_delivery",
+    "speaker": "ear",
+    "text": "That parcel you carried across the tracks reached the depot. They've left me the old relay return. We can use it to open the brake without tripping the first alarm.",
+    "direction": "Real relief, quietly impressed, not sentimental.",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  }
+]

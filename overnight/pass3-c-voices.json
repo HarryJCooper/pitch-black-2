@@ -1,0 +1,38 @@
+[
+  {
+    "id": "n3c_ward_unready",
+    "speaker": "pro",
+    "text": "Timing corrections. Not names. I need two verified contradictions before this will take them.",
+    "direction": "Quietly curious, close, a practical observation."
+  },
+  {
+    "id": "n3c_ward_relay",
+    "speaker": "pro",
+    "text": "The alarms and the footsteps. I can post corrected timings to the maintenance register without giving them a single name. Or leave the plate alone.",
+    "direction": "Measured and considered; the decision belongs to the player."
+  },
+  {
+    "id": "n3c_ward_post",
+    "speaker": "ear",
+    "text": "The corrections are accepted. Maintenance has released a walkway above the second pressure gallery. Listen for the chain on the right. Reach it and Inspect if you want to use it.",
+    "direction": "Quietly pleased, then precise directional guidance."
+  },
+  {
+    "id": "n3c_pressure_open",
+    "speaker": "pro",
+    "text": "A maintenance walkway. The water's below my feet. That far chain is the exit.",
+    "direction": "A breath of relief, not triumphant; isolated from the flood."
+  },
+  {
+    "id": "n3c_pressure_exit",
+    "speaker": "pro",
+    "text": "The gate joins the gallery again, well past the current. Someone else can follow.",
+    "direction": "Soft practical satisfaction, low enough for stealth."
+  },
+  {
+    "id": "n3c_tower_flag",
+    "speaker": "pro",
+    "text": "An old wind flag. I'll take it onto the spans. It should snap on the side a gust is about to come from. I can brace away from the sound before the wind hits.",
+    "direction": "Discovery with a small smile, practical; slow the final sentence for clear instruction."
+  }
+]

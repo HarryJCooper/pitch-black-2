@@ -1,0 +1,1112 @@
+[
+ {
+  "id": "st_stone0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "rpg-audio/footstep00.mp3",
+    "sha256": "a709e542c492bf3e8e072b7b1d626e2e996ca5d991c651dcc6f4a161a9ce0443",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on stone: heel, roll and toe, take 1.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 16320,
+  "encoded_sha256": "acb4001cbeebd77447242f0b23193324e61677bee2dba2ed5a3091d582262c37",
+  "pcm_sha256": "0a841032c6c710590e96e81b7c9229acaa95818250a540740a21ed257f0bf18f",
+  "loudness": -21.5
+ },
+ {
+  "id": "st_stone1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "rpg-audio/footstep01.mp3",
+    "sha256": "8c39f0c345468572b1bf5c7d04b11a1ea362a27e9a0c310cdb2f79214f482761",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on stone: heel, roll and toe, take 2.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 16320,
+  "encoded_sha256": "471d887da3f957907721b60dac6a15edc2ded673438e6331576617e55c3c6947",
+  "pcm_sha256": "8ada63a04c790ccfd4452ae31c5988076bc98332f569cc623d9e9895594c53b1",
+  "loudness": -20.0
+ },
+ {
+  "id": "st_stone2",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "rpg-audio/footstep02.mp3",
+    "sha256": "9fc29fbaca2ddc27b52abd5d99edb21fed4b6b915bb4c0f72cd1b51c6c52304e",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on stone: heel, roll and toe, take 3.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 16320,
+  "encoded_sha256": "07d2a8b23e52cde4c9d69eb7cce481603b569f36be4dd3014c0272e6af86347e",
+  "pcm_sha256": "9c68d51a5a2a4577e9d82bb15ecae7ea0303c9514a8a3f26eb6e5dbe74cba5c8",
+  "loudness": -19.3
+ },
+ {
+  "id": "st_stone3",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "rpg-audio/footstep03.mp3",
+    "sha256": "6f455a331ff6f8522bf82ad12d0ccc9febe2e1f09e0b9e8323f1dff971befec1",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on stone: heel, roll and toe, take 4.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 16320,
+  "encoded_sha256": "cb62c0f6958fe3f1b6414438bceb8abdc39ac90982a6c48270124fe7ad94e2be",
+  "pcm_sha256": "815045eca58f4c97ede0910e1607423a390e7543a8fdcf6a53fce92b77266c05",
+  "loudness": -21.5
+ },
+ {
+  "id": "st_stone4",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "rpg-audio/footstep06.mp3",
+    "sha256": "2a1ba563f8c66d23e8ab1dd021ee4672efc5fabd50220f99228b2fce2cef6a35",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on stone: heel, roll and toe, take 5.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 16320,
+  "encoded_sha256": "886fc4016384b40e088640715aadd8aa310c1b808feb828d5c6296cf0fc13049",
+  "pcm_sha256": "69b387531274c0120a4f60640e14823963b495b58d4fdbe9b98eeeb9d2dcf1ee",
+  "loudness": -21.5
+ },
+ {
+  "id": "st_stone_turn0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Sole pivoting on stone, take 1.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 9120,
+  "encoded_sha256": "1d9b0b3b13179bfca4e7ffc14c13a82e3c4ebe28dcaeafc9d0188c2f70e6b902",
+  "pcm_sha256": "8b78b63a412db8bd2bddb005f76fbafb05932a5b2a05127e103f9ef1b2637957",
+  "loudness": -27.5
+ },
+ {
+  "id": "st_stone_turn1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Sole pivoting on stone, take 2.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 9120,
+  "encoded_sha256": "69124b5e2971e806592d4145e5272c664ddd074525c9c95cd75d70767e9f7a11",
+  "pcm_sha256": "852dfb39c4191ef2206d46e4680d3e4c6a4ca7edb16fa9e5e11ea0afcd916b13",
+  "loudness": -27.5
+ },
+ {
+  "id": "st_wet0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "rpg-audio/footstep00.mp3",
+    "sha256": "a709e542c492bf3e8e072b7b1d626e2e996ca5d991c651dcc6f4a161a9ce0443",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on wet: heel, roll and toe, take 1.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 22080,
+  "encoded_sha256": "53a44ebc369d61427cb5cb42f60832232520a7186b8c839a35e89bb1e50f3b84",
+  "pcm_sha256": "98dc1ec9e829a798437d592d4af1548ae268112166fe5db3d6192437402cd33e",
+  "loudness": -21.0
+ },
+ {
+  "id": "st_wet1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "rpg-audio/footstep01.mp3",
+    "sha256": "8c39f0c345468572b1bf5c7d04b11a1ea362a27e9a0c310cdb2f79214f482761",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on wet: heel, roll and toe, take 2.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 22080,
+  "encoded_sha256": "d3ade254825738179dbd542d2f31c1c8f988e6d0b5b9b570442be042004079d4",
+  "pcm_sha256": "2d1722c294a57ddc12da40aa1078e76a890bde35ae15da7648d9fdffb0ea2311",
+  "loudness": -21.0
+ },
+ {
+  "id": "st_wet2",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "rpg-audio/footstep02.mp3",
+    "sha256": "9fc29fbaca2ddc27b52abd5d99edb21fed4b6b915bb4c0f72cd1b51c6c52304e",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on wet: heel, roll and toe, take 3.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 22080,
+  "encoded_sha256": "08ef190a48610ac9f550b9349a9b025f054d1390b9cca4990d4159c81efc549f",
+  "pcm_sha256": "00ea933c3c578f3d1300426cb640d1db36a2b64b751cf2a0e97e86cfe40a8090",
+  "loudness": -21.0
+ },
+ {
+  "id": "st_wet3",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "rpg-audio/footstep03.mp3",
+    "sha256": "6f455a331ff6f8522bf82ad12d0ccc9febe2e1f09e0b9e8323f1dff971befec1",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on wet: heel, roll and toe, take 4.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 22080,
+  "encoded_sha256": "43ee683c7097b736650254218c00dc6924a8cdc8a133e459aae61c209e3cbd3a",
+  "pcm_sha256": "0715f678e7018eee13c18d5615616577b54bee47a3f68671bc88b16ca9cf0792",
+  "loudness": -21.0
+ },
+ {
+  "id": "st_wet4",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "rpg-audio/footstep06.mp3",
+    "sha256": "2a1ba563f8c66d23e8ab1dd021ee4672efc5fabd50220f99228b2fce2cef6a35",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on wet: heel, roll and toe, take 5.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 22080,
+  "encoded_sha256": "d8cca06278948b185be732bfeca7d5db009fc53b9db929e4573c48f4b76cd5b6",
+  "pcm_sha256": "cb4be9982b37028dd0b748f70df4f1fb4d5a1195926b76d326f71a734ff10b0a",
+  "loudness": -21.0
+ },
+ {
+  "id": "st_wet_turn0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Sole pivoting on wet, take 1.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 9120,
+  "encoded_sha256": "463d52e08d17961f718fd36fb71808f8dd21d7fda85e93732f18af0f65df2f66",
+  "pcm_sha256": "4009287ca72f00f5e9b45a2beec063f267914c8ff46db86bfa5674643ad6f06f",
+  "loudness": -27.0
+ },
+ {
+  "id": "st_wet_turn1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Sole pivoting on wet, take 2.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 9120,
+  "encoded_sha256": "5e5506bd3d7dd0bb38f779fa77ad3c6b8f5adeba5deb81f213efde803ba72022",
+  "pcm_sha256": "54c3f0454a90746b844b3135a2682998b53a29aaa1f5c7d86135ddb83f1578fa",
+  "loudness": -27.0
+ },
+ {
+  "id": "st_metal0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/impactPlate_light_000.mp3",
+    "sha256": "29645ce018db0073daaa00a63385afdcd7717a0119281be42be1f669af775236",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on metal: heel, roll and toe, take 1.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 21120,
+  "encoded_sha256": "c6e914419e261aaf34af6bc0ae3037d6c88045dff5b29476ca3d771d5186cfc4",
+  "pcm_sha256": "2899490baa5346664d02d5e43e6289463f0fdaee33056d52e3ad36375b736f32",
+  "loudness": -21.5
+ },
+ {
+  "id": "st_metal1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/impactPlate_light_001.mp3",
+    "sha256": "51eb3e49e30a10e3aa72eb9826a2e30f60235bb0005c5040b65f518476e594f6",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on metal: heel, roll and toe, take 2.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 21120,
+  "encoded_sha256": "fd401fbc0d4665890e49cb1c9ca9a352748c1e7e6eec7192378a70a03018be15",
+  "pcm_sha256": "f77226acf3b9cfd3145f9fe82f61508b1e885a18aa3bc4236fee4fc519c36142",
+  "loudness": -21.5
+ },
+ {
+  "id": "st_metal2",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/impactPlate_light_002.mp3",
+    "sha256": "6e16115a321c402648306da09f97a3bdf0e265d2b7b602ed4b0e25d57bd2faa1",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on metal: heel, roll and toe, take 3.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 21120,
+  "encoded_sha256": "1649891a8dd259e747e257892ce5de8d2f1db9e3169406dc1244d452b5923aa2",
+  "pcm_sha256": "f33aac9bc0fb333b62ae282f9f3c913fc85416d4b8f7efcc31ffdff43ff9dc86",
+  "loudness": -21.5
+ },
+ {
+  "id": "st_metal3",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/impactPlate_light_003.mp3",
+    "sha256": "b90750606ae2d2278283be77693c1eae54ed8904f9720c1fad884ad45801a608",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on metal: heel, roll and toe, take 4.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 21120,
+  "encoded_sha256": "9f3198f6388026a29fbee0931fa25ba73b1efe103180475159a40f7800a39e90",
+  "pcm_sha256": "cd3796a8e6193fe2dd3b5927e734d035ae929980507e3ff7c2dbe52556008dd1",
+  "loudness": -21.5
+ },
+ {
+  "id": "st_metal4",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/impactPlate_light_004.mp3",
+    "sha256": "6d81536cb458dfad10f80e1d4e0b22d21bfbae51c3c2734a05b154c3bff760d7",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on metal: heel, roll and toe, take 5.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 21120,
+  "encoded_sha256": "7d4077e5d0ed5f185c6ff97da103d40b6730601279d0b7790789edb6171c7674",
+  "pcm_sha256": "dd3e32e41cd4f141e9b262a0a3327f31a2b6bab3a7e64888416903588d30b963",
+  "loudness": -21.5
+ },
+ {
+  "id": "st_metal_turn0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Sole pivoting on metal, take 1.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 9120,
+  "encoded_sha256": "417ab43f999facfb5edd84ce1e6992d79107f809804dd91f25dc30103cb58e26",
+  "pcm_sha256": "8b402862f9781db399cf52f1de80ace0c96c2ef7c06ddcc585df1c52a710d6cc",
+  "loudness": -27.5
+ },
+ {
+  "id": "st_metal_turn1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Sole pivoting on metal, take 2.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 9120,
+  "encoded_sha256": "7691902e49d3eebf1f5bf5b47b6b33207c79658e2b1eb26a3527952899021d01",
+  "pcm_sha256": "1338327880f655e176735b3ebd3889a21137b97d5eabd1e94d48333e9f5b8658",
+  "loudness": -27.5
+ },
+ {
+  "id": "st_wood0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/footstep_wood_000.mp3",
+    "sha256": "3f1013cdc4c034484cb8105fd47ab9cf2863af76e30366ea63e7bef9a0f81668",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on wood: heel, roll and toe, take 1.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 17280,
+  "encoded_sha256": "c51579a354eb59cbff1f46c7f7c4134abc249c8148dd56ff10ed555ad7d75e4a",
+  "pcm_sha256": "27c74fb5975d20a418c2b943815c0bec7c8584cfae7dc7ff9054faae7138bb34",
+  "loudness": -21.5
+ },
+ {
+  "id": "st_wood1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/footstep_wood_001.mp3",
+    "sha256": "4363aadad40dd57adfac4d1e9efc80695b1a047b8f5867fe9117ebbd6d2bdf72",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on wood: heel, roll and toe, take 2.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 17280,
+  "encoded_sha256": "4239006667577771ba9dc5b93bc180ff1475cdf872f9459ad9f6eebba756cbe8",
+  "pcm_sha256": "cb6b576130703222fa74244ac803d6ad74b258bbe100314e360aded029fb6804",
+  "loudness": -21.5
+ },
+ {
+  "id": "st_wood2",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/footstep_wood_002.mp3",
+    "sha256": "8801899b1795bfc58d9436ca3f23e4d881ad04959214b9ba2cb21819d2902940",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on wood: heel, roll and toe, take 3.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 17280,
+  "encoded_sha256": "5d92600ca363b6b89c0ac047b89730d45a2e4189fc65814493131c484d27a964",
+  "pcm_sha256": "fa6dfadc72a39e29de640fbdd209735a2298e53e0d61456925c39b49215e7339",
+  "loudness": -21.5
+ },
+ {
+  "id": "st_wood3",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/footstep_wood_003.mp3",
+    "sha256": "583a75031b7e81842d6079fff5244dfd68bcae6e05a9e57f979a3571ae24f336",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on wood: heel, roll and toe, take 4.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 17280,
+  "encoded_sha256": "415f78b5b5d4a830e6aca988be88a4b57442bc7bce7f810957bde98e36745b86",
+  "pcm_sha256": "8c2555651604e0339d24b69bc8495f16409ced99e379a72140c790360d675793",
+  "loudness": -21.5
+ },
+ {
+  "id": "st_wood4",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/footstep_wood_004.mp3",
+    "sha256": "40015b14171de02959deb097cfb6028ec18c351b79e70b4890703fe029c0734f",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on wood: heel, roll and toe, take 5.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 17280,
+  "encoded_sha256": "f216531263004abc6579824f6e4cea09d7ceac0a13d24b0be0201632904c07f6",
+  "pcm_sha256": "4a36da45dc4712d554c4bf0f72e79682ea105860ca56a5acb5da78bbf3c4d7a0",
+  "loudness": -21.5
+ },
+ {
+  "id": "st_wood_turn0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Sole pivoting on wood, take 1.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 9120,
+  "encoded_sha256": "0f13375a244bb41595c2d4008ab53026ae3514c546fec634c10da6c236c89756",
+  "pcm_sha256": "7f2245960fc6372aadff0a57b8f77ee4d864ff52aea38c413bea41f8cf928fdb",
+  "loudness": -27.5
+ },
+ {
+  "id": "st_wood_turn1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Sole pivoting on wood, take 2.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 9120,
+  "encoded_sha256": "af14cb2d65f0d9f7a48e5c8e6cca09675e542515fd064d5e583816a7d9f2e202",
+  "pcm_sha256": "fdfb762b5fc26fde78af5ebfb2d691f4df1ce403c9716c7d9e52c64bfddd327d",
+  "loudness": -27.5
+ },
+ {
+  "id": "st_grit0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/footstep_snow_000.mp3",
+    "sha256": "72ff30f6ed29a020f83387905f1df86cecff80b82ae4492ce70cc96a069df472",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on grit: heel, roll and toe, take 1.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 20160,
+  "encoded_sha256": "15a1db47928f98508dde2a99a331374c1d8ad210665b7936d80c40aacdd18d3d",
+  "pcm_sha256": "d9df8867bfa8f37555ec02af331227b4ad4703737d2c3b07eebd80863816adbe",
+  "loudness": -21.5
+ },
+ {
+  "id": "st_grit1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/footstep_snow_001.mp3",
+    "sha256": "25dcb61dec4efd1fc04a60a17eaec09919fe60eaa800444867cb2b8594971100",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on grit: heel, roll and toe, take 2.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 20160,
+  "encoded_sha256": "3b92ed7b535b7d62d0e47516a99523a6947ebea1f016e3cc8b98a416342bf0ed",
+  "pcm_sha256": "4b58748146727351508ca7cfc4a153663cea7e51da04a9479d0423da3011773b",
+  "loudness": -21.5
+ },
+ {
+  "id": "st_grit2",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/footstep_snow_002.mp3",
+    "sha256": "286e5a4a32e69e0c7de8bbc15488573ea66f3e565764dafba53440b0d1535af6",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on grit: heel, roll and toe, take 3.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 20160,
+  "encoded_sha256": "ec95e7faae4958376d70fa4b57f69d5431a7cdaf6b25f7353ab5dadff7a95519",
+  "pcm_sha256": "7650b5eca0e9de7dc7f8ea85cb6cc042227ea80c68095d21e91a779f9a916c41",
+  "loudness": -21.5
+ },
+ {
+  "id": "st_grit3",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/footstep_snow_003.mp3",
+    "sha256": "b9863314d7b5c34d0875ed88ad50821b46b41bf361cbf4e9f822a9acd35c69b3",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on grit: heel, roll and toe, take 4.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 20160,
+  "encoded_sha256": "1234ae964701637a3a53454c20025ed10aa8524cdf68ebf928903826bdeb9ef5",
+  "pcm_sha256": "42c976842b0d357cfcfe61171c0d1976b0b1abebf4cc69494ddeef2067e14695",
+  "loudness": -21.5
+ },
+ {
+  "id": "st_grit4",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/footstep_snow_004.mp3",
+    "sha256": "be40aaa9b3396562451640037f6f240fe6bb0d897b27ac1ee60e9e942f1c3059",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on grit: heel, roll and toe, take 5.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 20160,
+  "encoded_sha256": "fa14403c4a8b4e40ea7e34a93b2a4ba4d0dffb2f95a0b95a11ec9ce2c408ebd8",
+  "pcm_sha256": "2c08e0fe67a8a6463b17b4a257183e9a039bacf1ae03d6877fe0cee8e24c2007",
+  "loudness": -21.5
+ },
+ {
+  "id": "st_grit_turn0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Sole pivoting on grit, take 1.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 9120,
+  "encoded_sha256": "b8997fb939289e219f92f76f99a4c0854ac042c3b738dfda8faf6ed218d6f6aa",
+  "pcm_sha256": "1d232a84f9a5fef7ed4a86b3007513fb85cd8a4cf9909c4d4186c8970d79191c",
+  "loudness": -27.5
+ },
+ {
+  "id": "st_grit_turn1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Sole pivoting on grit, take 2.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 9120,
+  "encoded_sha256": "222454220926e914e0358736467cf9bcbf032f8a730d5b734fc47401dd852070",
+  "pcm_sha256": "e39efdad1e234bb6ab46c9f5669cf3f74d8e4fe4c773d153209b5d3965435289",
+  "loudness": -27.5
+ },
+ {
+  "id": "st_soft0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/footstep_carpet_000.mp3",
+    "sha256": "30430c6ff8ef7cf77c21627cd0b3e870055c27372b1d2ce7e23a40907aa0c12b",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on soft: heel, roll and toe, take 1.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 14400,
+  "encoded_sha256": "631fcadeb9992da2b1472f3932a12dfa94178dc1b884210f0c4d4a5274e24231",
+  "pcm_sha256": "b17b3c607439232d31e8b4e959f64e1f80aaf5d5596deec219092baea2ba29ca",
+  "loudness": -24.5
+ },
+ {
+  "id": "st_soft1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/footstep_carpet_001.mp3",
+    "sha256": "aa59f9d63b7bdaef818b9857d87d9280790f8e442da777764c25082fe8e2f3c8",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on soft: heel, roll and toe, take 2.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 14400,
+  "encoded_sha256": "d2460fd4fb69b369388499bdcbefd0bdcf0e840fce51f77fccb2bd3c7f875380",
+  "pcm_sha256": "d762a22e67de268b0216da338e4c84ca12a4c5bb8cfe39c7ad565321c850d480",
+  "loudness": -24.5
+ },
+ {
+  "id": "st_soft2",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/footstep_carpet_002.mp3",
+    "sha256": "aa59f9d63b7bdaef818b9857d87d9280790f8e442da777764c25082fe8e2f3c8",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on soft: heel, roll and toe, take 3.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 14400,
+  "encoded_sha256": "30e8301d615a3bd91f2ab779460c2e539ec8b5ba6249727a4692280bb7ce98e6",
+  "pcm_sha256": "d9a3f13adb08c7f6d6553dc3bc74a5d56a91dfcdb1899e9b9df10748348656f1",
+  "loudness": -24.5
+ },
+ {
+  "id": "st_soft3",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/footstep_carpet_003.mp3",
+    "sha256": "ce22f5eac6598df2341cf5ab30c9d667c9bc42368b0ebe85e216fcc1ad81ee8f",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on soft: heel, roll and toe, take 4.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 14400,
+  "encoded_sha256": "38fa18fb6254b17d45189612d739d3a0861cddbe1e8b5cce1129f6333aaf0ccf",
+  "pcm_sha256": "b0c86801a09c61453149dd70a6133964c2f25d81445ddbb39901d0760ac30be7",
+  "loudness": -24.5
+ },
+ {
+  "id": "st_soft4",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/footstep_carpet_004.mp3",
+    "sha256": "ce22f5eac6598df2341cf5ab30c9d667c9bc42368b0ebe85e216fcc1ad81ee8f",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Player footstep on soft: heel, roll and toe, take 5.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 14400,
+  "encoded_sha256": "2b6997eacb23455c79548e928bd56a9b2a5d8143dc5cf29d4eb3500916a13cc5",
+  "pcm_sha256": "6551aa6cebaed18d660491970042358883a51aaca3d77ca0836af554c9f1cc77",
+  "loudness": -24.5
+ },
+ {
+  "id": "st_soft_turn0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Sole pivoting on soft, take 1.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 9120,
+  "encoded_sha256": "ae8b384e8a87393e29b0f69982f51028f3318cf525b1bff2ba699b6bc6c5ceb5",
+  "pcm_sha256": "4e8e70aa301b29337f51157cc0e396ac55fad77fe60bdc777f7efeb882ba0347",
+  "loudness": -30.5
+ },
+ {
+  "id": "st_soft_turn1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Sole pivoting on soft, take 2.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 9120,
+  "encoded_sha256": "5b950b40dde0382b607d3c3870ba2b1daa2879e690dddacf1bcb72a4079ef5e4",
+  "pcm_sha256": "a659b9fac3d2191e22454bd61a6f6e6225e84a78adc185f13a83237404fe23dd",
+  "loudness": -30.5
+ },
+ {
+  "id": "boot0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "rpg-audio/footstep05.mp3",
+    "sha256": "232e04f7f2492c5ec8a2d611d909b158a652d1e97f009145815c9875634341b8",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Patrol boot with steel heel and toe on stone, take 1.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 22080,
+  "encoded_sha256": "316e05b5c6d11f115c821f5ef4b8b85af25c07c72a15388a2094252d9b9710d4",
+  "pcm_sha256": "cdeada38f49ced5c57a4c6921a76ee9d656e53fd550cb973524dbf5d07b6ab9d",
+  "loudness": -21.5
+ },
+ {
+  "id": "boot1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "rpg-audio/footstep07.mp3",
+    "sha256": "6c1e06ba220b3550c0b0b6b0e0503e804557e91dec56eb817ded116cc76b6b3d",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Patrol boot with steel heel and toe on stone, take 2.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 22080,
+  "encoded_sha256": "1628525587b279ee3c222874f9c498f049633e8f0ae804dd42bea31e97bbf839",
+  "pcm_sha256": "5d2ad9fd2b9b26d996a9b12f5e2aa36194945750c9231a5347aaa1a661aca7f0",
+  "loudness": -21.5
+ },
+ {
+  "id": "boot2",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "rpg-audio/footstep08.mp3",
+    "sha256": "52473b60279c58234bc0fb77210cf91e2244c125fc78a835e9a9fbb2bd55ee3c",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Patrol boot with steel heel and toe on stone, take 3.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 22080,
+  "encoded_sha256": "7f7986d3f249f6dbf706773e937dff27a7d850940ff92392b90f89aa8b9a10b8",
+  "pcm_sha256": "7131bdc88bf2ba79356ed197c5d66b7b4be5c42c06294006753f8e588d185a5d",
+  "loudness": -21.5
+ },
+ {
+  "id": "boot3",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "rpg-audio/footstep09.mp3",
+    "sha256": "1a756bbf785181b4c0c7dd579bea797e90c82d518d183670b48b1687e28df593",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Patrol boot with steel heel and toe on stone, take 4.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 22080,
+  "encoded_sha256": "0b9625087fbd2243f646b3d075c7a38c77311582d763d9db31a7df81dac41b2e",
+  "pcm_sha256": "237a808fd97edf9df28844ace86aa0929388c888c1260c3e383c2a9ae8398918",
+  "loudness": -21.5
+ },
+ {
+  "id": "boot4",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "rpg-audio/footstep04.mp3",
+    "sha256": "9ceb5230b14d9f2887efe15450b0d09d3d58a7364906dd74305f7eaf131fdb5d",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Patrol boot with steel heel and toe on stone, take 5.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 22080,
+  "encoded_sha256": "692d934e232c12efc0083e5e109e1991e8c304a0caebc8fe951af57e56ccd630",
+  "pcm_sha256": "c3240e306c623970e09fc335faeb5a05b6173a9fad0e384bd3862b1bbb76d69b",
+  "loudness": -21.5
+ },
+ {
+  "id": "bump",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Shoulder and hand meeting a wall, then cloth sliding off it.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 20160,
+  "encoded_sha256": "65a18d48636615c9094b54e48bcf28a5ed450c3c6891be7bdd91b71644779a1c",
+  "pcm_sha256": "0814130d7f12c34577f966d1b64e7a7463fcac6f7b7e89b902cd9aade0d5412c",
+  "loudness": -23.0
+ },
+ {
+  "id": "quad_idle",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Quad bike single-cylinder engine ticking over.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 161978,
+  "encoded_sha256": "bd53a527b6f640f57ddfbf0c72406b5fe4edbfa2526a4b05978ba53738e46cee",
+  "pcm_sha256": "51c790fda887e1fb943fa93774bb2c6ef5d4ad2dcb1652352e3144bf7990b029",
+  "loudness": -22.1,
+  "loop": 3.0545416666666667
+ },
+ {
+  "id": "quad",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Quad bike engine at a steady ride.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 160183,
+  "encoded_sha256": "7252487754d3a10cb695376c5d1be7a97896373ba190cacfadac9a95f0f5a29d",
+  "pcm_sha256": "d35b13bd6728348f1371453df6992f18c5c83591d8921cbd5d3b914b26637984",
+  "loudness": -21.2,
+  "loop": 3.017145833333333
+ },
+ {
+  "id": "quad_hard",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Quad bike engine pulling hard.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 169646,
+  "encoded_sha256": "f08a32246a902c3abb032e03ea5f9e30a6e24c73bf02869e4b118596754a9995",
+  "pcm_sha256": "39c0c262ab3c41996b1165795c02e81e298ddcb031236feacd81215fb172d568",
+  "loudness": -20.5,
+  "loop": 3.2142916666666665
+ },
+ {
+  "id": "quad_tyre0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Knobbly tyre over loose grit, left side.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 159360,
+  "encoded_sha256": "e5f79a99806862ff33b1ff0dde7e23e60b57fae7c45033feb412c4152287539d",
+  "pcm_sha256": "d662a5c2c2247f71eb04576cf8bc2c651fa98ef8c346109850992824e6c420e7",
+  "loudness": -25.0,
+  "loop": 3.0
+ },
+ {
+  "id": "quad_tyre1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Knobbly tyre over loose grit, right side.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 159360,
+  "encoded_sha256": "0116c61ed0b0db0b90e394c4201ebd609b316778b0bed683d18f26a38792c22d",
+  "pcm_sha256": "83b611281be41a354ab29a58bb1001f002930a8bd11ebff7a2916d73627cad19",
+  "loudness": -25.0,
+  "loop": 3.0
+ },
+ {
+  "id": "quad_bump0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Quad bike front then rear wheels hitting a rut, chassis rattling.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 36000,
+  "encoded_sha256": "1fc0a196bac40dad8c7618a4238aa798428b02445b74b743eef28652d011edbe",
+  "pcm_sha256": "a82a98ed400f4993c78fcfe7088b43c35cc4a2bbf7f1b38058c9cf6d04f46b66",
+  "loudness": -19.6
+ },
+ {
+  "id": "quad_bump1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Quad bike front then rear wheels hitting a rut, chassis rattling.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 36000,
+  "encoded_sha256": "9a83c614f806beddfc3792700ad6f2db42aeb0cf2bd5ead55b15ce3bf5f1c2ba",
+  "pcm_sha256": "230f14937c88f241498376f6cb8643ea340c680f8dea2fe8d229b732c3665aec",
+  "loudness": -19.7
+ },
+ {
+  "id": "quad_bump2",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Quad bike front then rear wheels hitting a rut, chassis rattling.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 36000,
+  "encoded_sha256": "9d5b945c58e9a1ebe0d6faa8fb47694c083f014486da29a37b48490453dd7470",
+  "pcm_sha256": "403734c70455793492c5fea2c7f485aaba13c68add9cbb3d9ba8631ef8ae62fc",
+  "loudness": -19.5
+ },
+ {
+  "id": "quad_slide0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "freesound/tire_skid-1.mp3",
+    "sha256": "ab153b935ff9b5d2e2e344f2ce1de800c054dcda9bcd358f73ce6e95957fab02",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Tyres biting sideways and throwing grit as the bike leans.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 29760,
+  "encoded_sha256": "e66dd80cf26839e51dcbe036c0526609cd97e8b66f73a3754307bbd29e3ddcf9",
+  "pcm_sha256": "bd3bc9df604f1ff8b2e49ff9f857ab55cac26a900a5c6bb22e10142d1b82e704",
+  "loudness": -20.0
+ },
+ {
+  "id": "quad_slide1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "freesound/tire_skid-2.mp3",
+    "sha256": "2a31477262270602bdaec1c2f8487a781729f1b5fe42bc293792cbb09dee9189",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Tyres biting sideways and throwing grit as the bike leans.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 29760,
+  "encoded_sha256": "827f1de60c4cb07ec7d5faf162af2b2bebba1591add59059d303ec307a8bfaee",
+  "pcm_sha256": "fb71b34c603a98a9c7a1b2d5c5c236d07e76f905337ea08ab2c3f71b70fd9583",
+  "loudness": -20.0
+ },
+ {
+  "id": "quad_start",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Starter motor turning over, then the engine catching.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 81600,
+  "encoded_sha256": "efd7ff2f37dcc935a8d6942da9be6eaf0203f4fa2193b473e6d6ef4f5c21a959",
+  "pcm_sha256": "da376a582f5ab81d35596f9806750b8b9da268b8f209096cc04d3544a3f5189b",
+  "loudness": -20.0
+ },
+ {
+  "id": "ride_post0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Air folding round a roadside post as the bike goes by.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 26400,
+  "encoded_sha256": "32b0b78e99166619fd3910b2193d9ba9567e58a31a05a5f3f406855fb9ff31bd",
+  "pcm_sha256": "122f2e353604f5a851917b460fb3f127edb160eb1daaef40ef7ed56dc2e639c1",
+  "loudness": -21.0
+ },
+ {
+  "id": "ride_post1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Air folding round a roadside post as the bike goes by.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 26400,
+  "encoded_sha256": "bae6a8d71f81c6b6a1198370608905b14706709b60c35f01a775172cf187fa85",
+  "pcm_sha256": "6071b6866ed2fc706cb0705c7b63728d5daadd77a7e4c7ffffc8b04cfe1ab3a2",
+  "loudness": -21.0
+ },
+ {
+  "id": "ride_post2",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Air folding round a roadside post as the bike goes by.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 26400,
+  "encoded_sha256": "944362d5cb02c16b64d8b0c61700391b80d2b742fb30bc823dec599bdc62d348",
+  "pcm_sha256": "66bc6c7232b69c8beb36ac8fd45f691dbd3a6f7d2fccba3061b26a024c24e1e2",
+  "loudness": -21.0
+ },
+ {
+  "id": "ride_post3",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Air folding round a roadside post as the bike goes by.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 26400,
+  "encoded_sha256": "66bfe35cf50606d8ef5586766bcd037cdc00f0db92b95fb6bd66eceb949f78a6",
+  "pcm_sha256": "da51831b02a0bb01fcaedaa4c1e8858a1b4086cc5e36ec8e7d799279d33978cf",
+  "loudness": -21.0
+ },
+ {
+  "id": "mega",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Megapede running alongside: hard legs in a travelling wave, rasping breath, clicking jaws.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 159360,
+  "encoded_sha256": "4b042f9a70240436722246524a6abc6220eabf27e53b26e3975b4fcfe47478bd",
+  "pcm_sha256": "59a08ea165ad963fcaa35ba8554b090867848661b45904eb537eb7c5410f5285",
+  "loudness": -15.5,
+  "loop": 3.0
+ },
+ {
+  "id": "mega_call0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "opengameart/zombie-1.mp3",
+    "sha256": "b55caf621d9b9551338fdb4389aef5f40c3de582ada11b93d325388340c02087",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Megapede rasping call as it breaks out on one side.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 29760,
+  "encoded_sha256": "f4a6014b51a58caeea2a3ea1795e2cafcc2fad6d78e9f91058a912e16499843e",
+  "pcm_sha256": "bae9aa7971588b9f9fe81af612d0e4ea225dfd6ce909f86f5c1a9976b34118f9",
+  "loudness": -14.5
+ },
+ {
+  "id": "mega_call1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "opengameart/zombie-2.mp3",
+    "sha256": "c0515c2c377b0aa2fcfdc9c19c0d1f79dd6bd28c9b64a7c8dffa4e8ba1003570",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Megapede rasping call as it breaks out on one side.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 29760,
+  "encoded_sha256": "d5b11ed904f09fb071fa446309ed803f7d08d7722d656cd4a4f0654784a5e91b",
+  "pcm_sha256": "fc28787f47e76dd99374899e17788cbe90c938abedca78c11d25dc99fbce7678",
+  "loudness": -14.5
+ },
+ {
+  "id": "mega_call2",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "opengameart/zombie-3.mp3",
+    "sha256": "0a1a1bfb60b6dd7bafbf963e150b8e8a0e6728908b37b1ffe137a3fc8d30570f",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Megapede rasping call as it breaks out on one side.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 29760,
+  "encoded_sha256": "204fc0f31be4e7bebc932d0c809c9fbdcd6df3942af53217745afbd28f9cfeca",
+  "pcm_sha256": "bfe1dd5f7a2f13f376790f4d5ce1a4ae5d7d2e875339e5f36c9847305b05b235",
+  "loudness": -14.5
+ },
+ {
+  "id": "mega_miss0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Jaws snapping shut on air beside the ear, then the creature tumbling away through grit.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 55200,
+  "encoded_sha256": "07cef813c143c55c92f7839219c75afd2bb7054d5e262e167116d5d9520649c3",
+  "pcm_sha256": "c52e404203657e8451f1b0d7afda050b4a58eff98b10e79a64838627ad2e6059",
+  "loudness": -14.0
+ },
+ {
+  "id": "mega_miss1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [],
+  "description": "Jaws snapping shut on air beside the ear, then the creature tumbling away through grit.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 55200,
+  "encoded_sha256": "f4f5ba7a261b6467146a7ce6130d661e010d7c119d4ced34ff9d73e4bda7f96c",
+  "pcm_sha256": "c4eef95ffd0731646cda9bd9e7f7afa9c8f5014c8be3b30d0a903c6a4eeac51d",
+  "loudness": -14.0
+ },
+ {
+  "id": "mega_hit0",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/impactPlate_heavy_000.mp3",
+    "sha256": "a911fa53cb29214ece5ffcbe43f9c20b88d9189514bddd1ca410f2ec0339b0f6",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Megapede striking the bike: shell on steel, scrabbling legs.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 60000,
+  "encoded_sha256": "f366644c70811e19e5e4fd8da6cee0ce1acca9ea3bdfcf8583e5801fa771b40b",
+  "pcm_sha256": "1c25ec9f28b3d35c071f856a13e926f72b3fcd7ad1a2bad77f183bde2ae012d1",
+  "loudness": -12.1
+ },
+ {
+  "id": "mega_hit1",
+  "klass": "original composition or procedural / sourced CC0 replacement",
+  "source": [
+   {
+    "path": "impact-sounds/impactPlate_heavy_001.mp3",
+    "sha256": "803dca25385002470048feb73c20dc5e49574cffff81301831233dce0bfe3b95",
+    "license": "CC0-1.0"
+   }
+  ],
+  "description": "Megapede striking the bike: shell on steel, scrabbling legs.",
+  "rate": 48000,
+  "channels": 1,
+  "frames": 60000,
+  "encoded_sha256": "490fea94137e872f0bf8b722fd907ab4e2e232c47517a05c82326ba898b94437",
+  "pcm_sha256": "255a5d5bfb8de46f6ee82d498ad32889478691e70fe8fec5a61f2145c56f0f99",
+  "loudness": -12.5
+ }
+]

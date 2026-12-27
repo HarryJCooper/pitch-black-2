@@ -1,0 +1,11 @@
+{
+  "pendingTitleActionsAborted": 6,
+  "hiddenDemoCancelled": true,
+  "idleWatchdogDidNotResume": true,
+  "actualScenePreserved": true,
+  "lateResumeGuard": true,
+  "manualResumeWorks": true,
+  "hardStops": 7,
+  "caseNoteStops": 11,
+  "fixture": "actual production handlers, mocked event/audio lifecycle; not physical iOS"
+}

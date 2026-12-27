@@ -1,0 +1,303 @@
+{
+  "chapter": "pressure-tunnels",
+  "seen": [
+    "tunnel-tools",
+    "tunnel-note",
+    "tower-clamp",
+    "tower-transmission"
+  ],
+  "history": [
+    [
+      17,
+      "pressure-tunnels",
+      1.8506666666666667
+    ],
+    [
+      18,
+      "broken-signal-tower",
+      232.752
+    ],
+    [
+      8,
+      "Lara's lesson",
+      492.04266666666666
+    ]
+  ],
+  "phases": [
+    [
+      "pressure-tunnels",
+      "",
+      "none",
+      1.8506666666666667
+    ],
+    [
+      "pressure-tunnels",
+      "tunnel-intro",
+      "none",
+      5.344
+    ],
+    [
+      "pressure-tunnels",
+      "hunt",
+      "epc-hunt",
+      60.93333333333333
+    ],
+    [
+      "pressure-tunnels",
+      "hunt",
+      "none",
+      86.23466666666667
+    ],
+    [
+      "pressure-tunnels",
+      "hunt",
+      "epc-hunt",
+      118.06666666666666
+    ],
+    [
+      "pressure-tunnels",
+      "hunt",
+      "none",
+      142.96533333333332
+    ],
+    [
+      "pressure-tunnels",
+      "capsule-choice",
+      "choice",
+      168.00533333333334
+    ],
+    [
+      "pressure-tunnels",
+      "capsule-choice",
+      "none",
+      168.03733333333332
+    ],
+    [
+      "pressure-tunnels",
+      "hunt",
+      "epc-hunt",
+      199.2
+    ],
+    [
+      "pressure-tunnels",
+      "hunt",
+      "none",
+      219.032
+    ],
+    [
+      "broken-signal-tower",
+      "",
+      "none",
+      232.752
+    ],
+    [
+      "broken-signal-tower",
+      "tower-intro",
+      "none",
+      232.79466666666667
+    ],
+    [
+      "broken-signal-tower",
+      "tower-deck",
+      "none",
+      236.97066666666666
+    ],
+    [
+      "broken-signal-tower",
+      "tower-deck",
+      "walk",
+      245.13066666666666
+    ],
+    [
+      "broken-signal-tower",
+      "tower-discovery",
+      "none",
+      249.48266666666666
+    ],
+    [
+      "broken-signal-tower",
+      "tower-deck",
+      "walk",
+      256.02133333333336
+    ],
+    [
+      "broken-signal-tower",
+      "tower-discovery",
+      "none",
+      264.66133333333335
+    ],
+    [
+      "broken-signal-tower",
+      "tower-deck",
+      "walk",
+      281.85066666666665
+    ],
+    [
+      "broken-signal-tower",
+      "tower-deck",
+      "none",
+      286.6186666666667
+    ],
+    [
+      "broken-signal-tower",
+      "relay",
+      "epc-signal",
+      323.488
+    ],
+    [
+      "broken-signal-tower",
+      "relay",
+      "none",
+      329.06666666666666
+    ],
+    [
+      "broken-signal-tower",
+      "relay",
+      "epc-signal",
+      341.3706666666667
+    ],
+    [
+      "broken-signal-tower",
+      "relay",
+      "none",
+      346.94933333333336
+    ],
+    [
+      "broken-signal-tower",
+      "relay",
+      "epc-signal",
+      370.768
+    ],
+    [
+      "broken-signal-tower",
+      "relay",
+      "none",
+      376.016
+    ],
+    [
+      "broken-signal-tower",
+      "span",
+      "epc-span",
+      399.808
+    ],
+    [
+      "broken-signal-tower",
+      "span",
+      "none",
+      411.36
+    ],
+    [
+      "broken-signal-tower",
+      "span",
+      "epc-span",
+      438.48
+    ],
+    [
+      "broken-signal-tower",
+      "span",
+      "none",
+      453.26933333333335
+    ],
+    [
+      "Lara's lesson",
+      "",
+      "none",
+      492.04266666666666
+    ]
+  ],
+  "records": [],
+  "selected": [],
+  "falls": 1,
+  "maxBolts": 2,
+  "maxBrake": 2,
+  "calmBrake": true,
+  "maxLoad": 0,
+  "heldCrane": false,
+  "voices": [
+    "v_epc_t1",
+    "v_nc_p_entry",
+    "v_epc_t8",
+    "v_epc_t31",
+    "v_nc_p_trace",
+    "v_nc_p_rescue",
+    "v_dc_tunnel_hint",
+    "v_nc_p_valve",
+    "v_dc_tunnel_tools",
+    "v_epc_t11",
+    "v_epc_t6",
+    "v_epc_t15",
+    "v_epc_t3",
+    "v_epc_t4",
+    "v_nc_p_lower",
+    "v_epc_t19",
+    "v_dc_tunnel_note",
+    "v_epc_t21",
+    "v_epc_t22",
+    "v_epc_t23",
+    "v_epc_t24",
+    "v_epc_t25",
+    "v_nc_p_still",
+    "v_nc_p_pass",
+    "v_epc_t27",
+    "v_epc_t28",
+    "v_epc_t12",
+    "v_epc_t14",
+    "v_epc_t29",
+    "v_epc_t30",
+    "v_nc_b_open",
+    "v_nc_b_route",
+    "v_dc_tower_clamp",
+    "v_dc_tower_testimony",
+    "v_dc_tower_reply",
+    "v_epc_b3",
+    "v_epc_b4",
+    "v_epc_b5",
+    "v_epc_b6",
+    "v_epc_b8",
+    "v_epc_b29",
+    "v_epc_b11",
+    "v_epc_b12",
+    "v_epc_b13",
+    "v_epc_b14",
+    "v_epc_b15",
+    "v_epc_b16",
+    "v_epc_b23",
+    "v_epc_b24",
+    "v_nc_b_delivery",
+    "v_nc_b_risk",
+    "v_nc_b_noise",
+    "v_nc_b_ack",
+    "v_nc_b_reply",
+    "v_nc_b_safe",
+    "v_epc_b25",
+    "v_epc_b26",
+    "v_epc_b27",
+    "v_epc_b28"
+  ],
+  "state": {
+    "wardRecord": null,
+    "wardTrace": true,
+    "wardWitness": null,
+    "wardBypass": null,
+    "optional2": null,
+    "optional4": null,
+    "wardExit": null,
+    "wardDone": null,
+    "tunnels": true,
+    "tower": true,
+    "capsule": "carried",
+    "decoded": true,
+    "clamp": true,
+    "finnExposed": true,
+    "charlieLoad": null,
+    "finnYardHold": null,
+    "escape": null
+  },
+  "world": null,
+  "finished": false,
+  "mode": "none",
+  "scene": 8,
+  "now": 492.04266666666666,
+  "errs": [],
+  "warn": []
+}

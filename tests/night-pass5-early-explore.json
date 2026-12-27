@@ -1,0 +1,2929 @@
+{
+  "r": {
+    "railRolling": {
+      "samples": 654,
+      "misses": [],
+      "byLane": [
+        152,
+        382,
+        120
+      ]
+    },
+    "tapeInteractions": [
+      {
+        "t": 168.46133333333333,
+        "scene": 2,
+        "d": 1.8274684231762137,
+        "near": true
+      }
+    ],
+    "semanticOverlap": {
+      "protected": 2472,
+      "conflicts": []
+    },
+    "lateRouteQA": [],
+    "lateFlags": {},
+    "earlyEvidence": {
+      "interacts": [
+        {
+          "key": "11:f:flood-pressure-chart",
+          "scene": 11,
+          "t": 3.925333333333333,
+          "gallery": "f",
+          "id": "flood-pressure-chart",
+          "x": -4.684625709913053,
+          "z": -3.3437676791576068,
+          "fx": -6.7,
+          "fz": -3.7,
+          "distance": 2.046615497731859,
+          "sight": true
+        },
+        {
+          "key": "11:f:flood-relief-wheel",
+          "scene": 11,
+          "t": 6.597333333333333,
+          "gallery": "f",
+          "id": "flood-relief-wheel",
+          "x": -6.142065722182158,
+          "z": -7.822651683264612,
+          "fx": -6.4,
+          "fz": -9.8,
+          "distance": 1.994100413060909,
+          "sight": true
+        },
+        {
+          "key": "11:f:flood-missing-names",
+          "scene": 11,
+          "t": 12.405333333333333,
+          "gallery": "f",
+          "id": "flood-missing-names",
+          "x": 4.853050671880722,
+          "z": -8.171697221097645,
+          "fx": 6.8,
+          "fz": -7.6,
+          "distance": 2.0291499202559864,
+          "sight": true
+        },
+        {
+          "key": "12:r:rail-footway-map",
+          "scene": 12,
+          "t": 73.12533333333333,
+          "gallery": "r",
+          "id": "rail-footway-map",
+          "x": -7.711417880940446,
+          "z": -3.127146085097346,
+          "fx": -9.6,
+          "fz": -3.6,
+          "distance": 1.9468778198105399,
+          "sight": true
+        },
+        {
+          "key": "12:r:rail-lost-whistle",
+          "scene": 12,
+          "t": 80.15466666666667,
+          "gallery": "r",
+          "id": "rail-lost-whistle",
+          "x": 7.532823841098451,
+          "z": -7.389941503936254,
+          "fx": 9.5,
+          "fz": -7.4,
+          "distance": 1.9672018741079211,
+          "sight": true
+        },
+        {
+          "key": "12:r:rail-inspection-handset",
+          "scene": 12,
+          "t": 87.90933333333334,
+          "gallery": "r",
+          "id": "rail-inspection-handset",
+          "x": -8.016803850109785,
+          "z": -13.388839837846328,
+          "fx": -10,
+          "fz": -13.55,
+          "distance": 1.9897335416594786,
+          "sight": true
+        },
+        {
+          "key": "13:l:listen-wired-receiver",
+          "scene": 13,
+          "t": 264.49066666666664,
+          "gallery": "l",
+          "id": "listen-wired-receiver",
+          "x": -3.3125904795919396,
+          "z": -1.6440476723224322,
+          "fx": -5.15,
+          "fz": -2.55,
+          "distance": 2.048614987182946,
+          "sight": true
+        }
+      ],
+      "acquired": [
+        {
+          "key": "11:f:flood-pressure-chart",
+          "scene": 11,
+          "t": 4.549333333333333,
+          "gallery": "f",
+          "id": "flood-pressure-chart"
+        },
+        {
+          "key": "11:f:flood-relief-wheel",
+          "scene": 11,
+          "t": 7.818666666666667,
+          "gallery": "f",
+          "id": "flood-relief-wheel"
+        },
+        {
+          "key": "11:f:flood-missing-names",
+          "scene": 11,
+          "t": 14.746666666666666,
+          "gallery": "f",
+          "id": "flood-missing-names"
+        },
+        {
+          "key": "12:r:rail-footway-map",
+          "scene": 12,
+          "t": 73.74933333333334,
+          "gallery": "r",
+          "id": "rail-footway-map"
+        },
+        {
+          "key": "12:r:rail-lost-whistle",
+          "scene": 12,
+          "t": 81.14666666666666,
+          "gallery": "r",
+          "id": "rail-lost-whistle"
+        },
+        {
+          "key": "12:r:rail-inspection-handset",
+          "scene": 12,
+          "t": 89.98933333333333,
+          "gallery": "r",
+          "id": "rail-inspection-handset"
+        },
+        {
+          "key": "13:l:listen-wired-receiver",
+          "scene": 13,
+          "t": 269.0133333333333,
+          "gallery": "l",
+          "id": "listen-wired-receiver"
+        }
+      ],
+      "tunes": [
+        {
+          "key": "13:1",
+          "scene": 13,
+          "t": 254.75733333333332,
+          "round": 1,
+          "channel": 0
+        }
+      ],
+      "answers": [
+        {
+          "key": "13:1",
+          "scene": 13,
+          "t": 260.896,
+          "round": 1,
+          "pattern": [
+            2,
+            0,
+            1
+          ],
+          "learned": [
+            2,
+            0,
+            1
+          ],
+          "wired": false
+        },
+        {
+          "key": "13:4",
+          "scene": 13,
+          "t": 269.0133333333333,
+          "round": 4,
+          "pattern": [
+            2,
+            1,
+            0
+          ],
+          "learned": [
+            2,
+            1,
+            0
+          ],
+          "wired": true
+        }
+      ],
+      "banks": [
+        {
+          "key": "11:1",
+          "scene": 11,
+          "t": 18.709333333333333,
+          "bank": 1,
+          "relief": true,
+          "pressures": [
+            {
+              "side": 0,
+              "pressure": 0.33014400000000005
+            }
+          ]
+        },
+        {
+          "key": "11:2",
+          "scene": 11,
+          "t": 21.877333333333333,
+          "bank": 2,
+          "relief": true,
+          "pressures": [
+            {
+              "side": 1,
+              "pressure": 0.640144
+            },
+            {
+              "side": 2,
+              "pressure": 0.730144
+            }
+          ]
+        },
+        {
+          "key": "11:3",
+          "scene": 11,
+          "t": 35.306666666666665,
+          "bank": 3,
+          "relief": true,
+          "pressures": [
+            {
+              "side": 2,
+              "pressure": 0.532944
+            },
+            {
+              "side": 0,
+              "pressure": 0.568944
+            }
+          ]
+        },
+        {
+          "key": "11:4",
+          "scene": 11,
+          "t": 48.242666666666665,
+          "bank": 4,
+          "relief": true,
+          "pressures": [
+            {
+              "side": 2,
+              "pressure": 0.720096
+            }
+          ]
+        }
+      ]
+    },
+    "earlyFlags": {
+      "epic.flood.workerStory": true,
+      "epic.rail.parcel": true,
+      "epic.rail.serviceWire": true,
+      "epic.rail.lanternToken": true,
+      "epic.flood.inspectionCall": true,
+      "epic.flood.relief": true,
+      "epic.flood.rescue": true,
+      "epic.listening.dispatch": true,
+      "epic.listening.givePass": true,
+      "epic.listening.womanEscaped": true,
+      "epic.rail.delivery": true,
+      "epic.flood.docket": true,
+      "epic.listening.usedWire": true,
+      "epic.rail.footway": true
+    },
+    "bRoutes": [
+      {
+        "scene": 14,
+        "area": "Register of the Lost",
+        "event": "geometry",
+        "t": 346.608,
+        "id": "staff-closed",
+        "clear": false,
+        "sight": false,
+        "expected": false
+      }
+    ],
+    "history": [
+      {
+        "scene": 11,
+        "chapter": "epA-flood",
+        "t": 0.010666666666666666,
+        "falls": 0
+      },
+      {
+        "scene": 12,
+        "chapter": "epA-rail",
+        "t": 55.733333333333334,
+        "falls": 0
+      },
+      {
+        "scene": 2,
+        "chapter": "District Five",
+        "t": 120.87466666666667,
+        "falls": 0
+      },
+      {
+        "scene": 3,
+        "chapter": "Slater's arcade",
+        "t": 202.944,
+        "falls": 0
+      },
+      {
+        "scene": 13,
+        "chapter": "epA-listen",
+        "t": 252.67733333333334,
+        "falls": 0
+      },
+      {
+        "scene": 4,
+        "chapter": "The Lantern House",
+        "t": 287.09866666666665,
+        "falls": 0
+      },
+      {
+        "scene": 14,
+        "chapter": "epb-register",
+        "t": 344.65066666666667,
+        "falls": 0
+      },
+      {
+        "scene": 5,
+        "chapter": "The crypt",
+        "t": 436.48533333333336,
+        "falls": 0
+      }
+    ],
+    "seenModes": [
+      [
+        11,
+        "none",
+        0
+      ],
+      [
+        11,
+        "skip",
+        0.5
+      ],
+      [
+        11,
+        "walk",
+        1.1
+      ],
+      [
+        11,
+        "skip",
+        4
+      ],
+      [
+        11,
+        "walk",
+        4.5
+      ],
+      [
+        11,
+        "none",
+        6.6
+      ],
+      [
+        11,
+        "skip",
+        7.6
+      ],
+      [
+        11,
+        "walk",
+        7.8
+      ],
+      [
+        11,
+        "skip",
+        12.4
+      ],
+      [
+        11,
+        "none",
+        13.4
+      ],
+      [
+        11,
+        "walk",
+        14.7
+      ],
+      [
+        11,
+        "none",
+        18
+      ],
+      [
+        11,
+        "skip",
+        18.1
+      ],
+      [
+        11,
+        "epA-valve",
+        18.7
+      ],
+      [
+        11,
+        "none",
+        20.9
+      ],
+      [
+        11,
+        "skip",
+        21.3
+      ],
+      [
+        11,
+        "epA-valve",
+        21.9
+      ],
+      [
+        11,
+        "none",
+        33.5
+      ],
+      [
+        11,
+        "skip",
+        34
+      ],
+      [
+        11,
+        "choice",
+        34.6
+      ],
+      [
+        11,
+        "none",
+        34.6
+      ],
+      [
+        11,
+        "skip",
+        35
+      ],
+      [
+        11,
+        "epA-valve",
+        35.3
+      ],
+      [
+        11,
+        "none",
+        46
+      ],
+      [
+        11,
+        "skip",
+        46.6
+      ],
+      [
+        11,
+        "epA-docket",
+        47.2
+      ],
+      [
+        11,
+        "none",
+        47.2
+      ],
+      [
+        11,
+        "skip",
+        47.3
+      ],
+      [
+        11,
+        "epA-valve",
+        48.2
+      ],
+      [
+        11,
+        "none",
+        54.1
+      ],
+      [
+        11,
+        "skip",
+        54.5
+      ],
+      [
+        11,
+        "none",
+        55.4
+      ],
+      [
+        12,
+        "none",
+        55.7
+      ],
+      [
+        12,
+        "skip",
+        56.4
+      ],
+      [
+        12,
+        "epA-rail",
+        57
+      ],
+      [
+        12,
+        "none",
+        60
+      ],
+      [
+        12,
+        "skip",
+        60.5
+      ],
+      [
+        12,
+        "epA-rail",
+        60.8
+      ],
+      [
+        12,
+        "none",
+        68
+      ],
+      [
+        12,
+        "skip",
+        68.5
+      ],
+      [
+        12,
+        "walk",
+        69.8
+      ],
+      [
+        12,
+        "skip",
+        73.2
+      ],
+      [
+        12,
+        "walk",
+        73.7
+      ],
+      [
+        12,
+        "skip",
+        80.2
+      ],
+      [
+        12,
+        "none",
+        80.4
+      ],
+      [
+        12,
+        "skip",
+        80.9
+      ],
+      [
+        12,
+        "walk",
+        81.1
+      ],
+      [
+        12,
+        "none",
+        87.9
+      ],
+      [
+        12,
+        "skip",
+        89.4
+      ],
+      [
+        12,
+        "walk",
+        90
+      ],
+      [
+        12,
+        "none",
+        93.9
+      ],
+      [
+        12,
+        "skip",
+        93.9
+      ],
+      [
+        12,
+        "choice",
+        94.5
+      ],
+      [
+        12,
+        "none",
+        94.6
+      ],
+      [
+        12,
+        "skip",
+        95
+      ],
+      [
+        12,
+        "choice",
+        95.6
+      ],
+      [
+        12,
+        "none",
+        95.7
+      ],
+      [
+        12,
+        "epA-footway",
+        96
+      ],
+      [
+        12,
+        "none",
+        101
+      ],
+      [
+        12,
+        "skip",
+        101.5
+      ],
+      [
+        12,
+        "epA-rail",
+        102.1
+      ],
+      [
+        12,
+        "none",
+        108.4
+      ],
+      [
+        12,
+        "skip",
+        108.9
+      ],
+      [
+        12,
+        "epA-rail",
+        109.8
+      ],
+      [
+        12,
+        "none",
+        119.1
+      ],
+      [
+        12,
+        "skip",
+        119.6
+      ],
+      [
+        12,
+        "none",
+        120.5
+      ],
+      [
+        2,
+        "none",
+        120.9
+      ],
+      [
+        2,
+        "skip",
+        121.9
+      ],
+      [
+        2,
+        "walk",
+        122.6
+      ],
+      [
+        2,
+        "skip",
+        123.4
+      ],
+      [
+        2,
+        "none",
+        123.6
+      ],
+      [
+        2,
+        "choice",
+        128.3
+      ],
+      [
+        2,
+        "none",
+        133.4
+      ],
+      [
+        2,
+        "skip",
+        133.8
+      ],
+      [
+        2,
+        "walk",
+        134.1
+      ],
+      [
+        2,
+        "none",
+        140.8
+      ],
+      [
+        2,
+        "skip",
+        140.9
+      ],
+      [
+        2,
+        "walk",
+        141.2
+      ],
+      [
+        2,
+        "none",
+        149.5
+      ],
+      [
+        2,
+        "skip",
+        149.6
+      ],
+      [
+        2,
+        "walk",
+        149.9
+      ],
+      [
+        2,
+        "skip",
+        157.5
+      ],
+      [
+        2,
+        "none",
+        157.8
+      ],
+      [
+        2,
+        "skip",
+        158.3
+      ],
+      [
+        2,
+        "none",
+        158.6
+      ],
+      [
+        2,
+        "walk",
+        160.2
+      ],
+      [
+        2,
+        "skip",
+        168.5
+      ],
+      [
+        2,
+        "none",
+        168.8
+      ],
+      [
+        2,
+        "skip",
+        169.4
+      ],
+      [
+        2,
+        "none",
+        169.6
+      ],
+      [
+        2,
+        "walk",
+        169.8
+      ],
+      [
+        2,
+        "none",
+        174.1
+      ],
+      [
+        2,
+        "skip",
+        174.2
+      ],
+      [
+        2,
+        "none",
+        175.1
+      ],
+      [
+        2,
+        "choice",
+        181.6
+      ],
+      [
+        2,
+        "none",
+        186.7
+      ],
+      [
+        2,
+        "skip",
+        187.1
+      ],
+      [
+        2,
+        "walk",
+        187.4
+      ],
+      [
+        2,
+        "none",
+        187.4
+      ],
+      [
+        2,
+        "choice",
+        195.6
+      ],
+      [
+        2,
+        "none",
+        200.6
+      ],
+      [
+        2,
+        "skip",
+        201.1
+      ],
+      [
+        2,
+        "none",
+        201.4
+      ],
+      [
+        3,
+        "none",
+        202.9
+      ],
+      [
+        3,
+        "skip",
+        204
+      ],
+      [
+        3,
+        "walk",
+        204.2
+      ],
+      [
+        3,
+        "skip",
+        209.2
+      ],
+      [
+        3,
+        "none",
+        209.4
+      ],
+      [
+        3,
+        "skip",
+        209.6
+      ],
+      [
+        3,
+        "pong",
+        211.2
+      ],
+      [
+        3,
+        "none",
+        218.8
+      ],
+      [
+        3,
+        "pong",
+        221.5
+      ],
+      [
+        3,
+        "none",
+        225.9
+      ],
+      [
+        3,
+        "pong",
+        230.6
+      ],
+      [
+        3,
+        "none",
+        230.8
+      ],
+      [
+        3,
+        "pong",
+        233.9
+      ],
+      [
+        3,
+        "none",
+        241.4
+      ],
+      [
+        3,
+        "pong",
+        244.8
+      ],
+      [
+        3,
+        "none",
+        247.7
+      ],
+      [
+        3,
+        "skip",
+        248.3
+      ],
+      [
+        3,
+        "none",
+        248.5
+      ],
+      [
+        3,
+        "skip",
+        249
+      ],
+      [
+        3,
+        "none",
+        249.6
+      ],
+      [
+        3,
+        "skip",
+        250.2
+      ],
+      [
+        3,
+        "none",
+        250.4
+      ],
+      [
+        3,
+        "skip",
+        250.6
+      ],
+      [
+        3,
+        "none",
+        250.9
+      ],
+      [
+        3,
+        "skip",
+        251.4
+      ],
+      [
+        3,
+        "none",
+        251.7
+      ],
+      [
+        13,
+        "none",
+        252.7
+      ],
+      [
+        13,
+        "skip",
+        252.8
+      ],
+      [
+        13,
+        "epA-tune",
+        254.8
+      ],
+      [
+        13,
+        "none",
+        257.7
+      ],
+      [
+        13,
+        "skip",
+        257.8
+      ],
+      [
+        13,
+        "none",
+        258.1
+      ],
+      [
+        13,
+        "skip",
+        260.7
+      ],
+      [
+        13,
+        "epA-bells",
+        260.9
+      ],
+      [
+        13,
+        "none",
+        261.6
+      ],
+      [
+        13,
+        "skip",
+        261.7
+      ],
+      [
+        13,
+        "walk",
+        262.3
+      ],
+      [
+        13,
+        "skip",
+        264.5
+      ],
+      [
+        13,
+        "none",
+        265.1
+      ],
+      [
+        13,
+        "skip",
+        267.7
+      ],
+      [
+        13,
+        "none",
+        267.9
+      ],
+      [
+        13,
+        "skip",
+        268.4
+      ],
+      [
+        13,
+        "epA-bells",
+        269
+      ],
+      [
+        13,
+        "none",
+        269.7
+      ],
+      [
+        13,
+        "skip",
+        270
+      ],
+      [
+        13,
+        "choice",
+        272.3
+      ],
+      [
+        13,
+        "none",
+        272.3
+      ],
+      [
+        13,
+        "skip",
+        272.8
+      ],
+      [
+        13,
+        "none",
+        273.7
+      ],
+      [
+        13,
+        "skip",
+        274.8
+      ],
+      [
+        13,
+        "epA-arch",
+        275.1
+      ],
+      [
+        13,
+        "none",
+        279
+      ],
+      [
+        13,
+        "skip",
+        279.1
+      ],
+      [
+        13,
+        "epA-arch",
+        279.4
+      ],
+      [
+        13,
+        "none",
+        286
+      ],
+      [
+        13,
+        "skip",
+        286.1
+      ],
+      [
+        13,
+        "none",
+        286.7
+      ],
+      [
+        4,
+        "none",
+        287.1
+      ],
+      [
+        4,
+        "skip",
+        288.8
+      ],
+      [
+        4,
+        "walk",
+        289.1
+      ],
+      [
+        4,
+        "none",
+        294
+      ],
+      [
+        4,
+        "skip",
+        294.9
+      ],
+      [
+        4,
+        "none",
+        295.8
+      ],
+      [
+        4,
+        "nave",
+        296.3
+      ],
+      [
+        4,
+        "none",
+        342.4
+      ],
+      [
+        4,
+        "skip",
+        343
+      ],
+      [
+        4,
+        "none",
+        343.2
+      ],
+      [
+        14,
+        "none",
+        344.7
+      ],
+      [
+        14,
+        "skip",
+        345.7
+      ],
+      [
+        14,
+        "walk",
+        346.6
+      ],
+      [
+        14,
+        "none",
+        354.7
+      ],
+      [
+        14,
+        "skip",
+        355.1
+      ],
+      [
+        14,
+        "none",
+        355.4
+      ],
+      [
+        14,
+        "skip",
+        358.9
+      ],
+      [
+        14,
+        "walk",
+        359.2
+      ],
+      [
+        14,
+        "none",
+        379.9
+      ],
+      [
+        14,
+        "skip",
+        380.4
+      ],
+      [
+        14,
+        "none",
+        380.7
+      ],
+      [
+        14,
+        "skip",
+        384.5
+      ],
+      [
+        14,
+        "walk",
+        384.7
+      ],
+      [
+        14,
+        "none",
+        402.3
+      ],
+      [
+        14,
+        "skip",
+        402.6
+      ],
+      [
+        14,
+        "none",
+        402.8
+      ],
+      [
+        14,
+        "skip",
+        406.7
+      ],
+      [
+        14,
+        "none",
+        407.6
+      ],
+      [
+        14,
+        "epb-classify",
+        411
+      ],
+      [
+        14,
+        "none",
+        411
+      ],
+      [
+        14,
+        "epb-classify",
+        414.7
+      ],
+      [
+        14,
+        "none",
+        414.8
+      ],
+      [
+        14,
+        "skip",
+        415.6
+      ],
+      [
+        14,
+        "choice",
+        416.5
+      ],
+      [
+        14,
+        "none",
+        421.6
+      ],
+      [
+        14,
+        "skip",
+        422.4
+      ],
+      [
+        14,
+        "walk",
+        422.7
+      ],
+      [
+        14,
+        "none",
+        432.2
+      ],
+      [
+        14,
+        "skip",
+        432.9
+      ],
+      [
+        14,
+        "walk",
+        433.2
+      ],
+      [
+        14,
+        "none",
+        436
+      ],
+      [
+        5,
+        "none",
+        436.5
+      ]
+    ],
+    "inputs": {
+      "11:skip": 23,
+      "11:I": 5,
+      "11:L": 1,
+      "12:skip": 25,
+      "12:L": 6,
+      "12:R": 3,
+      "12:I": 4,
+      "2:skip": 15,
+      "2:I": 5,
+      "2:L": 3,
+      "3:skip": 13,
+      "3:I": 1,
+      "3:L": 5,
+      "3:R": 6,
+      "13:skip": 29,
+      "13:L": 4,
+      "13:R": 2,
+      "13:M": 2,
+      "13:I": 1,
+      "4:skip": 5,
+      "4:I": 1,
+      "14:skip": 16,
+      "14:I": 4,
+      "14:R": 1,
+      "14:M": 1,
+      "14:L": 1
+    },
+    "worldHistory": [
+      {
+        "scene": 11,
+        "t": 0.192,
+        "phase": "arrival"
+      },
+      {
+        "scene": 11,
+        "t": 0.752,
+        "phase": "gallery"
+      },
+      {
+        "scene": 11,
+        "t": 18.709333333333333,
+        "phase": "valve"
+      },
+      {
+        "scene": 11,
+        "t": 20.917333333333332,
+        "phase": "release"
+      },
+      {
+        "scene": 11,
+        "t": 20.949333333333332,
+        "phase": "bank-complete"
+      },
+      {
+        "scene": 11,
+        "t": 21.877333333333333,
+        "phase": "valve"
+      },
+      {
+        "scene": 11,
+        "t": 27.088,
+        "phase": "release"
+      },
+      {
+        "scene": 11,
+        "t": 27.12,
+        "phase": "valve"
+      },
+      {
+        "scene": 11,
+        "t": 33.458666666666666,
+        "phase": "release"
+      },
+      {
+        "scene": 11,
+        "t": 33.49333333333333,
+        "phase": "bank-complete"
+      },
+      {
+        "scene": 11,
+        "t": 35.306666666666665,
+        "phase": "valve"
+      },
+      {
+        "scene": 11,
+        "t": 40.256,
+        "phase": "release"
+      },
+      {
+        "scene": 11,
+        "t": 40.288,
+        "phase": "valve"
+      },
+      {
+        "scene": 11,
+        "t": 46,
+        "phase": "release"
+      },
+      {
+        "scene": 11,
+        "t": 46.032,
+        "phase": "bank-complete"
+      },
+      {
+        "scene": 11,
+        "t": 46.821333333333335,
+        "phase": "docket"
+      },
+      {
+        "scene": 11,
+        "t": 48.242666666666665,
+        "phase": "valve"
+      },
+      {
+        "scene": 11,
+        "t": 54.117333333333335,
+        "phase": "release"
+      },
+      {
+        "scene": 11,
+        "t": 54.14933333333333,
+        "phase": "bank-complete"
+      },
+      {
+        "scene": 11,
+        "t": 55.40266666666667,
+        "phase": "complete"
+      },
+      {
+        "scene": 12,
+        "t": 55.82933333333333,
+        "phase": "arrival"
+      },
+      {
+        "scene": 12,
+        "t": 56.95466666666667,
+        "phase": "rail"
+      },
+      {
+        "scene": 12,
+        "t": 59.989333333333335,
+        "phase": "island"
+      },
+      {
+        "scene": 12,
+        "t": 60.752,
+        "phase": "rail"
+      },
+      {
+        "scene": 12,
+        "t": 68.04266666666666,
+        "phase": "island"
+      },
+      {
+        "scene": 12,
+        "t": 69.42933333333333,
+        "phase": "gallery"
+      },
+      {
+        "scene": 12,
+        "t": 96.02666666666667,
+        "phase": "rail"
+      },
+      {
+        "scene": 12,
+        "t": 101.04533333333333,
+        "phase": "island"
+      },
+      {
+        "scene": 12,
+        "t": 102.096,
+        "phase": "rail"
+      },
+      {
+        "scene": 12,
+        "t": 108.432,
+        "phase": "island"
+      },
+      {
+        "scene": 12,
+        "t": 109.81866666666667,
+        "phase": "rail"
+      },
+      {
+        "scene": 12,
+        "t": 119.12533333333333,
+        "phase": "island"
+      },
+      {
+        "scene": 12,
+        "t": 120.544,
+        "phase": "complete"
+      },
+      {
+        "scene": 2,
+        "t": 120.976,
+        "phase": "arrival",
+        "route": null,
+        "aid": false,
+        "archive": false,
+        "courier": "idle",
+        "waits": 0
+      },
+      {
+        "scene": 2,
+        "t": 122.56,
+        "phase": "explore",
+        "route": null,
+        "aid": false,
+        "archive": false,
+        "courier": "idle",
+        "waits": 0
+      },
+      {
+        "scene": 2,
+        "t": 134.10933333333332,
+        "phase": "coins",
+        "route": null,
+        "aid": false,
+        "archive": false,
+        "courier": "idle",
+        "waits": 0
+      },
+      {
+        "scene": 2,
+        "t": 141.17066666666668,
+        "phase": "return-coins",
+        "route": null,
+        "aid": false,
+        "archive": false,
+        "courier": "idle",
+        "waits": 0
+      },
+      {
+        "scene": 2,
+        "t": 149.88266666666667,
+        "phase": "explore",
+        "route": null,
+        "aid": true,
+        "archive": false,
+        "courier": "idle",
+        "waits": 0
+      },
+      {
+        "scene": 2,
+        "t": 158.19733333333335,
+        "phase": "explore",
+        "route": null,
+        "aid": true,
+        "archive": true,
+        "courier": "idle",
+        "waits": 0
+      },
+      {
+        "scene": 2,
+        "t": 187.04,
+        "phase": "seller-clue",
+        "route": "seller",
+        "aid": true,
+        "archive": true,
+        "courier": "idle",
+        "waits": 0
+      },
+      {
+        "scene": 2,
+        "t": 187.40266666666668,
+        "phase": "return-arcade",
+        "route": "seller",
+        "aid": true,
+        "archive": true,
+        "courier": "idle",
+        "waits": 0
+      },
+      {
+        "scene": 2,
+        "t": 201.39466666666667,
+        "phase": "complete",
+        "route": "seller",
+        "aid": true,
+        "archive": true,
+        "courier": "idle",
+        "waits": 0
+      },
+      {
+        "scene": 3,
+        "t": 203.024,
+        "phase": "explore"
+      },
+      {
+        "scene": 3,
+        "t": 209.152,
+        "phase": "challenge"
+      },
+      {
+        "scene": 3,
+        "t": 247.664,
+        "phase": "result"
+      },
+      {
+        "scene": 13,
+        "t": 252.74133333333333,
+        "phase": "arrival"
+      },
+      {
+        "scene": 13,
+        "t": 254.75733333333332,
+        "phase": "tune"
+      },
+      {
+        "scene": 13,
+        "t": 258.0586666666667,
+        "phase": "call"
+      },
+      {
+        "scene": 13,
+        "t": 260.896,
+        "phase": "answer"
+      },
+      {
+        "scene": 13,
+        "t": 261.952,
+        "phase": "gallery"
+      },
+      {
+        "scene": 13,
+        "t": 265.088,
+        "phase": "call"
+      },
+      {
+        "scene": 13,
+        "t": 269.0133333333333,
+        "phase": "answer"
+      },
+      {
+        "scene": 13,
+        "t": 275.056,
+        "phase": "arch"
+      },
+      {
+        "scene": 13,
+        "t": 286.736,
+        "phase": "complete"
+      },
+      {
+        "scene": 4,
+        "t": 287.16266666666667,
+        "phase": "vestibule",
+        "throws": 0,
+        "throwCount": 0,
+        "heardCount": 0,
+        "distracted": false
+      },
+      {
+        "scene": 4,
+        "t": 294.02666666666664,
+        "phase": "threshold",
+        "throws": 0,
+        "throwCount": 0,
+        "heardCount": 0,
+        "distracted": false
+      },
+      {
+        "scene": 4,
+        "t": 296.272,
+        "phase": "patrol",
+        "throws": 3,
+        "throwCount": 0,
+        "heardCount": 0,
+        "distracted": false
+      },
+      {
+        "scene": 4,
+        "t": 342.37333333333333,
+        "phase": "exit",
+        "throws": 3,
+        "throwCount": 0,
+        "heardCount": 0,
+        "distracted": false
+      },
+      {
+        "scene": 14,
+        "t": 344.68266666666665
+      }
+    ],
+    "voiceEvents": [
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 0.49066666666666664,
+        "asset": "v_na_f01",
+        "duration": 5.11675
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 0.752,
+        "asset": "v_na_f03",
+        "duration": 6.32
+      },
+      {
+        "scene": 11,
+        "mode": "walk",
+        "t": 3.925333333333333,
+        "asset": "v_da_near",
+        "duration": 4.0265
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 3.957333333333333,
+        "asset": "v_da_f_chart1",
+        "duration": 6.48675
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 4.218666666666667,
+        "asset": "v_da_f_chart2",
+        "duration": 7.4045
+      },
+      {
+        "scene": 11,
+        "mode": "walk",
+        "t": 6.597333333333333,
+        "asset": "v_da_near",
+        "duration": 4.0265
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 7.584,
+        "asset": "v_n3a_f_relief",
+        "duration": 5.376833333333333
+      },
+      {
+        "scene": 11,
+        "mode": "walk",
+        "t": 10.624,
+        "asset": "v_dr_flood_gate",
+        "duration": 2.1533333333333333
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 12.437333333333333,
+        "asset": "v_na_f04",
+        "duration": 7.252041666666667
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 12.704,
+        "asset": "v_na_f05",
+        "duration": 2.96
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 13.029333333333334,
+        "asset": "v_n3a_f_marks",
+        "duration": 6.32
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 18.112,
+        "asset": "v_epaf04",
+        "duration": 6.409958333333333
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 18.378666666666668,
+        "asset": "v_na_f06",
+        "duration": 6.798375
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 21.28,
+        "asset": "v_epaf08",
+        "duration": 5.137958333333334
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 21.546666666666667,
+        "asset": "v_na_f07",
+        "duration": 4.900458333333333
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 34.016,
+        "asset": "v_na_f08",
+        "duration": 6.48
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 34.25066666666667,
+        "asset": "v_na_f09",
+        "duration": 6.4238333333333335
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 35.04533333333333,
+        "asset": "v_epaf20",
+        "duration": 4.657958333333333
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 46.56,
+        "asset": "v_na_f11",
+        "duration": 5.032708333333333
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 46.821333333333335,
+        "asset": "v_na_f15",
+        "duration": 3.433375
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 47.349333333333334,
+        "asset": "v_na_f13",
+        "duration": 7.44
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 47.584,
+        "asset": "v_na_f14",
+        "duration": 6.879541666666666
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 47.91466666666667,
+        "asset": "v_na_f_chart_use",
+        "duration": 5.388416666666667
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 54.48,
+        "asset": "v_epaf28",
+        "duration": 6.409958333333333
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 54.74133333333333,
+        "asset": "v_epaf14",
+        "duration": 4.0099583333333335
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 55.072,
+        "asset": "v_epaf29",
+        "duration": 11.449958333333333
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 56.36266666666667,
+        "asset": "v_epar01",
+        "duration": 6.889958333333333
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 56.624,
+        "asset": "v_na_r01",
+        "duration": 6.352375
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 60.48533333333334,
+        "asset": "v_na_r02",
+        "duration": 5.697375
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 68.504,
+        "asset": "v_epar13",
+        "duration": 6.481958333333333
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 68.768,
+        "asset": "v_na_r03",
+        "duration": 5.8665416666666665
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 69.09866666666667,
+        "asset": "v_epar09",
+        "duration": 5.689958333333333
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 69.42933333333333,
+        "asset": "v_da_r_gallery",
+        "duration": 7.6539166666666665
+      },
+      {
+        "scene": 12,
+        "mode": "walk",
+        "t": 73.12533333333333,
+        "asset": "v_da_near",
+        "duration": 4.0265
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 73.15733333333333,
+        "asset": "v_da_r_map1",
+        "duration": 6.88
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 73.424,
+        "asset": "v_na_r04",
+        "duration": 9.12
+      },
+      {
+        "scene": 12,
+        "mode": "walk",
+        "t": 80.15466666666667,
+        "asset": "v_da_near",
+        "duration": 4.0265
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 80.18666666666667,
+        "asset": "v_da_r_whistle1",
+        "duration": 8.687625
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 80.88,
+        "asset": "v_na_r_whistle2",
+        "duration": 5.68
+      },
+      {
+        "scene": 12,
+        "mode": "walk",
+        "t": 84.90666666666667,
+        "asset": "v_dr_rail_gate",
+        "duration": 3.403125
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 89.424,
+        "asset": "v_n3a_r_wire_known",
+        "duration": 4.64
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 89.65866666666666,
+        "asset": "v_n3a_r_wire",
+        "duration": 7.896541666666667
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 93.94666666666667,
+        "asset": "v_na_r06",
+        "duration": 5.586625
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 94.21333333333334,
+        "asset": "v_na_r07",
+        "duration": 5.141333333333334
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 95.03466666666667,
+        "asset": "v_epar16",
+        "duration": 4.729958333333333
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 95.30133333333333,
+        "asset": "v_na_r05",
+        "duration": 4.87525
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 101.504,
+        "asset": "v_epar20",
+        "duration": 3.121958333333333
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 101.77066666666667,
+        "asset": "v_epar21",
+        "duration": 6.0019583333333335
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 108.896,
+        "asset": "v_na_r08",
+        "duration": 6.3935
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 109.16266666666667,
+        "asset": "v_epar24",
+        "duration": 6.481958333333333
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 109.49333333333334,
+        "asset": "v_epar25",
+        "duration": 5.449958333333333
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 119.62133333333334,
+        "asset": "v_epar26",
+        "duration": 2.4019583333333334
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 119.888,
+        "asset": "v_epar29",
+        "duration": 1.9219583333333334
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 120.21333333333334,
+        "asset": "v_na_r10",
+        "duration": 4.56
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 121.93066666666667,
+        "asset": "v_nm_market_arrival",
+        "duration": 5.171708333333333
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 122.19733333333333,
+        "asset": "v_lw_intro",
+        "duration": 10.177958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 122.98666666666666,
+        "asset": "v_nm_market_passer",
+        "duration": 3.476875
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 123.34933333333333,
+        "asset": "v_lw_sellerCall",
+        "duration": 6.337958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 123.38133333333333,
+        "asset": "v_av_lw_sellerCall_2",
+        "duration": 3.7699583333333333
+      },
+      {
+        "scene": 2,
+        "mode": "none",
+        "t": 123.648,
+        "asset": "v_lw_helpChoice",
+        "duration": 4.561958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 133.84533333333334,
+        "asset": "v_lw_coinhunt",
+        "duration": 3.4579583333333335
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 134.50133333333332,
+        "asset": "v_nm_market_notice",
+        "duration": 8.887166666666667
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 140.90666666666667,
+        "asset": "v_nm_mid_seller_return",
+        "duration": 4.64
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 141.56533333333334,
+        "asset": "v_mv1",
+        "duration": 7.537958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 149.12533333333334,
+        "asset": "v_mv2",
+        "duration": 4.801958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 149.61866666666666,
+        "asset": "v_lw_reward",
+        "duration": 14.737958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 150.31466666666665,
+        "asset": "v_mv3",
+        "duration": 3.6979583333333332
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 154.00533333333334,
+        "asset": "v_av_mv1_2",
+        "duration": 4.561958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 157.472,
+        "asset": "v_lw_archive",
+        "duration": 6.409958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 157.504,
+        "asset": "v_lw_archiveStory",
+        "duration": 10.321958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 158.33066666666667,
+        "asset": "v_n3m_archive_shutter",
+        "duration": 12.840333333333334
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 160.21066666666667,
+        "asset": "v_av_mv3_2",
+        "duration": 4.417958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 164.632,
+        "asset": "v_mp",
+        "duration": 7.921958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 166.14933333333335,
+        "asset": "v_pm",
+        "duration": 5.281958333333334
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 168.496,
+        "asset": "v_pt",
+        "duration": 3.601958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 169.35466666666667,
+        "asset": "v_x1",
+        "duration": 10.801958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 170.01066666666668,
+        "asset": "v_m1",
+        "duration": 8.017958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 174.17066666666668,
+        "asset": "v_nm_market_door",
+        "duration": 7.04
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 174.432,
+        "asset": "v_mb2s",
+        "duration": 4.657958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 174.76266666666666,
+        "asset": "v_mb3s",
+        "duration": 4.489958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "none",
+        "t": 175.09333333333333,
+        "asset": "v_lw_useClue",
+        "duration": 6.409958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 187.14133333333334,
+        "asset": "v_mb5",
+        "duration": 3.6979583333333332
+      },
+      {
+        "scene": 2,
+        "mode": "none",
+        "t": 187.43466666666666,
+        "asset": "v_mb6",
+        "duration": 8.017958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 201.13066666666666,
+        "asset": "v_nm_market_password",
+        "duration": 5.679541666666666
+      },
+      {
+        "scene": 3,
+        "mode": "skip",
+        "t": 203.968,
+        "asset": "v_nm_arcade_arrival",
+        "duration": 7.267
+      },
+      {
+        "scene": 3,
+        "mode": "walk",
+        "t": 209.08266666666665,
+        "asset": "v_dr_arcade_gate",
+        "duration": 5.324083333333333
+      },
+      {
+        "scene": 3,
+        "mode": "skip",
+        "t": 209.152,
+        "asset": "v_nm_arcade_hello",
+        "duration": 8.136958333333334
+      },
+      {
+        "scene": 3,
+        "mode": "skip",
+        "t": 209.64266666666666,
+        "asset": "v_a2s",
+        "duration": 6.169958333333334
+      },
+      {
+        "scene": 3,
+        "mode": "skip",
+        "t": 209.87733333333333,
+        "asset": "v_a3",
+        "duration": 3.4579583333333335
+      },
+      {
+        "scene": 3,
+        "mode": "skip",
+        "t": 210.208,
+        "asset": "v_nm_arcade_suspicion",
+        "duration": 8.8
+      },
+      {
+        "scene": 3,
+        "mode": "skip",
+        "t": 210.53866666666667,
+        "asset": "v_nm_arcade_cover",
+        "duration": 7.627166666666667
+      },
+      {
+        "scene": 3,
+        "mode": "skip",
+        "t": 210.864,
+        "asset": "v_a4",
+        "duration": 12.001958333333333
+      },
+      {
+        "scene": 3,
+        "mode": "none",
+        "t": 218.88533333333334,
+        "asset": "v_ag1",
+        "duration": 2.4979583333333335
+      },
+      {
+        "scene": 3,
+        "mode": "none",
+        "t": 225.97866666666667,
+        "asset": "v_nm_arcade_mid",
+        "duration": 4.470125
+      },
+      {
+        "scene": 3,
+        "mode": "none",
+        "t": 230.768,
+        "asset": "v_as",
+        "duration": 3.121958333333333
+      },
+      {
+        "scene": 3,
+        "mode": "none",
+        "t": 241.49333333333334,
+        "asset": "v_dm_arcade_point",
+        "duration": 3.2175416666666665
+      },
+      {
+        "scene": 3,
+        "mode": "skip",
+        "t": 248.256,
+        "asset": "v_nm_arcade_won",
+        "duration": 6.48
+      },
+      {
+        "scene": 3,
+        "mode": "skip",
+        "t": 248.98133333333334,
+        "asset": "v_nm_arcade_docket",
+        "duration": 6.96
+      },
+      {
+        "scene": 3,
+        "mode": "skip",
+        "t": 249.248,
+        "asset": "v_at",
+        "duration": 10.009958333333334
+      },
+      {
+        "scene": 3,
+        "mode": "skip",
+        "t": 250.17066666666668,
+        "asset": "v_x2",
+        "duration": 6.169958333333334
+      },
+      {
+        "scene": 3,
+        "mode": "skip",
+        "t": 250.63466666666667,
+        "asset": "v_nm_arcade_vault",
+        "duration": 10.343416666666666
+      },
+      {
+        "scene": 3,
+        "mode": "skip",
+        "t": 251.424,
+        "asset": "v_a6",
+        "duration": 7.297958333333334
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 252.84266666666667,
+        "asset": "v_na_l01",
+        "duration": 5.84
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 253.10933333333332,
+        "asset": "v_epal04",
+        "duration": 8.641958333333333
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 253.43466666666666,
+        "asset": "v_epal05",
+        "duration": 4.177958333333334
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 253.76533333333333,
+        "asset": "v_da_l_bait",
+        "duration": 4.272291666666667
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 254.096,
+        "asset": "v_na_l12",
+        "duration": 6.352416666666667
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 254.42666666666668,
+        "asset": "v_na_l02",
+        "duration": 4.385791666666667
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 257.824,
+        "asset": "v_na_l03",
+        "duration": 7.992666666666667
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 260.66133333333335,
+        "asset": "v_na_l05",
+        "duration": 8.604916666666666
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 261.68533333333335,
+        "asset": "v_na_l04",
+        "duration": 5.1005416666666665
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 261.952,
+        "asset": "v_n3a_l_intro",
+        "duration": 6.059291666666667
+      },
+      {
+        "scene": 13,
+        "mode": "walk",
+        "t": 264.49066666666664,
+        "asset": "v_n3a_l_wire_gate",
+        "duration": 3.04
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 264.5226666666667,
+        "asset": "v_n3a_l_wire_use",
+        "duration": 2.08
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 264.75733333333335,
+        "asset": "v_na_l06",
+        "duration": 6.559916666666667
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 267.6906666666667,
+        "asset": "v_da_l_quiet",
+        "duration": 5.23575
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 268.42133333333334,
+        "asset": "v_na_l07",
+        "duration": 5.6
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 268.68266666666665,
+        "asset": "v_epal15",
+        "duration": 2.641958333333333
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 270.0373333333333,
+        "asset": "v_epal19",
+        "duration": 5.857958333333333
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 270.30133333333333,
+        "asset": "v_epal20",
+        "duration": 6.817958333333333
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 270.6293333333333,
+        "asset": "v_da_l_daughter",
+        "duration": 7.352666666666667
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 270.96,
+        "asset": "v_epal21",
+        "duration": 1.3699583333333334
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 271.29066666666665,
+        "asset": "v_epal22",
+        "duration": 3.121958333333333
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 271.6213333333333,
+        "asset": "v_na_l_pass_offer",
+        "duration": 3.993375
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 271.952,
+        "asset": "v_na_l08",
+        "duration": 4.4
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 272.80533333333335,
+        "asset": "v_epal25",
+        "duration": 7.129958333333334
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 273.04,
+        "asset": "v_epal27",
+        "duration": 7.369958333333333
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 273.3706666666667,
+        "asset": "v_epal28",
+        "duration": 6.337958333333333
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 274.78933333333333,
+        "asset": "v_da_l_release",
+        "duration": 3.7201666666666666
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 279.14666666666665,
+        "asset": "v_na_l09",
+        "duration": 6.945708333333333
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 286.144,
+        "asset": "v_epal30",
+        "duration": 5.857958333333333
+      },
+      {
+        "scene": 13,
+        "mode": "skip",
+        "t": 286.4053333333333,
+        "asset": "v_na_l11",
+        "duration": 6.08
+      },
+      {
+        "scene": 4,
+        "mode": "skip",
+        "t": 288.8106666666667,
+        "asset": "v_nm_church_entry",
+        "duration": 6.990625
+      },
+      {
+        "scene": 4,
+        "mode": "walk",
+        "t": 293.9626666666667,
+        "asset": "v_dr_lantern_gate",
+        "duration": 2.8613333333333335
+      },
+      {
+        "scene": 4,
+        "mode": "skip",
+        "t": 294.88533333333334,
+        "asset": "v_nm_church_threshold",
+        "duration": 9.660791666666666
+      },
+      {
+        "scene": 4,
+        "mode": "skip",
+        "t": 295.14666666666665,
+        "asset": "v_lw_churchIntro",
+        "duration": 13.777958333333334
+      },
+      {
+        "scene": 4,
+        "mode": "skip",
+        "t": 295.4773333333333,
+        "asset": "v_lw_churchBonus",
+        "duration": 5.137958333333334
+      },
+      {
+        "scene": 4,
+        "mode": "nave",
+        "t": 307.65866666666665,
+        "asset": "v_l3",
+        "duration": 3.0499583333333335
+      },
+      {
+        "scene": 4,
+        "mode": "nave",
+        "t": 310.792,
+        "asset": "v_l4",
+        "duration": 1.6099583333333334
+      },
+      {
+        "scene": 4,
+        "mode": "skip",
+        "t": 342.9653333333333,
+        "asset": "v_nm_church_exit",
+        "duration": 4.587833333333333
+      },
+      {
+        "scene": 14,
+        "mode": "skip",
+        "t": 345.67466666666667,
+        "asset": "v_nb_r01",
+        "duration": 5.351541666666667
+      },
+      {
+        "scene": 14,
+        "mode": "skip",
+        "t": 345.936,
+        "asset": "v_nb_r02",
+        "duration": 12.051833333333333
+      },
+      {
+        "scene": 14,
+        "mode": "skip",
+        "t": 346.26666666666665,
+        "asset": "v_nb_r03",
+        "duration": 6.88
+      },
+      {
+        "scene": 14,
+        "mode": "walk",
+        "t": 354.61333333333334,
+        "asset": "v_nb_use",
+        "duration": 2.3956666666666666
+      },
+      {
+        "scene": 14,
+        "mode": "skip",
+        "t": 355.1413333333333,
+        "asset": "v_nb_r04",
+        "duration": 4.24
+      },
+      {
+        "scene": 14,
+        "mode": "skip",
+        "t": 358.9386666666667,
+        "asset": "v_epbr09",
+        "duration": 10.417958333333333
+      },
+      {
+        "scene": 14,
+        "mode": "skip",
+        "t": 380.38933333333335,
+        "asset": "v_nb_r05",
+        "duration": 5.589166666666666
+      },
+      {
+        "scene": 14,
+        "mode": "skip",
+        "t": 384.512,
+        "asset": "v_epbr12",
+        "duration": 6.409958333333333
+      },
+      {
+        "scene": 14,
+        "mode": "skip",
+        "t": 402.56533333333334,
+        "asset": "v_nb_r06",
+        "duration": 5.56
+      },
+      {
+        "scene": 14,
+        "mode": "skip",
+        "t": 406.656,
+        "asset": "v_nb_r07",
+        "duration": 4.472625
+      },
+      {
+        "scene": 14,
+        "mode": "skip",
+        "t": 406.92,
+        "asset": "v_nb_r08",
+        "duration": 5.28
+      },
+      {
+        "scene": 14,
+        "mode": "skip",
+        "t": 407.25333333333333,
+        "asset": "v_epbr14",
+        "duration": 10.657958333333333
+      },
+      {
+        "scene": 14,
+        "mode": "skip",
+        "t": 415.632,
+        "asset": "v_nb_r09",
+        "duration": 7.101875
+      },
+      {
+        "scene": 14,
+        "mode": "skip",
+        "t": 415.864,
+        "asset": "v_nb_r10",
+        "duration": 8.324666666666667
+      },
+      {
+        "scene": 14,
+        "mode": "skip",
+        "t": 416.192,
+        "asset": "v_epbr19",
+        "duration": 12.889958333333333
+      },
+      {
+        "scene": 14,
+        "mode": "skip",
+        "t": 422.432,
+        "asset": "v_nb_r11",
+        "duration": 5.84
+      },
+      {
+        "scene": 14,
+        "mode": "skip",
+        "t": 432.92266666666666,
+        "asset": "v_epbr25",
+        "duration": 5.209958333333334
+      },
+      {
+        "scene": 14,
+        "mode": "walk",
+        "t": 435.9626666666667,
+        "asset": "v_nb_exit",
+        "duration": 5.806291666666667
+      }
+    ],
+    "criticalSamples": 826,
+    "overlapSamples": 0,
+    "overlapHits": [],
+    "finished": false,
+    "stopReached": true,
+    "falls": 0,
+    "tapes": [
+      1,
+      2
+    ],
+    "route": "seller",
+    "aid": true,
+    "stories": [
+      "seller",
+      "archive"
+    ],
+    "discoveries": [
+      {
+        "id": "flood-pressure-chart",
+        "title": "The worker’s pressure chart",
+        "line": "da_f_chart2"
+      },
+      {
+        "id": "flood-relief-wheel",
+        "title": "The overflow relief wheel",
+        "line": "n3a_f_relief"
+      },
+      {
+        "id": "flood-inspection-call",
+        "title": "The old inspection call",
+        "line": "n3a_f_marks"
+      },
+      {
+        "id": "flood-missing-names",
+        "title": "Names in the pipes",
+        "line": "na_f04"
+      },
+      {
+        "id": "rail-footway-map",
+        "title": "The forgotten footway",
+        "line": "na_r04"
+      },
+      {
+        "id": "rail-lost-whistle",
+        "title": "The lost passenger whistle",
+        "line": "da_r_whistle1"
+      },
+      {
+        "id": "rail-inspection-handset",
+        "title": "The old inspection line",
+        "line": "n3a_r_wire"
+      },
+      {
+        "id": "market-archive",
+        "title": "The forgotten archive",
+        "line": "lw_archiveStory"
+      }
+    ],
+    "elapsed": 436.5242999999523
+  },
+  "errs": [],
+  "warns": []
+}

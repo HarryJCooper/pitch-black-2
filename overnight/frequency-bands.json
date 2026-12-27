@@ -1,0 +1,470 @@
+[
+  {
+    "id": "grab",
+    "fullRmsDbFS": -30.87,
+    "peakDbFS": -5.8,
+    "bands": {
+      "0-500": {
+        "fraction": 0.000232,
+        "rmsDbFS": -67.21
+      },
+      "500-2000": {
+        "fraction": 0.00121,
+        "rmsDbFS": -60.04
+      },
+      "2000-6000": {
+        "fraction": 0.00934,
+        "rmsDbFS": -51.17
+      },
+      "6000-10000": {
+        "fraction": 0.181377,
+        "rmsDbFS": -38.29
+      },
+      "10000-20000": {
+        "fraction": 0.807841,
+        "rmsDbFS": -31.8
+      },
+      "20000-24001": {
+        "fraction": 0.0,
+        "rmsDbFS": -103.72
+      },
+      "0-6000": {
+        "fraction": 0.010783,
+        "rmsDbFS": -50.54
+      },
+      "6000-24001": {
+        "fraction": 0.989217,
+        "rmsDbFS": -30.92
+      }
+    }
+  },
+  {
+    "id": "chain",
+    "fullRmsDbFS": -28.86,
+    "peakDbFS": -1.67,
+    "bands": {
+      "0-500": {
+        "fraction": 6e-06,
+        "rmsDbFS": -81.23
+      },
+      "500-2000": {
+        "fraction": 1e-06,
+        "rmsDbFS": -87.78
+      },
+      "2000-6000": {
+        "fraction": 0.000731,
+        "rmsDbFS": -60.23
+      },
+      "6000-10000": {
+        "fraction": 0.015243,
+        "rmsDbFS": -47.03
+      },
+      "10000-20000": {
+        "fraction": 0.984019,
+        "rmsDbFS": -28.93
+      },
+      "20000-24001": {
+        "fraction": 0.0,
+        "rmsDbFS": -101.01
+      },
+      "0-6000": {
+        "fraction": 0.000738,
+        "rmsDbFS": -60.18
+      },
+      "6000-24001": {
+        "fraction": 0.999262,
+        "rmsDbFS": -28.87
+      }
+    }
+  },
+  {
+    "id": "swoop",
+    "fullRmsDbFS": -18.73,
+    "peakDbFS": -3.42,
+    "bands": {
+      "0-500": {
+        "fraction": 0.468166,
+        "rmsDbFS": -22.02
+      },
+      "500-2000": {
+        "fraction": 0.203,
+        "rmsDbFS": -25.65
+      },
+      "2000-6000": {
+        "fraction": 0.238449,
+        "rmsDbFS": -24.95
+      },
+      "6000-10000": {
+        "fraction": 0.063427,
+        "rmsDbFS": -30.71
+      },
+      "10000-20000": {
+        "fraction": 0.026959,
+        "rmsDbFS": -34.42
+      },
+      "20000-24001": {
+        "fraction": 0.0,
+        "rmsDbFS": -92.46
+      },
+      "0-6000": {
+        "fraction": 0.909614,
+        "rmsDbFS": -19.14
+      },
+      "6000-24001": {
+        "fraction": 0.090386,
+        "rmsDbFS": -29.17
+      }
+    }
+  },
+  {
+    "id": "charge",
+    "fullRmsDbFS": -16.82,
+    "peakDbFS": -3.45,
+    "bands": {
+      "0-500": {
+        "fraction": 0.717157,
+        "rmsDbFS": -18.26
+      },
+      "500-2000": {
+        "fraction": 0.117902,
+        "rmsDbFS": -26.1
+      },
+      "2000-6000": {
+        "fraction": 0.149967,
+        "rmsDbFS": -25.06
+      },
+      "6000-10000": {
+        "fraction": 0.013355,
+        "rmsDbFS": -35.56
+      },
+      "10000-20000": {
+        "fraction": 0.001618,
+        "rmsDbFS": -44.73
+      },
+      "20000-24001": {
+        "fraction": 1e-06,
+        "rmsDbFS": -76.26
+      },
+      "0-6000": {
+        "fraction": 0.985026,
+        "rmsDbFS": -16.88
+      },
+      "6000-24001": {
+        "fraction": 0.014974,
+        "rmsDbFS": -35.06
+      }
+    }
+  },
+  {
+    "id": "rattle",
+    "fullRmsDbFS": -19.37,
+    "peakDbFS": -2.14,
+    "bands": {
+      "0-500": {
+        "fraction": 0.104022,
+        "rmsDbFS": -29.19
+      },
+      "500-2000": {
+        "fraction": 0.001423,
+        "rmsDbFS": -47.83
+      },
+      "2000-6000": {
+        "fraction": 0.051198,
+        "rmsDbFS": -32.27
+      },
+      "6000-10000": {
+        "fraction": 0.15037,
+        "rmsDbFS": -27.59
+      },
+      "10000-20000": {
+        "fraction": 0.692988,
+        "rmsDbFS": -20.96
+      },
+      "20000-24001": {
+        "fraction": 0.0,
+        "rmsDbFS": -93.44
+      },
+      "0-6000": {
+        "fraction": 0.156643,
+        "rmsDbFS": -27.42
+      },
+      "6000-24001": {
+        "fraction": 0.843357,
+        "rmsDbFS": -20.11
+      }
+    }
+  },
+  {
+    "id": "coins",
+    "fullRmsDbFS": -30.05,
+    "peakDbFS": -1.05,
+    "bands": {
+      "0-500": {
+        "fraction": 0.000555,
+        "rmsDbFS": -62.61
+      },
+      "500-2000": {
+        "fraction": 0.007661,
+        "rmsDbFS": -51.21
+      },
+      "2000-6000": {
+        "fraction": 0.378932,
+        "rmsDbFS": -34.27
+      },
+      "6000-10000": {
+        "fraction": 0.50604,
+        "rmsDbFS": -33.01
+      },
+      "10000-20000": {
+        "fraction": 0.106812,
+        "rmsDbFS": -39.77
+      },
+      "20000-24001": {
+        "fraction": 0.0,
+        "rmsDbFS": -108.4
+      },
+      "0-6000": {
+        "fraction": 0.387148,
+        "rmsDbFS": -34.18
+      },
+      "6000-24001": {
+        "fraction": 0.612852,
+        "rmsDbFS": -32.18
+      }
+    }
+  },
+  {
+    "id": "tick",
+    "fullRmsDbFS": -18.44,
+    "peakDbFS": -1.31,
+    "bands": {
+      "0-500": {
+        "fraction": 0.067344,
+        "rmsDbFS": -30.15
+      },
+      "500-2000": {
+        "fraction": 0.548203,
+        "rmsDbFS": -21.05
+      },
+      "2000-6000": {
+        "fraction": 0.36113,
+        "rmsDbFS": -22.86
+      },
+      "6000-10000": {
+        "fraction": 0.013254,
+        "rmsDbFS": -37.21
+      },
+      "10000-20000": {
+        "fraction": 0.010069,
+        "rmsDbFS": -38.41
+      },
+      "20000-24001": {
+        "fraction": 0.0,
+        "rmsDbFS": -103.49
+      },
+      "0-6000": {
+        "fraction": 0.976677,
+        "rmsDbFS": -18.54
+      },
+      "6000-24001": {
+        "fraction": 0.023323,
+        "rmsDbFS": -34.76
+      }
+    }
+  },
+  {
+    "id": "ep_waterpump",
+    "fullRmsDbFS": -26.44,
+    "peakDbFS": -12.17,
+    "bands": {
+      "0-500": {
+        "fraction": 0.896206,
+        "rmsDbFS": -26.92
+      },
+      "500-2000": {
+        "fraction": 0.083519,
+        "rmsDbFS": -37.22
+      },
+      "2000-6000": {
+        "fraction": 0.019471,
+        "rmsDbFS": -43.55
+      },
+      "6000-10000": {
+        "fraction": 0.000762,
+        "rmsDbFS": -57.62
+      },
+      "10000-20000": {
+        "fraction": 4.2e-05,
+        "rmsDbFS": -70.21
+      },
+      "20000-24001": {
+        "fraction": 0.0,
+        "rmsDbFS": -97.8
+      },
+      "0-6000": {
+        "fraction": 0.999196,
+        "rmsDbFS": -26.45
+      },
+      "6000-24001": {
+        "fraction": 0.000804,
+        "rmsDbFS": -57.39
+      }
+    }
+  },
+  {
+    "id": "ep_water_rise",
+    "fullRmsDbFS": -21.45,
+    "peakDbFS": -3.96,
+    "bands": {
+      "0-500": {
+        "fraction": 0.514679,
+        "rmsDbFS": -24.33
+      },
+      "500-2000": {
+        "fraction": 0.343335,
+        "rmsDbFS": -26.09
+      },
+      "2000-6000": {
+        "fraction": 0.140747,
+        "rmsDbFS": -29.96
+      },
+      "6000-10000": {
+        "fraction": 0.001238,
+        "rmsDbFS": -50.52
+      },
+      "10000-20000": {
+        "fraction": 0.0,
+        "rmsDbFS": -85.13
+      },
+      "20000-24001": {
+        "fraction": 0.0,
+        "rmsDbFS": -113.06
+      },
+      "0-6000": {
+        "fraction": 0.998762,
+        "rmsDbFS": -21.45
+      },
+      "6000-24001": {
+        "fraction": 0.001238,
+        "rmsDbFS": -50.52
+      }
+    }
+  },
+  {
+    "id": "ep_wind_tower",
+    "fullRmsDbFS": -30.45,
+    "peakDbFS": -13.47,
+    "bands": {
+      "0-500": {
+        "fraction": 0.779296,
+        "rmsDbFS": -31.53
+      },
+      "500-2000": {
+        "fraction": 0.176493,
+        "rmsDbFS": -37.98
+      },
+      "2000-6000": {
+        "fraction": 0.044097,
+        "rmsDbFS": -44.01
+      },
+      "6000-10000": {
+        "fraction": 0.000113,
+        "rmsDbFS": -69.9
+      },
+      "10000-20000": {
+        "fraction": 0.0,
+        "rmsDbFS": -97.15
+      },
+      "20000-24001": {
+        "fraction": 0.0,
+        "rmsDbFS": -108.51
+      },
+      "0-6000": {
+        "fraction": 0.999886,
+        "rmsDbFS": -30.45
+      },
+      "6000-24001": {
+        "fraction": 0.000114,
+        "rmsDbFS": -69.9
+      }
+    }
+  },
+  {
+    "id": "ep_train_pass",
+    "fullRmsDbFS": -22.46,
+    "peakDbFS": -5.03,
+    "bands": {
+      "0-500": {
+        "fraction": 0.873186,
+        "rmsDbFS": -23.05
+      },
+      "500-2000": {
+        "fraction": 0.110463,
+        "rmsDbFS": -32.03
+      },
+      "2000-6000": {
+        "fraction": 0.016344,
+        "rmsDbFS": -40.33
+      },
+      "6000-10000": {
+        "fraction": 7e-06,
+        "rmsDbFS": -74.04
+      },
+      "10000-20000": {
+        "fraction": 0.0,
+        "rmsDbFS": -102.16
+      },
+      "20000-24001": {
+        "fraction": 0.0,
+        "rmsDbFS": -113.15
+      },
+      "0-6000": {
+        "fraction": 0.999993,
+        "rmsDbFS": -22.46
+      },
+      "6000-24001": {
+        "fraction": 7e-06,
+        "rmsDbFS": -74.03
+      }
+    }
+  },
+  {
+    "id": "ns3_wheel_ratchet",
+    "fullRmsDbFS": -20.0,
+    "peakDbFS": -5.69,
+    "bands": {
+      "0-500": {
+        "fraction": 0.943581,
+        "rmsDbFS": -20.25
+      },
+      "500-2000": {
+        "fraction": 0.030313,
+        "rmsDbFS": -35.18
+      },
+      "2000-6000": {
+        "fraction": 0.013878,
+        "rmsDbFS": -38.58
+      },
+      "6000-10000": {
+        "fraction": 0.00801,
+        "rmsDbFS": -40.96
+      },
+      "10000-20000": {
+        "fraction": 0.004212,
+        "rmsDbFS": -43.75
+      },
+      "20000-24001": {
+        "fraction": 5e-06,
+        "rmsDbFS": -73.23
+      },
+      "0-6000": {
+        "fraction": 0.987773,
+        "rmsDbFS": -20.05
+      },
+      "6000-24001": {
+        "fraction": 0.012227,
+        "rmsDbFS": -39.13
+      }
+    }
+  }
+]

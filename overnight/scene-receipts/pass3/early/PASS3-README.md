@@ -1,0 +1,33 @@
+# Early-scene exploration pass 3
+**Baseline:** fdcf15022bb3190cb491b03596b3a51537588d8e (verified root HEAD when assigned).
+**Scope:** only game.js sections 0–1 (ride changes; opening memory retained) and epic-part-a.js. No shared source edited, no browser launched, no new music or external sound sources fetched.
+
+## Design
+- **Floodline:** expand the lower service area with a continuous walkable overflow loop connecting the pressure-chart bay to the rack approach. The narrow, low, wet pressure passage has its own room/depth/footfall profile. A relief wheel can be approached, discovered and explicitly operated. Root's original ratchet and sluice release plus lower pump pitch/gain make the action audible. This actually drops bank-three pressures to 72% and reduces leak rate, preserving rescue's extra work versus vent, and leaving final chart bypass intact. It isn't an inventory item or forced chore. After release, the landmark becomes a distant quiet drip.
+- **Connected clue:** the already optional names in pipes now contain a physical inspection mark. After discovery Finn demonstrates a literal two-short, pause, one-short nonmusical knock on the pipe. An additional journal entry records the learned fact while preserving previous names discovery ID/voice. The rail concourse grows a covered maintenance spur/loop with the same identifiable knock. Reaching and interacting with its handset earns knowledge of a wired connection; Finn recognizes the Floodline clue iff actually discovered, but a curious rail-only player can also learn the connection. No mandatory part depends on finding it.
+- **Listening Post:** after the first genuine acquired call, players who found the connection enter a small quiet vestibule. Main receiver directly ahead is the usual route; an optional nook carries the same knocks, can be followed or surveyed, and Interacted with to select the wired route. The actual guard dispatch and three-note call are heard and retained. This genuinely substitutes one tuning task, never the learned answer/countersign or later choices. Both routes return to the same coherent story path. No hazard clock in safe navigation; no magical use of unearned evidence. Prior medicine token remains useful on first tune. Signal timing invariant from same licensed clank throughout; player-facing prompts distinguish optional receiver from main. Cue sources stopped on discovery/exit so echoes do not falsely imply previous areas remain active.
+- **Ride:** retain memory/title/choice pacing. Queen roar genuinely behind; stop it before flank swarm, now use individual burst cues rather than duplicating queen sound at every forward threat. Old directional threat stops immediately before next encounter. Repeat during live ride queues instruction until next safe breath rather than speaking over attack cues. No combat overhaul or changes to later scenes.
+
+## New assets
+`n3a-voices.json` (9 concise unique original local ear/Finn performances); planned root Foley `ns3_wheel_ratchet` and `ns3_sluice_release` included in Floodline need list. Other effects are existing authorized baseline assets. No prior immutable voice replaced. New voice/asset aliases are confined to VM harness.
+
+## Research links (details in /tmp/pb2-night-case-studies.md)
+- [Kelsey Beachum, Outer Wilds GDC 2021 slides](https://media.gdcvault.com/GDC%2B2021/beachum_gdc_2021%281%29.pdf): local question → earned info → later connected route, partial discovery still coherent.
+- [Gone Home level design GDC deck](https://media.gdcvault.com/gdc2015/presentations/Craig_Kate_LevelDesignOf.pdf): plausible spatial loops rather than optional cul-de-sacs that only contain an exposition clip.
+- [Firewatch developer Audio Tour transcript, sections 7,9,24,54](https://www.firewatchgame.com/media/Firewatch%20Audio%20Tour%201.0.pdf): discovery state shared with actual dialogue and causal continuity.
+- [Obra Dinn August 2017 alpha devlog](https://dukope.com/devlogs/obra-dinn/tig-30/): never make essential route depend on a missed pickup; let optional info have a contextual, legible payoff.
+- [Frictional 4-Layers approach](https://frictionalgames.com/2014-04-4-layers-a-narrative-design-approach/): physical interaction, action confirmation, purpose, causal understanding.
+
+## Evidence and integration
+`early-pass3.patch` source-only scoped unified patch (split `opening.patch`, `part-a.patch`). Both JS files pass node --check.
+`early-pass3-vm.cjs` executes edited scene coroutines with actual source map, navigateMap, routeCue, confirmArrival helpers in Node VM; virtual time, synthetic audio source stubs, and actual key-like control/position traversal. Actual compiled baseline voice index checked, with temporary in-VM alias metadata only for new lines/Foley. No subjective listening, browser-device or real-time claim.
+`early-pass3-vm-results.json`: 4/4 complete all three chapter scenarios. All optional: wheel, names, rail handset, wired receiver physically reached (coordinates documented); real relief pressures .527/.569 in rescue vs .735/.791 without relief. Two real acquired patterns [2,0,1]/[2,1,0] answered. Only tune round 1 on wire route; direct path both 1,2; rail-only without earlier clue supports both main/wire. Docket and post dispatch always completed. Synthetic time is not actual gameplay duration.
+
+### Actual browser QA after root allocates
+Apply `early-driver.patch` to the *test files only* (epic-a-driver.js + night-playthrough.cjs), copy `assert-early-pass3.cjs` into tests. Existing driver already walks route by real map and presses normal keys. Added rows record precise position/line-of-sight and input before optional Interact, then actual acquired world state, bank pressures, tuning and learned patterns. No state edits or skips of gameplay by the driver. Root can use its usual isolated browser/server from packed candidate:
+```
+START=11 STOP_SCENE=4 SKIP=1 EPIC_RIGHT=1 EPIC_EXPLORE=0 OUT=tests/night-pass3-early-direct.json node tests/night-playthrough.cjs
+START=11 STOP_SCENE=4 SKIP=1 EPIC_RIGHT=0 EPIC_EXPLORE=1 OUT=tests/night-pass3-early-explore.json node tests/night-playthrough.cjs
+node tests/assert-early-pass3.cjs tests/night-pass3-early-direct.json tests/night-pass3-early-explore.json
+```
+Required asserts: both reach Lantern House with no page errors, direct route no optional flags and both tune rounds, explored path true actual optional acquisition at nearby physically reachable coordinates, relief pressures lower, previous clue recognized, one tune only, actual guard pattern learned/answered through wire. Browser not launched in this pass. Subjective headphones/user test still needed.

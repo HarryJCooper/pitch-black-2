@@ -1,0 +1,300 @@
+{
+  "phase": "confirmed",
+  "history": [
+    {
+      "t": 0.021333333333333333,
+      "n": "ep_flood_amb",
+      "mode": "none"
+    },
+    {
+      "t": 0.021333333333333333,
+      "n": "lw_crypt",
+      "mode": "none"
+    },
+    {
+      "t": 0.021333333333333333,
+      "n": "ep_hatch",
+      "mode": "none"
+    },
+    {
+      "t": 0.4026666666666667,
+      "n": "v_epaf01",
+      "mode": "skip"
+    },
+    {
+      "t": 0.43733333333333335,
+      "n": "v_epaf02",
+      "mode": "skip"
+    },
+    {
+      "t": 0.8533333333333334,
+      "n": "ep_waterpump",
+      "mode": "skip"
+    },
+    {
+      "t": 0.8533333333333334,
+      "n": "v_da_f_gallery",
+      "mode": "skip"
+    },
+    {
+      "t": 1.2053333333333334,
+      "n": "ep_valve_clunk",
+      "mode": "skip"
+    },
+    {
+      "t": 1.3013333333333332,
+      "n": "step2",
+      "mode": "walk"
+    },
+    {
+      "t": 1.712,
+      "n": "step0",
+      "mode": "walk"
+    },
+    {
+      "t": 1.9413333333333334,
+      "n": "chain",
+      "mode": "walk"
+    },
+    {
+      "t": 2.1653333333333333,
+      "n": "step3",
+      "mode": "walk"
+    },
+    {
+      "t": 2.6133333333333333,
+      "n": "step3",
+      "mode": "walk"
+    },
+    {
+      "t": 3.029333333333333,
+      "n": "step4",
+      "mode": "walk"
+    },
+    {
+      "t": 3.477333333333333,
+      "n": "step1",
+      "mode": "walk"
+    },
+    {
+      "t": 3.8933333333333335,
+      "n": "step2",
+      "mode": "walk"
+    },
+    {
+      "t": 4.149333333333334,
+      "n": "v_dr_flood_gate",
+      "mode": "walk"
+    },
+    {
+      "t": 4.629333333333333,
+      "n": "ep_valve_clunk",
+      "mode": "walk"
+    },
+    {
+      "t": 6.256,
+      "n": "chain",
+      "mode": "walk"
+    },
+    {
+      "t": 8.021333333333333,
+      "n": "ep_valve_clunk",
+      "mode": "walk"
+    },
+    {
+      "t": 9.045333333333334,
+      "n": "step3",
+      "mode": "walk"
+    },
+    {
+      "t": 9.205333333333334,
+      "n": "step2",
+      "mode": "walk"
+    },
+    {
+      "t": 9.621333333333334,
+      "n": "step2",
+      "mode": "walk"
+    },
+    {
+      "t": 10.064,
+      "n": "step2",
+      "mode": "walk"
+    },
+    {
+      "t": 10.224,
+      "n": "step3",
+      "mode": "walk"
+    },
+    {
+      "t": 10.549333333333333,
+      "n": "chain",
+      "mode": "walk"
+    },
+    {
+      "t": 10.645333333333333,
+      "n": "step2",
+      "mode": "walk"
+    },
+    {
+      "t": 10.706666666666667,
+      "n": "ep_waterpump",
+      "mode": "walk"
+    },
+    {
+      "t": 10.832,
+      "n": "step4",
+      "mode": "walk"
+    },
+    {
+      "t": 11.061333333333334,
+      "n": "tick",
+      "mode": "walk"
+    },
+    {
+      "t": 11.061333333333334,
+      "n": "v_da_near",
+      "mode": "walk"
+    },
+    {
+      "t": 11.093333333333334,
+      "n": "v_da_f_chart1",
+      "mode": "skip"
+    },
+    {
+      "t": 11.125333333333334,
+      "n": "ep_archive_paper",
+      "mode": "skip"
+    },
+    {
+      "t": 11.125333333333334,
+      "n": "v_da_f_chart2",
+      "mode": "skip"
+    },
+    {
+      "t": 11.698666666666666,
+      "n": "ep_waterpump",
+      "mode": "walk"
+    },
+    {
+      "t": 13.298666666666668,
+      "n": "step1",
+      "mode": "walk"
+    },
+    {
+      "t": 13.461333333333334,
+      "n": "step4",
+      "mode": "walk"
+    },
+    {
+      "t": 13.685333333333332,
+      "n": "step2",
+      "mode": "walk"
+    },
+    {
+      "t": 14.037333333333333,
+      "n": "step4",
+      "mode": "walk"
+    },
+    {
+      "t": 14.453333333333333,
+      "n": "step3",
+      "mode": "walk"
+    },
+    {
+      "t": 14.866666666666667,
+      "n": "step0",
+      "mode": "walk"
+    },
+    {
+      "t": 14.866666666666667,
+      "n": "chain",
+      "mode": "walk"
+    },
+    {
+      "t": 15.253333333333334,
+      "n": "step4",
+      "mode": "walk"
+    },
+    {
+      "t": 15.285333333333334,
+      "n": "v_epaf04",
+      "mode": "skip"
+    },
+    {
+      "t": 15.312,
+      "n": "v_epaf05",
+      "mode": "skip"
+    },
+    {
+      "t": 15.730666666666666,
+      "n": "v_epaf06",
+      "mode": "skip"
+    },
+    {
+      "t": 16.149333333333335,
+      "n": "ep_waterpump",
+      "mode": "epA-valve"
+    },
+    {
+      "t": 16.149333333333335,
+      "n": "ep_waterpump",
+      "mode": "epA-valve"
+    },
+    {
+      "t": 16.149333333333335,
+      "n": "ep_waterpump",
+      "mode": "epA-valve"
+    },
+    {
+      "t": 16.149333333333335,
+      "n": "ep_water_rise",
+      "mode": "epA-valve"
+    }
+  ],
+  "arrived": 4.1786666666666665,
+  "leftAt": 7.7973333333333334,
+  "journal": [
+    {
+      "id": "flood-pressure-chart",
+      "title": "The worker’s pressure chart",
+      "line": "da_f_chart1"
+    }
+  ],
+  "world": {
+    "part": "a",
+    "chapter": "flood",
+    "phase": "valve",
+    "done": 0,
+    "errors": 0,
+    "gallery": "f",
+    "near": null,
+    "landmarks": [
+      {
+        "id": "flood-pressure-chart",
+        "x": -6.7,
+        "z": -3.7
+      },
+      {
+        "id": "flood-missing-names",
+        "x": 6.8,
+        "z": -7.3
+      }
+    ],
+    "foundGallery": [
+      "flood-pressure-chart"
+    ],
+    "area": "walkway",
+    "discoveries": [
+      "flood-pressure-chart"
+    ],
+    "chart": true,
+    "bank": 1,
+    "pressure": 0.480416,
+    "settled": 0,
+    "target": 0,
+    "stage": 0,
+    "flow": 0.519584
+  },
+  "errors": []
+}

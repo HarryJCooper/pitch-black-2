@@ -1,0 +1,154 @@
+{
+  "epaf10": [
+    "av_epaf10_1",
+    "av_epaf10_2"
+  ],
+  "epar12": [
+    "av_epar12_1",
+    "av_epar12_2"
+  ],
+  "epal17": [
+    "av_epal17_1",
+    "av_epal17_2"
+  ],
+  "epal18": [
+    "av_epal18_1",
+    "av_epal18_2"
+  ],
+  "epal27": [
+    "av_epal27_1",
+    "av_epal27_2"
+  ],
+  "epbr15": [
+    "av_epbr15_1",
+    "av_epbr15_2"
+  ],
+  "epbw07": [
+    "av_epbw07_1",
+    "av_epbw07_2"
+  ],
+  "epbw08": [
+    "av_epbw08_1",
+    "av_epbw08_2"
+  ],
+  "epbw17": [
+    "av_epbw17_1",
+    "av_epbw17_2"
+  ],
+  "epbw18": [
+    "av_epbw18_1",
+    "av_epbw18_2"
+  ],
+  "epbw24": [
+    "av_epbw24_1",
+    "av_epbw24_2"
+  ],
+  "epbc09": [
+    "av_epbc09_1",
+    "av_epbc09_2"
+  ],
+  "epbc18": [
+    "av_epbc18_1",
+    "av_epbc18_2"
+  ],
+  "epc_t11": [
+    "av_epc_t11_1",
+    "av_epc_t11_2"
+  ],
+  "epc_t12": [
+    "av_epc_t12_1",
+    "av_epc_t12_2"
+  ],
+  "epc_t14": [
+    "av_epc_t14_1",
+    "av_epc_t14_2"
+  ],
+  "epc_b8": [
+    "av_epc_b8_1",
+    "av_epc_b8_2"
+  ],
+  "epc_b9": [
+    "av_epc_b9_1",
+    "av_epc_b9_2"
+  ],
+  "epc_b19": [
+    "av_epc_b19_1",
+    "av_epc_b19_2"
+  ],
+  "epc_b21": [
+    "av_epc_b21_1",
+    "av_epc_b21_2"
+  ],
+  "epc_h8": [
+    "av_epc_h8_1",
+    "av_epc_h8_2"
+  ],
+  "epc_h15": [
+    "av_epc_h15_1",
+    "av_epc_h15_2"
+  ],
+  "epc_r8": [
+    "av_epc_r8_1",
+    "av_epc_r8_2"
+  ],
+  "epd37": [
+    "av_epd37_1",
+    "av_epd37_2"
+  ],
+  "epd38": [
+    "av_epd38_1",
+    "av_epd38_2"
+  ],
+  "cf8": [
+    "av_cf8_1",
+    "av_cf8_2"
+  ],
+  "cf12": [
+    "av_cf12_1",
+    "av_cf12_2"
+  ],
+  "hf": [
+    "av_hf_1",
+    "av_hf_2"
+  ],
+  "hb": [
+    "av_hb_1",
+    "av_hb_2"
+  ],
+  "hl": [
+    "av_hl_1",
+    "av_hl_2"
+  ],
+  "hr": [
+    "av_hr_1",
+    "av_hr_2"
+  ],
+  "lw_sellerCall": [
+    "av_lw_sellerCall_1",
+    "av_lw_sellerCall_2"
+  ],
+  "lw_wait": [
+    "av_lw_wait_1",
+    "av_lw_wait_2"
+  ],
+  "mv1": [
+    "av_mv1_1",
+    "av_mv1_2"
+  ],
+  "mv2": [
+    "av_mv2_1",
+    "av_mv2_2"
+  ],
+  "mv3": [
+    "av_mv3_1",
+    "av_mv3_2"
+  ],
+  "mp": [
+    "av_mp_1",
+    "av_mp_2"
+  ],
+  "lw_crowdHelp": [
+    "av_lw_crowdHelp_1",
+    "av_lw_crowdHelp_2"
+  ]
+}

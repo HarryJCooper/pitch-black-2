@@ -1,0 +1,45 @@
+/* pb3d 2: measured 3D sound for headphones. README.md has the whole story.
+     await PB3D.load(ctx);  const n=PB3D.create(ctx);  source.connect(n.input);  n.connect(ctx.destination);  n.positionX.value=2;
+   Metres, seen from the listener: x to the right, y up, z behind. */
+'use strict';
+const PB3D=(()=>{
+  const at=new WeakMap(),base=new URL('.',document.currentScript?.src||location.href),LEVEL=.84;let files,maker;
+  const get=()=>files||=Promise.all(['pb3d.wasm','heads/D1.bin','heads/D2.bin'].map(async f=>{const r=await fetch(new URL(f,base));if(!r.ok)throw new Error(f+' '+r.status);return r.arrayBuffer()})).catch(e=>{files=null;throw e});
+  const use=a=>{files=Promise.resolve(a.map(t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)).buffer))};
+  const addModule=async ctx=>{const u=new URL('pb3d-worklet.js',base);try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};
+  /* the head's filters are worked out here, off the audio thread, then handed over */
+  async function table(rate,{profile=0,ear=1}){const f=await get(),m=maker||=(async()=>{const x=(await WebAssembly.instantiate(f[0],{})).instance.exports;x._initialize?.();return x})(),x=await m,N=37*72,p=f[1+profile];
+    new Float32Array(x.memory.buffer,x.packitd.value,N).set(new Float32Array(p,4,N));new Int16Array(x.memory.buffer,x.pack.value,N*128).set(new Int16Array(p,4+N*4,N*128));x.build(rate,ear,new Float32Array(p,0,1)[0]);return new Float32Array(x.memory.buffer,x.table.value,x.tablesize()).slice()}
+  const say=(ctx,m)=>{const s=at.get(ctx);if(!s)return;Object.assign(s.set,m);if(s.up)s.host.port.postMessage(m)};
+  function load(ctx,fitting={}){
+    if(at.has(ctx))return at.get(ctx).ready;if(!ctx.audioWorklet)return Promise.reject(new Error('This browser has no AudioWorklet'));const st={set:{},dest:[],fit:{profile:0,ear:1,head:1,...fitting}};
+    st.ready=(async()=>{const [f,t]=await Promise.all([get(),table(ctx.sampleRate,st.fit),addModule(ctx)]);
+      const n=st.host=new AudioWorkletNode(ctx,'pb3d-host',{numberOfInputs:0,numberOfOutputs:4,outputChannelCount:[2,2,2,2],processorOptions:{wasm:f[0]}});
+      await new Promise((ok,no)=>{const k=setTimeout(()=>no(new Error('The 3D sound took too long to start')),8000);n.port.onmessage=()=>{clearTimeout(k);ok()};n.onprocessorerror=()=>no(new Error('The 3D sound could not start'));n.port.postMessage({table:t,head:st.fit.head,ping:1},[t.buffer])});
+      const mute=ctx.createGain();mute.gain.value=0;n.connect(mute);mute.connect(ctx.destination);st.up=true;n.port.postMessage(st.set)})();
+    at.set(ctx,st);st.ready.catch(()=>at.delete(ctx));return st.ready}
+  const ready=ctx=>!!at.get(ctx)?.up;
+  /* fit to the player: profile 0 or 1 (two measured heads), head .85-1.15 (time between the ears), ear .85-1.2 (size of the outer ear) */
+  let fits=0;async function fit(ctx,f){const s=at.get(ctx);if(!s)return;Object.assign(s.fit,f);const n=++fits;await s.ready;const t=await table(ctx.sampleRate,s.fit);if(n===fits)s.host.port.postMessage({table:t,head:s.fit.head},[t.buffer])}
+  /* the room round the listener: metres to each surface, how much walls and floor give back (0 none, .8 stone), treble kept in Hz. Outdoors: walls 0, floor .5 */
+  function room(ctx,{half=3,left=half,right=half,front=half*1.18,back=half*1.18,up=2.4,down=1.6,walls=.5,floor=walls,hz=7000}={}){say(ctx,{room:[left,right,front,back,up,down,walls,floor,hz]})}
+  const heading=(ctx,h)=>say(ctx,{heading:h}),look=(ctx,yaw,pitch=0,roll=0)=>say(ctx,{look:[yaw,pitch,roll]}),echoes=(ctx,n)=>say(ctx,{order:n});
+  /* echoes and width leave by a shared path. It follows the first place a sound is connected to, so volume and muffling there still apply */
+  function group(st,ctx,d){let g=st.dest.findIndex(e=>e.d===d);if(g<0){if(st.dest.length>3)return 3;g=st.dest.length;const v=ctx.createGain();v.gain.value=LEVEL;st.host.connect(v,g);v.connect(d);st.dest.push({d,v})}return g}
+  function create(ctx){
+    const st=at.get(ctx);if(!st?.up)return null;const w=new AudioWorkletNode(ctx,'pb3d',{numberOfInputs:1,outputChannelCount:[2],channelCount:1,channelCountMode:'explicit',channelInterpretation:'speakers'}),out=ctx.createGain(),n={pb3d:true,input:w,output:out};
+    for(const k of ['positionX','positionY','positionZ','echo','width','travel'])n[k]=w.parameters.get(k);out.gain.value=LEVEL;w.connect(out);let dead=false,routed=false;
+    n.connect=(d,...a)=>{if(!routed){routed=true;w.port.postMessage({group:group(st,ctx,d)})}return out.connect(d,...a)};
+    n.disconnect=()=>{if(dead)return;dead=true;setTimeout(()=>{try{w.port.postMessage({end:1});w.disconnect();out.disconnect()}catch(e){}},220)}; // let the last echoes land
+    return n}
+  /* the late part of a room, one ConvolverNode for everything: bass lasts longest, treble goes first, and the two ears agree only in the bass, as in real rooms. The same room always sounds the same */
+  function tail(ctx,secs,dark=4000,pre=.02){
+    const sr=ctx.sampleRate,n=Math.floor(Math.max(.15,secs)*sr),b=ctx.createBuffer(2,n,sr),L=b.getChannelData(0),R=b.getChannelData(1),w=f=>1-Math.exp(-2*Math.PI*f/sr),k=[w(300),w(1200),w(Math.min(dark,sr*.4))],coh=w(520),lp=[0,0,0,0,0,0],rate=[.85,1,1.5];
+    let seed=2166136261;for(const c of [secs,dark,pre].join('|'))seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;const rnd=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/2147483648-1};let q=0;
+    for(let i=0;i<n;i++){const t=i/n,on=Math.min(1,Math.max(0,i/sr/pre-.4)),end=Math.min(1,(1-t)*8),e=rate.map(r=>Math.exp(-5.8*t*r));let m=0,s=0;
+      for(let c=0;c<2;c++){const x=rnd();let lo=0,y=0;for(let j=0;j<3;j++){const z=lp[c*3+j]+=k[j]*(x-lp[c*3+j]);y+=(z-lo)*e[j];lo=z}if(c)s=y;else m=y}
+      q+=coh*(s-q);const d=s-q;L[i]=(m+d)*on*end;R[i]=(m-d)*on*end}
+    return b}
+  return {use,load,ready,fit,create,room,heading,look,echoes,tail};
+})();
+globalThis.PB3D=PB3D;

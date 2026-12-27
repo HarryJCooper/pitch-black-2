@@ -1,0 +1,20 @@
+[
+  {
+    "id": "nb_r05",
+    "speaker": "archivist",
+    "text": "Ivo Tern. Transferred to custodial service. Name no longer required.",
+    "direction": "Cold bureaucratic recording, matter of fact. Pronounce EE-vo TURN, two clearly separate words; preserve every status term exactly. Connected efficient sentences."
+  },
+  {
+    "id": "nm_post_prompt",
+    "speaker": "ear",
+    "text": "Live wire. There's a receiver behind that shutter. Try the switch.",
+    "direction": "Finn intrigued but cautious, brief practical instruction, distinct switch and shutter. Close earpiece, natural urgency."
+  },
+  {
+    "id": "nm_mid_arcade_left",
+    "speaker": "sla",
+    "text": "Finn sent you? I heard the station came down on Shaun. Were you there?",
+    "direction": "Slater starts curious, genuine suspicion under quiet concern. Say Finn and Shaun distinctly; question rather than presuming what happened to Shaun."
+  }
+]

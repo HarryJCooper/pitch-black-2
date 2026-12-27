@@ -1,0 +1,7572 @@
+[
+  {
+    "id": "nb_r04",
+    "speaker": "archivist",
+    "text": "Mara Venn. Retained. Household confirmed.",
+    "recognized": "Maravan retained household confirmed",
+    "normalizedWER": 0.4,
+    "wpm": 70.8,
+    "severity": 29.15,
+    "urgent": false,
+    "quiet": false,
+    "duration": 4.24,
+    "peak": 0.760528564453125,
+    "rms": 0.10499682277441025,
+    "gaps": [
+      [
+        0.78,
+        0.64
+      ],
+      [
+        2.0,
+        0.68
+      ]
+    ],
+    "maxGap": 0.68,
+    "quietSeconds": 1.32
+  },
+  {
+    "id": "nb_r06",
+    "speaker": "archivist",
+    "text": "Edda Sorn. Pending verification. No personal record will be issued.",
+    "recognized": "Edison. Pending verification. No personal record will be issued.",
+    "normalizedWER": 0.2,
+    "wpm": 83.3,
+    "severity": 23.12,
+    "urgent": false,
+    "quiet": false,
+    "duration": 7.2,
+    "peak": 0.5439453125,
+    "rms": 0.10499681532382965,
+    "gaps": [
+      [
+        0.86,
+        1.1
+      ],
+      [
+        3.44,
+        1.4
+      ]
+    ],
+    "maxGap": 1.4,
+    "quietSeconds": 2.5
+  },
+  {
+    "id": "nb_r05",
+    "speaker": "archivist",
+    "text": "Ivo Tern. Transferred to custodial service. Name no longer required.",
+    "recognized": "Evo Turn. Transferred to custodial service. Name no longer required.",
+    "normalizedWER": 0.2,
+    "wpm": 86.8,
+    "severity": 21.16,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.909166666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.1007448062300682,
+    "gaps": [
+      [
+        0.94,
+        1.1
+      ],
+      [
+        4.06,
+        1.06
+      ]
+    ],
+    "maxGap": 1.1,
+    "quietSeconds": 2.16
+  },
+  {
+    "id": "no_dodge",
+    "speaker": "finn",
+    "text": "They're Megapedes! Left sound, lean right. Right sound, lean left.",
+    "recognized": "They're megapedes! Left sound, lean, right. Right sound, lean, left.",
+    "normalizedWER": 0.0,
+    "wpm": 80.1,
+    "severity": 14.59,
+    "urgent": true,
+    "quiet": false,
+    "duration": 8.24,
+    "peak": 0.819976806640625,
+    "rms": 0.09083852171897888,
+    "gaps": [
+      [
+        1.34,
+        0.54
+      ],
+      [
+        3.7,
+        0.54
+      ]
+    ],
+    "maxGap": 0.54,
+    "quietSeconds": 1.08
+  },
+  {
+    "id": "na_f13",
+    "speaker": "pro",
+    "text": "Force Nine freight docket. Sealed papers. They've scratched the destination out, but left the stamp.",
+    "recognized": "Force 9 freight docket. Sealed papers. They've scratched the destination out, but left the stamp.",
+    "normalizedWER": 0.0,
+    "wpm": 121.0,
+    "severity": 14.05,
+    "urgent": false,
+    "quiet": true,
+    "duration": 7.44,
+    "peak": 0.819976806640625,
+    "rms": 0.09517312794923782,
+    "gaps": [
+      [
+        1.32,
+        0.82
+      ],
+      [
+        3.0,
+        1.26
+      ],
+      [
+        5.74,
+        0.64
+      ]
+    ],
+    "maxGap": 1.26,
+    "quietSeconds": 2.7199999999999998
+  },
+  {
+    "id": "nm_arcade_arrival",
+    "speaker": "ear",
+    "text": "There's Slater's cabinet. Lovely racket, isn't it? Ministry won't hear us over that. Find him when you're ready.",
+    "recognized": "There's Slater's cabinet. Lovely racket, isn't it? Ministry won't hear us over that. Find him when you're ready.",
+    "normalizedWER": 0.0,
+    "wpm": 148.6,
+    "severity": 13.35,
+    "urgent": false,
+    "quiet": false,
+    "duration": 7.267,
+    "peak": 0.725738525390625,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        1.2,
+        0.64
+      ],
+      [
+        3.08,
+        0.8
+      ],
+      [
+        5.46,
+        0.82
+      ]
+    ],
+    "maxGap": 0.82,
+    "quietSeconds": 2.26
+  },
+  {
+    "id": "no_queen",
+    "speaker": "finn",
+    "text": "Queen behind us! The little ones are coming at both sides. Same rule!",
+    "recognized": "Queen behind us, the little ones are coming at both sides. Same rule.",
+    "normalizedWER": 0.0,
+    "wpm": 161.8,
+    "severity": 12.35,
+    "urgent": true,
+    "quiet": false,
+    "duration": 4.8192916666666665,
+    "peak": 0.736968994140625,
+    "rms": 0.10499677062034607,
+    "gaps": [
+      [
+        0.92,
+        0.62
+      ],
+      [
+        3.46,
+        0.52
+      ]
+    ],
+    "maxGap": 0.62,
+    "quietSeconds": 1.1400000000000001
+  },
+  {
+    "id": "no_now",
+    "speaker": "finn",
+    "text": "Hold tight!",
+    "recognized": "Hold tight.",
+    "normalizedWER": 0.0,
+    "wpm": 136.4,
+    "severity": 12.0,
+    "urgent": true,
+    "quiet": false,
+    "duration": 0.88,
+    "peak": 0.53802490234375,
+    "rms": 0.10499675571918488,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nm_post_ack",
+    "speaker": "ear",
+    "text": "Lantern House. A service stair. Remember that.",
+    "recognized": "Lantern House? A service stair. Remember that.",
+    "normalizedWER": 0.0,
+    "wpm": 86.4,
+    "severity": 11.72,
+    "urgent": true,
+    "quiet": true,
+    "duration": 4.863291666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.09394557029008865,
+    "gaps": [
+      [
+        0.98,
+        0.76
+      ],
+      [
+        2.76,
+        0.94
+      ]
+    ],
+    "maxGap": 0.94,
+    "quietSeconds": 1.7
+  },
+  {
+    "id": "nc_b_safe",
+    "speaker": "pro",
+    "text": "I'm across. Find yourself another hiding place. Please.",
+    "recognized": "I'm across. Find yourself another hiding place. Please.",
+    "normalizedWER": 0.0,
+    "wpm": 116.7,
+    "severity": 8.65,
+    "urgent": true,
+    "quiet": false,
+    "duration": 4.113125,
+    "peak": 0.819976806640625,
+    "rms": 0.09198585152626038,
+    "gaps": [
+      [
+        0.66,
+        0.68
+      ]
+    ],
+    "maxGap": 0.68,
+    "quietSeconds": 0.68
+  },
+  {
+    "id": "no_mother",
+    "speaker": "mum",
+    "text": "Shh. Listen. There you are.",
+    "recognized": "Shh. Listen. There you are.",
+    "normalizedWER": 0.0,
+    "wpm": 55.4,
+    "severity": 8.6,
+    "urgent": false,
+    "quiet": true,
+    "duration": 5.418166666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.08865722268819809,
+    "gaps": [
+      [
+        0.62,
+        1.28
+      ],
+      [
+        2.4,
+        2.06
+      ]
+    ],
+    "maxGap": 2.06,
+    "quietSeconds": 3.34
+  },
+  {
+    "id": "n3m_archive_shutter",
+    "speaker": "archivist",
+    "text": "Use the old works passage behind my shutter. It comes out by the memorial. There's a key in the loading bay.",
+    "recognized": "Use the old works passage behind my shadow. It comes out by the memorial. There's a key in the loading bay.",
+    "normalizedWER": 0.047619047619047616,
+    "wpm": 98.1,
+    "severity": 8.55,
+    "urgent": false,
+    "quiet": true,
+    "duration": 12.840333333333334,
+    "peak": 0.819976806640625,
+    "rms": 0.08836521953344345,
+    "gaps": [
+      [
+        4.12,
+        2.56
+      ],
+      [
+        8.98,
+        0.68
+      ]
+    ],
+    "maxGap": 2.56,
+    "quietSeconds": 3.24
+  },
+  {
+    "id": "nf_rec_no",
+    "speaker": "cha",
+    "text": "Not now. Please.",
+    "recognized": "Not now. Please.",
+    "normalizedWER": 0.0,
+    "wpm": 64.3,
+    "severity": 8.49,
+    "urgent": false,
+    "quiet": false,
+    "duration": 2.8,
+    "peak": 0.819976806640625,
+    "rms": 0.08492524921894073,
+    "gaps": [
+      [
+        0.62,
+        1.58
+      ]
+    ],
+    "maxGap": 1.58,
+    "quietSeconds": 1.58
+  },
+  {
+    "id": "nb_c06",
+    "speaker": "pro",
+    "text": "They learned how to find a door they couldn't open.",
+    "recognized": "Huh. They learned how to find a door they couldn't open.",
+    "normalizedWER": 0.1,
+    "wpm": 116.1,
+    "severity": 7.75,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.165791666666666,
+    "peak": 0.701141357421875,
+    "rms": 0.10499676316976547,
+    "gaps": [
+      [
+        0.58,
+        1.7
+      ]
+    ],
+    "maxGap": 1.7,
+    "quietSeconds": 1.7
+  },
+  {
+    "id": "nm_mid_arcade_left",
+    "speaker": "sla",
+    "text": "Finn sent you, did he? Heard the whole station came down on Shaun. You were there, weren't you?",
+    "recognized": "Finsent you, Diddy. Heard the whole station came down on Sean. You were there, weren't you?",
+    "normalizedWER": 0.2222222222222222,
+    "wpm": 180.2,
+    "severity": 6.89,
+    "urgent": false,
+    "quiet": true,
+    "duration": 5.993416666666667,
+    "peak": 0.7088623046875,
+    "rms": 0.10499676316976547,
+    "gaps": [
+      [
+        1.1,
+        0.48
+      ],
+      [
+        3.9,
+        0.78
+      ]
+    ],
+    "maxGap": 0.78,
+    "quietSeconds": 1.26
+  },
+  {
+    "id": "na_l_arch_aid",
+    "speaker": "ear",
+    "text": "Wait for the boots to fade. Then forward.",
+    "recognized": "Wait for the boots to fade. Then forward.",
+    "normalizedWER": 0.0,
+    "wpm": 105.3,
+    "severity": 6.05,
+    "urgent": false,
+    "quiet": false,
+    "duration": 4.56,
+    "peak": 0.74853515625,
+    "rms": 0.10499682277441025,
+    "gaps": [
+      [
+        1.54,
+        1.76
+      ]
+    ],
+    "maxGap": 1.76,
+    "quietSeconds": 1.76
+  },
+  {
+    "id": "na_l06",
+    "speaker": "w1",
+    "text": "Refile all names under numbers. The east arch countersign follows.",
+    "recognized": "Refile all names under numbers. The East Arch Counter Sign follows.",
+    "normalizedWER": 0.2,
+    "wpm": 91.5,
+    "severity": 6.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.559916666666667,
+    "peak": 0.7232666015625,
+    "rms": 0.10499682277441025,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "n3a_r_wire_known",
+    "speaker": "ear",
+    "text": "Same inspection call as the Floodline. They kept this line alive.",
+    "recognized": "Same inspection call as the flood line. They kept this line alive.",
+    "normalizedWER": 0.18181818181818182,
+    "wpm": 142.2,
+    "severity": 5.82,
+    "urgent": true,
+    "quiet": false,
+    "duration": 4.64,
+    "peak": 0.81011962890625,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        2.58,
+        0.66
+      ]
+    ],
+    "maxGap": 0.66,
+    "quietSeconds": 0.66
+  },
+  {
+    "id": "nm_post_prompt",
+    "speaker": "ear",
+    "text": "That wire's still live. There is a receiver behind the shutter. Try its switch.",
+    "recognized": "That wire still live. There is a receiver behind the shutter. Try it, switch.",
+    "normalizedWER": 0.14285714285714285,
+    "wpm": 147.0,
+    "severity": 5.76,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.714041666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.09421835839748383,
+    "gaps": [
+      [
+        1.2,
+        0.96
+      ],
+      [
+        3.74,
+        0.96
+      ]
+    ],
+    "maxGap": 0.96,
+    "quietSeconds": 1.92
+  },
+  {
+    "id": "n3m_works_key",
+    "speaker": "passer",
+    "text": "Take the key. Lantern House, lower landing. While the bell rings, one knock and turn. Don't say where you got it.",
+    "recognized": "Take the key. Lantern House, lower landing. While the bell rings, one knock and turn. Don't say where you got it.",
+    "normalizedWER": 0.0,
+    "wpm": 127.1,
+    "severity": 5.75,
+    "urgent": true,
+    "quiet": false,
+    "duration": 9.916291666666666,
+    "peak": 0.720672607421875,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        0.64,
+        0.82
+      ],
+      [
+        3.22,
+        0.68
+      ],
+      [
+        4.86,
+        0.68
+      ],
+      [
+        6.68,
+        1.7
+      ]
+    ],
+    "maxGap": 1.7,
+    "quietSeconds": 3.88
+  },
+  {
+    "id": "nu_c_warm",
+    "speaker": "pro",
+    "text": "It's warm. The water's warm.",
+    "recognized": "It's warm. The water's warm.",
+    "normalizedWER": 0.0,
+    "wpm": 57.3,
+    "severity": 5.55,
+    "urgent": false,
+    "quiet": true,
+    "duration": 5.235416666666667,
+    "peak": 0.787139892578125,
+    "rms": 0.10499684512615204,
+    "gaps": [
+      [
+        0.98,
+        1.5
+      ],
+      [
+        3.64,
+        0.4
+      ]
+    ],
+    "maxGap": 1.5,
+    "quietSeconds": 1.9
+  },
+  {
+    "id": "nu_c_stop",
+    "speaker": "mum",
+    "text": "Don't move. Let him settle.",
+    "recognized": "Don't move. Let him settle.",
+    "normalizedWER": 0.0,
+    "wpm": 79.2,
+    "severity": 5.35,
+    "urgent": true,
+    "quiet": true,
+    "duration": 3.78775,
+    "peak": 0.6478271484375,
+    "rms": 0.10499676316976547,
+    "gaps": [
+      [
+        1.3,
+        1.08
+      ]
+    ],
+    "maxGap": 1.08,
+    "quietSeconds": 1.08
+  },
+  {
+    "id": "nf_hand_hold",
+    "speaker": "cha",
+    "text": "Then I'll find you again. Come on.",
+    "recognized": "And I'll find you again. Come on.",
+    "normalizedWER": 0.14285714285714285,
+    "wpm": 159.1,
+    "severity": 5.16,
+    "urgent": true,
+    "quiet": false,
+    "duration": 2.64,
+    "peak": 0.7596435546875,
+    "rms": 0.10499682277441025,
+    "gaps": [
+      [
+        1.18,
+        0.84
+      ]
+    ],
+    "maxGap": 0.84,
+    "quietSeconds": 0.84
+  },
+  {
+    "id": "nu_c_choose",
+    "speaker": "mum",
+    "text": "Left, leave it unlocked. Right, lock him in. Your choice, little boy.",
+    "recognized": "Left, leave it unlocked. Right, lock him in. Your choice, little boy.",
+    "normalizedWER": 0.0,
+    "wpm": 69.4,
+    "severity": 5.13,
+    "urgent": false,
+    "quiet": false,
+    "duration": 10.371708333333334,
+    "peak": 0.71734619140625,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        2.94,
+        0.8
+      ],
+      [
+        4.42,
+        0.78
+      ],
+      [
+        6.68,
+        1.04
+      ],
+      [
+        8.8,
+        0.42
+      ]
+    ],
+    "maxGap": 1.04,
+    "quietSeconds": 3.04
+  },
+  {
+    "id": "nm_arcade_suspicion",
+    "speaker": "sla",
+    "text": "You want to talk about the pumping station in the middle of my shop? Are you trying to get me arrested?",
+    "recognized": "You want to talk about the pumping station in the middle of my shop? Are you trying to get me arrested?",
+    "normalizedWER": 0.0,
+    "wpm": 143.2,
+    "severity": 5.05,
+    "urgent": false,
+    "quiet": false,
+    "duration": 8.8,
+    "peak": 0.819976806640625,
+    "rms": 0.09722086042165756,
+    "gaps": [
+      [
+        0.48,
+        1.04
+      ],
+      [
+        4.46,
+        1.56
+      ],
+      [
+        6.78,
+        0.72
+      ]
+    ],
+    "maxGap": 1.56,
+    "quietSeconds": 3.3200000000000003
+  },
+  {
+    "id": "nu_c_husk_mum",
+    "speaker": "mum",
+    "text": "He drank that water. Still thirsty. Slow left, right. Stop when his breathing changes.",
+    "recognized": "He drank that water, still thirsty, slow left, right. Stop when his breathing changes.",
+    "normalizedWER": 0.0,
+    "wpm": 75.5,
+    "severity": 4.73,
+    "urgent": true,
+    "quiet": false,
+    "duration": 11.12,
+    "peak": 0.5985107421875,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        1.68,
+        0.68
+      ],
+      [
+        3.66,
+        0.76
+      ],
+      [
+        5.94,
+        0.64
+      ],
+      [
+        7.04,
+        0.86
+      ],
+      [
+        8.38,
+        0.7
+      ]
+    ],
+    "maxGap": 0.86,
+    "quietSeconds": 3.64
+  },
+  {
+    "id": "nf_lara_whatif",
+    "speaker": "pro",
+    "text": "What if I can't stop him?",
+    "recognized": "Ugh, what if I can't stop him?",
+    "normalizedWER": 0.16666666666666666,
+    "wpm": 140.6,
+    "severity": 4.67,
+    "urgent": false,
+    "quiet": false,
+    "duration": 2.56,
+    "peak": 0.63250732421875,
+    "rms": 0.10499677062034607,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nu_v_whistle",
+    "speaker": "pro",
+    "text": "That whistle. Somebody's coming. Don't turn away.",
+    "recognized": "That whistle. Somebody's coming. Don't turn away.",
+    "normalizedWER": 0.0,
+    "wpm": 82.6,
+    "severity": 4.42,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.086416666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.09034552425146103,
+    "gaps": [
+      [
+        0.16,
+        0.4
+      ],
+      [
+        1.04,
+        1.24
+      ],
+      [
+        3.18,
+        1.1
+      ]
+    ],
+    "maxGap": 1.24,
+    "quietSeconds": 2.74
+  },
+  {
+    "id": "no_wake",
+    "speaker": "finn",
+    "text": "Oi. Back with me? Keep your head down.",
+    "recognized": "I, back with me, keep your head down.",
+    "normalizedWER": 0.125,
+    "wpm": 137.5,
+    "severity": 4.35,
+    "urgent": true,
+    "quiet": false,
+    "duration": 3.4916666666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.10415986180305481,
+    "gaps": [
+      [
+        0.44,
+        0.66
+      ],
+      [
+        1.68,
+        0.82
+      ]
+    ],
+    "maxGap": 0.82,
+    "quietSeconds": 1.48
+  },
+  {
+    "id": "nu_c_names_mum",
+    "speaker": "mum",
+    "text": "Leave those names alone, darling. They can't help you.",
+    "recognized": "Leave those names alone, darling. They can't help you.",
+    "normalizedWER": 0.0,
+    "wpm": 86.1,
+    "severity": 4.26,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.272875,
+    "peak": 0.819976806640625,
+    "rms": 0.09496953338384628,
+    "gaps": [
+      [
+        3.26,
+        1.3
+      ]
+    ],
+    "maxGap": 1.3,
+    "quietSeconds": 1.3
+  },
+  {
+    "id": "na_r09",
+    "speaker": "passer",
+    "text": "The courier hasn't made it yet. He knows the back steps, though. I'll wait for him here. Thank you for stopping.",
+    "recognized": "The courier hasn't made it yet. He knows the back steps though. I'll wait for him here. Thank you for stopping.",
+    "normalizedWER": 0.0,
+    "wpm": 150.0,
+    "severity": 4.05,
+    "urgent": false,
+    "quiet": false,
+    "duration": 8.4,
+    "peak": 0.751373291015625,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        1.36,
+        0.96
+      ],
+      [
+        3.7,
+        1.2
+      ],
+      [
+        5.94,
+        1.36
+      ]
+    ],
+    "maxGap": 1.36,
+    "quietSeconds": 3.52
+  },
+  {
+    "id": "nb_c04",
+    "speaker": "archivist",
+    "text": "Here. Follow my voice.",
+    "recognized": "Here, follow my voice.",
+    "normalizedWER": 0.0,
+    "wpm": 82.0,
+    "severity": 3.89,
+    "urgent": false,
+    "quiet": false,
+    "duration": 2.926125,
+    "peak": 0.819976806640625,
+    "rms": 0.06374324858188629,
+    "gaps": [
+      [
+        0.48,
+        1.12
+      ]
+    ],
+    "maxGap": 1.12,
+    "quietSeconds": 1.12
+  },
+  {
+    "id": "n3f_hand_action",
+    "speaker": "pro",
+    "text": "He could have let go, Finn. He didn't.",
+    "recognized": "He could have let go of Finn. He didn't.",
+    "normalizedWER": 0.125,
+    "wpm": 162.2,
+    "severity": 3.75,
+    "urgent": false,
+    "quiet": true,
+    "duration": 2.96,
+    "peak": 0.819976806640625,
+    "rms": 0.09093113243579865,
+    "gaps": [
+      [
+        1.26,
+        1.0
+      ]
+    ],
+    "maxGap": 1.0,
+    "quietSeconds": 1.0
+  },
+  {
+    "id": "na_f11",
+    "speaker": "passer",
+    "text": "He's breathing. Thank you. Tell somebody we were here.",
+    "recognized": "He's breathing. Thank you. Tell somebody we were here.",
+    "normalizedWER": 0.0,
+    "wpm": 107.3,
+    "severity": 3.55,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.032708333333333,
+    "peak": 0.573974609375,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        0.86,
+        0.94
+      ],
+      [
+        2.3,
+        1.26
+      ]
+    ],
+    "maxGap": 1.26,
+    "quietSeconds": 2.2
+  },
+  {
+    "id": "nc_b_open",
+    "speaker": "pro",
+    "text": "That's the city underneath us. It sounds as though it is falling away in every direction.",
+    "recognized": "That's the city underneath us. It sounds as though it is falling away in every direction.",
+    "normalizedWER": 0.0,
+    "wpm": 170.9,
+    "severity": 3.45,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.616833333333333,
+    "peak": 0.735198974609375,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        1.38,
+        1.24
+      ]
+    ],
+    "maxGap": 1.24,
+    "quietSeconds": 1.24
+  },
+  {
+    "id": "nb_cx1",
+    "speaker": "archivist",
+    "text": "If the lesson frightens you, tap twice. The door release will be operated from outside. Further requests are to be recorded against the learner number.",
+    "recognized": "If the lesson frightens you, tap twice. The door release will be operated from outside. Further requests are to be recorded against the learner number.",
+    "normalizedWER": 0.0,
+    "wpm": 79.3,
+    "severity": 3.44,
+    "urgent": false,
+    "quiet": false,
+    "duration": 18.911458333333332,
+    "peak": 0.819976806640625,
+    "rms": 0.07192225009202957,
+    "gaps": [
+      [
+        0.64,
+        0.4
+      ],
+      [
+        3.1,
+        0.66
+      ],
+      [
+        4.0,
+        0.32
+      ],
+      [
+        5.08,
+        0.48
+      ],
+      [
+        6.38,
+        0.44
+      ],
+      [
+        8.34,
+        0.46
+      ],
+      [
+        9.94,
+        0.54
+      ],
+      [
+        11.7,
+        0.96
+      ],
+      [
+        14.28,
+        0.46
+      ],
+      [
+        15.98,
+        0.4
+      ],
+      [
+        17.56,
+        0.64
+      ]
+    ],
+    "maxGap": 0.96,
+    "quietSeconds": 5.76
+  },
+  {
+    "id": "nb_w06",
+    "speaker": "ear",
+    "text": "Left is the street. Right is below. Give the quieter pipe more water, then let go.",
+    "recognized": "Left is the street. Right is below. Give the quieter pipe more water, then let go.",
+    "normalizedWER": 0.0,
+    "wpm": 107.2,
+    "severity": 3.35,
+    "urgent": true,
+    "quiet": false,
+    "duration": 8.956375,
+    "peak": 0.819976806640625,
+    "rms": 0.07528503984212875,
+    "gaps": [
+      [
+        0.52,
+        0.36
+      ],
+      [
+        1.78,
+        0.7
+      ],
+      [
+        3.04,
+        0.56
+      ],
+      [
+        4.42,
+        1.22
+      ],
+      [
+        7.16,
+        0.64
+      ]
+    ],
+    "maxGap": 1.22,
+    "quietSeconds": 3.48
+  },
+  {
+    "id": "nm_post_tune",
+    "speaker": "sys",
+    "text": "Turn towards the receiver and hold Listen. Let the message finish. Release Listen, then press Interact if you want to leave.",
+    "recognized": "Turn towards the receiver and hold. Listen. Let the message finish. Release, listen. Then press interact if you want to leave.",
+    "normalizedWER": 0.0,
+    "wpm": 106.4,
+    "severity": 3.25,
+    "urgent": true,
+    "quiet": false,
+    "duration": 11.84,
+    "peak": 0.819976806640625,
+    "rms": 0.10298624634742737,
+    "gaps": [
+      [
+        2.22,
+        0.94
+      ],
+      [
+        3.62,
+        1.2
+      ],
+      [
+        6.16,
+        0.8
+      ],
+      [
+        8.18,
+        0.68
+      ],
+      [
+        9.2,
+        0.38
+      ]
+    ],
+    "maxGap": 1.2,
+    "quietSeconds": 4.0
+  },
+  {
+    "id": "nu_v_wedge",
+    "speaker": "pro",
+    "text": "A brass shim. It'll stop the safe dial slipping under my hand.",
+    "recognized": "A brass chim. It'll stop the safe dial slipping under my hand.",
+    "normalizedWER": 0.08333333333333333,
+    "wpm": 140.6,
+    "severity": 3.08,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.12,
+    "peak": 0.819976806640625,
+    "rms": 0.10105427354574203,
+    "gaps": [
+      [
+        1.24,
+        0.9
+      ]
+    ],
+    "maxGap": 0.9,
+    "quietSeconds": 0.9
+  },
+  {
+    "id": "nu_v_instruction",
+    "speaker": "pro",
+    "text": "Three pins. Turn towards the ticking. When it's dead centre, press. Then find the next one.",
+    "recognized": "Three pins. Turn towards the ticking. When it's dead center. Press. Then find the next one.",
+    "normalizedWER": 0.0625,
+    "wpm": 109.5,
+    "severity": 3.05,
+    "urgent": true,
+    "quiet": false,
+    "duration": 8.763791666666666,
+    "peak": 0.819976806640625,
+    "rms": 0.08324287086725235,
+    "gaps": [
+      [
+        1.02,
+        0.72
+      ],
+      [
+        3.02,
+        0.78
+      ],
+      [
+        4.86,
+        0.6
+      ],
+      [
+        6.0,
+        1.06
+      ]
+    ],
+    "maxGap": 1.06,
+    "quietSeconds": 3.16
+  },
+  {
+    "id": "nf_hand_finn",
+    "speaker": "pro",
+    "text": "I heard you, Finn. I chose him.",
+    "recognized": "I heard you, Finn. I chose him.",
+    "normalizedWER": 0.0,
+    "wpm": 131.2,
+    "severity": 3.05,
+    "urgent": false,
+    "quiet": false,
+    "duration": 3.2,
+    "peak": 0.819976806640625,
+    "rms": 0.08344434201717377,
+    "gaps": [
+      [
+        1.08,
+        1.16
+      ]
+    ],
+    "maxGap": 1.16,
+    "quietSeconds": 1.16
+  },
+  {
+    "id": "n3b_c_flooded",
+    "speaker": "ear",
+    "text": "The passage is under water. That's the branch we opened. The stone aisle is still clear.",
+    "recognized": "The passage is underwater. That's the branch we opened. The stone aisle is still clear.",
+    "normalizedWER": 0.125,
+    "wpm": 154.9,
+    "severity": 3.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 6.198416666666667,
+    "peak": 0.686859130859375,
+    "rms": 0.10499681532382965,
+    "gaps": [
+      [
+        1.58,
+        0.58
+      ],
+      [
+        3.34,
+        0.54
+      ]
+    ],
+    "maxGap": 0.58,
+    "quietSeconds": 1.12
+  },
+  {
+    "id": "n3a_l_intro",
+    "speaker": "ear",
+    "text": "Main receiver ahead. That inspection wire's in a side bay. Follow its knocks if you want.",
+    "recognized": "Main receiver ahead. That inspection wire is in a side bay. Follow its knocks if you want.",
+    "normalizedWER": 0.125,
+    "wpm": 158.4,
+    "severity": 3.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 6.059291666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.09828487038612366,
+    "gaps": [
+      [
+        3.88,
+        0.58
+      ]
+    ],
+    "maxGap": 0.58,
+    "quietSeconds": 0.58
+  },
+  {
+    "id": "nu_c_lock",
+    "speaker": "pro",
+    "text": "It will hold. I'm sorry.",
+    "recognized": "It will hold... ...I'm sorry.",
+    "normalizedWER": 0.0,
+    "wpm": 74.5,
+    "severity": 2.97,
+    "urgent": false,
+    "quiet": false,
+    "duration": 4.029416666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.1039552390575409,
+    "gaps": [
+      [
+        1.04,
+        0.74
+      ],
+      [
+        2.6,
+        0.62
+      ]
+    ],
+    "maxGap": 0.74,
+    "quietSeconds": 1.3599999999999999
+  },
+  {
+    "id": "n3u_v_ring_aid",
+    "speaker": "pro",
+    "text": "Turn towards the ticking. Press Fit stop when it's centred. Interact to leave.",
+    "recognized": "Turn towards the ticking. Press Fit Stop when it's centered. Interact to leave.",
+    "normalizedWER": 0.07692307692307693,
+    "wpm": 130.0,
+    "severity": 2.93,
+    "urgent": true,
+    "quiet": false,
+    "duration": 6.0,
+    "peak": 0.741180419921875,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        1.24,
+        0.92
+      ],
+      [
+        3.9,
+        0.78
+      ]
+    ],
+    "maxGap": 0.92,
+    "quietSeconds": 1.7000000000000002
+  },
+  {
+    "id": "na_l11",
+    "speaker": "pro",
+    "text": "That woman knows who she's looking for. The papers might tell us where they went.",
+    "recognized": "That woman knows who she's looking for. The papers might tell us where they went.",
+    "normalizedWER": 0.0,
+    "wpm": 148.0,
+    "severity": 2.85,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.08,
+    "peak": 0.819976806640625,
+    "rms": 0.09853766113519669,
+    "gaps": [
+      [
+        2.44,
+        1.12
+      ]
+    ],
+    "maxGap": 1.12,
+    "quietSeconds": 1.12
+  },
+  {
+    "id": "nu_c_route",
+    "speaker": "mum",
+    "text": "The draught leads to the stairs. Explore, darling. I'll wait.",
+    "recognized": "The draft leads to the stairs, explore darling. I'll wait.",
+    "normalizedWER": 0.1,
+    "wpm": 95.9,
+    "severity": 2.85,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.258666666666667,
+    "peak": 0.7242431640625,
+    "rms": 0.10499678552150726,
+    "gaps": [
+      [
+        2.36,
+        0.6
+      ],
+      [
+        4.5,
+        0.72
+      ]
+    ],
+    "maxGap": 0.72,
+    "quietSeconds": 1.3199999999999998
+  },
+  {
+    "id": "nb_w08",
+    "speaker": "pro",
+    "text": "The street pipe's stopped. I won't pretend that doesn't matter.",
+    "recognized": "The street pipe stopped. I won't pretend that doesn't matter.",
+    "normalizedWER": 0.1,
+    "wpm": 171.3,
+    "severity": 2.75,
+    "urgent": false,
+    "quiet": false,
+    "duration": 3.503,
+    "peak": 0.819976806640625,
+    "rms": 0.09020428359508514,
+    "gaps": [
+      [
+        1.06,
+        0.7
+      ]
+    ],
+    "maxGap": 0.7,
+    "quietSeconds": 0.7
+  },
+  {
+    "id": "nm_arcade_docket",
+    "speaker": "sla",
+    "text": "Lantern House receiving stamp. There it is. The docket backs it up. Keep that safe.",
+    "recognized": "Lantern House receiving stamp. There it is. The docket backs it up. Keep that safe.",
+    "normalizedWER": 0.0,
+    "wpm": 129.3,
+    "severity": 2.75,
+    "urgent": true,
+    "quiet": false,
+    "duration": 6.96,
+    "peak": 0.819976806640625,
+    "rms": 0.10080530494451523,
+    "gaps": [
+      [
+        1.48,
+        1.1
+      ],
+      [
+        3.2,
+        0.66
+      ],
+      [
+        5.1,
+        0.86
+      ]
+    ],
+    "maxGap": 1.1,
+    "quietSeconds": 2.62
+  },
+  {
+    "id": "n3c_pressure_open",
+    "speaker": "pro",
+    "text": "A maintenance walkway. The water's below my feet. That far chain is the exit.",
+    "recognized": "A maintenance walkway. The water's below my feet. That far chain is the exit.",
+    "normalizedWER": 0.0,
+    "wpm": 121.8,
+    "severity": 2.75,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.898625,
+    "peak": 0.819976806640625,
+    "rms": 0.0892285630106926,
+    "gaps": [
+      [
+        1.42,
+        0.88
+      ],
+      [
+        3.82,
+        1.1
+      ]
+    ],
+    "maxGap": 1.1,
+    "quietSeconds": 1.98
+  },
+  {
+    "id": "na_r06",
+    "speaker": "courier",
+    "text": "Medicine for a woman on platform four. Her boy's waiting for this tin. Please.",
+    "recognized": "Medicine for a woman on platform 4. Her boy's waiting for this 10. Please.",
+    "normalizedWER": 0.07142857142857142,
+    "wpm": 150.4,
+    "severity": 2.71,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.586625,
+    "peak": 0.772705078125,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        2.0,
+        0.7
+      ],
+      [
+        4.14,
+        0.92
+      ]
+    ],
+    "maxGap": 0.92,
+    "quietSeconds": 1.62
+  },
+  {
+    "id": "na_l10",
+    "speaker": "passer",
+    "text": "I'll try the other queue. Keep the docket safe. Somebody needs to know where all these papers went.",
+    "recognized": "I'll try the other cue. Keep the docket safe. Somebody needs to know where all these papers went.",
+    "normalizedWER": 0.05555555555555555,
+    "wpm": 159.9,
+    "severity": 2.67,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.753833333333334,
+    "peak": 0.819976806640625,
+    "rms": 0.10313495993614197,
+    "gaps": [
+      [
+        1.08,
+        0.86
+      ],
+      [
+        3.1,
+        1.04
+      ]
+    ],
+    "maxGap": 1.04,
+    "quietSeconds": 1.9
+  },
+  {
+    "id": "na_r_whistle2",
+    "speaker": "ear",
+    "text": "They'd have listened once. Leave it for whoever lost it.",
+    "recognized": "They... They'd have listened once. Leave it for whoever lost it.",
+    "normalizedWER": 0.1,
+    "wpm": 105.6,
+    "severity": 2.55,
+    "urgent": false,
+    "quiet": true,
+    "duration": 5.68,
+    "peak": 0.819976806640625,
+    "rms": 0.0961795523762703,
+    "gaps": [
+      [
+        1.08,
+        0.96
+      ],
+      [
+        3.26,
+        0.8
+      ]
+    ],
+    "maxGap": 0.96,
+    "quietSeconds": 1.76
+  },
+  {
+    "id": "na_r02",
+    "speaker": "ear",
+    "text": "Good. Low knock: clear lane. The horn means wait.",
+    "recognized": "Good! Low knock, clear lane. The horn means weight.",
+    "normalizedWER": 0.1111111111111111,
+    "wpm": 94.8,
+    "severity": 2.49,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.697375,
+    "peak": 0.819976806640625,
+    "rms": 0.08942356705665588,
+    "gaps": [
+      [
+        2.56,
+        0.56
+      ],
+      [
+        4.36,
+        0.42
+      ]
+    ],
+    "maxGap": 0.56,
+    "quietSeconds": 0.98
+  },
+  {
+    "id": "na_l04",
+    "speaker": "pro",
+    "text": "That rhythm. I know it from somewhere. I can't place it.",
+    "recognized": "That rhythm, I know it from somewhere. I can't place it.",
+    "normalizedWER": 0.0,
+    "wpm": 129.4,
+    "severity": 2.45,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.1005416666666665,
+    "peak": 0.66253662109375,
+    "rms": 0.10499682277441025,
+    "gaps": [
+      [
+        0.9,
+        0.42
+      ],
+      [
+        2.64,
+        1.04
+      ]
+    ],
+    "maxGap": 1.04,
+    "quietSeconds": 1.46
+  },
+  {
+    "id": "nb_c01",
+    "speaker": "pro",
+    "text": "That little bell. It was coming from here. It's so quiet now.",
+    "recognized": "That little bell. It was coming from here. It's so quiet now.",
+    "normalizedWER": 0.0,
+    "wpm": 118.3,
+    "severity": 2.35,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.084291666666667,
+    "peak": 0.597412109375,
+    "rms": 0.10499680787324905,
+    "gaps": [
+      [
+        0.84,
+        1.02
+      ],
+      [
+        3.52,
+        0.98
+      ]
+    ],
+    "maxGap": 1.02,
+    "quietSeconds": 2.0
+  },
+  {
+    "id": "nm_arcade_hello",
+    "speaker": "sla",
+    "text": "And now, an audience! Excellent. Haven't had a real game since Tuesday. Come closer, sunshine.",
+    "recognized": "And now, an audience... excellent. Haven't had a real game since Tuesday. Come closer, sunshine.",
+    "normalizedWER": 0.0,
+    "wpm": 110.6,
+    "severity": 2.35,
+    "urgent": true,
+    "quiet": false,
+    "duration": 8.136958333333334,
+    "peak": 0.819976806640625,
+    "rms": 0.09901963919401169,
+    "gaps": [
+      [
+        1.44,
+        0.86
+      ],
+      [
+        3.16,
+        0.78
+      ],
+      [
+        5.56,
+        1.02
+      ]
+    ],
+    "maxGap": 1.02,
+    "quietSeconds": 2.66
+  },
+  {
+    "id": "n3c_tower_flag",
+    "speaker": "pro",
+    "text": "A wind flag. It'll snap on the side the next gust comes from. Brace away from it.",
+    "recognized": "A wind flag. It'll snap on the side the next gust comes from. Brace away from it.",
+    "normalizedWER": 0.0,
+    "wpm": 158.4,
+    "severity": 2.35,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.437833333333334,
+    "peak": 0.819976806640625,
+    "rms": 0.08769047260284424,
+    "gaps": [
+      [
+        0.8,
+        1.02
+      ],
+      [
+        4.54,
+        0.88
+      ]
+    ],
+    "maxGap": 1.02,
+    "quietSeconds": 1.9
+  },
+  {
+    "id": "no_shaun",
+    "speaker": "sys",
+    "text": "At the pumping station, did you save Shaun? Left, yes. Right, no.",
+    "recognized": "At the pumping station, did you save Sean? Left. Yes. Right. No.",
+    "normalizedWER": 0.0,
+    "wpm": 91.8,
+    "severity": 2.31,
+    "urgent": true,
+    "quiet": true,
+    "duration": 7.84,
+    "peak": 0.687103271484375,
+    "rms": 0.10499677062034607,
+    "gaps": [
+      [
+        1.3,
+        0.64
+      ],
+      [
+        2.98,
+        0.7
+      ],
+      [
+        4.2,
+        0.64
+      ],
+      [
+        5.42,
+        0.8
+      ],
+      [
+        6.72,
+        0.62
+      ]
+    ],
+    "maxGap": 0.8,
+    "quietSeconds": 3.4
+  },
+  {
+    "id": "nb_w04",
+    "speaker": "tan",
+    "text": "Distribution notice. Upper branch: domestic allocation. Lower branch: treatment. Cross-feed is prohibited. All exceptions will be recorded.",
+    "recognized": "Distribution notice, upper branch, domestic allocation, lower branch, treatment, cross feed is prohibited, all exceptions will be recorded.",
+    "normalizedWER": 0.0,
+    "wpm": 78.1,
+    "severity": 2.19,
+    "urgent": false,
+    "quiet": false,
+    "duration": 13.82425,
+    "peak": 0.81451416015625,
+    "rms": 0.10499676316976547,
+    "gaps": [
+      [
+        1.5,
+        0.52
+      ],
+      [
+        3.26,
+        0.38
+      ],
+      [
+        5.16,
+        0.68
+      ],
+      [
+        6.72,
+        0.44
+      ],
+      [
+        7.92,
+        0.5
+      ],
+      [
+        10.38,
+        0.46
+      ]
+    ],
+    "maxGap": 0.68,
+    "quietSeconds": 2.98
+  },
+  {
+    "id": "n3u_k_dispatch",
+    "speaker": "pro",
+    "text": "That call from the listening post. These locks must recognise the reply too.",
+    "recognized": "that call from the listening post. These locks must recognize the reply too.",
+    "normalizedWER": 0.07692307692307693,
+    "wpm": 148.7,
+    "severity": 2.13,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.24425,
+    "peak": 0.697113037109375,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        1.84,
+        0.76
+      ]
+    ],
+    "maxGap": 0.76,
+    "quietSeconds": 0.76
+  },
+  {
+    "id": "no_left_pro",
+    "speaker": "pro",
+    "text": "No. We don’t.",
+    "recognized": "No. We don't.",
+    "normalizedWER": 0.0,
+    "wpm": 93.8,
+    "severity": 2.05,
+    "urgent": false,
+    "quiet": false,
+    "duration": 1.92,
+    "peak": 0.819976806640625,
+    "rms": 0.08040519058704376,
+    "gaps": [
+      [
+        0.38,
+        0.96
+      ]
+    ],
+    "maxGap": 0.96,
+    "quietSeconds": 0.96
+  },
+  {
+    "id": "na_f09",
+    "speaker": "ear",
+    "text": "Divert the tanks to lift their grate. Or vent and leave quickly. Either opens the cabinet.",
+    "recognized": "divert the tanks to lift their grate, or vent and leave quickly. Either opens the cabinet.",
+    "normalizedWER": 0.0,
+    "wpm": 149.4,
+    "severity": 2.05,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.4238333333333335,
+    "peak": 0.7061767578125,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        1.92,
+        0.54
+      ],
+      [
+        3.88,
+        0.96
+      ]
+    ],
+    "maxGap": 0.96,
+    "quietSeconds": 1.5
+  },
+  {
+    "id": "nu_k_recognize",
+    "speaker": "pro",
+    "text": "That was Mother's song. Why is it in a lock?",
+    "recognized": "That was Mother's Song. Why is it in a lock?",
+    "normalizedWER": 0.0,
+    "wpm": 157.8,
+    "severity": 2.05,
+    "urgent": false,
+    "quiet": true,
+    "duration": 3.8034583333333334,
+    "peak": 0.819976806640625,
+    "rms": 0.08511736243963242,
+    "gaps": [
+      [
+        1.24,
+        1.26
+      ]
+    ],
+    "maxGap": 1.26,
+    "quietSeconds": 1.26
+  },
+  {
+    "id": "n5o_cal_intro",
+    "speaker": "sys",
+    "text": "Four sounds. One left, two right, three ahead, four behind. R repeats, T turns, Y turns while you listen. Escape exits.",
+    "recognized": "Four sounds, one left, two right, three ahead, four behind. Our repeats, T turns Y turns while you listen. Escape exits.",
+    "normalizedWER": 0.047619047619047616,
+    "wpm": 96.2,
+    "severity": 2.04,
+    "urgent": true,
+    "quiet": false,
+    "duration": 13.092625,
+    "peak": 0.77215576171875,
+    "rms": 0.10499678552150726,
+    "gaps": [
+      [
+        0.94,
+        0.46
+      ],
+      [
+        2.02,
+        0.32
+      ],
+      [
+        2.96,
+        0.58
+      ],
+      [
+        4.2,
+        0.62
+      ],
+      [
+        5.86,
+        0.72
+      ],
+      [
+        7.5,
+        0.52
+      ],
+      [
+        10.94,
+        0.86
+      ]
+    ],
+    "maxGap": 0.86,
+    "quietSeconds": 4.08
+  },
+  {
+    "id": "nu_c_step",
+    "speaker": "mum",
+    "text": "Take my hand. Left foot, right foot. Slowly now.",
+    "recognized": "Take my hand, left foot, right foot, slowly now.",
+    "normalizedWER": 0.0,
+    "wpm": 86.5,
+    "severity": 2.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.24,
+    "peak": 0.618194580078125,
+    "rms": 0.10499683022499084,
+    "gaps": [
+      [
+        1.58,
+        0.4
+      ],
+      [
+        2.84,
+        0.38
+      ],
+      [
+        4.08,
+        0.86
+      ]
+    ],
+    "maxGap": 0.86,
+    "quietSeconds": 1.6400000000000001
+  },
+  {
+    "id": "nm_memorial_saved",
+    "speaker": "archivist",
+    "text": "Shaun's bell is quiet tonight. Whatever happened down there, someone brought him out.",
+    "recognized": "Sean's bell is quiet tonight. Whatever happened down there, someone brought him out.",
+    "normalizedWER": 0.0,
+    "wpm": 101.0,
+    "severity": 1.95,
+    "urgent": false,
+    "quiet": false,
+    "duration": 7.724666666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.09293844550848007,
+    "gaps": [
+      [
+        2.62,
+        0.94
+      ],
+      [
+        5.18,
+        0.66
+      ]
+    ],
+    "maxGap": 0.94,
+    "quietSeconds": 1.6
+  },
+  {
+    "id": "na_l03",
+    "speaker": "archivist",
+    "text": "Packet Five. Sealed papers beneath Lantern House. No names on this channel. Here's the call.",
+    "recognized": "Packet 5, sealed papers beneath Lantern House. No names on this channel. Here's the call.",
+    "normalizedWER": 0.06666666666666667,
+    "wpm": 112.6,
+    "severity": 1.92,
+    "urgent": false,
+    "quiet": false,
+    "duration": 7.992666666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.09903561323881149,
+    "gaps": [
+      [
+        0.94,
+        0.64
+      ],
+      [
+        4.04,
+        0.8
+      ],
+      [
+        6.36,
+        0.7
+      ]
+    ],
+    "maxGap": 0.8,
+    "quietSeconds": 2.14
+  },
+  {
+    "id": "n3c_pressure_exit",
+    "speaker": "pro",
+    "text": "The gate joins the gallery again, well past the current. Someone else can follow.",
+    "recognized": "The gate joins the gallery again while past the current. Someone else can follow.",
+    "normalizedWER": 0.07142857142857142,
+    "wpm": 165.0,
+    "severity": 1.91,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.091875,
+    "peak": 0.64263916015625,
+    "rms": 0.10499684512615204,
+    "gaps": [
+      [
+        2.96,
+        0.76
+      ]
+    ],
+    "maxGap": 0.76,
+    "quietSeconds": 0.76
+  },
+  {
+    "id": "nu_k_warden_a",
+    "speaker": "w1",
+    "text": "Is that Kevin? He's supposed to be practising in the lower room.",
+    "recognized": "Is that Kevin? He's supposed to be practicing in the lower room.",
+    "normalizedWER": 0.08333333333333333,
+    "wpm": 204.5,
+    "severity": 1.88,
+    "urgent": false,
+    "quiet": false,
+    "duration": 3.52,
+    "peak": 0.78558349609375,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        0.72,
+        0.66
+      ]
+    ],
+    "maxGap": 0.66,
+    "quietSeconds": 0.66
+  },
+  {
+    "id": "nb_wx2",
+    "speaker": "pro",
+    "text": "There's a little valve. I'll open it. That might take the strain off the pump.",
+    "recognized": "There's a little valve. I'll open it. That might take the strain off the pump.",
+    "normalizedWER": 0.0,
+    "wpm": 173.5,
+    "severity": 1.85,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.186625,
+    "peak": 0.819976806640625,
+    "rms": 0.08461837470531464,
+    "gaps": [
+      [
+        1.02,
+        0.7
+      ],
+      [
+        2.44,
+        0.92
+      ]
+    ],
+    "maxGap": 0.92,
+    "quietSeconds": 1.62
+  },
+  {
+    "id": "nb_exit",
+    "speaker": "ear",
+    "text": "The way onward is here. You can still look around. Interact when you're ready to leave.",
+    "recognized": "The way onward is here. You can still look around. Interact when you're ready to leave.",
+    "normalizedWER": 0.0,
+    "wpm": 165.3,
+    "severity": 1.85,
+    "urgent": true,
+    "quiet": false,
+    "duration": 5.806291666666667,
+    "peak": 0.736419677734375,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        1.28,
+        0.72
+      ],
+      [
+        3.16,
+        0.92
+      ]
+    ],
+    "maxGap": 0.92,
+    "quietSeconds": 1.6400000000000001
+  },
+  {
+    "id": "nm_arcade_lost",
+    "speaker": "sla",
+    "text": "Terrible racket. Perfect cover. The evidence is in the church vault.",
+    "recognized": "terrible racket, perfect cover. The evidence is in the church vault.",
+    "normalizedWER": 0.0,
+    "wpm": 111.6,
+    "severity": 1.85,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.913458333333334,
+    "peak": 0.819976806640625,
+    "rms": 0.08746244013309479,
+    "gaps": [
+      [
+        1.02,
+        0.84
+      ],
+      [
+        2.78,
+        0.92
+      ]
+    ],
+    "maxGap": 0.92,
+    "quietSeconds": 1.76
+  },
+  {
+    "id": "nm_church_cache_known",
+    "speaker": "ear",
+    "text": "The service stair from the radio. Under the bottom step, someone's left a little pouch of stones. Take one.",
+    "recognized": "The service stair from the radio. Under the bottom step, someone's left a little pouch of stones. Take one.",
+    "normalizedWER": 0.0,
+    "wpm": 107.8,
+    "severity": 1.85,
+    "urgent": false,
+    "quiet": false,
+    "duration": 10.571666666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.07882373034954071,
+    "gaps": [
+      [
+        2.02,
+        0.92
+      ],
+      [
+        4.36,
+        0.8
+      ],
+      [
+        6.86,
+        0.62
+      ],
+      [
+        9.06,
+        0.92
+      ]
+    ],
+    "maxGap": 0.92,
+    "quietSeconds": 3.2600000000000002
+  },
+  {
+    "id": "nu_c_shoes",
+    "speaker": "pro",
+    "text": "Someone tore their blanket into strips. Wrapped it round their shoes. I'll do the same.",
+    "recognized": "Someone tore their blanket into strips, wrapped it round their shoes. I'll do the same.",
+    "normalizedWER": 0.0,
+    "wpm": 151.3,
+    "severity": 1.85,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.94825,
+    "peak": 0.819976806640625,
+    "rms": 0.09600900858640671,
+    "gaps": [
+      [
+        1.96,
+        0.92
+      ],
+      [
+        4.22,
+        0.8
+      ]
+    ],
+    "maxGap": 0.92,
+    "quietSeconds": 1.7200000000000002
+  },
+  {
+    "id": "nu_c_tradeoff_pro",
+    "speaker": "pro",
+    "text": "And if I lock it? There is nothing down here but that water.",
+    "recognized": "And if I lock it, there is nothing down here but that water.",
+    "normalizedWER": 0.0,
+    "wpm": 179.4,
+    "severity": 1.85,
+    "urgent": false,
+    "quiet": false,
+    "duration": 4.347916666666666,
+    "peak": 0.653350830078125,
+    "rms": 0.10499674081802368,
+    "gaps": [
+      [
+        1.0,
+        0.92
+      ]
+    ],
+    "maxGap": 0.92,
+    "quietSeconds": 0.92
+  },
+  {
+    "id": "nc_p_still",
+    "speaker": "pro",
+    "text": "Finn. Quiet. Where's he gone?",
+    "recognized": "Finn, quiet. Where's he gone?",
+    "normalizedWER": 0.0,
+    "wpm": 93.8,
+    "severity": 1.85,
+    "urgent": false,
+    "quiet": true,
+    "duration": 3.2,
+    "peak": 0.673309326171875,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        0.32,
+        0.7
+      ],
+      [
+        1.34,
+        1.22
+      ]
+    ],
+    "maxGap": 1.22,
+    "quietSeconds": 1.92
+  },
+  {
+    "id": "na_r10",
+    "speaker": "ear",
+    "text": "That's Slater's market above us. Keep the docket safe, he'll know that stamp.",
+    "recognized": "That Slater's Market above us. Keep the docket safe. He'll know that stamp.",
+    "normalizedWER": 0.07692307692307693,
+    "wpm": 171.1,
+    "severity": 1.83,
+    "urgent": false,
+    "quiet": false,
+    "duration": 4.56,
+    "peak": 0.805328369140625,
+    "rms": 0.10499682277441025,
+    "gaps": [
+      [
+        1.5,
+        0.7
+      ]
+    ],
+    "maxGap": 0.7,
+    "quietSeconds": 0.7
+  },
+  {
+    "id": "nm_church_entry",
+    "speaker": "ear",
+    "text": "Twenty steps and the city's gone. The bell marks the gate. Safe this side. Have a wander.",
+    "recognized": "20 steps and the city's gone, the bell marks the gate. Safe this side. Have a wander.",
+    "normalizedWER": 0.058823529411764705,
+    "wpm": 145.9,
+    "severity": 1.8,
+    "urgent": false,
+    "quiet": true,
+    "duration": 6.990625,
+    "peak": 0.819976806640625,
+    "rms": 0.08447566628456116,
+    "gaps": [
+      [
+        3.14,
+        1.14
+      ],
+      [
+        5.46,
+        0.6
+      ]
+    ],
+    "maxGap": 1.14,
+    "quietSeconds": 1.7399999999999998
+  },
+  {
+    "id": "nf_lara_retry",
+    "speaker": "lar",
+    "text": "It's all right. Nobody's keeping score here.",
+    "recognized": "It's alright. Nobody's keeping score here.",
+    "normalizedWER": 0.0,
+    "wpm": 82.0,
+    "severity": 1.79,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.12,
+    "peak": 0.675567626953125,
+    "rms": 0.10499682277441025,
+    "gaps": [
+      [
+        0.72,
+        0.7
+      ],
+      [
+        2.36,
+        0.5
+      ]
+    ],
+    "maxGap": 0.7,
+    "quietSeconds": 1.2
+  },
+  {
+    "id": "no_city",
+    "speaker": "finn",
+    "text": "City gates. Listen to that. All those people, and nobody’s allowed to see a thing.",
+    "recognized": "City Gates! Listen to that! All those people and nobody's allowed to see a thing.",
+    "normalizedWER": 0.0,
+    "wpm": 137.2,
+    "severity": 1.75,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.56,
+    "peak": 0.749237060546875,
+    "rms": 0.10499678552150726,
+    "gaps": [
+      [
+        0.8,
+        0.58
+      ],
+      [
+        2.16,
+        0.9
+      ]
+    ],
+    "maxGap": 0.9,
+    "quietSeconds": 1.48
+  },
+  {
+    "id": "nc_r_help",
+    "speaker": "ear",
+    "text": "I've got the yard's old bypass. I'll hold the last crane where it is. You cross on the clear buzzer. Don't come looking for me if the radio drops.",
+    "recognized": "I've got the yards old bypass. I'll hold the last crane where it is. You cross on the clear buzzer. Don't come looking for me if the radio drops.",
+    "normalizedWER": 0.0,
+    "wpm": 191.5,
+    "severity": 1.75,
+    "urgent": true,
+    "quiet": false,
+    "duration": 9.085541666666666,
+    "peak": 0.819976806640625,
+    "rms": 0.0667356625199318,
+    "gaps": [
+      [
+        1.56,
+        0.62
+      ],
+      [
+        3.86,
+        0.74
+      ],
+      [
+        5.82,
+        0.9
+      ]
+    ],
+    "maxGap": 0.9,
+    "quietSeconds": 2.26
+  },
+  {
+    "id": "nu_c_run",
+    "speaker": "mum",
+    "text": "Run now! Left foot, right foot. When the draught is on one side, step that way twice!",
+    "recognized": "Run now! Left foot, right foot. When the draft is on one side. Step that way twice.",
+    "normalizedWER": 0.058823529411764705,
+    "wpm": 131.6,
+    "severity": 1.7,
+    "urgent": true,
+    "quiet": false,
+    "duration": 7.750083333333333,
+    "peak": 0.7626953125,
+    "rms": 0.10499677807092667,
+    "gaps": [
+      [
+        0.88,
+        0.42
+      ],
+      [
+        2.74,
+        0.82
+      ],
+      [
+        5.36,
+        0.5
+      ]
+    ],
+    "maxGap": 0.82,
+    "quietSeconds": 1.74
+  },
+  {
+    "id": "na_r08",
+    "speaker": "passer",
+    "text": "You brought it. Thank you. Take my Lantern Quarter token. Tell them you helped us.",
+    "recognized": "You brought it. Thank you. Take my lantern quarter token. Tell them you helped us.",
+    "normalizedWER": 0.0,
+    "wpm": 140.8,
+    "severity": 1.65,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.3935,
+    "peak": 0.58673095703125,
+    "rms": 0.10499683022499084,
+    "gaps": [
+      [
+        0.62,
+        0.86
+      ],
+      [
+        1.92,
+        0.88
+      ],
+      [
+        4.38,
+        0.74
+      ]
+    ],
+    "maxGap": 0.88,
+    "quietSeconds": 2.48
+  },
+  {
+    "id": "nb_w07",
+    "speaker": "pro",
+    "text": "Both are still flowing. Good. We haven't made their choice for them.",
+    "recognized": "Both are still flowing. Good. We haven't made their choice for them.",
+    "normalizedWER": 0.0,
+    "wpm": 134.7,
+    "severity": 1.65,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.346333333333333,
+    "peak": 0.819976806640625,
+    "rms": 0.07650843262672424,
+    "gaps": [
+      [
+        1.56,
+        0.88
+      ],
+      [
+        2.74,
+        0.76
+      ]
+    ],
+    "maxGap": 0.88,
+    "quietSeconds": 1.6400000000000001
+  },
+  {
+    "id": "nm_church_chapel",
+    "speaker": "pre",
+    "text": "They make us report the names we hear. I used to ring for weddings. Now I ring for the missing. I can keep the nave bell going a little longer for you.",
+    "recognized": "They make us report the names we hear. I used to ring for weddings. Now I ring for the missing. I can keep the nave bell going a little longer for you.",
+    "normalizedWER": 0.0,
+    "wpm": 172.3,
+    "severity": 1.65,
+    "urgent": false,
+    "quiet": false,
+    "duration": 11.145208333333333,
+    "peak": 0.819976806640625,
+    "rms": 0.09899511188268661,
+    "gaps": [
+      [
+        2.26,
+        0.54
+      ],
+      [
+        4.38,
+        0.7
+      ],
+      [
+        6.66,
+        0.88
+      ]
+    ],
+    "maxGap": 0.88,
+    "quietSeconds": 2.12
+  },
+  {
+    "id": "nu_c_decoy",
+    "speaker": "pro",
+    "text": "He heard the bottle. Not me.",
+    "recognized": "He heard the bottle. Not me.",
+    "normalizedWER": 0.0,
+    "wpm": 117.3,
+    "severity": 1.65,
+    "urgent": false,
+    "quiet": false,
+    "duration": 3.0683333333333334,
+    "peak": 0.747314453125,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        1.26,
+        0.88
+      ]
+    ],
+    "maxGap": 0.88,
+    "quietSeconds": 0.88
+  },
+  {
+    "id": "nc_r_cost",
+    "speaker": "pro",
+    "text": "I chose the tape. I don't know what it will cost him. I need to get it out.",
+    "recognized": "I chose the tape. I don't know what it will cost him. I need to get it out.",
+    "normalizedWER": 0.0,
+    "wpm": 216.7,
+    "severity": 1.65,
+    "urgent": false,
+    "quiet": false,
+    "duration": 4.983375,
+    "peak": 0.819976806640625,
+    "rms": 0.09647281467914581,
+    "gaps": [
+      [
+        1.0,
+        0.88
+      ],
+      [
+        3.2,
+        0.7
+      ]
+    ],
+    "maxGap": 0.88,
+    "quietSeconds": 1.58
+  },
+  {
+    "id": "nb_r01",
+    "speaker": "pro",
+    "text": "That stamping. If our papers came through here, somebody stamped them.",
+    "recognized": "That's stamping. If our papers came through here, somebody stamped them.",
+    "normalizedWER": 0.09090909090909091,
+    "wpm": 123.3,
+    "severity": 1.64,
+    "urgent": false,
+    "quiet": true,
+    "duration": 5.351541666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.08694350719451904,
+    "gaps": [
+      [
+        1.0,
+        0.72
+      ],
+      [
+        3.58,
+        0.36
+      ]
+    ],
+    "maxGap": 0.72,
+    "quietSeconds": 1.08
+  },
+  {
+    "id": "nc_p_valve",
+    "speaker": "w1",
+    "text": "Pressure fault. Shut the service sluice. Nobody comes through until the gauge settles.",
+    "recognized": "Pressure fault! Shut the service, loose. Nobody comes through until the gauge settles.",
+    "normalizedWER": 0.07692307692307693,
+    "wpm": 110.4,
+    "severity": 1.63,
+    "urgent": false,
+    "quiet": false,
+    "duration": 7.0637083333333335,
+    "peak": 0.71282958984375,
+    "rms": 0.10499680787324905,
+    "gaps": [
+      [
+        1.06,
+        0.66
+      ],
+      [
+        3.16,
+        0.66
+      ]
+    ],
+    "maxGap": 0.66,
+    "quietSeconds": 1.32
+  },
+  {
+    "id": "nu_c_bottle",
+    "speaker": "pro",
+    "text": "Empty. There is a ration seal on the bottle. I can roll this away if something hears me.",
+    "recognized": "Empty. There is a russian seal on the bottle. I can roll this away if something hears me.",
+    "normalizedWER": 0.05555555555555555,
+    "wpm": 173.1,
+    "severity": 1.57,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.24,
+    "peak": 0.819976806640625,
+    "rms": 0.07585279643535614,
+    "gaps": [
+      [
+        0.5,
+        0.82
+      ],
+      [
+        3.06,
+        0.8
+      ]
+    ],
+    "maxGap": 0.82,
+    "quietSeconds": 1.62
+  },
+  {
+    "id": "nc_b_noise",
+    "speaker": "tan",
+    "text": "Unauthorised transmitter detected. Direction finding in progress.",
+    "recognized": "Unauthorised Transmitter-detected, direction finding in progress.",
+    "normalizedWER": 0.0,
+    "wpm": 77.9,
+    "severity": 1.57,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.392291666666667,
+    "peak": 0.636322021484375,
+    "rms": 0.10499678552150726,
+    "gaps": [
+      [
+        2.22,
+        0.46
+      ]
+    ],
+    "maxGap": 0.46,
+    "quietSeconds": 0.46
+  },
+  {
+    "id": "na_f04",
+    "speaker": "pro",
+    "text": "These aren't serial numbers. Someone scratched the workers' names into the metal. They must have done it in the dark.",
+    "recognized": "These aren't serial numbers. Someone scratch the workers' names into the metal. They must have done it in the dark.",
+    "normalizedWER": 0.05,
+    "wpm": 165.5,
+    "severity": 1.55,
+    "urgent": false,
+    "quiet": false,
+    "duration": 7.252041666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.07167257368564606,
+    "gaps": [
+      [
+        1.8,
+        0.7
+      ],
+      [
+        4.72,
+        0.86
+      ]
+    ],
+    "maxGap": 0.86,
+    "quietSeconds": 1.56
+  },
+  {
+    "id": "nb_w01",
+    "speaker": "pro",
+    "text": "I can feel the same pipe mark from our copy. This goes to the transfer address.",
+    "recognized": "I can feel the same pipe mark from our copy. This goes to the transfer address.",
+    "normalizedWER": 0.0,
+    "wpm": 194.3,
+    "severity": 1.55,
+    "urgent": false,
+    "quiet": false,
+    "duration": 4.941875,
+    "peak": 0.729278564453125,
+    "rms": 0.10499682277441025,
+    "gaps": [
+      [
+        2.4,
+        0.86
+      ]
+    ],
+    "maxGap": 0.86,
+    "quietSeconds": 0.86
+  },
+  {
+    "id": "nb_w03",
+    "speaker": "ear",
+    "text": "Whistle means pressure high. Knock means low. Fill or drain until both quiet.",
+    "recognized": "Whistle means pressure high, knock means low. Fill or drain until both quiet.",
+    "normalizedWER": 0.0,
+    "wpm": 116.7,
+    "severity": 1.55,
+    "urgent": true,
+    "quiet": false,
+    "duration": 6.683833333333333,
+    "peak": 0.706573486328125,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        1.54,
+        0.66
+      ],
+      [
+        3.34,
+        0.86
+      ]
+    ],
+    "maxGap": 0.86,
+    "quietSeconds": 1.52
+  },
+  {
+    "id": "nm_arcade_radio",
+    "speaker": "w2",
+    "text": "Lantern House receiving. Every crate accounted for. Every worker accounted for. End of transmission.",
+    "recognized": "Lantern House receiving, every crate accounted for, every worker accounted for. End of transmission.",
+    "normalizedWER": 0.0,
+    "wpm": 108.7,
+    "severity": 1.55,
+    "urgent": false,
+    "quiet": false,
+    "duration": 7.724958333333333,
+    "peak": 0.819976806640625,
+    "rms": 0.08126003295183182,
+    "gaps": [
+      [
+        1.3,
+        0.46
+      ],
+      [
+        3.18,
+        0.62
+      ],
+      [
+        5.64,
+        0.86
+      ]
+    ],
+    "maxGap": 0.86,
+    "quietSeconds": 1.94
+  },
+  {
+    "id": "nm_church_exit",
+    "speaker": "pro",
+    "text": "Cold air coming up the stairs. The evidence is down there.",
+    "recognized": "cold air coming up the stairs. The evidence is down there.",
+    "normalizedWER": 0.0,
+    "wpm": 143.9,
+    "severity": 1.55,
+    "urgent": false,
+    "quiet": true,
+    "duration": 4.587833333333333,
+    "peak": 0.5601806640625,
+    "rms": 0.10499677062034607,
+    "gaps": [
+      [
+        1.7,
+        1.16
+      ]
+    ],
+    "maxGap": 1.16,
+    "quietSeconds": 1.16
+  },
+  {
+    "id": "nc_h_ready",
+    "speaker": "cha",
+    "text": "I've got it. Let go. That's it.",
+    "recognized": "I've got it. Let go. That's it.",
+    "normalizedWER": 0.0,
+    "wpm": 107.2,
+    "severity": 1.55,
+    "urgent": false,
+    "quiet": false,
+    "duration": 3.9193333333333333,
+    "peak": 0.819976806640625,
+    "rms": 0.07512792199850082,
+    "gaps": [
+      [
+        0.66,
+        0.86
+      ],
+      [
+        2.04,
+        0.5
+      ],
+      [
+        2.64,
+        0.46
+      ]
+    ],
+    "maxGap": 0.86,
+    "quietSeconds": 1.82
+  },
+  {
+    "id": "n3m_church_latch_blind",
+    "speaker": "ear",
+    "text": "Listen. The bell covers the chain, and those two knocks tell us it's ready to lift. Wait for both knocks, then lift. Or we can go back to the main gate.",
+    "recognized": "Listen, the bell covers the chain, and those two knocks tell us it's ready to lift. Wait for both knocks, then lift, or we can go back to the main gate.",
+    "normalizedWER": 0.0,
+    "wpm": 158.5,
+    "severity": 1.55,
+    "urgent": false,
+    "quiet": false,
+    "duration": 11.738666666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.07513107359409332,
+    "gaps": [
+      [
+        0.52,
+        0.64
+      ],
+      [
+        2.52,
+        0.54
+      ],
+      [
+        5.14,
+        0.8
+      ],
+      [
+        7.46,
+        0.6
+      ],
+      [
+        8.82,
+        0.86
+      ]
+    ],
+    "maxGap": 0.86,
+    "quietSeconds": 3.44
+  },
+  {
+    "id": "na_f08",
+    "speaker": "passer",
+    "text": "My mate's trapped behind the lower grate. Please. I can hear him knocking. I can't get to him.",
+    "recognized": "My mates trapped behind the lower grate. Please, I can hear him knocking. I can't get to him.",
+    "normalizedWER": 0.0,
+    "wpm": 166.7,
+    "severity": 1.45,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.48,
+    "peak": 0.819976806640625,
+    "rms": 0.08200632035732269,
+    "gaps": [
+      [
+        1.88,
+        0.52
+      ],
+      [
+        2.86,
+        0.76
+      ],
+      [
+        4.5,
+        0.84
+      ]
+    ],
+    "maxGap": 0.84,
+    "quietSeconds": 2.12
+  },
+  {
+    "id": "nu_c_radio",
+    "speaker": "ear",
+    "text": "Agent? The signal's going. Whatever you do, don't drink the water. Agent?",
+    "recognized": "Agent? The signal's going. Whatever you do, don't drink the water. Agent?",
+    "normalizedWER": 0.0,
+    "wpm": 100.4,
+    "severity": 1.45,
+    "urgent": false,
+    "quiet": false,
+    "duration": 7.174375,
+    "peak": 0.723602294921875,
+    "rms": 0.10499680787324905,
+    "gaps": [
+      [
+        0.66,
+        0.84
+      ],
+      [
+        2.48,
+        0.56
+      ],
+      [
+        3.86,
+        0.68
+      ],
+      [
+        5.64,
+        0.84
+      ]
+    ],
+    "maxGap": 0.84,
+    "quietSeconds": 2.92
+  },
+  {
+    "id": "nu_v_record",
+    "speaker": "tape",
+    "text": "If a child hears the lesson tone, record the response. No names. Keep the original if they ask you to destroy it.",
+    "recognized": "If a child hears the lesson tone, record the response. No names. Keep the original if they ask you to destroy it.",
+    "normalizedWER": 0.0,
+    "wpm": 147.7,
+    "severity": 1.45,
+    "urgent": false,
+    "quiet": true,
+    "duration": 8.935541666666667,
+    "peak": 0.789154052734375,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        1.94,
+        0.58
+      ],
+      [
+        3.62,
+        1.14
+      ],
+      [
+        5.36,
+        1.06
+      ]
+    ],
+    "maxGap": 1.14,
+    "quietSeconds": 2.78
+  },
+  {
+    "id": "nc_w_false_one",
+    "speaker": "pro",
+    "text": "Alarm first, then the gate shut. They still had time. That report's backwards.",
+    "recognized": "Alarm first, then the gate shut. They still had time. That reports backwards.",
+    "normalizedWER": 0.0,
+    "wpm": 129.5,
+    "severity": 1.45,
+    "urgent": true,
+    "quiet": false,
+    "duration": 6.0209166666666665,
+    "peak": 0.819976806640625,
+    "rms": 0.08166365325450897,
+    "gaps": [
+      [
+        2.0,
+        0.84
+      ],
+      [
+        3.76,
+        0.68
+      ]
+    ],
+    "maxGap": 0.84,
+    "quietSeconds": 1.52
+  },
+  {
+    "id": "n3u_c_drain",
+    "speaker": "pro",
+    "text": "It's draining. There's a passage behind the grate. Listen to the water dying away.",
+    "recognized": "It's draining. There's a passage behind the grate. Listen to the water dying away.",
+    "normalizedWER": 0.0,
+    "wpm": 125.5,
+    "severity": 1.45,
+    "urgent": false,
+    "quiet": true,
+    "duration": 6.691708333333334,
+    "peak": 0.819976806640625,
+    "rms": 0.10052494704723358,
+    "gaps": [
+      [
+        0.72,
+        1.14
+      ],
+      [
+        3.34,
+        1.08
+      ]
+    ],
+    "maxGap": 1.14,
+    "quietSeconds": 2.2199999999999998
+  },
+  {
+    "id": "n3u_v_ring_fit",
+    "speaker": "pro",
+    "text": "Set. Keep it with me. It'll make the first pin easier to reach.",
+    "recognized": "Set. Keep it with me. It'll make the first pin easier to reach.",
+    "normalizedWER": 0.0,
+    "wpm": 149.6,
+    "severity": 1.45,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.214041666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.0856277346611023,
+    "gaps": [
+      [
+        0.4,
+        0.76
+      ],
+      [
+        1.9,
+        0.84
+      ]
+    ],
+    "maxGap": 0.84,
+    "quietSeconds": 1.6
+  },
+  {
+    "id": "na_l01",
+    "speaker": "ear",
+    "text": "Slater was right. The guards are reading that stamp over the radio. We need their call.",
+    "recognized": "Slater was right. The guards are reading that stamp over the radio. We need their call.",
+    "normalizedWER": 0.0,
+    "wpm": 164.4,
+    "severity": 1.35,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.84,
+    "peak": 0.819976806640625,
+    "rms": 0.10284548252820969,
+    "gaps": [
+      [
+        4.14,
+        0.82
+      ]
+    ],
+    "maxGap": 0.82,
+    "quietSeconds": 0.82
+  },
+  {
+    "id": "nm_church_threshold",
+    "speaker": "ear",
+    "text": "The church has ears. Move when the bell rings. Stop at the latch click, even if you hear the echo. The vault is straight ahead.",
+    "recognized": "The church has ears, move when the bell rings. Stop at the latch click, even if you hear the echo. The vault is straight ahead.",
+    "normalizedWER": 0.0,
+    "wpm": 155.3,
+    "severity": 1.35,
+    "urgent": true,
+    "quiet": true,
+    "duration": 9.660791666666666,
+    "peak": 0.819976806640625,
+    "rms": 0.10049822181463242,
+    "gaps": [
+      [
+        1.26,
+        0.8
+      ],
+      [
+        3.58,
+        0.6
+      ],
+      [
+        5.48,
+        0.56
+      ],
+      [
+        7.36,
+        0.82
+      ]
+    ],
+    "maxGap": 0.82,
+    "quietSeconds": 2.7800000000000002
+  },
+  {
+    "id": "nf_cap_names",
+    "speaker": "pro",
+    "text": "You keep them in files. I heard their voices.",
+    "recognized": "You keep them in files. I heard their voices.",
+    "normalizedWER": 0.0,
+    "wpm": 149.7,
+    "severity": 1.35,
+    "urgent": false,
+    "quiet": false,
+    "duration": 3.607291666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.05981059372425079,
+    "gaps": [
+      [
+        1.56,
+        0.82
+      ]
+    ],
+    "maxGap": 0.82,
+    "quietSeconds": 0.82
+  },
+  {
+    "id": "nb_r11",
+    "speaker": "ear",
+    "text": "Go towards the little ticking latch, not the big bell. Close it. Then we're out.",
+    "recognized": "Go towards the little ticking latch, not the big bell. Close it. Then we're out.",
+    "normalizedWER": 0.0,
+    "wpm": 154.1,
+    "severity": 1.25,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.84,
+    "peak": 0.819976806640625,
+    "rms": 0.0977918952703476,
+    "gaps": [
+      [
+        2.84,
+        0.8
+      ],
+      [
+        4.18,
+        0.72
+      ]
+    ],
+    "maxGap": 0.8,
+    "quietSeconds": 1.52
+  },
+  {
+    "id": "nu_c_mother",
+    "speaker": "mum",
+    "text": "There you are, little boy. He can't hear you down here. But I can.",
+    "recognized": "There you are, little boy. He can't hear you down here, but I can.",
+    "normalizedWER": 0.0,
+    "wpm": 128.0,
+    "severity": 1.25,
+    "urgent": false,
+    "quiet": true,
+    "duration": 6.5620416666666666,
+    "peak": 0.44036865234375,
+    "rms": 0.10499681532382965,
+    "gaps": [
+      [
+        1.76,
+        0.88
+      ],
+      [
+        4.42,
+        1.1
+      ]
+    ],
+    "maxGap": 1.1,
+    "quietSeconds": 1.98
+  },
+  {
+    "id": "nc_w_private",
+    "speaker": "pro",
+    "text": "That voice from the private cylinder. The instructions have changed, but the way they wait for an answer has not.",
+    "recognized": "that voice from the private cylinder. The instructions have changed, but the way they wait for an answer has not.",
+    "normalizedWER": 0.0,
+    "wpm": 155.6,
+    "severity": 1.25,
+    "urgent": false,
+    "quiet": false,
+    "duration": 7.7145,
+    "peak": 0.819976806640625,
+    "rms": 0.07321107387542725,
+    "gaps": [
+      [
+        1.9,
+        0.8
+      ],
+      [
+        4.24,
+        0.74
+      ],
+      [
+        6.52,
+        0.48
+      ]
+    ],
+    "maxGap": 0.8,
+    "quietSeconds": 2.02
+  },
+  {
+    "id": "nc_p_lower",
+    "speaker": "ear",
+    "text": "You sent the pressure below. Hear that current? It'll cover your steps on the wet side, but moving in it will be slower.",
+    "recognized": "You sent the pressure below. Hear that current? It'll cover your steps on the wet side, but moving in it will be slower.",
+    "normalizedWER": 0.0,
+    "wpm": 189.6,
+    "severity": 1.25,
+    "urgent": false,
+    "quiet": false,
+    "duration": 7.28,
+    "peak": 0.555450439453125,
+    "rms": 0.10499677062034607,
+    "gaps": [
+      [
+        1.44,
+        0.62
+      ],
+      [
+        2.78,
+        0.8
+      ]
+    ],
+    "maxGap": 0.8,
+    "quietSeconds": 1.42
+  },
+  {
+    "id": "nc_b_reply",
+    "speaker": "ear",
+    "text": "Bit late to be sensible. Tell me when your boots hit solid ground.",
+    "recognized": "Bit late to be sensible. Tell me when your boots hit solid ground.",
+    "normalizedWER": 0.0,
+    "wpm": 136.8,
+    "severity": 1.25,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.700833333333334,
+    "peak": 0.819976806640625,
+    "rms": 0.102033831179142,
+    "gaps": [
+      [
+        0.8,
+        0.5
+      ],
+      [
+        2.74,
+        0.8
+      ]
+    ],
+    "maxGap": 0.8,
+    "quietSeconds": 1.3
+  },
+  {
+    "id": "na_f_chart_use",
+    "speaker": "ear",
+    "text": "That chart. There's our bypass. Just the right valve.",
+    "recognized": "That chart! There's our bypass. Just the right valve.",
+    "normalizedWER": 0.0,
+    "wpm": 100.2,
+    "severity": 1.25,
+    "urgent": true,
+    "quiet": false,
+    "duration": 5.388416666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.09549657255411148,
+    "gaps": [
+      [
+        0.88,
+        0.78
+      ],
+      [
+        3.26,
+        0.8
+      ]
+    ],
+    "maxGap": 0.8,
+    "quietSeconds": 1.58
+  },
+  {
+    "id": "n3u_c_pull",
+    "speaker": "pro",
+    "text": "Pull the two handles alternately until it opens. Interact to leave it.",
+    "recognized": "Pull the two handles alternately until it opens. Interact to leave it.",
+    "normalizedWER": 0.0,
+    "wpm": 138.8,
+    "severity": 1.25,
+    "urgent": true,
+    "quiet": false,
+    "duration": 5.188458333333333,
+    "peak": 0.819976806640625,
+    "rms": 0.10311895608901978,
+    "gaps": [
+      [
+        2.96,
+        0.8
+      ]
+    ],
+    "maxGap": 0.8,
+    "quietSeconds": 0.8
+  },
+  {
+    "id": "n3a_r_wire_unknown",
+    "speaker": "ear",
+    "text": "An inspection handset. Two knocks, then one. The old maintenance line.",
+    "recognized": "an inspection handset, two knocks then one, the old maintenance line.",
+    "normalizedWER": 0.0,
+    "wpm": 113.1,
+    "severity": 1.25,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.8334166666666665,
+    "peak": 0.819976806640625,
+    "rms": 0.06760759651660919,
+    "gaps": [
+      [
+        1.38,
+        0.8
+      ],
+      [
+        3.42,
+        0.76
+      ],
+      [
+        4.58,
+        0.32
+      ]
+    ],
+    "maxGap": 0.8,
+    "quietSeconds": 1.8800000000000001
+  },
+  {
+    "id": "n5m_lantern_help",
+    "speaker": "ear",
+    "text": "Move while bells ring. The latch means stop. During silence, throw left or right to distract the guard.",
+    "recognized": "Move while bells ring. The latch means stop. During silence, throw left or right to distract the guard.",
+    "normalizedWER": 0.0,
+    "wpm": 125.0,
+    "severity": 1.25,
+    "urgent": true,
+    "quiet": false,
+    "duration": 8.64,
+    "peak": 0.819976806640625,
+    "rms": 0.10493838787078857,
+    "gaps": [
+      [
+        1.54,
+        0.54
+      ],
+      [
+        3.78,
+        0.8
+      ],
+      [
+        5.44,
+        0.46
+      ]
+    ],
+    "maxGap": 0.8,
+    "quietSeconds": 1.8
+  },
+  {
+    "id": "n3a_f_relief",
+    "speaker": "ear",
+    "text": "That's the relief wheel. Hear the water drop? Less pressure on the lower grating now.",
+    "recognized": "That's the relief wheel. Hear the water drop. Let's pressure on the lower grating now.",
+    "normalizedWER": 0.06666666666666667,
+    "wpm": 167.4,
+    "severity": 1.22,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.376833333333333,
+    "peak": 0.6690673828125,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        1.14,
+        0.4
+      ],
+      [
+        2.52,
+        0.66
+      ]
+    ],
+    "maxGap": 0.66,
+    "quietSeconds": 1.06
+  },
+  {
+    "id": "nm_market_notice",
+    "speaker": "tan",
+    "text": "Citizens. The public silence inspection has been postponed. Please make yourselves audible so we can tell who's being quiet.",
+    "recognized": "Citizens, the public's silence inspection has been postponed. Please make yourselves audible so we can tell who's being quiet.",
+    "normalizedWER": 0.05263157894736842,
+    "wpm": 128.3,
+    "severity": 1.16,
+    "urgent": false,
+    "quiet": false,
+    "duration": 8.887166666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.08341080695390701,
+    "gaps": [
+      [
+        0.72,
+        0.58
+      ],
+      [
+        4.22,
+        0.76
+      ]
+    ],
+    "maxGap": 0.76,
+    "quietSeconds": 1.3399999999999999
+  },
+  {
+    "id": "no_miss",
+    "speaker": "finn",
+    "text": "You felt that, yeah? Next one we move together.",
+    "recognized": "You felt that, yeah? Next one we move together.",
+    "normalizedWER": 0.0,
+    "wpm": 156.4,
+    "severity": 1.15,
+    "urgent": false,
+    "quiet": false,
+    "duration": 3.4530416666666666,
+    "peak": 0.68798828125,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        1.16,
+        0.78
+      ]
+    ],
+    "maxGap": 0.78,
+    "quietSeconds": 0.78
+  },
+  {
+    "id": "no_left_cb",
+    "speaker": "finn",
+    "text": "Shaun could have told us more. Doesn’t mean we leave the others down here.",
+    "recognized": "Sean could have told us more. Doesn't mean we leave the others down here.",
+    "normalizedWER": 0.0,
+    "wpm": 178.4,
+    "severity": 1.15,
+    "urgent": false,
+    "quiet": false,
+    "duration": 4.707583333333333,
+    "peak": 0.68658447265625,
+    "rms": 0.10499680787324905,
+    "gaps": [
+      [
+        1.66,
+        0.78
+      ]
+    ],
+    "maxGap": 0.78,
+    "quietSeconds": 0.78
+  },
+  {
+    "id": "nb_w09",
+    "speaker": "archivist",
+    "text": "Treatment incident. Younger recipients reported ringing in the ears after exposure to the water. Continue monitoring below the marked line.",
+    "recognized": "treatment incident. Younger recipients reported ringing in the ears after exposure to the water. Continue monitoring below the marked line.",
+    "normalizedWER": 0.0,
+    "wpm": 107.2,
+    "severity": 1.15,
+    "urgent": false,
+    "quiet": false,
+    "duration": 11.191666666666666,
+    "peak": 0.819976806640625,
+    "rms": 0.0990806370973587,
+    "gaps": [
+      [
+        1.48,
+        0.78
+      ],
+      [
+        5.38,
+        0.34
+      ],
+      [
+        7.32,
+        0.78
+      ]
+    ],
+    "maxGap": 0.78,
+    "quietSeconds": 1.9000000000000001
+  },
+  {
+    "id": "nm_arcade_vault",
+    "speaker": "sla",
+    "text": "The Lantern House, far end of the nave. The bells mask your steps. If they stop, freeze. Their ears are better than mine.",
+    "recognized": "The lantern house far end of the nave. The bells mask your steps. If they stop, freeze. Their ears are better than mine.",
+    "normalizedWER": 0.0,
+    "wpm": 133.4,
+    "severity": 1.15,
+    "urgent": true,
+    "quiet": false,
+    "duration": 10.343416666666666,
+    "peak": 0.819976806640625,
+    "rms": 0.0919807180762291,
+    "gaps": [
+      [
+        2.66,
+        0.78
+      ],
+      [
+        5.18,
+        0.7
+      ],
+      [
+        7.58,
+        0.62
+      ]
+    ],
+    "maxGap": 0.78,
+    "quietSeconds": 2.1
+  },
+  {
+    "id": "nm_church_cache_unknown",
+    "speaker": "ear",
+    "text": "There's a pouch under that stair. Stones. Somebody's been leaving help for whoever comes next.",
+    "recognized": "There's a pouch under that stair. Stones. Somebody's been leaving help for whoever comes next.",
+    "normalizedWER": 0.0,
+    "wpm": 133.2,
+    "severity": 1.15,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.7584583333333335,
+    "peak": 0.819976806640625,
+    "rms": 0.10017451643943787,
+    "gaps": [
+      [
+        1.48,
+        0.64
+      ],
+      [
+        2.86,
+        0.78
+      ]
+    ],
+    "maxGap": 0.78,
+    "quietSeconds": 1.42
+  },
+  {
+    "id": "nu_v_register",
+    "speaker": "pro",
+    "text": "Raised letters. The household names have been scratched off. Only the numbers remain.",
+    "recognized": "Raised letters. The household names have been scratched off. Only the numbers remain.",
+    "normalizedWER": 0.0,
+    "wpm": 111.3,
+    "severity": 1.15,
+    "urgent": false,
+    "quiet": false,
+    "duration": 7.008291666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.09127108007669449,
+    "gaps": [
+      [
+        1.68,
+        0.66
+      ],
+      [
+        4.64,
+        0.78
+      ]
+    ],
+    "maxGap": 0.78,
+    "quietSeconds": 1.44
+  },
+  {
+    "id": "nc_w_entry",
+    "speaker": "pro",
+    "text": "There is no echo in here. Even the air sounds padded. I can hear my own pulse.",
+    "recognized": "There is no echo in here. Even the air sounds padded. I can hear my own pulse.",
+    "normalizedWER": 0.0,
+    "wpm": 168.7,
+    "severity": 1.15,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.047291666666666,
+    "peak": 0.727996826171875,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        1.54,
+        0.62
+      ],
+      [
+        3.68,
+        0.78
+      ]
+    ],
+    "maxGap": 0.78,
+    "quietSeconds": 1.4
+  },
+  {
+    "id": "nl_evidence",
+    "speaker": "pro",
+    "text": "That isn't all we heard tonight. They can't erase that as well.",
+    "recognized": "That isn't all we heard tonight. They can't erase that as well.",
+    "normalizedWER": 0.0,
+    "wpm": 147.6,
+    "severity": 1.15,
+    "urgent": false,
+    "quiet": true,
+    "duration": 4.877416666666667,
+    "peak": 0.77880859375,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        1.94,
+        1.08
+      ]
+    ],
+    "maxGap": 1.08,
+    "quietSeconds": 1.08
+  },
+  {
+    "id": "nu_c_names",
+    "speaker": "pro",
+    "text": "Names scratched into the stone. Some are gone. Some are so deep they couldn't wear them away.",
+    "recognized": "Name scratched into the stone. Some are gone. Some are so deep they couldn't wear them away.",
+    "normalizedWER": 0.058823529411764705,
+    "wpm": 143.3,
+    "severity": 1.1,
+    "urgent": false,
+    "quiet": true,
+    "duration": 7.12,
+    "peak": 0.775054931640625,
+    "rms": 0.10499678552150726,
+    "gaps": [
+      [
+        1.64,
+        1.0
+      ],
+      [
+        3.54,
+        0.82
+      ]
+    ],
+    "maxGap": 1.0,
+    "quietSeconds": 1.8199999999999998
+  },
+  {
+    "id": "no_sound",
+    "speaker": "pro",
+    "text": "Listen. It’s stopped.",
+    "recognized": "Listen, it's stopped.",
+    "normalizedWER": 0.0,
+    "wpm": 90.0,
+    "severity": 1.05,
+    "urgent": false,
+    "quiet": false,
+    "duration": 2.0,
+    "peak": 0.819976806640625,
+    "rms": 0.09895607084035873,
+    "gaps": [
+      [
+        0.46,
+        0.76
+      ]
+    ],
+    "maxGap": 0.76,
+    "quietSeconds": 0.76
+  },
+  {
+    "id": "na_f03",
+    "speaker": "ear",
+    "text": "Hissing rack ahead. Explore if you like. Interact near any find, or at the rack.",
+    "recognized": "Hissing rack ahead, explore if you like. Interact near any find or at the rack.",
+    "normalizedWER": 0.0,
+    "wpm": 142.4,
+    "severity": 1.05,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.32,
+    "peak": 0.819976806640625,
+    "rms": 0.10404125601053238,
+    "gaps": [
+      [
+        1.0,
+        0.66
+      ],
+      [
+        2.62,
+        0.76
+      ]
+    ],
+    "maxGap": 0.76,
+    "quietSeconds": 1.42
+  },
+  {
+    "id": "nb_rx1",
+    "speaker": "archivist",
+    "text": "Appeal returned unopened. Missing member of household. Reason for refusal: applicant unable to supply an address of transfer.",
+    "recognized": "Appeal returned unopened, missing member of household. Reason for refusal. Applicant unable to supply an address of transfer.",
+    "normalizedWER": 0.0,
+    "wpm": 115.0,
+    "severity": 1.05,
+    "urgent": false,
+    "quiet": false,
+    "duration": 9.390416666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.07909521460533142,
+    "gaps": [
+      [
+        1.7,
+        0.58
+      ],
+      [
+        3.86,
+        0.76
+      ],
+      [
+        5.76,
+        0.74
+      ]
+    ],
+    "maxGap": 0.76,
+    "quietSeconds": 2.08
+  },
+  {
+    "id": "nb_rx2",
+    "speaker": "pro",
+    "text": "That's the address they were asking for. Give me that copy.",
+    "recognized": "That's the address they were asking for. Give me that copy.",
+    "normalizedWER": 0.0,
+    "wpm": 177.2,
+    "severity": 1.05,
+    "urgent": false,
+    "quiet": false,
+    "duration": 3.724833333333333,
+    "peak": 0.819976806640625,
+    "rms": 0.09932989627122879,
+    "gaps": [
+      [
+        1.9,
+        0.76
+      ]
+    ],
+    "maxGap": 0.76,
+    "quietSeconds": 0.76
+  },
+  {
+    "id": "nb_r07",
+    "speaker": "pro",
+    "text": "They took my papers. I could be in that drawer, couldn't I?",
+    "recognized": "They took my papers. I could be in that drawer, couldn't I?",
+    "normalizedWER": 0.0,
+    "wpm": 161.0,
+    "severity": 1.05,
+    "urgent": false,
+    "quiet": false,
+    "duration": 4.472625,
+    "peak": 0.819976806640625,
+    "rms": 0.08808651566505432,
+    "gaps": [
+      [
+        1.78,
+        0.76
+      ]
+    ],
+    "maxGap": 0.76,
+    "quietSeconds": 0.76
+  },
+  {
+    "id": "nb_w02",
+    "speaker": "pro",
+    "text": "That little pipe mark they stamped on the register. Those transfers went somewhere down here.",
+    "recognized": "That little pipe mark they stamped on the register. Those transfers went somewhere down here.",
+    "normalizedWER": 0.0,
+    "wpm": 154.1,
+    "severity": 1.05,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.84,
+    "peak": 0.588104248046875,
+    "rms": 0.10499680787324905,
+    "gaps": [
+      [
+        0.24,
+        0.36
+      ],
+      [
+        2.68,
+        0.76
+      ]
+    ],
+    "maxGap": 0.76,
+    "quietSeconds": 1.12
+  },
+  {
+    "id": "nb_c02",
+    "speaker": "tape",
+    "text": "When the bell rings, stop. Turn towards the voice. Find the door yourself.",
+    "recognized": "When the bell rings, stop. Turn towards the voice. Find the door yourself.",
+    "normalizedWER": 0.0,
+    "wpm": 111.9,
+    "severity": 1.05,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.969,
+    "peak": 0.746124267578125,
+    "rms": 0.10499681532382965,
+    "gaps": [
+      [
+        1.34,
+        0.4
+      ],
+      [
+        2.42,
+        0.66
+      ],
+      [
+        4.46,
+        0.76
+      ]
+    ],
+    "maxGap": 0.76,
+    "quietSeconds": 1.82
+  },
+  {
+    "id": "nm_memorial",
+    "speaker": "archivist",
+    "text": "One bell for each missing worker. They took the names from the wall, so we listen for the sound instead.",
+    "recognized": "One bell for each missing worker. They took the names from the wall. So we listened for the sound instead.",
+    "normalizedWER": 0.05,
+    "wpm": 151.1,
+    "severity": 1.05,
+    "urgent": false,
+    "quiet": true,
+    "duration": 7.940875,
+    "peak": 0.819976806640625,
+    "rms": 0.06194235384464264,
+    "gaps": [
+      [
+        2.02,
+        1.06
+      ],
+      [
+        4.54,
+        0.88
+      ]
+    ],
+    "maxGap": 1.06,
+    "quietSeconds": 1.94
+  },
+  {
+    "id": "nu_c_tradeoff",
+    "speaker": "mum",
+    "text": "Leave it open and he may follow. He could hurt someone. Lock it, and you can get away.",
+    "recognized": "Leave it open and he may follow. He could hurt someone. Lock it and you can get away.",
+    "normalizedWER": 0.0,
+    "wpm": 135.4,
+    "severity": 1.05,
+    "urgent": false,
+    "quiet": true,
+    "duration": 7.976791666666666,
+    "peak": 0.606689453125,
+    "rms": 0.10499678552150726,
+    "gaps": [
+      [
+        2.56,
+        0.96
+      ],
+      [
+        4.76,
+        1.06
+      ]
+    ],
+    "maxGap": 1.06,
+    "quietSeconds": 2.02
+  },
+  {
+    "id": "nu_c_free_move",
+    "speaker": "pro",
+    "text": "It's unlatched. Let him find his feet. Slow steps away from the door.",
+    "recognized": "It's unlatched. Let him find his feet. Slow steps away from the door.",
+    "normalizedWER": 0.0,
+    "wpm": 145.1,
+    "severity": 1.05,
+    "urgent": true,
+    "quiet": false,
+    "duration": 5.37625,
+    "peak": 0.819976806640625,
+    "rms": 0.09068562090396881,
+    "gaps": [
+      [
+        0.9,
+        0.76
+      ],
+      [
+        2.86,
+        0.68
+      ]
+    ],
+    "maxGap": 0.76,
+    "quietSeconds": 1.44
+  },
+  {
+    "id": "nu_v_safe",
+    "speaker": "pro",
+    "text": "Here. The ticking is right under my fingers.",
+    "recognized": "Here, the ticking is right under my fingers.",
+    "normalizedWER": 0.0,
+    "wpm": 142.5,
+    "severity": 1.05,
+    "urgent": false,
+    "quiet": false,
+    "duration": 3.3681666666666668,
+    "peak": 0.819976806640625,
+    "rms": 0.08916723728179932,
+    "gaps": [
+      [
+        0.38,
+        0.76
+      ]
+    ],
+    "maxGap": 0.76,
+    "quietSeconds": 0.76
+  },
+  {
+    "id": "nb_use",
+    "speaker": "ear",
+    "text": "You're at it. Interact when you're ready.",
+    "recognized": "You're at it. Interact when you're ready.",
+    "normalizedWER": 0.0,
+    "wpm": 175.3,
+    "severity": 1.05,
+    "urgent": true,
+    "quiet": false,
+    "duration": 2.3956666666666666,
+    "peak": 0.692138671875,
+    "rms": 0.10499682277441025,
+    "gaps": [
+      [
+        0.5,
+        0.76
+      ]
+    ],
+    "maxGap": 0.76,
+    "quietSeconds": 0.76
+  },
+  {
+    "id": "n3c_ward_relay",
+    "speaker": "pro",
+    "text": "The alarms and the footsteps. I can post corrected timings to the maintenance register without giving them a single name. Or leave the plate alone.",
+    "recognized": "The alarms and the footsteps, I can post corrected timings to the maintenance register without giving them a single name. Or, leave the plate alone.",
+    "normalizedWER": 0.0,
+    "wpm": 173.3,
+    "severity": 1.05,
+    "urgent": false,
+    "quiet": false,
+    "duration": 8.655,
+    "peak": 0.819976806640625,
+    "rms": 0.08782213181257248,
+    "gaps": [
+      [
+        1.42,
+        0.52
+      ],
+      [
+        5.76,
+        0.76
+      ],
+      [
+        6.92,
+        0.62
+      ]
+    ],
+    "maxGap": 0.76,
+    "quietSeconds": 1.9
+  },
+  {
+    "id": "na_f12",
+    "speaker": "ear",
+    "text": "Vent's clear. The cabinet's unlocked. We can't know what happened below. Let's get the docket.",
+    "recognized": "Vince Clear, the cabinet's unlocked. We can't know what happened below. Let's get the docket.",
+    "normalizedWER": 0.06666666666666667,
+    "wpm": 153.0,
+    "severity": 1.02,
+    "urgent": true,
+    "quiet": false,
+    "duration": 5.8835,
+    "peak": 0.806854248046875,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        2.14,
+        0.62
+      ],
+      [
+        4.2,
+        0.62
+      ]
+    ],
+    "maxGap": 0.62,
+    "quietSeconds": 1.24
+  },
+  {
+    "id": "no_radio",
+    "speaker": "finn",
+    "text": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+    "recognized": "Here, take my earpiece. Slaters got the arcade. I'll stay on the other end.",
+    "normalizedWER": 0.0,
+    "wpm": 153.0,
+    "severity": 0.95,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.490541666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.08859818428754807,
+    "gaps": [
+      [
+        0.34,
+        0.74
+      ],
+      [
+        1.92,
+        0.64
+      ],
+      [
+        3.84,
+        0.58
+      ]
+    ],
+    "maxGap": 0.74,
+    "quietSeconds": 1.96
+  },
+  {
+    "id": "na_f14",
+    "speaker": "ear",
+    "text": "That's our trail. Slater can read those stamps. Pocket it. The last gate is above us.",
+    "recognized": "That's our trail. Slater can read those stamps. Pocket it. The last gate is above us.",
+    "normalizedWER": 0.0,
+    "wpm": 139.5,
+    "severity": 0.95,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.879541666666666,
+    "peak": 0.819976806640625,
+    "rms": 0.09611738473176956,
+    "gaps": [
+      [
+        0.8,
+        0.44
+      ],
+      [
+        3.08,
+        0.74
+      ],
+      [
+        4.32,
+        0.56
+      ]
+    ],
+    "maxGap": 0.74,
+    "quietSeconds": 1.74
+  },
+  {
+    "id": "na_l09",
+    "speaker": "archivist",
+    "text": "She's through. Look at that. One name missing from their queue. Go, before the next patrol.",
+    "recognized": "She's through. Look at that. One name missing from their cue. Go before the next patrol.",
+    "normalizedWER": 0.0625,
+    "wpm": 138.2,
+    "severity": 0.95,
+    "urgent": true,
+    "quiet": true,
+    "duration": 6.945708333333333,
+    "peak": 0.819976806640625,
+    "rms": 0.0674872174859047,
+    "gaps": [
+      [
+        0.86,
+        0.54
+      ],
+      [
+        1.98,
+        0.52
+      ],
+      [
+        4.42,
+        0.64
+      ],
+      [
+        5.34,
+        0.32
+      ]
+    ],
+    "maxGap": 0.64,
+    "quietSeconds": 2.02
+  },
+  {
+    "id": "nb_wx1",
+    "speaker": "archivist",
+    "text": "Return bypass. Open before raising intake pressure. Domestic supply is reserved for upper districts; treatment water must remain separate.",
+    "recognized": "Return bypass, open before raising intake pressure. Domestic supply is reserved for upper districts. Treatment water must remain separate.",
+    "normalizedWER": 0.0,
+    "wpm": 94.4,
+    "severity": 0.95,
+    "urgent": false,
+    "quiet": false,
+    "duration": 12.079833333333333,
+    "peak": 0.739990234375,
+    "rms": 0.10499677062034607,
+    "gaps": [
+      [
+        1.46,
+        0.6
+      ],
+      [
+        4.4,
+        0.74
+      ],
+      [
+        8.78,
+        0.4
+      ]
+    ],
+    "maxGap": 0.74,
+    "quietSeconds": 1.74
+  },
+  {
+    "id": "nb_c05",
+    "speaker": "ear",
+    "text": "One bell through a doorway, the other behind a screen. Which sounds clearer? Repeat if needed.",
+    "recognized": "One bell through a doorway, the other behind a screen, which sounds clearer, repeat if needed.",
+    "normalizedWER": 0.0,
+    "wpm": 120.7,
+    "severity": 0.95,
+    "urgent": false,
+    "quiet": true,
+    "duration": 7.9525,
+    "peak": 0.620208740234375,
+    "rms": 0.10499673336744308,
+    "gaps": [
+      [
+        1.42,
+        0.66
+      ],
+      [
+        3.6,
+        0.94
+      ],
+      [
+        5.74,
+        1.04
+      ]
+    ],
+    "maxGap": 1.04,
+    "quietSeconds": 2.64
+  },
+  {
+    "id": "nu_k_entry",
+    "speaker": "pro",
+    "text": "Cold metal. Three small bells. No handle.",
+    "recognized": "Cold metal. Three small bells. No handle.",
+    "normalizedWER": 0.0,
+    "wpm": 90.5,
+    "severity": 0.95,
+    "urgent": false,
+    "quiet": false,
+    "duration": 4.64,
+    "peak": 0.6624755859375,
+    "rms": 0.10499676316976547,
+    "gaps": [
+      [
+        0.9,
+        0.74
+      ],
+      [
+        3.26,
+        0.68
+      ]
+    ],
+    "maxGap": 0.74,
+    "quietSeconds": 1.42
+  },
+  {
+    "id": "nc_w_norecord",
+    "speaker": "ear",
+    "text": "The list is gone. There's no name readout left for them to trace. Let's get clear before they notice the rest.",
+    "recognized": "The list is gone, there's no name readout left for them to trace. Let's get clear before they notice the rest.",
+    "normalizedWER": 0.0,
+    "wpm": 188.8,
+    "severity": 0.95,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.674541666666666,
+    "peak": 0.721588134765625,
+    "rms": 0.10499675571918488,
+    "gaps": [
+      [
+        3.5,
+        0.74
+      ]
+    ],
+    "maxGap": 0.74,
+    "quietSeconds": 0.74
+  },
+  {
+    "id": "n3c_ward_post",
+    "speaker": "ear",
+    "text": "Correction accepted. A walkway's open above the second pressure gallery. Follow the chain on the right and Inspect if you want.",
+    "recognized": "Correction accepted. A walkways open above the second pressure gallery. Follow the chain on the right and inspect if you want.",
+    "normalizedWER": 0.0,
+    "wpm": 156.0,
+    "severity": 0.95,
+    "urgent": false,
+    "quiet": false,
+    "duration": 8.076833333333333,
+    "peak": 0.819976806640625,
+    "rms": 0.10025913268327713,
+    "gaps": [
+      [
+        1.36,
+        0.3
+      ],
+      [
+        4.36,
+        0.74
+      ]
+    ],
+    "maxGap": 0.74,
+    "quietSeconds": 1.04
+  },
+  {
+    "id": "n4f_cap_mix",
+    "speaker": "ear",
+    "text": "He's changing tactics. Rushing air, guard. Electricity or chains, dodge away. At the rattle, close in and strike.",
+    "recognized": "He's changing tactics. Rushing air, guard, electricity, or chains dodge away. At the rattle, close in and strike.",
+    "normalizedWER": 0.0,
+    "wpm": 112.4,
+    "severity": 0.95,
+    "urgent": true,
+    "quiet": false,
+    "duration": 9.607416666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.08140216022729874,
+    "gaps": [
+      [
+        1.54,
+        0.54
+      ],
+      [
+        3.44,
+        0.38
+      ],
+      [
+        6.18,
+        0.74
+      ]
+    ],
+    "maxGap": 0.74,
+    "quietSeconds": 1.6600000000000001
+  },
+  {
+    "id": "nm_market_arrival",
+    "speaker": "ear",
+    "text": "District Five. Slater can read that stamp. Follow his arcade tune when you're ready.",
+    "recognized": "District 5! Slater can read that stamp. Follow his arcade tune when you're ready.",
+    "normalizedWER": 0.07142857142857142,
+    "wpm": 162.4,
+    "severity": 0.86,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.171708333333333,
+    "peak": 0.777801513671875,
+    "rms": 0.10499684512615204,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nm_memorial_left",
+    "speaker": "archivist",
+    "text": "They rang Shaun's bell again this morning. Nobody knows if he'll come back. We ring it until somebody does.",
+    "recognized": "They rang Sean's bell again this morning. Nobody knows if he'll come back. We ring it until somebody does.",
+    "normalizedWER": 0.0,
+    "wpm": 135.0,
+    "severity": 0.85,
+    "urgent": false,
+    "quiet": true,
+    "duration": 8.443375,
+    "peak": 0.819976806640625,
+    "rms": 0.07853958010673523,
+    "gaps": [
+      [
+        2.34,
+        0.82
+      ],
+      [
+        4.9,
+        1.02
+      ]
+    ],
+    "maxGap": 1.02,
+    "quietSeconds": 1.8399999999999999
+  },
+  {
+    "id": "nm_church_chapel_ack",
+    "speaker": "pro",
+    "text": "Thank you. I won't waste it.",
+    "recognized": "Thank you. I won't waste it.",
+    "normalizedWER": 0.0,
+    "wpm": 135.0,
+    "severity": 0.85,
+    "urgent": false,
+    "quiet": true,
+    "duration": 2.665875,
+    "peak": 0.6251220703125,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        0.56,
+        1.02
+      ]
+    ],
+    "maxGap": 1.02,
+    "quietSeconds": 1.02
+  },
+  {
+    "id": "nu_v_enter",
+    "speaker": "pro",
+    "text": "It sounds enormous. Everything's a long way away.",
+    "recognized": "It sounds enormous. Everything's a long way away.",
+    "normalizedWER": 0.0,
+    "wpm": 122.3,
+    "severity": 0.85,
+    "urgent": false,
+    "quiet": false,
+    "duration": 3.9245,
+    "peak": 0.462982177734375,
+    "rms": 0.10499680787324905,
+    "gaps": [
+      [
+        1.34,
+        0.72
+      ]
+    ],
+    "maxGap": 0.72,
+    "quietSeconds": 0.72
+  },
+  {
+    "id": "nc_p_rescue",
+    "speaker": "ear",
+    "text": "That worker you saved sent a maintenance schedule. First steam release lasts longer. You've got time.",
+    "recognized": "That worker you save sent a maintenance schedule. First steam release lasts longer. You've got time.",
+    "normalizedWER": 0.0625,
+    "wpm": 160.2,
+    "severity": 0.85,
+    "urgent": true,
+    "quiet": false,
+    "duration": 5.993625,
+    "peak": 0.6800537109375,
+    "rms": 0.10499681532382965,
+    "gaps": [
+      [
+        2.38,
+        0.56
+      ],
+      [
+        4.48,
+        0.62
+      ]
+    ],
+    "maxGap": 0.62,
+    "quietSeconds": 1.1800000000000002
+  },
+  {
+    "id": "nc_p_shared",
+    "speaker": "ear",
+    "text": "You kept both water branches supplied. The street cisterns are still running. Down here the current is low, but your footsteps are easier to hear.",
+    "recognized": "You kept both water branches supplied. The street cisterns are still running. Down here, the current is low, but your footsteps are easier to hear.",
+    "normalizedWER": 0.0,
+    "wpm": 152.6,
+    "severity": 0.85,
+    "urgent": false,
+    "quiet": false,
+    "duration": 9.826541666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.09088470041751862,
+    "gaps": [
+      [
+        4.6,
+        0.72
+      ]
+    ],
+    "maxGap": 0.72,
+    "quietSeconds": 0.72
+  },
+  {
+    "id": "n3f_cap_guard",
+    "speaker": "ear",
+    "text": "He's testing your guard. Block the rush, strike when he rattles.",
+    "recognized": "He's testing your guard. Block the rush. Strike when he rattles.",
+    "normalizedWER": 0.0,
+    "wpm": 140.1,
+    "severity": 0.85,
+    "urgent": true,
+    "quiet": false,
+    "duration": 4.7095,
+    "peak": 0.819976806640625,
+    "rms": 0.09542163461446762,
+    "gaps": [
+      [
+        1.2,
+        0.72
+      ],
+      [
+        2.7,
+        0.52
+      ]
+    ],
+    "maxGap": 0.72,
+    "quietSeconds": 1.24
+  },
+  {
+    "id": "n3m_church_latch_key",
+    "speaker": "ear",
+    "text": "Your key fits. Lift the latch after one knock while the bell's ringing. You can turn back any time.",
+    "recognized": "Your key fits, lift the latch after one knock while the bell's ringing. You can turn back any time.",
+    "normalizedWER": 0.0,
+    "wpm": 173.8,
+    "severity": 0.85,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.56,
+    "peak": 0.819580078125,
+    "rms": 0.10499676316976547,
+    "gaps": [
+      [
+        0.92,
+        0.72
+      ],
+      [
+        4.28,
+        0.66
+      ]
+    ],
+    "maxGap": 0.72,
+    "quietSeconds": 1.38
+  },
+  {
+    "id": "n5o_cal_sweep",
+    "speaker": "sys",
+    "text": "Listen while you turn a little. The sound stays put.",
+    "recognized": "Listen while you turn a little. The sound stays put.",
+    "normalizedWER": 0.0,
+    "wpm": 137.2,
+    "severity": 0.85,
+    "urgent": false,
+    "quiet": false,
+    "duration": 4.374708333333333,
+    "peak": 0.63226318359375,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        1.76,
+        0.72
+      ]
+    ],
+    "maxGap": 0.72,
+    "quietSeconds": 0.72
+  },
+  {
+    "id": "nm_market_notice2",
+    "speaker": "tan",
+    "text": "Missing workers are to report to the Department of Missing Workers. Attendance is compulsory.",
+    "recognized": "Missing workers are to report to the Department of Missing Workers. Attendance is compulsory.",
+    "normalizedWER": 0.0,
+    "wpm": 128.9,
+    "severity": 0.75,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.51875,
+    "peak": 0.73358154296875,
+    "rms": 0.10499681532382965,
+    "gaps": [
+      [
+        3.68,
+        0.7
+      ]
+    ],
+    "maxGap": 0.7,
+    "quietSeconds": 0.7
+  },
+  {
+    "id": "nm_church_cache_payoff",
+    "speaker": "ear",
+    "text": "One more stone from that stair. Use it only if you're caught between bells.",
+    "recognized": "One more stone from that stair. Use it only if you're caught between bells.",
+    "normalizedWER": 0.0,
+    "wpm": 178.9,
+    "severity": 0.75,
+    "urgent": false,
+    "quiet": false,
+    "duration": 4.694375,
+    "peak": 0.668060302734375,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        1.52,
+        0.7
+      ]
+    ],
+    "maxGap": 0.7,
+    "quietSeconds": 0.7
+  },
+  {
+    "id": "nc_w_intake",
+    "speaker": "archivist",
+    "text": "Examination candidate. Approach the station. Wait for the recorded evidence. Your account will be retained.",
+    "recognized": "examination candidate. Approach the station. Wait for the recorded evidence. Your account will be retained.",
+    "normalizedWER": 0.0,
+    "wpm": 75.6,
+    "severity": 0.75,
+    "urgent": false,
+    "quiet": true,
+    "duration": 11.899291666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.07354570925235748,
+    "gaps": [
+      [
+        1.7,
+        1.0
+      ],
+      [
+        4.04,
+        0.94
+      ],
+      [
+        5.6,
+        0.32
+      ],
+      [
+        7.48,
+        0.94
+      ]
+    ],
+    "maxGap": 1.0,
+    "quietSeconds": 3.1999999999999997
+  },
+  {
+    "id": "nf_lara_stop",
+    "speaker": "lar",
+    "text": "Make yourself room. You've only got to hear the next move.",
+    "recognized": "Make yourself room. You've only got to hear the next move.",
+    "normalizedWER": 0.0,
+    "wpm": 187.1,
+    "severity": 0.75,
+    "urgent": false,
+    "quiet": false,
+    "duration": 3.5269583333333334,
+    "peak": 0.71832275390625,
+    "rms": 0.10499680787324905,
+    "gaps": [
+      [
+        0.96,
+        0.7
+      ]
+    ],
+    "maxGap": 0.7,
+    "quietSeconds": 0.7
+  },
+  {
+    "id": "nf_charlie_leave",
+    "speaker": "cha",
+    "text": "Leave it. They can keep their tape. Not you.",
+    "recognized": "Leave it. They can keep their tape. Not you.",
+    "normalizedWER": 0.0,
+    "wpm": 107.1,
+    "severity": 0.75,
+    "urgent": true,
+    "quiet": false,
+    "duration": 5.04,
+    "peak": 0.819976806640625,
+    "rms": 0.0917435735464096,
+    "gaps": [
+      [
+        0.78,
+        0.7
+      ],
+      [
+        3.36,
+        0.7
+      ]
+    ],
+    "maxGap": 0.7,
+    "quietSeconds": 1.4
+  },
+  {
+    "id": "nm_mid_seller_return",
+    "speaker": "sys",
+    "text": "You've found the change. Follow the clinking coins back to the seller's stall.",
+    "recognized": "You've found the change. Follow the clinking coins back to the seller's stall.",
+    "normalizedWER": 0.0,
+    "wpm": 168.1,
+    "severity": 0.75,
+    "urgent": true,
+    "quiet": false,
+    "duration": 4.64,
+    "peak": 0.59783935546875,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        1.34,
+        0.7
+      ]
+    ],
+    "maxGap": 0.7,
+    "quietSeconds": 0.7
+  },
+  {
+    "id": "na_l08",
+    "speaker": "ear",
+    "text": "One pass. Keep it for the short route, or give it to her and take the service arch.",
+    "recognized": "One pass, keep it for the short route or give it to her and take the service arch.",
+    "normalizedWER": 0.0,
+    "wpm": 245.5,
+    "severity": 0.72,
+    "urgent": false,
+    "quiet": false,
+    "duration": 4.4,
+    "peak": 0.779022216796875,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        0.64,
+        0.42
+      ]
+    ],
+    "maxGap": 0.42,
+    "quietSeconds": 0.42
+  },
+  {
+    "id": "nm_post_transmission",
+    "speaker": "w1",
+    "text": "Control to Lantern House. Transfer complete. Keep the service stair clear until sixth bell. Repeat, service stair clear.",
+    "recognized": "Control to Lantern House. Transfer complete. Keep the service stair clear until 6th Bell. Repeat. Service stair clear.",
+    "normalizedWER": 0.05555555555555555,
+    "wpm": 109.0,
+    "severity": 0.67,
+    "urgent": false,
+    "quiet": false,
+    "duration": 9.906625,
+    "peak": 0.752471923828125,
+    "rms": 0.10499677062034607,
+    "gaps": [
+      [
+        1.64,
+        0.64
+      ],
+      [
+        3.36,
+        0.64
+      ],
+      [
+        6.56,
+        0.62
+      ],
+      [
+        7.74,
+        0.52
+      ]
+    ],
+    "maxGap": 0.64,
+    "quietSeconds": 2.42
+  },
+  {
+    "id": "n3a_f_marks",
+    "speaker": "ear",
+    "text": "Two close cuts, one apart. Old inspection call. Two knocks, then one after a gap.",
+    "recognized": "Two close cuts, one apart. Hold inspection call. Two knocks, then one after a gap.",
+    "normalizedWER": 0.06666666666666667,
+    "wpm": 142.4,
+    "severity": 0.67,
+    "urgent": false,
+    "quiet": true,
+    "duration": 6.32,
+    "peak": 0.648040771484375,
+    "rms": 0.10499674826860428,
+    "gaps": [
+      [
+        1.36,
+        0.62
+      ],
+      [
+        3.16,
+        0.76
+      ]
+    ],
+    "maxGap": 0.76,
+    "quietSeconds": 1.38
+  },
+  {
+    "id": "nc_p_trace",
+    "speaker": "ear",
+    "text": "They've seen the ward record disappear. This patrol is already searching. Don't give them a second sound to follow.",
+    "recognized": "They've seen the word record disappear. This patrol is already searching. Don't give them a second sound to follow.",
+    "normalizedWER": 0.05263157894736842,
+    "wpm": 153.2,
+    "severity": 0.66,
+    "urgent": true,
+    "quiet": false,
+    "duration": 7.44,
+    "peak": 0.77362060546875,
+    "rms": 0.10499680787324905,
+    "gaps": [
+      [
+        1.96,
+        0.54
+      ],
+      [
+        4.68,
+        0.66
+      ]
+    ],
+    "maxGap": 0.66,
+    "quietSeconds": 1.2000000000000002
+  },
+  {
+    "id": "na_f01",
+    "speaker": "ear",
+    "text": "Lower gate. Our papers came through here. Find Force Nine's freight docket.",
+    "recognized": "Lower gate. Our papers came through here. Find Force 9's freight docket.",
+    "normalizedWER": 0.0,
+    "wpm": 140.7,
+    "severity": 0.65,
+    "urgent": true,
+    "quiet": false,
+    "duration": 5.11675,
+    "peak": 0.59197998046875,
+    "rms": 0.10499677062034607,
+    "gaps": [
+      [
+        0.78,
+        0.5
+      ],
+      [
+        2.68,
+        0.68
+      ]
+    ],
+    "maxGap": 0.68,
+    "quietSeconds": 1.1800000000000002
+  },
+  {
+    "id": "nb_c03",
+    "speaker": "pro",
+    "text": "Someone taught the children that. It's the same thing you've been teaching me.",
+    "recognized": "Someone taught the children that. It's the same thing you've been teaching me.",
+    "normalizedWER": 0.0,
+    "wpm": 160.0,
+    "severity": 0.65,
+    "urgent": false,
+    "quiet": true,
+    "duration": 4.874083333333333,
+    "peak": 0.819976806640625,
+    "rms": 0.10252993553876877,
+    "gaps": [
+      [
+        1.44,
+        0.98
+      ]
+    ],
+    "maxGap": 0.98,
+    "quietSeconds": 0.98
+  },
+  {
+    "id": "nb_cx2",
+    "speaker": "pro",
+    "text": "From outside. They made them learn to find a door, and then they took away the way out.",
+    "recognized": "From outside, they made them learn to find a door, and then they took away the way out.",
+    "normalizedWER": 0.0,
+    "wpm": 175.2,
+    "severity": 0.65,
+    "urgent": false,
+    "quiet": true,
+    "duration": 6.165041666666666,
+    "peak": 0.72808837890625,
+    "rms": 0.10499681532382965,
+    "gaps": [
+      [
+        0.86,
+        0.98
+      ],
+      [
+        3.68,
+        0.66
+      ]
+    ],
+    "maxGap": 0.98,
+    "quietSeconds": 1.6400000000000001
+  },
+  {
+    "id": "nc_p_entry",
+    "speaker": "ear",
+    "text": "Wide gallery, narrow exit. Follow the far hatch. Move when steam hisses. Crouch when it's quiet.",
+    "recognized": "Wide gallery, narrow exit. Follow the far hatch. Move when steam hisses, crouch when it's quiet.",
+    "normalizedWER": 0.0,
+    "wpm": 107.1,
+    "severity": 0.65,
+    "urgent": true,
+    "quiet": true,
+    "duration": 8.964541666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.10111553221940994,
+    "gaps": [
+      [
+        2.24,
+        0.58
+      ],
+      [
+        4.12,
+        0.68
+      ]
+    ],
+    "maxGap": 0.68,
+    "quietSeconds": 1.26
+  },
+  {
+    "id": "nc_p_pass",
+    "speaker": "ear",
+    "text": "The woman from the listening post got out with that pass. She warned us which service throat the patrol uses. I'll keep the call open.",
+    "recognized": "The woman from the listening post got out with that pass. She warned us which service throat the patrol uses. I'll keep the call open.",
+    "normalizedWER": 0.0,
+    "wpm": 161.9,
+    "severity": 0.65,
+    "urgent": false,
+    "quiet": true,
+    "duration": 9.266708333333334,
+    "peak": 0.718994140625,
+    "rms": 0.10499676316976547,
+    "gaps": [
+      [
+        3.02,
+        0.62
+      ],
+      [
+        6.7,
+        0.98
+      ]
+    ],
+    "maxGap": 0.98,
+    "quietSeconds": 1.6
+  },
+  {
+    "id": "na_f05",
+    "speaker": "ear",
+    "text": "They'd have to take the whole pipe to get rid of those.",
+    "recognized": "They'd have to take the whole pipe to get rid of those.",
+    "normalizedWER": 0.0,
+    "wpm": 243.2,
+    "severity": 0.64,
+    "urgent": false,
+    "quiet": true,
+    "duration": 2.96,
+    "peak": 0.497467041015625,
+    "rms": 0.10499676316976547,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "no_survey_empty",
+    "speaker": "ear",
+    "text": "Nothing new in earshot. You can keep exploring.",
+    "recognized": "Nothing new in earshot. You can keep exploring.",
+    "normalizedWER": 0.0,
+    "wpm": 142.9,
+    "severity": 0.55,
+    "urgent": false,
+    "quiet": false,
+    "duration": 3.36,
+    "peak": 0.528076171875,
+    "rms": 0.10499676316976547,
+    "gaps": [
+      [
+        1.44,
+        0.66
+      ]
+    ],
+    "maxGap": 0.66,
+    "quietSeconds": 0.66
+  },
+  {
+    "id": "na_r03",
+    "speaker": "pro",
+    "text": "All those passengers. They don't call their names, do they? Just numbers.",
+    "recognized": "All those passengers, they don't call their names, do they? Just numbers.",
+    "normalizedWER": 0.0,
+    "wpm": 122.7,
+    "severity": 0.55,
+    "urgent": false,
+    "quiet": true,
+    "duration": 5.8665416666666665,
+    "peak": 0.624176025390625,
+    "rms": 0.10499678552150726,
+    "gaps": [
+      [
+        1.42,
+        0.96
+      ],
+      [
+        4.02,
+        0.96
+      ]
+    ],
+    "maxGap": 0.96,
+    "quietSeconds": 1.92
+  },
+  {
+    "id": "nb_r02",
+    "speaker": "archivist",
+    "text": "Department of transfer. State your name. If your name cannot be verified, state your assigned number. If neither is available, await verification.",
+    "recognized": "Department of Transfer. State your name. If your name cannot be verified, state your assigned number. If neither is available, await verification.",
+    "normalizedWER": 0.0,
+    "wpm": 109.5,
+    "severity": 0.55,
+    "urgent": false,
+    "quiet": false,
+    "duration": 12.051833333333333,
+    "peak": 0.819976806640625,
+    "rms": 0.07546911388635635,
+    "gaps": [
+      [
+        1.46,
+        0.58
+      ],
+      [
+        3.22,
+        0.56
+      ],
+      [
+        5.62,
+        0.4
+      ],
+      [
+        7.76,
+        0.5
+      ],
+      [
+        9.58,
+        0.66
+      ]
+    ],
+    "maxGap": 0.66,
+    "quietSeconds": 2.7
+  },
+  {
+    "id": "nm_market_door",
+    "speaker": "bnc",
+    "text": "Private arcade. Rules of the house. The Ministry's not invited, and neither are you without a password.",
+    "recognized": "Private arcade, rules of the house. The ministry's not invited, and neither are you without a password.",
+    "normalizedWER": 0.0,
+    "wpm": 144.9,
+    "severity": 0.55,
+    "urgent": false,
+    "quiet": false,
+    "duration": 7.04,
+    "peak": 0.736480712890625,
+    "rms": 0.10499676316976547,
+    "gaps": [
+      [
+        1.26,
+        0.52
+      ],
+      [
+        2.74,
+        0.66
+      ],
+      [
+        4.74,
+        0.36
+      ]
+    ],
+    "maxGap": 0.66,
+    "quietSeconds": 1.54
+  },
+  {
+    "id": "nm_market_password",
+    "speaker": "bnc",
+    "text": "Ears. Right. Mind you don't let your voice carry past the counter.",
+    "recognized": "ears right. Mind you don't let your voice carry past the counter.",
+    "normalizedWER": 0.0,
+    "wpm": 126.8,
+    "severity": 0.55,
+    "urgent": true,
+    "quiet": false,
+    "duration": 5.679541666666666,
+    "peak": 0.819976806640625,
+    "rms": 0.10373575985431671,
+    "gaps": [
+      [
+        0.64,
+        0.6
+      ],
+      [
+        1.7,
+        0.66
+      ]
+    ],
+    "maxGap": 0.66,
+    "quietSeconds": 1.26
+  },
+  {
+    "id": "nc_h_hold",
+    "speaker": "cha",
+    "text": "This catch is loaded. Hold Forward and lean the plate against me. When it stops creaking, I'll take the weight. Don't let it go until you hear me knock.",
+    "recognized": "This catch is loaded. Hold forward and lean the plate against me. When it stops creaking, I'll take the weight. Don't let it go until you hear me knock.",
+    "normalizedWER": 0.0,
+    "wpm": 175.4,
+    "severity": 0.55,
+    "urgent": false,
+    "quiet": true,
+    "duration": 9.92,
+    "peak": 0.819976806640625,
+    "rms": 0.09611985087394714,
+    "gaps": [
+      [
+        3.7,
+        0.68
+      ],
+      [
+        5.44,
+        0.78
+      ],
+      [
+        7.06,
+        0.96
+      ]
+    ],
+    "maxGap": 0.96,
+    "quietSeconds": 2.42
+  },
+  {
+    "id": "n3m_arcade_latch",
+    "speaker": "w2",
+    "text": "Lower landing check. One knock if you've got the key. Two for the chain release. Lift it before the bell dies. Do not lift it in the quiet.",
+    "recognized": "Lower landing check. One knock if you've got the key. Two for the chain release. Lift it before the bell dies. Do not lift it in the quiet.",
+    "normalizedWER": 0.0,
+    "wpm": 149.7,
+    "severity": 0.55,
+    "urgent": true,
+    "quiet": false,
+    "duration": 11.219291666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.08339779078960419,
+    "gaps": [
+      [
+        1.32,
+        0.5
+      ],
+      [
+        3.46,
+        0.58
+      ],
+      [
+        5.66,
+        0.58
+      ],
+      [
+        8.18,
+        0.66
+      ]
+    ],
+    "maxGap": 0.66,
+    "quietSeconds": 2.32
+  },
+  {
+    "id": "n3f_train_choice",
+    "speaker": "lar",
+    "text": "Want to try the bits you missed? Left to practise them again. Right to move on.",
+    "recognized": "Want to try the bits you missed? Left to practice them again. Right to move on.",
+    "normalizedWER": 0.0625,
+    "wpm": 200.5,
+    "severity": 0.5,
+    "urgent": false,
+    "quiet": false,
+    "duration": 4.787041666666667,
+    "peak": 0.710540771484375,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        1.48,
+        0.5
+      ],
+      [
+        3.26,
+        0.46
+      ]
+    ],
+    "maxGap": 0.5,
+    "quietSeconds": 0.96
+  },
+  {
+    "id": "na_f10",
+    "speaker": "ear",
+    "text": "Your call. Divert to lift it, or vent to clear our escape.",
+    "recognized": "Your call, divert to lift it or vent to clear our escape.",
+    "normalizedWER": 0.0,
+    "wpm": 168.5,
+    "severity": 0.45,
+    "urgent": false,
+    "quiet": false,
+    "duration": 4.27225,
+    "peak": 0.750579833984375,
+    "rms": 0.10499674826860428,
+    "gaps": [
+      [
+        0.56,
+        0.64
+      ]
+    ],
+    "maxGap": 0.64,
+    "quietSeconds": 0.64
+  },
+  {
+    "id": "nm_arcade_mid",
+    "speaker": "sla",
+    "text": "Uniforms took boxes from the station. Keep the ball coming.",
+    "recognized": "Uniforms took boxes from the station. Keep the ball coming.",
+    "normalizedWER": 0.0,
+    "wpm": 134.2,
+    "severity": 0.45,
+    "urgent": true,
+    "quiet": false,
+    "duration": 4.470125,
+    "peak": 0.774749755859375,
+    "rms": 0.10499681532382965,
+    "gaps": [
+      [
+        2.5,
+        0.64
+      ]
+    ],
+    "maxGap": 0.64,
+    "quietSeconds": 0.64
+  },
+  {
+    "id": "nc_b_risk",
+    "speaker": "ear",
+    "text": "I'll use my own radio for the brake. Force Nine could find me. Double knock. Cross when the wind drops.",
+    "recognized": "I'll use my own radio for the break. Force 9 could find me. Double knock. Cross when the wind drops.",
+    "normalizedWER": 0.05,
+    "wpm": 151.5,
+    "severity": 0.45,
+    "urgent": true,
+    "quiet": false,
+    "duration": 7.9195416666666665,
+    "peak": 0.819976806640625,
+    "rms": 0.09316756576299667,
+    "gaps": [
+      [
+        2.1,
+        0.64
+      ],
+      [
+        4.18,
+        0.54
+      ],
+      [
+        5.24,
+        0.62
+      ]
+    ],
+    "maxGap": 0.64,
+    "quietSeconds": 1.8
+  },
+  {
+    "id": "nc_r_warning",
+    "speaker": "ear",
+    "text": "That's the motor under the awning on your right. The loading crane blocks the other fork. Follow the motor, not the machine beside it.",
+    "recognized": "That's the motor under the awning on your right. The loading crane blocks the other fork. Follow the motor, not the machine beside it.",
+    "normalizedWER": 0.0,
+    "wpm": 185.8,
+    "severity": 0.45,
+    "urgent": false,
+    "quiet": false,
+    "duration": 7.7484166666666665,
+    "peak": 0.6021728515625,
+    "rms": 0.10499680787324905,
+    "gaps": [
+      [
+        2.02,
+        0.64
+      ],
+      [
+        4.62,
+        0.64
+      ]
+    ],
+    "maxGap": 0.64,
+    "quietSeconds": 1.28
+  },
+  {
+    "id": "nf_lara_shake",
+    "speaker": "lar",
+    "text": "Give me your hand. You're shaking.",
+    "recognized": "Give me your hand. You're shaking.",
+    "normalizedWER": 0.0,
+    "wpm": 145.2,
+    "severity": 0.45,
+    "urgent": false,
+    "quiet": false,
+    "duration": 2.48,
+    "peak": 0.600311279296875,
+    "rms": 0.1049966812133789,
+    "gaps": [
+      [
+        0.98,
+        0.64
+      ]
+    ],
+    "maxGap": 0.64,
+    "quietSeconds": 0.64
+  },
+  {
+    "id": "na_f07",
+    "speaker": "ear",
+    "text": "Two pipes now. Either first. Hold until the bell, then release.",
+    "recognized": "Two pipes now, either first. Hold until the bell, then release.",
+    "normalizedWER": 0.0,
+    "wpm": 134.7,
+    "severity": 0.35,
+    "urgent": true,
+    "quiet": false,
+    "duration": 4.900458333333333,
+    "peak": 0.819976806640625,
+    "rms": 0.08398619294166565,
+    "gaps": [
+      [
+        0.8,
+        0.52
+      ],
+      [
+        1.94,
+        0.6
+      ],
+      [
+        3.4,
+        0.62
+      ]
+    ],
+    "maxGap": 0.62,
+    "quietSeconds": 1.74
+  },
+  {
+    "id": "na_r01",
+    "speaker": "ear",
+    "text": "Hold forward to cross. Left and right change lanes. Stop for the horn.",
+    "recognized": "Hold forward to cross, left and right change lanes. Stop for the horn.",
+    "normalizedWER": 0.0,
+    "wpm": 122.8,
+    "severity": 0.35,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.352375,
+    "peak": 0.73699951171875,
+    "rms": 0.10499678552150726,
+    "gaps": [
+      [
+        3.88,
+        0.62
+      ]
+    ],
+    "maxGap": 0.62,
+    "quietSeconds": 0.62
+  },
+  {
+    "id": "nb_c07",
+    "speaker": "pro",
+    "text": "Finn? Just keep talking, will you. I don't want to lose where you are.",
+    "recognized": "Finn? Just keep talking, will you? I don't want to lose where you are.",
+    "normalizedWER": 0.0,
+    "wpm": 194.4,
+    "severity": 0.35,
+    "urgent": false,
+    "quiet": true,
+    "duration": 4.32,
+    "peak": 0.819976806640625,
+    "rms": 0.10172947496175766,
+    "gaps": [
+      [
+        0.3,
+        0.64
+      ],
+      [
+        2.0,
+        0.92
+      ]
+    ],
+    "maxGap": 0.92,
+    "quietSeconds": 1.56
+  },
+  {
+    "id": "nu_c_door",
+    "speaker": "pro",
+    "text": "A door! Shut it!",
+    "recognized": "A door. Shut it.",
+    "normalizedWER": 0.0,
+    "wpm": 126.3,
+    "severity": 0.35,
+    "urgent": false,
+    "quiet": false,
+    "duration": 1.90025,
+    "peak": 0.639617919921875,
+    "rms": 0.10499682277441025,
+    "gaps": [
+      [
+        0.56,
+        0.62
+      ]
+    ],
+    "maxGap": 0.62,
+    "quietSeconds": 0.62
+  },
+  {
+    "id": "nc_w_trace",
+    "speaker": "ear",
+    "text": "They've logged the record being taken. Someone will come looking. Stay clear of the open channel. Keep the paper on you.",
+    "recognized": "They've logged the record being taken. Someone will come looking. Stay clear of the open channel. Keep the paper on you.",
+    "normalizedWER": 0.0,
+    "wpm": 171.3,
+    "severity": 0.35,
+    "urgent": true,
+    "quiet": false,
+    "duration": 7.357458333333334,
+    "peak": 0.819976806640625,
+    "rms": 0.09692386537790298,
+    "gaps": [
+      [
+        1.82,
+        0.5
+      ],
+      [
+        3.38,
+        0.54
+      ],
+      [
+        5.46,
+        0.62
+      ]
+    ],
+    "maxGap": 0.62,
+    "quietSeconds": 1.6600000000000001
+  },
+  {
+    "id": "nc_b_route",
+    "speaker": "ear",
+    "text": "The deck is yours to explore. The relay knocks from the middle. Listen or interact when you reach it. That is where we can get a channel out.",
+    "recognized": "The deck is yours to explore. The relay knocks from the middle. Listen or interact when you reach it. That is where we can get a channel out.",
+    "normalizedWER": 0.0,
+    "wpm": 186.4,
+    "severity": 0.35,
+    "urgent": true,
+    "quiet": false,
+    "duration": 9.01475,
+    "peak": 0.819976806640625,
+    "rms": 0.08515018224716187,
+    "gaps": [
+      [
+        1.66,
+        0.58
+      ],
+      [
+        3.78,
+        0.62
+      ],
+      [
+        6.14,
+        0.62
+      ]
+    ],
+    "maxGap": 0.62,
+    "quietSeconds": 1.8199999999999998
+  },
+  {
+    "id": "nf_run_shaun_no",
+    "speaker": "pro",
+    "text": "Shaun didn't get out with us. I couldn't come back empty-handed.",
+    "recognized": "Sean didn't get out with us. I couldn't come back empty-handed.",
+    "normalizedWER": 0.0,
+    "wpm": 154.9,
+    "severity": 0.35,
+    "urgent": false,
+    "quiet": true,
+    "duration": 4.647166666666666,
+    "peak": 0.68975830078125,
+    "rms": 0.10499677062034607,
+    "gaps": [
+      [
+        1.64,
+        0.92
+      ]
+    ],
+    "maxGap": 0.92,
+    "quietSeconds": 0.92
+  },
+  {
+    "id": "n3b_w_open",
+    "speaker": "ear",
+    "text": "The service grate's open. Follow that smaller pump if you want the short way to the intake.",
+    "recognized": "The service crates open. Follow that smaller pump if you want the short way to the intake.",
+    "normalizedWER": 0.058823529411764705,
+    "wpm": 193.2,
+    "severity": 0.35,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.28,
+    "peak": 0.7890625,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        1.42,
+        0.46
+      ]
+    ],
+    "maxGap": 0.46,
+    "quietSeconds": 0.46
+  },
+  {
+    "id": "na_f02",
+    "speaker": "pro",
+    "text": "Then let's find it before they scrub the trail.",
+    "recognized": "Then let's find it before they scrub the trail.",
+    "normalizedWER": 0.0,
+    "wpm": 232.8,
+    "severity": 0.27,
+    "urgent": false,
+    "quiet": false,
+    "duration": 2.32,
+    "peak": 0.674072265625,
+    "rms": 0.10499683767557144,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "na_l07",
+    "speaker": "ear",
+    "text": "That's the guard's call. At the arch, answer with it. Repeat if you need to.",
+    "recognized": "That's the guard's call! At the arch, answer with it. Repeat if you need to.",
+    "normalizedWER": 0.0,
+    "wpm": 160.7,
+    "severity": 0.25,
+    "urgent": true,
+    "quiet": false,
+    "duration": 5.6,
+    "peak": 0.819976806640625,
+    "rms": 0.09113287925720215,
+    "gaps": [
+      [
+        1.28,
+        0.38
+      ],
+      [
+        2.32,
+        0.4
+      ],
+      [
+        3.54,
+        0.6
+      ]
+    ],
+    "maxGap": 0.6,
+    "quietSeconds": 1.38
+  },
+  {
+    "id": "nb_r10",
+    "speaker": "pro",
+    "text": "The transfer address is stamped on every page. Same little pipe mark. I can take a rubbing, but that bell will bring someone.",
+    "recognized": "The transfer address is stamped on every page. Same little pipe mark. I can take a rubbing, but that bell will bring someone.",
+    "normalizedWER": 0.0,
+    "wpm": 165.8,
+    "severity": 0.25,
+    "urgent": false,
+    "quiet": true,
+    "duration": 8.324666666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.08554758876562119,
+    "gaps": [
+      [
+        2.16,
+        0.52
+      ],
+      [
+        3.96,
+        0.9
+      ],
+      [
+        5.86,
+        0.62
+      ]
+    ],
+    "maxGap": 0.9,
+    "quietSeconds": 2.04
+  },
+  {
+    "id": "nb_w05",
+    "speaker": "pro",
+    "text": "I can hear people up there. If we shut their water off, it's quicker for us. If we balance both, we may keep their supply.",
+    "recognized": "I can hear people up there. If we shut their water off, it's quicker for us. If we balance both, we may keep their supply.",
+    "normalizedWER": 0.0,
+    "wpm": 165.4,
+    "severity": 0.25,
+    "urgent": false,
+    "quiet": true,
+    "duration": 9.070125,
+    "peak": 0.819976806640625,
+    "rms": 0.09002171456813812,
+    "gaps": [
+      [
+        1.24,
+        0.76
+      ],
+      [
+        4.62,
+        0.9
+      ],
+      [
+        6.74,
+        0.7
+      ]
+    ],
+    "maxGap": 0.9,
+    "quietSeconds": 2.36
+  },
+  {
+    "id": "nc_w_stamp",
+    "speaker": "archivist",
+    "text": "Correction recorded. The original account remains the authorised version.",
+    "recognized": "Correction recorded. The original account remains the authorized version.",
+    "normalizedWER": 0.0,
+    "wpm": 90.3,
+    "severity": 0.25,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.981791666666667,
+    "peak": 0.5960693359375,
+    "rms": 0.10499677062034607,
+    "gaps": [
+      [
+        1.24,
+        0.6
+      ]
+    ],
+    "maxGap": 0.6,
+    "quietSeconds": 0.6
+  },
+  {
+    "id": "nc_p_recovery",
+    "speaker": "ear",
+    "text": "You're safe in the recess. You can stay here until the feet move away. When you're ready, take the hatch.",
+    "recognized": "You're safe in the recess. You can stay here until the feet move away. When you're ready, take the hatch.",
+    "normalizedWER": 0.0,
+    "wpm": 182.9,
+    "severity": 0.25,
+    "urgent": true,
+    "quiet": false,
+    "duration": 6.56,
+    "peak": 0.81414794921875,
+    "rms": 0.10499676316976547,
+    "gaps": [
+      [
+        1.32,
+        0.48
+      ],
+      [
+        3.9,
+        0.58
+      ],
+      [
+        5.1,
+        0.6
+      ]
+    ],
+    "maxGap": 0.6,
+    "quietSeconds": 1.66
+  },
+  {
+    "id": "nf_lara_listen",
+    "speaker": "lar",
+    "text": "Don't try. Listen to my feet instead.",
+    "recognized": "Don't try. Listen to my feet instead.",
+    "normalizedWER": 0.0,
+    "wpm": 123.4,
+    "severity": 0.25,
+    "urgent": false,
+    "quiet": false,
+    "duration": 3.402458333333333,
+    "peak": 0.705047607421875,
+    "rms": 0.10499674081802368,
+    "gaps": [
+      [
+        0.9,
+        0.6
+      ]
+    ],
+    "maxGap": 0.6,
+    "quietSeconds": 0.6
+  },
+  {
+    "id": "n3a_r_wire",
+    "speaker": "ear",
+    "text": "It's wired to the Lantern listening post. Find those knocks there and we can hear the guards without tuning.",
+    "recognized": "It's wired to the lantern listening post. Find those knocks there, and we can hear the guards without tuning.",
+    "normalizedWER": 0.0,
+    "wpm": 144.4,
+    "severity": 0.25,
+    "urgent": false,
+    "quiet": false,
+    "duration": 7.896541666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.10232021659612656,
+    "gaps": [
+      [
+        2.76,
+        0.3
+      ],
+      [
+        4.68,
+        0.6
+      ]
+    ],
+    "maxGap": 0.6,
+    "quietSeconds": 0.8999999999999999
+  },
+  {
+    "id": "n3m_church_latch_radio",
+    "speaker": "ear",
+    "text": "The radio check. After two knocks, lift the chain while the bell's ringing. Or go back to the main gate.",
+    "recognized": "The radio check. After two knocks, lift the chain while the bell's ringing. I'll go back to the main gate.",
+    "normalizedWER": 0.05,
+    "wpm": 206.5,
+    "severity": 0.25,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.8116666666666665,
+    "peak": 0.722015380859375,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        0.98,
+        0.6
+      ]
+    ],
+    "maxGap": 0.6,
+    "quietSeconds": 0.6
+  },
+  {
+    "id": "no_docs",
+    "speaker": "finn",
+    "text": "Force Nine took the pumping station papers to Dusklight. Slater knows where they went.",
+    "recognized": "Force 9 took the pumping station papers to dustglight. Slater knows where they went.",
+    "normalizedWER": 0.0,
+    "wpm": 170.8,
+    "severity": 0.15,
+    "urgent": true,
+    "quiet": false,
+    "duration": 5.268916666666667,
+    "peak": 0.761138916015625,
+    "rms": 0.10499680787324905,
+    "gaps": [
+      [
+        2.94,
+        0.58
+      ]
+    ],
+    "maxGap": 0.58,
+    "quietSeconds": 0.58
+  },
+  {
+    "id": "n3m_church_latch_success",
+    "speaker": "ear",
+    "text": "We're through. That first patrol is behind us. Stay put until I tell you we're ready.",
+    "recognized": "We're through! That first patrol is behind us. Stay put until I tell you we're ready.",
+    "normalizedWER": 0.0,
+    "wpm": 152.1,
+    "severity": 0.15,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.313375,
+    "peak": 0.815093994140625,
+    "rms": 0.10499678552150726,
+    "gaps": [
+      [
+        3.1,
+        0.58
+      ]
+    ],
+    "maxGap": 0.58,
+    "quietSeconds": 0.58
+  },
+  {
+    "id": "nb_r08",
+    "speaker": "ear",
+    "text": "Two seals. Match each bell pattern to the clerk's status. Repeat if you need to.",
+    "recognized": "Two seals match each bell pattern to the clerk's status. Repeat if you need to.",
+    "normalizedWER": 0.0,
+    "wpm": 170.5,
+    "severity": 0.05,
+    "urgent": true,
+    "quiet": false,
+    "duration": 5.28,
+    "peak": 0.819976806640625,
+    "rms": 0.09100418537855148,
+    "gaps": [
+      [
+        3.4,
+        0.56
+      ]
+    ],
+    "maxGap": 0.56,
+    "quietSeconds": 0.56
+  },
+  {
+    "id": "nf_rec_tape",
+    "speaker": "pro",
+    "text": "The tape. It said you kept asking for me.",
+    "recognized": "the tape. It said you kept asking for me.",
+    "normalizedWER": 0.0,
+    "wpm": 162.5,
+    "severity": 0.05,
+    "urgent": false,
+    "quiet": true,
+    "duration": 3.3240833333333333,
+    "peak": 0.819976806640625,
+    "rms": 0.07995325326919556,
+    "gaps": [
+      [
+        0.38,
+        0.86
+      ]
+    ],
+    "maxGap": 0.86,
+    "quietSeconds": 0.86
+  },
+  {
+    "id": "nl_tower_route",
+    "speaker": "ear",
+    "text": "The deck is yours. The relay knocks from the middle. Explore if you like. Interact beside the relay when you're ready to open a channel.",
+    "recognized": "The deck is yours! The relay knocks from the middle. Explore if you like. Interact beside the relay when you're ready to open a channel.",
+    "normalizedWER": 0.0,
+    "wpm": 176.5,
+    "severity": 0.05,
+    "urgent": false,
+    "quiet": true,
+    "duration": 8.497625,
+    "peak": 0.819976806640625,
+    "rms": 0.10428008437156677,
+    "gaps": [
+      [
+        0.84,
+        0.86
+      ],
+      [
+        3.08,
+        0.54
+      ],
+      [
+        4.66,
+        0.68
+      ]
+    ],
+    "maxGap": 0.86,
+    "quietSeconds": 2.08
+  },
+  {
+    "id": "nu_v_route",
+    "speaker": "ear",
+    "text": "Follow the ticking to the safe. I'll wait if you want to look around.",
+    "recognized": "Follow the ticking to the safe. I'll wait if you want to look around.",
+    "normalizedWER": 0.0,
+    "wpm": 226.3,
+    "severity": 0.04,
+    "urgent": true,
+    "quiet": false,
+    "duration": 3.7123333333333335,
+    "peak": 0.751556396484375,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        1.44,
+        0.46
+      ]
+    ],
+    "maxGap": 0.46,
+    "quietSeconds": 0.46
+  },
+  {
+    "id": "no_you",
+    "speaker": "pro",
+    "text": "Where am I?",
+    "recognized": "Where am I?",
+    "normalizedWER": 0.0,
+    "wpm": 225.0,
+    "severity": 0.0,
+    "urgent": true,
+    "quiet": true,
+    "duration": 0.8,
+    "peak": 0.518646240234375,
+    "rms": 0.10499677062034607,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "no_memory",
+    "speaker": "mum",
+    "text": "You remember that noise, don’t you?",
+    "recognized": "You remember that noise, don't you?",
+    "normalizedWER": 0.0,
+    "wpm": 132.4,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 2.72,
+    "peak": 0.379364013671875,
+    "rms": 0.10499683767557144,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "no_saved",
+    "speaker": "pro",
+    "text": "I can still feel his hand.",
+    "recognized": "I can still feel his hand.",
+    "normalizedWER": 0.0,
+    "wpm": 195.7,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 1.84,
+    "peak": 0.5311279296875,
+    "rms": 0.10499674826860428,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "no_left",
+    "speaker": "pro",
+    "text": "I heard him calling. I kept going.",
+    "recognized": "I heard him calling. I kept going.",
+    "normalizedWER": 0.0,
+    "wpm": 153.5,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 2.7365416666666667,
+    "peak": 0.692962646484375,
+    "rms": 0.10499683022499084,
+    "gaps": [
+      [
+        1.04,
+        0.72
+      ]
+    ],
+    "maxGap": 0.72,
+    "quietSeconds": 0.72
+  },
+  {
+    "id": "no_question",
+    "speaker": "pro",
+    "text": "Then we find Slater. Before they make those papers disappear.",
+    "recognized": "then we find Slater before they make those papers disappear.",
+    "normalizedWER": 0.0,
+    "wpm": 170.5,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 3.52,
+    "peak": 0.759246826171875,
+    "rms": 0.10499681532382965,
+    "gaps": [
+      [
+        1.12,
+        0.36
+      ]
+    ],
+    "maxGap": 0.36,
+    "quietSeconds": 0.36
+  },
+  {
+    "id": "no_good",
+    "speaker": "finn",
+    "text": "That’s it. We’re still attached to the bike.",
+    "recognized": "That's it, we're still attached to the bike.",
+    "normalizedWER": 0.0,
+    "wpm": 222.2,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 2.16,
+    "peak": 0.819976806640625,
+    "rms": 0.09083149582147598,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "no_saved_cb",
+    "speaker": "finn",
+    "text": "Shaun remembered a name. Said Slater would understand. Good thing you went back for him.",
+    "recognized": "Sean remembered a name, said Slater would understand. Good thing you went back for him.",
+    "normalizedWER": 0.0,
+    "wpm": 167.8,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 5.36275,
+    "peak": 0.769073486328125,
+    "rms": 0.10499677062034607,
+    "gaps": [
+      [
+        3.08,
+        0.82
+      ]
+    ],
+    "maxGap": 0.82,
+    "quietSeconds": 0.82
+  },
+  {
+    "id": "no_saved_pro",
+    "speaker": "pro",
+    "text": "Let’s make that count.",
+    "recognized": "Let's make that count.",
+    "normalizedWER": 0.0,
+    "wpm": 172.3,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 1.3925416666666666,
+    "peak": 0.57293701171875,
+    "rms": 0.10499667376279831,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "no_quiet",
+    "speaker": "finn",
+    "text": "That is not good news.",
+    "recognized": "That is not good news.",
+    "normalizedWER": 0.0,
+    "wpm": 133.9,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 2.24,
+    "peak": 0.519622802734375,
+    "rms": 0.10499680042266846,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "no_parting",
+    "speaker": "pro",
+    "text": "Don’t get caught.",
+    "recognized": "Don't get caught.",
+    "normalizedWER": 0.0,
+    "wpm": 204.5,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 0.88,
+    "peak": 0.7030029296875,
+    "rms": 0.10499674826860428,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "no_finn_reply",
+    "speaker": "finn",
+    "text": "Why ruin my perfect record?",
+    "recognized": "Why ruin my perfect record?",
+    "normalizedWER": 0.0,
+    "wpm": 106.7,
+    "severity": 0.0,
+    "urgent": true,
+    "quiet": false,
+    "duration": 2.8129166666666667,
+    "peak": 0.4964599609375,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        0.32,
+        0.5
+      ]
+    ],
+    "maxGap": 0.5,
+    "quietSeconds": 0.5
+  },
+  {
+    "id": "no_survey_hint",
+    "speaker": "ear",
+    "text": "Something else nearby. Follow the two knocks if you want to investigate.",
+    "recognized": "Something else nearby. Follow the two knocks if you want to investigate.",
+    "normalizedWER": 0.0,
+    "wpm": 187.5,
+    "severity": 0.0,
+    "urgent": true,
+    "quiet": true,
+    "duration": 3.84,
+    "peak": 0.56060791015625,
+    "rms": 0.10499674826860428,
+    "gaps": [
+      [
+        1.16,
+        0.52
+      ]
+    ],
+    "maxGap": 0.52,
+    "quietSeconds": 0.52
+  },
+  {
+    "id": "na_f06",
+    "speaker": "ear",
+    "text": "Find the angry pipe. Hold its valve until the pitch falls and you hear the bell. Then let go.",
+    "recognized": "Find the angry pipe, hold its valve until the pitch falls and you hear the bell. Then, let go.",
+    "normalizedWER": 0.0,
+    "wpm": 167.7,
+    "severity": 0.0,
+    "urgent": true,
+    "quiet": false,
+    "duration": 6.798375,
+    "peak": 0.819976806640625,
+    "rms": 0.0952223613858223,
+    "gaps": [
+      [
+        1.16,
+        0.5
+      ],
+      [
+        4.64,
+        0.54
+      ]
+    ],
+    "maxGap": 0.54,
+    "quietSeconds": 1.04
+  },
+  {
+    "id": "na_r04",
+    "speaker": "ear",
+    "text": "A footway. It'll get us round one live track instead of through it. When we reach the junction, we can take it or stick to the public platform.",
+    "recognized": "A footway, it'll get us round one live track instead of through it. When we reach the junction, we can take it or stick to the public platform.",
+    "normalizedWER": 0.0,
+    "wpm": 184.2,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 9.12,
+    "peak": 0.7694091796875,
+    "rms": 0.10499677807092667,
+    "gaps": [
+      [
+        4.1,
+        0.54
+      ],
+      [
+        5.84,
+        0.36
+      ]
+    ],
+    "maxGap": 0.54,
+    "quietSeconds": 0.9
+  },
+  {
+    "id": "na_r05",
+    "speaker": "ear",
+    "text": "Here's that footway. Narrow and shorter, or the public platform. Which way?",
+    "recognized": "Here's that footway, narrow and shorter, or the public platform, which way?",
+    "normalizedWER": 0.0,
+    "wpm": 147.7,
+    "severity": 0.0,
+    "urgent": true,
+    "quiet": false,
+    "duration": 4.87525,
+    "peak": 0.74139404296875,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        3.94,
+        0.32
+      ]
+    ],
+    "maxGap": 0.32,
+    "quietSeconds": 0.32
+  },
+  {
+    "id": "na_r07",
+    "speaker": "ear",
+    "text": "Carry it and make one extra crossing, or let him try the back steps.",
+    "recognized": "carry it and make one extra crossing. Or let him try the back steps.",
+    "normalizedWER": 0.0,
+    "wpm": 163.4,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 5.141333333333334,
+    "peak": 0.819976806640625,
+    "rms": 0.08749034255743027,
+    "gaps": [
+      [
+        0.7,
+        0.3
+      ],
+      [
+        3.12,
+        0.3
+      ]
+    ],
+    "maxGap": 0.3,
+    "quietSeconds": 0.6
+  },
+  {
+    "id": "na_l02",
+    "speaker": "ear",
+    "text": "Tune until the crackle fades. Hold Listen to lock the channel.",
+    "recognized": "Tune until the crackle fades. Hold listen to lock the channel.",
+    "normalizedWER": 0.0,
+    "wpm": 150.5,
+    "severity": 0.0,
+    "urgent": true,
+    "quiet": false,
+    "duration": 4.385791666666667,
+    "peak": 0.7606201171875,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        1.94,
+        0.42
+      ]
+    ],
+    "maxGap": 0.42,
+    "quietSeconds": 0.42
+  },
+  {
+    "id": "na_l05",
+    "speaker": "ear",
+    "text": "Answer that call. Left is low, middle is middle, right is high. Repeat to hear it again.",
+    "recognized": "Answer that call. Left is low, middle is middle. Right is high. Repeat to hear it again.",
+    "normalizedWER": 0.0,
+    "wpm": 118.5,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 8.604916666666666,
+    "peak": 0.819976806640625,
+    "rms": 0.06600359082221985,
+    "gaps": [
+      [
+        1.04,
+        0.8
+      ],
+      [
+        2.9,
+        0.48
+      ],
+      [
+        4.58,
+        0.4
+      ],
+      [
+        5.44,
+        0.3
+      ],
+      [
+        6.28,
+        0.82
+      ]
+    ],
+    "maxGap": 0.82,
+    "quietSeconds": 2.8
+  },
+  {
+    "id": "na_f15",
+    "speaker": "ear",
+    "text": "Cabinet's here. Interact to examine the freight docket.",
+    "recognized": "Cabinets here. Interact to examine the freight docket.",
+    "normalizedWER": 0.0,
+    "wpm": 139.8,
+    "severity": 0.0,
+    "urgent": true,
+    "quiet": true,
+    "duration": 3.433375,
+    "peak": 0.69476318359375,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        0.94,
+        0.48
+      ]
+    ],
+    "maxGap": 0.48,
+    "quietSeconds": 0.48
+  },
+  {
+    "id": "na_l12",
+    "speaker": "ear",
+    "text": "That token from platform four has a frequency scratched on it. Turn left. The first channel is theirs.",
+    "recognized": "That token from Platform 4 has a frequency scratched on it, turn left. The first channel is theirs.",
+    "normalizedWER": 0.0,
+    "wpm": 170.0,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 6.352416666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.07765478640794754,
+    "gaps": [
+      [
+        3.8,
+        0.56
+      ],
+      [
+        5.18,
+        0.34
+      ]
+    ],
+    "maxGap": 0.56,
+    "quietSeconds": 0.9000000000000001
+  },
+  {
+    "id": "nb_r03",
+    "speaker": "ear",
+    "text": "Three desks. Each clerk has a different bell code. Follow the ticking one first. You might learn where the papers went.",
+    "recognized": "Three deaths. Each clerk has a different bell code. Follow the ticking one first. You might learn where the papers went.",
+    "normalizedWER": 0.047619047619047616,
+    "wpm": 183.1,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 6.88,
+    "peak": 0.783294677734375,
+    "rms": 0.10499682277441025,
+    "gaps": [
+      [
+        0.9,
+        0.3
+      ],
+      [
+        5.02,
+        0.3
+      ]
+    ],
+    "maxGap": 0.3,
+    "quietSeconds": 0.6
+  },
+  {
+    "id": "nb_r09",
+    "speaker": "tan",
+    "text": "Original register opened. Copying of personal names is forbidden. Return drawer to closed position.",
+    "recognized": "Original register opened. Copying of personal names is forbidden. Return drawer to closed position.",
+    "normalizedWER": 0.0,
+    "wpm": 118.3,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 7.101875,
+    "peak": 0.74517822265625,
+    "rms": 0.10499681532382965,
+    "gaps": [
+      [
+        1.62,
+        0.44
+      ]
+    ],
+    "maxGap": 0.44,
+    "quietSeconds": 0.44
+  },
+  {
+    "id": "nb_r12",
+    "speaker": "pro",
+    "text": "Leave the original. I can remember the names, at least.",
+    "recognized": "Leave the original. I can remember the names at least.",
+    "normalizedWER": 0.0,
+    "wpm": 162.0,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 3.703666666666667,
+    "peak": 0.656768798828125,
+    "rms": 0.10499677062034607,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nb_w10",
+    "speaker": "pro",
+    "text": "Younger recipients. There's a bell under the water. Somebody was down there.",
+    "recognized": "Younger recipients, there's a bell under the water. Somebody was down there.",
+    "normalizedWER": 0.0,
+    "wpm": 173.6,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 4.14825,
+    "peak": 0.7086181640625,
+    "rms": 0.10499676316976547,
+    "gaps": [
+      [
+        1.02,
+        0.42
+      ],
+      [
+        2.46,
+        0.52
+      ]
+    ],
+    "maxGap": 0.52,
+    "quietSeconds": 0.94
+  },
+  {
+    "id": "nm_market_passer",
+    "speaker": "passer",
+    "text": "They say the Department misplaced the list of missing people.",
+    "recognized": "They say the department misplaced the list of missing people.",
+    "normalizedWER": 0.0,
+    "wpm": 172.6,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 3.476875,
+    "peak": 0.445098876953125,
+    "rms": 0.10499679297208786,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nm_market_passer_reply",
+    "speaker": "passer",
+    "text": "Well, at least the list has joined them.",
+    "recognized": "Well, at least the list has joined them.",
+    "normalizedWER": 0.0,
+    "wpm": 182.4,
+    "severity": 0.0,
+    "urgent": true,
+    "quiet": true,
+    "duration": 2.6320833333333336,
+    "peak": 0.5218505859375,
+    "rms": 0.10499674081802368,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nm_arcade_radio_known",
+    "speaker": "pro",
+    "text": "Same transfer. They said the service stair was clear. So they're using the church to hide it.",
+    "recognized": "Same transfer. They said the service stair was clear, so they're using the church to hide it.",
+    "normalizedWER": 0.0,
+    "wpm": 163.9,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 6.221958333333333,
+    "peak": 0.63836669921875,
+    "rms": 0.10499674826860428,
+    "gaps": [
+      [
+        1.18,
+        0.62
+      ],
+      [
+        3.74,
+        0.38
+      ]
+    ],
+    "maxGap": 0.62,
+    "quietSeconds": 1.0
+  },
+  {
+    "id": "nm_arcade_radio_unknown",
+    "speaker": "ear",
+    "text": "Did you catch that? The church is receiving crates. And they talk about workers as if they're cargo.",
+    "recognized": "Did you catch that? The church is receiving crates, and they talk about workers as if they're cargo.",
+    "normalizedWER": 0.0,
+    "wpm": 173.1,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 6.24,
+    "peak": 0.729095458984375,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        3.04,
+        0.32
+      ],
+      [
+        5.26,
+        0.32
+      ]
+    ],
+    "maxGap": 0.32,
+    "quietSeconds": 0.64
+  },
+  {
+    "id": "nm_arcade_cover",
+    "speaker": "sla",
+    "text": "We'll play. They hear a racket, I keep my business. You keep the ball coming, I'll tell you what I know.",
+    "recognized": "We'll play. They hear a racket. I keep my business. You keep the ball coming. I'll tell you what I know.",
+    "normalizedWER": 0.0,
+    "wpm": 165.2,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 7.627166666666667,
+    "peak": 0.818939208984375,
+    "rms": 0.10499678552150726,
+    "gaps": [
+      [
+        0.9,
+        0.5
+      ],
+      [
+        2.32,
+        0.46
+      ],
+      [
+        4.1,
+        0.46
+      ],
+      [
+        5.88,
+        0.36
+      ]
+    ],
+    "maxGap": 0.5,
+    "quietSeconds": 1.78
+  },
+  {
+    "id": "nm_arcade_won",
+    "speaker": "sla",
+    "text": "My reputation's gone. Come close. The evidence is in the church vault.",
+    "recognized": "My reputation's gone. Come close. The evidence is in the church vault.",
+    "normalizedWER": 0.0,
+    "wpm": 111.1,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 6.48,
+    "peak": 0.687408447265625,
+    "rms": 0.10499680787324905,
+    "gaps": [
+      [
+        4.22,
+        0.48
+      ]
+    ],
+    "maxGap": 0.48,
+    "quietSeconds": 0.48
+  },
+  {
+    "id": "nu_c_husk_pro",
+    "speaker": "pro",
+    "text": "That's a person, isn't it?",
+    "recognized": "That's a person, isn't it?",
+    "normalizedWER": 0.0,
+    "wpm": 151.1,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 1.986,
+    "peak": 0.819976806640625,
+    "rms": 0.09890544414520264,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nu_c_after_creep",
+    "speaker": "pro",
+    "text": "I thought he'd never stop breathing.",
+    "recognized": "I thought he'd never stop breathing.",
+    "normalizedWER": 0.0,
+    "wpm": 162.4,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 2.2165,
+    "peak": 0.519012451171875,
+    "rms": 0.10499678552150726,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nu_k_radio",
+    "speaker": "ear",
+    "text": "I'm back. Copy the notes: left, middle, right. I'll stay quiet.",
+    "recognized": "I'm back! Copy the notes. Left, middle, right. I'll stay quiet.",
+    "normalizedWER": 0.0,
+    "wpm": 132.1,
+    "severity": 0.0,
+    "urgent": true,
+    "quiet": false,
+    "duration": 4.997583333333333,
+    "peak": 0.819976806640625,
+    "rms": 0.08979190140962601,
+    "gaps": [
+      [
+        0.54,
+        0.48
+      ],
+      [
+        3.74,
+        0.46
+      ]
+    ],
+    "maxGap": 0.48,
+    "quietSeconds": 0.94
+  },
+  {
+    "id": "nu_k_warden_b",
+    "speaker": "w2",
+    "text": "Don't use his name. The examiner told you. Let him finish the tune.",
+    "recognized": "Don't use his name. The examiner told you, let him finish the tune.",
+    "normalizedWER": 0.0,
+    "wpm": 156.7,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 4.976583333333333,
+    "peak": 0.819976806640625,
+    "rms": 0.07188306003808975,
+    "gaps": [
+      [
+        1.58,
+        0.46
+      ],
+      [
+        3.22,
+        0.52
+      ]
+    ],
+    "maxGap": 0.52,
+    "quietSeconds": 0.98
+  },
+  {
+    "id": "nu_v_record_reply",
+    "speaker": "pro",
+    "text": "Someone refused to let them erase it.",
+    "recognized": "Someone refused to let them erase it.",
+    "normalizedWER": 0.0,
+    "wpm": 186.0,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 2.258125,
+    "peak": 0.533416748046875,
+    "rms": 0.10499683767557144,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nc_w_guidance",
+    "speaker": "ear",
+    "text": "That ticking is an examination station. Walk to it and hold Listen. You can leave the route and investigate any of the other records first.",
+    "recognized": "That ticking is an examination station. Walk to it and hold listen. You can leave the route and investigate any of the other records first.",
+    "normalizedWER": 0.0,
+    "wpm": 170.5,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 8.8,
+    "peak": 0.677581787109375,
+    "rms": 0.10499681532382965,
+    "gaps": [
+      [
+        4.66,
+        0.44
+      ],
+      [
+        6.1,
+        0.32
+      ]
+    ],
+    "maxGap": 0.44,
+    "quietSeconds": 0.76
+  },
+  {
+    "id": "nc_w_false_two",
+    "speaker": "ear",
+    "text": "Boots first, then the alarm. He was already moving. They've written it backwards.",
+    "recognized": "Boots first, then the alarm. He was already moving. They've written it backwards.",
+    "normalizedWER": 0.0,
+    "wpm": 116.3,
+    "severity": 0.0,
+    "urgent": true,
+    "quiet": false,
+    "duration": 6.7047083333333335,
+    "peak": 0.770904541015625,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        2.12,
+        0.32
+      ],
+      [
+        4.3,
+        0.5
+      ]
+    ],
+    "maxGap": 0.5,
+    "quietSeconds": 0.8200000000000001
+  },
+  {
+    "id": "nc_w_rubbing",
+    "speaker": "ear",
+    "text": "The names on your rubbing match this list. That copy is outside their system already. We can prove something without handing these people back to Force Nine.",
+    "recognized": "The names on your rubbing match this list. That copy is outside their system already. We can prove something without handing these people back to Force Nine.",
+    "normalizedWER": 0.0,
+    "wpm": 182.4,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 8.88,
+    "peak": 0.659515380859375,
+    "rms": 0.10499678552150726,
+    "gaps": [
+      [
+        1.86,
+        0.7
+      ],
+      [
+        4.72,
+        0.7
+      ]
+    ],
+    "maxGap": 0.7,
+    "quietSeconds": 1.4
+  },
+  {
+    "id": "nc_w_keep",
+    "speaker": "pro",
+    "text": "I'll take the list. But their names stay off the radio.",
+    "recognized": "I'll take the list, but their names stay off the radio.",
+    "normalizedWER": 0.0,
+    "wpm": 178.0,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 3.7077916666666666,
+    "peak": 0.6708984375,
+    "rms": 0.10499681532382965,
+    "gaps": [
+      [
+        0.8,
+        0.8
+      ]
+    ],
+    "maxGap": 0.8,
+    "quietSeconds": 0.8
+  },
+  {
+    "id": "nc_w_destroy",
+    "speaker": "pro",
+    "text": "We lose the original, but they lose the names. We know what we heard.",
+    "recognized": "We lose the original, but they lose the names. We know what we heard.",
+    "normalizedWER": 0.0,
+    "wpm": 198.1,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 4.24,
+    "peak": 0.69903564453125,
+    "rms": 0.10499683022499084,
+    "gaps": [
+      [
+        1.12,
+        0.34
+      ],
+      [
+        2.56,
+        0.46
+      ]
+    ],
+    "maxGap": 0.46,
+    "quietSeconds": 0.8
+  },
+  {
+    "id": "nc_b_delivery",
+    "speaker": "ear",
+    "text": "That medicine made it to the depot. They've sent me the relay return. We can open the brake without setting off the first alarm.",
+    "recognized": "That medicine made it to the depot. They've sent me the relay return. We can open the break without setting off the first alarm.",
+    "normalizedWER": 0.041666666666666664,
+    "wpm": 198.8,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 7.245125,
+    "peak": 0.800506591796875,
+    "rms": 0.10499680042266846,
+    "gaps": [
+      [
+        1.76,
+        0.54
+      ],
+      [
+        3.9,
+        0.46
+      ]
+    ],
+    "maxGap": 0.54,
+    "quietSeconds": 1.0
+  },
+  {
+    "id": "nc_b_ack",
+    "speaker": "pro",
+    "text": "Finn. You didn't have to do that.",
+    "recognized": "Finn, you didn't have to do that.",
+    "normalizedWER": 0.0,
+    "wpm": 129.0,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 3.2565,
+    "peak": 0.620849609375,
+    "rms": 0.10499677807092667,
+    "gaps": [
+      [
+        0.8,
+        0.44
+      ]
+    ],
+    "maxGap": 0.44,
+    "quietSeconds": 0.44
+  },
+  {
+    "id": "nc_h_thanks",
+    "speaker": "pro",
+    "text": "I forgot what it was like to have somebody on the other end of a door.",
+    "recognized": "I forgot what it was like to have somebody on the other end of a door.",
+    "normalizedWER": 0.0,
+    "wpm": 200.0,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 4.8,
+    "peak": 0.713104248046875,
+    "rms": 0.10499685257673264,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nf_lara_cold",
+    "speaker": "pro",
+    "text": "It's cold.",
+    "recognized": "It's cold.",
+    "normalizedWER": 0.0,
+    "wpm": 100.6,
+    "severity": 0.0,
+    "urgent": true,
+    "quiet": false,
+    "duration": 1.1928333333333334,
+    "peak": 0.56939697265625,
+    "rms": 0.10499679297208786,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nf_lara_no",
+    "speaker": "lar",
+    "text": "No, it isn't.",
+    "recognized": "No, it isn't.",
+    "normalizedWER": 0.0,
+    "wpm": 187.5,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 0.96,
+    "peak": 0.46185302734375,
+    "rms": 0.10499674081802368,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nf_lara_stay",
+    "speaker": "pro",
+    "text": "I can't make it stop.",
+    "recognized": "I can't make it stop.",
+    "normalizedWER": 0.0,
+    "wpm": 195.3,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 1.536125,
+    "peak": 0.60784912109375,
+    "rms": 0.10499689728021622,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nf_lara_good",
+    "speaker": "lar",
+    "text": "There. You decided when to move.",
+    "recognized": "There, you decided when to move.",
+    "normalizedWER": 0.0,
+    "wpm": 133.2,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 2.7028333333333334,
+    "peak": 0.52764892578125,
+    "rms": 0.10499678552150726,
+    "gaps": [
+      [
+        0.44,
+        0.62
+      ]
+    ],
+    "maxGap": 0.62,
+    "quietSeconds": 0.62
+  },
+  {
+    "id": "nf_lara_end",
+    "speaker": "lar",
+    "text": "When the fighting's over, listen again. Don't forget that bit.",
+    "recognized": "When the fighting's over, listen again. Don't forget that bit.",
+    "normalizedWER": 0.0,
+    "wpm": 131.6,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 4.56,
+    "peak": 0.738433837890625,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        1.16,
+        0.34
+      ],
+      [
+        2.34,
+        0.56
+      ]
+    ],
+    "maxGap": 0.56,
+    "quietSeconds": 0.9000000000000001
+  },
+  {
+    "id": "nf_cap_tape",
+    "speaker": "mask",
+    "text": "Put the tape back. Nothing leaves this room.",
+    "recognized": "Put the tape back. Nothing leaves this room.",
+    "normalizedWER": 0.0,
+    "wpm": 116.8,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 4.1085,
+    "peak": 0.819976806640625,
+    "rms": 0.08965190500020981,
+    "gaps": [
+      [
+        1.36,
+        0.5
+      ]
+    ],
+    "maxGap": 0.5,
+    "quietSeconds": 0.5
+  },
+  {
+    "id": "nf_cap_cost",
+    "speaker": "mask",
+    "text": "You have no idea what those names cost.",
+    "recognized": "You have no idea what those names cost.",
+    "normalizedWER": 0.0,
+    "wpm": 151.1,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 3.1776666666666666,
+    "peak": 0.76190185546875,
+    "rms": 0.10499680787324905,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nf_cap_training",
+    "speaker": "mask",
+    "text": "Someone taught you to fight.",
+    "recognized": "Someone taught you to fight.",
+    "normalizedWER": 0.0,
+    "wpm": 139.6,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 2.1483333333333334,
+    "peak": 0.6971435546875,
+    "rms": 0.10499681532382965,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nf_cap_finn",
+    "speaker": "ear",
+    "text": "Don't answer him. He's getting angry.",
+    "recognized": "Don't answer him! He's getting angry.",
+    "normalizedWER": 0.0,
+    "wpm": 145.2,
+    "severity": 0.0,
+    "urgent": true,
+    "quiet": true,
+    "duration": 2.48,
+    "peak": 0.819976806640625,
+    "rms": 0.10088185220956802,
+    "gaps": [
+      [
+        0.94,
+        0.54
+      ]
+    ],
+    "maxGap": 0.54,
+    "quietSeconds": 0.54
+  },
+  {
+    "id": "nf_cap_husk",
+    "speaker": "pro",
+    "text": "You came back.",
+    "recognized": "You came back.",
+    "normalizedWER": 0.0,
+    "wpm": 173.1,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 1.04,
+    "peak": 0.473419189453125,
+    "rms": 0.10499688982963562,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nf_cap_go",
+    "speaker": "pro",
+    "text": "Go! Get out of here!",
+    "recognized": "Go! Get out of here!",
+    "normalizedWER": 0.0,
+    "wpm": 200.5,
+    "severity": 0.0,
+    "urgent": true,
+    "quiet": false,
+    "duration": 1.496375,
+    "peak": 0.508575439453125,
+    "rms": 0.10499682277441025,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nf_cap_locked",
+    "speaker": "pro",
+    "text": "I heard him too.",
+    "recognized": "I heard him too.",
+    "normalizedWER": 0.0,
+    "wpm": 187.5,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 1.28,
+    "peak": 0.567535400390625,
+    "rms": 0.10499688982963562,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nf_cap_tune",
+    "speaker": "pro",
+    "text": "You know that tune.",
+    "recognized": "You know that tune.",
+    "normalizedWER": 0.0,
+    "wpm": 190.6,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 1.2595,
+    "peak": 0.682769775390625,
+    "rms": 0.10499677062034607,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nf_cap_wait",
+    "speaker": "mask",
+    "text": "Wait.",
+    "recognized": "Wait.",
+    "normalizedWER": 0.0,
+    "wpm": 103.1,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 0.581875,
+    "peak": 0.798126220703125,
+    "rms": 0.10499683767557144,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nf_rec_ask",
+    "speaker": "cha",
+    "text": "I did.",
+    "recognized": "I did.",
+    "normalizedWER": 0.0,
+    "wpm": 187.5,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 0.64,
+    "peak": 0.443939208984375,
+    "rms": 0.10499678552150726,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nf_rec_who",
+    "speaker": "pro",
+    "text": "Who told you I was dead?",
+    "recognized": "Who told you I was dead?",
+    "normalizedWER": 0.0,
+    "wpm": 240.7,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 1.495625,
+    "peak": 0.562652587890625,
+    "rms": 0.10499678552150726,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nf_finn_motor",
+    "speaker": "ear",
+    "text": "I've found a motor outside the yard. I'll get it running.",
+    "recognized": "I've found a motor outside the yard. I'll get it running.",
+    "normalizedWER": 0.0,
+    "wpm": 158.7,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 4.16,
+    "peak": 0.576324462890625,
+    "rms": 0.10499673336744308,
+    "gaps": [
+      [
+        2.68,
+        0.4
+      ]
+    ],
+    "maxGap": 0.4,
+    "quietSeconds": 0.4
+  },
+  {
+    "id": "nf_charlie_stair",
+    "speaker": "cha",
+    "text": "Not the yard. Under the bells. I know the catches.",
+    "recognized": "Not the yard, under the bells, I know the catches.",
+    "normalizedWER": 0.0,
+    "wpm": 159.6,
+    "severity": 0.0,
+    "urgent": true,
+    "quiet": false,
+    "duration": 3.76,
+    "peak": 0.555419921875,
+    "rms": 0.10499684512615204,
+    "gaps": [
+      [
+        1.3,
+        0.34
+      ]
+    ],
+    "maxGap": 0.34,
+    "quietSeconds": 0.34
+  },
+  {
+    "id": "nf_choose_tape",
+    "speaker": "pro",
+    "text": "And the tape?",
+    "recognized": "and the tape.",
+    "normalizedWER": 0.0,
+    "wpm": 204.5,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 0.88,
+    "peak": 0.483062744140625,
+    "rms": 0.10499679297208786,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nf_hand_trust",
+    "speaker": "pro",
+    "text": "If I let go?",
+    "recognized": "If I let go.",
+    "normalizedWER": 0.0,
+    "wpm": 203.9,
+    "severity": 0.0,
+    "urgent": true,
+    "quiet": true,
+    "duration": 1.176875,
+    "peak": 0.598052978515625,
+    "rms": 0.10499681532382965,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nf_hand_water",
+    "speaker": "pro",
+    "text": "Why is there water down here?",
+    "recognized": "Why is there water down here?",
+    "normalizedWER": 0.0,
+    "wpm": 152.1,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 2.3661666666666665,
+    "peak": 0.5081787109375,
+    "rms": 0.10499677807092667,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nf_hand_just",
+    "speaker": "cha",
+    "text": "It's just water.",
+    "recognized": "It's just water.",
+    "normalizedWER": 0.0,
+    "wpm": 86.5,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 2.08,
+    "peak": 0.819976806640625,
+    "rms": 0.09280955046415329,
+    "gaps": [
+      [
+        0.38,
+        0.36
+      ],
+      [
+        1.06,
+        0.44
+      ]
+    ],
+    "maxGap": 0.44,
+    "quietSeconds": 0.8
+  },
+  {
+    "id": "nf_hand_before",
+    "speaker": "pro",
+    "text": "That's what they said before.",
+    "recognized": "That's what they said before.",
+    "normalizedWER": 0.0,
+    "wpm": 136.2,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 2.202625,
+    "peak": 0.58270263671875,
+    "rms": 0.10499685257673264,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nf_run_reason",
+    "speaker": "pro",
+    "text": "I need to know what they did.",
+    "recognized": "I need to know what they did.",
+    "normalizedWER": 0.0,
+    "wpm": 201.9,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 2.08,
+    "peak": 0.4931640625,
+    "rms": 0.10499677062034607,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nf_run_shaun_yes",
+    "speaker": "ear",
+    "text": "Shaun got out. If this fails, we can still ask him.",
+    "recognized": "Sean got out! If this fails, we can still ask him.",
+    "normalizedWER": 0.0,
+    "wpm": 171.9,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 3.84,
+    "peak": 0.678802490234375,
+    "rms": 0.10499683767557144,
+    "gaps": [
+      [
+        0.9,
+        0.34
+      ],
+      [
+        2.16,
+        0.44
+      ]
+    ],
+    "maxGap": 0.44,
+    "quietSeconds": 0.78
+  },
+  {
+    "id": "nf_run_listen",
+    "speaker": "pro",
+    "text": "Listen.",
+    "recognized": "Listen.",
+    "normalizedWER": 0.0,
+    "wpm": 93.8,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 0.64,
+    "peak": 0.4454345703125,
+    "rms": 0.10499667376279831,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "nf_run_finn",
+    "speaker": "finn",
+    "text": "We'll find another way.",
+    "recognized": "We'll find another way.",
+    "normalizedWER": 0.0,
+    "wpm": 173.7,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 1.381625,
+    "peak": 0.628387451171875,
+    "rms": 0.10499679297208786,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "na_l_pass_offer",
+    "speaker": "archivist",
+    "text": "Here. One blank pass. It's all I've got.",
+    "recognized": "Here. One blank pass. It's all I've got.",
+    "normalizedWER": 0.0,
+    "wpm": 120.2,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 3.993375,
+    "peak": 0.762603759765625,
+    "rms": 0.10499674826860428,
+    "gaps": [
+      [
+        0.46,
+        0.78
+      ],
+      [
+        2.26,
+        0.7
+      ]
+    ],
+    "maxGap": 0.78,
+    "quietSeconds": 1.48
+  },
+  {
+    "id": "na_r_foot_aid",
+    "speaker": "ear",
+    "text": "One track here. Wait for the low knock, then forward.",
+    "recognized": "One track here, wait for the low knock, then forward.",
+    "normalizedWER": 0.0,
+    "wpm": 111.6,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 5.376541666666666,
+    "peak": 0.819976806640625,
+    "rms": 0.08738692104816437,
+    "gaps": [
+      [
+        1.12,
+        0.52
+      ]
+    ],
+    "maxGap": 0.52,
+    "quietSeconds": 0.52
+  },
+  {
+    "id": "nb_dup_bypass",
+    "speaker": "pro",
+    "text": "The copied appeal has an old seal. It opens one catch.",
+    "recognized": "The copied appeal has an old seal. It opens. One catch.",
+    "normalizedWER": 0.0,
+    "wpm": 105.8,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 6.24,
+    "peak": 0.737884521484375,
+    "rms": 0.10499677807092667,
+    "gaps": [
+      [
+        3.02,
+        0.78
+      ],
+      [
+        4.6,
+        0.56
+      ]
+    ],
+    "maxGap": 0.78,
+    "quietSeconds": 1.34
+  },
+  {
+    "id": "n3b_c_open",
+    "speaker": "ear",
+    "text": "A side passage. The lower threshold is dry. We can cut across to the screen from here.",
+    "recognized": "A side passage, the lower threshold is dry. We can cut across to the screen from here.",
+    "normalizedWER": 0.0,
+    "wpm": 168.5,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 6.054333333333333,
+    "peak": 0.728790283203125,
+    "rms": 0.10499679297208786,
+    "gaps": [
+      [
+        1.2,
+        0.52
+      ],
+      [
+        3.42,
+        0.46
+      ]
+    ],
+    "maxGap": 0.52,
+    "quietSeconds": 0.98
+  },
+  {
+    "id": "n3c_ward_unready",
+    "speaker": "pro",
+    "text": "Timing corrections. Not names. I need two verified contradictions before this will take them.",
+    "recognized": "Timing corrections, not names. I need two verified contradictions before this will take them.",
+    "normalizedWER": 0.0,
+    "wpm": 103.7,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 8.101,
+    "peak": 0.819976806640625,
+    "rms": 0.09646470844745636,
+    "gaps": [
+      [
+        2.84,
+        0.38
+      ],
+      [
+        3.46,
+        0.36
+      ]
+    ],
+    "maxGap": 0.38,
+    "quietSeconds": 0.74
+  },
+  {
+    "id": "n3u_c_sluice",
+    "speaker": "pro",
+    "text": "A hand pump. The little service channel is blocked. If I drain it, that grate should lift.",
+    "recognized": "A hand pump. The little service channel is blocked. If I drain it, that grate should lift.",
+    "normalizedWER": 0.0,
+    "wpm": 159.8,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 6.383208333333333,
+    "peak": 0.819976806640625,
+    "rms": 0.10139071941375732,
+    "gaps": [
+      [
+        0.78,
+        0.82
+      ],
+      [
+        3.36,
+        0.82
+      ]
+    ],
+    "maxGap": 0.82,
+    "quietSeconds": 1.64
+  },
+  {
+    "id": "n3u_v_ring",
+    "speaker": "pro",
+    "text": "A service stop ring. Set it here, and the first pin will be close when I fit it to the safe.",
+    "recognized": "a service stop ring. Set it here, and the first pin will be close when I fit it to the safe.",
+    "normalizedWER": 0.0,
+    "wpm": 204.5,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 6.16,
+    "peak": 0.819976806640625,
+    "rms": 0.10075841099023819,
+    "gaps": [
+      [
+        1.32,
+        0.72
+      ]
+    ],
+    "maxGap": 0.72,
+    "quietSeconds": 0.72
+  },
+  {
+    "id": "n3u_v_ring_use",
+    "speaker": "pro",
+    "text": "The stop ring fits. The first pin is close.",
+    "recognized": "The stop ring fits. The first pin is close.",
+    "normalizedWER": 0.0,
+    "wpm": 135.8,
+    "severity": 0.0,
+    "urgent": true,
+    "quiet": false,
+    "duration": 3.9764583333333334,
+    "peak": 0.819976806640625,
+    "rms": 0.09278950840234756,
+    "gaps": [
+      [
+        1.44,
+        0.48
+      ]
+    ],
+    "maxGap": 0.48,
+    "quietSeconds": 0.48
+  },
+  {
+    "id": "n3u_v_names_echo",
+    "speaker": "pro",
+    "text": "Like the names in the crypt. They have tried to rub them out everywhere.",
+    "recognized": "Like the names in the crypt, they have tried to rub them out everywhere.",
+    "normalizedWER": 0.0,
+    "wpm": 154.0,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 5.454,
+    "peak": 0.758148193359375,
+    "rms": 0.10499681532382965,
+    "gaps": [
+      [
+        1.52,
+        0.56
+      ],
+      [
+        4.2,
+        0.38
+      ]
+    ],
+    "maxGap": 0.56,
+    "quietSeconds": 0.9400000000000001
+  },
+  {
+    "id": "n3a_l_main_gate",
+    "speaker": "ear",
+    "text": "Main receiver. Interact to tune it.",
+    "recognized": "Main receiver. Interact to tune it.",
+    "normalizedWER": 0.0,
+    "wpm": 121.6,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 2.96,
+    "peak": 0.79718017578125,
+    "rms": 0.10499676316976547,
+    "gaps": [
+      [
+        0.92,
+        0.58
+      ]
+    ],
+    "maxGap": 0.58,
+    "quietSeconds": 0.58
+  },
+  {
+    "id": "n3a_l_wire_gate",
+    "speaker": "ear",
+    "text": "Wired receiver. Interact to use it.",
+    "recognized": "Wired receiver. Interact to use it.",
+    "normalizedWER": 0.0,
+    "wpm": 118.4,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 3.04,
+    "peak": 0.819976806640625,
+    "rms": 0.09632214158773422,
+    "gaps": [
+      [
+        0.98,
+        0.72
+      ]
+    ],
+    "maxGap": 0.72,
+    "quietSeconds": 0.72
+  },
+  {
+    "id": "n3a_l_wire_use",
+    "speaker": "ear",
+    "text": "We're on the guard channel. Listen.",
+    "recognized": "We're on the Guard channel. Listen.",
+    "normalizedWER": 0.0,
+    "wpm": 173.1,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 2.08,
+    "peak": 0.77191162109375,
+    "rms": 0.10499677062034607,
+    "gaps": [
+      [
+        1.18,
+        0.34
+      ]
+    ],
+    "maxGap": 0.34,
+    "quietSeconds": 0.34
+  },
+  {
+    "id": "n3f_train_ready",
+    "speaker": "pro",
+    "text": "I didn't freeze that time.",
+    "recognized": "I didn't freeze that time.",
+    "normalizedWER": 0.0,
+    "wpm": 146.8,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 2.04325,
+    "peak": 0.690643310546875,
+    "rms": 0.10499678552150726,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "n3f_cap_charge",
+    "speaker": "ear",
+    "text": "Electricity. He's rushing straight at you. Get out of his path, then strike.",
+    "recognized": "Electricity, he's rushing straight at you. Get out of his path, then strike.",
+    "normalizedWER": 0.0,
+    "wpm": 171.1,
+    "severity": 0.0,
+    "urgent": true,
+    "quiet": false,
+    "duration": 4.56,
+    "peak": 0.666778564453125,
+    "rms": 0.10499674826860428,
+    "gaps": [
+      [
+        2.4,
+        0.3
+      ]
+    ],
+    "maxGap": 0.3,
+    "quietSeconds": 0.3
+  },
+  {
+    "id": "n3f_hand_reply",
+    "speaker": "cha",
+    "text": "Neither did you.",
+    "recognized": "Neither did you.",
+    "normalizedWER": 0.0,
+    "wpm": 125.0,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 1.44,
+    "peak": 0.487762451171875,
+    "rms": 0.10499681532382965,
+    "gaps": [
+      [
+        0.46,
+        0.42
+      ]
+    ],
+    "maxGap": 0.42,
+    "quietSeconds": 0.42
+  },
+  {
+    "id": "n3f_run_radio",
+    "speaker": "finn",
+    "text": "Had to cut the transmitter. They were listening.",
+    "recognized": "Had to cut the transmitter, they were listening.",
+    "normalizedWER": 0.0,
+    "wpm": 148.8,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 3.225,
+    "peak": 0.7554931640625,
+    "rms": 0.10499674081802368,
+    "gaps": [
+      [
+        1.44,
+        0.52
+      ]
+    ],
+    "maxGap": 0.52,
+    "quietSeconds": 0.52
+  },
+  {
+    "id": "n3m_church_passage",
+    "speaker": "ear",
+    "text": "The chain below marks a service landing. Stay quiet and we can bypass the first patrol.",
+    "recognized": "The chain below marks a service landing. Stay quiet and we can bypass the first patrol.",
+    "normalizedWER": 0.0,
+    "wpm": 129.6,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 7.4089583333333335,
+    "peak": 0.819976806640625,
+    "rms": 0.1014617308974266,
+    "gaps": [
+      [
+        2.6,
+        0.74
+      ],
+      [
+        4.4,
+        0.46
+      ]
+    ],
+    "maxGap": 0.74,
+    "quietSeconds": 1.2
+  },
+  {
+    "id": "n3m_church_latch_exit",
+    "speaker": "ear",
+    "text": "No point risking it. The main gate's still open to us.",
+    "recognized": "No point risking it, the main gates still open to us.",
+    "normalizedWER": 0.0,
+    "wpm": 152.8,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 4.32,
+    "peak": 0.507720947265625,
+    "rms": 0.10499678552150726,
+    "gaps": [
+      [
+        1.4,
+        0.4
+      ]
+    ],
+    "maxGap": 0.4,
+    "quietSeconds": 0.4
+  },
+  {
+    "id": "n4m_tape_near",
+    "speaker": "ear",
+    "text": "There it is. Interact to pick it up.",
+    "recognized": "There it is. Interact to pick it up.",
+    "normalizedWER": 0.0,
+    "wpm": 206.9,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": true,
+    "duration": 2.32,
+    "peak": 0.67132568359375,
+    "rms": 0.10499677062034607,
+    "gaps": [
+      [
+        0.68,
+        0.46
+      ]
+    ],
+    "maxGap": 0.46,
+    "quietSeconds": 0.46
+  },
+  {
+    "id": "n5o_bearing_ahead",
+    "speaker": "ear",
+    "text": "Knocks ahead.",
+    "recognized": "Knocks ahead!",
+    "normalizedWER": 0.0,
+    "wpm": 125.0,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 0.96,
+    "peak": 0.556671142578125,
+    "rms": 0.10499671846628189,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "n5o_bearing_behind",
+    "speaker": "ear",
+    "text": "Behind you.",
+    "recognized": "Behind you.",
+    "normalizedWER": 0.0,
+    "wpm": 192.6,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 0.6230416666666667,
+    "peak": 0.819976806640625,
+    "rms": 0.10158928483724594,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "n5o_bearing_left",
+    "speaker": "ear",
+    "text": "Knocks to your left.",
+    "recognized": "Knocks to your left.",
+    "normalizedWER": 0.0,
+    "wpm": 180.2,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 1.3316666666666668,
+    "peak": 0.5465087890625,
+    "rms": 0.10499681532382965,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  },
+  {
+    "id": "n5o_bearing_right",
+    "speaker": "ear",
+    "text": "To your right.",
+    "recognized": "to your right.",
+    "normalizedWER": 0.0,
+    "wpm": 199.2,
+    "severity": 0.0,
+    "urgent": false,
+    "quiet": false,
+    "duration": 0.9034583333333334,
+    "peak": 0.64056396484375,
+    "rms": 0.10499680042266846,
+    "gaps": [],
+    "maxGap": 0,
+    "quietSeconds": 0
+  }
+]

@@ -1,0 +1,653 @@
+[
+  {
+    "id": "da_f_gallery",
+    "speaker": "ear",
+    "text": "We're out of sight. The valve rack is hissing ahead. The side passages are yours to explore. If you find something, press Interact.",
+    "direction": "Finn low practical reassurance. Let the space breathe after out of sight; then a brief clear instruction. Natural British conversation, no tutorial cadence.",
+    "source": "director-lines.json"
+  },
+  {
+    "id": "da_f_chart1",
+    "speaker": "pro",
+    "text": "Someone left a pressure chart nailed to the wall. They crossed out the numbers and wrote their names underneath.",
+    "direction": "Close, intimate, quietly surprised. Run first half together; pause on the human detail.",
+    "source": "director-lines.json"
+  },
+  {
+    "id": "da_f_chart2",
+    "speaker": "ear",
+    "text": "There's a bypass marked on it. When we reach the last bank, we'll be able to empty it through a single valve.",
+    "direction": "Pleased but restrained; real discovery, not a reward announcement.",
+    "source": "director-lines.json"
+  },
+  {
+    "id": "da_f_names",
+    "speaker": "pro",
+    "text": "These aren't maintenance markings. They're names. Someone has been scratching the names of the missing into the pipes.",
+    "direction": "Almost to self, searching, then a little shaken. No melodrama.",
+    "source": "director-lines.json"
+  },
+  {
+    "id": "da_f_names2",
+    "speaker": "ear",
+    "text": "Leave them where they are. Somebody might come back looking for one.",
+    "direction": "Very soft, genuinely troubled, short silence before 'Somebody'.",
+    "source": "director-lines.json"
+  },
+  {
+    "id": "da_r_gallery",
+    "speaker": "ear",
+    "text": "Safe island. The courier's rattling tin is ahead. Other voices too. Nobody's forcing us back onto those tracks just yet.",
+    "direction": "Exhale a real release after crossing; relaxed pace, quiet humour, emphasis on other voices.",
+    "source": "director-lines.json"
+  },
+  {
+    "id": "da_r_map1",
+    "speaker": "seller",
+    "text": "You looking for a way across? Old maintenance map under the bench. Nobody pays me to tell you that.",
+    "direction": "Covert, hurried street seller. Quieter second sentence as if sharing a secret.",
+    "source": "director-lines.json"
+  },
+  {
+    "id": "da_r_map2",
+    "speaker": "ear",
+    "text": "There it is. A maintenance footway cuts across the tram routes. That saves us a stretch of exposed track.",
+    "direction": "Finn inspecting the find, first recognition and then real satisfaction, no tutorial rhythm.",
+    "source": "director-lines.json"
+  },
+  {
+    "id": "da_r_whistle1",
+    "speaker": "courier",
+    "text": "Lost property. That's a passenger's whistle. When I was little you could stop a train with it. They don't listen now.",
+    "direction": "An old service worker, fond and then bitter. Natural pauses, not exposition.",
+    "source": "director-lines.json"
+  },
+  {
+    "id": "da_r_whistle2",
+    "speaker": "pro",
+    "text": "Keep it. It doesn't belong in a box.",
+    "direction": "Quiet warmth, spontaneous.",
+    "source": "director-lines.json"
+  },
+  {
+    "id": "da_l_bait",
+    "speaker": "pro",
+    "text": "They're not just talking to each other. They're listening for us.",
+    "direction": "Near-whisper, gradually realising danger; make the second sentence close and urgent.",
+    "source": "director-lines.json"
+  },
+  {
+    "id": "da_l_quiet",
+    "speaker": "ear",
+    "text": "Back away from the receiver a second. Let them go quiet. Then we take the arch.",
+    "direction": "Whispered, reassuring authority; no performance of panic.",
+    "source": "director-lines.json"
+  },
+  {
+    "id": "da_l_daughter",
+    "speaker": "passer",
+    "text": "She used to count the bells. Even when she was tiny. She knew which part of the city we were in just by listening.",
+    "direction": "Private memory, almost a smile. Fall quiet at the end, not weeping.",
+    "source": "director-lines.json"
+  },
+  {
+    "id": "da_l_release",
+    "speaker": "archivist",
+    "text": "There. Last footstep. Go.",
+    "direction": "Soft urgent whisper, tightly articulated; the final word is decisive, not a drawn-out instruction. No pauses beyond the brief sentence breaks.",
+    "source": "director-lines.json"
+  },
+  {
+    "id": "da_near",
+    "speaker": "sys",
+    "text": "Something is close. Press Interact to examine it.",
+    "direction": "Neutral concise accessibility hint, calm and clear, not a dramatic character line.",
+    "source": "director-lines.json"
+  },
+  {
+    "id": "db_r01",
+    "speaker": "ear",
+    "text": "Wait. Those aren't footsteps. There's a machine counting something, one mark at a time.",
+    "direction": "Interrupt the descent. Whisper at first, then let curiosity become dread. Short deliberate breath after Wait.",
+    "source": "db-lines.json"
+  },
+  {
+    "id": "db_r02",
+    "speaker": "pro",
+    "text": "Mara. Ivo. Edda. They were people before they were entries in this book.",
+    "direction": "Say each name distinctly. Quiet anger, not grandstanding. Leave a tiny silence after the third name.",
+    "source": "db-lines.json"
+  },
+  {
+    "id": "db_r03",
+    "speaker": "ear",
+    "text": "That is the dispatch seal. Match it, and the ledger drawer should release. The chimes are your key.",
+    "direction": "Practical, sotto voce, reassuring. A plan formed in the moment; quick and precise.",
+    "source": "db-lines.json"
+  },
+  {
+    "id": "db_rx",
+    "speaker": "ear",
+    "text": "Loose paper, rustling off the corridor. A duplicate desk? Might be worth a look.",
+    "direction": "Almost a whispered thought, curiosity growing. Do not announce an objective.",
+    "source": "db-lines.json"
+  },
+  {
+    "id": "db_rx2",
+    "speaker": "archivist",
+    "text": "Appeal returned unopened. Household reports a missing person. Rejected: no address of transfer.",
+    "direction": "Older archivist reading bureaucratic rejection with quiet anger underneath; clear precise brisk phrasing, natural pauses only, do not stutter or repeat.",
+    "source": "db-lines.json"
+  },
+  {
+    "id": "db_rx3",
+    "speaker": "pro",
+    "text": "They have to know where someone disappeared to, before they're allowed to report that they've disappeared. Take this copy.",
+    "direction": "Disbelieving, anger contained. A decisive and personal final sentence.",
+    "source": "db-lines.json"
+  },
+  {
+    "id": "db_w01",
+    "speaker": "pro",
+    "text": "Custodial care. That is what they called it. What does a register of missing people have to do with all these pipes?",
+    "direction": "Thought connecting, unsure and disturbed. Quiet determination, genuine unease.",
+    "source": "db-lines.json"
+  },
+  {
+    "id": "db_w02",
+    "speaker": "ear",
+    "text": "Hear the chamber opening? The water was holding that whole ceiling of sound in. It is a different room now.",
+    "direction": "Listen before speaking. Wonder gives way to unease. Leave space after the question.",
+    "source": "db-lines.json"
+  },
+  {
+    "id": "db_wx",
+    "speaker": "ear",
+    "text": "Hear that little mechanical clack? A maintenance bypass, perhaps. It might take the strain off the pump.",
+    "direction": "Quietly listening and then recognition, practical excitement.",
+    "source": "db-lines.json"
+  },
+  {
+    "id": "db_wx2",
+    "speaker": "archivist",
+    "text": "Maintenance instruction. Open the return bypass before raising intake pressure. Civic supply must remain allocated to upper districts.",
+    "direction": "Dry, old mechanical instruction record. Clear technical emphasis without theatrical inflection.",
+    "source": "db-lines.json"
+  },
+  {
+    "id": "db_wx3",
+    "speaker": "pro",
+    "text": "I can reach this valve. There. If that takes some strain off the pump, we'll have a better chance.",
+    "direction": "Physical effort at valve, relieved. Matter-of-fact, medium pace.",
+    "source": "db-lines.json"
+  },
+  {
+    "id": "db_c01",
+    "speaker": "pro",
+    "text": "Wait. Is it me, or has the city gone away?",
+    "direction": "Speak softly, suddenly aware of the silence. Let the question hang, not melodramatic.",
+    "source": "db-lines.json"
+  },
+  {
+    "id": "db_c02",
+    "speaker": "ear",
+    "text": "That was no hymn. Someone was teaching a child to find a door with their ears.",
+    "direction": "A small recognition. Gentle, uneasy, almost protective.",
+    "source": "db-lines.json"
+  },
+  {
+    "id": "db_c03",
+    "speaker": "pro",
+    "text": "Names in the ledger. Numbers in this room. Somewhere between the two, people stopped being people.",
+    "direction": "Restrained bitterness. The last sentence is almost an admission. Leave space after Names and Numbers.",
+    "source": "db-lines.json"
+  },
+  {
+    "id": "db_cx",
+    "speaker": "ear",
+    "text": "Clockwork ticking, faintly. It's not on the way to the chapel. Wonder what's in there.",
+    "direction": "An unexpected sound catches Finn's attention; lightly curious, no forced instruction.",
+    "source": "db-lines.json"
+  },
+  {
+    "id": "db_cx2",
+    "speaker": "archivist",
+    "text": "If the listening exercise frightens you, tap twice. The door will open from the outside. Lesson suspended on further complaint.",
+    "direction": "A recorded instruction attempting kindness under institutional control. A cold shift in the final sentence.",
+    "source": "db-lines.json"
+  },
+  {
+    "id": "db_cx3",
+    "speaker": "ear",
+    "text": "Outside. Not inside. Whoever put this here didn't want them to leave on their own. Remember the sound just now. The screen throws a false reflection, but the real voice is clearer.",
+    "direction": "A painful realization, then return to steady practical guidance.",
+    "source": "db-lines.json"
+  },
+  {
+    "id": "db_near",
+    "speaker": "ear",
+    "text": "You're beside it now. Press interact if you want to look more closely.",
+    "direction": "Calm, brief, optional prompt, close to one ear.",
+    "source": "db-lines.json"
+  },
+  {
+    "id": "db_c04",
+    "speaker": "archivist",
+    "text": "I'm here. Follow my voice.",
+    "direction": "A calm recorded learning exercise. Warm, clear, short and locatable, with a little pause between sentences.",
+    "source": "db-lines.json"
+  },
+  {
+    "id": "dc_ward_hint",
+    "speaker": "ear",
+    "text": "Hear that? Something in this ward doesn't belong to the examinations. There are rooms off the corridor.",
+    "direction": "Low, wary curiosity. Let the player draw the conclusion and act.",
+    "source": "director-c-lines.json"
+  },
+  {
+    "id": "dc_ward_testimony",
+    "speaker": "tape",
+    "text": "Night register, unofficial copy. They asked me to put the alarm after the water. I refused. If anyone hears this, there were people still below the gate. I heard them.",
+    "direction": "Close, exhausted worker's clandestine recording, very human, no melodrama.",
+    "source": "director-c-lines.json"
+  },
+  {
+    "id": "dc_ward_testimony_pro",
+    "speaker": "pro",
+    "text": "Someone risked their life keeping that. I'll remember the voice, even if I leave the names.",
+    "direction": "A quiet recognition, not triumphant.",
+    "source": "director-c-lines.json"
+  },
+  {
+    "id": "dc_ward_service",
+    "speaker": "ear",
+    "text": "That's the maintenance bypass. Release the latch now and we won't have to go all the way round the ward if we leave quietly.",
+    "direction": "Alert discovery; low voice, quick purposeful instruction.",
+    "source": "director-c-lines.json"
+  },
+  {
+    "id": "dc_ward_names",
+    "speaker": "ear",
+    "text": "We've got the witness account separately. Whatever you do with the list, they won't be able to change what we heard.",
+    "direction": "Reassuring but grave.",
+    "source": "director-c-lines.json"
+  },
+  {
+    "id": "dc_tunnel_hint",
+    "speaker": "ear",
+    "text": "Drainage recesses. Safer places to stop, if you can reach one. Listen for a clinking toolbox.",
+    "direction": "Urgent practical whisper, clear spatial cue, not a lengthy lesson.",
+    "source": "director-c-lines.json"
+  },
+  {
+    "id": "dc_tunnel_tools",
+    "speaker": "pro",
+    "text": "An old toolbox. Another bolt. Someone's been making places to hide down here.",
+    "direction": "Brief, relieved discovery; close whisper.",
+    "source": "director-c-lines.json"
+  },
+  {
+    "id": "dc_tunnel_note",
+    "speaker": "tape",
+    "text": "If you are sheltering here, wait for the next pump cycle. Keep out of the warden's hearing. Whoever you are, don't let them hear you run.",
+    "direction": "Low, intimate recording left for an unknown fugitive.",
+    "source": "director-c-lines.json"
+  },
+  {
+    "id": "dc_tower_hint",
+    "speaker": "ear",
+    "text": "The relay deck's open. Knocking service panel ahead. Anything else you hear is yours to investigate.",
+    "direction": "Breathe freely after the tunnels, matter of fact; open and inviting without selling it.",
+    "source": "director-c-lines.json"
+  },
+  {
+    "id": "dc_tower_clamp",
+    "speaker": "pro",
+    "text": "A rail clamp, still attached to a safety line. I can use this across the gantries.",
+    "direction": "Surprised practical relief.",
+    "source": "director-c-lines.json"
+  },
+  {
+    "id": "dc_tower_testimony",
+    "speaker": "tape",
+    "text": "To anyone on the east receiver. We are still here. If the authorized channel goes quiet, turn the dial past it. We are still here.",
+    "direction": "Faint, desperate old unsent transmission, steady resolve.",
+    "source": "director-c-lines.json"
+  },
+  {
+    "id": "dc_tower_reply",
+    "speaker": "pro",
+    "text": "A voice that never reached anybody. Not until tonight.",
+    "direction": "Open-air sadness, brief.",
+    "source": "director-c-lines.json"
+  },
+  {
+    "id": "dm_market_objective",
+    "speaker": "ear",
+    "text": "Slater knows where Force Nine took our evidence. His service door has a little tune. Keep it in mind. You're free to look around.",
+    "direction": "Urgent first sentence, then matter-of-fact orientation and warm curiosity, brisk natural delivery.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "dm_market_switch",
+    "speaker": "ear",
+    "text": "Hear that loose wire? A listening post. There used to be a public telephone here.",
+    "direction": "Intrigued, under breath, pause after question.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "dm_market_switchline",
+    "speaker": "ear",
+    "text": "Someone's been listening from inside the Lantern House. The old service stair is still open. Remember that. It might be our way around the wardens.",
+    "direction": "Realisation, conspiratorial urgency; speak as if reading a found note.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "dm_market_memorial",
+    "speaker": "archivist",
+    "text": "Those little bells are for the workers who never came home. The Ministry took away our names. We kept the bells.",
+    "direction": "Tender and reflective, a perceptible ache; slow last sentence.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "dm_market_ledger",
+    "speaker": "archivist",
+    "text": "There's one name that hasn't been crossed out. Shaun. Someone came back for him. Don't let them tell you that nobody gets out.",
+    "direction": "Soft revelation and hope, not an announcement.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "dm_market_ledger_lost",
+    "speaker": "archivist",
+    "text": "Shaun. There's no date beside his name. We write down the missing, not the dead. There's a difference.",
+    "direction": "Grave, avoid melodrama; make the final phrase deliberate.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "dm_arcade_entry",
+    "speaker": "ear",
+    "text": "That's Slater in the far room. Follow his tune when you're ready. Those other machines sound interesting.",
+    "direction": "Finn quietly curious, one flowing thought, gentle encouragement to wander.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "dm_arcade_radio",
+    "speaker": "sla",
+    "text": "I pinch their patrol broadcasts. They keep sending orders to people they've already arrested. Even after they're gone.",
+    "direction": "Slater, sly first sentence, suddenly serious at the unsettling implication, natural quick conversation; no other noises or adlibs.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "dm_arcade_radio_reply",
+    "speaker": "pro",
+    "text": "They're playing recordings of people who aren't there.",
+    "direction": "Realisation, troubled; short and clear.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "dm_arcade_machine",
+    "speaker": "sla",
+    "text": "Old training cabinet. The curveball changes late. Wait for the last ping, then swing.",
+    "direction": "Slater is amused yet practical; keen, quick, crystal clear, not a tutorial voice. No extraneous laughter.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "dm_arcade_machine_reply",
+    "speaker": "pro",
+    "text": "So wait for the ping. Not the first movement.",
+    "direction": "Focused, confirming the lesson.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "dm_arcade_stakes",
+    "speaker": "sla",
+    "text": "You win, I give you the lead. You lose, and I still have a conscience. Just don't tell anybody.",
+    "direction": "Mock threat, then an unexpectedly dry sincere turn.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "dm_arcade_point",
+    "speaker": "sla",
+    "text": "One more. This one's got a nasty little twist.",
+    "direction": "Short mischievous challenge, two quick clauses; no laugh, no adlibs, finish abruptly then let the ball speak.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "dm_church_entry",
+    "speaker": "ear",
+    "text": "Listen to the size of it. The great bell leads to the nave. A side chapel, a service stair. No wardens this side of the gate.",
+    "direction": "Hushed awe at the acoustic size; then practical and reassuring, ending quietly.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "dm_church_stair",
+    "speaker": "ear",
+    "text": "Yes. This is the service stair from the listening post. There should be a little cache under the step. Feel for it.",
+    "direction": "Whisper, pleased but cautious.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "dm_church_stair_unknown",
+    "speaker": "ear",
+    "text": "A service stair. Someone has left a pebble under the bottom step. That could be useful in the nave.",
+    "direction": "Quiet discovery; matter-of-fact rather than dramatic.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "dm_church_cache",
+    "speaker": "pro",
+    "text": "Got it. Someone's been hiding things here.",
+    "direction": "Whispered, faint suspicion.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "dm_church_chapel",
+    "speaker": "pre",
+    "text": "If the light knows everything, why do they need so many wardens? There. I've said it. Don't tell anyone.",
+    "direction": "A broken prayer, almost inaudible, breathy confession.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "dm_church_chapel_reply",
+    "speaker": "ear",
+    "text": "Even their own priests are frightened. Come on. The bells aren't going to ring forever.",
+    "direction": "Whisper, compassionate first sentence, clear urgency after pause.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "dm_church_threshold",
+    "speaker": "ear",
+    "text": "This is it. Past the gate, every step is heard. Walk with the bell, not after it. Let the silence pass. Then move.",
+    "direction": "Tight whisper, distinctly paced for actionable instruction.",
+    "source": "dm-lines.json"
+  },
+  {
+    "id": "du_crypt_route",
+    "speaker": "mum",
+    "text": "The water's low here, little boy. What else is in these galleries? Follow the draught to the stairs when you're ready.",
+    "direction": "Close unsettling invitation, a lingering question, final instruction clear and warm.",
+    "source": "du-lines.json"
+  },
+  {
+    "id": "du_crypt_rags",
+    "speaker": "pro",
+    "text": "Someone wrapped cloth round their shoes. They were trying not to be heard. I'll take it.",
+    "direction": "Quiet discovery, an idea clicks into place, practical.",
+    "source": "du-lines.json"
+  },
+  {
+    "id": "du_crypt_names",
+    "speaker": "pro",
+    "text": "There are names scratched in the wall. They tried to cross them out. Whoever's down here used to be somebody.",
+    "direction": "Hushed, troubled, final phrase weighted.",
+    "source": "du-lines.json"
+  },
+  {
+    "id": "du_crypt_bottle",
+    "speaker": "pro",
+    "text": "An empty bottle. The same mark as the water pipes. Everything comes back to the water, doesn't it?",
+    "direction": "Soft unease and recognition.",
+    "source": "du-lines.json"
+  },
+  {
+    "id": "du_tune_radio",
+    "speaker": "ear",
+    "text": "Agent? I've got you again. Not for long. Listen to the lock; I'll keep off the line while you work.",
+    "direction": "Faint relief turning urgent, deliberately short.",
+    "source": "du-lines.json"
+  },
+  {
+    "id": "du_tune_pattern",
+    "speaker": "pro",
+    "text": "That last pattern. I know it. Don't I?",
+    "direction": "Very quiet startled recognition; avoid overplaying.",
+    "source": "du-lines.json"
+  },
+  {
+    "id": "du_vault_route",
+    "speaker": "ear",
+    "text": "The archive. Follow the ticking when you're ready. These side rooms may hold something they forgot to destroy.",
+    "direction": "Understated urgency. Quieter possibility in the last sentence; no tutorial cadence.",
+    "source": "du-lines.json"
+  },
+  {
+    "id": "du_vault_registry",
+    "speaker": "pro",
+    "text": "These aren't book titles. They're people's names, and numbers. They filed people like books.",
+    "direction": "Quiet indignation, pause on names.",
+    "source": "du-lines.json"
+  },
+  {
+    "id": "du_vault_note",
+    "speaker": "tape",
+    "text": "If anyone finds this, don't trust the copies. They gave the records new names. Keep the names people give you. Not the ones on their files.",
+    "direction": "Older recorded testimony, direct low intimate voice, not announcer.",
+    "source": "du-lines.json"
+  },
+  {
+    "id": "du_vault_wedge",
+    "speaker": "pro",
+    "text": "A little brass wedge in the maintenance drawer. That should steady the old safe dial.",
+    "direction": "Private, useful discovery.",
+    "source": "du-lines.json"
+  },
+  {
+    "id": "df_lara_arrive",
+    "speaker": "lar",
+    "text": "Easy. Hear the fire? You're here with me, for now. Find my feet.",
+    "direction": "Remembered training, close grounded warm voice, low and reassuring without sentimentality; pauses after fire and now.",
+    "source": "df-lines.json"
+  },
+  {
+    "id": "df_lara_ready",
+    "speaker": "lar",
+    "text": "Listen before you move. Fear makes you hurry. Let it pass.",
+    "direction": "Quiet pragmatic instructor, personal rather than tutorial lecture, brisk natural phrasing.",
+    "source": "df-lines.json"
+  },
+  {
+    "id": "df_lara_release",
+    "speaker": "lar",
+    "text": "And when the fighting stops? Listen again. You might hear something you didn't expect.",
+    "direction": "Intimate memory, first clause gentle question; weighted last sentence, no theatrical menace.",
+    "source": "df-lines.json"
+  },
+  {
+    "id": "df_captain_approach",
+    "speaker": "mask",
+    "text": "You heard me coming. Good.",
+    "direction": "Cool controlled menace, no overt yelling, short clipped two-beat delivery.",
+    "source": "df-lines.json"
+  },
+  {
+    "id": "df_captain_pause",
+    "speaker": "pro",
+    "text": "That was my tune. Why does he know it?",
+    "direction": "Breathless quiet realization after fighting, uncertain, no stated identity.",
+    "source": "df-lines.json"
+  },
+  {
+    "id": "df_charlie_breath",
+    "speaker": "pro",
+    "text": "That sound. I know that sound.",
+    "direction": "Quiet dawning recognition before brother speaks. Half-whisper, hold silence between phrases.",
+    "source": "df-lines.json"
+  },
+  {
+    "id": "df_tape_near",
+    "speaker": "pro",
+    "text": "The tape. It's still here.",
+    "direction": "Close, torn attention; not a tutorial voice.",
+    "source": "df-lines.json"
+  },
+  {
+    "id": "df_finn_cut",
+    "speaker": "ear",
+    "text": "Agent? Answer me.",
+    "direction": "Concern rising into urgency, clipped radio call, no shouted exposition.",
+    "source": "df-lines.json"
+  },
+  {
+    "id": "df_hand_beat",
+    "speaker": "cha",
+    "text": "I'm here. Take your time.",
+    "direction": "Close, tender but uncertain, intimate human breath rather than smooth reassurance.",
+    "source": "df-lines.json"
+  },
+  {
+    "id": "df_run_beat",
+    "speaker": "pro",
+    "text": "I can still hear him.",
+    "direction": "Exhausted grief, almost to self; not an explanation.",
+    "source": "df-lines.json"
+  },
+  {
+    "id": "dr_market_gate",
+    "speaker": "ear",
+    "text": "Slater's door. Interact when you're ready.",
+    "direction": "Finn, a short quiet confirmation, not impatient; natural brisk delivery.",
+    "source": "dr-lines.json"
+  },
+  {
+    "id": "dr_arcade_gate",
+    "speaker": "sla",
+    "text": "Over here, friend. Interact when you're ready.",
+    "direction": "Slater warmly calls from his own arcade, friendly and playful without laughter.",
+    "source": "dr-lines.json"
+  },
+  {
+    "id": "dr_lantern_gate",
+    "speaker": "ear",
+    "text": "The nave gate. Interact when you're ready.",
+    "direction": "Soft and serious, near radio, not a warning shout.",
+    "source": "dr-lines.json"
+  },
+  {
+    "id": "dr_crypt_gate",
+    "speaker": "mum",
+    "text": "The stairs, little boy. Interact when you're ready.",
+    "direction": "Close soft intimate whisper with a subtle unsettling warmth; clear brisk phrase.",
+    "source": "dr-lines.json"
+  },
+  {
+    "id": "dr_vault_gate",
+    "speaker": "ear",
+    "text": "The safe. Interact when you're ready.",
+    "direction": "Quiet discovery, purposeful and short.",
+    "source": "dr-lines.json"
+  },
+  {
+    "id": "dr_flood_gate",
+    "speaker": "ear",
+    "text": "The valve rack. Interact to start.",
+    "direction": "Low, practical, precise.",
+    "source": "dr-lines.json"
+  },
+  {
+    "id": "dr_rail_gate",
+    "speaker": "ear",
+    "text": "There's the courier. Interact to speak.",
+    "direction": "Quietly relieved, quick practical delivery.",
+    "source": "dr-lines.json"
+  }
+]

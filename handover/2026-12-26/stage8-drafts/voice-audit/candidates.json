@@ -1,0 +1,74 @@
+[
+  {
+    "id": "n3m_church_latch_radio",
+    "speaker": "ear",
+    "text": "That radio check. After two knocks, lift the chain while the bell rings. The main gate is still open.",
+    "direction": "Quiet Finn, calm whispered recognition. Precisely separate two knocks, chain during bell, optional main gate. No first-person retreat."
+  },
+  {
+    "id": "n3m_archive_shutter",
+    "speaker": "archivist",
+    "text": "The old works passage is behind this shutter. It leads to the memorial. There's a key in the loading bay.",
+    "direction": "Archivist risking the rule, understated and close. Crisp connected directions, clear shutter, memorial, key and loading bay. One short pause per destination."
+  },
+  {
+    "id": "nm_post_tune",
+    "speaker": "sys",
+    "text": "Face the receiver. Hold Listen until the message ends. Then release the Listen button. Press Interact to leave.",
+    "direction": "Neutral accessibility voice. Clearly say the control names as labels; flow 'Hold Listen' as one phrase. Distinct release and Interact, no unnecessary gaps."
+  },
+  {
+    "id": "n3f_hand_action",
+    "speaker": "pro",
+    "text": "Finn, he could have let go of me. He held on.",
+    "direction": "The player quietly defends the actual action, not Charlie's overall trustworthiness. Address Finn first; firm without rhetoric; natural breath after the observation."
+  },
+  {
+    "id": "no_dodge",
+    "speaker": "finn",
+    "text": "Megapedes! Sound on the left, lean right. Sound on the right, lean left.",
+    "direction": "Finn on accelerating bike; sharp first word, two clearly articulated symmetrical instructions without dramatic pauses. MEG-uh-peeds. Brisk, friendly and clear; 4–6 seconds."
+  },
+  {
+    "id": "n3a_f_relief",
+    "speaker": "ear",
+    "text": "That's the relief wheel. Hear the rush fade? Pressure's lower at the grating now.",
+    "direction": "Finn on the close radio, practical relief. Say pressure is lower distinctly, never a new command; a brief breath after observation of the changed water."
+  },
+  {
+    "id": "na_f12",
+    "speaker": "ear",
+    "text": "The vent is clear. The cabinet is unlocked. We don't know what happened below. Get the docket.",
+    "direction": "Finn uneasy, restrained regret, then refocus on objective. Separate the word vent from is; don't perform a command as a person’s name. Clear diction."
+  },
+  {
+    "id": "n3b_w_open",
+    "speaker": "ear",
+    "text": "The service gate is open. Follow the smaller pump for a shortcut to the intake.",
+    "direction": "Finn relieved but understated. Crisp service gate, smaller pump, shortcut and intake. Helpful option, not forced route."
+  },
+  {
+    "id": "na_r06",
+    "speaker": "courier",
+    "text": "Medicine for a woman on platform four. Her boy is waiting for it. Please.",
+    "direction": "Courier, genuine worry with restrained warmth, urgency under control. Keep platform four clear and one brief breath for please; not melodrama."
+  },
+  {
+    "id": "nc_p_valve",
+    "speaker": "w1",
+    "text": "Pressure fault. Shut the service gate. Nobody through until the gauge settles.",
+    "direction": "Warden remote through pipes, industrial authority without theatrical shouting. Clear gate and gauge, clipped practical order."
+  },
+  {
+    "id": "nm_arcade_suspicion",
+    "speaker": "sla",
+    "text": "The pumping station? Here, in my shop? Are you trying to get me arrested?",
+    "direction": "Slater's showman's voice abruptly lowers; startled at the topic, then hisses the last question in connected natural speech. Genuine fear of listening ears, not stilted whispered delivery."
+  },
+  {
+    "id": "nu_c_bottle",
+    "speaker": "pro",
+    "text": "A ration seal on the empty bottle. I could roll it away if I'm heard.",
+    "direction": "Player uneasy at finding the empty bottle, then practical. Say ration seal clearly as connected words, tiny breath before the thought. No theatrics."
+  }
+]

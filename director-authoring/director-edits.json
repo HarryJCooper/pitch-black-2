@@ -1,0 +1,74 @@
+{
+  "da_f_gallery": {
+    "text": "We're out of sight. The valve rack is hissing ahead. The side passages are yours to explore. If you find something, press Interact.",
+    "direction": "Finn low practical reassurance. Let the space breathe after out of sight; then a brief clear instruction. Natural British conversation, no tutorial cadence."
+  },
+  "da_r_gallery": {
+    "text": "Safe island. The courier's rattling tin is ahead. Other voices too. Nobody's forcing us back onto those tracks just yet.",
+    "direction": "Exhale a real release after crossing; relaxed pace, quiet humour, emphasis on other voices."
+  },
+  "dm_market_objective": {
+    "text": "Slater knows where Force Nine took our evidence. His service door has a little tune. Keep it in mind. You're free to look around.",
+    "direction": "Urgent first sentence, then matter-of-fact orientation and warm curiosity, brisk natural delivery."
+  },
+  "dm_arcade_entry": {
+    "text": "That's Slater in the far room. Follow his tune when you're ready. Those other machines sound interesting.",
+    "direction": "Finn quietly curious, one flowing thought, gentle encouragement to wander."
+  },
+  "dm_church_entry": {
+    "text": "Listen to the size of it. The great bell leads to the nave. A side chapel, a service stair. No wardens this side of the gate.",
+    "direction": "Hushed awe at the acoustic size; then practical and reassuring, ending quietly."
+  },
+  "db_rx": {
+    "text": "Loose paper, rustling off the corridor. A duplicate desk? Might be worth a look.",
+    "direction": "Almost a whispered thought, curiosity growing. Do not announce an objective."
+  },
+  "db_wx": {
+    "text": "Hear that little mechanical clack? A maintenance bypass, perhaps. It might take the strain off the pump.",
+    "direction": "Quietly listening and then recognition, practical excitement."
+  },
+  "db_cx": {
+    "text": "Clockwork ticking, faintly. It's not on the way to the chapel. Wonder what's in there.",
+    "direction": "An unexpected sound catches Finn's attention; lightly curious, no forced instruction."
+  },
+  "dc_ward_hint": {
+    "text": "Hear that? Something in this ward doesn't belong to the examinations. There are rooms off the corridor.",
+    "direction": "Low, wary curiosity. Let the player draw the conclusion and act."
+  },
+  "dc_tunnel_hint": {
+    "text": "Drainage recesses. Safer places to stop, if you can reach one. Listen for a clinking toolbox.",
+    "direction": "Urgent practical whisper, clear spatial cue, not a lengthy lesson."
+  },
+  "dc_tower_hint": {
+    "text": "The relay deck's open. Knocking service panel ahead. Anything else you hear is yours to investigate.",
+    "direction": "Breathe freely after the tunnels, matter of fact; open and inviting without selling it."
+  },
+  "du_crypt_route": {
+    "text": "The water's low here, little boy. What else is in these galleries? Follow the draught to the stairs when you're ready.",
+    "direction": "Close unsettling invitation, a lingering question, final instruction clear and warm."
+  },
+  "du_vault_route": {
+    "text": "The archive. Follow the ticking when you're ready. These side rooms may hold something they forgot to destroy.",
+    "direction": "Understated urgency. Quieter possibility in the last sentence; no tutorial cadence."
+  },
+  "db_rx2": {
+    "text": "Appeal returned unopened. Household reports a missing person. Rejected: no address of transfer.",
+    "direction": "Older archivist reading bureaucratic rejection with quiet anger underneath; clear precise brisk phrasing, natural pauses only, do not stutter or repeat."
+  },
+  "dm_arcade_machine": {
+    "text": "Old training cabinet. The curveball changes late. Wait for the last ping, then swing.",
+    "direction": "Slater is amused yet practical; keen, quick, crystal clear, not a tutorial voice. No extraneous laughter."
+  },
+  "dm_arcade_radio": {
+    "text": "I pinch their patrol broadcasts. They keep sending orders to people they've already arrested. Even after they're gone.",
+    "direction": "Slater, sly first sentence, suddenly serious at the unsettling implication, natural quick conversation; no other noises or adlibs."
+  },
+  "dm_arcade_point": {
+    "text": "One more. This one's got a nasty little twist.",
+    "direction": "Short mischievous challenge, two quick clauses; no laugh, no adlibs, finish abruptly then let the ball speak."
+  },
+  "da_l_release": {
+    "text": "There. Last footstep. Go.",
+    "direction": "Soft urgent whisper, tightly articulated; the final word is decisive, not a drawn-out instruction. No pauses beyond the brief sentence breaks."
+  }
+}

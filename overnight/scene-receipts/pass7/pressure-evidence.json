@@ -1,0 +1,8 @@
+{
+  "pinnedWhileDecoding": true,
+  "pendingFetchRetained": true,
+  "liveDecodedSamplePreserved": true,
+  "idempotent": true,
+  "evictedSliceCanRefetch": true,
+  "fixture": "actual engine; synthetic bytes/decoder; no hardware memory-pressure event"
+}

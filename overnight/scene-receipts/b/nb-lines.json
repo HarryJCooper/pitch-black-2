@@ -1,0 +1,218 @@
+[
+  {
+    "id": "nb_r01",
+    "speaker": "pro",
+    "text": "That stamping. If Force Nine took our documents, this is where things like that end up.",
+    "direction": "Half-whisper, abruptly recognizing the sound. A quiet purpose, not exposition."
+  },
+  {
+    "id": "nb_r02",
+    "speaker": "archivist",
+    "text": "Department of transfer. State your name. If your name cannot be verified, state your assigned number. If neither is available, await verification.",
+    "direction": "Recorded civic machine, absurd courtesy masking cold bureaucracy. Precise deadpan. No emotional performance."
+  },
+  {
+    "id": "nb_r03",
+    "speaker": "ear",
+    "text": "Three desks. Each clerk has a different bell code. Follow the ticking one first. You might learn where the papers went.",
+    "direction": "Quiet practical collaboration. Emphasize the actionable ticking sound; then leave room to move."
+  },
+  {
+    "id": "nb_rx1",
+    "speaker": "archivist",
+    "text": "Appeal returned unopened. Missing member of household. Reason for refusal: applicant unable to supply an address of transfer.",
+    "direction": "Severely polite, mechanical record with no sympathy. Tiny pause before the nonsensical refusal."
+  },
+  {
+    "id": "nb_rx2",
+    "speaker": "pro",
+    "text": "That's the address they were asking for. Give me that copy.",
+    "direction": "Disbelief giving way to sudden contained anger. The second sentence decisive."
+  },
+  {
+    "id": "nb_r04",
+    "speaker": "archivist",
+    "text": "Mara Venn. Retained. Household confirmed; retain name on record. One bell, one bell, two bells.",
+    "direction": "Near desk intercom. Clerical routine, every bell group articulated distinctly."
+  },
+  {
+    "id": "nb_r05",
+    "speaker": "archivist",
+    "text": "Ivo Tern. Transferred. Recipient: custodial service. Name not required after handover. Two bells, one bell, one bell.",
+    "direction": "Recorded official, same neutral cadence but unnerving lack of concern. Distinct bell groups."
+  },
+  {
+    "id": "nb_r06",
+    "speaker": "archivist",
+    "text": "Edda Sorn. Pending verification. No household verified. No personal record will be issued. One bell, two bells, one bell.",
+    "direction": "Distant dispatch terminal. Precise formal tone, unfeeling finality. Distinct bell groups."
+  },
+  {
+    "id": "nb_r07",
+    "speaker": "pro",
+    "text": "They took my papers. I could be in that drawer, couldn't I?",
+    "direction": "Very personal, softly frightened. Let the question hang."
+  },
+  {
+    "id": "nb_r08",
+    "speaker": "ear",
+    "text": "The drawer has two seals. Count each little group of bells; match the clerk's status. You can replay them. No rush.",
+    "direction": "Close reassuring whisper, clear concise instructions. Emphasize two seals and replay."
+  },
+  {
+    "id": "nb_r09",
+    "speaker": "tan",
+    "text": "Original register opened. Copying of personal names is forbidden. Return drawer to closed position.",
+    "direction": "Dead public announcement, slightly threatening without raising the voice."
+  },
+  {
+    "id": "nb_r10",
+    "speaker": "pro",
+    "text": "The transfer address is stamped on every page. Same little pipe mark. I can take a rubbing, but that bell will bring someone.",
+    "direction": "Feel the mark as if tracing it with a finger. Quiet, weighing consequences."
+  },
+  {
+    "id": "nb_r11",
+    "speaker": "ear",
+    "text": "Go towards the little ticking latch, not the big bell. Close it. Then we're out.",
+    "direction": "Sudden contained urgency, short sentences and no needless flourish."
+  },
+  {
+    "id": "nb_r12",
+    "speaker": "pro",
+    "text": "Leave the original. I can remember the names, at least.",
+    "direction": "Reluctant resolve, quietly ashamed but not melodramatic."
+  },
+  {
+    "id": "nb_w01",
+    "speaker": "pro",
+    "text": "I can feel the same pipe mark from our copy. This goes to the transfer address.",
+    "direction": "Tracing the lifted stamp; realization in a low, astonished voice."
+  },
+  {
+    "id": "nb_w02",
+    "speaker": "pro",
+    "text": "That little pipe mark they stamped on the register. Those transfers went somewhere down here.",
+    "direction": "Uneasy deduction, not certainty about specific victims."
+  },
+  {
+    "id": "nb_w03",
+    "speaker": "ear",
+    "text": "The big pump is down there. First, feel along for its valve. Whistle means pressure too high; a knocking pipe means too low. Fill or drain until both quieten.",
+    "direction": "Calm but slightly elevated over machinery. Actionable, with clean spacing between the two contrasting signals."
+  },
+  {
+    "id": "nb_wx1",
+    "speaker": "archivist",
+    "text": "Return bypass. Open before raising intake pressure. Domestic supply is reserved for upper districts; treatment water must remain separate.",
+    "direction": "Old maintenance cylinder, neutral and precise technical delivery."
+  },
+  {
+    "id": "nb_wx2",
+    "speaker": "pro",
+    "text": "There's a little valve. I'll open it. That might take the strain off the pump.",
+    "direction": "Small effort, practical hope. Stop to breathe after the first sentence."
+  },
+  {
+    "id": "nb_w04",
+    "speaker": "tan",
+    "text": "Distribution notice. Upper branch: domestic allocation. Lower branch: treatment. Cross-feed is prohibited. All exceptions will be recorded.",
+    "direction": "Bleak industrial tannoy; administrative inflection, not villainous."
+  },
+  {
+    "id": "nb_w05",
+    "speaker": "pro",
+    "text": "I can hear people up there. If we shut their water off, it's quicker for us. If we balance both, we may keep their supply.",
+    "direction": "Moral hesitation. Careful contrast, human voice inside a very large space."
+  },
+  {
+    "id": "nb_w06",
+    "speaker": "ear",
+    "text": "Left valve is the street. Right is the lower branch. Hold the quieter one to give it more water, then stop while the gate fills.",
+    "direction": "Short practical direction, measured and very intelligible; no melodrama."
+  },
+  {
+    "id": "nb_w07",
+    "speaker": "pro",
+    "text": "Both are still flowing. Good. We haven't made their choice for them.",
+    "direction": "Relief, barely spoken. Let the actual water answer first."
+  },
+  {
+    "id": "nb_w08",
+    "speaker": "pro",
+    "text": "The street pipe's stopped. I won't pretend that doesn't matter.",
+    "direction": "A moment of guilt, grim and restrained."
+  },
+  {
+    "id": "nb_w09",
+    "speaker": "archivist",
+    "text": "Treatment incident. Younger recipients reported ringing in the ears after exposure to the water. Continue monitoring below the marked line.",
+    "direction": "A flat private maintenance report. No explicit identities or numbers named. Chilling clinical tone."
+  },
+  {
+    "id": "nb_w10",
+    "speaker": "pro",
+    "text": "Younger recipients. Listen. That little bell underneath the water. Someone was down there.",
+    "direction": "A growing terrible recognition. The first words are repeated in disbelief. Pause before the final thought."
+  },
+  {
+    "id": "nb_c01",
+    "speaker": "pro",
+    "text": "That little bell. It was coming from here. It's so quiet now.",
+    "direction": "Very soft, fragile, the sound of somebody entering a sanctuary. Do not fill the silence."
+  },
+  {
+    "id": "nb_c02",
+    "speaker": "mum",
+    "text": "When you hear the little bell, stop. Turn towards the voice. You must be able to find the door yourself.",
+    "direction": "Gentle recorded instruction, almost a lullaby in manner but spoken, not sung. No named relationship."
+  },
+  {
+    "id": "nb_c03",
+    "speaker": "pro",
+    "text": "Someone taught the children that. It's the same thing you've been teaching me.",
+    "direction": "Quiet understanding rather than dramatic revelation; emotional connection to Finn."
+  },
+  {
+    "id": "nb_c04",
+    "speaker": "archivist",
+    "text": "Here. Follow my voice.",
+    "direction": "Very brief, calm recorded spatial lesson. Clear and locatable, slight pause."
+  },
+  {
+    "id": "nb_cx1",
+    "speaker": "archivist",
+    "text": "If the lesson frightens you, tap twice. The door release will be operated from outside. Further requests are to be recorded against the learner number.",
+    "direction": "Start with a hint of care; let the bureaucratic ending become chilling."
+  },
+  {
+    "id": "nb_cx2",
+    "speaker": "pro",
+    "text": "From outside. They made them learn to find a door, and then they took away the way out.",
+    "direction": "A suppressed grief. Speak slowly; no theatrical anger."
+  },
+  {
+    "id": "nb_c05",
+    "speaker": "ear",
+    "text": "One bell reaches you through an open doorway. The other is behind the screen. Which side has the clearer sound? Replay if you need it.",
+    "direction": "Tender, concise acoustic exercise. Leave the answer to the player."
+  },
+  {
+    "id": "nb_c06",
+    "speaker": "pro",
+    "text": "They were given names, then numbers. A bell, a locked door, and that water. I wish we'd been here before.",
+    "direction": "Quiet grief, almost unable to finish. Leave a genuine pause before last sentence."
+  },
+  {
+    "id": "nb_c07",
+    "speaker": "pro",
+    "text": "Finn? Just keep talking, will you. I don't want to lose where you are.",
+    "direction": "Intimate and vulnerable, directly addressing Finn rather than the audience."
+  },
+  {
+    "id": "nb_exit",
+    "speaker": "ear",
+    "text": "The way onward is here. You can still look around. Interact when you're ready to leave.",
+    "direction": "Calm, brief, optional boundary confirmation, not an instruction to hurry. Close familiar voice."
+  }
+]

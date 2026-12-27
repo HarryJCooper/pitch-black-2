@@ -1,0 +1,206 @@
+[
+  {
+    "id": "no_dodge",
+    "speaker": "finn",
+    "text": "They're Megapedes! Left sound, lean right. Right sound, lean left.",
+    "direction": "Urgent Finn catching a friend's attention, natural British man on a bike. Say megapedes as MEG-uh-peeds, brisk clear instruction. Left and right opposites immediately after each sound. Four to five seconds, no long dramatic gaps."
+  },
+  {
+    "id": "no_radio",
+    "speaker": "finn",
+    "text": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+    "direction": "Close physical Finn, passing the object to his friend, practical first then a small genuine reassurance. Warm dry conversational delivery, not an announcement."
+  },
+  {
+    "id": "na_f01",
+    "speaker": "ear",
+    "text": "Lower gate. Our papers came through here. Find Force Nine's freight docket.",
+    "direction": "Brisk radio Finn with focused purpose, words naturally connected, clear Force Nine and freight docket; no clipped item-by-item enumeration."
+  },
+  {
+    "id": "na_f05",
+    "speaker": "ear",
+    "text": "They'd have to take the whole pipe to get rid of those.",
+    "direction": "Quiet dry Finn, impressed by workers scratching names into metal; humour very faint, admiration underneath. A single natural sentence."
+  },
+  {
+    "id": "na_f13",
+    "speaker": "pro",
+    "text": "Force Nine freight docket. Sealed papers. They've scratched the destination out, but left the stamp.",
+    "direction": "Protagonist feels the paper, recognition shifts into a quiet discovery of the stamp. Clearly connected final phrase; short curious pauses only. Pronounce Force Nine."
+  },
+  {
+    "id": "na_r10",
+    "speaker": "ear",
+    "text": "That's Slater's market above us. Keep the docket safe, he'll know that stamp.",
+    "direction": "Finn grateful to leave tracks, slight familiar smile followed by practical reminder. No artificial question-and-answer pause."
+  },
+  {
+    "id": "nm_market_arrival",
+    "speaker": "ear",
+    "text": "District Five. Slater can read that stamp. Follow his arcade tune when you're ready.",
+    "direction": "Finn in earpiece, tension easing into familiar wry warmth. Name and tune clear. Reassurance aimed at a friend, not a quest log. Brief breath before final promise."
+  },
+  {
+    "id": "nm_post_ack",
+    "speaker": "ear",
+    "text": "Lantern House. A service stair. Remember that.",
+    "direction": "Quiet radio, very clear proper name Lantern House and the words service stair. Brisk, short acknowledgement, no breathy performance."
+  },
+  {
+    "id": "nm_arcade_arrival",
+    "speaker": "ear",
+    "text": "There's Slater's cabinet. Lovely racket, isn't it? Ministry won't hear us over that. Find him when you're ready.",
+    "direction": "Finn amused by familiar noise, lowering his voice just for Ministry. Natural friendly question then permission. Strongly intelligible, no sing-song."
+  },
+  {
+    "id": "nm_arcade_mid",
+    "speaker": "sla",
+    "text": "Uniforms took boxes from the station. Keep the ball coming.",
+    "direction": "Slater drops the show voice for a quick confidential aside during the rally break. One low connected thought, then a brisk return to the game."
+  },
+  {
+    "id": "nm_arcade_won",
+    "speaker": "sla",
+    "text": "My reputation's gone. Come close. The evidence is in the church vault.",
+    "direction": "Slater hides amusement; relaxed conversational older English man, lean close as a private imperative. Deliver all three sentences exactly, no chuckles or filler."
+  },
+  {
+    "id": "nm_arcade_lost",
+    "speaker": "sla",
+    "text": "Terrible racket. Perfect cover. The evidence is in the church vault.",
+    "direction": "Slater dry affection, rapid comic contrast, then voice lowers for the genuine secret. Never mock the player for losing."
+  },
+  {
+    "id": "na_l11",
+    "speaker": "pro",
+    "text": "That woman knows who she's looking for. The papers might tell us where they went.",
+    "direction": "Protagonist after meeting the waiting mother, subdued recognition of a real person rather than large moral declaration. Gentle uncertainty on might."
+  },
+  {
+    "id": "nm_church_entry",
+    "speaker": "ear",
+    "text": "Twenty steps and the city's gone. The bell marks the gate. Safe this side. Have a wander.",
+    "direction": "Quiet astonishment at huge room, then Finn returns to practical warmth. Short natural phrases, give the acoustic space room; no unnaturally long gaps."
+  },
+  {
+    "id": "nm_church_exit",
+    "speaker": "pro",
+    "text": "Cold air coming up the stairs. The evidence is down there.",
+    "direction": "Protagonist feels the change in air, quietly determined; connected natural sentence, no trailer voice or exaggerated pause."
+  },
+  {
+    "id": "nb_r01",
+    "speaker": "pro",
+    "text": "That stamping. If our papers came through here, somebody stamped them.",
+    "direction": "Protagonist in a new large clerical room, suddenly recognising the stamp sound; quiet curiosity, not narrator explaining a thesis."
+  },
+  {
+    "id": "nu_c_route",
+    "speaker": "mum",
+    "text": "The draught leads to the stairs. Explore, darling. I'll wait.",
+    "direction": "Warm maternal invitation with unsettling calm. A connected natural phrase, about five seconds, no long silences."
+  },
+  {
+    "id": "nu_c_husk_mum",
+    "speaker": "mum",
+    "text": "He drank that water. Still thirsty. Slow left, right. Stop when his breathing changes.",
+    "direction": "Mother speaks gentle and clear, immediate close danger. Practical pacing, about six to seven seconds. Stress slow and stop, no pauses between left and right."
+  },
+  {
+    "id": "nb_w10",
+    "speaker": "pro",
+    "text": "Younger recipients. There's a bell under the water. Somebody was down there.",
+    "direction": "Quiet shock at the recorded phrase, not narrator pointing at sound. The bell is already audible. Slight break after younger recipients, then concrete deduction."
+  },
+  {
+    "id": "nu_k_radio",
+    "speaker": "ear",
+    "text": "I'm back. Copy the notes: left, middle, right. I'll stay quiet.",
+    "direction": "Friendly radio, brisk concise conversational, no long gaps between directions. Say all three directions clearly."
+  },
+  {
+    "id": "nb_c06",
+    "speaker": "pro",
+    "text": "They learned how to find a door they couldn't open.",
+    "direction": "Private, low male human voice, contained sorrow, one sentence, direct natural diction. No sighs, drawn syllables, or other words."
+  },
+  {
+    "id": "nc_w_false_one",
+    "speaker": "pro",
+    "text": "Alarm first, then the gate shut. They still had time. That report's backwards.",
+    "direction": "Protagonist immediate clear deduction after player hears evidence. Anger is contained under the final statement; distinctly pronounce alarm and gate."
+  },
+  {
+    "id": "nc_w_false_two",
+    "speaker": "ear",
+    "text": "Boots first, then the alarm. He was already moving. They've written it backwards.",
+    "direction": "Finn controlled anger at the proven contradiction, not broadcast exposition. Quick two-part order, then human realisation, clear speech."
+  },
+  {
+    "id": "nc_w_keep",
+    "speaker": "pro",
+    "text": "I'll take the list. But their names stay off the radio.",
+    "direction": "Protagonist quietly decisive, protective rather than heroic declaration. Natural low tone, clear off the radio."
+  },
+  {
+    "id": "nc_w_destroy",
+    "speaker": "pro",
+    "text": "We lose the original, but they lose the names. We know what we heard.",
+    "direction": "Quiet resolve with loss beneath it, no triumph. Connected second sentence, leave a breath for torn paper."
+  },
+  {
+    "id": "nu_v_route",
+    "speaker": "ear",
+    "text": "Follow the ticking to the safe. I'll wait if you want to look around.",
+    "direction": "Radio Finn near and calm, concise guide and permission to explore, no artificial pacing. Second thought genuinely patient."
+  },
+  {
+    "id": "nc_p_entry",
+    "speaker": "ear",
+    "text": "Wide gallery, narrow exit. Follow the far hatch. Move when steam hisses. Crouch when it's quiet.",
+    "direction": "Urgent practical radio Finn speaking clearly through danger, one connected instruction after brief spatial map. No long gaps, distinguish steam and quiet."
+  },
+  {
+    "id": "nc_p_rescue",
+    "speaker": "ear",
+    "text": "That worker you saved sent a maintenance schedule. First steam release lasts longer. You've got time.",
+    "direction": "Finn pleased because actual earlier generosity paid off, urgent practical confirmation of extended steam window. No sentimental speech."
+  },
+  {
+    "id": "nc_p_still",
+    "speaker": "pro",
+    "text": "Finn. Quiet. Where's he gone?",
+    "direction": "Protagonist suddenly hushed after machine stops. Brief connected whispered question, intimate fear, no breathy drawn-out filler. End in genuine silence."
+  },
+  {
+    "id": "nc_b_delivery",
+    "speaker": "ear",
+    "text": "That medicine made it to the depot. They've sent me the relay return. We can open the brake without setting off the first alarm.",
+    "direction": "Finn quietly grateful and practical, pleased earlier good deed mattered. Clear relay return, brake and first alarm; one natural medium sentence plus response."
+  },
+  {
+    "id": "nc_b_risk",
+    "speaker": "ear",
+    "text": "I'll use my own radio for the brake. Force Nine could find me. Double knock. Cross when the wind drops.",
+    "direction": "Finn takes a real risk and stays practical. Say brake, Force Nine, double knock and cross when the wind drops distinctly. No laugh, no exaggerated fear, clear final instruction."
+  },
+  {
+    "id": "nc_b_reply",
+    "speaker": "ear",
+    "text": "Bit late to be sensible. Tell me when your boots hit solid ground.",
+    "direction": "Finn masks fear with small dry humour, then drops it and asks his friend for actual safety confirmation. Two naturally connected thoughts, no grand gesture or laughter."
+  },
+  {
+    "id": "nf_lara_stop",
+    "speaker": "lar",
+    "text": "Make yourself room. You've only got to hear the next move.",
+    "direction": "Lara gently practical, reassuring frightened pupil; easy unhurried connection between two thoughts, no inspirational or metronomic phrasing."
+  },
+  {
+    "id": "nf_cap_names",
+    "speaker": "pro",
+    "text": "You keep them in files. I heard their voices.",
+    "direction": "Protagonist contained anger and physical exhaustion; emphasis on heard their voices, not loud melodrama. One breath, restrained."
+  }
+]

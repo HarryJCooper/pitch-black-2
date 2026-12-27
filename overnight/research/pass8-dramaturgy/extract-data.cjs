@@ -1,0 +1,1 @@
+const fs=require('fs'),vm=require('vm');const ctx={PB:{}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(process.argv[2]+'/data.js','utf8'),ctx);console.log(JSON.stringify({lines:ctx.PB.lines,index:ctx.PB.index}));

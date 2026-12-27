@@ -1,0 +1,10 @@
+Pitch Black Episode Two – Spatial Lab
+
+Measured HRIR data: SADIE II Database, University of York AudioLab, copyright 2018 University of York. Licensed under Apache License 2.0; see LICENSE.txt.
+D1 Neumann KU100 dummy head and D2 KEMAR dummy head. Source SOFA files:
+https://sofacoustics.org/data/database/sadie/D1_48K_24bit_256tap_FIR_SOFA.sofa
+https://sofacoustics.org/data/database/sadie/D2_48K_24bit_256tap_FIR_SOFA.sofa
+Dataset: https://doi.org/10.5281/zenodo.12092466
+Citation: Armstrong, C.; Thresh, L.; Murphy, D.; Kearney, G. A Perceptual Evaluation of Individual and Non-Individual HRTFs: A Case Study of the SADIE II Database. Applied Sciences 2018, 8(11), 2029. https://doi.org/10.3390/app8112029
+
+Modifications: sampled measured directions on a 5-degree azimuth by 15-degree elevation grid (all exact measured directions), common profile gain, optional 44.1 kHz resampling, signed 16-bit quantization and packed little-endian FIR arrays. No third-party music or programme audio is part of these packs. Source hashes and packed checksums in manifest.json; reproducible converter prepare-hrir.py. Runtime applies a common profile gain to match native broadband impulse-energy across horizontal directions; per-direction levels and interaural time differences retained. Full license applies.

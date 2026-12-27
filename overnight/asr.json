@@ -1,0 +1,2442 @@
+[
+  {
+    "id": "no_mother",
+    "expected": "Shh. Listen. There you are.",
+    "recognized": "Shh. Listen. There you are.",
+    "duration": 5.418,
+    "wer": 0.0,
+    "sha256": "26483a186144b7e6504316bc1ef76be1aafb2aa9a348f0fed65801f90e54e519"
+  },
+  {
+    "id": "no_you",
+    "expected": "Where am I?",
+    "recognized": "Where am I?",
+    "duration": 0.8,
+    "wer": 0.0,
+    "sha256": "00a2f9f041a15679209177475c378210f1e58032bdadc802ea3205cd58b3a247"
+  },
+  {
+    "id": "no_memory",
+    "expected": "You remember that noise, don\u2019t you?",
+    "recognized": "You remember that noise, don't you?",
+    "duration": 2.72,
+    "wer": 0.0,
+    "sha256": "aec0129029351597f63fb24101b3dd9372f2f8a8e8875bf7a9beae1ff8a03267"
+  },
+  {
+    "id": "no_saved",
+    "expected": "I can still feel his hand.",
+    "recognized": "I can still feel his hand.",
+    "duration": 1.84,
+    "wer": 0.0,
+    "sha256": "338576544416d7c4f6bb9534a509be314fe2dfd8086b78b31e1bc448a4aa51fc"
+  },
+  {
+    "id": "no_left",
+    "expected": "I heard him calling. I kept going.",
+    "recognized": "I heard him calling. I kept going.",
+    "duration": 2.737,
+    "wer": 0.0,
+    "sha256": "2f03cb74e1e0d89d8c70cbfbe74b16fbffad77edf798f066a7b0c880a9bdf96b"
+  },
+  {
+    "id": "no_wake",
+    "expected": "Oi. Back with me? Keep your head down.",
+    "recognized": "I, back with me, keep your head down.",
+    "duration": 3.492,
+    "wer": 0.125,
+    "sha256": "8b518b7d1ed1231d0bb399edb614bb71b6b936b4c7c8a07d26e25518d2597f62"
+  },
+  {
+    "id": "no_question",
+    "expected": "Then we find Slater. Before they make those papers disappear.",
+    "recognized": "then we find Slater before they make those papers disappear.",
+    "duration": 3.52,
+    "wer": 0.0,
+    "sha256": "4ce390064bc5e9ec5bcc2dea610a753e6670a55d3d4b7271e9d73fb35587681b"
+  },
+  {
+    "id": "no_dodge",
+    "expected": "They're Megapedes! Left sound, lean right. Right sound, lean left.",
+    "recognized": "They're megapedes! Left sound, lean, right. Right sound, lean, left.",
+    "duration": 8.24,
+    "wer": 0.0,
+    "sha256": "a3f1182e08b5d8d3fbe11ee442da6c7dacecb78dbee541a13495e299a92d1d58"
+  },
+  {
+    "id": "no_good",
+    "expected": "That\u2019s it. We\u2019re still attached to the bike.",
+    "recognized": "That's it, we're still attached to the bike.",
+    "duration": 2.16,
+    "wer": 0.0,
+    "sha256": "f037f4458290b2f195a8b876ab5c2c93e5a0ea31a2c1c9a3eb447031c6565350"
+  },
+  {
+    "id": "no_miss",
+    "expected": "You felt that, yeah? Next one we move together.",
+    "recognized": "You felt that, yeah? Next one we move together.",
+    "duration": 3.453,
+    "wer": 0.0,
+    "sha256": "7f46bc5177a53e4235d46ebde889680b06505c916fed67599ab8ab4f47c98de4"
+  },
+  {
+    "id": "no_saved_pro",
+    "expected": "Let\u2019s make that count.",
+    "recognized": "Let's make that count.",
+    "duration": 1.393,
+    "wer": 0.0,
+    "sha256": "f376903a13729eb3324d2366cfdbebe6ef87432b2c53ec69a7c787c9f88ded0a"
+  },
+  {
+    "id": "no_left_cb",
+    "expected": "Shaun could have told us more. Doesn\u2019t mean we leave the others down here.",
+    "recognized": "Sean could have told us more. Doesn't mean we leave the others down here.",
+    "duration": 4.708,
+    "wer": 0.0,
+    "sha256": "ee13a1622c0be506089209e15c7ab90c630e807a7711d54e6dd6729751c84e47"
+  },
+  {
+    "id": "no_left_pro",
+    "expected": "No. We don\u2019t.",
+    "recognized": "No. We don't.",
+    "duration": 1.92,
+    "wer": 0.0,
+    "sha256": "5f0a6d7299a8365c2e40dfe93dd52c0b403e4438f5b571e415c25131ad37fd6b"
+  },
+  {
+    "id": "no_sound",
+    "expected": "Listen. It\u2019s stopped.",
+    "recognized": "Listen, it's stopped.",
+    "duration": 2.0,
+    "wer": 0.0,
+    "sha256": "3327f89d6279f38de9ece749ce650bb2656c7ab2654781b7581635f72cd83a59"
+  },
+  {
+    "id": "no_quiet",
+    "expected": "That is not good news.",
+    "recognized": "That is not good news.",
+    "duration": 2.24,
+    "wer": 0.0,
+    "sha256": "897f8a18c34effa4c47f8ab7ecab7f2199ad8d49c340eb0127bc10ed57c4877c"
+  },
+  {
+    "id": "no_now",
+    "expected": "Hold tight!",
+    "recognized": "Hold tight.",
+    "duration": 0.88,
+    "wer": 0.0,
+    "sha256": "b91ebc13f07450601b8729075f824a2ac0004f8734e0eda579ccc3244d58e5f7"
+  },
+  {
+    "id": "no_queen",
+    "expected": "Queen behind us! The little ones are coming at both sides. Same rule!",
+    "recognized": "Queen behind us, the little ones are coming at both sides. Same rule.",
+    "duration": 4.819,
+    "wer": 0.0,
+    "sha256": "ee523deb30356eb708f5952e183a9bb724bba1fd2b39f11343e830afda10af49"
+  },
+  {
+    "id": "no_parting",
+    "expected": "Don\u2019t get caught.",
+    "recognized": "Don't get caught.",
+    "duration": 0.88,
+    "wer": 0.0,
+    "sha256": "0cd4356eed9dae661f3c9e8ea1f0d48252c82175b6ccc42ea9216c702919ec28"
+  },
+  {
+    "id": "no_finn_reply",
+    "expected": "Why ruin my perfect record?",
+    "recognized": "Why ruin my perfect record?",
+    "duration": 2.813,
+    "wer": 0.0,
+    "sha256": "18d672ebcce3e7f80dc1e8377b5683fccd9b01437300544bd92c9858f910e1ed"
+  },
+  {
+    "id": "na_f02",
+    "expected": "Then let's find it before they scrub the trail.",
+    "recognized": "Then let's find it before they scrub the trail.",
+    "duration": 2.32,
+    "wer": 0.0,
+    "sha256": "dea56054a1c1e6756931bbded4be0cd2056b835dad3f43db347a772e493840f3"
+  },
+  {
+    "id": "na_f05",
+    "expected": "They'd have to take the whole pipe to get rid of those.",
+    "recognized": "They'd have to take the whole pipe to get rid of those.",
+    "duration": 2.96,
+    "wer": 0.0,
+    "sha256": "8d90a9af97194bc3f0154195cbcff72a8eaa316b36b837e0875fbc05b26bd5b4"
+  },
+  {
+    "id": "na_f10",
+    "expected": "Your call. Divert to lift it, or vent to clear our escape.",
+    "recognized": "Your call, divert to lift it or vent to clear our escape.",
+    "duration": 4.272,
+    "wer": 0.0,
+    "sha256": "1fc260a93b494955766a19eccbe8bc3499a5e2e39903fd0a7bc1ae7f98e42f59"
+  },
+  {
+    "id": "na_r03",
+    "expected": "All those passengers. They don't call their names, do they? Just numbers.",
+    "recognized": "All those passengers, they don't call their names, do they? Just numbers.",
+    "duration": 5.867,
+    "wer": 0.0,
+    "sha256": "e95adf2b97e286e53e86a607f9904a9469c943dc8feb1ce39a4b134893b44443"
+  },
+  {
+    "id": "na_l04",
+    "expected": "That rhythm. I know it from somewhere. I can't place it.",
+    "recognized": "That rhythm, I know it from somewhere. I can't place it.",
+    "duration": 5.101,
+    "wer": 0.0,
+    "sha256": "633ab5550370171c0b0ae1cab6c9c9d13a94aa872fd3058f6e7c176d58e71bec"
+  },
+  {
+    "id": "nb_rx2",
+    "expected": "That's the address they were asking for. Give me that copy.",
+    "recognized": "That's the address they were asking for. Give me that copy.",
+    "duration": 3.725,
+    "wer": 0.0,
+    "sha256": "a9c85563f5e9e8160b9f38fae6f781b387681cb065fab203e27daaf77d7737be"
+  },
+  {
+    "id": "nb_r07",
+    "expected": "They took my papers. I could be in that drawer, couldn't I?",
+    "recognized": "They took my papers. I could be in that drawer, couldn't I?",
+    "duration": 4.473,
+    "wer": 0.0,
+    "sha256": "43e02e5da08bec7d94871bb5654d6da0070a97ee22c64cae7f581796c7d66886"
+  },
+  {
+    "id": "nb_r12",
+    "expected": "Leave the original. I can remember the names, at least.",
+    "recognized": "Leave the original. I can remember the names at least.",
+    "duration": 3.704,
+    "wer": 0.0,
+    "sha256": "b73ee1d8832218b5f0a9db2b1c3b7b6db4d7ab1bcf65cd2c9709840eeebb0b78"
+  },
+  {
+    "id": "nb_w07",
+    "expected": "Both are still flowing. Good. We haven't made their choice for them.",
+    "recognized": "Both are still flowing. Good. We haven't made their choice for them.",
+    "duration": 5.346,
+    "wer": 0.0,
+    "sha256": "ec329270c1161efc6411af38d38f09097626d9d4a918552d0b627b7603f35bb7"
+  },
+  {
+    "id": "nb_w08",
+    "expected": "The street pipe's stopped. I won't pretend that doesn't matter.",
+    "recognized": "The street pipe stopped. I won't pretend that doesn't matter.",
+    "duration": 3.503,
+    "wer": 0.1,
+    "sha256": "bbdfcf7fe39bd82e3b2b0c545a8340cfc01adf0c57953d9f969fb4e1cd594db5"
+  },
+  {
+    "id": "nb_c01",
+    "expected": "That little bell. It was coming from here. It's so quiet now.",
+    "recognized": "That little bell. It was coming from here. It's so quiet now.",
+    "duration": 6.084,
+    "wer": 0.0,
+    "sha256": "ee8e853f4b4d49092f02350a55d114213b5645208b4c87510467700c21f51fdb"
+  },
+  {
+    "id": "nb_c03",
+    "expected": "Someone taught the children that. It's the same thing you've been teaching me.",
+    "recognized": "Someone taught the children that. It's the same thing you've been teaching me.",
+    "duration": 4.874,
+    "wer": 0.0,
+    "sha256": "bdbdee52dcb2b8a5ea38184a3b5a505251bb2fffcddcd59483f0e0f31311cd00"
+  },
+  {
+    "id": "nb_c04",
+    "expected": "Here. Follow my voice.",
+    "recognized": "Here, follow my voice.",
+    "duration": 2.926,
+    "wer": 0.0,
+    "sha256": "8dd1fc5f8c9e39b3a041c8e58faf3c255820481c59db9153e0965a64d72807f9"
+  },
+  {
+    "id": "nb_c07",
+    "expected": "Finn? Just keep talking, will you. I don't want to lose where you are.",
+    "recognized": "Finn? Just keep talking, will you? I don't want to lose where you are.",
+    "duration": 4.32,
+    "wer": 0.0,
+    "sha256": "bc718a65149d60dd1d907f0697c578a01ae12166f6ede7707f7ee1d93144f31d"
+  },
+  {
+    "id": "nm_market_passer",
+    "expected": "They say the Department misplaced the list of missing people.",
+    "recognized": "They say the department misplaced the list of missing people.",
+    "duration": 3.477,
+    "wer": 0.0,
+    "sha256": "b284f0d2c20f45358416b1cc28d55884b166597a07d5d5e62c28df3db1a00bf8"
+  },
+  {
+    "id": "nm_market_passer_reply",
+    "expected": "Well, at least the list has joined them.",
+    "recognized": "Well, at least the list has joined them.",
+    "duration": 2.632,
+    "wer": 0.0,
+    "sha256": "ddcf290dbe46c07c99a558922f32bbc759199e3233cef7bef7df6bd658fef086"
+  },
+  {
+    "id": "nm_market_password",
+    "expected": "Ears. Right. Mind you don't let your voice carry past the counter.",
+    "recognized": "ears right. Mind you don't let your voice carry past the counter.",
+    "duration": 5.68,
+    "wer": 0.0,
+    "sha256": "97c0e9177492443975e5f9c0ae6db32bd9b2fb1abb7b7e576c5bb9bd80be064e"
+  },
+  {
+    "id": "nm_church_chapel_ack",
+    "expected": "Thank you. I won't waste it.",
+    "recognized": "Thank you. I won't waste it.",
+    "duration": 2.666,
+    "wer": 0.0,
+    "sha256": "2ea4d827664bd58f9f7654ac58f5291563a69dc86dcb0d1497c6b200dcd7ab16"
+  },
+  {
+    "id": "nm_church_cache_payoff",
+    "expected": "One more stone from that stair. Use it only if you're caught between bells.",
+    "recognized": "One more stone from that stair. Use it only if you're caught between bells.",
+    "duration": 4.694,
+    "wer": 0.0,
+    "sha256": "393609635d8b23332f21a756881bd3788418768e4d97294c1afacc817e8a10cd"
+  },
+  {
+    "id": "nm_church_exit",
+    "expected": "Cold air coming up the stairs. The evidence is down there.",
+    "recognized": "cold air coming up the stairs. The evidence is down there.",
+    "duration": 4.588,
+    "wer": 0.0,
+    "sha256": "f50065b76da4b9f9fd2818964c411ca0a1d3b86aadc5ac4b90305b6a791713f7"
+  },
+  {
+    "id": "nc_w_stamp",
+    "expected": "Correction recorded. The original account remains the authorised version.",
+    "recognized": "Correction recorded. The original account remains the authorized version.",
+    "duration": 5.982,
+    "wer": 0.111,
+    "sha256": "066aaaf0c44be18d12d31cb1c2cbf9f4b4cd3e8c25435eb9662ac4170c36d4b0"
+  },
+  {
+    "id": "nc_b_noise",
+    "expected": "Unauthorised transmitter detected. Direction finding in progress.",
+    "recognized": "Unauthorised Transmitter-detected, direction finding in progress.",
+    "duration": 5.392,
+    "wer": 0.0,
+    "sha256": "a5b03142c365888d555e9f54b18dbd06d681b8d2e2d49ab723f948f253cbdf20"
+  },
+  {
+    "id": "nc_b_ack",
+    "expected": "Finn. You didn't have to do that.",
+    "recognized": "Finn, you didn't have to do that.",
+    "duration": 3.256,
+    "wer": 0.0,
+    "sha256": "4cdf5e512fb08e186847713f9eeb31986d8a4d4cc360f9c1a5c78ff92620e1ad"
+  },
+  {
+    "id": "nc_b_safe",
+    "expected": "I'm across. Find yourself another hiding place. Please.",
+    "recognized": "I'm across. Find yourself another hiding place. Please.",
+    "duration": 4.113,
+    "wer": 0.0,
+    "sha256": "db0e0be98e842ab263e9bd23cffe926a8fcff17a4531091594cd7e7a8f777806"
+  },
+  {
+    "id": "nc_h_ready",
+    "expected": "I've got it. Let go. That's it.",
+    "recognized": "I've got it. Let go. That's it.",
+    "duration": 3.919,
+    "wer": 0.0,
+    "sha256": "79ffba4e0ba43343ef9ee0f6be86b804be4920508290b52e955bbea278a3e840"
+  },
+  {
+    "id": "nc_h_thanks",
+    "expected": "I forgot what it was like to have somebody on the other end of a door.",
+    "recognized": "I forgot what it was like to have somebody on the other end of a door.",
+    "duration": 4.8,
+    "wer": 0.0,
+    "sha256": "e2b2d22c2ca1cc0a1b356395530ba53c4f4302f41170b53125f5ffe967619b10"
+  },
+  {
+    "id": "nc_r_cost",
+    "expected": "I chose the tape. I don't know what it will cost him. I need to get it out.",
+    "recognized": "I chose the tape. I don't know what it will cost him. I need to get it out.",
+    "duration": 4.983,
+    "wer": 0.0,
+    "sha256": "752bcd0285587572097d5ec2db200c056c7b7b6f81accd32542ce2e97eaf266f"
+  },
+  {
+    "id": "nf_lara_shake",
+    "expected": "Give me your hand. You're shaking.",
+    "recognized": "Give me your hand. You're shaking.",
+    "duration": 2.48,
+    "wer": 0.0,
+    "sha256": "db3433a60b288ba7f8e17dfaaf8c0158d0968f25ed209770a3e113731af48ca6"
+  },
+  {
+    "id": "nf_lara_cold",
+    "expected": "It's cold.",
+    "recognized": "It's cold.",
+    "duration": 1.193,
+    "wer": 0.0,
+    "sha256": "cdae98268b509cb5d4e86eefba5b3d17180b6debbcb92a2e8967218ebf7c51cb"
+  },
+  {
+    "id": "nf_lara_no",
+    "expected": "No, it isn't.",
+    "recognized": "No, it isn't.",
+    "duration": 0.96,
+    "wer": 0.0,
+    "sha256": "54a4394fb4cc24cca6c3f798cfe3c4d7520793f03f9b69cc70d79be6d47b23ac"
+  },
+  {
+    "id": "nf_lara_stay",
+    "expected": "I can't make it stop.",
+    "recognized": "I can't make it stop.",
+    "duration": 1.536,
+    "wer": 0.0,
+    "sha256": "3805bc2adecabd7ab96242df507f11a6bcfcce43060a03f622ee6e4edd9c2c2d"
+  },
+  {
+    "id": "nf_lara_listen",
+    "expected": "Don't try. Listen to my feet instead.",
+    "recognized": "Don't try. Listen to my feet instead.",
+    "duration": 3.402,
+    "wer": 0.0,
+    "sha256": "4f2f6061f29ff7d714b256a5925d26bbf133433df934a02c663656c7e11c3bd8"
+  },
+  {
+    "id": "nf_lara_good",
+    "expected": "There. You decided when to move.",
+    "recognized": "There, you decided when to move.",
+    "duration": 2.703,
+    "wer": 0.0,
+    "sha256": "c717fd8f775abd104105234d2aa0eb555da542fdaed901ff9b018af66c5e4435"
+  },
+  {
+    "id": "nf_lara_retry",
+    "expected": "It's all right. Nobody's keeping score here.",
+    "recognized": "It's alright. Nobody's keeping score here.",
+    "duration": 5.12,
+    "wer": 0.222,
+    "sha256": "91dd42c75400ab0293ade3156fa85785eb8db5775a8ef285daf7204d2dacacd0"
+  },
+  {
+    "id": "nf_lara_whatif",
+    "expected": "What if I can't stop him?",
+    "recognized": "Ugh, what if I can't stop him?",
+    "duration": 2.56,
+    "wer": 0.143,
+    "sha256": "69d2a49174cd9e8385e1c088bd3d6c38e0c24f2a2803337667a0d8353dcc02b1"
+  },
+  {
+    "id": "nf_lara_stop",
+    "expected": "Make yourself room. You've only got to hear the next move.",
+    "recognized": "Make yourself room. You've only got to hear the next move.",
+    "duration": 3.527,
+    "wer": 0.0,
+    "sha256": "e70c15a62af41a0c006a2990c552d121bdcf8f749e7eb8417af05024bd832691"
+  },
+  {
+    "id": "nf_lara_end",
+    "expected": "When the fighting's over, listen again. Don't forget that bit.",
+    "recognized": "When the fighting's over, listen again. Don't forget that bit.",
+    "duration": 4.56,
+    "wer": 0.0,
+    "sha256": "c3bd468817ce0650702e8d3cba295c8bbb2568819df70bd8d5262656cc93256f"
+  },
+  {
+    "id": "nf_cap_tape",
+    "expected": "Put the tape back. Nothing leaves this room.",
+    "recognized": "Put the tape back. Nothing leaves this room.",
+    "duration": 4.109,
+    "wer": 0.0,
+    "sha256": "e436036089d94c67bd84eb29dae6714c529636747aed044d276ba02329152613"
+  },
+  {
+    "id": "nf_cap_names",
+    "expected": "You keep them in files. I heard their voices.",
+    "recognized": "You keep them in files. I heard their voices.",
+    "duration": 3.607,
+    "wer": 0.0,
+    "sha256": "e29db0ce4f91078c57c193657194a6983469977e7bebe502697e48c2e3fea6c7"
+  },
+  {
+    "id": "nf_cap_cost",
+    "expected": "You have no idea what those names cost.",
+    "recognized": "You have no idea what those names cost.",
+    "duration": 3.178,
+    "wer": 0.0,
+    "sha256": "6cda1d7c8c94cfbeadfcc161d9152fde5446a3e975cdc07f7d1be912d8fa0030"
+  },
+  {
+    "id": "nf_cap_training",
+    "expected": "Someone taught you to fight.",
+    "recognized": "Someone taught you to fight.",
+    "duration": 2.148,
+    "wer": 0.0,
+    "sha256": "65738174974149c0417875a12b47b808bec909cecec240863669ce03e4c3fb76"
+  },
+  {
+    "id": "nf_cap_finn",
+    "expected": "Don't answer him. He's getting angry.",
+    "recognized": "Don't answer him! He's getting angry.",
+    "duration": 2.48,
+    "wer": 0.0,
+    "sha256": "b558606b8ab08c0dbf9fa075d011d03f08cf8fc3186ff7ff031fb623495a96bf"
+  },
+  {
+    "id": "nf_cap_husk",
+    "expected": "You came back.",
+    "recognized": "You came back.",
+    "duration": 1.04,
+    "wer": 0.0,
+    "sha256": "009aaca8fb8575f26375ba9c0b02fd4392d628ecafcb7ee819780a16354dd3ef"
+  },
+  {
+    "id": "nf_cap_go",
+    "expected": "Go! Get out of here!",
+    "recognized": "Go! Get out of here!",
+    "duration": 1.496,
+    "wer": 0.0,
+    "sha256": "b782f51125db8fdd7dcb29aaaa09d3b3217fa94c9c2a2e388a13ba8beb66ecac"
+  },
+  {
+    "id": "nf_cap_locked",
+    "expected": "I heard him too.",
+    "recognized": "I heard him too.",
+    "duration": 1.28,
+    "wer": 0.0,
+    "sha256": "847bba46c7fa9381fef4ec5fec56e3c3e0eb9827329f9f2533ab22e9030b0567"
+  },
+  {
+    "id": "nf_cap_tune",
+    "expected": "You know that tune.",
+    "recognized": "You know that tune.",
+    "duration": 1.26,
+    "wer": 0.0,
+    "sha256": "5e18e6c8b1bf03e3fa2d8fb94f6014bfd29857a40ef59549f0fddce9e3dc80ee"
+  },
+  {
+    "id": "nf_cap_wait",
+    "expected": "Wait.",
+    "recognized": "Wait.",
+    "duration": 0.582,
+    "wer": 0.0,
+    "sha256": "529ba77e1e0b162bdaf750c227f1aee86ea012758bc1dede301a38c6e2b853d6"
+  },
+  {
+    "id": "nf_rec_tape",
+    "expected": "The tape. It said you kept asking for me.",
+    "recognized": "the tape. It said you kept asking for me.",
+    "duration": 3.324,
+    "wer": 0.0,
+    "sha256": "d3026cc8523cc5e0c65f2d2652e21adbc76791459c73707a6e8d75598c400116"
+  },
+  {
+    "id": "nf_rec_ask",
+    "expected": "I did.",
+    "recognized": "I did.",
+    "duration": 0.64,
+    "wer": 0.0,
+    "sha256": "315f477d3f4c8ad17cbe1dd3bd0fd6a28f9a4df614ac3e856b3ee8c81a5bc748"
+  },
+  {
+    "id": "nf_rec_who",
+    "expected": "Who told you I was dead?",
+    "recognized": "Who told you I was dead?",
+    "duration": 1.496,
+    "wer": 0.0,
+    "sha256": "c8c32792c29fd9b9e0525a173ffab1afad3c7d1ca17322427f521154f825c4c1"
+  },
+  {
+    "id": "nf_rec_no",
+    "expected": "Not now. Please.",
+    "recognized": "Not now. Please.",
+    "duration": 2.8,
+    "wer": 0.0,
+    "sha256": "85a659498e22d42f94b9832f68e0fb8811f539322ef199211c4153562acb87b6"
+  },
+  {
+    "id": "nf_finn_motor",
+    "expected": "I've found a motor outside the yard. I'll get it running.",
+    "recognized": "I've found a motor outside the yard. I'll get it running.",
+    "duration": 4.16,
+    "wer": 0.0,
+    "sha256": "c32009d55d53213d722b61a6e79493ade501906c9c5a028589071db7936d2685"
+  },
+  {
+    "id": "nf_charlie_stair",
+    "expected": "Not the yard. Under the bells. I know the catches.",
+    "recognized": "Not the yard, under the bells, I know the catches.",
+    "duration": 3.76,
+    "wer": 0.0,
+    "sha256": "840ac1a180c071fccf7c5bfe94f3e60e6c9c69ecdf8857cc1d10ba4df11c4d38"
+  },
+  {
+    "id": "nf_choose_tape",
+    "expected": "And the tape?",
+    "recognized": "and the tape.",
+    "duration": 0.88,
+    "wer": 0.0,
+    "sha256": "e65dcf5dfbca0a187e3ee86136ecbbd4e79d08ddbf36fc8f295fdb7fa9deb4b6"
+  },
+  {
+    "id": "nf_charlie_leave",
+    "expected": "Leave it. They can keep their tape. Not you.",
+    "recognized": "Leave it. They can keep their tape. Not you.",
+    "duration": 5.04,
+    "wer": 0.0,
+    "sha256": "e23672de791932a9ffff9d3af17d6e672f0d99ec4e6965fcaf14d8b98c648f0d"
+  },
+  {
+    "id": "nf_hand_trust",
+    "expected": "If I let go?",
+    "recognized": "If I let go.",
+    "duration": 1.177,
+    "wer": 0.0,
+    "sha256": "1a5b3363066b07926e4343c238635ae482b2691e6b3e70b6a523ca6de48b3b66"
+  },
+  {
+    "id": "nf_hand_hold",
+    "expected": "Then I'll find you again. Come on.",
+    "recognized": "And I'll find you again. Come on.",
+    "duration": 2.64,
+    "wer": 0.125,
+    "sha256": "fe3d2145b7609b2f4f2e190e4fc42ceecc251bcee863254885bc7e61c9908bad"
+  },
+  {
+    "id": "nf_hand_finn",
+    "expected": "I heard you, Finn. I chose him.",
+    "recognized": "I heard you, Finn. I chose him.",
+    "duration": 3.2,
+    "wer": 0.0,
+    "sha256": "71f049b1ace97858a0019edea5e4d46dfa2d612a129017f1c9cbc4f92f30e245"
+  },
+  {
+    "id": "nf_hand_water",
+    "expected": "Why is there water down here?",
+    "recognized": "Why is there water down here?",
+    "duration": 2.366,
+    "wer": 0.0,
+    "sha256": "84d8a5a04039d9ff91807aa30b5dbcb62804c91ad8ea1a59857d482c680b4507"
+  },
+  {
+    "id": "nf_hand_just",
+    "expected": "It's just water.",
+    "recognized": "It's just water.",
+    "duration": 2.08,
+    "wer": 0.0,
+    "sha256": "e710fcb731b391d66f5b12b86c9f12cca41ee7774636e1379960c14d88ce8002"
+  },
+  {
+    "id": "nf_hand_before",
+    "expected": "That's what they said before.",
+    "recognized": "That's what they said before.",
+    "duration": 2.203,
+    "wer": 0.0,
+    "sha256": "adb049dae7b7e5d89a11e23788c65d824209faf8e9d039d38ef231c1450127bc"
+  },
+  {
+    "id": "nf_run_reason",
+    "expected": "I need to know what they did.",
+    "recognized": "I need to know what they did.",
+    "duration": 2.08,
+    "wer": 0.0,
+    "sha256": "f2238016b7dbb63620e9fdfc3bee3b8a8fa1932062eec603ece2bc20a52d054b"
+  },
+  {
+    "id": "nf_run_shaun_yes",
+    "expected": "Shaun got out. If this fails, we can still ask him.",
+    "recognized": "Sean got out! If this fails, we can still ask him.",
+    "duration": 3.84,
+    "wer": 0.0,
+    "sha256": "63e380adbca0b898589d61e11bc6de798fec6400abfbcd114e8bfb43f2b2dc52"
+  },
+  {
+    "id": "nf_run_shaun_no",
+    "expected": "Shaun didn't get out with us. I couldn't come back empty-handed.",
+    "recognized": "Sean didn't get out with us. I couldn't come back empty-handed.",
+    "duration": 4.647,
+    "wer": 0.0,
+    "sha256": "49c3b5577558a569d8692dc0a000499076feff6b8da29563bc9856ddca2f1d25"
+  },
+  {
+    "id": "nf_run_listen",
+    "expected": "Listen.",
+    "recognized": "Listen.",
+    "duration": 0.64,
+    "wer": 0.0,
+    "sha256": "832b3afa12adcf3ca481f5717793f6eff603f8dade80df754b874ec1051c3503"
+  },
+  {
+    "id": "nf_run_finn",
+    "expected": "We'll find another way.",
+    "recognized": "We'll find another way.",
+    "duration": 1.382,
+    "wer": 0.0,
+    "sha256": "bbec201f7e0206fa6d3372eac359a855c2816de92b2be14a7fa1793ce0c21cd8"
+  },
+  {
+    "id": "no_docs",
+    "expected": "Force Nine took the pumping station papers to Dusklight. Slater knows where they went.",
+    "recognized": "Force 9 took the pumping station papers to dustglight. Slater knows where they went.",
+    "duration": 5.269,
+    "wer": 0.071,
+    "sha256": "def4996c1d29b8248211899c13e5d82d7e4e5085252a438f9d9b422a32763a8c"
+  },
+  {
+    "id": "no_saved_cb",
+    "expected": "Shaun remembered a name. Said Slater would understand. Good thing you went back for him.",
+    "recognized": "Sean remembered a name, said Slater would understand. Good thing you went back for him.",
+    "duration": 5.363,
+    "wer": 0.0,
+    "sha256": "e058c88cc33bb0f55a0935557755f274b09f8d34a2532097e3671aa8140d365d"
+  },
+  {
+    "id": "no_city",
+    "expected": "City gates. Listen to that. All those people, and nobody\u2019s allowed to see a thing.",
+    "recognized": "City Gates! Listen to that! All those people and nobody's allowed to see a thing.",
+    "duration": 6.56,
+    "wer": 0.0,
+    "sha256": "d72a7efef2fa99f221baef50b284797768bf1edd32769aee2e55db43cd3a2160"
+  },
+  {
+    "id": "no_radio",
+    "expected": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+    "recognized": "Here, take my earpiece. Slaters got the arcade. I'll stay on the other end.",
+    "duration": 5.491,
+    "wer": 0.125,
+    "sha256": "3c1c14afc3b8c30435acf16a2501a76845c03ed4334f61c3793738f7a1cc85b2"
+  },
+  {
+    "id": "na_f14",
+    "expected": "That's our trail. Slater can read those stamps. Pocket it. The last gate is above us.",
+    "recognized": "That's our trail. Slater can read those stamps. Pocket it. The last gate is above us.",
+    "duration": 6.88,
+    "wer": 0.0,
+    "sha256": "e9a35bb3e92dbfd81a2266a7a122941e0bf28d9af2cd851543ad68c082f4d8e4"
+  },
+  {
+    "id": "nb_r01",
+    "expected": "That stamping. If our papers came through here, somebody stamped them.",
+    "recognized": "That's stamping. If our papers came through here, somebody stamped them.",
+    "duration": 5.352,
+    "wer": 0.091,
+    "sha256": "651ad530f35478782a491b850172e8e57a019ff847a26074854e5e27f70fe08b"
+  },
+  {
+    "id": "nb_r11",
+    "expected": "Go towards the little ticking latch, not the big bell. Close it. Then we're out.",
+    "recognized": "Go towards the little ticking latch, not the big bell. Close it. Then we're out.",
+    "duration": 5.84,
+    "wer": 0.0,
+    "sha256": "be812d6c57ea7bd90d408afc6b074d2ed5b47ac3b0bcfe0eb011f20b7d354def"
+  },
+  {
+    "id": "nb_w01",
+    "expected": "I can feel the same pipe mark from our copy. This goes to the transfer address.",
+    "recognized": "I can feel the same pipe mark from our copy. This goes to the transfer address.",
+    "duration": 4.942,
+    "wer": 0.0,
+    "sha256": "7b59bab79478365ecdeca8ed2225c7c3b530e3fda8a0725cb8efd47cdf0eb759"
+  },
+  {
+    "id": "nb_wx2",
+    "expected": "There's a little valve. I'll open it. That might take the strain off the pump.",
+    "recognized": "There's a little valve. I'll open it. That might take the strain off the pump.",
+    "duration": 5.187,
+    "wer": 0.0,
+    "sha256": "b95761e697a8139b5cd826072b9fb859d39b485065d640b25111b57921ce43a4"
+  },
+  {
+    "id": "nb_w10",
+    "expected": "Younger recipients. There's a bell under the water. Somebody was down there.",
+    "recognized": "Younger recipients, there's a bell under the water. Somebody was down there.",
+    "duration": 4.148,
+    "wer": 0.0,
+    "sha256": "2f8bde2fb90610555cb7a729d57a0da1eb7815f042ca8cc99b45ee323cc089b2"
+  },
+  {
+    "id": "nb_cx2",
+    "expected": "From outside. They made them learn to find a door, and then they took away the way out.",
+    "recognized": "From outside, they made them learn to find a door, and then they took away the way out.",
+    "duration": 6.165,
+    "wer": 0.0,
+    "sha256": "058fe2ad6ce963812983cdf41aca8451d6f189502b2d8cce891e9f4cca7524d1"
+  },
+  {
+    "id": "nm_post_prompt",
+    "expected": "Live wire. There's a receiver behind that shutter. Try the switch.",
+    "recognized": "Live wire. There's a receiver behind that shutter. Try the switch.",
+    "duration": 4.755,
+    "wer": 0.0,
+    "sha256": "2a4a073f45d69bb327a3e67de5b8afe5491d0d4174c9c54f0894df7dc5f4b427"
+  },
+  {
+    "id": "nm_post_ack",
+    "expected": "Lantern House. A service stair. Remember that.",
+    "recognized": "Lantern House? A service stair. Remember that.",
+    "duration": 4.863,
+    "wer": 0.0,
+    "sha256": "6aed1dee8be52139605f95b72e41b20a28eaa18a55e7f65101fd61b37896e1fd"
+  },
+  {
+    "id": "nm_memorial_saved",
+    "expected": "Shaun's bell is quiet tonight. Whatever happened down there, someone brought him out.",
+    "recognized": "Sean's bell is quiet tonight. Whatever happened down there, someone brought him out.",
+    "duration": 7.725,
+    "wer": 0.0,
+    "sha256": "3b4dbe95af9c30a7cb0d721948104790ca4bdb47ed15dfa395c80f05b1258aa5"
+  },
+  {
+    "id": "nc_w_entry",
+    "expected": "There is no echo in here. Even the air sounds padded. I can hear my own pulse.",
+    "recognized": "There is no echo in here. Even the air sounds padded. I can hear my own pulse.",
+    "duration": 6.047,
+    "wer": 0.0,
+    "sha256": "b11bd8215bba95ae1fd63e8be32a9b7f46fc6a73dde5d6131bfcd5602ea21b84"
+  },
+  {
+    "id": "nc_p_valve",
+    "expected": "Pressure fault. Shut the service sluice. Nobody comes through until the gauge settles.",
+    "recognized": "Pressure fault! Shut the service, loose. Nobody comes through until the gauge settles.",
+    "duration": 7.064,
+    "wer": 0.077,
+    "sha256": "88182e5b4a112712b73c28f2894e21ee0c511ad26248609839a363f1296b82a0"
+  },
+  {
+    "id": "nc_b_open",
+    "expected": "That's the city underneath us. It sounds as though it is falling away in every direction.",
+    "recognized": "That's the city underneath us. It sounds as though it is falling away in every direction.",
+    "duration": 5.617,
+    "wer": 0.0,
+    "sha256": "cc4dbb5297052645da4cea54328ca5ae88e8ba83ae4df683e2a42e97127ddc06"
+  },
+  {
+    "id": "nb_w02",
+    "expected": "That little pipe mark they stamped on the register. Those transfers went somewhere down here.",
+    "recognized": "That little pipe mark they stamped on the register. Those transfers went somewhere down here.",
+    "duration": 5.84,
+    "wer": 0.0,
+    "sha256": "560e313a36d3271d46a0688d68cfb508ed4bbcf86eaac48d929ea0c81d8e1365"
+  },
+  {
+    "id": "nm_arcade_radio_known",
+    "expected": "Same transfer. They said the service stair was clear. So they're using the church to hide it.",
+    "recognized": "Same transfer. They said the service stair was clear, so they're using the church to hide it.",
+    "duration": 6.222,
+    "wer": 0.0,
+    "sha256": "41aeb0347d40e1f4d2b1f9b3b623af0d43f7c7de1fa26db01e3d8067e2fc30f7"
+  },
+  {
+    "id": "na_f06",
+    "expected": "Find the angry pipe. Hold its valve until the pitch falls and you hear the bell. Then let go.",
+    "recognized": "Find the angry pipe, hold its valve until the pitch falls and you hear the bell. Then, let go.",
+    "duration": 6.798,
+    "wer": 0.0,
+    "sha256": "8ad22efcc766ba3af88c40d8bba8e6fc6f71706b57276792cdbdb7477fb4e1c5"
+  },
+  {
+    "id": "nm_market_notice2",
+    "expected": "Missing workers are to report to the Department of Missing Workers. Attendance is compulsory.",
+    "recognized": "Missing workers are to report to the Department of Missing Workers. Attendance is compulsory.",
+    "duration": 6.519,
+    "wer": 0.0,
+    "sha256": "5aa78f7e9bfa2afc786338e0ecafd3afccf93f838e147315b4a1b32b43b1f2e5"
+  },
+  {
+    "id": "nm_arcade_won",
+    "expected": "My reputation's gone. Come close. The evidence is in the church vault.",
+    "recognized": "My reputation's gone. Come close. The evidence is in the church vault.",
+    "duration": 6.48,
+    "wer": 0.0,
+    "sha256": "ba32019f7cc17e19db0017d2e1555d117cbbea0d43e9ef4fb18f06e9ea7d4469"
+  },
+  {
+    "id": "na_l09",
+    "expected": "She's through. Look at that. One name missing from their queue. Go, before the next patrol.",
+    "recognized": "She's through. Look at that. One name missing from their cue. Go before the next patrol.",
+    "duration": 6.946,
+    "wer": 0.062,
+    "sha256": "f6964eda8f2b80f5818d4ecc38d40d17916972067910618a5173acee942d29e7"
+  },
+  {
+    "id": "na_f08",
+    "expected": "My mate's trapped behind the lower grate. Please. I can hear him knocking. I can't get to him.",
+    "recognized": "My mates trapped behind the lower grate. Please, I can hear him knocking. I can't get to him.",
+    "duration": 6.48,
+    "wer": 0.1,
+    "sha256": "2d77f68de34ea84f7a72a8bf84d5a4c894bdd22309fcdc5f7e847a810810dc09"
+  },
+  {
+    "id": "na_f12",
+    "expected": "Vent's clear. The cabinet's unlocked. We can't know what happened below. Let's get the docket.",
+    "recognized": "Vince Clear, the cabinet's unlocked. We can't know what happened below. Let's get the docket.",
+    "duration": 5.883,
+    "wer": 0.105,
+    "sha256": "ce6daa277c95a733e5697318175cad24bdaa46215e5f9867413264749b3d36fc"
+  },
+  {
+    "id": "na_r10",
+    "expected": "That's Slater's market above us. Keep the docket safe, he'll know that stamp.",
+    "recognized": "That Slater's Market above us. Keep the docket safe. He'll know that stamp.",
+    "duration": 4.56,
+    "wer": 0.062,
+    "sha256": "902f4703beca9a9b4d26dfa071e7ee7c5da770abba9a95d459334abf852b50ab"
+  },
+  {
+    "id": "nm_church_cache_unknown",
+    "expected": "There's a pouch under that stair. Stones. Somebody's been leaving help for whoever comes next.",
+    "recognized": "There's a pouch under that stair. Stones. Somebody's been leaving help for whoever comes next.",
+    "duration": 6.758,
+    "wer": 0.0,
+    "sha256": "a8e0682f1b83810e6e34aafe95ef58baf0cfdace8decb2157d2cee60b9562fbe"
+  },
+  {
+    "id": "nm_arcade_hello",
+    "expected": "And now, an audience! Excellent. Haven't had a real game since Tuesday. Come closer, sunshine.",
+    "recognized": "And now, an audience... excellent. Haven't had a real game since Tuesday. Come closer, sunshine.",
+    "duration": 8.137,
+    "wer": 0.0,
+    "sha256": "cc37016a0bc6b46d75abeb3998ec7c06c6dab43b19e86f4883aa4040f033413c"
+  },
+  {
+    "id": "nb_r04",
+    "expected": "Mara Venn. Retained. Household confirmed.",
+    "recognized": "Maravan retained household confirmed",
+    "duration": 4.24,
+    "wer": 0.4,
+    "sha256": "ba920430d30552103e7ed3111510b58eac8ae18d5a5def21ab9877a9365f3dc4"
+  },
+  {
+    "id": "nm_arcade_radio_unknown",
+    "expected": "Did you catch that? The church is receiving crates. And they talk about workers as if they're cargo.",
+    "recognized": "Did you catch that? The church is receiving crates, and they talk about workers as if they're cargo.",
+    "duration": 6.24,
+    "wer": 0.0,
+    "sha256": "3dd2baa9768605a70c4c6eedcc1c96fa3a8d3654d6bb1cdac78408129d07d3c7"
+  },
+  {
+    "id": "na_l10",
+    "expected": "I'll try the other queue. Keep the docket safe. Somebody needs to know where all these papers went.",
+    "recognized": "I'll try the other cue. Keep the docket safe. Somebody needs to know where all these papers went.",
+    "duration": 6.754,
+    "wer": 0.053,
+    "sha256": "6a578574d9f1de243c7d50b035d335e8bc632d29029b3a971fc4d4513bee2019"
+  },
+  {
+    "id": "nb_r09",
+    "expected": "Original register opened. Copying of personal names is forbidden. Return drawer to closed position.",
+    "recognized": "Original register opened. Copying of personal names is forbidden. Return drawer to closed position.",
+    "duration": 7.102,
+    "wer": 0.0,
+    "sha256": "d5501ffaa9b78eab0ed0b6a9912ff3fc69cd25c121baa36d43b0c172e5b41724"
+  },
+  {
+    "id": "nm_market_door",
+    "expected": "Private arcade. Rules of the house. The Ministry's not invited, and neither are you without a password.",
+    "recognized": "Private arcade, rules of the house. The ministry's not invited, and neither are you without a password.",
+    "duration": 7.04,
+    "wer": 0.0,
+    "sha256": "3a52b06c5de45119f500cf66e4fd038541ab8e10f00938abfb889f7436855f46"
+  },
+  {
+    "id": "na_l02",
+    "expected": "Tune until the crackle fades. Hold Listen to lock the channel.",
+    "recognized": "Tune until the crackle fades. Hold listen to lock the channel.",
+    "duration": 4.386,
+    "wer": 0.0,
+    "sha256": "5d4b04749d9f9e53568e210428f11d788d025d55a1fabf27a4315276a009ccbf"
+  },
+  {
+    "id": "nm_arcade_radio",
+    "expected": "Lantern House receiving. Every crate accounted for. Every worker accounted for. End of transmission.",
+    "recognized": "Lantern House receiving, every crate accounted for, every worker accounted for. End of transmission.",
+    "duration": 7.725,
+    "wer": 0.0,
+    "sha256": "7f98a26423fb7c7f4ff6dfe3ff6c90adb6907b5da7a74c7435046ebd80d23707"
+  },
+  {
+    "id": "nm_arcade_cover",
+    "expected": "We'll play. They hear a racket, I keep my business. You keep the ball coming, I'll tell you what I know.",
+    "recognized": "We'll play. They hear a racket. I keep my business. You keep the ball coming. I'll tell you what I know.",
+    "duration": 7.627,
+    "wer": 0.0,
+    "sha256": "826c38a747b0924e9f677077d993ab70c6eb53231ccecc7e34d805c455e5056d"
+  },
+  {
+    "id": "nm_memorial",
+    "expected": "One bell for each missing worker. They took the names from the wall, so we listen for the sound instead.",
+    "recognized": "One bell for each missing worker. They took the names from the wall. So we listened for the sound instead.",
+    "duration": 7.941,
+    "wer": 0.05,
+    "sha256": "17cb98d1fa1158eb840d77c5ceb3438dd43d60314b30157cfdd23e8168526832"
+  },
+  {
+    "id": "nm_arcade_suspicion",
+    "expected": "You want to talk about the pumping station in the middle of my shop? Are you trying to get me arrested?",
+    "recognized": "You want to talk about the pumping station in the middle of my shop? Are you trying to get me arrested?",
+    "duration": 8.8,
+    "wer": 0.0,
+    "sha256": "98cea31527cf35f27e32317cd4c30c05aeed847e6aa5f43ea3e8cdd1b6b18d99"
+  },
+  {
+    "id": "nm_arcade_mid",
+    "expected": "Uniforms took boxes from the station. Keep the ball coming.",
+    "recognized": "Uniforms took boxes from the station. Keep the ball coming.",
+    "duration": 4.47,
+    "wer": 0.0,
+    "sha256": "1fddfd05b7fe70cf2931a1b94664604d1b369f0aab09528b5109c0f337b44ca3"
+  },
+  {
+    "id": "no_shaun",
+    "expected": "At the pumping station, did you save Shaun? Left, yes. Right, no.",
+    "recognized": "At the pumping station, did you save Sean? Left. Yes. Right. No.",
+    "duration": 7.84,
+    "wer": 0.0,
+    "sha256": "913385e33527349f8669391d955251242dbd25c6547f6028a77c4aa7a2857d9b"
+  },
+  {
+    "id": "nb_c02",
+    "expected": "When the bell rings, stop. Turn towards the voice. Find the door yourself.",
+    "recognized": "When the bell rings, stop. Turn towards the voice. Find the door yourself.",
+    "duration": 6.969,
+    "wer": 0.0,
+    "sha256": "c9faea1fbf2770b896611a0639d1e300b94e23047b3d2420c122fd8f600ce55c"
+  },
+  {
+    "id": "nc_p_recovery",
+    "expected": "You're safe in the recess. You can stay here until the feet move away. When you're ready, take the hatch.",
+    "recognized": "You're safe in the recess. You can stay here until the feet move away. When you're ready, take the hatch.",
+    "duration": 6.56,
+    "wer": 0.0,
+    "sha256": "113eee77a65a26644a0971daff231a6d01a7595625a089a6a920221abe8adf13"
+  },
+  {
+    "id": "na_l11",
+    "expected": "That woman knows who she's looking for. The papers might tell us where they went.",
+    "recognized": "That woman knows who she's looking for. The papers might tell us where they went.",
+    "duration": 6.08,
+    "wer": 0.0,
+    "sha256": "dc0a6c16a015000c7f780c8fcb7cf3bf38c612b5b76c6e4c074cb33665fcdc8d"
+  },
+  {
+    "id": "nm_memorial_left",
+    "expected": "They rang Shaun's bell again this morning. Nobody knows if he'll come back. We ring it until somebody does.",
+    "recognized": "They rang Sean's bell again this morning. Nobody knows if he'll come back. We ring it until somebody does.",
+    "duration": 8.443,
+    "wer": 0.0,
+    "sha256": "a3d2a985e5cc5521da67bcdb717e3cdf5cd7f1d9b26b5d9395f75e24d34edf44"
+  },
+  {
+    "id": "nb_c06",
+    "expected": "They learned how to find a door they couldn't open.",
+    "recognized": "Huh. They learned how to find a door they couldn't open.",
+    "duration": 5.166,
+    "wer": 0.091,
+    "sha256": "262af198b692638d1a5f40217a35f6641c86edfdd75ab93077708656c5b67ca1"
+  },
+  {
+    "id": "nm_church_cache_known",
+    "expected": "The service stair from the radio. Under the bottom step, someone's left a little pouch of stones. Take one.",
+    "recognized": "The service stair from the radio. Under the bottom step, someone's left a little pouch of stones. Take one.",
+    "duration": 10.572,
+    "wer": 0.0,
+    "sha256": "aefd3f4ec024b9e14cc8085f321dff43d3fe0c7b5c89af2dc6f7b2e019f4f657"
+  },
+  {
+    "id": "nc_b_reply",
+    "expected": "Bit late to be sensible. Tell me when your boots hit solid ground.",
+    "recognized": "Bit late to be sensible. Tell me when your boots hit solid ground.",
+    "duration": 5.701,
+    "wer": 0.0,
+    "sha256": "cd2b52b98ea10f6ff726b2c3039444199c2293b10ddf443f16d1243d658af39f"
+  },
+  {
+    "id": "nc_w_norecord",
+    "expected": "The list is gone. There's no name readout left for them to trace. Let's get clear before they notice the rest.",
+    "recognized": "The list is gone, there's no name readout left for them to trace. Let's get clear before they notice the rest.",
+    "duration": 6.675,
+    "wer": 0.0,
+    "sha256": "05ae889c89d28bf546bbb06b1cc3dc5fc81473d7a4b649a14df890bafcfc2e5f"
+  },
+  {
+    "id": "nc_w_destroy",
+    "expected": "We lose the original, but they lose the names. We know what we heard.",
+    "recognized": "We lose the original, but they lose the names. We know what we heard.",
+    "duration": 4.24,
+    "wer": 0.0,
+    "sha256": "2dc59acb24191a9f4855b428b92d96ec9ce98f25011bb72b51aa9b4126ec171e"
+  },
+  {
+    "id": "na_l07",
+    "expected": "That's the guard's call. At the arch, answer with it. Repeat if you need to.",
+    "recognized": "That's the guard's call! At the arch, answer with it. Repeat if you need to.",
+    "duration": 5.6,
+    "wer": 0.0,
+    "sha256": "49adebdb65d1c438fac878f68572d7fa7d0564051c49133502e98d4c58774ea9"
+  },
+  {
+    "id": "na_r09",
+    "expected": "The courier hasn't made it yet. He knows the back steps, though. I'll wait for him here. Thank you for stopping.",
+    "recognized": "The courier hasn't made it yet. He knows the back steps though. I'll wait for him here. Thank you for stopping.",
+    "duration": 8.4,
+    "wer": 0.0,
+    "sha256": "de77a3c290d43951310844b6a9faafcab82010c80356a7b69943d61b7395a34d"
+  },
+  {
+    "id": "nc_p_still",
+    "expected": "Finn. Quiet. Where's he gone?",
+    "recognized": "Finn, quiet. Where's he gone?",
+    "duration": 3.2,
+    "wer": 0.0,
+    "sha256": "439b50379917b5e46f9277612b16ab0bd71b074505f00c700280b461aacb79aa"
+  },
+  {
+    "id": "nc_w_intake",
+    "expected": "Examination candidate. Approach the station. Wait for the recorded evidence. Your account will be retained.",
+    "recognized": "examination candidate. Approach the station. Wait for the recorded evidence. Your account will be retained.",
+    "duration": 11.899,
+    "wer": 0.0,
+    "sha256": "a3a352e229b00fbbea49f10f2377c37eb164a0f98d3be3e3cf8640a0d47ab50e"
+  },
+  {
+    "id": "na_f11",
+    "expected": "He's breathing. Thank you. Tell somebody we were here.",
+    "recognized": "He's breathing. Thank you. Tell somebody we were here.",
+    "duration": 5.033,
+    "wer": 0.0,
+    "sha256": "d17b4c5649dd899f8ae8b5e4ad510a7423efc592991acb0f54048fc4eb9f02d6"
+  },
+  {
+    "id": "nc_w_private",
+    "expected": "That voice from the private cylinder. The instructions have changed, but the way they wait for an answer has not.",
+    "recognized": "that voice from the private cylinder. The instructions have changed, but the way they wait for an answer has not.",
+    "duration": 7.715,
+    "wer": 0.0,
+    "sha256": "0111fd22058d00833d323113400e5e8199654b569d785965b0900968fef47215"
+  },
+  {
+    "id": "na_l06",
+    "expected": "Refile all names under numbers. The east arch countersign follows.",
+    "recognized": "Refile all names under numbers. The East Arch Counter Sign follows.",
+    "duration": 6.56,
+    "wer": 0.2,
+    "sha256": "2d766e27045382059e0bd77a56191b1be9b287162da298435566f5800234c11b"
+  },
+  {
+    "id": "nc_w_false_one",
+    "expected": "Alarm first, then the gate shut. They still had time. That report's backwards.",
+    "recognized": "Alarm first, then the gate shut. They still had time. That reports backwards.",
+    "duration": 6.021,
+    "wer": 0.143,
+    "sha256": "5775c8d6880ec97ef7346ce738651a6b600b850ef5dd3762341392aff61822f4"
+  },
+  {
+    "id": "na_r05",
+    "expected": "Here's that footway. Narrow and shorter, or the public platform. Which way?",
+    "recognized": "Here's that footway, narrow and shorter, or the public platform, which way?",
+    "duration": 4.875,
+    "wer": 0.0,
+    "sha256": "e62f5a9d7c4dc4547c680039757ced56169b9d980b2a4ae91f94babad170027a"
+  },
+  {
+    "id": "na_l05",
+    "expected": "Answer that call. Left is low, middle is middle, right is high. Repeat to hear it again.",
+    "recognized": "Answer that call. Left is low, middle is middle. Right is high. Repeat to hear it again.",
+    "duration": 8.605,
+    "wer": 0.0,
+    "sha256": "63ba149dca20c39d2809414c1e4ee0ac167854f892b125713e43b98dcf6e0c4e"
+  },
+  {
+    "id": "na_f04",
+    "expected": "These aren't serial numbers. Someone scratched the workers' names into the metal. They must have done it in the dark.",
+    "recognized": "These aren't serial numbers. Someone scratch the workers' names into the metal. They must have done it in the dark.",
+    "duration": 7.252,
+    "wer": 0.048,
+    "sha256": "6786fff23a5e231aeedf7be06619f74729ec2ed06e70386dccaeaefb28f25053"
+  },
+  {
+    "id": "na_r02",
+    "expected": "Good. Low knock: clear lane. The horn means wait.",
+    "recognized": "Good! Low knock, clear lane. The horn means weight.",
+    "duration": 5.697,
+    "wer": 0.111,
+    "sha256": "614ed1d3b5000605b74bba1f2376609c7ce2df66948d48086bbd194a5c30e90b"
+  },
+  {
+    "id": "nc_p_trace",
+    "expected": "They've seen the ward record disappear. This patrol is already searching. Don't give them a second sound to follow.",
+    "recognized": "They've seen the word record disappear. This patrol is already searching. Don't give them a second sound to follow.",
+    "duration": 7.44,
+    "wer": 0.048,
+    "sha256": "c9882b98eaea686aade76cd20d28f7cb8b043eae4989c511f6b9fde49f1d9a42"
+  },
+  {
+    "id": "nm_arcade_lost",
+    "expected": "Terrible racket. Perfect cover. The evidence is in the church vault.",
+    "recognized": "terrible racket, perfect cover. The evidence is in the church vault.",
+    "duration": 5.913,
+    "wer": 0.0,
+    "sha256": "4d7724dde6064194399b39c61ef3bf94e70d8be6a44bcfb7c898b959061bcb22"
+  },
+  {
+    "id": "nc_w_keep",
+    "expected": "I'll take the list. But their names stay off the radio.",
+    "recognized": "I'll take the list, but their names stay off the radio.",
+    "duration": 3.708,
+    "wer": 0.0,
+    "sha256": "ceeb7a258be1d78dd50bba3d145bab85a34c873f6b4cb6e18af07c0a1658c8e2"
+  },
+  {
+    "id": "nb_r08",
+    "expected": "Two seals. Match each bell pattern to the clerk's status. Repeat if you need to.",
+    "recognized": "Two seals match each bell pattern to the clerk's status. Repeat if you need to.",
+    "duration": 5.28,
+    "wer": 0.0,
+    "sha256": "0ebcaa282f1255976cd1e21820ceabe43072e4f40d9dac6f82495bae0ffa23e3"
+  },
+  {
+    "id": "nb_r03",
+    "expected": "Three desks. Each clerk has a different bell code. Follow the ticking one first. You might learn where the papers went.",
+    "recognized": "Three deaths. Each clerk has a different bell code. Follow the ticking one first. You might learn where the papers went.",
+    "duration": 6.88,
+    "wer": 0.048,
+    "sha256": "dac839821fba1630b27f9766cdec61ea663f5f2e37820572c3fa81873c65f086"
+  },
+  {
+    "id": "nc_w_trace",
+    "expected": "They've logged the record being taken. Someone will come looking. Stay clear of the open channel. Keep the paper on you.",
+    "recognized": "They've logged the record being taken. Someone will come looking. Stay clear of the open channel. Keep the paper on you.",
+    "duration": 7.357,
+    "wer": 0.0,
+    "sha256": "74ef2c2044037d90e112a4df2bf9dbb18809a3acbc45df5215c8c2263ae10539"
+  },
+  {
+    "id": "nc_p_lower",
+    "expected": "You sent the pressure below. Hear that current? It'll cover your steps on the wet side, but moving in it will be slower.",
+    "recognized": "You sent the pressure below. Hear that current? It'll cover your steps on the wet side, but moving in it will be slower.",
+    "duration": 7.28,
+    "wer": 0.0,
+    "sha256": "deb0b2e17a48cccc22a701473ac1a603e546331cd44e8c83ca9048e10e2da228"
+  },
+  {
+    "id": "nm_post_transmission",
+    "expected": "Control to Lantern House. Transfer complete. Keep the service stair clear until sixth bell. Repeat, service stair clear.",
+    "recognized": "Control to Lantern House. Transfer complete. Keep the service stair clear until 6th Bell. Repeat. Service stair clear.",
+    "duration": 9.907,
+    "wer": 0.056,
+    "sha256": "e6890f8bea593b22931264cce43d237a2140d36b2ffe894ccec9b92d4bf9a34c"
+  },
+  {
+    "id": "nb_r05",
+    "expected": "Ivo Tern. Transferred to custodial service. Name no longer required.",
+    "recognized": "Evo-turn, transferred to custodial service. Name no longer required.",
+    "duration": 6.473,
+    "wer": 0.2,
+    "sha256": "7364a2de3e3ba948f15b6c1c5705b10987d764fc96dab52b7e68bc12cd7b8e65"
+  },
+  {
+    "id": "na_f13",
+    "expected": "Force Nine freight docket. Sealed papers. They've scratched the destination out, but left the stamp.",
+    "recognized": "Force 9 freight docket. Sealed papers. They've scratched the destination out, but left the stamp.",
+    "duration": 7.44,
+    "wer": 0.0,
+    "sha256": "56c9a761766555c2de2e80ec2b9723c31284a884910175f04b861c457c1e5940"
+  },
+  {
+    "id": "na_f03",
+    "expected": "Hissing rack ahead. Explore if you like. Interact near any find, or at the rack.",
+    "recognized": "Hissing rack ahead, explore if you like. Interact near any find or at the rack.",
+    "duration": 6.32,
+    "wer": 0.0,
+    "sha256": "fbc2fefe0cc180c6153add103f5888139ee6f44cf47cf8ca4ae6d4191b47c0af"
+  },
+  {
+    "id": "nm_market_notice",
+    "expected": "Citizens. The public silence inspection has been postponed. Please make yourselves audible so we can tell who's being quiet.",
+    "recognized": "Citizens, the public's silence inspection has been postponed. Please make yourselves audible so we can tell who's being quiet.",
+    "duration": 8.887,
+    "wer": 0.05,
+    "sha256": "2f92a95beed71ae19a370782a1d8e5981b6624448255e7aca3ac1b99c3e60513"
+  },
+  {
+    "id": "nb_w05",
+    "expected": "I can hear people up there. If we shut their water off, it's quicker for us. If we balance both, we may keep their supply.",
+    "recognized": "I can hear people up there. If we shut their water off, it's quicker for us. If we balance both, we may keep their supply.",
+    "duration": 9.07,
+    "wer": 0.0,
+    "sha256": "860015088a2e9841be47e0934ba45e974a3ffe0551daec3720d6998904b39761"
+  },
+  {
+    "id": "nm_arcade_vault",
+    "expected": "The Lantern House, far end of the nave. The bells mask your steps. If they stop, freeze. Their ears are better than mine.",
+    "recognized": "The lantern house far end of the nave. The bells mask your steps. If they stop, freeze. Their ears are better than mine.",
+    "duration": 10.343,
+    "wer": 0.0,
+    "sha256": "0669e6c56fce5625d02bd33f0caf8030ef2c272796c9f8d27474412e2ce8fbe5"
+  },
+  {
+    "id": "na_r07",
+    "expected": "Carry it and make one extra crossing, or let him try the back steps.",
+    "recognized": "carry it and make one extra crossing. Or let him try the back steps.",
+    "duration": 5.141,
+    "wer": 0.0,
+    "sha256": "35495a02c017f13522ae4cb2d476a05d16562c3f8143a97cfad0a273a8e59de4"
+  },
+  {
+    "id": "nb_r06",
+    "expected": "Edda Sorn. Pending verification. No personal record will be issued.",
+    "recognized": "Edison. Pending verification. No personal record will be issued.",
+    "duration": 7.2,
+    "wer": 0.2,
+    "sha256": "350852ae6c3faed79c93193d02403e541e17dddb01809ece7d22efa8430c73b1"
+  },
+  {
+    "id": "nb_r10",
+    "expected": "The transfer address is stamped on every page. Same little pipe mark. I can take a rubbing, but that bell will bring someone.",
+    "recognized": "The transfer address is stamped on every page. Same little pipe mark. I can take a rubbing, but that bell will bring someone.",
+    "duration": 8.325,
+    "wer": 0.0,
+    "sha256": "9b40d407d2cf49d135eda26b4c2f5abda72819f45afeb5f53c29c039b8035789"
+  },
+  {
+    "id": "nc_w_false_two",
+    "expected": "Boots first, then the alarm. He was already moving. They've written it backwards.",
+    "recognized": "Boots first, then the alarm. He was already moving. They've written it backwards.",
+    "duration": 6.705,
+    "wer": 0.0,
+    "sha256": "a482445365e7e271f47a7c6bff51e300510e070d659067ccc1e49c2622f0cb8d"
+  },
+  {
+    "id": "nb_rx1",
+    "expected": "Appeal returned unopened. Missing member of household. Reason for refusal: applicant unable to supply an address of transfer.",
+    "recognized": "Appeal returned unopened, missing member of household. Reason for refusal. Applicant unable to supply an address of transfer.",
+    "duration": 9.39,
+    "wer": 0.0,
+    "sha256": "fab91e3c2c8cf8b2e744918214da04a0f8fe396c9458a7a8bfe42ff63a8fd806"
+  },
+  {
+    "id": "nb_w06",
+    "expected": "Left is the street. Right is below. Give the quieter pipe more water, then let go.",
+    "recognized": "Left is the street. Right is below. Give the quieter pipe more water, then let go.",
+    "duration": 8.956,
+    "wer": 0.0,
+    "sha256": "4238a5d47ed2fc16023dba486d1cff50b5ba3190f97fda44dd9238693180c6f3"
+  },
+  {
+    "id": "nm_post_tune",
+    "expected": "Turn towards the receiver and hold Listen. Let the message finish. Release Listen, then press Interact if you want to leave.",
+    "recognized": "Turn towards the receiver and hold. Listen. Let the message finish. Release, listen. Then press interact if you want to leave.",
+    "duration": 11.84,
+    "wer": 0.0,
+    "sha256": "e31c76a5bd557bd3c03e104607208eb818a2af60a76a0664e390c6acc2a1584f"
+  },
+  {
+    "id": "na_r08",
+    "expected": "You brought it. Thank you. Take my Lantern Quarter token. Tell them you helped us.",
+    "recognized": "You brought it. Thank you. Take my lantern quarter token. Tell them you helped us.",
+    "duration": 6.394,
+    "wer": 0.0,
+    "sha256": "38aaa069c4793ee78048d8d0bbc7fb3142ed62430e4dfcd4e274fac526a9c934"
+  },
+  {
+    "id": "nc_r_warning",
+    "expected": "That's the motor under the awning on your right. The loading crane blocks the other fork. Follow the motor, not the machine beside it.",
+    "recognized": "That's the motor under the awning on your right. The loading crane blocks the other fork. Follow the motor, not the machine beside it.",
+    "duration": 7.748,
+    "wer": 0.0,
+    "sha256": "6bd5799d0f5686c850181599ba9cae51c19a5f94ebcec6849f76ed2a3235b217"
+  },
+  {
+    "id": "nb_c05",
+    "expected": "One bell through a doorway, the other behind a screen. Which sounds clearer? Repeat if needed.",
+    "recognized": "One bell through a doorway, the other behind a screen, which sounds clearer, repeat if needed.",
+    "duration": 7.952,
+    "wer": 0.0,
+    "sha256": "2658af6805621f569fcb392b183c62dab4a1c608384ad615d1d7aa6d2c29e3aa"
+  },
+  {
+    "id": "nc_p_pass",
+    "expected": "The woman from the listening post got out with that pass. She warned us which service throat the patrol uses. I'll keep the call open.",
+    "recognized": "The woman from the listening post got out with that pass. She warned us which service throat the patrol uses. I'll keep the call open.",
+    "duration": 9.267,
+    "wer": 0.0,
+    "sha256": "692e400fbd2ef3fec00b8af7a654e527c7d062eac1ef590aa6ddaa2615f35c4b"
+  },
+  {
+    "id": "na_l03",
+    "expected": "Packet Five. Sealed papers beneath Lantern House. No names on this channel. Here's the call.",
+    "recognized": "Packet 5, sealed papers beneath Lantern House. No names on this channel. Here's the call.",
+    "duration": 7.993,
+    "wer": 0.0,
+    "sha256": "deb3ca83c9de506c06724d2389e7641ca540da1ebc69262b8f375fc73606607f"
+  },
+  {
+    "id": "nm_market_arrival",
+    "expected": "District Five. Slater can read that stamp. Follow his arcade tune when you're ready.",
+    "recognized": "District 5! Slater can read that stamp. Follow his arcade tune when you're ready.",
+    "duration": 5.172,
+    "wer": 0.0,
+    "sha256": "86056299511f1fa1f06ead6ec65d9b44054156d61160e91b4ab269cfb46ef815"
+  },
+  {
+    "id": "nm_arcade_arrival",
+    "expected": "There's Slater's cabinet. Lovely racket, isn't it? Ministry won't hear us over that. Find him when you're ready.",
+    "recognized": "There's Slater's cabinet. Lovely racket, isn't it? Ministry won't hear us over that. Find him when you're ready.",
+    "duration": 7.267,
+    "wer": 0.0,
+    "sha256": "d9b5ddb339fc2828921730a66e7643851fb27920041fca1650958dbf40863835"
+  },
+  {
+    "id": "nc_w_guidance",
+    "expected": "That ticking is an examination station. Walk to it and hold Listen. You can leave the route and investigate any of the other records first.",
+    "recognized": "That ticking is an examination station. Walk to it and hold listen. You can leave the route and investigate any of the other records first.",
+    "duration": 8.8,
+    "wer": 0.0,
+    "sha256": "2c77aa37d19d488f859081c8c5afadcc838076fdfd50ff965d14f54b1d3856d0"
+  },
+  {
+    "id": "nm_church_entry",
+    "expected": "Twenty steps and the city's gone. The bell marks the gate. Safe this side. Have a wander.",
+    "recognized": "20 steps and the city's gone, the bell marks the gate. Safe this side. Have a wander.",
+    "duration": 6.991,
+    "wer": 0.056,
+    "sha256": "b9873543baea3da7b64526db5533b0d9418ced02d2b3284180d6cd2fab1bf9a1"
+  },
+  {
+    "id": "nb_w09",
+    "expected": "Treatment incident. Younger recipients reported ringing in the ears after exposure to the water. Continue monitoring below the marked line.",
+    "recognized": "treatment incident. Younger recipients reported ringing in the ears after exposure to the water. Continue monitoring below the marked line.",
+    "duration": 11.192,
+    "wer": 0.0,
+    "sha256": "1ac527be11896e014a84ee5df4bc263d9eb138cffd92cc7ee129648a3c0cb00a"
+  },
+  {
+    "id": "nm_church_threshold",
+    "expected": "The church has ears. Move when the bell rings. Stop at the latch click, even if you hear the echo. The vault is straight ahead.",
+    "recognized": "The church has ears, move when the bell rings. Stop at the latch click, even if you hear the echo. The vault is straight ahead.",
+    "duration": 9.661,
+    "wer": 0.0,
+    "sha256": "b186c2060a05f8d4d9f4556cff4c260629af23d958f3df383831767a831c9089"
+  },
+  {
+    "id": "nb_wx1",
+    "expected": "Return bypass. Open before raising intake pressure. Domestic supply is reserved for upper districts; treatment water must remain separate.",
+    "recognized": "Return bypass, open before raising intake pressure. Domestic supply is reserved for upper districts. Treatment water must remain separate.",
+    "duration": 12.08,
+    "wer": 0.0,
+    "sha256": "24a687c7f5855c6962e472e98edd40674846268f1a8390d5d4f3bd59ca7ebd02"
+  },
+  {
+    "id": "nb_w04",
+    "expected": "Distribution notice. Upper branch: domestic allocation. Lower branch: treatment. Cross-feed is prohibited. All exceptions will be recorded.",
+    "recognized": "Distribution notice, upper branch, domestic allocation, lower branch, treatment, cross feed is prohibited, all exceptions will be recorded.",
+    "duration": 13.824,
+    "wer": 0.0,
+    "sha256": "6b4e706202453e7cc5ffd990625f39ee45403d4e531e16fdcbc0b7e9fdb9cf61"
+  },
+  {
+    "id": "nc_b_route",
+    "expected": "The deck is yours to explore. The relay knocks from the middle. Listen or interact when you reach it. That is where we can get a channel out.",
+    "recognized": "The deck is yours to explore. The relay knocks from the middle. Listen or interact when you reach it. That is where we can get a channel out.",
+    "duration": 9.015,
+    "wer": 0.0,
+    "sha256": "761238d8ebc345d913ceba494e63c742d88a1cbc745f44845552f5ddf4942db7"
+  },
+  {
+    "id": "na_r04",
+    "expected": "A footway. It'll get us round one live track instead of through it. When we reach the junction, we can take it or stick to the public platform.",
+    "recognized": "A footway, it'll get us round one live track instead of through it. When we reach the junction, we can take it or stick to the public platform.",
+    "duration": 9.12,
+    "wer": 0.0,
+    "sha256": "a5a2e0767e59b840421aafa55b5a19c443c11d18c4667d1716288cff457bedfc"
+  },
+  {
+    "id": "nc_p_rescue",
+    "expected": "That worker you saved sent a maintenance schedule. First steam release lasts longer. You've got time.",
+    "recognized": "That worker you save sent a maintenance schedule. First steam release lasts longer. You've got time.",
+    "duration": 5.994,
+    "wer": 0.059,
+    "sha256": "f5459ff7e1b2d9caff36cd3507bde94b47e1548175056ec60e2a1728c7328224"
+  },
+  {
+    "id": "na_r06",
+    "expected": "Medicine for a woman on platform four. Her boy's waiting for this tin. Please.",
+    "recognized": "Medicine for a woman on platform 4. Her boy's waiting for this 10. Please.",
+    "duration": 5.587,
+    "wer": 0.133,
+    "sha256": "79a5ec3bbfb3a353d9f9cea71c747c59bcb4d37cb9439cfc202578905ab9c3a6"
+  },
+  {
+    "id": "nb_r02",
+    "expected": "Department of transfer. State your name. If your name cannot be verified, state your assigned number. If neither is available, await verification.",
+    "recognized": "Department of Transfer. State your name. If your name cannot be verified, state your assigned number. If neither is available, await verification.",
+    "duration": 12.052,
+    "wer": 0.0,
+    "sha256": "990cbf72d70e0700f77ff5a0e1a3a524178ec56017caf4ce37806f276f88395b"
+  },
+  {
+    "id": "nc_p_shared",
+    "expected": "You kept both water branches supplied. The street cisterns are still running. Down here the current is low, but your footsteps are easier to hear.",
+    "recognized": "You kept both water branches supplied. The street cisterns are still running. Down here, the current is low, but your footsteps are easier to hear.",
+    "duration": 9.827,
+    "wer": 0.0,
+    "sha256": "e9660d92e21be158131c5171b34e8328db108eb575827d31972a1bcc0c0f7798"
+  },
+  {
+    "id": "nc_r_help",
+    "expected": "I've got the yard's old bypass. I'll hold the last crane where it is. You cross on the clear buzzer. Don't come looking for me if the radio drops.",
+    "recognized": "I've got the yards old bypass. I'll hold the last crane where it is. You cross on the clear buzzer. Don't come looking for me if the radio drops.",
+    "duration": 9.086,
+    "wer": 0.061,
+    "sha256": "c0949b051fd17cfc522f9913f59d0b8e89217d6f4881564ae5f2909626ad1bff"
+  },
+  {
+    "id": "nc_h_hold",
+    "expected": "This catch is loaded. Hold Forward and lean the plate against me. When it stops creaking, I'll take the weight. Don't let it go until you hear me knock.",
+    "recognized": "This catch is loaded. Hold forward and lean the plate against me. When it stops creaking, I'll take the weight. Don't let it go until you hear me knock.",
+    "duration": 9.92,
+    "wer": 0.0,
+    "sha256": "b8551724e942dabc22a2218588ef31c993b38194274636ee058fd80430f6344b"
+  },
+  {
+    "id": "na_r01",
+    "expected": "Hold forward to cross. Left and right change lanes. Stop for the horn.",
+    "recognized": "Hold forward to cross, left and right change lanes. Stop for the horn.",
+    "duration": 6.352,
+    "wer": 0.0,
+    "sha256": "51c7f8001c91ca55c0c1b49c4b79515b476de57b770094fecfd7a9d4a9c142ad"
+  },
+  {
+    "id": "nm_church_chapel",
+    "expected": "They make us report the names we hear. I used to ring for weddings. Now I ring for the missing. I can keep the nave bell going a little longer for you.",
+    "recognized": "They make us report the names we hear. I used to ring for weddings. Now I ring for the missing. I can keep the nave bell going a little longer for you.",
+    "duration": 11.145,
+    "wer": 0.0,
+    "sha256": "22ca74af0071cd8f79434f0cc1bc023e3d1bd89cc90d1aeb806b83848c1968f0"
+  },
+  {
+    "id": "na_f07",
+    "expected": "Two pipes now. Either first. Hold until the bell, then release.",
+    "recognized": "Two pipes now, either first. Hold until the bell, then release.",
+    "duration": 4.9,
+    "wer": 0.0,
+    "sha256": "47239ff89f8d5c9bc8ef3600360c4a4ee695d7f2d997e6472c3c1ec802389415"
+  },
+  {
+    "id": "nb_cx1",
+    "expected": "If the lesson frightens you, tap twice. The door release will be operated from outside. Further requests are to be recorded against the learner number.",
+    "recognized": "If the lesson frightens you, tap twice. The door release will be operated from outside. Further requests are to be recorded against the learner number.",
+    "duration": 18.911,
+    "wer": 0.0,
+    "sha256": "dc59a1bab10b59282f232c995ad1f4d29a99b2f01466c8dbe7a2d4dec5a05b63"
+  },
+  {
+    "id": "nc_w_rubbing",
+    "expected": "The names on your rubbing match this list. That copy is outside their system already. We can prove something without handing these people back to Force Nine.",
+    "recognized": "The names on your rubbing match this list. That copy is outside their system already. We can prove something without handing these people back to Force Nine.",
+    "duration": 8.88,
+    "wer": 0.0,
+    "sha256": "4b599bcf205ed85b8a8275e700ddff81ab3d67bc8490834590cebe3b8fbfc143"
+  },
+  {
+    "id": "na_l01",
+    "expected": "Slater was right. The guards are reading that stamp over the radio. We need their call.",
+    "recognized": "Slater was right. The guards are reading that stamp over the radio. We need their call.",
+    "duration": 5.84,
+    "wer": 0.0,
+    "sha256": "5ebb6750520ae169ce8a2b069f0b71a4902df7f3816633e871c0b6dca46e5585"
+  },
+  {
+    "id": "na_l08",
+    "expected": "One pass. Keep it for the short route, or give it to her and take the service arch.",
+    "recognized": "One pass, keep it for the short route or give it to her and take the service arch.",
+    "duration": 4.4,
+    "wer": 0.0,
+    "sha256": "b2e18cf3bcfc7828cc88cf127728bd9872b3ba6b29b2a3d0d29421a1f95e7fad"
+  },
+  {
+    "id": "na_f09",
+    "expected": "Divert the tanks to lift their grate. Or vent and leave quickly. Either opens the cabinet.",
+    "recognized": "divert the tanks to lift their grate, or vent and leave quickly. Either opens the cabinet.",
+    "duration": 6.424,
+    "wer": 0.0,
+    "sha256": "2f861c72cea19790b6acf8185164abbab61d1d11cf897de4eb536f84082887fd"
+  },
+  {
+    "id": "nc_b_delivery",
+    "expected": "That medicine made it to the depot. They've sent me the relay return. We can open the brake without setting off the first alarm.",
+    "recognized": "That medicine made it to the depot. They've sent me the relay return. We can open the break without setting off the first alarm.",
+    "duration": 7.245,
+    "wer": 0.04,
+    "sha256": "e75ff88fbc7819b05801e077b1df0a74525d9a97aefc7f52b919b48982fe2eca"
+  },
+  {
+    "id": "nb_w03",
+    "expected": "Whistle means pressure high. Knock means low. Fill or drain until both quiet.",
+    "recognized": "Whistle means pressure high, knock means low. Fill or drain until both quiet.",
+    "duration": 6.684,
+    "wer": 0.0,
+    "sha256": "ad0ab9426af1a55171c293372ddfe8afdc0ad8d163822f8f64b7413e158e8360"
+  },
+  {
+    "id": "na_f01",
+    "expected": "Lower gate. Our papers came through here. Find Force Nine's freight docket.",
+    "recognized": "Lower gate. Our papers came through here. Find Force 9's freight docket.",
+    "duration": 5.117,
+    "wer": 0.0,
+    "sha256": "98a8e0c539c0abe5c7d352984f579dbeca33a82af2d5122086040636005572ff"
+  },
+  {
+    "id": "nc_b_risk",
+    "expected": "I'll use my own radio for the brake. Force Nine could find me. Double knock. Cross when the wind drops.",
+    "recognized": "I'll use my own radio for the break. Force 9 could find me. Double knock. Cross when the wind drops.",
+    "duration": 7.92,
+    "wer": 0.048,
+    "sha256": "ad3e05d18e619546b5cd71252cba999c9a6cf7ae01dd5afc5074288f325ed011"
+  },
+  {
+    "id": "nc_p_entry",
+    "expected": "Wide gallery, narrow exit. Follow the far hatch. Move when steam hisses. Crouch when it's quiet.",
+    "recognized": "Wide gallery, narrow exit. Follow the far hatch. Move when steam hisses, crouch when it's quiet.",
+    "duration": 8.965,
+    "wer": 0.0,
+    "sha256": "f778da7a2d434e04866d7773f6074e103a7ff20044f3602dba5ae99a65e6dfe3"
+  },
+  {
+    "id": "nu_c_husk_pro",
+    "expected": "That's a person, isn't it?",
+    "recognized": "That's a person, isn't it?",
+    "duration": 1.986,
+    "wer": 0.0,
+    "sha256": "ca6c21c475a8f431fd58b0aeb755ab5d45e2ba7ee2ae98acddb4113da02aa318"
+  },
+  {
+    "id": "nu_c_door",
+    "expected": "A door! Shut it!",
+    "recognized": "A door. Shut it.",
+    "duration": 1.9,
+    "wer": 0.0,
+    "sha256": "4b681bca342b9747e1b8665d3036319799c89ee39c2d47b1877f0b7e5f1a55fe"
+  },
+  {
+    "id": "nu_c_decoy",
+    "expected": "He heard the bottle. Not me.",
+    "recognized": "He heard the bottle. Not me.",
+    "duration": 3.068,
+    "wer": 0.0,
+    "sha256": "aa53ed17e9880363b5c88be645937f62e6a72f0046f4b56c4b4e904dca1dcdb2"
+  },
+  {
+    "id": "nu_c_stop",
+    "expected": "Don't move. Let him settle.",
+    "recognized": "Don't move. Let him settle.",
+    "duration": 3.788,
+    "wer": 0.0,
+    "sha256": "b77923f89b684c3471446fb80fd78bf606bf2657b9e4d5b2231769b29924319f"
+  },
+  {
+    "id": "nu_c_lock",
+    "expected": "It will hold. I'm sorry.",
+    "recognized": "It will hold... ...I'm sorry.",
+    "duration": 4.029,
+    "wer": 0.0,
+    "sha256": "b91588e40e5645465f9cc700cecedddaefc6c9857e2df3171fe4f499e61dca65"
+  },
+  {
+    "id": "nu_c_warm",
+    "expected": "It's warm. The water's warm.",
+    "recognized": "It's warm. The water's warm.",
+    "duration": 5.235,
+    "wer": 0.0,
+    "sha256": "dea9091f6a4990e8695e9dcd75af03917220a1d46f561902280c46aaf9be681b"
+  },
+  {
+    "id": "nu_c_after_creep",
+    "expected": "I thought he'd never stop breathing.",
+    "recognized": "I thought he'd never stop breathing.",
+    "duration": 2.216,
+    "wer": 0.0,
+    "sha256": "1375d6398d5d9ea66a428072057082d288237c3b79103d9f90d14fad8d746b37"
+  },
+  {
+    "id": "nu_v_record_reply",
+    "expected": "Someone refused to let them erase it.",
+    "recognized": "Someone refused to let them erase it.",
+    "duration": 2.258,
+    "wer": 0.0,
+    "sha256": "1b0e2e0e97402978c52cae93a7e0624ac950758039f0efa868d417ab6c2c461f"
+  },
+  {
+    "id": "no_survey_empty",
+    "expected": "Nothing new in earshot. You can keep exploring.",
+    "recognized": "Nothing new in earshot. You can keep exploring.",
+    "duration": 3.36,
+    "wer": 0.0,
+    "sha256": "613f8b96d4c40069d7623f9fb78f7823e5671240b71694f854de0fe6ad8e77e1"
+  },
+  {
+    "id": "nu_v_safe",
+    "expected": "Here. The ticking is right under my fingers.",
+    "recognized": "Here, the ticking is right under my fingers.",
+    "duration": 3.368,
+    "wer": 0.0,
+    "sha256": "4c9b64da4183b8a1d01dcd1fbb65cf0173f5e979d14ceab43999649296007789"
+  },
+  {
+    "id": "nu_k_recognize",
+    "expected": "That was Mother's song. Why is it in a lock?",
+    "recognized": "That was Mother's Song. Why is it in a lock?",
+    "duration": 3.803,
+    "wer": 0.0,
+    "sha256": "0cb8d8fc5cee43bef62f6ceb66d463a45c74cbd9c10038ec0f13e4b6e6f0fe5f"
+  },
+  {
+    "id": "nu_k_entry",
+    "expected": "Cold metal. Three small bells. No handle.",
+    "recognized": "Cold metal. Three small bells. No handle.",
+    "duration": 4.64,
+    "wer": 0.0,
+    "sha256": "d78f42abc47a883f1edce1c914c4e830e4b61dc6059311d2b7b06919303e7a31"
+  },
+  {
+    "id": "na_f15",
+    "expected": "Cabinet's here. Interact to examine the freight docket.",
+    "recognized": "Cabinets here. Interact to examine the freight docket.",
+    "duration": 3.433,
+    "wer": 0.222,
+    "sha256": "0ac7dbef948fee7eea0ddf3103c5750030592af4d2a223a5539d4887a4afb437"
+  },
+  {
+    "id": "nu_v_enter",
+    "expected": "It sounds enormous. Everything's a long way away.",
+    "recognized": "It sounds enormous. Everything's a long way away.",
+    "duration": 3.925,
+    "wer": 0.0,
+    "sha256": "4cc32e8ab0fb775225aac9123dbafd6474d980b4144d45fa1649ae6118e0646e"
+  },
+  {
+    "id": "nu_c_step",
+    "expected": "Take my hand. Left foot, right foot. Slowly now.",
+    "recognized": "Take my hand, left foot, right foot, slowly now.",
+    "duration": 6.24,
+    "wer": 0.0,
+    "sha256": "7b0e951b51ecd54095868ba4ed62a636337b972912b2e270be56766379dc1ca2"
+  },
+  {
+    "id": "nu_v_whistle",
+    "expected": "That whistle. Somebody's coming. Don't turn away.",
+    "recognized": "That whistle. Somebody's coming. Don't turn away.",
+    "duration": 5.086,
+    "wer": 0.0,
+    "sha256": "a506bd58930e9ec1735797828511aee8c73c55b79018f5231076182738f2ee1e"
+  },
+  {
+    "id": "nu_c_names_mum",
+    "expected": "Leave those names alone, darling. They can't help you.",
+    "recognized": "Leave those names alone, darling. They can't help you.",
+    "duration": 6.273,
+    "wer": 0.0,
+    "sha256": "1ae79c40bf2dd09b9f2fd1474141825f956b99e9810c947d1ed935a5a711c79d"
+  },
+  {
+    "id": "nu_c_tradeoff_pro",
+    "expected": "And if I lock it? There is nothing down here but that water.",
+    "recognized": "And if I lock it, there is nothing down here but that water.",
+    "duration": 4.348,
+    "wer": 0.0,
+    "sha256": "bf6654e81737cff54bbea949ecf3d5043f381f448215751705d933f501e4cc5d"
+  },
+  {
+    "id": "nu_k_warden_a",
+    "expected": "Is that Kevin? He's supposed to be practising in the lower room.",
+    "recognized": "Is that Kevin? He's supposed to be practicing in the lower room.",
+    "duration": 3.52,
+    "wer": 0.077,
+    "sha256": "6b8eca20197ec0c1f058d6dbb7dcdd4a9c2ee947efc22331aa43521be6cc2fe4"
+  },
+  {
+    "id": "nu_k_warden_b",
+    "expected": "Don't use his name. The examiner told you. Let him finish the tune.",
+    "recognized": "Don't use his name. The examiner told you, let him finish the tune.",
+    "duration": 4.977,
+    "wer": 0.0,
+    "sha256": "c3b12ca5c4e4c130ea168658005eede97b06e27b868f6856576df12880b39946"
+  },
+  {
+    "id": "nu_v_wedge",
+    "expected": "A brass shim. It'll stop the safe dial slipping under my hand.",
+    "recognized": "A brass chim. It'll stop the safe dial slipping under my hand.",
+    "duration": 5.12,
+    "wer": 0.077,
+    "sha256": "4eb98481f77b9656c306c48a0d56f55df9b52efcef421ffee6d842c8b94177dc"
+  },
+  {
+    "id": "nu_c_mother",
+    "expected": "There you are, little boy. He can't hear you down here. But I can.",
+    "recognized": "There you are, little boy. He can't hear you down here, but I can.",
+    "duration": 6.562,
+    "wer": 0.0,
+    "sha256": "5c1b9bbe42482840e69e0dbda9412806967cf45e67b498f5fe7cfbe494bd8b55"
+  },
+  {
+    "id": "nu_c_free_move",
+    "expected": "It's unlatched. Let him find his feet. Slow steps away from the door.",
+    "recognized": "It's unlatched. Let him find his feet. Slow steps away from the door.",
+    "duration": 5.376,
+    "wer": 0.0,
+    "sha256": "c4925eafead9b73bc199b585beea0a736892bf9ff685873189b3d3188fe8b3c2"
+  },
+  {
+    "id": "nu_c_choose",
+    "expected": "Left, leave it unlocked. Right, lock him in. Your choice, little boy.",
+    "recognized": "Left, leave it unlocked. Right, lock him in. Your choice, little boy.",
+    "duration": 10.372,
+    "wer": 0.0,
+    "sha256": "717288060c50b3e5fa2c15273ccb743c0883774c8cbe99bb112df82ea361cc5a"
+  },
+  {
+    "id": "no_survey_hint",
+    "expected": "Something else nearby. Follow the two knocks if you want to investigate.",
+    "recognized": "Something else nearby. Follow the two knocks if you want to investigate.",
+    "duration": 3.84,
+    "wer": 0.0,
+    "sha256": "7f9a8eb17f33d19dc080e3b6ea1373ae3849d660e4af61b10321f3b3295a12be"
+  },
+  {
+    "id": "nm_arcade_docket",
+    "expected": "Lantern House receiving stamp. There it is. The docket backs it up. Keep that safe.",
+    "recognized": "Lantern House receiving stamp. There it is. The docket backs it up. Keep that safe.",
+    "duration": 6.96,
+    "wer": 0.0,
+    "sha256": "0c6c5eebdf57a5b1e4cab012616e5293f77a0da32ffb185f5e1075226c4f38ca"
+  },
+  {
+    "id": "nu_v_register",
+    "expected": "Raised letters. The household names have been scratched off. Only the numbers remain.",
+    "recognized": "Raised letters. The household names have been scratched off. Only the numbers remain.",
+    "duration": 7.008,
+    "wer": 0.0,
+    "sha256": "6a8161c8f235df2665c854545b854fd265b3921794049f68b58ae50344c52a56"
+  },
+  {
+    "id": "nu_c_radio",
+    "expected": "Agent? The signal's going. Whatever you do, don't drink the water. Agent?",
+    "recognized": "Agent? The signal's going. Whatever you do, don't drink the water. Agent?",
+    "duration": 7.174,
+    "wer": 0.0,
+    "sha256": "8116faf8064dca81c67047711f7d2c034eaf3dfe1b6afa256f78bded9608fc74"
+  },
+  {
+    "id": "nu_c_run",
+    "expected": "Run now! Left foot, right foot. When the draught is on one side, step that way twice!",
+    "recognized": "Run now! Left foot, right foot. When the draft is on one side. Step that way twice.",
+    "duration": 7.75,
+    "wer": 0.059,
+    "sha256": "6776f729d75a739e5528165afb1017427df06479054525b0f044e394cccfd9cc"
+  },
+  {
+    "id": "nu_c_route",
+    "expected": "The draught leads to the stairs. Explore, darling. I'll wait.",
+    "recognized": "The draft leads to the stairs, explore darling. I'll wait.",
+    "duration": 6.259,
+    "wer": 0.091,
+    "sha256": "31edbb448cda8f829c501935e96877397aa3a577d70d313bcd0269843a69232c"
+  },
+  {
+    "id": "nb_exit",
+    "expected": "The way onward is here. You can still look around. Interact when you're ready to leave.",
+    "recognized": "The way onward is here. You can still look around. Interact when you're ready to leave.",
+    "duration": 5.806,
+    "wer": 0.0,
+    "sha256": "bc613c880c747d79d5821384e0c9ca1415699814c2c2f035bc24f209a848c747"
+  },
+  {
+    "id": "nu_c_shoes",
+    "expected": "Someone tore their blanket into strips. Wrapped it round their shoes. I'll do the same.",
+    "recognized": "Someone tore their blanket into strips, wrapped it round their shoes. I'll do the same.",
+    "duration": 5.948,
+    "wer": 0.0,
+    "sha256": "cde80194b57de12966dd1546c4f553f4412ca36f1dee7b6a28029446d75dcf5c"
+  },
+  {
+    "id": "nu_c_bottle",
+    "expected": "Empty. There is a ration seal on the bottle. I can roll this away if something hears me.",
+    "recognized": "Empty. There is a russian seal on the bottle. I can roll this away if something hears me.",
+    "duration": 6.24,
+    "wer": 0.056,
+    "sha256": "c4773aea4c7acbfe9b72b75ea7656f9e667b7d2240a723ff1a858b2e36327b17"
+  },
+  {
+    "id": "nu_c_names",
+    "expected": "Names scratched into the stone. Some are gone. Some are so deep they couldn't wear them away.",
+    "recognized": "Name scratched into the stone. Some are gone. Some are so deep they couldn't wear them away.",
+    "duration": 7.12,
+    "wer": 0.056,
+    "sha256": "c4366be650a7b042e37b11e9420729564d7f2413bb21aa87dee178aa554386b6"
+  },
+  {
+    "id": "nu_k_radio",
+    "expected": "I'm back. Copy the notes: left, middle, right. I'll stay quiet.",
+    "recognized": "I'm back! Copy the notes. Left, middle, right. I'll stay quiet.",
+    "duration": 4.998,
+    "wer": 0.0,
+    "sha256": "2ba8c3a8272658af888b87cee0f7c5914d176f15596353593e9c8242c4dc1c43"
+  },
+  {
+    "id": "nu_v_instruction",
+    "expected": "Three pins. Turn towards the ticking. When it's dead centre, press. Then find the next one.",
+    "recognized": "Three pins. Turn towards the ticking. When it's dead center. Press. Then find the next one.",
+    "duration": 8.764,
+    "wer": 0.062,
+    "sha256": "2fd350bc605982488c2391da21ac3ba2c53445623fbf7420ea4c81af402f2223"
+  },
+  {
+    "id": "na_l12",
+    "expected": "That token from platform four has a frequency scratched on it. Turn left. The first channel is theirs.",
+    "recognized": "That token from Platform 4 has a frequency scratched on it, turn left. The first channel is theirs.",
+    "duration": 6.352,
+    "wer": 0.056,
+    "sha256": "116f7df8a5512ca0be2b741d77c0326b6957e63c47e00288d733589991145734"
+  },
+  {
+    "id": "nu_v_route",
+    "expected": "Follow the ticking to the safe. I'll wait if you want to look around.",
+    "recognized": "Follow the ticking to the safe. I'll wait if you want to look around.",
+    "duration": 3.712,
+    "wer": 0.0,
+    "sha256": "5b1c1dca0cf75a9895cae44eef3966937d245aa0b7ce2b72ccf2f09dd2e8355e"
+  },
+  {
+    "id": "nu_v_record",
+    "expected": "If a child hears the lesson tone, record the response. No names. Keep the original if they ask you to destroy it.",
+    "recognized": "If a child hears the lesson tone, record the response. No names. Keep the original if they ask you to destroy it.",
+    "duration": 8.936,
+    "wer": 0.0,
+    "sha256": "52c2b707b3ee504289550844a3eb59173d2f884ec7b4e89f34d3b4d6ff81f5a1"
+  },
+  {
+    "id": "nu_c_husk_mum",
+    "expected": "He drank that water. Still thirsty. Slow left, right. Stop when his breathing changes.",
+    "recognized": "He drank that water, still thirsty, slow left, right. Stop when his breathing changes.",
+    "duration": 11.12,
+    "wer": 0.0,
+    "sha256": "f036310dfe0a782b9e03a6f4750d7f111d448300a976fa9edbb493ecd52270c3"
+  },
+  {
+    "id": "nu_c_tradeoff",
+    "expected": "Leave it open and he may follow. He could hurt someone. Lock it, and you can get away.",
+    "recognized": "Leave it open and he may follow. He could hurt someone. Lock it and you can get away.",
+    "duration": 7.977,
+    "wer": 0.0,
+    "sha256": "4c38b6d9207e62aa90766ac7d2615e055f8076e648730f5dbed2734f89de8299"
+  },
+  {
+    "id": "na_l_pass_offer",
+    "expected": "Here. One blank pass. It's all I've got.",
+    "recognized": "Here. One blank pass. It's all I've got.",
+    "duration": 3.993,
+    "wer": 0.0,
+    "sha256": "20cd477067d48d844f66f124b51184a21cb88386fa02583d4e536c689ab06710"
+  },
+  {
+    "id": "na_l_arch_aid",
+    "expected": "Wait for the boots to fade. Then forward.",
+    "recognized": "Wait for the boots to fade. Then forward.",
+    "duration": 4.56,
+    "wer": 0.0,
+    "sha256": "4f319f150d49418eb6d5203c0f56cde13df46cafae50d542ec2d444ac7897189"
+  },
+  {
+    "id": "na_r_foot_aid",
+    "expected": "One track here. Wait for the low knock, then forward.",
+    "recognized": "One track here, wait for the low knock, then forward.",
+    "duration": 5.377,
+    "wer": 0.0,
+    "sha256": "6d6b5c92f0ee6958838cdb011849cecf96047820bd4d49b3425a637021e23230"
+  },
+  {
+    "id": "na_f_chart_use",
+    "expected": "That chart. There's our bypass. Just the right valve.",
+    "recognized": "That chart! There's our bypass. Just the right valve.",
+    "duration": 5.388,
+    "wer": 0.0,
+    "sha256": "5b6e885e1b9cda512cee882b6fbc6fd458144e5ed4b85fbcfa99cbd2b920eda2"
+  },
+  {
+    "id": "na_r_whistle2",
+    "expected": "They'd have listened once. Leave it for whoever lost it.",
+    "recognized": "They... They'd have listened once. Leave it for whoever lost it.",
+    "duration": 5.68,
+    "wer": 0.091,
+    "sha256": "3969f0570d4f6a8570a949f5b382668862d8c320ec215ea94b94218110e256e1"
+  },
+  {
+    "id": "nl_tower_route",
+    "expected": "The deck is yours. The relay knocks from the middle. Explore if you like. Interact beside the relay when you're ready to open a channel.",
+    "recognized": "The deck is yours! The relay knocks from the middle. Explore if you like. Interact beside the relay when you're ready to open a channel.",
+    "duration": 8.498,
+    "wer": 0.0,
+    "sha256": "ebac509e8d1c984a65b0ab76cfd290bc6af707e43a2535206e380bbc8a471b01"
+  },
+  {
+    "id": "nl_evidence",
+    "expected": "That isn't all we heard tonight. They can't erase that as well.",
+    "recognized": "That isn't all we heard tonight. They can't erase that as well.",
+    "duration": 4.877,
+    "wer": 0.0,
+    "sha256": "f9e8a019e7f75b133152dfc5a0e6ed19b294bb8db131064c1f3282a98d7782d6"
+  },
+  {
+    "id": "nm_mid_seller_return",
+    "expected": "You've found the change. Follow the clinking coins back to the seller's stall.",
+    "recognized": "You've found the change. Follow the clinking coins back to the seller's stall.",
+    "duration": 4.64,
+    "wer": 0.0,
+    "sha256": "8d3d3818ce8c96d710ea54dbcc5cc5a548348d0037859875676110029ec748d6"
+  },
+  {
+    "id": "nm_mid_arcade_left",
+    "expected": "Finn sent you? I heard the station came down on Shaun. Were you there?",
+    "recognized": "Finsent you. I heard the station came down on Sean. Were you there?",
+    "duration": 5.68,
+    "wer": 0.143,
+    "sha256": "7b67367fea001c7170a4c20697ab2cce9dbb896dc7191957528e6d32ecb569e7"
+  },
+  {
+    "id": "nb_use",
+    "expected": "You're at it. Interact when you're ready.",
+    "recognized": "You're at it. Interact when you're ready.",
+    "duration": 2.396,
+    "wer": 0.0,
+    "sha256": "12dac8a216707c5c3d7a7a8a19436d589fdefa2ea734ebc43e95f278bb82467c"
+  },
+  {
+    "id": "nb_dup_bypass",
+    "expected": "The copied appeal has an old seal. It opens one catch.",
+    "recognized": "The copied appeal has an old seal. It opens. One catch.",
+    "duration": 6.24,
+    "wer": 0.0,
+    "sha256": "4912f9963eaeff7a948f70e148145bb5094731be0297af8a997169a4df8ed0f3"
+  },
+  {
+    "id": "n3b_w_open",
+    "expected": "The service grate's open. Follow that smaller pump if you want the short way to the intake.",
+    "recognized": "The service crates open. Follow that smaller pump if you want the short way to the intake.",
+    "duration": 5.28,
+    "wer": 0.111,
+    "sha256": "4d781a0741105b08627550064730a33f8b6c1536d7947443114e91e6c47dc6ad"
+  },
+  {
+    "id": "n3b_c_open",
+    "expected": "A side passage. The lower threshold is dry. We can cut across to the screen from here.",
+    "recognized": "A side passage, the lower threshold is dry. We can cut across to the screen from here.",
+    "duration": 6.054,
+    "wer": 0.0,
+    "sha256": "405f483ab2394b262f44617a6b9832af474e7fe5094b4b81e1387ff2bec17a82"
+  },
+  {
+    "id": "n3b_c_flooded",
+    "expected": "The passage is under water. That's the branch we opened. The stone aisle is still clear.",
+    "recognized": "The passage is underwater. That's the branch we opened. The stone aisle is still clear.",
+    "duration": 6.198,
+    "wer": 0.118,
+    "sha256": "a6dc111d78dfe6526d61d08092b4eec8b26c6b1f3020aa973b5bb617eba21fca"
+  },
+  {
+    "id": "n3c_ward_unready",
+    "expected": "Timing corrections. Not names. I need two verified contradictions before this will take them.",
+    "recognized": "Timing corrections, not names. I need two verified contradictions before this will take them.",
+    "duration": 8.101,
+    "wer": 0.0,
+    "sha256": "2209bdd8ff17ce2aa88fa50ff13c3412b1196725b14e15095092799d125ed2be"
+  },
+  {
+    "id": "n3c_ward_relay",
+    "expected": "The alarms and the footsteps. I can post corrected timings to the maintenance register without giving them a single name. Or leave the plate alone.",
+    "recognized": "The alarms and the footsteps, I can post corrected timings to the maintenance register without giving them a single name. Or, leave the plate alone.",
+    "duration": 8.655,
+    "wer": 0.0,
+    "sha256": "0b0346a42b7bd9e78d2fb80281539056a6b47196a6be4d9650f8524e58c6e905"
+  },
+  {
+    "id": "n3c_ward_post",
+    "expected": "Correction accepted. A walkway's open above the second pressure gallery. Follow the chain on the right and Inspect if you want.",
+    "recognized": "Correction accepted. A walkways open above the second pressure gallery. Follow the chain on the right and inspect if you want.",
+    "duration": 8.077,
+    "wer": 0.091,
+    "sha256": "a24d420a7865c8b6450cba11a93f110b31aa2f12f6dbb338812bb0d6de72fc69"
+  },
+  {
+    "id": "n3c_pressure_open",
+    "expected": "A maintenance walkway. The water's below my feet. That far chain is the exit.",
+    "recognized": "A maintenance walkway. The water's below my feet. That far chain is the exit.",
+    "duration": 6.899,
+    "wer": 0.0,
+    "sha256": "f8d1ec1ab522ca87f7912e7451e60327565344a918094b7092a23f3df59dbe1d"
+  },
+  {
+    "id": "n3c_pressure_exit",
+    "expected": "The gate joins the gallery again, well past the current. Someone else can follow.",
+    "recognized": "The gate joins the gallery again while past the current. Someone else can follow.",
+    "duration": 5.092,
+    "wer": 0.071,
+    "sha256": "2fa7354bf492d53b544c8babff0c269fd7bd12426a5160ba6e13f20a1acbd291"
+  },
+  {
+    "id": "n3u_c_sluice",
+    "expected": "A hand pump. The little service channel is blocked. If I drain it, that grate should lift.",
+    "recognized": "A hand pump. The little service channel is blocked. If I drain it, that grate should lift.",
+    "duration": 6.383,
+    "wer": 0.0,
+    "sha256": "5758b27934f1798eb7c8bf1a2ef4db54bc582751875a0d76b5328fc60caa5106"
+  },
+  {
+    "id": "n3u_c_pull",
+    "expected": "Pull the two handles alternately until it opens. Interact to leave it.",
+    "recognized": "Pull the two handles alternately until it opens. Interact to leave it.",
+    "duration": 5.188,
+    "wer": 0.0,
+    "sha256": "f72f471088bb358e89447dee2859042685f649a5247481fddc76c66f6fa4d26d"
+  },
+  {
+    "id": "n3u_c_drain",
+    "expected": "It's draining. There's a passage behind the grate. Listen to the water dying away.",
+    "recognized": "It's draining. There's a passage behind the grate. Listen to the water dying away.",
+    "duration": 6.692,
+    "wer": 0.0,
+    "sha256": "587eeb524bdd629dc42e28abc039a8adafd250fadb2cee0801167eb16a01a6a4"
+  },
+  {
+    "id": "n3u_k_dispatch",
+    "expected": "That call from the listening post. These locks must recognise the reply too.",
+    "recognized": "that call from the listening post. These locks must recognize the reply too.",
+    "duration": 5.244,
+    "wer": 0.077,
+    "sha256": "5ab29a77a679c02c615ad19b4a3c9ec88993dca44c0559cda7c9c0623d53151d"
+  },
+  {
+    "id": "n3u_v_ring",
+    "expected": "A service stop ring. Set it here, and the first pin will be close when I fit it to the safe.",
+    "recognized": "a service stop ring. Set it here, and the first pin will be close when I fit it to the safe.",
+    "duration": 6.16,
+    "wer": 0.0,
+    "sha256": "7406bfdba1b49dace430e33f29a17e411a34a645caee892050498c08db3eb47a"
+  },
+  {
+    "id": "n3u_v_ring_aid",
+    "expected": "Turn towards the ticking. Press Fit stop when it's centred. Interact to leave.",
+    "recognized": "Turn towards the ticking. Press Fit Stop when it's centered. Interact to leave.",
+    "duration": 6.0,
+    "wer": 0.071,
+    "sha256": "8268bf1f41921d874f71b48023b38d72fb7293444d4befa297909804f65d2a38"
+  },
+  {
+    "id": "n3u_v_ring_fit",
+    "expected": "Set. Keep it with me. It'll make the first pin easier to reach.",
+    "recognized": "Set. Keep it with me. It'll make the first pin easier to reach.",
+    "duration": 5.214,
+    "wer": 0.0,
+    "sha256": "e651ae80bea1920c3ee7b64c73d8c188fa60014fb29b6d3777b38835fa3334ca"
+  },
+  {
+    "id": "n3u_v_ring_use",
+    "expected": "The stop ring fits. The first pin is close.",
+    "recognized": "The stop ring fits. The first pin is close.",
+    "duration": 3.976,
+    "wer": 0.0,
+    "sha256": "c27836dd0194cd1b909a6ce76aaf6c578d996efef300a56dcdb93711deb43fb5"
+  },
+  {
+    "id": "n3u_v_names_echo",
+    "expected": "Like the names in the crypt. They have tried to rub them out everywhere.",
+    "recognized": "Like the names in the crypt, they have tried to rub them out everywhere.",
+    "duration": 5.454,
+    "wer": 0.0,
+    "sha256": "51fc1676d6596ea2b6d2df08a243d08740b7b11ae914babe7ffa9711d85cab57"
+  },
+  {
+    "id": "n3a_f_relief",
+    "expected": "That's the relief wheel. Hear the water drop? Less pressure on the lower grating now.",
+    "recognized": "That's the relief wheel. Hear the water drop. Let's pressure on the lower grating now.",
+    "duration": 5.377,
+    "wer": 0.125,
+    "sha256": "5e3b4dbe055081ff1618f434c268459145bcce651ef4f9533ded06f55f8f6001"
+  },
+  {
+    "id": "n3a_f_marks",
+    "expected": "Two close cuts, one apart. Old inspection call. Two knocks, then one after a gap.",
+    "recognized": "Two close cuts, one apart. Hold inspection call. Two knocks, then one after a gap.",
+    "duration": 6.32,
+    "wer": 0.067,
+    "sha256": "2da449cbc04b7b11bd09bf7f381f69e4439fb44a7ae10d45e4a7107c2a2570d0"
+  },
+  {
+    "id": "n3a_r_wire_known",
+    "expected": "Same inspection call as the Floodline. They kept this line alive.",
+    "recognized": "Same inspection call as the flood line. They kept this line alive.",
+    "duration": 4.64,
+    "wer": 0.182,
+    "sha256": "5afccb56adda1d139fb930093474385d82a759527f7eac19e3f9e06cc9e32a1e"
+  },
+  {
+    "id": "n3a_r_wire_unknown",
+    "expected": "An inspection handset. Two knocks, then one. The old maintenance line.",
+    "recognized": "an inspection handset, two knocks then one, the old maintenance line.",
+    "duration": 5.833,
+    "wer": 0.0,
+    "sha256": "47f74fb1ac0120a71ed41e968c01ba7897d1ca3b94205bb584e873a75ae0fdad"
+  },
+  {
+    "id": "n3a_r_wire",
+    "expected": "It's wired to the Lantern listening post. Find those knocks there and we can hear the guards without tuning.",
+    "recognized": "It's wired to the lantern listening post. Find those knocks there, and we can hear the guards without tuning.",
+    "duration": 7.897,
+    "wer": 0.0,
+    "sha256": "d1e26002cb1142554b4bc9ca2f4aa1cc1c2af8060c5c82d31b6e54d4abca6618"
+  },
+  {
+    "id": "n3a_l_intro",
+    "expected": "Main receiver ahead. That inspection wire's in a side bay. Follow its knocks if you want.",
+    "recognized": "Main receiver ahead. That inspection wire is in a side bay. Follow its knocks if you want.",
+    "duration": 6.059,
+    "wer": 0.059,
+    "sha256": "ac674b83d545af08f98f601375ad6a4e934b7a5c0f2555f310e3b3cb5067aa75"
+  },
+  {
+    "id": "n3a_l_main_gate",
+    "expected": "Main receiver. Interact to tune it.",
+    "recognized": "Main receiver. Interact to tune it.",
+    "duration": 2.96,
+    "wer": 0.0,
+    "sha256": "dd121a6ddac9bd76933a7d8a86b3cc46cc8e1565cb5f0452ef411b0d6017d931"
+  },
+  {
+    "id": "n3a_l_wire_gate",
+    "expected": "Wired receiver. Interact to use it.",
+    "recognized": "Wired receiver. Interact to use it.",
+    "duration": 3.04,
+    "wer": 0.0,
+    "sha256": "7ed9451eed738af121451f4ed583c8e39501b12c114600319eaf0a6a0ec90994"
+  },
+  {
+    "id": "n3a_l_wire_use",
+    "expected": "We're on the guard channel. Listen.",
+    "recognized": "We're on the Guard channel. Listen.",
+    "duration": 2.08,
+    "wer": 0.0,
+    "sha256": "691430ad934199c4007d0de255b915c7b4edf41362a3d8f69ccca8d62e3c23df"
+  },
+  {
+    "id": "n3f_train_choice",
+    "expected": "Want to try the bits you missed? Left to practise them again. Right to move on.",
+    "recognized": "Want to try the bits you missed? Left to practice them again. Right to move on.",
+    "duration": 4.787,
+    "wer": 0.062,
+    "sha256": "6892d4b3d81455606fd56c0c95c4eed48c7e10d06201a0d13810ac281e7a3582"
+  },
+  {
+    "id": "n3f_train_ready",
+    "expected": "I didn't freeze that time.",
+    "recognized": "I didn't freeze that time.",
+    "duration": 2.043,
+    "wer": 0.0,
+    "sha256": "1a6700445a6f48c66ade08b26b1ec5063009b01540cd08e4fd5e3f987edcb2f5"
+  },
+  {
+    "id": "n3f_cap_guard",
+    "expected": "He's testing your guard. Block the rush, strike when he rattles.",
+    "recognized": "He's testing your guard. Block the rush. Strike when he rattles.",
+    "duration": 4.71,
+    "wer": 0.0,
+    "sha256": "11044ce54e7095b278f376e1f588569c9c7c6394168b630140270703fd576db3"
+  },
+  {
+    "id": "n3f_cap_charge",
+    "expected": "Electricity. He's rushing straight at you. Get out of his path, then strike.",
+    "recognized": "Electricity, he's rushing straight at you. Get out of his path, then strike.",
+    "duration": 4.56,
+    "wer": 0.0,
+    "sha256": "3f43c9c364b3e2fedd10d9c208b0e244062b538997f6d82fee2af6282aa54dcb"
+  },
+  {
+    "id": "n3f_hand_action",
+    "expected": "He could have let go, Finn. He didn't.",
+    "recognized": "He could have let go of Finn. He didn't.",
+    "duration": 2.96,
+    "wer": 0.111,
+    "sha256": "2be93b80141c7f567a67ee5637809d369bd971245262a0ad1c7b6ca21e397de9"
+  },
+  {
+    "id": "n3f_hand_reply",
+    "expected": "Neither did you.",
+    "recognized": "Neither did you.",
+    "duration": 1.44,
+    "wer": 0.0,
+    "sha256": "b0be14a4a4aea594edf8bc466d51033ffb4cc01815f11fc453c6db1982ac746a"
+  },
+  {
+    "id": "n3f_run_radio",
+    "expected": "Had to cut the transmitter. They were listening.",
+    "recognized": "Had to cut the transmitter, they were listening.",
+    "duration": 3.225,
+    "wer": 0.0,
+    "sha256": "34b3eab863f3fb528671cc5d602e5d8c0d46923104c0ad77965bd8d36c80d667"
+  },
+  {
+    "id": "n3m_archive_shutter",
+    "expected": "Use the old works passage behind my shutter. It comes out by the memorial. There's a key in the loading bay.",
+    "recognized": "Use the old works passage behind my shadow. It comes out by the memorial. There's a key in the loading bay.",
+    "duration": 12.84,
+    "wer": 0.045,
+    "sha256": "d29a3de15a96836d1f9d2ec3e457ba3fbcf88a3985c2304033f7f9e774135fd2"
+  },
+  {
+    "id": "n3m_works_key",
+    "expected": "Take the key. Lantern House, lower landing. While the bell rings, one knock and turn. Don't say where you got it.",
+    "recognized": "Take the key. Lantern House, lower landing. While the bell rings, one knock and turn. Don't say where you got it.",
+    "duration": 9.916,
+    "wer": 0.0,
+    "sha256": "9e87f68a0c51511269f3e955f13b50c482b556163957a65c86d4df59c80a869d"
+  },
+  {
+    "id": "n3m_arcade_latch",
+    "expected": "Lower landing check. One knock if you've got the key. Two for the chain release. Lift it before the bell dies. Do not lift it in the quiet.",
+    "recognized": "Lower landing check. One knock if you've got the key. Two for the chain release. Lift it before the bell dies. Do not lift it in the quiet.",
+    "duration": 11.219,
+    "wer": 0.0,
+    "sha256": "191835cbb755626deda77ef36bb6c47625999ec9eefc6cc6e48cdf2805b6a866"
+  },
+  {
+    "id": "n3m_church_passage",
+    "expected": "The chain below marks a service landing. Stay quiet and we can bypass the first patrol.",
+    "recognized": "The chain below marks a service landing. Stay quiet and we can bypass the first patrol.",
+    "duration": 7.409,
+    "wer": 0.0,
+    "sha256": "3eeac78fb39ea95b4658606418ae42c8a6b790e2583332ff31ecf80e4a4c7f59"
+  },
+  {
+    "id": "n3m_church_latch_key",
+    "expected": "Your key fits. Lift the latch after one knock while the bell's ringing. You can turn back any time.",
+    "recognized": "Your key fits, lift the latch after one knock while the bell's ringing. You can turn back any time.",
+    "duration": 6.56,
+    "wer": 0.0,
+    "sha256": "e76a5a85468622de093fa6606168fd3c8052e15166be08ee5f6a54a51e499b0e"
+  },
+  {
+    "id": "n3m_church_latch_radio",
+    "expected": "The radio check. After two knocks, lift the chain while the bell's ringing. Or go back to the main gate.",
+    "recognized": "The radio check. After two knocks, lift the chain while the bell's ringing. I'll go back to the main gate.",
+    "duration": 5.812,
+    "wer": 0.095,
+    "sha256": "1c45e45d886e97698211530adb0887e37841a0a944e5ea278cc60c55fe99f648"
+  },
+  {
+    "id": "n3m_church_latch_blind",
+    "expected": "Listen. The bell covers the chain, and those two knocks tell us it's ready to lift. Wait for both knocks, then lift. Or we can go back to the main gate.",
+    "recognized": "Listen, the bell covers the chain, and those two knocks tell us it's ready to lift. Wait for both knocks, then lift, or we can go back to the main gate.",
+    "duration": 11.739,
+    "wer": 0.0,
+    "sha256": "3cc562a58efde226a714f543ea7e579b6d498ab07c884deb40b7cf80be2b3998"
+  },
+  {
+    "id": "n3m_church_latch_success",
+    "expected": "We're through. That first patrol is behind us. Stay put until I tell you we're ready.",
+    "recognized": "We're through! That first patrol is behind us. Stay put until I tell you we're ready.",
+    "duration": 6.313,
+    "wer": 0.0,
+    "sha256": "510295c36c81021b932ca4d7f1ee2bd65355bc3096c65dce313fe1d01c6d205a"
+  },
+  {
+    "id": "n3m_church_latch_exit",
+    "expected": "No point risking it. The main gate's still open to us.",
+    "recognized": "No point risking it, the main gates still open to us.",
+    "duration": 4.32,
+    "wer": 0.167,
+    "sha256": "31b7a9c688e6862ebc700fec34d0cee9199ad9521e25b8ebc2ac68d0ab4bb417"
+  },
+  {
+    "id": "n3c_tower_flag",
+    "expected": "A wind flag. It'll snap on the side the next gust comes from. Brace away from it.",
+    "recognized": "A wind flag. It'll snap on the side the next gust comes from. Brace away from it.",
+    "duration": 6.438,
+    "wer": 0.0,
+    "sha256": "0ec00b298617f348b39bca79010f90ff555a4be5444e302cf915f389052e3172"
+  },
+  {
+    "id": "n4m_tape_near",
+    "expected": "There it is. Interact to pick it up.",
+    "recognized": "There it is. Interact to pick it up.",
+    "duration": 2.32,
+    "wer": 0.0,
+    "sha256": "c2b19c429946d9487e01d12c6b2b97664cf097083b7a1b32b72efa0b71bba176"
+  },
+  {
+    "id": "n4f_cap_mix",
+    "expected": "He's changing tactics. Rushing air, guard. Electricity or chains, dodge away. At the rattle, close in and strike.",
+    "recognized": "He's changing tactics. Rushing air, guard, electricity, or chains dodge away. At the rattle, close in and strike.",
+    "duration": 9.607,
+    "wer": 0.0,
+    "sha256": "c7ec691babad69bd7c17b75ab746bc11e135fbc1da5404264c08c975330b13b7"
+  },
+  {
+    "id": "n5o_bearing_ahead",
+    "expected": "Knocks ahead.",
+    "recognized": "Knocks ahead!",
+    "duration": 0.96,
+    "wer": 0.0,
+    "sha256": "fde99691e1f8f3e53eaf045bfbae61086d2ccfbc88dcc3449f1b5ecc2c964822"
+  },
+  {
+    "id": "n5o_bearing_behind",
+    "expected": "Behind you.",
+    "recognized": "Behind you.",
+    "duration": 0.623,
+    "wer": 0.0,
+    "sha256": "51581ff30ccfd294f84a874dad34cd6e7cbecbbf7f53640c01cc3e2028d9a1ad"
+  },
+  {
+    "id": "n5o_bearing_left",
+    "expected": "Knocks to your left.",
+    "recognized": "Knocks to your left.",
+    "duration": 1.332,
+    "wer": 0.0,
+    "sha256": "a727ad815cddfc5a08e041f797358b5d783d1b0f18ed3990da7ef9ddc0ab64e2"
+  },
+  {
+    "id": "n5o_bearing_right",
+    "expected": "To your right.",
+    "recognized": "to your right.",
+    "duration": 0.903,
+    "wer": 0.0,
+    "sha256": "ada7a3415e2e361068fa4cc568c0c209983dd0b2cf4b3609f5ce2a719fd7fdf7"
+  },
+  {
+    "id": "n5o_cal_sweep",
+    "expected": "Listen while you turn a little. The sound stays put.",
+    "recognized": "Listen while you turn a little. The sound stays put.",
+    "duration": 4.375,
+    "wer": 0.0,
+    "sha256": "4ec8df194eb64f9f6350f994f6f628f8facc430913629e803148722e3f43b0d5"
+  },
+  {
+    "id": "n5o_cal_intro",
+    "expected": "Four sounds. One left, two right, three ahead, four behind. R repeats, T turns, Y turns while you listen. Escape exits.",
+    "recognized": "Four sounds, one left, two right, three ahead, four behind. Our repeats, T turns Y turns while you listen. Escape exits.",
+    "duration": 13.093,
+    "wer": 0.048,
+    "sha256": "4fc8ff79e799348d48bf00e520a07457f1d22ec0c813197719a6dc4d111ee80a"
+  },
+  {
+    "id": "n5m_lantern_help",
+    "expected": "Move while bells ring. The latch means stop. During silence, throw left or right to distract the guard.",
+    "recognized": "Move while bells ring. The latch means stop. During silence, throw left or right to distract the guard.",
+    "duration": 8.64,
+    "wer": 0.0,
+    "sha256": "5e4b884843af26e9de3ba25e4b9db424ad35d55e268db3e9f97ecb29278f43d3"
+  }
+]

@@ -1,0 +1,20 @@
+/* ---- the player's own feet. Every step in the game comes through here: a real recording for the
+   floor underfoot, left then right, never the same take twice, on the channel that neither speech
+   nor the environment slider can push out of hearing. */
+const SURFACES=['stone','wet','metal','wood','grit','soft'];
+const STEP_CLIPS=SURFACES.flatMap(s=>[...[0,1,2,3,4].map(i=>'st_'+s+i),'st_'+s+'_turn0','st_'+s+'_turn1']);
+const FLOORS=[
+  [/sluice walkway|catwalk|service grate|gantry|relay deck|conduit|Machine workshop|calibration bay|Maintenance bypass$|Maintenance passage/i,'metal'],
+  [/overflow|low service bay|sluice chamber|drainage|water gallery|pump galler|submerged|cistern|lower service passage/i,'wet'],
+  [/lined|padded|alcove$|recording booth|duplicate desk|staff passage/i,'soft'],
+  [/listening booth|listening post|cart workshop|archive|main hall|registry$|ledger|practice room|lesson|correction office|records station|winch/i,'wood'],
+  [/works passage|courtyard|maintenance spur/i,'grit'],
+];
+const EXACT_FLOORS={'Stone archive':'stone','Records alcove':'wood','Old sleeping alcove':'grit','Carved screen alcove':'wood','Maintenance room':'metal'};
+const floorOf=z=>z?.surface||EXACT_FLOORS[z?.name]||FLOORS.find(([r])=>r.test(z?.name||''))?.[1]||'stone';
+let lastStepTake='';
+function footstep(side,{surface='stone',g=1,wet=.2,rate=1,turn=false}={}){
+  let n;do n='st_'+surface+(turn?'_turn'+Math.floor(rnd(0,2)):Math.floor(rnd(0,5)));while(n===lastStepTake&&!turn);lastStepTake=n;S.steps=(S.steps||0)+1;
+  return fx(n,{fix:true,mode:'poi',x:side*.36,y:-1.05,z:-.20,g:g*STEP_LEVEL*rnd(.88,1.10)*(1-.22*PB.focus),wet:Math.min(.55,wet*.8),rate:clamp(rate,.92,1.08)*rnd(.97,1.03),ref:3});
+}
+const STEP_LEVEL=1.25;

@@ -1,0 +1,4799 @@
+[
+  {
+    "chapter": "In the dark",
+    "scene": 0,
+    "absolute_start": 0.01,
+    "duration": 27.49,
+    "voice_count": 6,
+    "nonoverlapping_authored_asset_seconds": 20.98,
+    "voice_fraction": 0.763,
+    "guessed_roles": {
+      "mum": 2,
+      "pro": 2,
+      "sys": 2
+    },
+    "repeat_ids": [],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 2.11,
+        "start_relative": 8.35,
+        "end_relative": 10.47
+      },
+      {
+        "duration": 1.43,
+        "start_relative": 18.31,
+        "end_relative": 19.74
+      },
+      {
+        "duration": 1.23,
+        "start_relative": 0.0,
+        "end_relative": 1.23
+      },
+      {
+        "duration": 0.87,
+        "start_relative": 26.62,
+        "end_relative": 27.49
+      }
+    ],
+    "median_gap": 0.87,
+    "mode_seconds": {
+      "skip": 14.0,
+      "none": 12.29,
+      "choice": 1.2
+    },
+    "voice_timeline": [
+      {
+        "t": 1.23,
+        "duration": 3.62,
+        "id": "no_mother",
+        "mode": "skip",
+        "role": "mum",
+        "text": "Shh. Listen. There you are."
+      },
+      {
+        "t": 4.99,
+        "duration": 0.8,
+        "id": "no_you",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Where am I?"
+      },
+      {
+        "t": 5.81,
+        "duration": 2.54,
+        "id": "no_memory",
+        "mode": "skip",
+        "role": "mum",
+        "text": "You remember that noise, don\u2019t you?"
+      },
+      {
+        "t": 10.47,
+        "duration": 7.84,
+        "id": "no_shaun",
+        "mode": "none",
+        "role": "sys",
+        "text": "At the pumping station, did you save Shaun? Left, yes. Right, no."
+      },
+      {
+        "t": 19.74,
+        "duration": 1.84,
+        "id": "no_saved",
+        "mode": "skip",
+        "role": "pro",
+        "text": "I can still feel his hand."
+      },
+      {
+        "t": 22.28,
+        "duration": 4.34,
+        "id": "op_title",
+        "mode": "skip",
+        "role": "sys",
+        "text": "Pitch Black. Episode Two. The Light Will Know."
+      }
+    ]
+  },
+  {
+    "chapter": "The ride",
+    "scene": 1,
+    "absolute_start": 27.5,
+    "duration": 88.57,
+    "voice_count": 15,
+    "nonoverlapping_authored_asset_seconds": 55.58,
+    "voice_fraction": 0.628,
+    "guessed_roles": {
+      "finn": 11,
+      "pro": 4
+    },
+    "repeat_ids": [],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 12.55,
+        "start_relative": 43.19,
+        "end_relative": 55.74
+      },
+      {
+        "duration": 8.97,
+        "start_relative": 60.56,
+        "end_relative": 69.53
+      },
+      {
+        "duration": 6.82,
+        "start_relative": 11.79,
+        "end_relative": 18.61
+      },
+      {
+        "duration": 1.97,
+        "start_relative": 86.6,
+        "end_relative": 88.57
+      }
+    ],
+    "median_gap": 0.2,
+    "mode_seconds": {
+      "skip": 50.9,
+      "ride": 26.3,
+      "none": 11.37
+    },
+    "voice_timeline": [
+      {
+        "t": 0.27,
+        "duration": 3.49,
+        "id": "no_wake",
+        "mode": "skip",
+        "role": "finn",
+        "text": "Oi. Back with me? Keep your head down."
+      },
+      {
+        "t": 4.19,
+        "duration": 7.6,
+        "id": "no_dodge",
+        "mode": "skip",
+        "role": "finn",
+        "text": "Megapedes! Sound left? Lean right. Sound right? Lean left."
+      },
+      {
+        "t": 18.61,
+        "duration": 2.16,
+        "id": "no_good",
+        "mode": "skip",
+        "role": "finn",
+        "text": "That\u2019s it. We\u2019re still attached to the bike."
+      },
+      {
+        "t": 20.83,
+        "duration": 5.27,
+        "id": "no_docs",
+        "mode": "skip",
+        "role": "finn",
+        "text": "Force Nine took the pumping station papers to Dusklight. Slater knows where they went."
+      },
+      {
+        "t": 26.17,
+        "duration": 3.52,
+        "id": "no_question",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Then we find Slater. Before they make those papers disappear."
+      },
+      {
+        "t": 29.77,
+        "duration": 5.36,
+        "id": "no_saved_cb",
+        "mode": "skip",
+        "role": "finn",
+        "text": "Shaun remembered a name. Said Slater would understand. Good thing you went back for him."
+      },
+      {
+        "t": 35.24,
+        "duration": 1.39,
+        "id": "no_saved_pro",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Let\u2019s make that count."
+      },
+      {
+        "t": 37.29,
+        "duration": 2,
+        "id": "no_sound",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Listen. It\u2019s stopped."
+      },
+      {
+        "t": 39.99,
+        "duration": 2.24,
+        "id": "no_quiet",
+        "mode": "skip",
+        "role": "finn",
+        "text": "That is not good news."
+      },
+      {
+        "t": 42.31,
+        "duration": 0.88,
+        "id": "no_now",
+        "mode": "none",
+        "role": "finn",
+        "text": "Hold tight!"
+      },
+      {
+        "t": 55.74,
+        "duration": 4.82,
+        "id": "no_queen",
+        "mode": "none",
+        "role": "finn",
+        "text": "Queen behind us! The little ones are coming at both sides. Same rule!"
+      },
+      {
+        "t": 69.53,
+        "duration": 6.56,
+        "id": "no_city",
+        "mode": "skip",
+        "role": "finn",
+        "text": "City gates. Listen to that. All those people, and nobody\u2019s allowed to see a thing."
+      },
+      {
+        "t": 76.23,
+        "duration": 6.59,
+        "id": "no_radio",
+        "mode": "skip",
+        "role": "finn",
+        "text": "Here. Earpiece. When you need me, just listen. Slater\u2019s the one with the arcade."
+      },
+      {
+        "t": 82.86,
+        "duration": 0.88,
+        "id": "no_parting",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Don\u2019t get caught."
+      },
+      {
+        "t": 83.79,
+        "duration": 2.81,
+        "id": "no_finn_reply",
+        "mode": "skip",
+        "role": "finn",
+        "text": "Why ruin my perfect record?"
+      }
+    ]
+  },
+  {
+    "chapter": "epA-flood",
+    "scene": 11,
+    "absolute_start": 116.07,
+    "duration": 182.79,
+    "voice_count": 24,
+    "nonoverlapping_authored_asset_seconds": 131.45,
+    "voice_fraction": 0.719,
+    "guessed_roles": {
+      "ear": 13,
+      "sys": 2,
+      "pro": 3,
+      "passer": 5,
+      "tan": 1
+    },
+    "repeat_ids": [
+      [
+        "da_near",
+        2,
+        [
+          "sys",
+          "Something is close. Press Interact to examine it."
+        ]
+      ]
+    ],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 15.84,
+        "start_relative": 105.87,
+        "end_relative": 121.71
+      },
+      {
+        "duration": 12.13,
+        "start_relative": 73.97,
+        "end_relative": 86.1
+      },
+      {
+        "duration": 6.13,
+        "start_relative": 154.22,
+        "end_relative": 160.35
+      },
+      {
+        "duration": 4.77,
+        "start_relative": 29.02,
+        "end_relative": 33.79
+      }
+    ],
+    "median_gap": 0.25,
+    "mode_seconds": {
+      "skip": 133.2,
+      "epA-valve": 35.2,
+      "walk": 10.2,
+      "none": 2.36,
+      "choice": 1.8,
+      "epA-docket": 0.0
+    },
+    "voice_timeline": [
+      {
+        "t": 0.27,
+        "duration": 5.44,
+        "id": "na_f01",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Lower gate. Force Nine brought our papers through here. Find their freight docket."
+      },
+      {
+        "t": 5.78,
+        "duration": 6.32,
+        "id": "na_f03",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Hissing rack ahead. Explore if you like. Interact near any find, or at the rack."
+      },
+      {
+        "t": 15.02,
+        "duration": 4.03,
+        "id": "da_near",
+        "mode": "walk",
+        "role": "sys",
+        "text": "Something is close. Press Interact to examine it."
+      },
+      {
+        "t": 15.05,
+        "duration": 6.49,
+        "id": "da_f_chart1",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Someone left a pressure chart nailed to the wall. They crossed out the numbers and wrote their names underneath."
+      },
+      {
+        "t": 21.62,
+        "duration": 7.4,
+        "id": "da_f_chart2",
+        "mode": "skip",
+        "role": "ear",
+        "text": "There's a bypass marked on it. When we reach the last bank, we'll be able to empty it through a single valve."
+      },
+      {
+        "t": 33.79,
+        "duration": 4.03,
+        "id": "da_near",
+        "mode": "walk",
+        "role": "sys",
+        "text": "Something is close. Press Interact to examine it."
+      },
+      {
+        "t": 33.83,
+        "duration": 7.25,
+        "id": "na_f04",
+        "mode": "skip",
+        "role": "pro",
+        "text": "These aren't serial numbers. Someone scratched the workers' names into the metal. They must have done it in the dark."
+      },
+      {
+        "t": 41.15,
+        "duration": 4,
+        "id": "na_f05",
+        "mode": "skip",
+        "role": "ear",
+        "text": "There. Every name a person the city couldn't quite erase."
+      },
+      {
+        "t": 48.12,
+        "duration": 2.15,
+        "id": "dr_flood_gate",
+        "mode": "walk",
+        "role": "ear",
+        "text": "The valve rack. Interact to start."
+      },
+      {
+        "t": 48.15,
+        "duration": 6.41,
+        "id": "epaf04",
+        "mode": "skip",
+        "role": "passer",
+        "text": "Anyone out there? The floor is going. I can feel it under my feet."
+      },
+      {
+        "t": 54.62,
+        "duration": 6.8,
+        "id": "na_f06",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Find the angry pipe. Hold its valve until the pitch falls and you hear the bell. Then let go."
+      },
+      {
+        "t": 63.89,
+        "duration": 5.14,
+        "id": "epaf08",
+        "mode": "skip",
+        "role": "passer",
+        "text": "Oh thank the night. I can hear you moving the valves."
+      },
+      {
+        "t": 69.07,
+        "duration": 4.9,
+        "id": "na_f07",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Two pipes now. Either first. Hold until the bell, then release."
+      },
+      {
+        "t": 86.1,
+        "duration": 6.48,
+        "id": "na_f08",
+        "mode": "skip",
+        "role": "passer",
+        "text": "My mate's trapped behind the lower grate. Please. I can hear him knocking. I can't get to him."
+      },
+      {
+        "t": 92.67,
+        "duration": 6.42,
+        "id": "na_f09",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Divert the tanks to lift their grate. Or vent and leave quickly. Either opens the cabinet."
+      },
+      {
+        "t": 101.21,
+        "duration": 4.66,
+        "id": "epaf20",
+        "mode": "skip",
+        "role": "passer",
+        "text": "I'll hold his hand. Just get it open. Please."
+      },
+      {
+        "t": 121.71,
+        "duration": 5.03,
+        "id": "na_f11",
+        "mode": "skip",
+        "role": "passer",
+        "text": "He's breathing. Thank you. Tell somebody we were here."
+      },
+      {
+        "t": 127.02,
+        "duration": 3.43,
+        "id": "na_f15",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Cabinet's here. Interact to examine the freight docket."
+      },
+      {
+        "t": 130.68,
+        "duration": 11.03,
+        "id": "na_f13",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Freight docket. Force Nine. Sealed papers. Destination scratched off. But they marked the collection point with a stamp."
+      },
+      {
+        "t": 141.87,
+        "duration": 6.88,
+        "id": "na_f14",
+        "mode": "skip",
+        "role": "ear",
+        "text": "That's our trail. Slater can read those stamps. Pocket it. The last gate is above us."
+      },
+      {
+        "t": 148.83,
+        "duration": 5.39,
+        "id": "na_f_chart_use",
+        "mode": "skip",
+        "role": "ear",
+        "text": "That chart. There's our bypass. Just the right valve."
+      },
+      {
+        "t": 160.35,
+        "duration": 6.41,
+        "id": "epaf28",
+        "mode": "skip",
+        "role": "tan",
+        "text": "Pressure anomaly detected. Workers are reminded that rescue is forbidden without authorisation."
+      },
+      {
+        "t": 166.79,
+        "duration": 4.01,
+        "id": "epaf14",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Shaun had a mark like that on his jacket. I keep hearing his voice."
+      },
+      {
+        "t": 170.95,
+        "duration": 11.45,
+        "id": "epaf29",
+        "mode": "skip",
+        "role": "ear",
+        "text": "There's a transport interchange beyond here. Don't trust the sound of bells there. People do not ring them for your benefit."
+      }
+    ]
+  },
+  {
+    "chapter": "epA-rail",
+    "scene": 12,
+    "absolute_start": 298.86,
+    "duration": 187.08,
+    "voice_count": 26,
+    "nonoverlapping_authored_asset_seconds": 134.62,
+    "voice_fraction": 0.72,
+    "guessed_roles": {
+      "tan": 3,
+      "ear": 11,
+      "pro": 4,
+      "seller": 2,
+      "sys": 2,
+      "courier": 3,
+      "passer": 1
+    },
+    "repeat_ids": [
+      [
+        "da_near",
+        2,
+        [
+          "sys",
+          "Something is close. Press Interact to examine it."
+        ]
+      ]
+    ],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 9.73,
+        "start_relative": 164.97,
+        "end_relative": 174.7
+      },
+      {
+        "duration": 7.67,
+        "start_relative": 22.92,
+        "end_relative": 30.59
+      },
+      {
+        "duration": 7.1,
+        "start_relative": 123.28,
+        "end_relative": 130.38
+      },
+      {
+        "duration": 6.8,
+        "start_relative": 139.59,
+        "end_relative": 146.39
+      }
+    ],
+    "median_gap": 0.31,
+    "mode_seconds": {
+      "skip": 136.3,
+      "epA-rail": 26.0,
+      "walk": 13.5,
+      "epA-footway": 5.1,
+      "none": 3.5,
+      "choice": 2.6
+    },
+    "voice_timeline": [
+      {
+        "t": 0.5,
+        "duration": 6.89,
+        "id": "epar01",
+        "mode": "skip",
+        "role": "tan",
+        "text": "Departures for District Nine, Three and Five. Passengers must stand clear of all moving stock."
+      },
+      {
+        "t": 7.46,
+        "duration": 6.35,
+        "id": "na_r01",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Hold forward to cross. Left and right change lanes. Stop for the horn."
+      },
+      {
+        "t": 17.23,
+        "duration": 5.7,
+        "id": "na_r02",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Good. Low knock: clear lane. The horn means wait."
+      },
+      {
+        "t": 30.59,
+        "duration": 6.48,
+        "id": "epar13",
+        "mode": "skip",
+        "role": "tan",
+        "text": "Stand clear. Unauthorised crossing will be recorded as voluntary departure from the Light."
+      },
+      {
+        "t": 37.13,
+        "duration": 5.87,
+        "id": "na_r03",
+        "mode": "skip",
+        "role": "pro",
+        "text": "All those passengers. They don't call their names, do they? Just numbers."
+      },
+      {
+        "t": 43.1,
+        "duration": 5.69,
+        "id": "epar09",
+        "mode": "skip",
+        "role": "seller",
+        "text": "Tickets! Three breaths for a ticket. A memory for a return!"
+      },
+      {
+        "t": 48.81,
+        "duration": 7.65,
+        "id": "da_r_gallery",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Safe island. The courier's rattling tin is ahead. Other voices too. Nobody's forcing us back onto those tracks just yet."
+      },
+      {
+        "t": 59.89,
+        "duration": 4.03,
+        "id": "da_near",
+        "mode": "walk",
+        "role": "sys",
+        "text": "Something is close. Press Interact to examine it."
+      },
+      {
+        "t": 59.93,
+        "duration": 6.88,
+        "id": "da_r_map1",
+        "mode": "skip",
+        "role": "seller",
+        "text": "You looking for a way across? Old maintenance map under the bench. Nobody pays me to tell you that."
+      },
+      {
+        "t": 66.89,
+        "duration": 9.12,
+        "id": "na_r04",
+        "mode": "skip",
+        "role": "ear",
+        "text": "A footway. It'll get us round one live track instead of through it. When we reach the junction, we can take it or stick to the public platform."
+      },
+      {
+        "t": 82.47,
+        "duration": 4.03,
+        "id": "da_near",
+        "mode": "walk",
+        "role": "sys",
+        "text": "Something is close. Press Interact to examine it."
+      },
+      {
+        "t": 82.5,
+        "duration": 8.69,
+        "id": "da_r_whistle1",
+        "mode": "skip",
+        "role": "courier",
+        "text": "Lost property. That's a passenger's whistle. When I was little you could stop a train with it. They don't listen now."
+      },
+      {
+        "t": 91.57,
+        "duration": 5.68,
+        "id": "na_r_whistle2",
+        "mode": "skip",
+        "role": "ear",
+        "text": "They'd have listened once. Leave it for whoever lost it."
+      },
+      {
+        "t": 100.98,
+        "duration": 3.4,
+        "id": "dr_rail_gate",
+        "mode": "walk",
+        "role": "ear",
+        "text": "There's the courier. Interact to speak."
+      },
+      {
+        "t": 101.01,
+        "duration": 5.59,
+        "id": "na_r06",
+        "mode": "skip",
+        "role": "courier",
+        "text": "Medicine for a woman on platform four. Her boy's waiting for this tin. Please."
+      },
+      {
+        "t": 106.76,
+        "duration": 5.14,
+        "id": "na_r07",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Carry it and make one extra crossing, or let him try the back steps."
+      },
+      {
+        "t": 113.55,
+        "duration": 4.73,
+        "id": "epar16",
+        "mode": "skip",
+        "role": "courier",
+        "text": "You won't regret it. Her little boy will be looking for the rattle on the tin."
+      },
+      {
+        "t": 118.41,
+        "duration": 4.88,
+        "id": "na_r05",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Here's that footway. Narrow and shorter, or the public platform. Which way?"
+      },
+      {
+        "t": 130.38,
+        "duration": 3.12,
+        "id": "epar20",
+        "mode": "skip",
+        "role": "pro",
+        "text": "How does anyone live like this?"
+      },
+      {
+        "t": 133.58,
+        "duration": 6.0,
+        "id": "epar21",
+        "mode": "skip",
+        "role": "ear",
+        "text": "They learn. Or they get told it's punishment."
+      },
+      {
+        "t": 146.39,
+        "duration": 6.39,
+        "id": "na_r08",
+        "mode": "skip",
+        "role": "passer",
+        "text": "You brought it. Thank you. Take my Lantern Quarter token. Tell them you helped us."
+      },
+      {
+        "t": 153.02,
+        "duration": 6.48,
+        "id": "epar24",
+        "mode": "skip",
+        "role": "tan",
+        "text": "A worker must not interrupt the scheduled flow of commerce, even to prevent another worker's death."
+      },
+      {
+        "t": 159.52,
+        "duration": 5.45,
+        "id": "epar25",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Last crossing. We need the stairs under the bell, not the rails going overhead."
+      },
+      {
+        "t": 174.7,
+        "duration": 2.4,
+        "id": "epar26",
+        "mode": "skip",
+        "role": "pro",
+        "text": "The tracks sound cavernous here."
+      },
+      {
+        "t": 177.21,
+        "duration": 1.92,
+        "id": "epar29",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Fine. No more trains."
+      },
+      {
+        "t": 179.19,
+        "duration": 7.41,
+        "id": "na_r10",
+        "mode": "skip",
+        "role": "ear",
+        "text": "That's Slater's market above us. The docket's still safe? Good. Let's get him to read that stamp."
+      }
+    ]
+  },
+  {
+    "chapter": "District Five",
+    "scene": 2,
+    "absolute_start": 485.94,
+    "duration": 225.75,
+    "voice_count": 38,
+    "nonoverlapping_authored_asset_seconds": 213.5,
+    "voice_fraction": 0.946,
+    "guessed_roles": {
+      "ear": 5,
+      "sys": 7,
+      "tan": 4,
+      "seller": 4,
+      "v1": 3,
+      "v2": 2,
+      "v3": 2,
+      "archivist": 3,
+      "w1": 1,
+      "pro": 2,
+      "tape": 1,
+      "bnc": 4
+    },
+    "repeat_ids": [],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 1.64,
+        "start_relative": 224.11,
+        "end_relative": 225.75
+      },
+      {
+        "duration": 1.52,
+        "start_relative": 216.91,
+        "end_relative": 218.43
+      },
+      {
+        "duration": 1.48,
+        "start_relative": 203.52,
+        "end_relative": 205.0
+      },
+      {
+        "duration": 1.48,
+        "start_relative": 33.8,
+        "end_relative": 35.28
+      }
+    ],
+    "median_gap": 0.4,
+    "mode_seconds": {
+      "skip": 138.3,
+      "walk": 59.1,
+      "none": 25.35,
+      "choice": 3.0
+    },
+    "voice_timeline": [
+      {
+        "t": 0.96,
+        "duration": 10.75,
+        "id": "nm_market_arrival",
+        "mode": "skip",
+        "role": "ear",
+        "text": "District Five. Slater knows where Force Nine took the pumping-station evidence. Hear that arcade tune? That's him. No rush, not yet."
+      },
+      {
+        "t": 11.78,
+        "duration": 10.18,
+        "id": "lw_intro",
+        "mode": "skip",
+        "role": "sys",
+        "text": "Explore at your own pace. Press Interact, or E, when someone calls to you. The arcade tune is your main landmark."
+      },
+      {
+        "t": 22.37,
+        "duration": 8.89,
+        "id": "nm_market_notice",
+        "mode": "walk",
+        "role": "tan",
+        "text": "Citizens. The public silence inspection has been postponed. Please make yourselves audible so we can tell who's being quiet."
+      },
+      {
+        "t": 22.87,
+        "duration": 6.34,
+        "id": "lw_sellerCall",
+        "mode": "walk",
+        "role": "seller",
+        "text": "You there! Lost my change near the cart down the alley. Can you help?"
+      },
+      {
+        "t": 22.9,
+        "duration": 6.24,
+        "id": "av_lw_sellerCall_1",
+        "mode": "skip",
+        "role": "seller",
+        "text": "Excuse me, love! My change is by the cart down that alley. Could you help?"
+      },
+      {
+        "t": 29.24,
+        "duration": 4.56,
+        "id": "lw_helpChoice",
+        "mode": "none",
+        "role": "sys",
+        "text": "Left, help the seller. Right, leave her to it."
+      },
+      {
+        "t": 35.28,
+        "duration": 3.46,
+        "id": "lw_coinhunt",
+        "mode": "skip",
+        "role": "seller",
+        "text": "Listen for the coins rolling by the cart. Bring them back to me."
+      },
+      {
+        "t": 39.14,
+        "duration": 7.54,
+        "id": "mv1",
+        "mode": "walk",
+        "role": "v1",
+        "text": "Candles! Get your candles! Can't tell if they're lit? Neither can I! Half price!"
+      },
+      {
+        "t": 45.57,
+        "duration": 4.64,
+        "id": "nm_mid_seller_return",
+        "mode": "skip",
+        "role": "sys",
+        "text": "You've found the change. Follow the clinking coins back to the seller's stall."
+      },
+      {
+        "t": 50.62,
+        "duration": 4.8,
+        "id": "mv2",
+        "mode": "walk",
+        "role": "v2",
+        "text": "Mirrors! Beautiful mirrors! You look fantastic! Trust me!"
+      },
+      {
+        "t": 55.44,
+        "duration": 3.7,
+        "id": "mv3",
+        "mode": "walk",
+        "role": "v3",
+        "text": "Megapede on a stick! Get it while it's wriggling!"
+      },
+      {
+        "t": 58.91,
+        "duration": 14.74,
+        "id": "lw_reward",
+        "mode": "skip",
+        "role": "seller",
+        "text": "Thank you, love. Slater\u2019s password is: the night has ears. Take a spare pebble too. Those wardens hear everything. A distraction might come in handy."
+      },
+      {
+        "t": 74.05,
+        "duration": 8.02,
+        "id": "m1",
+        "mode": "walk",
+        "role": "tan",
+        "text": "Citizens of District Five. To steal is to break from the light. The light will know."
+      },
+      {
+        "t": 81.41,
+        "duration": 6.41,
+        "id": "lw_archive",
+        "mode": "walk",
+        "role": "sys",
+        "text": "This little archive was sealed off. Listen to the faint clinking and take a moment to explore."
+      },
+      {
+        "t": 81.45,
+        "duration": 10.32,
+        "id": "lw_archiveStory",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "Every name in this room belonged to someone who vanished. They used to write down the dates. Now they don\u2019t even bother."
+      },
+      {
+        "t": 92.47,
+        "duration": 3.6,
+        "id": "av_mv1_1",
+        "mode": "walk",
+        "role": "v1",
+        "text": "Candles for sale! Burn bright, or at least pretend they do!"
+      },
+      {
+        "t": 95.93,
+        "duration": 4.63,
+        "id": "nm_post_prompt",
+        "mode": "walk",
+        "role": "ear",
+        "text": "That wire's still live. There is a receiver behind the shutter. Try its switch."
+      },
+      {
+        "t": 96.46,
+        "duration": 11.84,
+        "id": "nm_post_tune",
+        "mode": "skip",
+        "role": "sys",
+        "text": "Turn towards the receiver and hold Listen. Let the message finish. Release Listen, then press Interact if you want to leave."
+      },
+      {
+        "t": 108.37,
+        "duration": 9.91,
+        "id": "nm_post_transmission",
+        "mode": "walk",
+        "role": "w1",
+        "text": "Control to Lantern House. Transfer complete. Keep the service stair clear until sixth bell. Repeat, service stair clear."
+      },
+      {
+        "t": 118.34,
+        "duration": 7.85,
+        "id": "nm_post_ack",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Lantern House. Service stair. That's a useful scrap, isn't it? Keep it in mind."
+      },
+      {
+        "t": 126.59,
+        "duration": 6.52,
+        "id": "nm_market_notice2",
+        "mode": "walk",
+        "role": "tan",
+        "text": "Missing workers are to report to the Department of Missing Workers. Attendance is compulsory."
+      },
+      {
+        "t": 133.16,
+        "duration": 4.56,
+        "id": "av_mv1_2",
+        "mode": "walk",
+        "role": "v1",
+        "text": "Candles! No guarantees about the flame, but the price is lovely!"
+      },
+      {
+        "t": 137.02,
+        "duration": 5.04,
+        "id": "lw_nearPerson",
+        "mode": "walk",
+        "role": "sys",
+        "text": "Someone is close enough to talk to. Press Interact."
+      },
+      {
+        "t": 137.61,
+        "duration": 7.94,
+        "id": "nm_memorial",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "One bell for each missing worker. They took the names from the wall, so we listen for the sound instead."
+      },
+      {
+        "t": 145.83,
+        "duration": 7.72,
+        "id": "nm_memorial_saved",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "Shaun's bell is quiet tonight. Whatever happened down there, someone brought him out."
+      },
+      {
+        "t": 153.95,
+        "duration": 4.32,
+        "id": "av_mv2_2",
+        "mode": "walk",
+        "role": "v2",
+        "text": "Lovely mirrors! A handsome face in every single one!"
+      },
+      {
+        "t": 158.3,
+        "duration": 3.36,
+        "id": "av_mv3_1",
+        "mode": "walk",
+        "role": "v3",
+        "text": "Fresh megapede on a stick! Still kicking!"
+      },
+      {
+        "t": 159.32,
+        "duration": 5.28,
+        "id": "pm",
+        "mode": "walk",
+        "role": "ear",
+        "text": "Is that a music box? Funny place for one. Might be worth a look."
+      },
+      {
+        "t": 160.78,
+        "duration": 3.6,
+        "id": "pt",
+        "mode": "skip",
+        "role": "pro",
+        "text": "It's a tape. Somebody left it running."
+      },
+      {
+        "t": 165.03,
+        "duration": 10.8,
+        "id": "x1",
+        "mode": "skip",
+        "role": "tape",
+        "text": "The little one is six today. He asked me what colour the light is. I told him, it is the colour of being good."
+      },
+      {
+        "t": 176.36,
+        "duration": 7.92,
+        "id": "m1b",
+        "mode": "walk",
+        "role": "tan",
+        "text": "Reminder. Curfew begins at the sixth bell. Laughing is permitted until the fifth."
+      },
+      {
+        "t": 180.61,
+        "duration": 7.04,
+        "id": "nm_market_door",
+        "mode": "skip",
+        "role": "bnc",
+        "text": "Private arcade. Rules of the house. The Ministry's not invited, and neither are you without a password."
+      },
+      {
+        "t": 187.71,
+        "duration": 4.66,
+        "id": "mb2s",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Shaun sent me. Worker zero five nine, three two four."
+      },
+      {
+        "t": 192.46,
+        "duration": 4.49,
+        "id": "mb3s",
+        "mode": "skip",
+        "role": "bnc",
+        "text": "Shaun? Shaun owes me lunch. Still need the password."
+      },
+      {
+        "t": 197.11,
+        "duration": 6.41,
+        "id": "lw_useClue",
+        "mode": "none",
+        "role": "sys",
+        "text": "You have the seller\u2019s password. Left, use it now. Right, explore another way to learn it."
+      },
+      {
+        "t": 205.0,
+        "duration": 3.7,
+        "id": "mb5",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Got it? Back to the door, then. Follow the tune."
+      },
+      {
+        "t": 208.89,
+        "duration": 8.02,
+        "id": "mb6",
+        "mode": "none",
+        "role": "bnc",
+        "text": "You again. Password. The night has, what? Left for ears. Right for knees."
+      },
+      {
+        "t": 218.43,
+        "duration": 5.68,
+        "id": "nm_market_password",
+        "mode": "skip",
+        "role": "bnc",
+        "text": "Ears. Right. Mind you don't let your voice carry past the counter."
+      }
+    ]
+  },
+  {
+    "chapter": "Slater's arcade",
+    "scene": 3,
+    "absolute_start": 711.7,
+    "duration": 198.69,
+    "voice_count": 24,
+    "nonoverlapping_authored_asset_seconds": 150.56,
+    "voice_fraction": 0.758,
+    "guessed_roles": {
+      "ear": 1,
+      "sys": 2,
+      "w2": 1,
+      "pro": 3,
+      "sla": 16,
+      "tape": 1
+    },
+    "repeat_ids": [
+      [
+        "da_near",
+        2,
+        [
+          "sys",
+          "Something is close. Press Interact to examine it."
+        ]
+      ]
+    ],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 8.89,
+        "start_relative": 46.05,
+        "end_relative": 54.94
+      },
+      {
+        "duration": 7.67,
+        "start_relative": 102.32,
+        "end_relative": 109.99
+      },
+      {
+        "duration": 7.5,
+        "start_relative": 130.34,
+        "end_relative": 137.84
+      },
+      {
+        "duration": 5.86,
+        "start_relative": 28.04,
+        "end_relative": 33.89
+      }
+    ],
+    "median_gap": 0.52,
+    "mode_seconds": {
+      "skip": 133.7,
+      "pong": 27.4,
+      "none": 23.69,
+      "walk": 13.9
+    },
+    "voice_timeline": [
+      {
+        "t": 0.89,
+        "duration": 8.53,
+        "id": "nm_arcade_arrival",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Listen. We're inside. That's the cabinet in Slater's back room. Find him when you're ready; the Ministry can't hear over all this racket."
+      },
+      {
+        "t": 13.5,
+        "duration": 4.03,
+        "id": "da_near",
+        "mode": "walk",
+        "role": "sys",
+        "text": "Something is close. Press Interact to examine it."
+      },
+      {
+        "t": 13.89,
+        "duration": 7.72,
+        "id": "nm_arcade_radio",
+        "mode": "skip",
+        "role": "w2",
+        "text": "Lantern House receiving. Every crate accounted for. Every worker accounted for. End of transmission."
+      },
+      {
+        "t": 21.81,
+        "duration": 6.22,
+        "id": "nm_arcade_radio_known",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Same transfer. They said the service stair was clear. So they're using the church to hide it."
+      },
+      {
+        "t": 33.89,
+        "duration": 4.03,
+        "id": "da_near",
+        "mode": "walk",
+        "role": "sys",
+        "text": "Something is close. Press Interact to examine it."
+      },
+      {
+        "t": 33.93,
+        "duration": 7.87,
+        "id": "dm_arcade_machine",
+        "mode": "skip",
+        "role": "sla",
+        "text": "Old training cabinet. The curveball changes late. Wait for the last ping, then swing."
+      },
+      {
+        "t": 41.91,
+        "duration": 4.15,
+        "id": "dm_arcade_machine_reply",
+        "mode": "skip",
+        "role": "pro",
+        "text": "So wait for the ping. Not the first movement."
+      },
+      {
+        "t": 54.94,
+        "duration": 5.32,
+        "id": "dr_arcade_gate",
+        "mode": "walk",
+        "role": "sla",
+        "text": "Over here, friend. Interact when you're ready."
+      },
+      {
+        "t": 55.01,
+        "duration": 8.14,
+        "id": "nm_arcade_hello",
+        "mode": "skip",
+        "role": "sla",
+        "text": "And now, an audience! Excellent. Haven't had a real game since Tuesday. Come closer, sunshine."
+      },
+      {
+        "t": 63.43,
+        "duration": 6.17,
+        "id": "a2s",
+        "mode": "skip",
+        "role": "sla",
+        "text": "Shaun's alive? Ha! He owes me forty coins! Oh, I like you."
+      },
+      {
+        "t": 69.7,
+        "duration": 3.46,
+        "id": "a3",
+        "mode": "skip",
+        "role": "pro",
+        "text": "I need what Force Nine took from the pumping station."
+      },
+      {
+        "t": 73.56,
+        "duration": 8.8,
+        "id": "nm_arcade_suspicion",
+        "mode": "skip",
+        "role": "sla",
+        "text": "You want to talk about the pumping station in the middle of my shop? Are you trying to get me arrested?"
+      },
+      {
+        "t": 82.6,
+        "duration": 7.63,
+        "id": "nm_arcade_cover",
+        "mode": "skip",
+        "role": "sla",
+        "text": "We'll play. They hear a racket, I keep my business. You keep the ball coming, I'll tell you what I know."
+      },
+      {
+        "t": 90.32,
+        "duration": 12.0,
+        "id": "a4",
+        "mode": "skip",
+        "role": "sla",
+        "text": "And I need entertainment! House game. Ball comes at you, left ear or right ear. When it pings, smack it back on that side. First to five!"
+      },
+      {
+        "t": 109.99,
+        "duration": 2.5,
+        "id": "ag1",
+        "mode": "none",
+        "role": "sla",
+        "text": "Ooh, he's got ears!"
+      },
+      {
+        "t": 116.99,
+        "duration": 9.93,
+        "id": "nm_arcade_mid",
+        "mode": "none",
+        "role": "sla",
+        "text": "Steady now. People in uniform took boxes from the station. Keep playing. Don't look over your shoulder."
+      },
+      {
+        "t": 127.22,
+        "duration": 3.12,
+        "id": "as",
+        "mode": "none",
+        "role": "sla",
+        "text": "Let's speed it up! And watch the curve balls!"
+      },
+      {
+        "t": 137.84,
+        "duration": 3.22,
+        "id": "dm_arcade_point",
+        "mode": "none",
+        "role": "sla",
+        "text": "One more. This one's got a nasty little twist."
+      },
+      {
+        "t": 144.58,
+        "duration": 9.83,
+        "id": "nm_arcade_won",
+        "mode": "skip",
+        "role": "sla",
+        "text": "That's my reputation gone. Right, come in close. They moved the evidence to the church vault."
+      },
+      {
+        "t": 154.93,
+        "duration": 6.96,
+        "id": "nm_arcade_docket",
+        "mode": "skip",
+        "role": "sla",
+        "text": "Lantern House receiving stamp. There it is. The docket backs it up. Keep that safe."
+      },
+      {
+        "t": 162.06,
+        "duration": 10.01,
+        "id": "at",
+        "mode": "skip",
+        "role": "sla",
+        "text": "Nobody's thrashed me like that in years! Here, have this too. It turned up in the claw machine. Makes the punters cry."
+      },
+      {
+        "t": 172.66,
+        "duration": 6.17,
+        "id": "x2",
+        "mode": "skip",
+        "role": "tape",
+        "text": "Charlie is nine. He bit the orderly again. He says, nobody touches his brother."
+      },
+      {
+        "t": 179.32,
+        "duration": 10.34,
+        "id": "nm_arcade_vault",
+        "mode": "skip",
+        "role": "sla",
+        "text": "The Lantern House, far end of the nave. The bells mask your steps. If they stop, freeze. Their ears are better than mine."
+      },
+      {
+        "t": 190.18,
+        "duration": 7.3,
+        "id": "a6",
+        "mode": "skip",
+        "role": "sla",
+        "text": "And friend? The captain of Force Nine. He whistles. If you hear whistling, run."
+      }
+    ]
+  },
+  {
+    "chapter": "epA-listen",
+    "scene": 13,
+    "absolute_start": 910.39,
+    "duration": 184.63,
+    "voice_count": 27,
+    "nonoverlapping_authored_asset_seconds": 153.49,
+    "voice_fraction": 0.831,
+    "guessed_roles": {
+      "ear": 9,
+      "w1": 3,
+      "w2": 1,
+      "pro": 4,
+      "archivist": 6,
+      "passer": 4
+    },
+    "repeat_ids": [],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 6.72,
+        "start_relative": 163.6,
+        "end_relative": 170.31
+      },
+      {
+        "duration": 4.66,
+        "start_relative": 62.23,
+        "end_relative": 66.89
+      },
+      {
+        "duration": 4.03,
+        "start_relative": 152.62,
+        "end_relative": 156.65
+      },
+      {
+        "duration": 3.04,
+        "start_relative": 34.18,
+        "end_relative": 37.23
+      }
+    ],
+    "median_gap": 0.2,
+    "mode_seconds": {
+      "skip": 156.3,
+      "epA-arch": 10.6,
+      "epA-tune": 7.4,
+      "none": 7.4,
+      "choice": 1.5,
+      "epA-bells": 1.4
+    },
+    "voice_timeline": [
+      {
+        "t": 0.07,
+        "duration": 5.84,
+        "id": "na_l01",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Slater was right. The guards are reading that stamp over the radio. We need their call."
+      },
+      {
+        "t": 5.97,
+        "duration": 8.64,
+        "id": "epal04",
+        "mode": "skip",
+        "role": "w1",
+        "text": "Repeat, night patrol. First signal is the key. Anyone offering a second signal report immediately."
+      },
+      {
+        "t": 14.65,
+        "duration": 4.18,
+        "id": "epal05",
+        "mode": "skip",
+        "role": "w2",
+        "text": "Copy. The day patrol have got it backwards again."
+      },
+      {
+        "t": 18.98,
+        "duration": 4.27,
+        "id": "da_l_bait",
+        "mode": "skip",
+        "role": "pro",
+        "text": "They're not just talking to each other. They're listening for us."
+      },
+      {
+        "t": 23.4,
+        "duration": 6.35,
+        "id": "na_l12",
+        "mode": "skip",
+        "role": "ear",
+        "text": "That token from platform four has a frequency scratched on it. Turn left. The first channel is theirs."
+      },
+      {
+        "t": 29.8,
+        "duration": 4.39,
+        "id": "na_l02",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Tune until the crackle fades. Hold Listen to lock the channel."
+      },
+      {
+        "t": 37.23,
+        "duration": 7.99,
+        "id": "na_l03",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "Packet Five. Sealed papers beneath Lantern House. No names on this channel. Here's the call."
+      },
+      {
+        "t": 47.82,
+        "duration": 8.6,
+        "id": "na_l05",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Answer that call. Left is low, middle is middle, right is high. Repeat to hear it again."
+      },
+      {
+        "t": 57.13,
+        "duration": 5.1,
+        "id": "na_l04",
+        "mode": "skip",
+        "role": "pro",
+        "text": "That rhythm. I know it from somewhere. I can't place it."
+      },
+      {
+        "t": 66.89,
+        "duration": 6.56,
+        "id": "na_l06",
+        "mode": "skip",
+        "role": "w1",
+        "text": "Refile all names under numbers. The east arch countersign follows."
+      },
+      {
+        "t": 76.0,
+        "duration": 5.24,
+        "id": "da_l_quiet",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Back away from the receiver a second. Let them go quiet. Then we take the arch."
+      },
+      {
+        "t": 81.71,
+        "duration": 5.6,
+        "id": "na_l07",
+        "mode": "skip",
+        "role": "ear",
+        "text": "That's the guard's call. At the arch, answer with it. Repeat if you need to."
+      },
+      {
+        "t": 87.35,
+        "duration": 2.64,
+        "id": "epal15",
+        "mode": "skip",
+        "role": "w1",
+        "text": "Silence! Call and countersign!"
+      },
+      {
+        "t": 90.95,
+        "duration": 5.86,
+        "id": "epal19",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "Come through. Slow. There is someone else on the bench."
+      },
+      {
+        "t": 96.89,
+        "duration": 6.82,
+        "id": "epal20",
+        "mode": "skip",
+        "role": "passer",
+        "text": "I am waiting for my daughter. They took her to the Lantern quarter because she did not know the prayers."
+      },
+      {
+        "t": 103.82,
+        "duration": 7.35,
+        "id": "da_l_daughter",
+        "mode": "skip",
+        "role": "passer",
+        "text": "She used to count the bells. Even when she was tiny. She knew which part of the city we were in just by listening."
+      },
+      {
+        "t": 111.51,
+        "duration": 1.37,
+        "id": "epal21",
+        "mode": "skip",
+        "role": "pro",
+        "text": "How long have you been waiting?"
+      },
+      {
+        "t": 112.93,
+        "duration": 3.12,
+        "id": "epal22",
+        "mode": "skip",
+        "role": "passer",
+        "text": "I stopped counting when the bells began to sound the same."
+      },
+      {
+        "t": 116.26,
+        "duration": 3.99,
+        "id": "na_l_pass_offer",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "Here. One blank pass. It's all I've got."
+      },
+      {
+        "t": 120.32,
+        "duration": 4.4,
+        "id": "na_l08",
+        "mode": "skip",
+        "role": "ear",
+        "text": "One pass. Keep it for the short route, or give it to her and take the service arch."
+      },
+      {
+        "t": 126.69,
+        "duration": 7.13,
+        "id": "epal25",
+        "mode": "skip",
+        "role": "passer",
+        "text": "Thank you. Please, if you see a girl with a brass charm, tell her her mother did not leave."
+      },
+      {
+        "t": 134.02,
+        "duration": 7.37,
+        "id": "epal27",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "If the guard stops you, keep the last call ready. Wait until the boots have passed, then take the arch."
+      },
+      {
+        "t": 141.47,
+        "duration": 6.34,
+        "id": "epal28",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Hold still until the guard is fading away; move forward when his footsteps change into a soft echo."
+      },
+      {
+        "t": 148.9,
+        "duration": 3.72,
+        "id": "da_l_release",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "There. Last footstep. Go."
+      },
+      {
+        "t": 156.65,
+        "duration": 6.95,
+        "id": "na_l09",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "She's through. Look at that. One name missing from their queue. Go, before the next patrol."
+      },
+      {
+        "t": 170.31,
+        "duration": 5.86,
+        "id": "epal30",
+        "mode": "skip",
+        "role": "ear",
+        "text": "That is the church. Slater said Lantern House. Let's find out what they're hiding."
+      },
+      {
+        "t": 176.26,
+        "duration": 7.8,
+        "id": "na_l11",
+        "mode": "skip",
+        "role": "pro",
+        "text": "We came for those papers. Every station we've passed is hiding the people behind them. I need to know why."
+      }
+    ]
+  },
+  {
+    "chapter": "The Lantern House",
+    "scene": 4,
+    "absolute_start": 1095.02,
+    "duration": 139.82,
+    "voice_count": 14,
+    "nonoverlapping_authored_asset_seconds": 82.45,
+    "voice_fraction": 0.59,
+    "guessed_roles": {
+      "ear": 5,
+      "sys": 4,
+      "pre": 1,
+      "pro": 2,
+      "w1": 1,
+      "w2": 1
+    },
+    "repeat_ids": [
+      [
+        "da_near",
+        2,
+        [
+          "sys",
+          "Something is close. Press Interact to examine it."
+        ]
+      ]
+    ],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 27.23,
+        "start_relative": 103.19,
+        "end_relative": 130.42
+      },
+      {
+        "duration": 11.71,
+        "start_relative": 86.7,
+        "end_relative": 98.41
+      },
+      {
+        "duration": 6.16,
+        "start_relative": 26.91,
+        "end_relative": 33.07
+      },
+      {
+        "duration": 4.48,
+        "start_relative": 11.42,
+        "end_relative": 15.91
+      }
+    ],
+    "median_gap": 1.64,
+    "mode_seconds": {
+      "skip": 77.4,
+      "nave": 42.8,
+      "walk": 14.3,
+      "none": 5.28
+    },
+    "voice_timeline": [
+      {
+        "t": 1.62,
+        "duration": 9.81,
+        "id": "nm_church_entry",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Twenty steps and the city's gone. Listen to the space. The great bell comes from the gate; it's safe on this side. Explore if you need to."
+      },
+      {
+        "t": 15.91,
+        "duration": 4.03,
+        "id": "da_near",
+        "mode": "walk",
+        "role": "sys",
+        "text": "Something is close. Press Interact to examine it."
+      },
+      {
+        "t": 16.34,
+        "duration": 10.57,
+        "id": "nm_church_cache_known",
+        "mode": "skip",
+        "role": "ear",
+        "text": "The service stair from the radio. Under the bottom step, someone's left a little pouch of stones. Take one."
+      },
+      {
+        "t": 33.07,
+        "duration": 4.03,
+        "id": "da_near",
+        "mode": "walk",
+        "role": "sys",
+        "text": "Something is close. Press Interact to examine it."
+      },
+      {
+        "t": 33.46,
+        "duration": 11.15,
+        "id": "nm_church_chapel",
+        "mode": "skip",
+        "role": "pre",
+        "text": "They make us report the names we hear. I used to ring for weddings. Now I ring for the missing. I can keep the nave bell going a little longer for you."
+      },
+      {
+        "t": 44.91,
+        "duration": 2.67,
+        "id": "nm_church_chapel_ack",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Thank you. I won't waste it."
+      },
+      {
+        "t": 51.48,
+        "duration": 2.86,
+        "id": "dr_lantern_gate",
+        "mode": "walk",
+        "role": "ear",
+        "text": "The nave gate. Interact when you're ready."
+      },
+      {
+        "t": 52.27,
+        "duration": 10.63,
+        "id": "nm_church_threshold",
+        "mode": "skip",
+        "role": "ear",
+        "text": "This is the gate. The church has ears. When the bell sounds, walk. When it fades, stop. Let their boots pass. The vault's straight through."
+      },
+      {
+        "t": 63.03,
+        "duration": 13.78,
+        "id": "lw_churchIntro",
+        "mode": "skip",
+        "role": "sys",
+        "text": "You have two pebbles. During a quiet moment, throw left or right to distract the closest patrol. Then walk while the sound draws them away. Or wait for a bell."
+      },
+      {
+        "t": 76.86,
+        "duration": 5.14,
+        "id": "lw_churchBonus",
+        "mode": "skip",
+        "role": "sys",
+        "text": "The seller\u2019s spare pebble gives you one extra distraction."
+      },
+      {
+        "t": 82.01,
+        "duration": 4.69,
+        "id": "nm_church_cache_payoff",
+        "mode": "skip",
+        "role": "ear",
+        "text": "One more stone from that stair. Use it only if you're caught between bells."
+      },
+      {
+        "t": 98.41,
+        "duration": 3.05,
+        "id": "l3",
+        "mode": "nave",
+        "role": "w1",
+        "text": "Do you ever wonder what the light looks like?"
+      },
+      {
+        "t": 101.58,
+        "duration": 1.61,
+        "id": "l4",
+        "mode": "nave",
+        "role": "w2",
+        "text": "Bright, I expect."
+      },
+      {
+        "t": 130.42,
+        "duration": 7.74,
+        "id": "nm_church_exit",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Cold air. Stairs. The evidence is below us. No going back now."
+      }
+    ]
+  },
+  {
+    "chapter": "epb-register",
+    "scene": 14,
+    "absolute_start": 1234.85,
+    "duration": 230.18,
+    "voice_count": 22,
+    "nonoverlapping_authored_asset_seconds": 138.94,
+    "voice_fraction": 0.604,
+    "guessed_roles": {
+      "pro": 5,
+      "archivist": 5,
+      "ear": 11,
+      "tan": 1
+    },
+    "repeat_ids": [],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 21.19,
+        "start_relative": 76.19,
+        "end_relative": 97.38
+      },
+      {
+        "duration": 17.81,
+        "start_relative": 113.56,
+        "end_relative": 131.37
+      },
+      {
+        "duration": 10.13,
+        "start_relative": 211.1,
+        "end_relative": 221.23
+      },
+      {
+        "duration": 7.82,
+        "start_relative": 49.56,
+        "end_relative": 57.39
+      }
+    ],
+    "median_gap": 2.65,
+    "mode_seconds": {
+      "skip": 143.5,
+      "walk": 65.4,
+      "none": 19.35,
+      "choice": 1.9,
+      "epb-classify": 0.0
+    },
+    "voice_timeline": [
+      {
+        "t": 0.89,
+        "duration": 7.11,
+        "id": "nb_r01",
+        "mode": "skip",
+        "role": "pro",
+        "text": "That stamping. If Force Nine took our documents, this is where things like that end up."
+      },
+      {
+        "t": 8.45,
+        "duration": 12.05,
+        "id": "nb_r02",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "Department of transfer. State your name. If your name cannot be verified, state your assigned number. If neither is available, await verification."
+      },
+      {
+        "t": 21.06,
+        "duration": 6.88,
+        "id": "nb_r03",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Three desks. Each clerk has a different bell code. Follow the ticking one first. You might learn where the papers went."
+      },
+      {
+        "t": 35.18,
+        "duration": 4.26,
+        "id": "db_near",
+        "mode": "walk",
+        "role": "ear",
+        "text": "You're beside it now. Press interact if you want to look more closely."
+      },
+      {
+        "t": 35.77,
+        "duration": 9.39,
+        "id": "nb_rx1",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "Appeal returned unopened. Missing member of household. Reason for refusal: applicant unable to supply an address of transfer."
+      },
+      {
+        "t": 45.84,
+        "duration": 3.72,
+        "id": "nb_rx2",
+        "mode": "skip",
+        "role": "pro",
+        "text": "That's the address they were asking for. Give me that copy."
+      },
+      {
+        "t": 57.39,
+        "duration": 2.4,
+        "id": "nb_use",
+        "mode": "walk",
+        "role": "ear",
+        "text": "You're at it. Interact when you're ready."
+      },
+      {
+        "t": 57.81,
+        "duration": 4.24,
+        "id": "nb_r04",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "Mara Venn. Retained. Household confirmed."
+      },
+      {
+        "t": 65.77,
+        "duration": 10.42,
+        "id": "epbr09",
+        "mode": "skip",
+        "role": "ear",
+        "text": "That is the record for retained. Remember its little three-part signature. Now find the rattling chain to the east."
+      },
+      {
+        "t": 97.38,
+        "duration": 5.59,
+        "id": "nb_r05",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "Ivo Tern. Transferred to custodial service. Name no longer required."
+      },
+      {
+        "t": 107.15,
+        "duration": 6.41,
+        "id": "epbr12",
+        "mode": "skip",
+        "role": "ear",
+        "text": "The third should be a worn-out bell beside the dispatch desk. Try going back around the shelves."
+      },
+      {
+        "t": 131.37,
+        "duration": 5.56,
+        "id": "nb_r06",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "Edda Sorn. Pending verification. No personal record will be issued."
+      },
+      {
+        "t": 141.17,
+        "duration": 4.47,
+        "id": "nb_r07",
+        "mode": "skip",
+        "role": "pro",
+        "text": "They took my papers. I could be in that drawer, couldn't I?"
+      },
+      {
+        "t": 146.45,
+        "duration": 5.28,
+        "id": "nb_r08",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Two seals. Match each bell pattern to the clerk's status. Repeat if you need to."
+      },
+      {
+        "t": 151.83,
+        "duration": 10.66,
+        "id": "epbr14",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Three signatures. Hear the one on the dispatch wax cylinder. Choose retained, transferred or pending. Keep your ears on the groups, not the pitch."
+      },
+      {
+        "t": 162.69,
+        "duration": 6.24,
+        "id": "nb_dup_bypass",
+        "mode": "skip",
+        "role": "pro",
+        "text": "The copied appeal has an old seal. It opens one catch."
+      },
+      {
+        "t": 173.35,
+        "duration": 7.1,
+        "id": "nb_r09",
+        "mode": "skip",
+        "role": "tan",
+        "text": "Original register opened. Copying of personal names is forbidden. Return drawer to closed position."
+      },
+      {
+        "t": 181.04,
+        "duration": 8.32,
+        "id": "nb_r10",
+        "mode": "skip",
+        "role": "pro",
+        "text": "The transfer address is stamped on every page. Same little pipe mark. I can take a rubbing, but that bell will bring someone."
+      },
+      {
+        "t": 189.72,
+        "duration": 12.89,
+        "id": "epbr19",
+        "mode": "skip",
+        "role": "ear",
+        "text": "We can take a rubbing of the names or leave the originals untouched. A rubbing will wake the old warning bell, so we will have to leave by the quieter passage."
+      },
+      {
+        "t": 205.26,
+        "duration": 5.84,
+        "id": "nb_r11",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Go towards the little ticking latch, not the big bell. Close it. Then we're out."
+      },
+      {
+        "t": 221.23,
+        "duration": 5.21,
+        "id": "epbr25",
+        "mode": "skip",
+        "role": "ear",
+        "text": "We know the words they used for the disappearances. That is a place to start."
+      },
+      {
+        "t": 229.65,
+        "duration": 5.81,
+        "id": "nb_exit",
+        "mode": "walk",
+        "role": "ear",
+        "text": "The way onward is here. You can still look around. Interact when you're ready to leave."
+      }
+    ]
+  },
+  {
+    "chapter": "The crypt",
+    "scene": 5,
+    "absolute_start": 1465.03,
+    "duration": 218.15,
+    "voice_count": 28,
+    "nonoverlapping_authored_asset_seconds": 153.38,
+    "voice_fraction": 0.703,
+    "guessed_roles": {
+      "ear": 1,
+      "mum": 11,
+      "pro": 12,
+      "tape": 1,
+      "husk": 3
+    },
+    "repeat_ids": [],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 11.44,
+        "start_relative": 146.98,
+        "end_relative": 158.43
+      },
+      {
+        "duration": 7.95,
+        "start_relative": 39.37,
+        "end_relative": 47.32
+      },
+      {
+        "duration": 6.49,
+        "start_relative": 117.68,
+        "end_relative": 124.17
+      },
+      {
+        "duration": 4.45,
+        "start_relative": 79.89,
+        "end_relative": 84.34
+      }
+    ],
+    "median_gap": 1.44,
+    "mode_seconds": {
+      "skip": 89.3,
+      "none": 76.35,
+      "feet": 33.2,
+      "walk": 17.2,
+      "choice": 2.1
+    },
+    "voice_timeline": [
+      {
+        "t": 0.45,
+        "duration": 7.17,
+        "id": "nu_c_radio",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Agent? The signal's going. Whatever you do, don't drink the water. Agent?"
+      },
+      {
+        "t": 8.9,
+        "duration": 6.56,
+        "id": "nu_c_mother",
+        "mode": "skip",
+        "role": "mum",
+        "text": "There you are, little boy. He can't hear you down here. But I can."
+      },
+      {
+        "t": 15.97,
+        "duration": 4.36,
+        "id": "nu_c_warm",
+        "mode": "skip",
+        "role": "pro",
+        "text": "It's warm. The water's warm."
+      },
+      {
+        "t": 20.45,
+        "duration": 8.96,
+        "id": "nu_c_route",
+        "mode": "skip",
+        "role": "mum",
+        "text": "Feel the draught? That's the stairs. The little rooms are yours to explore. I'll wait."
+      },
+      {
+        "t": 33.42,
+        "duration": 5.95,
+        "id": "nu_c_shoes",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Someone tore their blanket into strips. Wrapped it round their shoes. I'll do the same."
+      },
+      {
+        "t": 47.32,
+        "duration": 7.12,
+        "id": "nu_c_names",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Names scratched into the stone. Some are gone. Some are so deep they couldn't wear them away."
+      },
+      {
+        "t": 54.87,
+        "duration": 6.27,
+        "id": "nu_c_names_mum",
+        "mode": "skip",
+        "role": "mum",
+        "text": "Leave those names alone, darling. They can't help you."
+      },
+      {
+        "t": 63.69,
+        "duration": 6.24,
+        "id": "nu_c_bottle",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Empty. There is a ration seal on the bottle. I can roll this away if something hears me."
+      },
+      {
+        "t": 73.58,
+        "duration": 4.56,
+        "id": "dr_crypt_gate",
+        "mode": "walk",
+        "role": "mum",
+        "text": "The stairs, little boy. Interact when you're ready."
+      },
+      {
+        "t": 73.65,
+        "duration": 6.24,
+        "id": "nu_c_step",
+        "mode": "none",
+        "role": "mum",
+        "text": "Take my hand. Left foot, right foot. Slowly now."
+      },
+      {
+        "t": 84.34,
+        "duration": 1.99,
+        "id": "nu_c_husk_pro",
+        "mode": "skip",
+        "role": "pro",
+        "text": "That's a person, isn't it?"
+      },
+      {
+        "t": 86.49,
+        "duration": 12.01,
+        "id": "nu_c_husk_mum",
+        "mode": "none",
+        "role": "mum",
+        "text": "He drank the water too. Now he's always thirsty. Slow steps. Left, right. Wait if his breathing changes."
+      },
+      {
+        "t": 100.31,
+        "duration": 4.49,
+        "id": "u4b",
+        "mode": "skip",
+        "role": "pro",
+        "text": "There's a tape playing. Close, on my left."
+      },
+      {
+        "t": 104.83,
+        "duration": 3.6,
+        "id": "u4c",
+        "mode": "skip",
+        "role": "mum",
+        "text": "If you must. Step left twice."
+      },
+      {
+        "t": 110.48,
+        "duration": 7.2,
+        "id": "x3",
+        "mode": "skip",
+        "role": "tape",
+        "text": "Thirty two children drank the water. Only two can still hear the music. Keep those two."
+      },
+      {
+        "t": 124.17,
+        "duration": 2.22,
+        "id": "nu_c_after_creep",
+        "mode": "skip",
+        "role": "pro",
+        "text": "I thought he'd never stop breathing."
+      },
+      {
+        "t": 128.0,
+        "duration": 3.6,
+        "id": "u7",
+        "mode": "none",
+        "role": "husk",
+        "text": "Water? You've got water!"
+      },
+      {
+        "t": 131.66,
+        "duration": 7.75,
+        "id": "nu_c_run",
+        "mode": "none",
+        "role": "mum",
+        "text": "Run now! Left foot, right foot. When the draught is on one side, step that way twice!"
+      },
+      {
+        "t": 143.05,
+        "duration": 3.94,
+        "id": "ur",
+        "mode": "feet",
+        "role": "mum",
+        "text": "Wind on your right. Right, right!"
+      },
+      {
+        "t": 158.43,
+        "duration": 1.9,
+        "id": "nu_c_door",
+        "mode": "skip",
+        "role": "pro",
+        "text": "A door! Shut it!"
+      },
+      {
+        "t": 163.15,
+        "duration": 10.18,
+        "id": "u10",
+        "mode": "none",
+        "role": "husk",
+        "text": "Please. Don't lock it. I had a name. I had a name."
+      },
+      {
+        "t": 174.4,
+        "duration": 7.98,
+        "id": "nu_c_tradeoff",
+        "mode": "none",
+        "role": "mum",
+        "text": "Leave it open and he may follow. He could hurt someone. Lock it, and you can get away."
+      },
+      {
+        "t": 182.85,
+        "duration": 4.07,
+        "id": "nu_c_tradeoff_pro",
+        "mode": "skip",
+        "role": "pro",
+        "text": "And if I lock it? There is nothing down here but that water."
+      },
+      {
+        "t": 187.14,
+        "duration": 8.97,
+        "id": "nu_c_choose",
+        "mode": "none",
+        "role": "mum",
+        "text": "Left, leave it unlocked. Right, lock him in. Your choice, little boy."
+      },
+      {
+        "t": 198.29,
+        "duration": 6.34,
+        "id": "uo1",
+        "mode": "skip",
+        "role": "pro",
+        "text": "It's open. Wait until I'm gone. Then get out of here."
+      },
+      {
+        "t": 204.69,
+        "duration": 5.38,
+        "id": "nu_c_free_move",
+        "mode": "none",
+        "role": "pro",
+        "text": "It's unlatched. Let him find his feet. Slow steps away from the door."
+      },
+      {
+        "t": 213.44,
+        "duration": 0.82,
+        "id": "uo2",
+        "mode": "skip",
+        "role": "husk",
+        "text": "Thank you."
+      },
+      {
+        "t": 215.16,
+        "duration": 2.02,
+        "id": "u15",
+        "mode": "skip",
+        "role": "pro",
+        "text": "There. The vault."
+      }
+    ]
+  },
+  {
+    "chapter": "epb-works",
+    "scene": 15,
+    "absolute_start": 1683.18,
+    "duration": 207.38,
+    "voice_count": 18,
+    "nonoverlapping_authored_asset_seconds": 120.3,
+    "voice_fraction": 0.58,
+    "guessed_roles": {
+      "pro": 5,
+      "ear": 10,
+      "archivist": 2,
+      "tan": 1
+    },
+    "repeat_ids": [],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 14.87,
+        "start_relative": 140.83,
+        "end_relative": 155.7
+      },
+      {
+        "duration": 14.81,
+        "start_relative": 67.66,
+        "end_relative": 82.47
+      },
+      {
+        "duration": 10.34,
+        "start_relative": 117.04,
+        "end_relative": 127.38
+      },
+      {
+        "duration": 10.17,
+        "start_relative": 196.67,
+        "end_relative": 206.85
+      }
+    ],
+    "median_gap": 2.09,
+    "mode_seconds": {
+      "skip": 123.3,
+      "walk": 55.4,
+      "epb-balance": 9.7,
+      "none": 7.56,
+      "epb-latch": 5.5,
+      "epb-pressure": 4.6,
+      "choice": 1.3
+    },
+    "voice_timeline": [
+      {
+        "t": 1.32,
+        "duration": 4.94,
+        "id": "nb_w01",
+        "mode": "skip",
+        "role": "pro",
+        "text": "I can feel the same pipe mark from our copy. This goes to the transfer address."
+      },
+      {
+        "t": 6.74,
+        "duration": 7.68,
+        "id": "epbw04",
+        "mode": "skip",
+        "role": "ear",
+        "text": "The sluice ahead is too deep to cross. Find the pump on the left. The repeating knock gets faster as you approach it."
+      },
+      {
+        "t": 21.65,
+        "duration": 4.26,
+        "id": "db_near",
+        "mode": "walk",
+        "role": "ear",
+        "text": "You're beside it now. Press interact if you want to look more closely."
+      },
+      {
+        "t": 21.91,
+        "duration": 12.08,
+        "id": "nb_wx1",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "Return bypass. Open before raising intake pressure. Domestic supply is reserved for upper districts; treatment water must remain separate."
+      },
+      {
+        "t": 34.33,
+        "duration": 5.19,
+        "id": "nb_wx2",
+        "mode": "skip",
+        "role": "pro",
+        "text": "There's a little valve. I'll open it. That might take the strain off the pump."
+      },
+      {
+        "t": 49.4,
+        "duration": 2.4,
+        "id": "nb_use",
+        "mode": "walk",
+        "role": "ear",
+        "text": "You're at it. Interact when you're ready."
+      },
+      {
+        "t": 49.93,
+        "duration": 6.68,
+        "id": "nb_w03",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Whistle means pressure high. Knock means low. Fill or drain until both quiet."
+      },
+      {
+        "t": 62.04,
+        "duration": 5.62,
+        "id": "epbw11",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Follow the hollow tapping to the distribution bridge. It changes as we walk over the channels."
+      },
+      {
+        "t": 82.47,
+        "duration": 13.82,
+        "id": "nb_w04",
+        "mode": "skip",
+        "role": "tan",
+        "text": "Distribution notice. Upper branch: domestic allocation. Lower branch: treatment. Cross-feed is prohibited. All exceptions will be recorded."
+      },
+      {
+        "t": 96.92,
+        "duration": 9.07,
+        "id": "nb_w05",
+        "mode": "skip",
+        "role": "pro",
+        "text": "I can hear people up there. If we shut their water off, it's quicker for us. If we balance both, we may keep their supply."
+      },
+      {
+        "t": 108.08,
+        "duration": 8.96,
+        "id": "nb_w06",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Left is the street. Right is below. Give the quieter pipe more water, then let go."
+      },
+      {
+        "t": 127.38,
+        "duration": 5.35,
+        "id": "nb_w07",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Both are still flowing. Good. We haven't made their choice for them."
+      },
+      {
+        "t": 133.39,
+        "duration": 7.44,
+        "id": "epbw21",
+        "mode": "skip",
+        "role": "ear",
+        "text": "The floor is wet. Hear the falling water on the far side? That is the final drain. Follow it along the dry catwalk."
+      },
+      {
+        "t": 155.7,
+        "duration": 10.18,
+        "id": "epbw23",
+        "mode": "skip",
+        "role": "ear",
+        "text": "The counterweight is stuck. Pull and release when the chain falls quiet. Listen for the latch to catch, then brace again."
+      },
+      {
+        "t": 173.32,
+        "duration": 11.19,
+        "id": "nb_w09",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "Treatment incident. Younger recipients reported ringing in the ears after exposure to the water. Continue monitoring below the marked line."
+      },
+      {
+        "t": 185.17,
+        "duration": 8.38,
+        "id": "nb_w10",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Younger recipients. Listen. That little bell underneath the water. Someone was down there."
+      },
+      {
+        "t": 194.27,
+        "duration": 2.4,
+        "id": "epbw28",
+        "mode": "skip",
+        "role": "ear",
+        "text": "The walkway is clear. Go through."
+      },
+      {
+        "t": 206.85,
+        "duration": 5.81,
+        "id": "nb_exit",
+        "mode": "walk",
+        "role": "ear",
+        "text": "The way onward is here. You can still look around. Interact when you're ready to leave."
+      }
+    ]
+  },
+  {
+    "chapter": "The tune lock",
+    "scene": 6,
+    "absolute_start": 1890.56,
+    "duration": 45.11,
+    "voice_count": 5,
+    "nonoverlapping_authored_asset_seconds": 22.98,
+    "voice_fraction": 0.509,
+    "guessed_roles": {
+      "pro": 2,
+      "ear": 1,
+      "w1": 1,
+      "w2": 1
+    },
+    "repeat_ids": [],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 13.38,
+        "start_relative": 24.94,
+        "end_relative": 38.31
+      },
+      {
+        "duration": 4.56,
+        "start_relative": 11.61,
+        "end_relative": 16.17
+      },
+      {
+        "duration": 2.99,
+        "start_relative": 42.12,
+        "end_relative": 45.11
+      },
+      {
+        "duration": 0.56,
+        "start_relative": 0.0,
+        "end_relative": 0.56
+      }
+    ],
+    "median_gap": 1.78,
+    "mode_seconds": {
+      "none": 25.27,
+      "skip": 17.7,
+      "bells": 2.1
+    },
+    "voice_timeline": [
+      {
+        "t": 0.56,
+        "duration": 4.64,
+        "id": "nu_k_entry",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Cold metal. Three small bells. No handle."
+      },
+      {
+        "t": 5.57,
+        "duration": 6.04,
+        "id": "nu_k_radio",
+        "mode": "none",
+        "role": "ear",
+        "text": "I'm back. Copy the notes you hear, left, middle or right. I'll stay quiet."
+      },
+      {
+        "t": 16.17,
+        "duration": 3.52,
+        "id": "nu_k_warden_a",
+        "mode": "skip",
+        "role": "w1",
+        "text": "Is that Kevin? He's supposed to be practising in the lower room."
+      },
+      {
+        "t": 19.96,
+        "duration": 4.98,
+        "id": "nu_k_warden_b",
+        "mode": "skip",
+        "role": "w2",
+        "text": "Don't use his name. The examiner told you. Let him finish the tune."
+      },
+      {
+        "t": 38.31,
+        "duration": 3.8,
+        "id": "nu_k_recognize",
+        "mode": "skip",
+        "role": "pro",
+        "text": "That was Mother's song. Why is it in a lock?"
+      }
+    ]
+  },
+  {
+    "chapter": "epb-chapel",
+    "scene": 16,
+    "absolute_start": 1935.67,
+    "duration": 231.1,
+    "voice_count": 23,
+    "nonoverlapping_authored_asset_seconds": 146.69,
+    "voice_fraction": 0.635,
+    "guessed_roles": {
+      "pro": 7,
+      "ear": 10,
+      "archivist": 5,
+      "tape": 1
+    },
+    "repeat_ids": [
+      [
+        "nb_c04",
+        2,
+        [
+          "archivist",
+          "Here. Follow my voice."
+        ]
+      ]
+    ],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 21.42,
+        "start_relative": 52.23,
+        "end_relative": 73.66
+      },
+      {
+        "duration": 15.44,
+        "start_relative": 111.65,
+        "end_relative": 127.09
+      },
+      {
+        "duration": 13.99,
+        "start_relative": 209.62,
+        "end_relative": 223.61
+      },
+      {
+        "duration": 11.26,
+        "start_relative": 14.85,
+        "end_relative": 26.11
+      }
+    ],
+    "median_gap": 1.0,
+    "mode_seconds": {
+      "skip": 149.5,
+      "walk": 59.9,
+      "none": 16.87,
+      "epb-bearing": 3.3,
+      "choice": 1.4,
+      "epb-echo": 0.1
+    },
+    "voice_timeline": [
+      {
+        "t": 0.99,
+        "duration": 6.08,
+        "id": "nb_c01",
+        "mode": "skip",
+        "role": "pro",
+        "text": "That little bell. It was coming from here. It's so quiet now."
+      },
+      {
+        "t": 7.79,
+        "duration": 7.06,
+        "id": "epbc04",
+        "mode": "skip",
+        "role": "ear",
+        "text": "The little drip marks the first opening. Walk to it. Notice how the reflection moves as you round the corner."
+      },
+      {
+        "t": 26.11,
+        "duration": 4.26,
+        "id": "db_near",
+        "mode": "walk",
+        "role": "ear",
+        "text": "You're beside it now. Press interact if you want to look more closely."
+      },
+      {
+        "t": 26.37,
+        "duration": 18.91,
+        "id": "nb_cx1",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "If the lesson frightens you, tap twice. The door release will be operated from outside. Further requests are to be recorded against the learner number."
+      },
+      {
+        "t": 46.07,
+        "duration": 6.17,
+        "id": "nb_cx2",
+        "mode": "skip",
+        "role": "pro",
+        "text": "From outside. They made them learn to find a door, and then they took away the way out."
+      },
+      {
+        "t": 73.66,
+        "duration": 2.4,
+        "id": "nb_use",
+        "mode": "walk",
+        "role": "ear",
+        "text": "You're at it. Interact when you're ready."
+      },
+      {
+        "t": 74.25,
+        "duration": 6.61,
+        "id": "nb_c02",
+        "mode": "skip",
+        "role": "tape",
+        "text": "When the bell rings, stop. Turn towards the voice. Find the door yourself."
+      },
+      {
+        "t": 84.71,
+        "duration": 4.87,
+        "id": "nb_c03",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Someone taught the children that. It's the same thing you've been teaching me."
+      },
+      {
+        "t": 90.12,
+        "duration": 7.95,
+        "id": "nb_c05",
+        "mode": "skip",
+        "role": "ear",
+        "text": "One bell through a doorway, the other behind a screen. Which sounds clearer? Repeat if needed."
+      },
+      {
+        "t": 106.2,
+        "duration": 5.45,
+        "id": "epbc11",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Find the chain on the far side. Pass through whichever opening makes the footsteps ring."
+      },
+      {
+        "t": 127.09,
+        "duration": 3.77,
+        "id": "epbc12",
+        "mode": "skip",
+        "role": "pro",
+        "text": "There is a place to sit here. Worn wood under my fingers."
+      },
+      {
+        "t": 131.31,
+        "duration": 3.94,
+        "id": "epbc14",
+        "mode": "skip",
+        "role": "pro",
+        "text": "A voice through a wall meant somebody was home."
+      },
+      {
+        "t": 136.26,
+        "duration": 10.01,
+        "id": "epbc16",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "Instruction record forty-five. The purpose of the exercise is to find a familiar voice without following a physical guide."
+      },
+      {
+        "t": 146.59,
+        "duration": 10.8,
+        "id": "epbc17",
+        "mode": "skip",
+        "role": "ear",
+        "text": "The voice will ring from different recesses. Turn towards the source before you answer. Listen to its reflection, and press mark when it is in front of you."
+      },
+      {
+        "t": 157.45,
+        "duration": 2.93,
+        "id": "nb_c04",
+        "mode": "epb-bearing",
+        "role": "archivist",
+        "text": "Here. Follow my voice."
+      },
+      {
+        "t": 159.89,
+        "duration": 2.93,
+        "id": "nb_c04",
+        "mode": "epb-bearing",
+        "role": "archivist",
+        "text": "Here. Follow my voice."
+      },
+      {
+        "t": 162.06,
+        "duration": 10.01,
+        "id": "epbc19",
+        "mode": "skip",
+        "role": "ear",
+        "text": "We have the path. There is another lesson marked private. We can listen to a copy or shut it away and leave the room as we found it."
+      },
+      {
+        "t": 174.6,
+        "duration": 17.21,
+        "id": "epbc22",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "Private record. In future sessions, no names are to be spoken. Each learner will be assigned a number. Water is to remain above the indicated line at all times."
+      },
+      {
+        "t": 192.59,
+        "duration": 8.94,
+        "id": "nb_c06",
+        "mode": "skip",
+        "role": "pro",
+        "text": "They were given names, then numbers. A bell, a locked door, and that water. I wish we'd been here before."
+      },
+      {
+        "t": 202.49,
+        "duration": 7.13,
+        "id": "epbc25",
+        "mode": "skip",
+        "role": "ear",
+        "text": "One last opening. Follow the single bell beyond the carved screen. This time hear the gap rather than the wall."
+      },
+      {
+        "t": 223.61,
+        "duration": 5.81,
+        "id": "nb_exit",
+        "mode": "walk",
+        "role": "ear",
+        "text": "The way onward is here. You can still look around. Interact when you're ready to leave."
+      },
+      {
+        "t": 223.78,
+        "duration": 4.32,
+        "id": "nb_c07",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Finn? Just keep talking, will you. I don't want to lose where you are."
+      },
+      {
+        "t": 228.62,
+        "duration": 1.3,
+        "id": "epbc27",
+        "mode": "skip",
+        "role": "ear",
+        "text": "I am here."
+      }
+    ]
+  },
+  {
+    "chapter": "epD-ward",
+    "scene": 19,
+    "absolute_start": 2166.77,
+    "duration": 385.5,
+    "voice_count": 39,
+    "nonoverlapping_authored_asset_seconds": 304.41,
+    "voice_fraction": 0.79,
+    "guessed_roles": {
+      "pro": 8,
+      "ear": 11,
+      "sys": 10,
+      "tape": 1,
+      "mum": 2,
+      "archivist": 6,
+      "w1": 1
+    },
+    "repeat_ids": [
+      [
+        "da_near",
+        3,
+        [
+          "sys",
+          "Something is close. Press Interact to examine it."
+        ]
+      ]
+    ],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 11.63,
+        "start_relative": 60.22,
+        "end_relative": 71.85
+      },
+      {
+        "duration": 9.81,
+        "start_relative": 233.88,
+        "end_relative": 243.7
+      },
+      {
+        "duration": 8.76,
+        "start_relative": 24.41,
+        "end_relative": 33.17
+      },
+      {
+        "duration": 6.84,
+        "start_relative": 131.92,
+        "end_relative": 138.76
+      }
+    ],
+    "median_gap": 0.23,
+    "mode_seconds": {
+      "none": 187.37,
+      "skip": 120.8,
+      "walk": 68.5,
+      "arena": 4.7,
+      "choice": 4.0,
+      "epD-record": 0.1
+    },
+    "voice_timeline": [
+      {
+        "t": 0.11,
+        "duration": 6.05,
+        "id": "nc_w_entry",
+        "mode": "none",
+        "role": "pro",
+        "text": "There is no echo in here. Even the air sounds padded. I can hear my own pulse."
+      },
+      {
+        "t": 6.27,
+        "duration": 9.12,
+        "id": "epd02",
+        "mode": "skip",
+        "role": "ear",
+        "text": "This is the examination ward. The archive led us here. There are records on the other side of it, but keep your voice down."
+      },
+      {
+        "t": 15.61,
+        "duration": 8.8,
+        "id": "nc_w_guidance",
+        "mode": "none",
+        "role": "ear",
+        "text": "That ticking is an examination station. Walk to it and hold Listen. You can leave the route and investigate any of the other records first."
+      },
+      {
+        "t": 33.17,
+        "duration": 4.03,
+        "id": "da_near",
+        "mode": "walk",
+        "role": "sys",
+        "text": "Something is close. Press Interact to examine it."
+      },
+      {
+        "t": 37.19,
+        "duration": 16.46,
+        "id": "dc_ward_testimony",
+        "mode": "none",
+        "role": "tape",
+        "text": "Night register, unofficial copy. They asked me to put the alarm after the water. I refused. If anyone hears this, there were people still below the gate. I heard them."
+      },
+      {
+        "t": 53.93,
+        "duration": 6.29,
+        "id": "dc_ward_testimony_pro",
+        "mode": "none",
+        "role": "pro",
+        "text": "Someone risked their life keeping that. I'll remember the voice, even if I leave the names."
+      },
+      {
+        "t": 71.85,
+        "duration": 4.03,
+        "id": "da_near",
+        "mode": "walk",
+        "role": "sys",
+        "text": "Something is close. Press Interact to examine it."
+      },
+      {
+        "t": 75.83,
+        "duration": 8.24,
+        "id": "dc_ward_service",
+        "mode": "none",
+        "role": "ear",
+        "text": "That's the maintenance bypass. Release the latch now and we won't have to go all the way round the ward if we leave quietly."
+      },
+      {
+        "t": 88.44,
+        "duration": 4.03,
+        "id": "da_near",
+        "mode": "walk",
+        "role": "sys",
+        "text": "Something is close. Press Interact to examine it."
+      },
+      {
+        "t": 97.11,
+        "duration": 5.93,
+        "id": "epd03",
+        "mode": "skip",
+        "role": "mum",
+        "text": "The quiet, little boy. Do you remember how the quiet sounded?"
+      },
+      {
+        "t": 103.15,
+        "duration": 11.9,
+        "id": "nc_w_intake",
+        "mode": "none",
+        "role": "archivist",
+        "text": "Examination candidate. Approach the station. Wait for the recorded evidence. Your account will be retained."
+      },
+      {
+        "t": 115.19,
+        "duration": 7.71,
+        "id": "nc_w_private",
+        "mode": "none",
+        "role": "pro",
+        "text": "That voice from the private cylinder. The instructions have changed, but the way they wait for an answer has not."
+      },
+      {
+        "t": 123.11,
+        "duration": 8.81,
+        "id": "epd07",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "Examination one. Incident report: the gate shut, then the alarm sounded. The recording is attached."
+      },
+      {
+        "t": 138.76,
+        "duration": 11.76,
+        "id": "epd08",
+        "mode": "none",
+        "role": "sys",
+        "text": "Listen to the incident. Left if the gate shuts before the alarm. Right if the alarm sounds first. Middle replays it."
+      },
+      {
+        "t": 151.0,
+        "duration": 5.98,
+        "id": "nc_w_stamp",
+        "mode": "none",
+        "role": "archivist",
+        "text": "Correction recorded. The original account remains the authorised version."
+      },
+      {
+        "t": 157.14,
+        "duration": 7.96,
+        "id": "nc_w_false_one",
+        "mode": "none",
+        "role": "pro",
+        "text": "The alarm came first. The gate shut after it. They could have opened it. The record says they did not have time."
+      },
+      {
+        "t": 165.29,
+        "duration": 8.26,
+        "id": "epd05",
+        "mode": "skip",
+        "role": "pro",
+        "text": "They had people listening to recordings in here. The dates have been scratched out."
+      },
+      {
+        "t": 173.7,
+        "duration": 7.92,
+        "id": "epd15",
+        "mode": "walk",
+        "role": "sys",
+        "text": "The next station is across the ward. Follow the distant pump. Listen through the opening, not through the wall."
+      },
+      {
+        "t": 188.45,
+        "duration": 10.01,
+        "id": "epd16",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "Examination three. The official account says the worker fled when the alarm sounded. The recording may establish when the footsteps began."
+      },
+      {
+        "t": 204.26,
+        "duration": 9.12,
+        "id": "epd17",
+        "mode": "none",
+        "role": "sys",
+        "text": "Left if the footsteps began before the alarm. Right if the alarm came first. Middle replays it."
+      },
+      {
+        "t": 213.93,
+        "duration": 9.25,
+        "id": "nc_w_false_two",
+        "mode": "none",
+        "role": "ear",
+        "text": "Those footsteps started before the alarm. The worker knew already. Somebody wrote that he panicked afterwards. Keep listening."
+      },
+      {
+        "t": 223.33,
+        "duration": 2.81,
+        "id": "epd19",
+        "mode": "skip",
+        "role": "pro",
+        "text": "The paper here is marked for destruction."
+      },
+      {
+        "t": 226.27,
+        "duration": 7.61,
+        "id": "epd25",
+        "mode": "walk",
+        "role": "sys",
+        "text": "The last station has a faint repeating signal beyond the partition. Follow its doorway and hold Listen."
+      },
+      {
+        "t": 243.7,
+        "duration": 11.04,
+        "id": "epd26",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "Examination five. A signal from the far side of the ward was heard immediately before a door slammed. Witnesses disagree which came first."
+      },
+      {
+        "t": 260.73,
+        "duration": 9.77,
+        "id": "epd27",
+        "mode": "none",
+        "role": "sys",
+        "text": "Left if the signal sounded before the door slammed. Right if the door slammed first. Middle replays it."
+      },
+      {
+        "t": 271.05,
+        "duration": 4.97,
+        "id": "epd23",
+        "mode": "skip",
+        "role": "mum",
+        "text": "It is easier to believe a voice you know, even when the voice is lying."
+      },
+      {
+        "t": 276.33,
+        "duration": 4.97,
+        "id": "epd28",
+        "mode": "skip",
+        "role": "ear",
+        "text": "There is one more file. It is not about machinery. There are names on it."
+      },
+      {
+        "t": 281.45,
+        "duration": 8.88,
+        "id": "epd29",
+        "mode": "skip",
+        "role": "archivist",
+        "text": "The list shall be made available to Security Force Nine. Families must remain in the district until further instruction."
+      },
+      {
+        "t": 290.46,
+        "duration": 7.61,
+        "id": "epd30",
+        "mode": "skip",
+        "role": "pro",
+        "text": "If I keep the list, the people on it could be traced. If I destroy it, no one will know who was here."
+      },
+      {
+        "t": 298.31,
+        "duration": 8.88,
+        "id": "nc_w_rubbing",
+        "mode": "none",
+        "role": "ear",
+        "text": "The names on your rubbing match this list. That copy is outside their system already. We can prove something without handing these people back to Force Nine."
+      },
+      {
+        "t": 307.39,
+        "duration": 8.5,
+        "id": "epd31",
+        "mode": "none",
+        "role": "sys",
+        "text": "Left, keep the record so the vanished can be accounted for. Right, destroy it so the names cannot be used against their families."
+      },
+      {
+        "t": 318.54,
+        "duration": 8.3,
+        "id": "nc_w_keep",
+        "mode": "none",
+        "role": "pro",
+        "text": "These are people, not proof by itself. I'll carry the paper, but I will not read their names over an open channel."
+      },
+      {
+        "t": 327.05,
+        "duration": 7.36,
+        "id": "nc_w_trace",
+        "mode": "none",
+        "role": "ear",
+        "text": "They've logged the record being taken. Someone will come looking. Stay clear of the open channel. Keep the paper on you."
+      },
+      {
+        "t": 334.64,
+        "duration": 4.66,
+        "id": "epd39",
+        "mode": "skip",
+        "role": "ear",
+        "text": "There is a warden at the exit. You can slip through the maintenance hatch, or confront him."
+      },
+      {
+        "t": 339.43,
+        "duration": 6.41,
+        "id": "epd40",
+        "mode": "none",
+        "role": "sys",
+        "text": "Left, leave quietly through the hatch. Right, confront the warden."
+      },
+      {
+        "t": 348.41,
+        "duration": 19.06,
+        "id": "epd41",
+        "mode": "skip",
+        "role": "ear",
+        "text": "If you fight, listen to his footsteps. Move to control distance. Hold Guard through a swing. Retreat or step away from electricity and chains. Strike when his armour rattles and you are close."
+      },
+      {
+        "t": 367.67,
+        "duration": 2.26,
+        "id": "epd44",
+        "mode": "skip",
+        "role": "w1",
+        "text": "Intruder detected. Halt."
+      },
+      {
+        "t": 374.77,
+        "duration": 4.73,
+        "id": "epd45",
+        "mode": "skip",
+        "role": "ear",
+        "text": "He is down. Get out now, before the others arrive."
+      },
+      {
+        "t": 379.65,
+        "duration": 4.97,
+        "id": "epd34",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Whatever you chose, keep moving. The real vault is ahead."
+      }
+    ]
+  },
+  {
+    "chapter": "The vault",
+    "scene": 7,
+    "absolute_start": 2552.27,
+    "duration": 109.19,
+    "voice_count": 16,
+    "nonoverlapping_authored_asset_seconds": 69.24,
+    "voice_fraction": 0.634,
+    "guessed_roles": {
+      "pro": 11,
+      "ear": 2,
+      "tape": 3
+    },
+    "repeat_ids": [],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 11.04,
+        "start_relative": 29.42,
+        "end_relative": 40.46
+      },
+      {
+        "duration": 6.92,
+        "start_relative": 45.58,
+        "end_relative": 52.5
+      },
+      {
+        "duration": 6.0,
+        "start_relative": 11.72,
+        "end_relative": 17.72
+      },
+      {
+        "duration": 3.48,
+        "start_relative": 80.21,
+        "end_relative": 83.69
+      }
+    ],
+    "median_gap": 1.1,
+    "mode_seconds": {
+      "skip": 46.6,
+      "none": 35.06,
+      "walk": 23.1,
+      "dial": 4.4
+    },
+    "voice_timeline": [
+      {
+        "t": 0.76,
+        "duration": 3.92,
+        "id": "nu_v_enter",
+        "mode": "skip",
+        "role": "pro",
+        "text": "It sounds enormous. Everything's a long way away."
+      },
+      {
+        "t": 4.82,
+        "duration": 6.9,
+        "id": "nu_v_route",
+        "mode": "skip",
+        "role": "ear",
+        "text": "The archive. Follow the ticking when you're ready. Search the rooms either side if something catches your ear."
+      },
+      {
+        "t": 17.72,
+        "duration": 8.94,
+        "id": "nu_v_record",
+        "mode": "skip",
+        "role": "tape",
+        "text": "If a child hears the lesson tone, record the response. No names. Keep the original if they ask you to destroy it."
+      },
+      {
+        "t": 27.16,
+        "duration": 2.26,
+        "id": "nu_v_record_reply",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Someone refused to let them erase it."
+      },
+      {
+        "t": 40.46,
+        "duration": 5.12,
+        "id": "nu_v_wedge",
+        "mode": "skip",
+        "role": "pro",
+        "text": "A brass shim. It'll stop the safe dial slipping under my hand."
+      },
+      {
+        "t": 52.5,
+        "duration": 2.57,
+        "id": "dr_vault_gate",
+        "mode": "walk",
+        "role": "ear",
+        "text": "The safe. Interact when you're ready."
+      },
+      {
+        "t": 52.86,
+        "duration": 3.37,
+        "id": "nu_v_safe",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Here. The ticking is right under my fingers."
+      },
+      {
+        "t": 56.33,
+        "duration": 7.44,
+        "id": "nu_v_instruction",
+        "mode": "none",
+        "role": "pro",
+        "text": "Three pins. Turn towards the ticking. When it's dead centre, press. Then find the next one."
+      },
+      {
+        "t": 65.17,
+        "duration": 0.58,
+        "id": "s2",
+        "mode": "skip",
+        "role": "pro",
+        "text": "One."
+      },
+      {
+        "t": 66.62,
+        "duration": 5.09,
+        "id": "nu_v_whistle",
+        "mode": "skip",
+        "role": "pro",
+        "text": "That whistle. Somebody's coming. Don't turn away."
+      },
+      {
+        "t": 73.49,
+        "duration": 0.72,
+        "id": "s3",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Two."
+      },
+      {
+        "t": 75.07,
+        "duration": 5.14,
+        "id": "s4",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Whistling. No. No, I know that tune."
+      },
+      {
+        "t": 83.69,
+        "duration": 3.05,
+        "id": "s6",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Open. It isn't paper. It's a tape."
+      },
+      {
+        "t": 87.38,
+        "duration": 6.65,
+        "id": "t1",
+        "mode": "none",
+        "role": "tape",
+        "text": "Subject one. The little brother. He drank the water. He always drinks."
+      },
+      {
+        "t": 95.07,
+        "duration": 9.29,
+        "id": "t2",
+        "mode": "none",
+        "role": "tape",
+        "text": "Subject two. Charlie. He survived the fall. He keeps asking for his brother. We told him, the boy is dead."
+      },
+      {
+        "t": 105.53,
+        "duration": 0.41,
+        "id": "t3",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Mother?"
+      }
+    ]
+  },
+  {
+    "chapter": "pressure-tunnels",
+    "scene": 17,
+    "absolute_start": 2661.46,
+    "duration": 217.5,
+    "voice_count": 27,
+    "nonoverlapping_authored_asset_seconds": 191.0,
+    "voice_fraction": 0.878,
+    "guessed_roles": {
+      "pro": 8,
+      "ear": 14,
+      "w1": 4,
+      "w2": 1
+    },
+    "repeat_ids": [],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 9.64,
+        "start_relative": 110.68,
+        "end_relative": 120.32
+      },
+      {
+        "duration": 4.87,
+        "start_relative": 192.11,
+        "end_relative": 196.98
+      },
+      {
+        "duration": 2.32,
+        "start_relative": 144.9,
+        "end_relative": 147.22
+      },
+      {
+        "duration": 1.94,
+        "start_relative": 68.09,
+        "end_relative": 70.03
+      }
+    ],
+    "median_gap": 0.22,
+    "mode_seconds": {
+      "none": 167.97,
+      "epc-hunt": 47.8,
+      "choice": 1.7
+    },
+    "voice_timeline": [
+      {
+        "t": 0.07,
+        "duration": 8.09,
+        "id": "epc_t1",
+        "mode": "none",
+        "role": "pro",
+        "text": "The whistle. Again. It travels through the pipes. I can't tell how far away he is."
+      },
+      {
+        "t": 8.31,
+        "duration": 14.1,
+        "id": "nc_p_entry",
+        "mode": "none",
+        "role": "ear",
+        "text": "There is a pressure gallery beyond this door. It is vast, but it squeezes down to a single throat. Follow the far hatch. Move under the steam, or crouch in the quiet."
+      },
+      {
+        "t": 22.64,
+        "duration": 11.14,
+        "id": "epc_t8",
+        "mode": "none",
+        "role": "ear",
+        "text": "Tap Crouch to switch to quiet footsteps. Left and right shift across the passage. Hold Forward to advance. You don't have to hold two buttons at once."
+      },
+      {
+        "t": 34.03,
+        "duration": 10.42,
+        "id": "epc_t31",
+        "mode": "none",
+        "role": "ear",
+        "text": "There are loose bolts underfoot. If you are cornered, Throw sends one at the opposite wall. He will search for that noise instead of your feet. You have one bolt in each passage."
+      },
+      {
+        "t": 44.65,
+        "duration": 7.44,
+        "id": "nc_p_trace",
+        "mode": "none",
+        "role": "ear",
+        "text": "They've seen the ward record disappear. This patrol is already searching. Don't give them a second sound to follow."
+      },
+      {
+        "t": 52.24,
+        "duration": 9.12,
+        "id": "nc_p_rescue",
+        "mode": "none",
+        "role": "ear",
+        "text": "Remember the worker you pulled out of the flood? He passed a maintenance schedule to our contact. The first discharge lasts longer. Use it."
+      },
+      {
+        "t": 61.81,
+        "duration": 6.28,
+        "id": "dc_tunnel_hint",
+        "mode": "epc-hunt",
+        "role": "ear",
+        "text": "Drainage recesses. Safer places to stop, if you can reach one. Listen for a clinking toolbox."
+      },
+      {
+        "t": 70.03,
+        "duration": 7.06,
+        "id": "nc_p_valve",
+        "mode": "epc-hunt",
+        "role": "w1",
+        "text": "Pressure fault. Shut the service sluice. Nobody comes through until the gauge settles."
+      },
+      {
+        "t": 77.65,
+        "duration": 2.16,
+        "id": "epc_t15",
+        "mode": "none",
+        "role": "pro",
+        "text": "The latch. Made it."
+      },
+      {
+        "t": 79.93,
+        "duration": 6.41,
+        "id": "epc_t3",
+        "mode": "none",
+        "role": "pro",
+        "text": "They wrote down everything we said. Everything we drank. Except what happened to us."
+      },
+      {
+        "t": 86.46,
+        "duration": 9.12,
+        "id": "epc_t4",
+        "mode": "none",
+        "role": "ear",
+        "text": "You can decide what that means when you're out of there. Right now, listen. That water goes somewhere."
+      },
+      {
+        "t": 95.73,
+        "duration": 9.83,
+        "id": "nc_p_shared",
+        "mode": "none",
+        "role": "ear",
+        "text": "You kept both water branches supplied. The street cisterns are still running. Down here the current is low, but your footsteps are easier to hear."
+      },
+      {
+        "t": 105.77,
+        "duration": 3.29,
+        "id": "epc_t19",
+        "mode": "epc-hunt",
+        "role": "w2",
+        "text": "Drain branch clear. Moving to the west pipe."
+      },
+      {
+        "t": 109.79,
+        "duration": 0.89,
+        "id": "epc_t11",
+        "mode": "epc-hunt",
+        "role": "w1",
+        "text": "Who was that?"
+      },
+      {
+        "t": 120.32,
+        "duration": 5.52,
+        "id": "epc_t21",
+        "mode": "none",
+        "role": "pro",
+        "text": "There are names scratched into this rail. Not numbers. Names."
+      },
+      {
+        "t": 125.96,
+        "duration": 5.52,
+        "id": "epc_t22",
+        "mode": "none",
+        "role": "ear",
+        "text": "People don't stop being people just because someone changes the label on their door."
+      },
+      {
+        "t": 131.64,
+        "duration": 6.96,
+        "id": "epc_t23",
+        "mode": "none",
+        "role": "pro",
+        "text": "There's a capsule jammed under the drain cover. Something's inside."
+      },
+      {
+        "t": 138.73,
+        "duration": 6.17,
+        "id": "epc_t24",
+        "mode": "none",
+        "role": "ear",
+        "text": "You can take the capsule, or leave their little hiding place intact. Left to carry it. Right to leave it."
+      },
+      {
+        "t": 147.22,
+        "duration": 5.28,
+        "id": "epc_t25",
+        "mode": "none",
+        "role": "pro",
+        "text": "I'm taking it. Whoever put this here wanted it to leave the building."
+      },
+      {
+        "t": 153.02,
+        "duration": 8.8,
+        "id": "nc_p_still",
+        "mode": "none",
+        "role": "pro",
+        "text": "It's stopped. All that noise and suddenly nothing. Don't speak for a moment. I want to hear where he's gone."
+      },
+      {
+        "t": 162.53,
+        "duration": 9.27,
+        "id": "nc_p_pass",
+        "mode": "none",
+        "role": "ear",
+        "text": "The woman from the listening post got out with that pass. She warned us which service throat the patrol uses. I'll keep the call open."
+      },
+      {
+        "t": 171.99,
+        "duration": 11.93,
+        "id": "epc_t27",
+        "mode": "none",
+        "role": "ear",
+        "text": "One more passage. The far hatch is almost silent. Its release bolt clicks twice. The guard here is quicker. Break away from his search before you advance."
+      },
+      {
+        "t": 184.14,
+        "duration": 6.0,
+        "id": "epc_t28",
+        "mode": "epc-hunt",
+        "role": "w1",
+        "text": "The captain wants one person. Don't bring me a list of people who might be him."
+      },
+      {
+        "t": 190.91,
+        "duration": 1.2,
+        "id": "av_epc_t11_1",
+        "mode": "epc-hunt",
+        "role": "w1",
+        "text": "Did you hear something?"
+      },
+      {
+        "t": 196.98,
+        "duration": 6.41,
+        "id": "epc_t14",
+        "mode": "epc-hunt",
+        "role": "ear",
+        "text": "Back under the inlet. Catch your breath. We know where he is now. Try the other side."
+      },
+      {
+        "t": 204.21,
+        "duration": 1.54,
+        "id": "epc_t29",
+        "mode": "none",
+        "role": "pro",
+        "text": "He knew to come down here."
+      },
+      {
+        "t": 205.89,
+        "duration": 11.04,
+        "id": "epc_t30",
+        "mode": "none",
+        "role": "ear",
+        "text": "Up that iron stair. The roof relay is our next way out. Keep your radio low. The towers used to be the city's ears."
+      }
+    ]
+  },
+  {
+    "chapter": "broken-signal-tower",
+    "scene": 18,
+    "absolute_start": 2878.97,
+    "duration": 271.62,
+    "voice_count": 32,
+    "nonoverlapping_authored_asset_seconds": 208.05,
+    "voice_fraction": 0.766,
+    "guessed_roles": {
+      "pro": 10,
+      "ear": 16,
+      "sys": 2,
+      "tape": 2,
+      "tan": 2
+    },
+    "repeat_ids": [
+      [
+        "da_near",
+        2,
+        [
+          "sys",
+          "Something is close. Press Interact to examine it."
+        ]
+      ]
+    ],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 12.55,
+        "start_relative": 169.02,
+        "end_relative": 181.57
+      },
+      {
+        "duration": 11.64,
+        "start_relative": 218.31,
+        "end_relative": 229.95
+      },
+      {
+        "duration": 8.77,
+        "start_relative": 25.16,
+        "end_relative": 33.93
+      },
+      {
+        "duration": 6.02,
+        "start_relative": 110.6,
+        "end_relative": 116.62
+      }
+    ],
+    "median_gap": 0.19,
+    "mode_seconds": {
+      "none": 202.29,
+      "epc-span": 26.4,
+      "walk": 17.9,
+      "epc-signal": 16.4,
+      "skip": 8.6
+    },
+    "voice_timeline": [
+      {
+        "t": 0.06,
+        "duration": 5.62,
+        "id": "nc_b_open",
+        "mode": "none",
+        "role": "pro",
+        "text": "That's the city underneath us. It sounds as though it is falling away in every direction."
+      },
+      {
+        "t": 5.84,
+        "duration": 8.5,
+        "id": "nl_tower_route",
+        "mode": "skip",
+        "role": "ear",
+        "text": "The deck is yours. The relay knocks from the middle. Explore if you like. Interact beside the relay when you're ready to open a channel."
+      },
+      {
+        "t": 18.71,
+        "duration": 4.03,
+        "id": "da_near",
+        "mode": "walk",
+        "role": "sys",
+        "text": "Something is close. Press Interact to examine it."
+      },
+      {
+        "t": 18.75,
+        "duration": 6.41,
+        "id": "dc_tower_clamp",
+        "mode": "none",
+        "role": "pro",
+        "text": "A rail clamp, still attached to a safety line. I can use this across the gantries."
+      },
+      {
+        "t": 33.93,
+        "duration": 4.03,
+        "id": "da_near",
+        "mode": "walk",
+        "role": "sys",
+        "text": "Something is close. Press Interact to examine it."
+      },
+      {
+        "t": 33.96,
+        "duration": 13.28,
+        "id": "dc_tower_testimony",
+        "mode": "none",
+        "role": "tape",
+        "text": "To anyone on the east receiver. We are still here. If the authorized channel goes quiet, turn the dial past it. We are still here."
+      },
+      {
+        "t": 47.52,
+        "duration": 3.48,
+        "id": "dc_tower_reply",
+        "mode": "none",
+        "role": "pro",
+        "text": "A voice that never reached anybody. Not until tonight."
+      },
+      {
+        "t": 56.03,
+        "duration": 5.81,
+        "id": "nb_exit",
+        "mode": "walk",
+        "role": "ear",
+        "text": "The way onward is here. You can still look around. Interact when you're ready to leave."
+      },
+      {
+        "t": 56.07,
+        "duration": 6.82,
+        "id": "epc_b3",
+        "mode": "none",
+        "role": "tan",
+        "text": "Dusklight municipal emergency channel. All households are instructed to listen for the authorized voice."
+      },
+      {
+        "t": 63.03,
+        "duration": 3.94,
+        "id": "epc_b4",
+        "mode": "none",
+        "role": "pro",
+        "text": "One voice. Everybody else quiet."
+      },
+      {
+        "t": 67.12,
+        "duration": 12.24,
+        "id": "epc_b5",
+        "mode": "none",
+        "role": "ear",
+        "text": "We need to tell the next relay to open a service door. Three switches are connected to three signal bells. I'm sending you their positions one at a time."
+      },
+      {
+        "t": 79.6,
+        "duration": 13.13,
+        "id": "epc_b6",
+        "mode": "none",
+        "role": "ear",
+        "text": "You will hear a reference signal and three possible replies. Left, middle, or right. Select the reply with the same number of knocks. No need to identify the pitch."
+      },
+      {
+        "t": 98.51,
+        "duration": 2.5,
+        "id": "epc_b8",
+        "mode": "none",
+        "role": "ear",
+        "text": "That's the one. The relay woke up."
+      },
+      {
+        "t": 101.15,
+        "duration": 9.46,
+        "id": "epc_b29",
+        "mode": "none",
+        "role": "ear",
+        "text": "That capsule you found fits the reader. Plug it in. We can hear what they cut from the records. One more signal for this recorder."
+      },
+      {
+        "t": 116.62,
+        "duration": 3.77,
+        "id": "epc_b11",
+        "mode": "none",
+        "role": "ear",
+        "text": "There's a recording coming through this one. A dead channel, I think."
+      },
+      {
+        "t": 120.52,
+        "duration": 12.1,
+        "id": "epc_b12",
+        "mode": "none",
+        "role": "tape",
+        "text": "Maintenance log. We took the east receiver down at dusk. People were calling from below. There will be no more calls logged after tonight."
+      },
+      {
+        "t": 132.93,
+        "duration": 3.6,
+        "id": "epc_b13",
+        "mode": "none",
+        "role": "pro",
+        "text": "They simply stopped listening."
+      },
+      {
+        "t": 136.59,
+        "duration": 3.46,
+        "id": "epc_b14",
+        "mode": "none",
+        "role": "ear",
+        "text": "We'll keep ours open. One more relay."
+      },
+      {
+        "t": 145.66,
+        "duration": 9.22,
+        "id": "epc_b15",
+        "mode": "none",
+        "role": "ear",
+        "text": "The service gate is unlocked. Now comes the bad bit. There are two open gantries through the wind. Follow the rope rubbing at the far end."
+      },
+      {
+        "t": 155.1,
+        "duration": 13.92,
+        "id": "epc_b16",
+        "mode": "none",
+        "role": "ear",
+        "text": "Hold Forward to step across. A sudden gust will push you off balance. Stop moving and hold the opposite side to straighten up. Your boot scraping tells you you're leaning."
+      },
+      {
+        "t": 181.57,
+        "duration": 4.73,
+        "id": "epc_b23",
+        "mode": "none",
+        "role": "pro",
+        "text": "There's a whole city down there. People who think the church knows what it's doing."
+      },
+      {
+        "t": 186.42,
+        "duration": 5.04,
+        "id": "epc_b24",
+        "mode": "none",
+        "role": "ear",
+        "text": "Some of them do. Some just want tomorrow to be less frightening than yesterday."
+      },
+      {
+        "t": 191.6,
+        "duration": 14.8,
+        "id": "nc_b_delivery",
+        "mode": "none",
+        "role": "ear",
+        "text": "That parcel you carried across the tracks reached the depot. They've left me the old relay return. We can use it to open the brake without tripping the first alarm."
+      },
+      {
+        "t": 206.61,
+        "duration": 11.7,
+        "id": "nc_b_risk",
+        "mode": "none",
+        "role": "ear",
+        "text": "I'm going to route the brake through my own radio. It may give Force Nine my position. If you hear the double knock, I've got it open. Keep moving while the wind drops."
+      },
+      {
+        "t": 229.95,
+        "duration": 5.39,
+        "id": "nc_b_noise",
+        "mode": "epc-span",
+        "role": "tan",
+        "text": "Unauthorised transmitter detected. Direction finding in progress."
+      },
+      {
+        "t": 235.35,
+        "duration": 3.26,
+        "id": "nc_b_ack",
+        "mode": "none",
+        "role": "pro",
+        "text": "Finn. You didn't have to do that."
+      },
+      {
+        "t": 238.76,
+        "duration": 11.12,
+        "id": "nc_b_reply",
+        "mode": "none",
+        "role": "ear",
+        "text": "I did if I wanted you across. Don't make it a speech. Just tell me when your boots are on something solid."
+      },
+      {
+        "t": 250.11,
+        "duration": 4.11,
+        "id": "nc_b_safe",
+        "mode": "none",
+        "role": "pro",
+        "text": "I'm across. Find yourself another hiding place. Please."
+      },
+      {
+        "t": 254.33,
+        "duration": 1.61,
+        "id": "epc_b25",
+        "mode": "none",
+        "role": "pro",
+        "text": "I can hear the service door."
+      },
+      {
+        "t": 256.08,
+        "duration": 7.78,
+        "id": "epc_b26",
+        "mode": "none",
+        "role": "ear",
+        "text": "Through it. A descending stair, right to the bell chamber. The captain's crossed over beneath you. He's coming up."
+      },
+      {
+        "t": 264.0,
+        "duration": 2.16,
+        "id": "epc_b27",
+        "mode": "none",
+        "role": "pro",
+        "text": "He's not going to stop."
+      },
+      {
+        "t": 266.31,
+        "duration": 4.8,
+        "id": "epc_b28",
+        "mode": "none",
+        "role": "ear",
+        "text": "Neither are you. Whatever Lara taught you, now might be a good time to remember it."
+      }
+    ]
+  },
+  {
+    "chapter": "Lara's lesson",
+    "scene": 8,
+    "absolute_start": 3150.59,
+    "duration": 104.05,
+    "voice_count": 16,
+    "nonoverlapping_authored_asset_seconds": 83.14,
+    "voice_fraction": 0.799,
+    "guessed_roles": {
+      "pro": 4,
+      "lar": 12
+    },
+    "repeat_ids": [],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 4.29,
+        "start_relative": 76.14,
+        "end_relative": 80.42
+      },
+      {
+        "duration": 3.59,
+        "start_relative": 37.33,
+        "end_relative": 40.92
+      },
+      {
+        "duration": 3.5,
+        "start_relative": 60.39,
+        "end_relative": 63.89
+      },
+      {
+        "duration": 3.26,
+        "start_relative": 50.96,
+        "end_relative": 54.22
+      }
+    ],
+    "median_gap": 0.44,
+    "mode_seconds": {
+      "skip": 85.9,
+      "arena": 13.9,
+      "none": 4.2
+    },
+    "voice_timeline": [
+      {
+        "t": 1.32,
+        "duration": 4.97,
+        "id": "q0",
+        "mode": "skip",
+        "role": "pro",
+        "text": "He's right behind me. Think. What did Lara teach me?"
+      },
+      {
+        "t": 7.4,
+        "duration": 2.48,
+        "id": "nf_lara_shake",
+        "mode": "skip",
+        "role": "lar",
+        "text": "Give me your hand. You're shaking."
+      },
+      {
+        "t": 9.94,
+        "duration": 1.19,
+        "id": "nf_lara_cold",
+        "mode": "skip",
+        "role": "pro",
+        "text": "It's cold."
+      },
+      {
+        "t": 11.16,
+        "duration": 0.96,
+        "id": "nf_lara_no",
+        "mode": "skip",
+        "role": "lar",
+        "text": "No, it isn't."
+      },
+      {
+        "t": 12.44,
+        "duration": 1.54,
+        "id": "nf_lara_stay",
+        "mode": "skip",
+        "role": "pro",
+        "text": "I can't make it stop."
+      },
+      {
+        "t": 14.42,
+        "duration": 3.4,
+        "id": "nf_lara_listen",
+        "mode": "skip",
+        "role": "lar",
+        "text": "Don't try. Listen to my feet instead."
+      },
+      {
+        "t": 17.96,
+        "duration": 10.42,
+        "id": "cf1",
+        "mode": "skip",
+        "role": "lar",
+        "text": "Keep your feet moving. Hold step left or right to circle, advance to close the gap, retreat to make space. Listen to my footsteps, not the music."
+      },
+      {
+        "t": 29.24,
+        "duration": 8.09,
+        "id": "cf2",
+        "mode": "skip",
+        "role": "lar",
+        "text": "I'm going to swing. Hold guard when you hear the rush of air. Don't tap. Keep it up until the blow passes."
+      },
+      {
+        "t": 40.92,
+        "duration": 2.7,
+        "id": "nf_lara_good",
+        "mode": "skip",
+        "role": "lar",
+        "text": "There. You decided when to move."
+      },
+      {
+        "t": 43.76,
+        "duration": 7.2,
+        "id": "cf3",
+        "mode": "skip",
+        "role": "lar",
+        "text": "That crackle is a charged blow. A guard won't stop it. Retreat or move sideways until it misses."
+      },
+      {
+        "t": 54.22,
+        "duration": 6.17,
+        "id": "cf4",
+        "mode": "skip",
+        "role": "lar",
+        "text": "Hear the chains? Move out of the way before I reach you. Keep moving across my path."
+      },
+      {
+        "t": 63.89,
+        "duration": 12.24,
+        "id": "cf5",
+        "mode": "skip",
+        "role": "lar",
+        "text": "When my armour rattles, I'm open. Advance until I'm close, then strike. Take one clean hit and get out. Don't swing at thin air."
+      },
+      {
+        "t": 80.42,
+        "duration": 9.46,
+        "id": "cf6",
+        "mode": "skip",
+        "role": "lar",
+        "text": "That's it. Remember: listen, make room, get close when they're open. Now use it for real."
+      },
+      {
+        "t": 90.26,
+        "duration": 2.56,
+        "id": "nf_lara_whatif",
+        "mode": "skip",
+        "role": "pro",
+        "text": "What if I can't stop him?"
+      },
+      {
+        "t": 93.06,
+        "duration": 5.2,
+        "id": "nf_lara_stop",
+        "mode": "skip",
+        "role": "lar",
+        "text": "Then make room. Listen. You only need the next move."
+      },
+      {
+        "t": 98.37,
+        "duration": 4.56,
+        "id": "nf_lara_end",
+        "mode": "skip",
+        "role": "lar",
+        "text": "When the fighting's over, listen again. Don't forget that bit."
+      }
+    ]
+  },
+  {
+    "chapter": "The captain",
+    "scene": 9,
+    "absolute_start": 3254.64,
+    "duration": 115.24,
+    "voice_count": 19,
+    "nonoverlapping_authored_asset_seconds": 74.54,
+    "voice_fraction": 0.647,
+    "guessed_roles": {
+      "tan": 1,
+      "mask": 8,
+      "pro": 4,
+      "ear": 5,
+      "husk": 1
+    },
+    "repeat_ids": [],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 11.66,
+        "start_relative": 88.62,
+        "end_relative": 100.28
+      },
+      {
+        "duration": 10.06,
+        "start_relative": 61.75,
+        "end_relative": 71.81
+      },
+      {
+        "duration": 6.06,
+        "start_relative": 46.14,
+        "end_relative": 52.2
+      },
+      {
+        "duration": 5.58,
+        "start_relative": 109.66,
+        "end_relative": 115.24
+      }
+    ],
+    "median_gap": 0.37,
+    "mode_seconds": {
+      "skip": 78.1,
+      "arena": 26.3,
+      "none": 10.84
+    },
+    "voice_timeline": [
+      {
+        "t": 0.03,
+        "duration": 8.02,
+        "id": "m1",
+        "mode": "skip",
+        "role": "tan",
+        "text": "Citizens of District Five. To steal is to break from the light. The light will know."
+      },
+      {
+        "t": 11.09,
+        "duration": 3.77,
+        "id": "d1",
+        "mode": "skip",
+        "role": "mask",
+        "text": "That is church property."
+      },
+      {
+        "t": 15.15,
+        "duration": 4.11,
+        "id": "nf_cap_tape",
+        "mode": "skip",
+        "role": "mask",
+        "text": "Put the tape back. Nothing leaves this room."
+      },
+      {
+        "t": 19.38,
+        "duration": 2.24,
+        "id": "nf_cap_names",
+        "mode": "skip",
+        "role": "pro",
+        "text": "They're people. Not numbers."
+      },
+      {
+        "t": 22.04,
+        "duration": 3.18,
+        "id": "nf_cap_cost",
+        "mode": "skip",
+        "role": "mask",
+        "text": "You have no idea what those names cost."
+      },
+      {
+        "t": 25.57,
+        "duration": 8.57,
+        "id": "d2",
+        "mode": "skip",
+        "role": "mask",
+        "text": "Do you know why I whistle, thief? So they know which way to run. You didn't run."
+      },
+      {
+        "t": 34.45,
+        "duration": 11.69,
+        "id": "cf9",
+        "mode": "skip",
+        "role": "ear",
+        "text": "That is the Captain. Keep moving. Rushing air means guard. Electricity or chains means move away. Hear the rattle? Close the gap and strike."
+      },
+      {
+        "t": 52.2,
+        "duration": 2.15,
+        "id": "nf_cap_training",
+        "mode": "skip",
+        "role": "mask",
+        "text": "Someone taught you to fight."
+      },
+      {
+        "t": 54.51,
+        "duration": 2.48,
+        "id": "nf_cap_finn",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Don't answer him. He's getting angry."
+      },
+      {
+        "t": 57.09,
+        "duration": 4.66,
+        "id": "cf10",
+        "mode": "skip",
+        "role": "ear",
+        "text": "He's coming after you now. Keep circling. Don't stay in his path."
+      },
+      {
+        "t": 71.81,
+        "duration": 3.84,
+        "id": "dt2",
+        "mode": "skip",
+        "role": "mask",
+        "text": "Enough! Now I come from everywhere."
+      },
+      {
+        "t": 76.2,
+        "duration": 1.61,
+        "id": "dq1",
+        "mode": "skip",
+        "role": "husk",
+        "text": "Leave him alone!"
+      },
+      {
+        "t": 78.14,
+        "duration": 1.04,
+        "id": "nf_cap_husk",
+        "mode": "skip",
+        "role": "pro",
+        "text": "You came back."
+      },
+      {
+        "t": 79.26,
+        "duration": 1.5,
+        "id": "nf_cap_go",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Go! Get out of here!"
+      },
+      {
+        "t": 81.18,
+        "duration": 7.44,
+        "id": "cf11",
+        "mode": "skip",
+        "role": "ear",
+        "text": "He's faster and changing direction. Listen for his boots. Let the blow miss, get close, then strike."
+      },
+      {
+        "t": 100.28,
+        "duration": 1.26,
+        "id": "nf_cap_tune",
+        "mode": "skip",
+        "role": "pro",
+        "text": "You know that tune."
+      },
+      {
+        "t": 101.8,
+        "duration": 3.77,
+        "id": "dt4",
+        "mode": "skip",
+        "role": "mask",
+        "text": "That tune. Where did you hear that tune?"
+      },
+      {
+        "t": 106.06,
+        "duration": 0.58,
+        "id": "nf_cap_wait",
+        "mode": "skip",
+        "role": "mask",
+        "text": "Wait."
+      },
+      {
+        "t": 107.02,
+        "duration": 2.64,
+        "id": "cf13",
+        "mode": "skip",
+        "role": "ear",
+        "text": "He's shaken. Get close and finish it."
+      }
+    ]
+  },
+  {
+    "chapter": "Little brother",
+    "scene": 10,
+    "absolute_start": 3369.88,
+    "duration": 273.67,
+    "voice_count": 51,
+    "nonoverlapping_authored_asset_seconds": 222.19,
+    "voice_fraction": 0.812,
+    "guessed_roles": {
+      "cha": 8,
+      "pro": 15,
+      "ear": 14,
+      "mum": 2,
+      "w1": 1,
+      "finn": 5,
+      "sla": 3,
+      "sys": 2,
+      "tape": 1
+    },
+    "repeat_ids": [],
+    "longest_no_new_active_voice_intervals": [
+      {
+        "duration": 9.78,
+        "start_relative": 159.08,
+        "end_relative": 168.86
+      },
+      {
+        "duration": 7.09,
+        "start_relative": 139.14,
+        "end_relative": 146.22
+      },
+      {
+        "duration": 6.07,
+        "start_relative": 115.6,
+        "end_relative": 121.67
+      },
+      {
+        "duration": 5.59,
+        "start_relative": 95.55,
+        "end_relative": 101.14
+      }
+    ],
+    "median_gap": 0.21,
+    "mode_seconds": {
+      "skip": 136.1,
+      "none": 105.2,
+      "epc-cross": 17.8,
+      "epc-rail": 11.8,
+      "choice": 2.7
+    },
+    "voice_timeline": [
+      {
+        "t": 1.32,
+        "duration": 6.89,
+        "id": "e1",
+        "mode": "skip",
+        "role": "cha",
+        "text": "Wait. Your breathing. You always breathed like that, when you were scared."
+      },
+      {
+        "t": 8.77,
+        "duration": 0.72,
+        "id": "e2",
+        "mode": "skip",
+        "role": "cha",
+        "text": "Little brother?"
+      },
+      {
+        "t": 10.23,
+        "duration": 4.08,
+        "id": "e3",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Charlie. You fell. I heard you fall."
+      },
+      {
+        "t": 14.42,
+        "duration": 4.49,
+        "id": "e4",
+        "mode": "skip",
+        "role": "cha",
+        "text": "I fell. The light caught me. They told me you were dead."
+      },
+      {
+        "t": 19.24,
+        "duration": 3.32,
+        "id": "nf_rec_tape",
+        "mode": "skip",
+        "role": "pro",
+        "text": "The tape. It said you kept asking for me."
+      },
+      {
+        "t": 22.63,
+        "duration": 0.64,
+        "id": "nf_rec_ask",
+        "mode": "skip",
+        "role": "cha",
+        "text": "I did."
+      },
+      {
+        "t": 23.56,
+        "duration": 1.5,
+        "id": "nf_rec_who",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Who told you I was dead?"
+      },
+      {
+        "t": 25.54,
+        "duration": 1.88,
+        "id": "nf_rec_no",
+        "mode": "skip",
+        "role": "cha",
+        "text": "Not now. Please."
+      },
+      {
+        "t": 27.62,
+        "duration": 4.42,
+        "id": "e5",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Agent! Alarm's up! Grab the tape and get out! Who is that? Who's with you?"
+      },
+      {
+        "t": 32.07,
+        "duration": 3.28,
+        "id": "nf_finn_motor",
+        "mode": "skip",
+        "role": "ear",
+        "text": "I've found a motor outside the yard. I'll get it running."
+      },
+      {
+        "t": 35.47,
+        "duration": 4.96,
+        "id": "nf_charlie_stair",
+        "mode": "skip",
+        "role": "cha",
+        "text": "Not the yard. Under the bells. I know the catches."
+      },
+      {
+        "t": 40.75,
+        "duration": 0.88,
+        "id": "nf_choose_tape",
+        "mode": "skip",
+        "role": "pro",
+        "text": "And the tape?"
+      },
+      {
+        "t": 41.71,
+        "duration": 5.04,
+        "id": "nf_charlie_leave",
+        "mode": "skip",
+        "role": "cha",
+        "text": "Leave it. They can keep their tape. Not you."
+      },
+      {
+        "t": 47.02,
+        "duration": 13.13,
+        "id": "e7",
+        "mode": "none",
+        "role": "mum",
+        "text": "All you've got in this world are choices. Left, take your brother's hand. Right, take the tape, and run."
+      },
+      {
+        "t": 63.06,
+        "duration": 2.08,
+        "id": "nf_run_reason",
+        "mode": "skip",
+        "role": "pro",
+        "text": "I need to know what they did."
+      },
+      {
+        "t": 65.4,
+        "duration": 5.21,
+        "id": "n1",
+        "mode": "skip",
+        "role": "cha",
+        "text": "You killed us once! You'd leave me twice? Little brother!"
+      },
+      {
+        "t": 71.21,
+        "duration": 3.53,
+        "id": "epc_r1",
+        "mode": "none",
+        "role": "pro",
+        "text": "No. I can't. I have the tape."
+      },
+      {
+        "t": 74.91,
+        "duration": 7.37,
+        "id": "epc_r2",
+        "mode": "none",
+        "role": "ear",
+        "text": "I've got a pickup point outside the bell yard. Follow the dispatch motor. But you have to get yourself through the yard first."
+      },
+      {
+        "t": 82.5,
+        "duration": 13.06,
+        "id": "epc_r4",
+        "mode": "none",
+        "role": "ear",
+        "text": "Delivery cranes move crates through the passage. Cross one lane at a time. The crossing buzzer sounds when the track is clear. Hold Forward through the opening. Stop at the clank of the barriers."
+      },
+      {
+        "t": 101.14,
+        "duration": 3.36,
+        "id": "epc_r9",
+        "mode": "none",
+        "role": "ear",
+        "text": "That's one lane. Two to go. You can hear the motor nearer now."
+      },
+      {
+        "t": 104.67,
+        "duration": 4.56,
+        "id": "epc_r10",
+        "mode": "none",
+        "role": "w1",
+        "text": "Check the loading platform. I'll keep the stair clear."
+      },
+      {
+        "t": 109.36,
+        "duration": 6.24,
+        "id": "epc_r12",
+        "mode": "none",
+        "role": "ear",
+        "text": "Keep moving only when that track is clear. Getting there alive is more important than getting there first."
+      },
+      {
+        "t": 121.67,
+        "duration": 2.02,
+        "id": "epc_r13",
+        "mode": "none",
+        "role": "pro",
+        "text": "Did you know who he'd turn out to be?"
+      },
+      {
+        "t": 123.81,
+        "duration": 3.94,
+        "id": "epc_r14",
+        "mode": "none",
+        "role": "ear",
+        "text": "I knew what the job was. That's all I knew when this started."
+      },
+      {
+        "t": 127.87,
+        "duration": 2.02,
+        "id": "epc_r15",
+        "mode": "none",
+        "role": "pro",
+        "text": "That's not quite the same thing."
+      },
+      {
+        "t": 130.05,
+        "duration": 9.09,
+        "id": "nc_r_help",
+        "mode": "none",
+        "role": "ear",
+        "text": "I've got the yard's old bypass. I'll hold the last crane where it is. You cross on the clear buzzer. Don't come looking for me if the radio drops."
+      },
+      {
+        "t": 146.22,
+        "duration": 4.98,
+        "id": "nc_r_cost",
+        "mode": "none",
+        "role": "pro",
+        "text": "I chose the tape. I don't know what it will cost him. I need to get it out."
+      },
+      {
+        "t": 151.33,
+        "duration": 7.75,
+        "id": "nc_r_warning",
+        "mode": "none",
+        "role": "ear",
+        "text": "That's the motor under the awning on your right. The loading crane blocks the other fork. Follow the motor, not the machine beside it."
+      },
+      {
+        "t": 168.86,
+        "duration": 3.12,
+        "id": "epc_r17",
+        "mode": "epc-rail",
+        "role": "pro",
+        "text": "There. An engine. Not the crane."
+      },
+      {
+        "t": 172.16,
+        "duration": 4.56,
+        "id": "epc_r18",
+        "mode": "none",
+        "role": "ear",
+        "text": "That's our way out. Keep going. I'm nearly with you."
+      },
+      {
+        "t": 176.88,
+        "duration": 2.16,
+        "id": "epc_r19",
+        "mode": "none",
+        "role": "pro",
+        "text": "Don't let this have been for nothing."
+      },
+      {
+        "t": 179.16,
+        "duration": 1.44,
+        "id": "epc_r20",
+        "mode": "none",
+        "role": "ear",
+        "text": "We're not finished yet."
+      },
+      {
+        "t": 181.33,
+        "duration": 3.22,
+        "id": "n2",
+        "mode": "skip",
+        "role": "finn",
+        "text": "Over here, you dafty! Get on! Have you got it?"
+      },
+      {
+        "t": 184.6,
+        "duration": 0.72,
+        "id": "n3",
+        "mode": "skip",
+        "role": "pro",
+        "text": "I've got it."
+      },
+      {
+        "t": 185.36,
+        "duration": 3.84,
+        "id": "nf_run_shaun_yes",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Shaun got out. If this fails, we can still ask him."
+      },
+      {
+        "t": 189.39,
+        "duration": 1.61,
+        "id": "n4",
+        "mode": "skip",
+        "role": "finn",
+        "text": "And? What's on it?"
+      },
+      {
+        "t": 191.17,
+        "duration": 0.64,
+        "id": "nf_run_listen",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Listen."
+      },
+      {
+        "t": 193.41,
+        "duration": 1.68,
+        "id": "n5",
+        "mode": "skip",
+        "role": "pro",
+        "text": "Nothing. It's blank."
+      },
+      {
+        "t": 195.79,
+        "duration": 2.57,
+        "id": "n6",
+        "mode": "skip",
+        "role": "finn",
+        "text": "Right. Shame, that."
+      },
+      {
+        "t": 198.56,
+        "duration": 8.57,
+        "id": "epd35",
+        "mode": "skip",
+        "role": "ear",
+        "text": "The people named in that ward deserve to know what happened. Whatever else you carry out tonight, keep the record safe."
+      },
+      {
+        "t": 207.34,
+        "duration": 4.88,
+        "id": "nl_evidence",
+        "mode": "skip",
+        "role": "pro",
+        "text": "That isn't all we heard tonight. They can't erase that as well."
+      },
+      {
+        "t": 212.85,
+        "duration": 3.7,
+        "id": "n7",
+        "mode": "skip",
+        "role": "ear",
+        "text": "Archie. It's Finn. He's lying."
+      },
+      {
+        "t": 218.33,
+        "duration": 1.3,
+        "id": "z1",
+        "mode": "none",
+        "role": "mum",
+        "text": "Drink up."
+      },
+      {
+        "t": 221.82,
+        "duration": 5.45,
+        "id": "c1",
+        "mode": "skip",
+        "role": "sla",
+        "text": "Oi! Don't take your headphones off, it's the credits!"
+      },
+      {
+        "t": 227.3,
+        "duration": 6.89,
+        "id": "c2",
+        "mode": "skip",
+        "role": "finn",
+        "text": "Pitch Black was created by Purple Jam. Harry Cooper, Connor Harrison, and Jordan Barry."
+      },
+      {
+        "t": 234.33,
+        "duration": 16.08,
+        "id": "c3",
+        "mode": "skip",
+        "role": "sla",
+        "text": "The sounds are free ones, from Kenney, Freesound, Open Game Art and Sonic Pi. Lovely people."
+      },
+      {
+        "t": 250.53,
+        "duration": 2.74,
+        "id": "c4",
+        "mode": "skip",
+        "role": "finn",
+        "text": "The voices are computers. No offence, Slater."
+      },
+      {
+        "t": 253.31,
+        "duration": 1.54,
+        "id": "c5",
+        "mode": "skip",
+        "role": "sla",
+        "text": "What do you mean, computers?"
+      },
+      {
+        "t": 255.09,
+        "duration": 4.97,
+        "id": "c6",
+        "mode": "skip",
+        "role": "sys",
+        "text": "To be continued. Play again to make the other choice."
+      },
+      {
+        "t": 260.97,
+        "duration": 4.08,
+        "id": "x0",
+        "mode": "skip",
+        "role": "sys",
+        "text": "You found all three tapes. There was one more."
+      },
+      {
+        "t": 265.81,
+        "duration": 6.0,
+        "id": "x4",
+        "mode": "skip",
+        "role": "tape",
+        "text": "Subject three does not know that he is a subject. He thinks he is leading them."
+      }
+    ]
+  }
+]

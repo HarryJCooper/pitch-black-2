@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "actualEntrySlots": 3,
+  "stressSeconds": 60.0012000000046,
+  "stressSwaps": 30,
+  "roomChanges": 7,
+  "trajectory": "simulated time/audio/scene fixture",
+  "detectedFrozenAudioMs": 1500.0300000001153,
+  "safetyStop": true,
+  "hiddenAbort": true,
+  "missingVoiceAbort": true,
+  "sourceLossAbort": true,
+  "noBrowserOrDevice": true
+}

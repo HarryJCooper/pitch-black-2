@@ -1,0 +1,722 @@
+{
+  "ep_valve_clunk_var1": {
+    "file": "ep_valve_clunk_var1.mp3",
+    "bytes": 13417,
+    "duration_s": 1.6,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -2.84,
+    "decoded_rms_dbfs": -20.35,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Hydraulic valve: alternative texture; same four closure events.",
+    "index": [
+      22,
+      0,
+      13417
+    ]
+  },
+  "ep_valve_clunk_var2": {
+    "file": "ep_valve_clunk_var2.mp3",
+    "bytes": 13417,
+    "duration_s": 1.6,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -3.91,
+    "decoded_rms_dbfs": -20.33,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Hydraulic valve: alternative texture; same four closure events.",
+    "index": [
+      22,
+      13417,
+      13417
+    ]
+  },
+  "ep_cross_signal_var1": {
+    "file": "ep_cross_signal_var1.mp3",
+    "bytes": 10909,
+    "duration_s": 1.3,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -3.62,
+    "decoded_rms_dbfs": -23.8,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Rail relay: exact original two pairs of four clacks (0.02,0.17,0.51,0.66s).",
+    "index": [
+      22,
+      26834,
+      10909
+    ]
+  },
+  "ep_cross_signal_var2": {
+    "file": "ep_cross_signal_var2.mp3",
+    "bytes": 10909,
+    "duration_s": 1.3,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -4.83,
+    "decoded_rms_dbfs": -23.85,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Rail relay: exact original two pairs of four clacks (0.02,0.17,0.51,0.66s).",
+    "index": [
+      22,
+      37743,
+      10909
+    ]
+  },
+  "ep_hatch_var1": {
+    "file": "ep_hatch_var1.mp3",
+    "bytes": 21358,
+    "duration_s": 2.6,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -1.38,
+    "decoded_rms_dbfs": -23.35,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Locking hatch: same five mechanical changes and scrape.",
+    "index": [
+      22,
+      48652,
+      21358
+    ]
+  },
+  "ep_hatch_var2": {
+    "file": "ep_hatch_var2.mp3",
+    "bytes": 21358,
+    "duration_s": 2.6,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -1.96,
+    "decoded_rms_dbfs": -23.23,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Locking hatch: same five mechanical changes and scrape.",
+    "index": [
+      22,
+      70010,
+      21358
+    ]
+  },
+  "ep_shutter_var1": {
+    "file": "ep_shutter_var1.mp3",
+    "bytes": 23030,
+    "duration_s": 2.8,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -2.84,
+    "decoded_rms_dbfs": -21.74,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Guide rail shutter: same final closure at 2.27s.",
+    "index": [
+      22,
+      91368,
+      23030
+    ]
+  },
+  "ep_shutter_var2": {
+    "file": "ep_shutter_var2.mp3",
+    "bytes": 23030,
+    "duration_s": 2.8,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -3.69,
+    "decoded_rms_dbfs": -21.73,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Guide rail shutter: same final closure at 2.27s.",
+    "index": [
+      22,
+      114398,
+      23030
+    ]
+  },
+  "ep_archive_paper_var1": {
+    "file": "ep_archive_paper_var1.mp3",
+    "bytes": 19687,
+    "duration_s": 2.4,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -4.97,
+    "decoded_rms_dbfs": -25.12,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Dry paper: alternate fibre roughness, same event placement.",
+    "index": [
+      22,
+      137428,
+      19687
+    ]
+  },
+  "ep_archive_paper_var2": {
+    "file": "ep_archive_paper_var2.mp3",
+    "bytes": 19687,
+    "duration_s": 2.4,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -6.32,
+    "decoded_rms_dbfs": -25.02,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Dry paper: alternate fibre roughness, same event placement.",
+    "index": [
+      22,
+      157115,
+      19687
+    ]
+  },
+  "ep_platform_creak_var1": {
+    "file": "ep_platform_creak_var1.mp3",
+    "bytes": 24493,
+    "duration_s": 3.0,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -3.66,
+    "decoded_rms_dbfs": -22.84,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Load-bearing flex: subtly varied resonances, same bolts.",
+    "index": [
+      22,
+      176802,
+      24493
+    ]
+  },
+  "ep_platform_creak_var2": {
+    "file": "ep_platform_creak_var2.mp3",
+    "bytes": 24493,
+    "duration_s": 3.0,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -4.34,
+    "decoded_rms_dbfs": -22.85,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Load-bearing flex: subtly varied resonances, same bolts.",
+    "index": [
+      22,
+      201295,
+      24493
+    ]
+  },
+  "ep_water_rise_var1": {
+    "file": "ep_water_rise_var1.mp3",
+    "bytes": 44555,
+    "duration_s": 5.5,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -3.06,
+    "decoded_rms_dbfs": -21.84,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Rising water: same 4.7s rise ramp and duration.",
+    "index": [
+      22,
+      225788,
+      44555
+    ]
+  },
+  "ep_water_rise_var2": {
+    "file": "ep_water_rise_var2.mp3",
+    "bytes": 44555,
+    "duration_s": 5.5,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -4.62,
+    "decoded_rms_dbfs": -21.84,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Rising water: same 4.7s rise ramp and duration.",
+    "index": [
+      22,
+      270343,
+      44555
+    ]
+  },
+  "ep_train_pass_var1": {
+    "file": "ep_train_pass_var1.mp3",
+    "bytes": 60647,
+    "duration_s": 7.5,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -6.25,
+    "decoded_rms_dbfs": -22.95,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Train: same pass centre 3.6s and speed profile.",
+    "index": [
+      22,
+      314898,
+      60647
+    ]
+  },
+  "ep_train_pass_var2": {
+    "file": "ep_train_pass_var2.mp3",
+    "bytes": 60647,
+    "duration_s": 7.5,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -5.05,
+    "decoded_rms_dbfs": -22.95,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Train: same pass centre 3.6s and speed profile.",
+    "index": [
+      22,
+      375545,
+      60647
+    ]
+  },
+  "lw_grit_var1": {
+    "file": "lw_grit_var1.mp3",
+    "bytes": 7148,
+    "duration_s": 0.82,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -7.17,
+    "decoded_rms_dbfs": -24.74,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Loose stones underfoot, alternating particle contacts.",
+    "index": [
+      22,
+      436192,
+      7148
+    ]
+  },
+  "lw_grit_var2": {
+    "file": "lw_grit_var2.mp3",
+    "bytes": 7148,
+    "duration_s": 0.82,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -5.56,
+    "decoded_rms_dbfs": -24.69,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Loose stones underfoot, alternating particle contacts.",
+    "index": [
+      22,
+      443340,
+      7148
+    ]
+  },
+  "step0_var1": {
+    "file": "step0_var1.mp3",
+    "bytes": 1505,
+    "duration_s": 0.13,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -3.6,
+    "decoded_rms_dbfs": -22.88,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Light footfalls, heel/toe and subtle texture.",
+    "index": [
+      22,
+      450488,
+      1505
+    ]
+  },
+  "step0_var2": {
+    "file": "step0_var2.mp3",
+    "bytes": 1505,
+    "duration_s": 0.13,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -2.9,
+    "decoded_rms_dbfs": -22.75,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Light footfalls, heel/toe and subtle texture.",
+    "index": [
+      22,
+      451993,
+      1505
+    ]
+  },
+  "step0_var3": {
+    "file": "step0_var3.mp3",
+    "bytes": 1505,
+    "duration_s": 0.13,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -5.01,
+    "decoded_rms_dbfs": -22.75,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Light footfalls, heel/toe and subtle texture.",
+    "index": [
+      22,
+      453498,
+      1505
+    ]
+  },
+  "boot0_var1": {
+    "file": "boot0_var1.mp3",
+    "bytes": 4640,
+    "duration_s": 0.52,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -2.07,
+    "decoded_rms_dbfs": -23.56,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Heavy boot impacts, weight shift and scrape tail.",
+    "index": [
+      22,
+      455003,
+      4640
+    ]
+  },
+  "boot0_var2": {
+    "file": "boot0_var2.mp3",
+    "bytes": 4640,
+    "duration_s": 0.52,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -2.01,
+    "decoded_rms_dbfs": -23.52,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Heavy boot impacts, weight shift and scrape tail.",
+    "index": [
+      22,
+      459643,
+      4640
+    ]
+  },
+  "boot0_var3": {
+    "file": "boot0_var3.mp3",
+    "bytes": 4640,
+    "duration_s": 0.52,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -3.41,
+    "decoded_rms_dbfs": -23.5,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Heavy boot impacts, weight shift and scrape tail.",
+    "index": [
+      22,
+      464283,
+      4640
+    ]
+  },
+  "bump_var1": {
+    "file": "bump_var1.mp3",
+    "bytes": 5058,
+    "duration_s": 0.57,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -1.51,
+    "decoded_rms_dbfs": -21.45,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Muted impact body and scrape, no tonal cue.",
+    "index": [
+      22,
+      468923,
+      5058
+    ]
+  },
+  "bump_var2": {
+    "file": "bump_var2.mp3",
+    "bytes": 5058,
+    "duration_s": 0.57,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -1.45,
+    "decoded_rms_dbfs": -20.3,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Muted impact body and scrape, no tonal cue.",
+    "index": [
+      22,
+      473981,
+      5058
+    ]
+  },
+  "clunk_var1": {
+    "file": "clunk_var1.mp3",
+    "bytes": 2341,
+    "duration_s": 0.2100453514739229,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -6.52,
+    "decoded_rms_dbfs": -22.16,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Short blunt metallic mechanism.",
+    "index": [
+      22,
+      479039,
+      2341
+    ]
+  },
+  "clunk_var2": {
+    "file": "clunk_var2.mp3",
+    "bytes": 2341,
+    "duration_s": 0.2100453514739229,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -5.72,
+    "decoded_rms_dbfs": -22.14,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Short blunt metallic mechanism.",
+    "index": [
+      22,
+      481380,
+      2341
+    ]
+  },
+  "door_var1": {
+    "file": "door_var1.mp3",
+    "bytes": 7984,
+    "duration_s": 0.94,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -6.54,
+    "decoded_rms_dbfs": -23.23,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Door latch then hinge motion.",
+    "index": [
+      22,
+      483721,
+      7984
+    ]
+  },
+  "door_var2": {
+    "file": "door_var2.mp3",
+    "bytes": 7984,
+    "duration_s": 0.94,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -4.89,
+    "decoded_rms_dbfs": -23.25,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Door latch then hinge motion.",
+    "index": [
+      22,
+      491705,
+      7984
+    ]
+  },
+  "doorc_var1": {
+    "file": "doorc_var1.mp3",
+    "bytes": 5058,
+    "duration_s": 0.57,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -2.65,
+    "decoded_rms_dbfs": -20.33,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Door closure and latch.",
+    "index": [
+      22,
+      499689,
+      5058
+    ]
+  },
+  "doorc_var2": {
+    "file": "doorc_var2.mp3",
+    "bytes": 5058,
+    "duration_s": 0.57,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -3.49,
+    "decoded_rms_dbfs": -20.35,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Door closure and latch.",
+    "index": [
+      22,
+      504747,
+      5058
+    ]
+  },
+  "cloth_var1": {
+    "file": "cloth_var1.mp3",
+    "bytes": 5267,
+    "duration_s": 0.6,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -6.98,
+    "decoded_rms_dbfs": -23.97,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Near-body fabric friction.",
+    "index": [
+      22,
+      509805,
+      5267
+    ]
+  },
+  "cloth_var2": {
+    "file": "cloth_var2.mp3",
+    "bytes": 5267,
+    "duration_s": 0.6,
+    "loop_duration_s": null,
+    "loop_start_s": null,
+    "decoded_peak_dbfs": -5.51,
+    "decoded_rms_dbfs": -24.02,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": null,
+    "suggested_gain": 1,
+    "description": "Near-body fabric friction.",
+    "index": [
+      22,
+      515072,
+      5267
+    ]
+  },
+  "ep_waterpump_var1": {
+    "file": "ep_waterpump_var1.mp3",
+    "bytes": 122714,
+    "duration_s": 15.28,
+    "loop_duration_s": 15,
+    "loop_start_s": 0.12,
+    "decoded_peak_dbfs": -11.47,
+    "decoded_rms_dbfs": -26.85,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": 0.0028965268284082413,
+    "suggested_gain": 1,
+    "description": "Pump loop: exact cycle cadence & guard, new water sputters.",
+    "index": [
+      22,
+      520339,
+      122714
+    ]
+  },
+  "ep_waterpump_var2": {
+    "file": "ep_waterpump_var2.mp3",
+    "bytes": 122714,
+    "duration_s": 15.28,
+    "loop_duration_s": 15,
+    "loop_start_s": 0.12,
+    "decoded_peak_dbfs": -13.35,
+    "decoded_rms_dbfs": -26.84,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": 0.006481800228357315,
+    "suggested_gain": 1,
+    "description": "Pump loop: exact cycle cadence & guard, new water sputters.",
+    "index": [
+      22,
+      643053,
+      122714
+    ]
+  },
+  "ep_rail_amb_var1": {
+    "file": "ep_rail_amb_var1.mp3",
+    "bytes": 130864,
+    "duration_s": 16.28,
+    "loop_duration_s": 16,
+    "loop_start_s": 0.12,
+    "decoded_peak_dbfs": -17.34,
+    "decoded_rms_dbfs": -30.95,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": 0.0008868072181940079,
+    "suggested_gain": 1,
+    "description": "Rail tunnel bed: exact duration and guard, new air flow.",
+    "index": [
+      22,
+      765767,
+      130864
+    ]
+  },
+  "ep_rail_amb_var2": {
+    "file": "ep_rail_amb_var2.mp3",
+    "bytes": 130864,
+    "duration_s": 16.28,
+    "loop_duration_s": 16,
+    "loop_start_s": 0.12,
+    "decoded_peak_dbfs": -17.48,
+    "decoded_rms_dbfs": -30.95,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": 0.0012789485044777393,
+    "suggested_gain": 1,
+    "description": "Rail tunnel bed: exact duration and guard, new air flow.",
+    "index": [
+      22,
+      896631,
+      130864
+    ]
+  },
+  "ep_flood_amb_var1": {
+    "file": "ep_flood_amb_var1.mp3",
+    "bytes": 130864,
+    "duration_s": 16.28,
+    "loop_duration_s": 16,
+    "loop_start_s": 0.12,
+    "decoded_peak_dbfs": -12.46,
+    "decoded_rms_dbfs": -28.84,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": 0.00859832763671875,
+    "suggested_gain": 1,
+    "description": "Flood loop: exact duration and guard, new bubbles.",
+    "index": [
+      22,
+      1027495,
+      130864
+    ]
+  },
+  "ep_flood_amb_var2": {
+    "file": "ep_flood_amb_var2.mp3",
+    "bytes": 130864,
+    "duration_s": 16.28,
+    "loop_duration_s": 16,
+    "loop_start_s": 0.12,
+    "decoded_peak_dbfs": -12.53,
+    "decoded_rms_dbfs": -28.84,
+    "clipped_samples": 0,
+    "loop_seam_jump_fullscale": 0.0026678964495658875,
+    "suggested_gain": 1,
+    "description": "Flood loop: exact duration and guard, new bubbles.",
+    "index": [
+      22,
+      1158359,
+      130864
+    ]
+  }
+}

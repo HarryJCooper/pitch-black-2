@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "fullGuideFixture": {
+    "physical": 0.019574153846153852,
+    "portal": 0.39724163670437695,
+    "physicalHz": 1196.1112979025577,
+    "portalHz": 17758.92498760278
+  },
+  "tests": "shared source/take/phase, physical-wall vs portal gain/filter dominance, smooth param transition, turn response, live goal coordinates and material gain, partial/off guide, clear/reobscure, nonwalk/stop, cleanup/disconnect ownership, no metadata loop, no physical one-shot fallback"
+}

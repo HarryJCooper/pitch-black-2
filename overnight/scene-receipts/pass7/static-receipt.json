@@ -1,0 +1,17 @@
+{
+  "scope": "game.js scenes 2 & 4 only, epic-part-a.js only; arcade and all other game.js scene blocks byte-identical",
+  "needDeclarationsUnchanged": true,
+  "newVoiceIds": [],
+  "newAudioIds": [],
+  "hashes": {
+    "baseline-epic-part-a.js": "546448bf63de1f5c7537580f84035c380f431399c6e1c981b25fb53153883bca",
+    "epic-part-a.js": "1db8f35fb17e6889a8efdb3dc7dd70d16f0906a2937358f42d80803db3ddd4c9",
+    "baseline-game.js": "268a7e54991383d358127544523df7b6c4a9faf0d9053d06af769bbdba5247e8",
+    "game.js": "9fef5eb8840bebf0f5a8a5c849e172fd43df1927039f8d1994e71918f308c425",
+    "pass7-a.patch": "eb24afa0ae9593a985faaf961bd3833388f88787b4704450c660841f9ef1b21c"
+  },
+  "deterministicVM": {
+    "epicPartA": 5,
+    "marketLantern": 7
+  }
+}

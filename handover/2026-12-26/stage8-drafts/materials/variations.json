@@ -1,0 +1,14 @@
+{
+  "ns8_step_grit": [
+    "ns8_step_grit_var1",
+    "ns8_step_grit_var2"
+  ],
+  "ns8_step_wet": [
+    "ns8_step_wet_var1",
+    "ns8_step_wet_var2"
+  ],
+  "ns8_step_metal": [
+    "ns8_step_metal_var1",
+    "ns8_step_metal_var2"
+  ]
+}

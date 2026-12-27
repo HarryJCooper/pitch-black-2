@@ -1,0 +1,316 @@
+{
+  "r": {
+    "history": [
+      {
+        "scene": 4,
+        "chapter": "The Lantern House",
+        "t": 0.18933333333333333,
+        "falls": 0
+      },
+      {
+        "scene": 14,
+        "chapter": "epb-register",
+        "t": 55.861333333333334,
+        "falls": 0
+      }
+    ],
+    "seenModes": [
+      [
+        4,
+        "none",
+        0.2
+      ],
+      [
+        4,
+        "skip",
+        1.2
+      ],
+      [
+        4,
+        "walk",
+        1.5
+      ],
+      [
+        4,
+        "skip",
+        5.8
+      ],
+      [
+        4,
+        "none",
+        6
+      ],
+      [
+        4,
+        "skip",
+        6.4
+      ],
+      [
+        4,
+        "walk",
+        6.7
+      ],
+      [
+        4,
+        "skip",
+        12.8
+      ],
+      [
+        4,
+        "walk",
+        13.4
+      ],
+      [
+        4,
+        "none",
+        17.2
+      ],
+      [
+        4,
+        "skip",
+        17.5
+      ],
+      [
+        4,
+        "none",
+        18.1
+      ],
+      [
+        4,
+        "nave",
+        18.3
+      ],
+      [
+        4,
+        "none",
+        53.6
+      ],
+      [
+        4,
+        "skip",
+        54
+      ],
+      [
+        4,
+        "none",
+        54.3
+      ],
+      [
+        14,
+        "none",
+        55.9
+      ]
+    ],
+    "inputs": {
+      "4:skip": 8,
+      "4:I": 2,
+      "4:L": 3
+    },
+    "worldHistory": [
+      {
+        "scene": 4,
+        "t": 0.464,
+        "phase": "vestibule",
+        "cache": false,
+        "chapel": false,
+        "discoveries": [
+          "lantern-stair-cache",
+          "lantern-chapel-confession"
+        ],
+        "throws": 0,
+        "throwCount": 0,
+        "heardCount": 0,
+        "distracted": false
+      },
+      {
+        "scene": 4,
+        "t": 6.714666666666667,
+        "phase": "vestibule",
+        "cache": true,
+        "chapel": false,
+        "discoveries": [
+          "lantern-stair-cache",
+          "lantern-chapel-confession"
+        ],
+        "throws": 0,
+        "throwCount": 0,
+        "heardCount": 0,
+        "distracted": false
+      },
+      {
+        "scene": 4,
+        "t": 13.376,
+        "phase": "vestibule",
+        "cache": true,
+        "chapel": true,
+        "discoveries": [
+          "lantern-stair-cache",
+          "lantern-chapel-confession"
+        ],
+        "throws": 0,
+        "throwCount": 0,
+        "heardCount": 0,
+        "distracted": false
+      },
+      {
+        "scene": 4,
+        "t": 17.17866666666667,
+        "phase": "threshold",
+        "cache": true,
+        "chapel": true,
+        "discoveries": [
+          "lantern-stair-cache",
+          "lantern-chapel-confession"
+        ],
+        "throws": 0,
+        "throwCount": 0,
+        "heardCount": 0,
+        "distracted": false
+      },
+      {
+        "scene": 4,
+        "t": 18.330666666666666,
+        "phase": "patrol",
+        "cache": true,
+        "chapel": true,
+        "discoveries": [
+          "lantern-stair-cache",
+          "lantern-chapel-confession"
+        ],
+        "throws": 3,
+        "throwCount": 0,
+        "heardCount": 0,
+        "distracted": false
+      },
+      {
+        "scene": 4,
+        "t": 22.554666666666666,
+        "phase": "distraction",
+        "cache": true,
+        "chapel": true,
+        "discoveries": [
+          "lantern-stair-cache",
+          "lantern-chapel-confession"
+        ],
+        "throws": 2,
+        "throwCount": 1,
+        "heardCount": 0,
+        "distracted": true
+      },
+      {
+        "scene": 4,
+        "t": 26.925333333333334,
+        "phase": "patrol",
+        "cache": true,
+        "chapel": true,
+        "discoveries": [
+          "lantern-stair-cache",
+          "lantern-chapel-confession"
+        ],
+        "throws": 2,
+        "throwCount": 1,
+        "heardCount": 0,
+        "distracted": false
+      },
+      {
+        "scene": 4,
+        "t": 30.589333333333332,
+        "phase": "distraction",
+        "cache": true,
+        "chapel": true,
+        "discoveries": [
+          "lantern-stair-cache",
+          "lantern-chapel-confession"
+        ],
+        "throws": 1,
+        "throwCount": 2,
+        "heardCount": 0,
+        "distracted": true
+      },
+      {
+        "scene": 4,
+        "t": 34.97866666666667,
+        "phase": "patrol",
+        "cache": true,
+        "chapel": true,
+        "discoveries": [
+          "lantern-stair-cache",
+          "lantern-chapel-confession"
+        ],
+        "throws": 1,
+        "throwCount": 2,
+        "heardCount": 0,
+        "distracted": false
+      },
+      {
+        "scene": 4,
+        "t": 38.608,
+        "phase": "distraction",
+        "cache": true,
+        "chapel": true,
+        "discoveries": [
+          "lantern-stair-cache",
+          "lantern-chapel-confession"
+        ],
+        "throws": 0,
+        "throwCount": 3,
+        "heardCount": 0,
+        "distracted": true
+      },
+      {
+        "scene": 4,
+        "t": 42.99733333333333,
+        "phase": "patrol",
+        "cache": true,
+        "chapel": true,
+        "discoveries": [
+          "lantern-stair-cache",
+          "lantern-chapel-confession"
+        ],
+        "throws": 0,
+        "throwCount": 3,
+        "heardCount": 0,
+        "distracted": false
+      },
+      {
+        "scene": 4,
+        "t": 53.552,
+        "phase": "exit",
+        "cache": true,
+        "chapel": true,
+        "discoveries": [
+          "lantern-stair-cache",
+          "lantern-chapel-confession"
+        ],
+        "throws": 0,
+        "throwCount": 3,
+        "heardCount": 0,
+        "distracted": false
+      }
+    ],
+    "finished": false,
+    "stopReached": true,
+    "falls": 0,
+    "tapes": [],
+    "route": null,
+    "aid": false,
+    "stories": [],
+    "discoveries": [
+      {
+        "id": "lantern-stair-cache",
+        "title": "A service stair cache",
+        "line": "dm_church_stair_unknown"
+      },
+      {
+        "id": "lantern-chapel-confession",
+        "title": "A quiet confession",
+        "line": "dm_church_chapel"
+      }
+    ],
+    "elapsed": 55.7385
+  },
+  "errs": [
+    "Failed to load resource: net::ERR_CONNECTION_RESET"
+  ],
+  "warns": []
+}

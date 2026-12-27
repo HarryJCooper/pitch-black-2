@@ -1,0 +1,1832 @@
+[
+  {
+    "id": "no_mother",
+    "speaker": "mum",
+    "text": "Shh. Listen. There you are.",
+    "direction": "Almost inaudible intimate recognition, loving on surface but with disturbing certainty. Pause meaningfully after listen; not whispered theatrically."
+  },
+  {
+    "id": "no_you",
+    "speaker": "pro",
+    "text": "Where am I?",
+    "direction": "Waking from sleep, dry throat, quiet startled thought. Quick question."
+  },
+  {
+    "id": "no_memory",
+    "speaker": "mum",
+    "text": "You remember that noise, don’t you?",
+    "direction": "Quiet invitation, knows answer, restrained; as if just behind his shoulder."
+  },
+  {
+    "id": "no_shaun",
+    "speaker": "sys",
+    "text": "At the pumping station, did you save Shaun? Left, yes. Right, no.",
+    "direction": "Quiet neutral memory prompt. Spare, clear choice, slight pause."
+  },
+  {
+    "id": "no_saved",
+    "speaker": "pro",
+    "text": "I can still feel his hand.",
+    "direction": "Very soft, remembering the effort, private, no melodrama."
+  },
+  {
+    "id": "no_left",
+    "speaker": "pro",
+    "text": "I heard him calling. I kept going.",
+    "direction": "Quiet admission; short gap between sentences, no artificial rhythm."
+  },
+  {
+    "id": "no_wake",
+    "speaker": "finn",
+    "text": "Oi. Back with me? Keep your head down.",
+    "direction": "Concern disguised as brisk banter; first question then firm but not shouted."
+  },
+  {
+    "id": "no_docs",
+    "speaker": "finn",
+    "text": "Force Nine took the pumping station papers to Dusklight. Slater knows where they went.",
+    "direction": "Brisk while driving, matter-of-fact, specific stakes, not an announcement."
+  },
+  {
+    "id": "no_question",
+    "speaker": "pro",
+    "text": "Then we find Slater. Before they make those papers disappear.",
+    "direction": "A decision now, practical resolve, not exposition."
+  },
+  {
+    "id": "no_dodge",
+    "speaker": "finn",
+    "text": "They're Megapedes! Left sound, lean right. Right sound, lean left.",
+    "direction": "Urgent Finn catching a friend's attention, natural British man on a bike. Say megapedes as MEG-uh-peeds, brisk clear instruction. Left and right opposites immediately after each sound. Four to five seconds, no long dramatic gaps."
+  },
+  {
+    "id": "no_good",
+    "speaker": "finn",
+    "text": "That’s it. We’re still attached to the bike.",
+    "direction": "Relieved grin, dry humor, fast first sentence, conversational."
+  },
+  {
+    "id": "no_miss",
+    "speaker": "finn",
+    "text": "You felt that, yeah? Next one we move together.",
+    "direction": "Gentle recovery, concern not shaming, slight breath after question."
+  },
+  {
+    "id": "no_saved_cb",
+    "speaker": "finn",
+    "text": "Shaun remembered a name. Said Slater would understand. Good thing you went back for him.",
+    "direction": "Grateful and specific, quieter in short safety lull."
+  },
+  {
+    "id": "no_saved_pro",
+    "speaker": "pro",
+    "text": "Let’s make that count.",
+    "direction": "Quiet firm reply, emotionally grounded."
+  },
+  {
+    "id": "no_left_cb",
+    "speaker": "finn",
+    "text": "Shaun could have told us more. Doesn’t mean we leave the others down here.",
+    "direction": "Muted, sincere, no blame, then determination."
+  },
+  {
+    "id": "no_left_pro",
+    "speaker": "pro",
+    "text": "No. We don’t.",
+    "direction": "Low and troubled, then agrees, a little breath between."
+  },
+  {
+    "id": "no_sound",
+    "speaker": "pro",
+    "text": "Listen. It’s stopped.",
+    "direction": "Barely above breeze, tension caused by sudden silence."
+  },
+  {
+    "id": "no_quiet",
+    "speaker": "finn",
+    "text": "That is not good news.",
+    "direction": "Dry but genuinely anxious, deliberately low."
+  },
+  {
+    "id": "no_now",
+    "speaker": "finn",
+    "text": "Hold tight!",
+    "direction": "Sharp instinctive immediate warning, not screaming."
+  },
+  {
+    "id": "no_queen",
+    "speaker": "finn",
+    "text": "Queen behind us! The little ones are coming at both sides. Same rule!",
+    "direction": "Urgent, recognises the threat immediately, then clear instruction. No pause longer than a short breath, no scream."
+  },
+  {
+    "id": "no_city",
+    "speaker": "finn",
+    "text": "City gates. Listen to that. All those people, and nobody’s allowed to see a thing.",
+    "direction": "Relief mixed with unease, first phrase crisp, last reflective."
+  },
+  {
+    "id": "no_radio",
+    "speaker": "finn",
+    "text": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+    "direction": "Close physical Finn, passing the object to his friend, practical first then a small genuine reassurance. Warm dry conversational delivery, not an announcement."
+  },
+  {
+    "id": "no_parting",
+    "speaker": "pro",
+    "text": "Don’t get caught.",
+    "direction": "Brief warm concern, sincere but dry."
+  },
+  {
+    "id": "no_finn_reply",
+    "speaker": "finn",
+    "text": "Why ruin my perfect record?",
+    "direction": "Warm quick quip, slight energy, no laugh."
+  },
+  {
+    "id": "no_survey_hint",
+    "speaker": "ear",
+    "text": "Something else nearby. Follow the two knocks if you want to investigate.",
+    "direction": "Quiet informal radio advice, concise and nonurgent, never commanding."
+  },
+  {
+    "id": "no_survey_empty",
+    "speaker": "ear",
+    "text": "Nothing new in earshot. You can keep exploring.",
+    "direction": "Matter-of-fact optional guidance, relaxed and encouraging."
+  },
+  {
+    "id": "na_f01",
+    "speaker": "ear",
+    "text": "Lower gate. Our papers came through here. Find Force Nine's freight docket.",
+    "direction": "Brisk radio Finn with focused purpose, words naturally connected, clear Force Nine and freight docket; no clipped item-by-item enumeration."
+  },
+  {
+    "id": "na_f02",
+    "speaker": "pro",
+    "text": "Then let's find it before they scrub the trail.",
+    "direction": "Tired from the ride but newly focused; not grandiose."
+  },
+  {
+    "id": "na_f03",
+    "speaker": "ear",
+    "text": "Hissing rack ahead. Explore if you like. Interact near any find, or at the rack.",
+    "direction": "Low, relaxed. Welcome curiosity; crisp control words."
+  },
+  {
+    "id": "na_f04",
+    "speaker": "pro",
+    "text": "These aren't serial numbers. Someone scratched the workers' names into the metal. They must have done it in the dark.",
+    "direction": "Soft realisation while touching the metal, not an exposition speech."
+  },
+  {
+    "id": "na_f05",
+    "speaker": "ear",
+    "text": "They'd have to take the whole pipe to get rid of those.",
+    "direction": "Quiet dry Finn, impressed by workers scratching names into metal; humour very faint, admiration underneath. A single natural sentence."
+  },
+  {
+    "id": "na_f06",
+    "speaker": "ear",
+    "text": "Find the angry pipe. Hold its valve until the pitch falls and you hear the bell. Then let go.",
+    "direction": "Close direct spoken guidance, brisk. Leave silence after 'let go' for the audible action."
+  },
+  {
+    "id": "na_f07",
+    "speaker": "ear",
+    "text": "Two pipes now. Either first. Hold until the bell, then release.",
+    "direction": "Quick coaching, reassuring but urgent."
+  },
+  {
+    "id": "na_f08",
+    "speaker": "passer",
+    "text": "My mate's trapped behind the lower grate. Please. I can hear him knocking. I can't get to him.",
+    "direction": "From below and to the side; out of breath, terrified but understandable, not a scream."
+  },
+  {
+    "id": "na_f09",
+    "speaker": "ear",
+    "text": "Divert the tanks to lift their grate. Or vent and leave quickly. Either opens the cabinet.",
+    "direction": "A difficult practical dilemma, no judgement or padding."
+  },
+  {
+    "id": "na_f10",
+    "speaker": "ear",
+    "text": "Your call. Divert to lift it, or vent to clear our escape.",
+    "direction": "Short, steady, let the player decide without pushing."
+  },
+  {
+    "id": "na_f11",
+    "speaker": "passer",
+    "text": "He's breathing. Thank you. Tell somebody we were here.",
+    "direction": "Overwhelmed relief, worker almost out of breath. Let last sentence land."
+  },
+  {
+    "id": "na_f12",
+    "speaker": "ear",
+    "text": "Vent's clear. The cabinet's unlocked. We can't know what happened below. Let's get the docket.",
+    "direction": "Muted, regret without moral lecture, urgent shift back to the objective."
+  },
+  {
+    "id": "na_f13",
+    "speaker": "pro",
+    "text": "Force Nine freight docket. Sealed papers. They've scratched the destination out, but left the stamp.",
+    "direction": "Protagonist feels the paper, recognition shifts into a quiet discovery of the stamp. Clearly connected final phrase; short curious pauses only. Pronounce Force Nine."
+  },
+  {
+    "id": "na_f14",
+    "speaker": "ear",
+    "text": "That's our trail. Slater can read those stamps. Pocket it. The last gate is above us.",
+    "direction": "Clear small victory and new goal, Finn competence; no triumph fanfare."
+  },
+  {
+    "id": "na_r01",
+    "speaker": "ear",
+    "text": "Hold forward to cross. Left and right change lanes. Stop for the horn.",
+    "direction": "Clear practical directions in short bursts. No speech under impending action."
+  },
+  {
+    "id": "na_r02",
+    "speaker": "ear",
+    "text": "Good. Low knock: clear lane. The horn means wait.",
+    "direction": "Short relieved coaching, easy to understand."
+  },
+  {
+    "id": "na_r03",
+    "speaker": "pro",
+    "text": "All those passengers. They don't call their names, do they? Just numbers.",
+    "direction": "A little awed by the scale of the place, quietly troubled."
+  },
+  {
+    "id": "na_r04",
+    "speaker": "ear",
+    "text": "A footway. It'll get us round one live track instead of through it. When we reach the junction, we can take it or stick to the public platform.",
+    "direction": "Discovery is practical. Make route choice real, not an automated prize."
+  },
+  {
+    "id": "na_r05",
+    "speaker": "ear",
+    "text": "Here's that footway. Narrow and shorter, or the public platform. Which way?",
+    "direction": "Neutral choice, brisk."
+  },
+  {
+    "id": "na_r06",
+    "speaker": "courier",
+    "text": "Medicine for a woman on platform four. Her boy's waiting for this tin. Please.",
+    "direction": "Real worry, restrained, warm humanity, small pause before please."
+  },
+  {
+    "id": "na_r07",
+    "speaker": "ear",
+    "text": "Carry it and make one extra crossing, or let him try the back steps.",
+    "direction": "Matter of fact choice, not moralizing."
+  },
+  {
+    "id": "na_r08",
+    "speaker": "passer",
+    "text": "You brought it. Thank you. Take my Lantern Quarter token. Tell them you helped us.",
+    "direction": "Genuine relief, small gift, close and sincere but not slow or sentimental. A linked conversational exchange; no long silences."
+  },
+  {
+    "id": "na_r09",
+    "speaker": "passer",
+    "text": "The courier hasn't made it yet. He knows the back steps, though. I'll wait for him here. Thank you for stopping.",
+    "direction": "Concerned but hopeful; neither condemns nor excuses the player."
+  },
+  {
+    "id": "na_r10",
+    "speaker": "ear",
+    "text": "That's Slater's market above us. Keep the docket safe, he'll know that stamp.",
+    "direction": "Finn grateful to leave tracks, slight familiar smile followed by practical reminder. No artificial question-and-answer pause."
+  },
+  {
+    "id": "na_l01",
+    "speaker": "ear",
+    "text": "Slater was right. The guards are reading that stamp over the radio. We need their call.",
+    "direction": "Close, focused, low energy. Guard threat nearby."
+  },
+  {
+    "id": "na_l02",
+    "speaker": "ear",
+    "text": "Tune until the crackle fades. Hold Listen to lock the channel.",
+    "direction": "Direct, succinct practical instruction."
+  },
+  {
+    "id": "na_l03",
+    "speaker": "archivist",
+    "text": "Packet Five. Sealed papers beneath Lantern House. No names on this channel. Here's the call.",
+    "direction": "Discreet coded dispatch. Crisp final line heralds an actual note sequence."
+  },
+  {
+    "id": "na_l04",
+    "speaker": "pro",
+    "text": "That rhythm. I know it from somewhere. I can't place it.",
+    "direction": "Under breath, fleeting unexpected recognition; don't suggest the later identity reveal."
+  },
+  {
+    "id": "na_l05",
+    "speaker": "ear",
+    "text": "Answer that call. Left is low, middle is middle, right is high. Repeat to hear it again.",
+    "direction": "Quiet practical, clear mapping, no urgency."
+  },
+  {
+    "id": "na_l06",
+    "speaker": "w1",
+    "text": "Refile all names under numbers. The east arch countersign follows.",
+    "direction": "Clipped authoritarian dispatch. Final words lead to actual pattern."
+  },
+  {
+    "id": "na_l07",
+    "speaker": "ear",
+    "text": "That's the guard's call. At the arch, answer with it. Repeat if you need to.",
+    "direction": "Small private tactical warning, controlled."
+  },
+  {
+    "id": "na_l08",
+    "speaker": "ear",
+    "text": "One pass. Keep it for the short route, or give it to her and take the service arch.",
+    "direction": "Warm, respectful, never moralizing; genuine choice."
+  },
+  {
+    "id": "na_l09",
+    "speaker": "archivist",
+    "text": "She's through. Look at that. One name missing from their queue. Go, before the next patrol.",
+    "direction": "Relief kept quiet, one last practical instruction. No extended moralising."
+  },
+  {
+    "id": "na_l10",
+    "speaker": "passer",
+    "text": "I'll try the other queue. Keep the docket safe. Somebody needs to know where all these papers went.",
+    "direction": "Resigned, brave, private. No punitive tone."
+  },
+  {
+    "id": "na_l11",
+    "speaker": "pro",
+    "text": "That woman knows who she's looking for. The papers might tell us where they went.",
+    "direction": "Protagonist after meeting the waiting mother, subdued recognition of a real person rather than large moral declaration. Gentle uncertainty on might."
+  },
+  {
+    "id": "na_f15",
+    "speaker": "ear",
+    "text": "Cabinet's here. Interact to examine the freight docket.",
+    "direction": "Quiet and exact, an accessible near-object prompt after the player has opened the station."
+  },
+  {
+    "id": "na_l12",
+    "speaker": "ear",
+    "text": "That token from platform four has a frequency scratched on it. Turn left. The first channel is theirs.",
+    "direction": "A quiet, earned callback to the earlier medicine delivery; useful, not a reward announcement."
+  },
+  {
+    "id": "nb_r01",
+    "speaker": "pro",
+    "text": "That stamping. If our papers came through here, somebody stamped them.",
+    "direction": "Protagonist in a new large clerical room, suddenly recognising the stamp sound; quiet curiosity, not narrator explaining a thesis."
+  },
+  {
+    "id": "nb_r02",
+    "speaker": "archivist",
+    "text": "Department of transfer. State your name. If your name cannot be verified, state your assigned number. If neither is available, await verification.",
+    "direction": "Recorded civic machine, absurd courtesy masking cold bureaucracy. Precise deadpan. No emotional performance."
+  },
+  {
+    "id": "nb_r03",
+    "speaker": "ear",
+    "text": "Three desks. Each clerk has a different bell code. Follow the ticking one first. You might learn where the papers went.",
+    "direction": "Quiet practical collaboration. Emphasize the actionable ticking sound; then leave room to move."
+  },
+  {
+    "id": "nb_rx1",
+    "speaker": "archivist",
+    "text": "Appeal returned unopened. Missing member of household. Reason for refusal: applicant unable to supply an address of transfer.",
+    "direction": "Severely polite, mechanical record with no sympathy. Tiny pause before the nonsensical refusal."
+  },
+  {
+    "id": "nb_rx2",
+    "speaker": "pro",
+    "text": "That's the address they were asking for. Give me that copy.",
+    "direction": "Disbelief giving way to sudden contained anger. The second sentence decisive."
+  },
+  {
+    "id": "nb_r04",
+    "speaker": "archivist",
+    "text": "Mara Venn. Retained. Household confirmed.",
+    "direction": "Near mechanical clerk recording. Efficient routine, precise status, no exaggerated silence. The real bell code follows."
+  },
+  {
+    "id": "nb_r05",
+    "speaker": "archivist",
+    "text": "Ivo Tern. Transferred to custodial service. Name no longer required.",
+    "direction": "Cold bureaucratic recording, matter of fact. Pronounce EE-vo TURN, two clearly separate words; preserve every status term exactly. Connected efficient sentences."
+  },
+  {
+    "id": "nb_r06",
+    "speaker": "archivist",
+    "text": "Edda Sorn. Pending verification. No personal record will be issued.",
+    "direction": "Clipped procedural denial, not theatrical. Actual bell code follows."
+  },
+  {
+    "id": "nb_r07",
+    "speaker": "pro",
+    "text": "They took my papers. I could be in that drawer, couldn't I?",
+    "direction": "Very personal, softly frightened. Let the question hang."
+  },
+  {
+    "id": "nb_r08",
+    "speaker": "ear",
+    "text": "Two seals. Match each bell pattern to the clerk's status. Repeat if you need to.",
+    "direction": "Clear friend coaching, not a lecture, natural brisk delivery."
+  },
+  {
+    "id": "nb_r09",
+    "speaker": "tan",
+    "text": "Original register opened. Copying of personal names is forbidden. Return drawer to closed position.",
+    "direction": "Dead public announcement, slightly threatening without raising the voice."
+  },
+  {
+    "id": "nb_r10",
+    "speaker": "pro",
+    "text": "The transfer address is stamped on every page. Same little pipe mark. I can take a rubbing, but that bell will bring someone.",
+    "direction": "Feel the mark as if tracing it with a finger. Quiet, weighing consequences."
+  },
+  {
+    "id": "nb_r11",
+    "speaker": "ear",
+    "text": "Go towards the little ticking latch, not the big bell. Close it. Then we're out.",
+    "direction": "Sudden contained urgency, short sentences and no needless flourish."
+  },
+  {
+    "id": "nb_r12",
+    "speaker": "pro",
+    "text": "Leave the original. I can remember the names, at least.",
+    "direction": "Reluctant resolve, quietly ashamed but not melodramatic."
+  },
+  {
+    "id": "nb_w01",
+    "speaker": "pro",
+    "text": "I can feel the same pipe mark from our copy. This goes to the transfer address.",
+    "direction": "Tracing the lifted stamp; realization in a low, astonished voice."
+  },
+  {
+    "id": "nb_w02",
+    "speaker": "pro",
+    "text": "That little pipe mark they stamped on the register. Those transfers went somewhere down here.",
+    "direction": "Uneasy deduction, not certainty about specific victims."
+  },
+  {
+    "id": "nb_w03",
+    "speaker": "ear",
+    "text": "Whistle means pressure high. Knock means low. Fill or drain until both quiet.",
+    "direction": "Clear practical instruction at a physical valve, brisk crisp contrast, no pauses longer than a breath."
+  },
+  {
+    "id": "nb_wx1",
+    "speaker": "archivist",
+    "text": "Return bypass. Open before raising intake pressure. Domestic supply is reserved for upper districts; treatment water must remain separate.",
+    "direction": "Old maintenance cylinder, neutral and precise technical delivery."
+  },
+  {
+    "id": "nb_wx2",
+    "speaker": "pro",
+    "text": "There's a little valve. I'll open it. That might take the strain off the pump.",
+    "direction": "Small effort, practical hope. Stop to breathe after the first sentence."
+  },
+  {
+    "id": "nb_w04",
+    "speaker": "tan",
+    "text": "Distribution notice. Upper branch: domestic allocation. Lower branch: treatment. Cross-feed is prohibited. All exceptions will be recorded.",
+    "direction": "Bleak industrial tannoy; administrative inflection, not villainous."
+  },
+  {
+    "id": "nb_w05",
+    "speaker": "pro",
+    "text": "I can hear people up there. If we shut their water off, it's quicker for us. If we balance both, we may keep their supply.",
+    "direction": "Moral hesitation. Careful contrast, human voice inside a very large space."
+  },
+  {
+    "id": "nb_w06",
+    "speaker": "ear",
+    "text": "Left is the street. Right is below. Give the quieter pipe more water, then let go.",
+    "direction": "Calm focused practical directions, emphasize left/right, concise."
+  },
+  {
+    "id": "nb_w07",
+    "speaker": "pro",
+    "text": "Both are still flowing. Good. We haven't made their choice for them.",
+    "direction": "Relief, barely spoken. Let the actual water answer first."
+  },
+  {
+    "id": "nb_w08",
+    "speaker": "pro",
+    "text": "The street pipe's stopped. I won't pretend that doesn't matter.",
+    "direction": "A moment of guilt, grim and restrained."
+  },
+  {
+    "id": "nb_w09",
+    "speaker": "archivist",
+    "text": "Treatment incident. Younger recipients reported ringing in the ears after exposure to the water. Continue monitoring below the marked line.",
+    "direction": "A flat private maintenance report. No explicit identities or numbers named. Chilling clinical tone."
+  },
+  {
+    "id": "nb_w10",
+    "speaker": "pro",
+    "text": "Younger recipients. There's a bell under the water. Somebody was down there.",
+    "direction": "Quiet shock at the recorded phrase, not narrator pointing at sound. The bell is already audible. Slight break after younger recipients, then concrete deduction."
+  },
+  {
+    "id": "nb_c01",
+    "speaker": "pro",
+    "text": "That little bell. It was coming from here. It's so quiet now.",
+    "direction": "Very soft, fragile, the sound of somebody entering a sanctuary. Do not fill the silence."
+  },
+  {
+    "id": "nb_c02",
+    "speaker": "tape",
+    "text": "When the bell rings, stop. Turn towards the voice. Find the door yourself.",
+    "direction": "A clinical lesson addressed to a child, warm in surface tone but uncomfortably controlled. Natural, no long silences."
+  },
+  {
+    "id": "nb_c03",
+    "speaker": "pro",
+    "text": "Someone taught the children that. It's the same thing you've been teaching me.",
+    "direction": "Quiet understanding rather than dramatic revelation; emotional connection to Finn."
+  },
+  {
+    "id": "nb_c04",
+    "speaker": "archivist",
+    "text": "Here. Follow my voice.",
+    "direction": "Very brief, calm recorded spatial lesson. Clear and locatable, slight pause."
+  },
+  {
+    "id": "nb_cx1",
+    "speaker": "archivist",
+    "text": "If the lesson frightens you, tap twice. The door release will be operated from outside. Further requests are to be recorded against the learner number.",
+    "direction": "Start with a hint of care; let the bureaucratic ending become chilling."
+  },
+  {
+    "id": "nb_cx2",
+    "speaker": "pro",
+    "text": "From outside. They made them learn to find a door, and then they took away the way out.",
+    "direction": "A suppressed grief. Speak slowly; no theatrical anger."
+  },
+  {
+    "id": "nb_c05",
+    "speaker": "ear",
+    "text": "One bell through a doorway, the other behind a screen. Which sounds clearer? Repeat if needed.",
+    "direction": "Hushed curiosity, practical invitation to listen, no exposition."
+  },
+  {
+    "id": "nb_c06",
+    "speaker": "pro",
+    "text": "They learned how to find a door they couldn't open.",
+    "direction": "Private, low male human voice, contained sorrow, one sentence, direct natural diction. No sighs, drawn syllables, or other words."
+  },
+  {
+    "id": "nb_c07",
+    "speaker": "pro",
+    "text": "Finn? Just keep talking, will you. I don't want to lose where you are.",
+    "direction": "Intimate and vulnerable, directly addressing Finn rather than the audience."
+  },
+  {
+    "id": "nb_exit",
+    "speaker": "ear",
+    "text": "The way onward is here. You can still look around. Interact when you're ready to leave.",
+    "direction": "Calm, brief, optional boundary confirmation, not an instruction to hurry. Close familiar voice."
+  },
+  {
+    "id": "nm_market_arrival",
+    "speaker": "ear",
+    "text": "District Five. Slater can read that stamp. Follow his arcade tune when you're ready.",
+    "direction": "Finn in earpiece, tension easing into familiar wry warmth. Name and tune clear. Reassurance aimed at a friend, not a quest log. Brief breath before final promise."
+  },
+  {
+    "id": "nm_market_notice",
+    "speaker": "tan",
+    "text": "Citizens. The public silence inspection has been postponed. Please make yourselves audible so we can tell who's being quiet.",
+    "direction": "Cheerful official PA absurdity, unhurried bureaucratic cadence."
+  },
+  {
+    "id": "nm_market_notice2",
+    "speaker": "tan",
+    "text": "Missing workers are to report to the Department of Missing Workers. Attendance is compulsory.",
+    "direction": "Formal, bright authoritarian announcement; no awareness of irony."
+  },
+  {
+    "id": "nm_market_passer",
+    "speaker": "passer",
+    "text": "They say the Department misplaced the list of missing people.",
+    "direction": "Low aside, lightly amused, look over shoulder."
+  },
+  {
+    "id": "nm_market_passer_reply",
+    "speaker": "passer",
+    "text": "Well, at least the list has joined them.",
+    "direction": "Dry quick reply, quietly funny, then stop abruptly."
+  },
+  {
+    "id": "nm_post_prompt",
+    "speaker": "ear",
+    "text": "Live wire. There's a receiver behind that shutter. Try the switch.",
+    "direction": "Finn intrigued but cautious, brief practical instruction, distinct switch and shutter. Close earpiece, natural urgency."
+  },
+  {
+    "id": "nm_post_tune",
+    "speaker": "sys",
+    "text": "Turn towards the receiver and hold Listen. Let the message finish. Release Listen, then press Interact if you want to leave.",
+    "direction": "Clear measured accessible instruction, no dramatic affect."
+  },
+  {
+    "id": "nm_post_transmission",
+    "speaker": "w1",
+    "text": "Control to Lantern House. Transfer complete. Keep the service stair clear until sixth bell. Repeat, service stair clear.",
+    "direction": "Clipped muttered radio dispatch, compressed, matter-of-fact, no theatrical menace."
+  },
+  {
+    "id": "nm_post_ack",
+    "speaker": "ear",
+    "text": "Lantern House. A service stair. Remember that.",
+    "direction": "Quiet radio, very clear proper name Lantern House and the words service stair. Brisk, short acknowledgement, no breathy performance."
+  },
+  {
+    "id": "nm_memorial",
+    "speaker": "archivist",
+    "text": "One bell for each missing worker. They took the names from the wall, so we listen for the sound instead.",
+    "direction": "Quiet dignity, almost conversational; weight on names."
+  },
+  {
+    "id": "nm_memorial_saved",
+    "speaker": "archivist",
+    "text": "Shaun's bell is quiet tonight. Whatever happened down there, someone brought him out.",
+    "direction": "Gentle, grateful, no melodrama."
+  },
+  {
+    "id": "nm_memorial_left",
+    "speaker": "archivist",
+    "text": "They rang Shaun's bell again this morning. Nobody knows if he'll come back. We ring it until somebody does.",
+    "direction": "Measured grief; restrained, final sentence a quiet act of defiance."
+  },
+  {
+    "id": "nm_market_door",
+    "speaker": "bnc",
+    "text": "Private arcade. Rules of the house. The Ministry's not invited, and neither are you without a password.",
+    "direction": "Close, brusque and amused, suspicious under the joke."
+  },
+  {
+    "id": "nm_market_password",
+    "speaker": "bnc",
+    "text": "Ears. Right. Mind you don't let your voice carry past the counter.",
+    "direction": "Guarded relief; warning delivered sotto voce."
+  },
+  {
+    "id": "nm_arcade_arrival",
+    "speaker": "ear",
+    "text": "There's Slater's cabinet. Lovely racket, isn't it? Ministry won't hear us over that. Find him when you're ready.",
+    "direction": "Finn amused by familiar noise, lowering his voice just for Ministry. Natural friendly question then permission. Strongly intelligible, no sing-song."
+  },
+  {
+    "id": "nm_arcade_radio",
+    "speaker": "w2",
+    "text": "Lantern House receiving. Every crate accounted for. Every worker accounted for. End of transmission.",
+    "direction": "Clipped official radio voice, unnervingly blank and certain."
+  },
+  {
+    "id": "nm_arcade_radio_known",
+    "speaker": "pro",
+    "text": "Same transfer. They said the service stair was clear. So they're using the church to hide it.",
+    "direction": "Quiet connecting-the-dots, thoughtful."
+  },
+  {
+    "id": "nm_arcade_radio_unknown",
+    "speaker": "ear",
+    "text": "Did you catch that? The church is receiving crates. And they talk about workers as if they're cargo.",
+    "direction": "Concerned, quietly connecting evidence, not a spoiler."
+  },
+  {
+    "id": "nm_arcade_hello",
+    "speaker": "sla",
+    "text": "And now, an audience! Excellent. Haven't had a real game since Tuesday. Come closer, sunshine.",
+    "direction": "Showman, quick bright projection then warm close invitation."
+  },
+  {
+    "id": "nm_arcade_suspicion",
+    "speaker": "sla",
+    "text": "You want to talk about the pumping station in the middle of my shop? Are you trying to get me arrested?",
+    "direction": "The performance drops; abrupt private whisper, genuine fear."
+  },
+  {
+    "id": "nm_arcade_cover",
+    "speaker": "sla",
+    "text": "We'll play. They hear a racket, I keep my business. You keep the ball coming, I'll tell you what I know.",
+    "direction": "Quieter conspiratorial explanation, grows playful on last phrase."
+  },
+  {
+    "id": "nm_arcade_mid",
+    "speaker": "sla",
+    "text": "Uniforms took boxes from the station. Keep the ball coming.",
+    "direction": "Slater drops the show voice for a quick confidential aside during the rally break. One low connected thought, then a brisk return to the game."
+  },
+  {
+    "id": "nm_arcade_won",
+    "speaker": "sla",
+    "text": "My reputation's gone. Come close. The evidence is in the church vault.",
+    "direction": "Slater hides amusement; relaxed conversational older English man, lean close as a private imperative. Deliver all three sentences exactly, no chuckles or filler."
+  },
+  {
+    "id": "nm_arcade_lost",
+    "speaker": "sla",
+    "text": "Terrible racket. Perfect cover. The evidence is in the church vault.",
+    "direction": "Slater dry affection, rapid comic contrast, then voice lowers for the genuine secret. Never mock the player for losing."
+  },
+  {
+    "id": "nm_arcade_vault",
+    "speaker": "sla",
+    "text": "The Lantern House, far end of the nave. The bells mask your steps. If they stop, freeze. Their ears are better than mine.",
+    "direction": "Practical whispered urgency, clear timing instructions on short sentences."
+  },
+  {
+    "id": "nm_church_entry",
+    "speaker": "ear",
+    "text": "Twenty steps and the city's gone. The bell marks the gate. Safe this side. Have a wander.",
+    "direction": "Quiet astonishment at huge room, then Finn returns to practical warmth. Short natural phrases, give the acoustic space room; no unnaturally long gaps."
+  },
+  {
+    "id": "nm_church_cache_known",
+    "speaker": "ear",
+    "text": "The service stair from the radio. Under the bottom step, someone's left a little pouch of stones. Take one.",
+    "direction": "A pleased whisper; tactile recognition not theatrical."
+  },
+  {
+    "id": "nm_church_cache_unknown",
+    "speaker": "ear",
+    "text": "There's a pouch under that stair. Stones. Somebody's been leaving help for whoever comes next.",
+    "direction": "Whisper, discovery, hopeful."
+  },
+  {
+    "id": "nm_church_chapel",
+    "speaker": "pre",
+    "text": "They make us report the names we hear. I used to ring for weddings. Now I ring for the missing. I can keep the nave bell going a little longer for you.",
+    "direction": "A hesitant private confession, a small act of courage toward the end."
+  },
+  {
+    "id": "nm_church_chapel_ack",
+    "speaker": "pro",
+    "text": "Thank you. I won't waste it.",
+    "direction": "Very quiet sincere response; determined."
+  },
+  {
+    "id": "nm_church_threshold",
+    "speaker": "ear",
+    "text": "The church has ears. Move when the bell rings. Stop at the latch click, even if you hear the echo. The vault is straight ahead.",
+    "direction": "Intimate earpiece warning, practical and tense. Clearly enunciate bell rings, latch click and echo; natural concise speech."
+  },
+  {
+    "id": "nm_church_cache_payoff",
+    "speaker": "ear",
+    "text": "One more stone from that stair. Use it only if you're caught between bells.",
+    "direction": "Short private reminder, actionable and calm."
+  },
+  {
+    "id": "nm_church_exit",
+    "speaker": "pro",
+    "text": "Cold air coming up the stairs. The evidence is down there.",
+    "direction": "Protagonist feels the change in air, quietly determined; connected natural sentence, no trailer voice or exaggerated pause."
+  },
+  {
+    "id": "nm_arcade_docket",
+    "speaker": "sla",
+    "text": "Lantern House receiving stamp. There it is. The docket backs it up. Keep that safe.",
+    "direction": "Private, close. He rustles the docket first, then reads the stamp, briefly relieved; a serious understated warning at the end."
+  },
+  {
+    "id": "nu_c_radio",
+    "speaker": "ear",
+    "text": "Agent? The signal's going. Whatever you do, don't drink the water. Agent?",
+    "direction": "Close radio, trying not to alarm the listener; last word interrupted by loss of contact."
+  },
+  {
+    "id": "nu_c_mother",
+    "speaker": "mum",
+    "text": "There you are, little boy. He can't hear you down here. But I can.",
+    "direction": "Intimate, genuinely tender first phrase, a possessive undertone on the last three words."
+  },
+  {
+    "id": "nu_c_warm",
+    "speaker": "pro",
+    "text": "It's warm. The water's warm.",
+    "direction": "Disquieted recognition, physically disgusted rather than theatrical."
+  },
+  {
+    "id": "nu_c_route",
+    "speaker": "mum",
+    "text": "The draught leads to the stairs. Explore, darling. I'll wait.",
+    "direction": "Warm maternal invitation with unsettling calm. A connected natural phrase, about five seconds, no long silences."
+  },
+  {
+    "id": "nu_c_shoes",
+    "speaker": "pro",
+    "text": "Someone tore their blanket into strips. Wrapped it round their shoes. I'll do the same.",
+    "direction": "Low discovery, thinking aloud, practical."
+  },
+  {
+    "id": "nu_c_names",
+    "speaker": "pro",
+    "text": "Names scratched into the stone. Some are gone. Some are so deep they couldn't wear them away.",
+    "direction": "Personal, fingertips tracing marks, quiet grief."
+  },
+  {
+    "id": "nu_c_names_mum",
+    "speaker": "mum",
+    "text": "Leave those names alone, darling. They can't help you.",
+    "direction": "Silky reassurance that turns discouraging; not overtly angry."
+  },
+  {
+    "id": "nu_c_bottle",
+    "speaker": "pro",
+    "text": "Empty. There is a ration seal on the bottle. I can roll this away if something hears me.",
+    "direction": "A small sickened realization followed by practical resourcefulness."
+  },
+  {
+    "id": "nu_c_step",
+    "speaker": "mum",
+    "text": "Take my hand. Left foot, right foot. Slowly now.",
+    "direction": "Warm, close, almost lullaby-like cadence but spoken, not sung."
+  },
+  {
+    "id": "nu_c_husk_pro",
+    "speaker": "pro",
+    "text": "That's a person, isn't it?",
+    "direction": "Hushed, afraid to be heard, a trace of pity."
+  },
+  {
+    "id": "nu_c_husk_mum",
+    "speaker": "mum",
+    "text": "He drank that water. Still thirsty. Slow left, right. Stop when his breathing changes.",
+    "direction": "Mother speaks gentle and clear, immediate close danger. Practical pacing, about six to seven seconds. Stress slow and stop, no pauses between left and right."
+  },
+  {
+    "id": "nu_c_stop",
+    "speaker": "mum",
+    "text": "Don't move. Let him settle.",
+    "direction": "Sharp quiet whisper, immediate urgency then soften."
+  },
+  {
+    "id": "nu_c_decoy",
+    "speaker": "pro",
+    "text": "He heard the bottle. Not me.",
+    "direction": "Breathless whispered relief; one short phrase."
+  },
+  {
+    "id": "nu_c_after_creep",
+    "speaker": "pro",
+    "text": "I thought he'd never stop breathing.",
+    "direction": "Involuntary relieved breath, unsettling afterthought."
+  },
+  {
+    "id": "nu_c_run",
+    "speaker": "mum",
+    "text": "Run now! Left foot, right foot. When the draught is on one side, step that way twice!",
+    "direction": "Alarm from sudden danger, urgent and articulate, clear final instruction."
+  },
+  {
+    "id": "nu_c_door",
+    "speaker": "pro",
+    "text": "A door! Shut it!",
+    "direction": "Short ragged breath, desperate, not shouted into clipping."
+  },
+  {
+    "id": "nu_c_tradeoff",
+    "speaker": "mum",
+    "text": "Leave it open and he may follow. He could hurt someone. Lock it, and you can get away.",
+    "direction": "Soft protective reasoning beneath quiet menace, connected natural phrases, one modest pause after someone."
+  },
+  {
+    "id": "nu_c_tradeoff_pro",
+    "speaker": "pro",
+    "text": "And if I lock it? There is nothing down here but that water.",
+    "direction": "Regaining composure, moral horror."
+  },
+  {
+    "id": "nu_c_choose",
+    "speaker": "mum",
+    "text": "Left, leave it unlocked. Right, lock him in. Your choice, little boy.",
+    "direction": "Clear neutral input choices with a delicate but unsettling tenderness."
+  },
+  {
+    "id": "nu_c_free_move",
+    "speaker": "pro",
+    "text": "It's unlatched. Let him find his feet. Slow steps away from the door.",
+    "direction": "Careful, determined, restrained; plain instructional final phrase."
+  },
+  {
+    "id": "nu_c_lock",
+    "speaker": "pro",
+    "text": "It will hold. I'm sorry.",
+    "direction": "Low, shame and relief mixed. Do not turn into a speech."
+  },
+  {
+    "id": "nu_k_entry",
+    "speaker": "pro",
+    "text": "Cold metal. Three small bells. No handle.",
+    "direction": "Exploring by touch, concentrated."
+  },
+  {
+    "id": "nu_k_radio",
+    "speaker": "ear",
+    "text": "I'm back. Copy the notes: left, middle, right. I'll stay quiet.",
+    "direction": "Friendly radio, brisk concise conversational, no long gaps between directions. Say all three directions clearly."
+  },
+  {
+    "id": "nu_k_warden_a",
+    "speaker": "w1",
+    "text": "Is that Kevin? He's supposed to be practising in the lower room.",
+    "direction": "Distant conversational warden, matter of fact, not a theatrical villain."
+  },
+  {
+    "id": "nu_k_warden_b",
+    "speaker": "w2",
+    "text": "Don't use his name. The examiner told you. Let him finish the tune.",
+    "direction": "Quiet reprimand, bureaucratically casual, distant."
+  },
+  {
+    "id": "nu_k_recognize",
+    "speaker": "pro",
+    "text": "That was Mother's song. Why is it in a lock?",
+    "direction": "Uncanny recognition, very small voice, a question not an exposition."
+  },
+  {
+    "id": "nu_v_enter",
+    "speaker": "pro",
+    "text": "It sounds enormous. Everything's a long way away.",
+    "direction": "Cold awe, as if testing the size of the room with the voice."
+  },
+  {
+    "id": "nu_v_route",
+    "speaker": "ear",
+    "text": "Follow the ticking to the safe. I'll wait if you want to look around.",
+    "direction": "Radio Finn near and calm, concise guide and permission to explore, no artificial pacing. Second thought genuinely patient."
+  },
+  {
+    "id": "nu_v_register",
+    "speaker": "pro",
+    "text": "Raised letters. The household names have been scratched off. Only the numbers remain.",
+    "direction": "Tactile inspection, disgust at a bureaucratic erasure."
+  },
+  {
+    "id": "nu_v_record",
+    "speaker": "tape",
+    "text": "If a child hears the lesson tone, record the response. No names. Keep the original if they ask you to destroy it.",
+    "direction": "A covert testimony on a very old recording. Quiet and strained, especially the last phrase."
+  },
+  {
+    "id": "nu_v_record_reply",
+    "speaker": "pro",
+    "text": "Someone refused to let them erase it.",
+    "direction": "Small grateful realization, inward."
+  },
+  {
+    "id": "nu_v_wedge",
+    "speaker": "pro",
+    "text": "A brass shim. It'll stop the safe dial slipping under my hand.",
+    "direction": "Practical tactile discovery; small relief."
+  },
+  {
+    "id": "nu_v_safe",
+    "speaker": "pro",
+    "text": "Here. The ticking is right under my fingers.",
+    "direction": "Close, focused, isolated."
+  },
+  {
+    "id": "nu_v_instruction",
+    "speaker": "pro",
+    "text": "Three pins. Turn towards the ticking. When it's dead centre, press. Then find the next one.",
+    "direction": "Simple calm self-instruction; clearly distinguish turn from press."
+  },
+  {
+    "id": "nu_v_whistle",
+    "speaker": "pro",
+    "text": "That whistle. Somebody's coming. Don't turn away.",
+    "direction": "Startled, mounting dread, trying to keep hands steady."
+  },
+  {
+    "id": "nc_w_entry",
+    "speaker": "pro",
+    "text": "There is no echo in here. Even the air sounds padded. I can hear my own pulse.",
+    "direction": "Very close, unsettled, barely above a breath; no melodrama."
+  },
+  {
+    "id": "nc_w_intake",
+    "speaker": "archivist",
+    "text": "Examination candidate. Approach the station. Wait for the recorded evidence. Your account will be retained.",
+    "direction": "Dry procedural politeness, clinical and uncomfortably intimate."
+  },
+  {
+    "id": "nc_w_guidance",
+    "speaker": "ear",
+    "text": "That ticking is an examination station. Walk to it and hold Listen. You can leave the route and investigate any of the other records first.",
+    "direction": "Quietly competent radio, respectful of player agency."
+  },
+  {
+    "id": "nc_w_private",
+    "speaker": "pro",
+    "text": "That voice from the private cylinder. The instructions have changed, but the way they wait for an answer has not.",
+    "direction": "Unsettled recognition, restrained, no spoiler."
+  },
+  {
+    "id": "nc_w_false_one",
+    "speaker": "pro",
+    "text": "Alarm first, then the gate shut. They still had time. That report's backwards.",
+    "direction": "Protagonist immediate clear deduction after player hears evidence. Anger is contained under the final statement; distinctly pronounce alarm and gate."
+  },
+  {
+    "id": "nc_w_false_two",
+    "speaker": "ear",
+    "text": "Boots first, then the alarm. He was already moving. They've written it backwards.",
+    "direction": "Finn controlled anger at the proven contradiction, not broadcast exposition. Quick two-part order, then human realisation, clear speech."
+  },
+  {
+    "id": "nc_w_stamp",
+    "speaker": "archivist",
+    "text": "Correction recorded. The original account remains the authorised version.",
+    "direction": "Flat bureaucratic menace, incidental loudspeaker."
+  },
+  {
+    "id": "nc_w_rubbing",
+    "speaker": "ear",
+    "text": "The names on your rubbing match this list. That copy is outside their system already. We can prove something without handing these people back to Force Nine.",
+    "direction": "A practical discovery, quiet careful hope."
+  },
+  {
+    "id": "nc_w_keep",
+    "speaker": "pro",
+    "text": "I'll take the list. But their names stay off the radio.",
+    "direction": "Protagonist quietly decisive, protective rather than heroic declaration. Natural low tone, clear off the radio."
+  },
+  {
+    "id": "nc_w_destroy",
+    "speaker": "pro",
+    "text": "We lose the original, but they lose the names. We know what we heard.",
+    "direction": "Quiet resolve with loss beneath it, no triumph. Connected second sentence, leave a breath for torn paper."
+  },
+  {
+    "id": "nc_w_trace",
+    "speaker": "ear",
+    "text": "They've logged the record being taken. Someone will come looking. Stay clear of the open channel. Keep the paper on you.",
+    "direction": "Sudden urgent radio, not panicked."
+  },
+  {
+    "id": "nc_w_norecord",
+    "speaker": "ear",
+    "text": "The list is gone. There's no name readout left for them to trace. Let's get clear before they notice the rest.",
+    "direction": "Low practical urgency, no moral judgement."
+  },
+  {
+    "id": "nc_p_entry",
+    "speaker": "ear",
+    "text": "Wide gallery, narrow exit. Follow the far hatch. Move when steam hisses. Crouch when it's quiet.",
+    "direction": "Urgent practical radio Finn speaking clearly through danger, one connected instruction after brief spatial map. No long gaps, distinguish steam and quiet."
+  },
+  {
+    "id": "nc_p_trace",
+    "speaker": "ear",
+    "text": "They've seen the ward record disappear. This patrol is already searching. Don't give them a second sound to follow.",
+    "direction": "Personal, consequential warning."
+  },
+  {
+    "id": "nc_p_rescue",
+    "speaker": "ear",
+    "text": "That worker you saved sent a maintenance schedule. First steam release lasts longer. You've got time.",
+    "direction": "Finn pleased because actual earlier generosity paid off, urgent practical confirmation of extended steam window. No sentimental speech."
+  },
+  {
+    "id": "nc_p_shared",
+    "speaker": "ear",
+    "text": "You kept both water branches supplied. The street cisterns are still running. Down here the current is low, but your footsteps are easier to hear.",
+    "direction": "Matter of fact, no praise or punishment."
+  },
+  {
+    "id": "nc_p_lower",
+    "speaker": "ear",
+    "text": "You sent the pressure below. Hear that current? It'll cover your steps on the wet side, but moving in it will be slower.",
+    "direction": "Matter of fact, no moral judgement."
+  },
+  {
+    "id": "nc_p_valve",
+    "speaker": "w1",
+    "text": "Pressure fault. Shut the service sluice. Nobody comes through until the gauge settles.",
+    "direction": "Remote authority, shouted over industrial noise."
+  },
+  {
+    "id": "nc_p_still",
+    "speaker": "pro",
+    "text": "Finn. Quiet. Where's he gone?",
+    "direction": "Protagonist suddenly hushed after machine stops. Brief connected whispered question, intimate fear, no breathy drawn-out filler. End in genuine silence."
+  },
+  {
+    "id": "nc_p_recovery",
+    "speaker": "ear",
+    "text": "You're safe in the recess. You can stay here until the feet move away. When you're ready, take the hatch.",
+    "direction": "Grounded reassurance, not a repeated instruction bark."
+  },
+  {
+    "id": "nc_p_pass",
+    "speaker": "ear",
+    "text": "The woman from the listening post got out with that pass. She warned us which service throat the patrol uses. I'll keep the call open.",
+    "direction": "Grateful, quiet, alert."
+  },
+  {
+    "id": "nc_b_open",
+    "speaker": "pro",
+    "text": "That's the city underneath us. It sounds as though it is falling away in every direction.",
+    "direction": "Awe and vertigo, let the wind breathe."
+  },
+  {
+    "id": "nc_b_route",
+    "speaker": "ear",
+    "text": "The deck is yours to explore. The relay knocks from the middle. Listen or interact when you reach it. That is where we can get a channel out.",
+    "direction": "Open, companionably calm, concise guidance."
+  },
+  {
+    "id": "nc_b_delivery",
+    "speaker": "ear",
+    "text": "That medicine made it to the depot. They've sent me the relay return. We can open the brake without setting off the first alarm.",
+    "direction": "Finn quietly grateful and practical, pleased earlier good deed mattered. Clear relay return, brake and first alarm; one natural medium sentence plus response."
+  },
+  {
+    "id": "nc_b_risk",
+    "speaker": "ear",
+    "text": "I'll use my own radio for the brake. Force Nine could find me. Double knock. Cross when the wind drops.",
+    "direction": "Finn takes a real risk and stays practical. Say brake, Force Nine, double knock and cross when the wind drops distinctly. No laugh, no exaggerated fear, clear final instruction."
+  },
+  {
+    "id": "nc_b_noise",
+    "speaker": "tan",
+    "text": "Unauthorised transmitter detected. Direction finding in progress.",
+    "direction": "Distant official alert, mechanical and clipped."
+  },
+  {
+    "id": "nc_b_ack",
+    "speaker": "pro",
+    "text": "Finn. You didn't have to do that.",
+    "direction": "Genuine surprise, concern, a small moment of gratitude."
+  },
+  {
+    "id": "nc_b_reply",
+    "speaker": "ear",
+    "text": "Bit late to be sensible. Tell me when your boots hit solid ground.",
+    "direction": "Finn masks fear with small dry humour, then drops it and asks his friend for actual safety confirmation. Two naturally connected thoughts, no grand gesture or laughter."
+  },
+  {
+    "id": "nc_b_safe",
+    "speaker": "pro",
+    "text": "I'm across. Find yourself another hiding place. Please.",
+    "direction": "Care, urgent but not theatrical."
+  },
+  {
+    "id": "nc_h_hold",
+    "speaker": "cha",
+    "text": "This catch is loaded. Hold Forward and lean the plate against me. When it stops creaking, I'll take the weight. Don't let it go until you hear me knock.",
+    "direction": "Intimate, strained, physically working with the player."
+  },
+  {
+    "id": "nc_h_ready",
+    "speaker": "cha",
+    "text": "I've got it. Let go. That's it.",
+    "direction": "Breath under exertion, then relief."
+  },
+  {
+    "id": "nc_h_thanks",
+    "speaker": "pro",
+    "text": "I forgot what it was like to have somebody on the other end of a door.",
+    "direction": "Soft, vulnerable, ambiguous trust."
+  },
+  {
+    "id": "nc_r_help",
+    "speaker": "ear",
+    "text": "I've got the yard's old bypass. I'll hold the last crane where it is. You cross on the clear buzzer. Don't come looking for me if the radio drops.",
+    "direction": "Risky practical action, urgent."
+  },
+  {
+    "id": "nc_r_warning",
+    "speaker": "ear",
+    "text": "That's the motor under the awning on your right. The loading crane blocks the other fork. Follow the motor, not the machine beside it.",
+    "direction": "Precise actionable spatial guidance, calm under pressure."
+  },
+  {
+    "id": "nc_r_cost",
+    "speaker": "pro",
+    "text": "I chose the tape. I don't know what it will cost him. I need to get it out.",
+    "direction": "Determined, unsettled, guilt without certainty."
+  },
+  {
+    "id": "nf_lara_shake",
+    "speaker": "lar",
+    "text": "Give me your hand. You're shaking.",
+    "direction": "Warm, unhurried noticing, close by a fire; gentle, not clinical."
+  },
+  {
+    "id": "nf_lara_cold",
+    "speaker": "pro",
+    "text": "It's cold.",
+    "direction": "Defensive and almost embarrassed; quick reply, as if pretending."
+  },
+  {
+    "id": "nf_lara_no",
+    "speaker": "lar",
+    "text": "No, it isn't.",
+    "direction": "A little smile in the voice; affectionate, not teasing cruelly."
+  },
+  {
+    "id": "nf_lara_stay",
+    "speaker": "pro",
+    "text": "I can't make it stop.",
+    "direction": "Unexpectedly honest, low and vulnerable; referring to shaking, no melodrama."
+  },
+  {
+    "id": "nf_lara_listen",
+    "speaker": "lar",
+    "text": "Don't try. Listen to my feet instead.",
+    "direction": "Grounded and softly practical; a real answer to his fear."
+  },
+  {
+    "id": "nf_lara_good",
+    "speaker": "lar",
+    "text": "There. You decided when to move.",
+    "direction": "Quiet genuine approval; do not make it a congratulatory announcer."
+  },
+  {
+    "id": "nf_lara_retry",
+    "speaker": "lar",
+    "text": "It's all right. Nobody's keeping score here.",
+    "direction": "Calm affectionate reassurance; short and natural, no laugh."
+  },
+  {
+    "id": "nf_lara_whatif",
+    "speaker": "pro",
+    "text": "What if I can't stop him?",
+    "direction": "Small private anxiety after training, words slightly hesitant."
+  },
+  {
+    "id": "nf_lara_stop",
+    "speaker": "lar",
+    "text": "Make yourself room. You've only got to hear the next move.",
+    "direction": "Lara gently practical, reassuring frightened pupil; easy unhurried connection between two thoughts, no inspirational or metronomic phrasing."
+  },
+  {
+    "id": "nf_lara_end",
+    "speaker": "lar",
+    "text": "When the fighting's over, listen again. Don't forget that bit.",
+    "direction": "Intimate ordinary advice, almost an afterthought, gently weighted."
+  },
+  {
+    "id": "nf_cap_tape",
+    "speaker": "mask",
+    "text": "Put the tape back. Nothing leaves this room.",
+    "direction": "Controlled authority, quietly dangerous; firm and unequivocal."
+  },
+  {
+    "id": "nf_cap_names",
+    "speaker": "pro",
+    "text": "You keep them in files. I heard their voices.",
+    "direction": "Protagonist contained anger and physical exhaustion; emphasis on heard their voices, not loud melodrama. One breath, restrained."
+  },
+  {
+    "id": "nf_cap_cost",
+    "speaker": "mask",
+    "text": "You have no idea what those names cost.",
+    "direction": "Suppressing something personal under institutional coldness; no shouting."
+  },
+  {
+    "id": "nf_cap_training",
+    "speaker": "mask",
+    "text": "Someone taught you to fight.",
+    "direction": "Puzzled and contemptuous at first, as if evaluating the opponent."
+  },
+  {
+    "id": "nf_cap_finn",
+    "speaker": "ear",
+    "text": "Don't answer him. He's getting angry.",
+    "direction": "Brief earpiece warning between attacks, immediate and quiet."
+  },
+  {
+    "id": "nf_cap_husk",
+    "speaker": "pro",
+    "text": "You came back.",
+    "direction": "Surprise and gratitude on hearing the husk interrupt; very short."
+  },
+  {
+    "id": "nf_cap_go",
+    "speaker": "pro",
+    "text": "Go! Get out of here!",
+    "direction": "Urgent protective call to the intervening husk, not enemy taunt."
+  },
+  {
+    "id": "nf_cap_locked",
+    "speaker": "pro",
+    "text": "I heard him too.",
+    "direction": "Conscience exposed, almost whispered; no self-justification."
+  },
+  {
+    "id": "nf_cap_tune",
+    "speaker": "pro",
+    "text": "You know that tune.",
+    "direction": "Recognition without certainty; sudden, not expository."
+  },
+  {
+    "id": "nf_cap_wait",
+    "speaker": "mask",
+    "text": "Wait.",
+    "direction": "First fracture in authority, involuntary hesitation; not yet a revelation."
+  },
+  {
+    "id": "nf_rec_tape",
+    "speaker": "pro",
+    "text": "The tape. It said you kept asking for me.",
+    "direction": "Quiet, disbelieving, testing whether he is hearing the truth."
+  },
+  {
+    "id": "nf_rec_ask",
+    "speaker": "cha",
+    "text": "I did.",
+    "direction": "Barely audible, honest and exhausted. Let the words fall without flourish."
+  },
+  {
+    "id": "nf_rec_who",
+    "speaker": "pro",
+    "text": "Who told you I was dead?",
+    "direction": "Intimate direct question, confused rather than interrogating."
+  },
+  {
+    "id": "nf_rec_no",
+    "speaker": "cha",
+    "text": "Not now. Please.",
+    "direction": "Torn between fear and genuine urgency; no answer, not villainous."
+  },
+  {
+    "id": "nf_finn_motor",
+    "speaker": "ear",
+    "text": "I've found a motor outside the yard. I'll get it running.",
+    "direction": "Competent radio operator forming a plan; urgency, no cheerfulness."
+  },
+  {
+    "id": "nf_charlie_stair",
+    "speaker": "cha",
+    "text": "Not the yard. Under the bells. I know the catches.",
+    "direction": "Quick practical intervention; chooses a route, no explaining lore."
+  },
+  {
+    "id": "nf_choose_tape",
+    "speaker": "pro",
+    "text": "And the tape?",
+    "direction": "A short, painful practical question. Half-turn towards it."
+  },
+  {
+    "id": "nf_charlie_leave",
+    "speaker": "cha",
+    "text": "Leave it. They can keep their tape. Not you.",
+    "direction": "Urgent and deeply personal; controlled, not overtly sinister."
+  },
+  {
+    "id": "nf_hand_trust",
+    "speaker": "pro",
+    "text": "If I let go?",
+    "direction": "Childlike vulnerability under adult restraint; quick quiet question."
+  },
+  {
+    "id": "nf_hand_hold",
+    "speaker": "cha",
+    "text": "Then I'll find you again. Come on.",
+    "direction": "Immediate answer, tender but ambiguous, natural proximity."
+  },
+  {
+    "id": "nf_hand_finn",
+    "speaker": "pro",
+    "text": "I heard you, Finn. I chose him.",
+    "direction": "Calm assertion of the player's decision; not dismissal or anger."
+  },
+  {
+    "id": "nf_hand_water",
+    "speaker": "pro",
+    "text": "Why is there water down here?",
+    "direction": "Unease creeping into the quiet, almost a casual question."
+  },
+  {
+    "id": "nf_hand_just",
+    "speaker": "cha",
+    "text": "It's just water.",
+    "direction": "Too ordinary, intimate reassurance; no deliberate sinister inflection."
+  },
+  {
+    "id": "nf_hand_before",
+    "speaker": "pro",
+    "text": "That's what they said before.",
+    "direction": "Flash of memory. Quiet, wary, not a plot explanation."
+  },
+  {
+    "id": "nf_run_reason",
+    "speaker": "pro",
+    "text": "I need to know what they did.",
+    "direction": "Trying to make an impossible choice coherent; no triumph."
+  },
+  {
+    "id": "nf_run_shaun_yes",
+    "speaker": "ear",
+    "text": "Shaun got out. If this fails, we can still ask him.",
+    "direction": "A direct practical alternative with a touch of genuine hope."
+  },
+  {
+    "id": "nf_run_shaun_no",
+    "speaker": "pro",
+    "text": "Shaun didn't get out with us. I couldn't come back empty-handed.",
+    "direction": "Quiet regret, not stating his death; almost apologizing to himself."
+  },
+  {
+    "id": "nf_run_listen",
+    "speaker": "pro",
+    "text": "Listen.",
+    "direction": "Short hush, dread as the tape goes on."
+  },
+  {
+    "id": "nf_run_finn",
+    "speaker": "finn",
+    "text": "We'll find another way.",
+    "direction": "Soft, deliberately reassuring, but not enough; leave uncertainty."
+  },
+  {
+    "id": "na_l_pass_offer",
+    "speaker": "archivist",
+    "text": "Here. One blank pass. It's all I've got.",
+    "direction": "Hushed, apologetic, slightly rushed, pass handed over."
+  },
+  {
+    "id": "na_l_arch_aid",
+    "speaker": "ear",
+    "text": "Wait for the boots to fade. Then forward.",
+    "direction": "Short whispered tactical reminder, distinct words."
+  },
+  {
+    "id": "na_r_foot_aid",
+    "speaker": "ear",
+    "text": "One track here. Wait for the low knock, then forward.",
+    "direction": "Quiet practical reminder."
+  },
+  {
+    "id": "na_f_chart_use",
+    "speaker": "ear",
+    "text": "That chart. There's our bypass. Just the right valve.",
+    "direction": "A small bright recognition of earlier discovery, brisk."
+  },
+  {
+    "id": "na_r_whistle2",
+    "speaker": "ear",
+    "text": "They'd have listened once. Leave it for whoever lost it.",
+    "direction": "Quiet sadness, no promise of inventory."
+  },
+  {
+    "id": "nm_mid_arcade_left",
+    "speaker": "sla",
+    "text": "Finn sent you? I heard the station came down on Shaun. Were you there?",
+    "direction": "Slater starts curious, genuine suspicion under quiet concern. Say Finn and Shaun distinctly; question rather than presuming what happened to Shaun."
+  },
+  {
+    "id": "nl_tower_route",
+    "speaker": "ear",
+    "text": "The deck is yours. The relay knocks from the middle. Explore if you like. Interact beside the relay when you're ready to open a channel.",
+    "direction": "Quiet, warm, practical. Offer space to explore, no urgency, clearly distinguish the interactive relay when ready."
+  },
+  {
+    "id": "nl_evidence",
+    "speaker": "pro",
+    "text": "That isn't all we heard tonight. They can't erase that as well.",
+    "direction": "Weary but determined after discovering the blank tape. Thoughtful first sentence, the second quiet conviction, not triumphant."
+  },
+  {
+    "id": "nm_mid_seller_return",
+    "speaker": "sys",
+    "text": "You've found the change. Follow the clinking coins back to the seller's stall.",
+    "direction": "Neutral, clear short accessibility instruction, no acting flourish. The actual return beacon is coins, not a voice."
+  },
+  {
+    "id": "nb_use",
+    "speaker": "ear",
+    "text": "You're at it. Interact when you're ready.",
+    "direction": "A short optional radio prompt, relaxed, leave room to decide. Clear and quick, not commanding."
+  },
+  {
+    "id": "nb_dup_bypass",
+    "speaker": "pro",
+    "text": "The copied appeal has an old seal. It opens one catch.",
+    "direction": "A small recognition of the actual paper clue and physical release, matter-of-fact, quiet."
+  },
+  {
+    "id": "n3b_w_open",
+    "speaker": "ear",
+    "text": "The service grate's open. Follow that smaller pump if you want the short way to the intake.",
+    "direction": "Practical, understated relief. Not a command; a physical shortcut discovered by the player."
+  },
+  {
+    "id": "n3b_c_open",
+    "speaker": "ear",
+    "text": "A side passage. The lower threshold is dry. We can cut across to the screen from here.",
+    "direction": "Whisper, intimate, relieved, no hurry. The physical latch has just opened."
+  },
+  {
+    "id": "n3b_c_flooded",
+    "speaker": "ear",
+    "text": "The passage is under water. That's the branch we opened. The stone aisle is still clear.",
+    "direction": "Quiet realization, no reproach; actionable, not a lecture."
+  },
+  {
+    "id": "n3c_ward_unready",
+    "speaker": "pro",
+    "text": "Timing corrections. Not names. I need two verified contradictions before this will take them.",
+    "direction": "Quietly curious, close, a practical observation."
+  },
+  {
+    "id": "n3c_ward_relay",
+    "speaker": "pro",
+    "text": "The alarms and the footsteps. I can post corrected timings to the maintenance register without giving them a single name. Or leave the plate alone.",
+    "direction": "Measured and considered; the decision belongs to the player."
+  },
+  {
+    "id": "n3c_ward_post",
+    "speaker": "ear",
+    "text": "Correction accepted. A walkway's open above the second pressure gallery. Follow the chain on the right and Inspect if you want.",
+    "direction": "Relieved and practical, concrete consequence, clear location and optional Inspect action. Natural continuous phrases."
+  },
+  {
+    "id": "n3c_pressure_open",
+    "speaker": "pro",
+    "text": "A maintenance walkway. The water's below my feet. That far chain is the exit.",
+    "direction": "A breath of relief, not triumphant; isolated from the flood."
+  },
+  {
+    "id": "n3c_pressure_exit",
+    "speaker": "pro",
+    "text": "The gate joins the gallery again, well past the current. Someone else can follow.",
+    "direction": "Soft practical satisfaction, low enough for stealth."
+  },
+  {
+    "id": "n3c_tower_flag",
+    "speaker": "pro",
+    "text": "A wind flag. It'll snap on the side the next gust comes from. Brace away from it.",
+    "direction": "An understated tactile discovery turning into a useful observation; clear direction rule without a lecture."
+  },
+  {
+    "id": "n3u_c_sluice",
+    "speaker": "pro",
+    "text": "A hand pump. The little service channel is blocked. If I drain it, that grate should lift.",
+    "direction": "Quiet practical discovery, hand feeling rough metal, hope without enthusiasm."
+  },
+  {
+    "id": "n3u_c_pull",
+    "speaker": "pro",
+    "text": "Pull the two handles alternately until it opens. Interact to leave it.",
+    "direction": "Concise self-directed control instruction, intelligible and unhurried."
+  },
+  {
+    "id": "n3u_c_drain",
+    "speaker": "pro",
+    "text": "It's draining. There's a passage behind the grate. Listen to the water dying away.",
+    "direction": "Surprised then hushed, let the actual change in the room carry the moment."
+  },
+  {
+    "id": "n3u_k_dispatch",
+    "speaker": "pro",
+    "text": "That call from the listening post. These locks must recognise the reply too.",
+    "direction": "Recognising an earlier experience; whisper, not explanation or triumph."
+  },
+  {
+    "id": "n3u_v_ring",
+    "speaker": "pro",
+    "text": "A service stop ring. Set it here, and the first pin will be close when I fit it to the safe.",
+    "direction": "Hands-on discovery, quiet concentration, tactile rather than abstract."
+  },
+  {
+    "id": "n3u_v_ring_aid",
+    "speaker": "pro",
+    "text": "Turn towards the ticking. Press Fit stop when it's centred. Interact to leave.",
+    "direction": "Clear actionable instruction, measured and brief."
+  },
+  {
+    "id": "n3u_v_ring_fit",
+    "speaker": "pro",
+    "text": "Set. Keep it with me. It'll make the first pin easier to reach.",
+    "direction": "Understated satisfaction as the piece seats in the hand."
+  },
+  {
+    "id": "n3u_v_ring_use",
+    "speaker": "pro",
+    "text": "The stop ring fits. The first pin is close.",
+    "direction": "Almost a breath, immediate recognition of the mechanical payoff."
+  },
+  {
+    "id": "n3u_v_names_echo",
+    "speaker": "pro",
+    "text": "Like the names in the crypt. They have tried to rub them out everywhere.",
+    "direction": "Hushed grief; personally shaken but not performing the emotion."
+  },
+  {
+    "id": "n3a_f_relief",
+    "speaker": "ear",
+    "text": "That's the relief wheel. Hear the water drop? Less pressure on the lower grating now.",
+    "direction": "Close radio, warm practical satisfaction, slight pause for water. No dramatic narration."
+  },
+  {
+    "id": "n3a_f_marks",
+    "speaker": "ear",
+    "text": "Two close cuts, one apart. Old inspection call. Two knocks, then one after a gap.",
+    "direction": "Quiet recognition, practical discovery; demonstrate the timing without imitating the sound."
+  },
+  {
+    "id": "n3a_r_wire_known",
+    "speaker": "ear",
+    "text": "Same inspection call as the Floodline. They kept this line alive.",
+    "direction": "Immediate genuine recognition, a small lift of surprise, close earpiece."
+  },
+  {
+    "id": "n3a_r_wire_unknown",
+    "speaker": "ear",
+    "text": "An inspection handset. Two knocks, then one. The old maintenance line.",
+    "direction": "Curious, practical discovery, listen before explaining."
+  },
+  {
+    "id": "n3a_r_wire",
+    "speaker": "ear",
+    "text": "It's wired to the Lantern listening post. Find those knocks there and we can hear the guards without tuning.",
+    "direction": "Purposeful low voice, delighted at usefulness, not a tutorial."
+  },
+  {
+    "id": "n3a_l_intro",
+    "speaker": "ear",
+    "text": "Main receiver ahead. That inspection wire's in a side bay. Follow its knocks if you want.",
+    "direction": "Low, controlled, practical choice; real quiet contrast after radio signals."
+  },
+  {
+    "id": "n3a_l_main_gate",
+    "speaker": "ear",
+    "text": "Main receiver. Interact to tune it.",
+    "direction": "Short and direct, hushed."
+  },
+  {
+    "id": "n3a_l_wire_gate",
+    "speaker": "ear",
+    "text": "Wired receiver. Interact to use it.",
+    "direction": "Short, hushed, evidence of a real object ahead."
+  },
+  {
+    "id": "n3a_l_wire_use",
+    "speaker": "ear",
+    "text": "We're on the guard channel. Listen.",
+    "direction": "Whisper of relief; brief and crisp, leave silence for the actual call."
+  },
+  {
+    "id": "n3f_train_choice",
+    "speaker": "lar",
+    "text": "Want to try the bits you missed? Left to practise them again. Right to move on.",
+    "direction": "Warm, direct and unhurried, no judgment or nagging; clearly distinguish the two choices, a tiny pause between them."
+  },
+  {
+    "id": "n3f_train_ready",
+    "speaker": "pro",
+    "text": "I didn't freeze that time.",
+    "direction": "Small surprised relief, quietly proud after actually mastering every drill; not a boast or speech."
+  },
+  {
+    "id": "n3f_cap_guard",
+    "speaker": "ear",
+    "text": "He's testing your guard. Block the rush, strike when he rattles.",
+    "direction": "Concise practical radio warning, clear urgent consonants and distinct two actions; no drawn-out gaps."
+  },
+  {
+    "id": "n3f_cap_charge",
+    "speaker": "ear",
+    "text": "Electricity. He's rushing straight at you. Get out of his path, then strike.",
+    "direction": "Sudden recognition followed by controlled clear tactical instruction, urgent and connected, no filler or long pauses."
+  },
+  {
+    "id": "n3f_hand_action",
+    "speaker": "pro",
+    "text": "He could have let go, Finn. He didn't.",
+    "direction": "Quiet but firm, remembering the actual weight they shared; defending a choice rather than proving a person good. No grand declaration."
+  },
+  {
+    "id": "n3f_hand_reply",
+    "speaker": "cha",
+    "text": "Neither did you.",
+    "direction": "Brief close quiet response, a small almost grateful admission, entirely conversational. A genuine moment of warmth, no sinister emphasis."
+  },
+  {
+    "id": "n3f_run_radio",
+    "speaker": "finn",
+    "text": "Had to cut the transmitter. They were listening.",
+    "direction": "Breathless after getting the motor away, dry matter-of-fact reassurance; no theatrical suspicion or extra words, physical Finn beside player."
+  },
+  {
+    "id": "n3m_archive_shutter",
+    "speaker": "archivist",
+    "text": "Use the old works passage behind my shutter. It comes out by the memorial. There's a key in the loading bay.",
+    "direction": "Quiet sincere practical direction from someone risking a small breach of the rules. Crisp landmarks, no long pauses."
+  },
+  {
+    "id": "n3m_works_key",
+    "speaker": "passer",
+    "text": "Take the key. Lantern House, lower landing. While the bell rings, one knock and turn. Don't say where you got it.",
+    "direction": "Brief close furtive gift; practical instruction spoken clearly, a dry little warning at the end."
+  },
+  {
+    "id": "n3m_arcade_latch",
+    "speaker": "w2",
+    "text": "Lower landing check. One knock if you've got the key. Two for the chain release. Lift it before the bell dies. Do not lift it in the quiet.",
+    "direction": "Compressed radio drill, official and impatient; breaks between instructions."
+  },
+  {
+    "id": "n3m_church_passage",
+    "speaker": "ear",
+    "text": "The chain below marks a service landing. Stay quiet and we can bypass the first patrol.",
+    "direction": "Quiet practical radio guidance, clearly articulate 'stay quiet' and 'first patrol'. Direct, no uncertain wording or lengthy pauses."
+  },
+  {
+    "id": "n3m_church_latch_key",
+    "speaker": "ear",
+    "text": "Your key fits. Lift the latch after one knock while the bell's ringing. You can turn back any time.",
+    "direction": "Whisper; practical and unhurried."
+  },
+  {
+    "id": "n3m_church_latch_radio",
+    "speaker": "ear",
+    "text": "The radio check. After two knocks, lift the chain while the bell's ringing. Or go back to the main gate.",
+    "direction": "Finn recognizes the cue, whisper and clear."
+  },
+  {
+    "id": "n3m_church_latch_blind",
+    "speaker": "ear",
+    "text": "Listen. The bell covers the chain, and those two knocks tell us it's ready to lift. Wait for both knocks, then lift. Or we can go back to the main gate.",
+    "direction": "Close, gentle and cautious, not ominous."
+  },
+  {
+    "id": "n3m_church_latch_success",
+    "speaker": "ear",
+    "text": "We're through. That first patrol is behind us. Stay put until I tell you we're ready.",
+    "direction": "Breath relieved then returns to tactical whisper."
+  },
+  {
+    "id": "n3m_church_latch_exit",
+    "speaker": "ear",
+    "text": "No point risking it. The main gate's still open to us.",
+    "direction": "Matter-of-fact reassurance, no failure shaming."
+  },
+  {
+    "id": "n4m_tape_near",
+    "speaker": "ear",
+    "text": "There it is. Interact to pick it up.",
+    "direction": "Quiet discovery, a tiny lift of interest followed by a short practical invitation. Never impatient, brief natural delivery, about 2.5 seconds."
+  },
+  {
+    "id": "n4f_cap_mix",
+    "speaker": "ear",
+    "text": "He's changing tactics. Rushing air, guard. Electricity or chains, dodge away. At the rattle, close in and strike.",
+    "direction": "Finn close urgent earpiece, clear short tactical observations for a friend. Distinct guard, dodge away, close in and strike; no filler, natural and controlled in about seven seconds."
+  },
+  {
+    "id": "n5o_bearing_ahead",
+    "speaker": "ear",
+    "text": "Knocks ahead.",
+    "direction": "Brief practical radio cue to a friend, natural voice, clearly speak direction, about a second, no other words."
+  },
+  {
+    "id": "n5o_bearing_behind",
+    "speaker": "ear",
+    "text": "Behind you.",
+    "direction": "Finn's brief optional radio direction, clear behind, naturally calm, no other words."
+  },
+  {
+    "id": "n5o_bearing_left",
+    "speaker": "ear",
+    "text": "Knocks to your left.",
+    "direction": "Brief practical radio cue to a friend, natural voice, clearly speak direction, about a second, no other words."
+  },
+  {
+    "id": "n5o_bearing_right",
+    "speaker": "ear",
+    "text": "To your right.",
+    "direction": "Finn's brief optional radio direction, clear 'right', one natural sentence, no other words."
+  },
+  {
+    "id": "n5o_cal_sweep",
+    "speaker": "sys",
+    "text": "Listen while you turn a little. The sound stays put.",
+    "direction": "Calm accessibility guide, one short natural explanation, clear words, no excess pause."
+  },
+  {
+    "id": "n5o_cal_intro",
+    "speaker": "sys",
+    "text": "Four sounds. One left, two right, three ahead, four behind. R repeats, T turns, Y turns while you listen. Escape exits.",
+    "direction": "Warm precise accessibility guide, brisk exact number and direction pairs, pronounce R, T, Y as letters. Brief natural instructions, no long pauses."
+  },
+  {
+    "id": "n5m_lantern_help",
+    "speaker": "ear",
+    "text": "Move while bells ring. The latch means stop. During silence, throw left or right to distract the guard.",
+    "direction": "Practical urgent radio reminder. Clear stop condition and both directions. No filler or long pauses."
+  }
+]

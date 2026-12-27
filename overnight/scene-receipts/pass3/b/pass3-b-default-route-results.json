@@ -1,0 +1,250 @@
+[
+  {
+    "chooseReg": "L",
+    "chooseWater": "L",
+    "explore": false,
+    "out": [
+      {
+        "id": "epb-register",
+        "seconds": 176.2,
+        "opened": false,
+        "closedChecked": true,
+        "openChecked": false,
+        "traversed": false,
+        "errors": 0,
+        "visited": [
+          "Retained registry",
+          "Custodial ledger",
+          "Pending dispatch",
+          "Audit latch",
+          "Lower stair"
+        ]
+      },
+      {
+        "id": "epb-works",
+        "seconds": 156.6,
+        "opened": false,
+        "closedChecked": true,
+        "openChecked": false,
+        "traversed": false,
+        "errors": 0,
+        "visited": [
+          "Intake pump",
+          "Distribution bridge",
+          "Drain catwalk",
+          "Lower walkway"
+        ]
+      },
+      {
+        "id": "epb-chapel",
+        "seconds": 139,
+        "opened": false,
+        "closedChecked": true,
+        "openChecked": false,
+        "traversed": false,
+        "errors": 0,
+        "visited": [
+          "First opening",
+          "Ringing steps",
+          "Carved screen opening"
+        ]
+      }
+    ],
+    "discoveries": []
+  },
+  {
+    "chooseReg": "R",
+    "chooseWater": "L",
+    "explore": false,
+    "out": [
+      {
+        "id": "epb-register",
+        "seconds": 169.8,
+        "opened": true,
+        "closedChecked": true,
+        "openChecked": true,
+        "traversed": true,
+        "errors": 0,
+        "visited": [
+          "Retained registry",
+          "Custodial ledger",
+          "Pending dispatch",
+          "Lower stair"
+        ]
+      },
+      {
+        "id": "epb-works",
+        "seconds": 156.2,
+        "opened": false,
+        "closedChecked": true,
+        "openChecked": false,
+        "traversed": false,
+        "errors": 0,
+        "visited": [
+          "Intake pump",
+          "Distribution bridge",
+          "Drain catwalk",
+          "Lower walkway"
+        ]
+      },
+      {
+        "id": "epb-chapel",
+        "seconds": 139,
+        "opened": false,
+        "closedChecked": true,
+        "openChecked": false,
+        "traversed": false,
+        "errors": 0,
+        "visited": [
+          "First opening",
+          "Ringing steps",
+          "Carved screen opening"
+        ]
+      }
+    ],
+    "discoveries": []
+  },
+  {
+    "chooseReg": "L",
+    "chooseWater": "L",
+    "explore": true,
+    "out": [
+      {
+        "id": "epb-register",
+        "seconds": 195.1,
+        "opened": false,
+        "closedChecked": true,
+        "openChecked": false,
+        "traversed": false,
+        "errors": 0,
+        "visited": [
+          "Retained registry",
+          "Custodial ledger",
+          "Pending dispatch",
+          "Audit latch",
+          "Lower stair"
+        ],
+        "discovered": "register-copy"
+      },
+      {
+        "id": "epb-works",
+        "seconds": 179.3,
+        "opened": true,
+        "closedChecked": true,
+        "openChecked": true,
+        "traversed": false,
+        "errors": 0,
+        "visited": [
+          "Intake pump",
+          "Distribution bridge",
+          "Drain catwalk",
+          "Lower walkway"
+        ],
+        "discovered": "works-bypass"
+      },
+      {
+        "id": "epb-chapel",
+        "seconds": 180.9,
+        "opened": true,
+        "closedChecked": true,
+        "openChecked": true,
+        "traversed": true,
+        "errors": 0,
+        "visited": [
+          "First opening",
+          "Ringing steps",
+          "Carved screen opening"
+        ],
+        "discovered": "chapel-practice"
+      }
+    ],
+    "discoveries": [
+      {
+        "id": "register-copy",
+        "title": "An unopened appeal",
+        "line": "nb_rx1"
+      },
+      {
+        "id": "works-bypass",
+        "title": "The maintenance bypass",
+        "line": "nb_wx1"
+      },
+      {
+        "id": "chapel-practice",
+        "title": "A door from the outside",
+        "line": "nb_cx1"
+      }
+    ]
+  },
+  {
+    "chooseReg": "R",
+    "chooseWater": "R",
+    "explore": true,
+    "out": [
+      {
+        "id": "epb-register",
+        "seconds": 188.8,
+        "opened": true,
+        "closedChecked": true,
+        "openChecked": true,
+        "traversed": true,
+        "errors": 0,
+        "visited": [
+          "Retained registry",
+          "Custodial ledger",
+          "Pending dispatch",
+          "Lower stair"
+        ],
+        "discovered": "register-copy"
+      },
+      {
+        "id": "epb-works",
+        "seconds": 182.5,
+        "opened": true,
+        "closedChecked": true,
+        "openChecked": true,
+        "traversed": false,
+        "errors": 0,
+        "visited": [
+          "Intake pump",
+          "Distribution bridge",
+          "Drain catwalk",
+          "Lower walkway"
+        ],
+        "discovered": "works-bypass"
+      },
+      {
+        "id": "epb-chapel",
+        "seconds": 185.8,
+        "opened": false,
+        "closedChecked": true,
+        "openChecked": false,
+        "traversed": false,
+        "errors": 0,
+        "visited": [
+          "First opening",
+          "Ringing steps",
+          "Carved screen opening"
+        ],
+        "discovered": "chapel-practice"
+      }
+    ],
+    "discoveries": [
+      {
+        "id": "register-copy",
+        "title": "An unopened appeal",
+        "line": "nb_rx1"
+      },
+      {
+        "id": "works-bypass",
+        "title": "The maintenance bypass",
+        "line": "nb_wx1"
+      },
+      {
+        "id": "chapel-practice",
+        "title": "A door from the outside",
+        "line": "nb_cx1"
+      }
+    ]
+  }
+]

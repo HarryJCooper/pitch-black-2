@@ -1,0 +1,381 @@
+{
+  "r": {
+    "caseNotes": [
+      {
+        "id": "ml2",
+        "scene": 2
+      }
+    ],
+    "cueAudit": {
+      "flood": {
+        "samples": 0,
+        "missing": []
+      },
+      "lantern": {
+        "pealEnds": 0,
+        "latchMissing": [],
+        "lags": []
+      },
+      "ward": {
+        "recordEvents": 0,
+        "duplicates": []
+      },
+      "tower": {
+        "warnings": 0,
+        "gustStarts": 0,
+        "lags": [],
+        "missing": []
+      },
+      "onsets": {
+        "count": 0,
+        "semanticOverlap": []
+      }
+    },
+    "railRolling": {
+      "samples": 0,
+      "misses": [],
+      "byLane": [
+        0,
+        0,
+        0
+      ]
+    },
+    "tapeInteractions": [],
+    "semanticOverlap": {
+      "protected": 1182,
+      "conflicts": []
+    },
+    "lateRouteQA": [],
+    "lateFlags": {},
+    "earlyEvidence": null,
+    "earlyFlags": {},
+    "bRoutes": [],
+    "history": [
+      {
+        "scene": 2,
+        "chapter": "District Five",
+        "t": 0.010666666666666666,
+        "falls": 0
+      },
+      {
+        "scene": 3,
+        "chapter": "Slater's arcade",
+        "t": 71.184,
+        "falls": 0
+      }
+    ],
+    "seenModes": [
+      [
+        2,
+        "none",
+        0
+      ],
+      [
+        2,
+        "skip",
+        1.2
+      ],
+      [
+        2,
+        "walk",
+        1.7
+      ],
+      [
+        2,
+        "none",
+        12.1
+      ],
+      [
+        2,
+        "skip",
+        12.2
+      ],
+      [
+        2,
+        "none",
+        13.1
+      ],
+      [
+        2,
+        "choice",
+        22.1
+      ],
+      [
+        2,
+        "none",
+        27.2
+      ],
+      [
+        2,
+        "skip",
+        27.7
+      ],
+      [
+        2,
+        "walk",
+        27.9
+      ],
+      [
+        2,
+        "none",
+        34.4
+      ],
+      [
+        2,
+        "skip",
+        34.5
+      ],
+      [
+        2,
+        "walk",
+        34.8
+      ],
+      [
+        2,
+        "skip",
+        48.7
+      ],
+      [
+        2,
+        "walk",
+        49
+      ],
+      [
+        2,
+        "none",
+        55.5
+      ],
+      [
+        2,
+        "choice",
+        63.8
+      ],
+      [
+        2,
+        "none",
+        68.8
+      ],
+      [
+        2,
+        "skip",
+        69.3
+      ],
+      [
+        2,
+        "none",
+        69.6
+      ],
+      [
+        3,
+        "none",
+        71.2
+      ]
+    ],
+    "inputs": {
+      "2:skip": 9,
+      "2:I": 2,
+      "2:L": 2
+    },
+    "worldHistory": [
+      {
+        "scene": 2,
+        "t": 0.20266666666666666,
+        "phase": "arrival",
+        "route": null,
+        "aid": false,
+        "archive": false,
+        "courier": "idle",
+        "waits": 0
+      },
+      {
+        "scene": 2,
+        "t": 1.7333333333333334,
+        "phase": "explore",
+        "route": null,
+        "aid": false,
+        "archive": false,
+        "courier": "idle",
+        "waits": 0
+      },
+      {
+        "scene": 2,
+        "t": 27.92,
+        "phase": "fountain",
+        "route": "fountain",
+        "aid": false,
+        "archive": false,
+        "courier": "idle",
+        "waits": 0
+      },
+      {
+        "scene": 2,
+        "t": 48.976,
+        "phase": "return-arcade",
+        "route": "fountain",
+        "aid": false,
+        "archive": false,
+        "courier": "idle",
+        "waits": 0
+      },
+      {
+        "scene": 2,
+        "t": 69.6,
+        "phase": "complete",
+        "route": "fountain",
+        "aid": false,
+        "archive": false,
+        "courier": "idle",
+        "waits": 0
+      }
+    ],
+    "voiceEvents": [
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 1.1573333333333333,
+        "asset": "v_nm_market_arrival",
+        "duration": 5.171708333333333
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 1.392,
+        "asset": "v_lw_intro",
+        "duration": 10.177958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 2.2133333333333334,
+        "asset": "v_nm_market_passer",
+        "duration": 3.476875
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 2.776,
+        "asset": "v_lw_sellerCall",
+        "duration": 6.337958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 9.541333333333334,
+        "asset": "v_nm_market_notice",
+        "duration": 8.887166666666667
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 12.213333333333333,
+        "asset": "v_nm_market_door",
+        "duration": 7.04
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 12.477333333333334,
+        "asset": "v_mb2s",
+        "duration": 4.657958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 12.805333333333333,
+        "asset": "v_mb3s",
+        "duration": 4.489958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "none",
+        "t": 13.136,
+        "asset": "v_lw_courierChoice",
+        "duration": 8.881958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 27.658666666666665,
+        "asset": "v_mb4",
+        "duration": 8.161958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 34.522666666666666,
+        "asset": "v_pz",
+        "duration": 3.4579583333333335
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 34.986666666666665,
+        "asset": "v_ml1",
+        "duration": 2.161958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 37.25866666666667,
+        "asset": "v_ml2",
+        "duration": 4.321958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 41.74933333333333,
+        "asset": "v_ml3",
+        "duration": 3.3619583333333334
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 45.248,
+        "asset": "v_ml4",
+        "duration": 3.3619583333333334
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 48.70933333333333,
+        "asset": "v_mb5",
+        "duration": 3.6979583333333332
+      },
+      {
+        "scene": 2,
+        "mode": "walk",
+        "t": 49.370666666666665,
+        "asset": "v_m1",
+        "duration": 8.017958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "none",
+        "t": 55.64266666666666,
+        "asset": "v_mb6",
+        "duration": 8.017958333333333
+      },
+      {
+        "scene": 2,
+        "mode": "skip",
+        "t": 69.33866666666667,
+        "asset": "v_nm_market_password",
+        "duration": 5.679541666666666
+      }
+    ],
+    "criticalSamples": 0,
+    "overlapSamples": 0,
+    "overlapHits": [],
+    "finished": false,
+    "stopReached": true,
+    "falls": 0,
+    "tapes": [],
+    "route": "fountain",
+    "aid": false,
+    "stories": [],
+    "discoveries": [],
+    "elapsed": 71.21439999997615
+  },
+  "errs": [],
+  "warns": []
+}

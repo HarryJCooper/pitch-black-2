@@ -1,0 +1,607 @@
+{
+  "kind": "chromium",
+  "rate": 1,
+  "result": {
+    "loads": [
+      {
+        "scene": 0,
+        "name": "In the dark",
+        "ms": 23.299999952316284,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 14212832,
+          "decodedBytes": 31826168,
+          "peakRawBytes": 5029319,
+          "peakPackBytes": 17695773,
+          "peakDecodedBytes": 31826168,
+          "packCount": 5,
+          "decodedClips": 27,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      },
+      {
+        "scene": 1,
+        "name": "The ride",
+        "ms": 37.200000047683716,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 16382879,
+          "decodedBytes": 51000136,
+          "peakRawBytes": 7045086,
+          "peakPackBytes": 18974588,
+          "peakDecodedBytes": 51000136,
+          "packCount": 5,
+          "decodedClips": 67,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      },
+      {
+        "scene": 2,
+        "name": "District Five",
+        "ms": 163.79999995231628,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 23212791,
+          "decodedBytes": 144617828,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 27505054,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 163,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      },
+      {
+        "scene": 3,
+        "name": "Slater's arcade",
+        "ms": 90.20000004768372,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 22735155,
+          "decodedBytes": 75741200,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 29353859,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 104,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      },
+      {
+        "scene": 4,
+        "name": "The Lantern House",
+        "ms": 88.60000002384186,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 18789121,
+          "decodedBytes": 77090152,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 29353859,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 110,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      },
+      {
+        "scene": 5,
+        "name": "The crypt",
+        "ms": 129.80000007152557,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 19758913,
+          "decodedBytes": 109685976,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 29353859,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 145,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      },
+      {
+        "scene": 6,
+        "name": "The tune lock",
+        "ms": 23.899999976158142,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 14544852,
+          "decodedBytes": 22892372,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 29353859,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 42,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      },
+      {
+        "scene": 7,
+        "name": "The vault",
+        "ms": 104.89999997615814,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 32674137,
+          "decodedBytes": 52588072,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 33700726,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 94,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      },
+      {
+        "scene": 8,
+        "name": "Lara's lesson",
+        "ms": 90.70000004768372,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 31010471,
+          "decodedBytes": 59445476,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 35618482,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 90,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      },
+      {
+        "scene": 9,
+        "name": "The captain",
+        "ms": 29.899999976158142,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 11053081,
+          "decodedBytes": 65912924,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 35618482,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 97,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      },
+      {
+        "scene": 10,
+        "name": "Little brother",
+        "ms": 186,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 31398866,
+          "decodedBytes": 142183132,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 37474450,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 188,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      },
+      {
+        "scene": 11,
+        "name": "The Floodline",
+        "ms": 146.19999992847443,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 21144814,
+          "decodedBytes": 99767456,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 45439341,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 118,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      },
+      {
+        "scene": 12,
+        "name": "The last train",
+        "ms": 114.40000009536743,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 27929499,
+          "decodedBytes": 98699396,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 45439341,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 122,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      },
+      {
+        "scene": 13,
+        "name": "The listening post",
+        "ms": 88.59999990463257,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 19507492,
+          "decodedBytes": 87755344,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 45439341,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 122,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      },
+      {
+        "scene": 14,
+        "name": "Register of the Lost",
+        "ms": 95.5,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 31787932,
+          "decodedBytes": 49978740,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 45439341,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 79,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      },
+      {
+        "scene": 15,
+        "name": "The Drowned Works",
+        "ms": 91.70000004768372,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 23711656,
+          "decodedBytes": 80675796,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 46636299,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 99,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      },
+      {
+        "scene": 16,
+        "name": "The Listening Chapel",
+        "ms": 66.20000004768372,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 21801294,
+          "decodedBytes": 65146196,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 46636299,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 84,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      },
+      {
+        "scene": 17,
+        "name": "Pressure Tunnels",
+        "ms": 128.59999990463257,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 24153564,
+          "decodedBytes": 101349164,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 46636299,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 128,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      },
+      {
+        "scene": 18,
+        "name": "Broken Signal Tower",
+        "ms": 115,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 22817947,
+          "decodedBytes": 105463940,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 46636299,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 134,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      },
+      {
+        "scene": 19,
+        "name": "The Examination Ward",
+        "ms": 146.90000009536743,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 24153564,
+          "decodedBytes": 127621388,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 46636299,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 152,
+          "activeSources": 0,
+          "peakSources": 0,
+          "hrtf": "native"
+        }
+      }
+    ],
+    "profiles": [
+      {
+        "profile": "native",
+        "frames": 361,
+        "wall": 6.0053999999761585,
+        "clock": 6.005333333333333,
+        "clockRatio": 0.9999888988838669,
+        "frameMedianMs": 16.69999999999709,
+        "frameP95Ms": 16.700000000000728,
+        "frameMaxMs": 16.80000000000291,
+        "framesOver50ms": 0,
+        "stall": 0,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 26055700,
+          "decodedBytes": 50442868,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 46636299,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 32,
+          "activeSources": 18,
+          "peakSources": 18,
+          "hrtf": "native"
+        },
+        "hrtfMetricsBefore": {
+          "updates": 0,
+          "deferred": 0,
+          "created": 0
+        },
+        "hrtfMetricsAfter": {
+          "updates": 0,
+          "deferred": 0,
+          "created": 0
+        }
+      },
+      {
+        "profile": "D1",
+        "frames": 362,
+        "wall": 6.009599999904633,
+        "clock": 6.007999999999999,
+        "clockRatio": 0.9997337593342887,
+        "frameMedianMs": 16.69999999999709,
+        "frameP95Ms": 16.700000000004366,
+        "frameMaxMs": 16.80000000000291,
+        "framesOver50ms": 0,
+        "stall": 0,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 26055700,
+          "decodedBytes": 50442868,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 46636299,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 32,
+          "activeSources": 18,
+          "peakSources": 18,
+          "hrtf": "D1"
+        },
+        "hrtfMetricsBefore": {
+          "updates": 20,
+          "deferred": 0,
+          "created": 20
+        },
+        "hrtfMetricsAfter": {
+          "updates": 1770,
+          "deferred": 1,
+          "created": 20
+        }
+      },
+      {
+        "profile": "D2",
+        "frames": 362,
+        "wall": 6.012300000071526,
+        "clock": 6.0106666666666655,
+        "clockRatio": 0.9997283346797664,
+        "frameMedianMs": 16.69999999999709,
+        "frameP95Ms": 16.799999999995634,
+        "frameMaxMs": 16.80000000000291,
+        "framesOver50ms": 0,
+        "stall": 0,
+        "memory": {
+          "rawBytes": 0,
+          "packBytes": 26055700,
+          "decodedBytes": 50442868,
+          "peakRawBytes": 20439411,
+          "peakPackBytes": 46636299,
+          "peakDecodedBytes": 144617828,
+          "packCount": 5,
+          "decodedClips": 32,
+          "activeSources": 18,
+          "peakSources": 18,
+          "hrtf": "D2"
+        },
+        "hrtfMetricsBefore": {
+          "updates": 1790,
+          "deferred": 1,
+          "created": 40
+        },
+        "hrtfMetricsAfter": {
+          "updates": 3537,
+          "deferred": 1,
+          "created": 40
+        }
+      }
+    ],
+    "directions": [
+      {
+        "profile": "native",
+        "sides": [
+          {
+            "x": -3,
+            "L": 4.859155676800424,
+            "R": 1.189671670983204
+          },
+          {
+            "x": 3,
+            "L": 1.297643424404628,
+            "R": 4.709337966944436
+          }
+        ],
+        "correct": true
+      },
+      {
+        "profile": "D1",
+        "sides": [
+          {
+            "x": -3,
+            "L": 4.19252065537429,
+            "R": 0.7093100499850735
+          },
+          {
+            "x": 3,
+            "L": 0.6189707933785346,
+            "R": 4.032471266932349
+          }
+        ],
+        "correct": true
+      },
+      {
+        "profile": "D2",
+        "sides": [
+          {
+            "x": -3,
+            "L": 2.334270134387758,
+            "R": 0.4894860913428354
+          },
+          {
+            "x": 3,
+            "L": 0.4326988887923099,
+            "R": 1.9038307021959284
+          }
+        ],
+        "correct": true
+      }
+    ],
+    "roomMix": {
+      "poiWetAtZeroAmbience": {
+        "direct": 0.03646412555700846,
+        "tail": 0.00003311942451330883,
+        "L": 0.017685189293721412,
+        "R": 0.018830955797419786,
+        "n": 49
+      },
+      "poiDryAtZeroAmbience": {
+        "direct": 0.055697887568142236,
+        "tail": 0,
+        "L": 0.022608458016816626,
+        "R": 0.03308942955132562,
+        "n": 49
+      },
+      "worldWetAtZeroAmbience": {
+        "direct": 0,
+        "tail": 0,
+        "L": 0,
+        "R": 0,
+        "n": 50
+      },
+      "worldWetAtFullAmbience": {
+        "direct": 0.02386006559690881,
+        "tail": 0.000013882440265435239,
+        "L": 0.009396868965645467,
+        "R": 0.014490094051833834,
+        "n": 49
+      }
+    },
+    "distanceMix": {
+      "near": {
+        "direct": 0.062074741829686315,
+        "tail": 0.000009021443555308225,
+        "L": 0.03056853366491076,
+        "R": 0.03151836374816065,
+        "n": 49
+      },
+      "far": {
+        "direct": 0.00857261882901102,
+        "tail": 0.00000444801841937744,
+        "L": 0.0041573212443487976,
+        "R": 0.004423016363204434,
+        "n": 50
+      },
+      "left": {
+        "direct": 0.040290289079627756,
+        "tail": 0,
+        "L": 0.027352795642026834,
+        "R": 0.012937493437600915,
+        "n": 49
+      },
+      "right": {
+        "direct": 0.040351022678025615,
+        "tail": 0,
+        "L": 0.012857107420648417,
+        "R": 0.02749391525737721,
+        "n": 49
+      }
+    },
+    "viewport": [
+      375,
+      667
+    ],
+    "sampleRate": 48000,
+    "final": {
+      "rawBytes": 0,
+      "packBytes": 26055700,
+      "decodedBytes": 50442868,
+      "peakRawBytes": 20439411,
+      "peakPackBytes": 46636299,
+      "peakDecodedBytes": 144617828,
+      "packCount": 5,
+      "decodedClips": 32,
+      "activeSources": 0,
+      "peakSources": 18,
+      "hrtf": "D2"
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)"
+  ]
+}

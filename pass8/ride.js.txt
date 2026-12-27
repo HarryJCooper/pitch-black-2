@@ -1,0 +1,142 @@
+/* The bike is a machine with a speed, not a loop. Three recordings of one engine are mixed by
+   revs, revs follow the gearbox, and tyres, air and the roadside all follow the same speed. The
+   engine lives below 400 Hz and the Megapedes above 1 kHz, so neither can hide the other. */
+function motorbike(){
+  const at={fix:true,mode:'poi',priority:'critical',ref:3,wet:.03,loop:true,g:0};
+  const layers=[['quad_idle',1650],['quad',3500],['quad_hard',5600]].map(([n,base])=>({base,s:play(n,{...at,x:0,y:-.75,z:-.45})}));
+  const tyres=[-1,1].map((side,i)=>({side,s:play('quad_tyre'+i,{...at,x:side*.95,y:-1.0,z:.12})}));
+  const air=[-1,1].map((side,i)=>({side,s:play('wind',{...at,x:side*1.0,z:-.22,wet:0,rate:1.12+i*.17})}));
+  const B={v:0,target:0,rpm:1500,lean:0,threat:false,level:1,road:0};
+  let gear=0,shift=0,nextPost=9,nextBump=now()+3.4,flare=0,post=0,postSide=1,left=false;
+  const tops=[.30,.58,1.25];
+  B.go=v=>{B.target=v;};
+  B.jolt=()=>{flare=-.5;B.v*=.62;};
+  B.rideOff=()=>{left=true;gear=0;const t0=now();tick((dt,t)=>{const d=1+Math.pow(t-t0,1.7)*7;for(const q of [...layers,...tyres]){q.s.fix=false;q.s.z=-d*.92-.3;q.s.x=(q.side||0)*.5+d*.42;q.s.y=-.7;}});};
+  tick((dt,t)=>{
+    B.v+=(B.target-B.v)*Math.min(1,dt*(B.target>B.v?.95:1.9));
+    if(shift<=0&&gear<2&&B.v>tops[gear]&&B.target>B.v+.01){gear++;shift=.20;}
+    if(shift<=0&&gear>0&&B.v<tops[gear-1]*.72){gear--;shift=.14;}
+    shift-=dt;flare*=Math.pow(.02,dt);
+    const lo=gear?tops[gear-1]*.72:0,k=clamp((B.v-lo)/(tops[gear]-lo),0,1.1),pull=clamp((B.target-B.v)*3,-.5,1);
+    const want=B.v<.03?1500:(gear?2500:1900)+k*2700+pull*520+Math.sin(t*2.3)*70+Math.sin(t*7.1)*45+flare*1400-(shift>0?900:0)+Math.abs(B.lean)*260;
+    B.rpm+=(want-B.rpm)*Math.min(1,dt*9);
+    const voice=1-.42*PB.focus,clear=B.threat?.62:1,x=Math.log2(B.rpm/1650)/Math.log2(5600/1650)*2;
+    layers.forEach((q,i)=>{const w=Math.cos(clamp(Math.abs(x-i),0,1)*Math.PI/2);q.s.g=w*B.level*voice*clear*(.62+.34*Math.min(1,B.v)+.12*pull)*(shift>0?.45:1);q.s.speed(clamp(B.rpm/q.base,.55,1.7),.03);if(!left)q.s.x=B.lean*.35;});
+    for(const q of tyres){q.s.g=Math.pow(Math.min(1.1,B.v),.8)*.40*voice*clear*(1+.55*B.lean*q.side);q.s.speed(clamp(.45+B.v*.75,.4,1.5),.05);}
+    for(const q of air){q.s.g=left?0:Math.pow(Math.min(1.15,B.v),1.7)*.075*voice*clear*(1+.45*B.lean*q.side);}
+    if(left)return;
+    B.road+=B.v*17*dt;
+    if(B.road>nextPost){nextPost=B.road+rnd(7,17);
+      if(!B.threat&&B.v>.35&&PB.focus<.3){postSide=Math.random()<.72?-postSide:postSide;const v=B.v*17,s=fx('ride_post'+(post++%4),{x:postSide*rnd(1.7,2.9),z:-v*.23,g:.72,ref:3,wet:.02});
+        const off=tick(d=>{s.z+=v*d;if(s.dead)off();});}
+    }
+    if(t>nextBump){nextBump=t+rnd(2.2,5.6)/Math.max(.35,B.v);if(B.v>.3&&!B.threat){flare=.75;fx('quad_bump'+Math.floor(rnd(0,3)),{fix:true,mode:'poi',x:rnd(-.25,.25),y:-.9,z:-.35,g:.44*voice,wet:.03});}}
+  });
+  return B;
+}
+SC.push({ name: 'The ride', need: () => [...V(/^r/, 'no_wake','no_docs','no_question','no_dodge','no_good','no_miss','no_saved_cb','no_saved_pro','no_left_cb','no_left_pro','no_sound','no_quiet','no_now','no_queen','no_city','no_radio','no_parting','no_finn_reply'), 'quad_idle','quad','quad_hard','quad_tyre0','quad_tyre1','quad_bump0','quad_bump1','quad_bump2','quad_slide0','quad_slide1','quad_start','ride_post0','ride_post1','ride_post2','ride_post3','mega_call0','mega_call1','mega_call2','mega_miss0','mega_miss1','mega_hit0','mega_hit1','wind', 'mega', 'queen', 'crash', 'lean0', 'mride', 'point', 'siren', 'heart', 'cloth', 'zin', 'breath','ns_wind_shear'], async go() {
+  PB.setRoom(.5,.09,5100,.025);put(0,0);
+  const finn={fix:true,x:.1,z:-.95,g:1.35};
+  // Someone climbs on, the starter turns, the engine catches: the listener knows what
+  // they are sitting on before anything has to be understood from it.
+  me_('cloth',.34);await wait(.22);
+  fx('quad_start',{fix:true,mode:'poi',x:0,y:-.75,z:-.45,g:.95,ref:3,wet:.04});await wait(.92);
+  const bike=motorbike();await wait(.30);bike.go(.42);
+  await say('no_wake',finn,{gap:.03});bike.go(.72);await wait(.55);
+  // One call on each side, on their own, before the rule is spoken.
+  bike.threat=true;
+  for(const [side,i] of [[-1,0],[1,1]]){fx('mega_call'+i,{fix:true,x:side*7,z:-5,g:2.3,ref:6,mode:'poi',wet:.10});await wait(.62);}
+  await say('no_dodge',finn,{gap:.025});bike.threat=false;
+  let lean=0,leanT=-9,sway=0,hits=0,helpQueued=false,calls=0;
+  S.aid='no_dodge';mode('ride');
+  // Repeat is an explicit request for help, not permission to mask a live
+  // directional threat. Deliver it in the next safe breath.
+  S.replayAction=()=>{helpQueued=true;};
+  const music=play('mride',{mode:'music',loop:true,g:.16,sync:true});
+  tick((dt,t)=>{const p=take('LR');if(p){const to=p.k==='L'?-1:1;if(to!==lean||t-leanT>.5){fx('quad_slide'+(to<0?0:1),{fix:true,mode:'poi',x:to*.38,y:-.95,z:.1,g:.30,wet:.03});fx('lean0',{fix:true,mode:'poi',x:to*.3,z:-.5,g:.16});}lean=to;leanT=t;}
+    const go=S.mode==='ride'&&leanT>=0?lean:0;sway+=(go-sway)*Math.min(1,dt*6);bike.lean=sway;
+  });
+  /* One attack. It breaks out 48 degrees to one side with a call, so the side is certain from the
+     first instant, then it runs in until it is level with your ear. Loudness, legs and pitch all
+     say how close. The answer is judged only when it arrives. */
+  async function mega(side,T,big){
+    const t0=now(),base=big?.80:rnd(.95,1.08);lean=0;leanT=-9;bike.threat=true;
+    const from={x:side*10.6,z:-9.5},m=play('mega',{fix:true,loop:true,...from,g:3.6,ref:4,mode:'poi',rate:base*1.07,wet:.08});
+    const call=fx('mega_call'+(calls++%3),{fix:true,...from,g:big?3.0:2.5,ref:6,mode:'poi',rate:big?.78:rnd(.94,1.08),wet:.10});
+    let k=0;const off=tick((dt,t)=>{k=(t-t0)/T;const c=Math.min(1,k),d=1.45+12.75*Math.pow(1-c,1.2),a=(48+38*c*c)*Math.PI/180;
+      m.x=side*d*Math.sin(a)-sway*1.3;m.z=-d*Math.cos(a);m.g=3.6-1.5*c;if(!call.dead){call.x=m.x;call.z=m.z;}});
+    await until(()=>k>=1);off();
+    const ok=leanT>t0&&lean===-side;
+    if(ok){
+      const s=fx('mega_miss'+(calls%2),{fix:true,x:side*1.15,z:-.35,g:1.35,ref:3,mode:'poi',wet:.06});me_('point',.10);
+      m.speed(base*.86,.05);const away=tick(dt=>{m.z+=11*dt;m.x+=side*2.2*dt;s.z+=5.5*dt;if(m.dead&&s.dead)away();});
+    }else{
+      fx('mega_hit'+(calls%2),{fix:true,x:side*.7,z:-.25,g:1.35,ref:3,mode:'poi',wet:.06});me_('breath',.5);hits++;bike.jolt();
+      m.x=side*.9;m.speed(base*.92,.05);const away=tick(dt=>{m.z+=6*dt;if(m.dead)away();});
+    }
+    // The old threat is behind and gone before the next one calls.
+    m.stop(ok?.34:.42);bike.threat=false;await wait(ok?.42:.55);return ok;
+  }
+  let good=0;let lastWarning='';
+  async function wave(spec,big=false){
+    for(let i=0;i<spec.length;i++){
+      const [side,T,space]=spec[i];const ok=await mega(side,T*pace(),big);
+      if(helpQueued){
+        helpQueued=false;mode('none');music.fade(.045,.22);
+        await say('no_dodge',finn,{skip:false,gap:.06});music.fade(big?.46:.32,.25);mode('ride');
+      }
+      if(ok){good++;await wait(space);}
+      else {
+        // Space feedback only once the cue has passed; do not begin the
+        // next approach while the line is audible.
+        await wait(.12);
+        if(hits>=4){
+          hits=0;S.falls++;mode('none');music.fade(.08,.3);
+          await say('rx',finn,{skip:false,gap:.1});
+          music.fade(big?.46:.32,.3);mode('ride');i=Math.max(-1,i-2);
+        }else if(!big){
+          const choices=['rb1','rb2','rb3'].filter(k=>k!==lastWarning);lastWarning=pick(choices);
+          mode('none');await say(lastWarning,finn,{skip:false,gap:.05});mode('ride');
+        }
+        await wait(Math.max(.12,space*.55));
+      }
+    }
+  }
+  // First pair: a readable answer on both sides, followed by a brief calm
+  // that gives weight to the rescued/left Shaun history.
+  bike.go(.80);await wait(.35);
+  await wave([[-1,3.4,.45],[1,3.0,.12]]);
+  mode('none');music.fade(.03,.28);bike.go(.55);
+  await say(good===2?'no_good':'no_miss',finn,{gap:.055});
+  await say('no_docs',finn,{gap:.06});await say('no_question',null,{gap:.08});
+  await say(S.saved?'no_saved_cb':'no_left_cb',finn,{gap:.07});await say(S.saved?'no_saved_pro':'no_left_pro',null,{gap:.20});
+  // The bike coasts and everything drops away. Let the silence itself be a clue; the
+  // queen is a distant event behind, not a false left/right cue.
+  bike.go(.10);bike.level=.45;const shear=fx('ns_wind_shear',{x:1,z:8,g:.24,ref:4,wet:.04});await wait(.85);shear.stop(.15);await wait(.40);
+  await say('no_sound',null,{gap:.12});
+  const tremor=fx('queen',{x:1,z:22,g:.75,ref:6,wet:.15});await wait(.57);
+  await say('no_quiet',finn,{gap:.04});tremor.stop(.28);
+  bike.level=1;bike.go(1.0);music.fade(.42,.32);
+  await say('no_now',finn,{skip:false,gap:.025});await wait(.55);
+  mode('ride');music.fade(.32,.4);
+  const s=Math.random()<.5?-1:1;
+  await wave([[s,2.75,.20],[-s,2.35,.75],[-s,2.75,.12],[s,2.15,.25]]);
+  // False relief, then the reveal behind. Pause never competes with a
+  // required input; the faster final wave starts after the full warning.
+  mode('none');music.fade(.10,.24);bike.go(.62);await wait(.62);
+  const rearQueen=fx('queen',{x:0,z:9,g:2.4,ref:6,mode:'poi'});await wait(.66);
+  await say('no_queen',finn,{skip:false,gap:.025});rearQueen.stop(.13);bike.go(1.18);await wait(.45);music.speed(1.08,.2);music.fade(.46,.28);
+  mode('ride');
+  await wave([[-s,2.2,.10],[s,1.95,.20],[s,2.1,.10],[-s,1.8,.12]],true);
+  // Open up the space and let the distant city replace the chase before
+  // the final hand-over; the objective remains explicit.
+  mode('none');S.replayAction=null;music.stop(.68);bike.go(.45);
+  const city=play('siren',{x:6,z:-40,g:.9,ref:8,wet:.5});const approachCity=tick(dt=>{if(city.dead){approachCity();return;}city.z=Math.min(-18,city.z+dt*2.1);});await wait(.64);
+  await say('no_city',finn,{gap:.12});bike.go(0);await wait(.5);me_('cloth',.5);
+  await say('no_radio',finn,{gap:.045});
+  // Off the bike and on to your own feet.
+  footstep(-1,{surface:'grit',g:1.05,wet:.08});await wait(.24);footstep(1,{surface:'grit',g:1.15,wet:.08});await wait(.30);
+  await say('no_parting',null,{gap:.035});await say('no_finn_reply',finn,{gap:.035});
+  bike.go(1);bike.rideOff();await wait(.9);
+  for(let i=0;i<5;i++){footstep(i%2?1:-1,{surface:i<3?'grit':'stone',g:1.05,wet:.10});await wait(.47);}
+  silence(.5);await wait(.42);

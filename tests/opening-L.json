@@ -1,0 +1,1119 @@
+{
+  "timeline": [
+    {
+      "scene": 0,
+      "mode": "none",
+      "t": 0.04,
+      "asset": "wind",
+      "voice": false,
+      "duration": 16.510458333333332,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 0,
+      "mode": "none",
+      "t": 0.04,
+      "asset": "mbox",
+      "voice": false,
+      "duration": 13.506354166666666,
+      "x": -2.5589376086596323,
+      "z": 3.074384217203068,
+      "profile": "D1"
+    },
+    {
+      "scene": 0,
+      "mode": "none",
+      "t": 0.04,
+      "asset": "breath",
+      "voice": false,
+      "duration": 3.188,
+      "x": 0.4,
+      "z": 0.55,
+      "profile": "D1"
+    },
+    {
+      "scene": 0,
+      "mode": "none",
+      "t": 0.5146666666666667,
+      "asset": "heart",
+      "voice": false,
+      "duration": 0.9937083333333333,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 0,
+      "mode": "skip",
+      "t": 1.3546666666666667,
+      "asset": "v_i5",
+      "voice": true,
+      "duration": 3.9379583333333334,
+      "x": 0.28,
+      "z": 0.88,
+      "profile": "D1"
+    },
+    {
+      "scene": 0,
+      "mode": "none",
+      "t": 6.0906666666666665,
+      "asset": "chain",
+      "voice": false,
+      "duration": 1.85575,
+      "x": -3,
+      "z": -5,
+      "profile": "D1"
+    },
+    {
+      "scene": 0,
+      "mode": "none",
+      "t": 6.309333333333333,
+      "asset": "boom",
+      "voice": false,
+      "duration": 7.942291666666667,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 0,
+      "mode": "none",
+      "t": 6.8693333333333335,
+      "asset": "v_op_choice",
+      "voice": true,
+      "duration": 7.698125,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 0,
+      "mode": "none",
+      "t": 15.466666666666667,
+      "asset": "ok",
+      "voice": false,
+      "duration": 0.31452083333333336,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 0,
+      "mode": "none",
+      "t": 15.466666666666667,
+      "asset": "mdark",
+      "voice": false,
+      "duration": 24.503916666666665,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 0,
+      "mode": "skip",
+      "t": 15.888,
+      "asset": "v_op_title",
+      "voice": true,
+      "duration": 4.343916666666667,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 0,
+      "mode": "none",
+      "t": 20.282666666666668,
+      "asset": "woosh",
+      "voice": false,
+      "duration": 3.7104583333333334,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 1,
+      "mode": "none",
+      "t": 21.066666666666666,
+      "asset": "wind",
+      "voice": false,
+      "duration": 16.510458333333332,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 1,
+      "mode": "none",
+      "t": 21.066666666666666,
+      "asset": "quad",
+      "voice": false,
+      "duration": 2.5088125,
+      "x": 0,
+      "z": -0.5,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "skip",
+      "t": 21.317333333333334,
+      "asset": "v_op_wake",
+      "voice": true,
+      "duration": 2.398791666666667,
+      "x": 0.1,
+      "z": -0.95,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "skip",
+      "t": 23.781333333333333,
+      "asset": "v_op_mission",
+      "voice": true,
+      "duration": 6.318708333333333,
+      "x": 0.1,
+      "z": -0.95,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "none",
+      "t": 30.250666666666667,
+      "asset": "mega",
+      "voice": false,
+      "duration": 4.3768489583333325,
+      "x": -12,
+      "z": -35,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "skip",
+      "t": 30.672,
+      "asset": "v_op_hear",
+      "voice": true,
+      "duration": 6.840708333333334,
+      "x": 0.1,
+      "z": -0.95,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 37.64266666666666,
+      "asset": "mride",
+      "voice": false,
+      "duration": 14.237770833333334,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 37.64266666666666,
+      "asset": "mega",
+      "voice": false,
+      "duration": 3.18855652846986,
+      "x": -5,
+      "z": -26,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 37.64266666666666,
+      "asset": "burst",
+      "voice": false,
+      "duration": 3.113478241646208,
+      "x": -5,
+      "z": -20,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 37.669333333333334,
+      "asset": "lean0",
+      "voice": false,
+      "duration": 0.7063541666666666,
+      "x": 1.2,
+      "z": -0.3,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 40.666666666666664,
+      "asset": "pass",
+      "voice": false,
+      "duration": 1.8035208333333332,
+      "x": -1.6,
+      "z": -0.4,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 40.666666666666664,
+      "asset": "point",
+      "voice": false,
+      "duration": 0.44514583333333335,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 41.25866666666667,
+      "asset": "mega",
+      "voice": false,
+      "duration": 3.483345485389027,
+      "x": 5,
+      "z": -26,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 41.25866666666667,
+      "asset": "burst",
+      "voice": false,
+      "duration": 2.9795718845078287,
+      "x": 5,
+      "z": -20,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 41.285333333333334,
+      "asset": "lean0",
+      "voice": false,
+      "duration": 0.7063541666666666,
+      "x": -1.2,
+      "z": -0.3,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 43.888,
+      "asset": "pass",
+      "voice": false,
+      "duration": 1.8035208333333332,
+      "x": 1.6,
+      "z": -0.4,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 43.888,
+      "asset": "point",
+      "voice": false,
+      "duration": 0.44514583333333335,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 1,
+      "mode": "skip",
+      "t": 44.336,
+      "asset": "v_rg1",
+      "voice": true,
+      "duration": 1.4419583333333332,
+      "x": 0.1,
+      "z": -0.95,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "skip",
+      "t": 45.792,
+      "asset": "v_r2s",
+      "voice": true,
+      "duration": 5.137958333333334,
+      "x": 0.1,
+      "z": -0.95,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "skip",
+      "t": 50.976,
+      "asset": "v_r3s",
+      "voice": true,
+      "duration": 1.7779583333333333,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 1,
+      "mode": "none",
+      "t": 52.848,
+      "asset": "queen",
+      "voice": false,
+      "duration": 5.042708333333334,
+      "x": 1,
+      "z": 22,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "skip",
+      "t": 53.664,
+      "asset": "v_op_quiet",
+      "voice": true,
+      "duration": 3.2843333333333335,
+      "x": 0.1,
+      "z": -0.95,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "none",
+      "t": 57.01866666666667,
+      "asset": "v_op_now",
+      "voice": true,
+      "duration": 0.606125,
+      "x": 0.1,
+      "z": -0.95,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 57.664,
+      "asset": "mega",
+      "voice": false,
+      "duration": 3.4013966971980736,
+      "x": 4.9803076923076945,
+      "z": -25.840000000000018,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 57.664,
+      "asset": "burst",
+      "voice": false,
+      "duration": 2.688448944534078,
+      "x": 5,
+      "z": -20,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 57.696,
+      "asset": "lean0",
+      "voice": false,
+      "duration": 0.7063541666666666,
+      "x": -1.2,
+      "z": -0.3,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 60.16,
+      "asset": "pass",
+      "voice": false,
+      "duration": 1.8035208333333332,
+      "x": 1.6,
+      "z": -0.4,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 60.16,
+      "asset": "point",
+      "voice": false,
+      "duration": 0.44514583333333335,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 60.629333333333335,
+      "asset": "mega",
+      "voice": false,
+      "duration": 3.336192455910344,
+      "x": -4.975381136022962,
+      "z": -25.800000000000022,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 60.629333333333335,
+      "asset": "burst",
+      "voice": false,
+      "duration": 2.784476148975829,
+      "x": -5,
+      "z": -20,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 60.66133333333333,
+      "asset": "lean0",
+      "voice": false,
+      "duration": 0.7063541666666666,
+      "x": 1.2,
+      "z": -0.3,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 62.62133333333333,
+      "asset": "pass",
+      "voice": false,
+      "duration": 1.8035208333333332,
+      "x": -1.6,
+      "z": -0.4,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 62.62133333333333,
+      "asset": "point",
+      "voice": false,
+      "duration": 0.44514583333333335,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 63.65866666666667,
+      "asset": "mega",
+      "voice": false,
+      "duration": 3.6963417416775366,
+      "x": -5,
+      "z": -26,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 63.65866666666667,
+      "asset": "burst",
+      "voice": false,
+      "duration": 2.859061457187699,
+      "x": -5,
+      "z": -20,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 63.68533333333333,
+      "asset": "lean0",
+      "voice": false,
+      "duration": 0.7063541666666666,
+      "x": 1.2,
+      "z": -0.3,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 66.31466666666667,
+      "asset": "pass",
+      "voice": false,
+      "duration": 1.8035208333333332,
+      "x": -1.6,
+      "z": -0.4,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 66.31466666666667,
+      "asset": "point",
+      "voice": false,
+      "duration": 0.44514583333333335,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 66.736,
+      "asset": "mega",
+      "voice": false,
+      "duration": 3.516826517573312,
+      "x": 4.96920799225218,
+      "z": -25.749828178694234,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 66.736,
+      "asset": "burst",
+      "voice": false,
+      "duration": 3.1057477536682194,
+      "x": 5,
+      "z": -20,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 66.76266666666666,
+      "asset": "lean0",
+      "voice": false,
+      "duration": 0.7063541666666666,
+      "x": -1.2,
+      "z": -0.3,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 68.58133333333333,
+      "asset": "pass",
+      "voice": false,
+      "duration": 1.8035208333333332,
+      "x": 1.6,
+      "z": -0.4,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 68.58133333333333,
+      "asset": "point",
+      "voice": false,
+      "duration": 0.44514583333333335,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 1,
+      "mode": "none",
+      "t": 69.56266666666667,
+      "asset": "queen",
+      "voice": false,
+      "duration": 5.042708333333334,
+      "x": 0,
+      "z": 9,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "none",
+      "t": 70.23466666666667,
+      "asset": "v_op_queen",
+      "voice": true,
+      "duration": 3.1538333333333335,
+      "x": 0.1,
+      "z": -0.95,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 73.39733333333334,
+      "asset": "mega",
+      "voice": false,
+      "duration": 4.863165509259259,
+      "x": -5,
+      "z": -26,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 73.39733333333334,
+      "asset": "queen",
+      "voice": false,
+      "duration": 5.180034644426928,
+      "x": -5,
+      "z": -20,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 73.42933333333333,
+      "asset": "lean0",
+      "voice": false,
+      "duration": 0.7063541666666666,
+      "x": 1.2,
+      "z": -0.3,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 75.22133333333333,
+      "asset": "pass",
+      "voice": false,
+      "duration": 1.8035208333333332,
+      "x": -1.6,
+      "z": -0.4,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 75.22133333333333,
+      "asset": "point",
+      "voice": false,
+      "duration": 0.44514583333333335,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 75.61066666666666,
+      "asset": "mega",
+      "voice": false,
+      "duration": 4.863165509259259,
+      "x": 4.968420904366889,
+      "z": -25.746341463414776,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 75.61066666666666,
+      "asset": "queen",
+      "voice": false,
+      "duration": 4.772746330106948,
+      "x": 5,
+      "z": -20,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 75.64266666666667,
+      "asset": "lean0",
+      "voice": false,
+      "duration": 0.7063541666666666,
+      "x": -1.2,
+      "z": -0.3,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 77.17866666666667,
+      "asset": "pass",
+      "voice": false,
+      "duration": 1.8035208333333332,
+      "x": 1.6,
+      "z": -0.4,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 77.17866666666667,
+      "asset": "point",
+      "voice": false,
+      "duration": 0.44514583333333335,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 77.68533333333333,
+      "asset": "mega",
+      "voice": false,
+      "duration": 4.863165509259259,
+      "x": 5,
+      "z": -26,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 77.68533333333333,
+      "asset": "queen",
+      "voice": false,
+      "duration": 4.949662565347967,
+      "x": 5,
+      "z": -20,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 77.712,
+      "asset": "lean0",
+      "voice": false,
+      "duration": 0.7063541666666666,
+      "x": -1.2,
+      "z": -0.3,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 79.45066666666666,
+      "asset": "pass",
+      "voice": false,
+      "duration": 1.8035208333333332,
+      "x": 1.6,
+      "z": -0.4,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 79.45066666666666,
+      "asset": "point",
+      "voice": false,
+      "duration": 0.44514583333333335,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 79.86666666666666,
+      "asset": "mega",
+      "voice": false,
+      "duration": 4.863165509259259,
+      "x": -4.965418704896975,
+      "z": -25.722666666666573,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 79.86666666666666,
+      "asset": "queen",
+      "voice": false,
+      "duration": 5.127427312488957,
+      "x": -5,
+      "z": -20,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 79.89333333333333,
+      "asset": "lean0",
+      "voice": false,
+      "duration": 0.7063541666666666,
+      "x": 1.2,
+      "z": -0.3,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 81.296,
+      "asset": "pass",
+      "voice": false,
+      "duration": 1.8035208333333332,
+      "x": -1.6,
+      "z": -0.4,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 81.296,
+      "asset": "point",
+      "voice": false,
+      "duration": 0.44514583333333335,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 1,
+      "mode": "none",
+      "t": 81.71733333333333,
+      "asset": "siren",
+      "voice": false,
+      "duration": 9.013291666666667,
+      "x": 6,
+      "z": -40,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "skip",
+      "t": 82.38933333333334,
+      "asset": "v_op_gate",
+      "voice": true,
+      "duration": 4.041875,
+      "x": 0.1,
+      "z": -0.95,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "skip",
+      "t": 86.53333333333333,
+      "asset": "cloth",
+      "voice": false,
+      "duration": 0.601875,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    },
+    {
+      "scene": 1,
+      "mode": "skip",
+      "t": 86.53333333333333,
+      "asset": "v_op_radio",
+      "voice": true,
+      "duration": 5.1237916666666665,
+      "x": 0.1,
+      "z": -0.95,
+      "profile": "D1"
+    },
+    {
+      "scene": 1,
+      "mode": "skip",
+      "t": 91.712,
+      "asset": "v_re3",
+      "voice": true,
+      "duration": 3.0499583333333335,
+      "x": 0,
+      "z": 0,
+      "profile": null
+    }
+  ],
+  "modes": [
+    {
+      "scene": 0,
+      "mode": "none",
+      "t": 0.04
+    },
+    {
+      "scene": 0,
+      "mode": "skip",
+      "t": 1.3546666666666667
+    },
+    {
+      "scene": 0,
+      "mode": "none",
+      "t": 5.304
+    },
+    {
+      "scene": 0,
+      "mode": "choice",
+      "t": 14.629333333333333
+    },
+    {
+      "scene": 0,
+      "mode": "none",
+      "t": 15.466666666666667
+    },
+    {
+      "scene": 0,
+      "mode": "skip",
+      "t": 15.888
+    },
+    {
+      "scene": 0,
+      "mode": "none",
+      "t": 20.282666666666668
+    },
+    {
+      "scene": 1,
+      "mode": "none",
+      "t": 21.066666666666666
+    },
+    {
+      "scene": 1,
+      "mode": "skip",
+      "t": 21.317333333333334
+    },
+    {
+      "scene": 1,
+      "mode": "none",
+      "t": 30.250666666666667
+    },
+    {
+      "scene": 1,
+      "mode": "skip",
+      "t": 30.672
+    },
+    {
+      "scene": 1,
+      "mode": "none",
+      "t": 37.53066666666667
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 37.64266666666666
+    },
+    {
+      "scene": 1,
+      "mode": "skip",
+      "t": 44.336
+    },
+    {
+      "scene": 1,
+      "mode": "none",
+      "t": 52.848
+    },
+    {
+      "scene": 1,
+      "mode": "skip",
+      "t": 53.664
+    },
+    {
+      "scene": 1,
+      "mode": "none",
+      "t": 57.01866666666667
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 57.664
+    },
+    {
+      "scene": 1,
+      "mode": "none",
+      "t": 69.11466666666666
+    },
+    {
+      "scene": 1,
+      "mode": "ride",
+      "t": 73.39733333333334
+    },
+    {
+      "scene": 1,
+      "mode": "none",
+      "t": 81.71733333333333
+    },
+    {
+      "scene": 1,
+      "mode": "skip",
+      "t": 82.38933333333334
+    },
+    {
+      "scene": 1,
+      "mode": "none",
+      "t": 94.79466666666667
+    },
+    {
+      "scene": 11,
+      "mode": "none",
+      "t": 96.69333333333333
+    }
+  ],
+  "scenes": [
+    {
+      "scene": 0,
+      "t": 0.04
+    },
+    {
+      "scene": 1,
+      "t": 21.066666666666666
+    },
+    {
+      "scene": 11,
+      "t": 96.69333333333333
+    }
+  ],
+  "threats": [
+    {
+      "t": 37.64266666666666,
+      "x": -5,
+      "z": -26,
+      "hit": true
+    },
+    {
+      "t": 41.25866666666667,
+      "x": 5,
+      "z": -26,
+      "hit": true
+    },
+    {
+      "t": 57.664,
+      "x": 4.9803076923076945,
+      "z": -25.840000000000018,
+      "hit": true
+    },
+    {
+      "t": 60.629333333333335,
+      "x": -4.975381136022962,
+      "z": -25.800000000000022,
+      "hit": true
+    },
+    {
+      "t": 63.65866666666667,
+      "x": -5,
+      "z": -26,
+      "hit": true
+    },
+    {
+      "t": 66.736,
+      "x": 4.96920799225218,
+      "z": -25.749828178694234,
+      "hit": true
+    },
+    {
+      "t": 73.39733333333334,
+      "x": -5,
+      "z": -26,
+      "hit": true
+    },
+    {
+      "t": 75.61066666666666,
+      "x": 4.968420904366889,
+      "z": -25.746341463414776,
+      "hit": true
+    },
+    {
+      "t": 77.68533333333333,
+      "x": 5,
+      "z": -26,
+      "hit": true
+    },
+    {
+      "t": 79.86666666666666,
+      "x": -4.965418704896975,
+      "z": -25.722666666666573,
+      "hit": true
+    }
+  ],
+  "overlaps": [],
+  "finished": true,
+  "falls": 0,
+  "choice": true,
+  "oldSaved": "false",
+  "oldAt": "7",
+  "newAt": "11",
+  "state": "{\"scene\":11,\"name\":\"The Floodline\",\"area\":null,\"mode\":\"none\",\"world\":null,\"chapter\":\"epA-flood\",\"choiceKind\":null,\"paused\":false,\"caption\":\"\",\"falls\":0,\"controls\":[],\"audio\":\"running\"}",
+  "errors": [],
+  "warns": [],
+  "meta": {
+    "frames": 4672768,
+    "rate": 48000,
+    "ch": 2
+  }
+}

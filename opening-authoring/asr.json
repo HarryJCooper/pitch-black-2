@@ -1,0 +1,52 @@
+[
+  {
+    "id": "op_title",
+    "expected": "Pitch Black. Episode Two. The Light Will Know.",
+    "asr": "Pitch Black Episode 2 The Light Will Know"
+  },
+  {
+    "id": "op_choice",
+    "expected": "Shaun was trapped at the station. Did you save him? Left, yes. Right, no.",
+    "asr": "Sean was trapped at the station. Did you save him? Left. Yes. Right. No."
+  },
+  {
+    "id": "op_wake",
+    "expected": "Oi. Wake up! Hold on!",
+    "asr": "Wait, wake up. Hold on."
+  },
+  {
+    "id": "op_mission",
+    "expected": "Force Nine stole our documents. Slater knows more. District Five.",
+    "asr": "Force 9 stole our documents. Slater knows more. District 5."
+  },
+  {
+    "id": "op_hear",
+    "expected": "Megapedes! Lean away. Left sound, lean right. Right sound, lean left.",
+    "asr": "Mega peeds! Lean away! Left sound, lean right. Right sound, lean left."
+  },
+  {
+    "id": "op_now",
+    "expected": "Now!",
+    "asr": "Now."
+  },
+  {
+    "id": "op_quiet",
+    "expected": "Quiet. Something's moving back there.",
+    "asr": "Quiet. Something's moving back there."
+  },
+  {
+    "id": "op_queen",
+    "expected": "Behind us! That's the queen! Keep leaning!",
+    "asr": "Behind us, that's the queen. Keep leaning."
+  },
+  {
+    "id": "op_gate",
+    "expected": "City gates! That's your stop. Slater's in District Five.",
+    "asr": "City Gates, that's your stop. Slaters in District 5."
+  },
+  {
+    "id": "op_radio",
+    "expected": "Take the earpiece. I'll talk you through it. Keep that Zoom close.",
+    "asr": "Take the earpiece. I'll talk you through it. Keep that zoom close."
+  }
+]

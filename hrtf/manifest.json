@@ -1,0 +1,56 @@
+{
+  "azimuthStep": 5,
+  "elevationStep": 15,
+  "azimuthCount": 72,
+  "elevationCount": 13,
+  "profiles": {
+    "D1": {
+      "source": "https://sofacoustics.org/data/database/sadie/D1_48K_24bit_256tap_FIR_SOFA.sofa",
+      "sourceSHA256": "e6c72a84dd947b5ef75438ab96a9c2a32ed10f033472b9c4c11a49aff00a8a31",
+      "license": "Copyright 2018, University of York, Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+      "reference": "https://doi.org/10.3390/app8112029",
+      "maxNearestDegrees": 7.016709298534876e-15,
+      "gain": 1.7900226624647564,
+      "formats": {
+        "48000": {
+          "file": "D1-48000.bin",
+          "taps": 256,
+          "scale": 5.24927229742573e-05,
+          "sha256": "262f6bcd9362fb72899a9ceab9af830ef0920f10d2ff9ab21bbf2177064ec0de",
+          "bytes": 958464
+        },
+        "44100": {
+          "file": "D1-44100.bin",
+          "taps": 236,
+          "scale": 5.258300433426593e-05,
+          "sha256": "2e2dd75d0fbd5d23f3d904a4986fb56eaf906b6f3483dc8f351bcd16951310de",
+          "bytes": 883584
+        }
+      }
+    },
+    "D2": {
+      "source": "https://sofacoustics.org/data/database/sadie/D2_48K_24bit_256tap_FIR_SOFA.sofa",
+      "sourceSHA256": "bb5980288fc5c990c821e02c5ddfa274759079b723973cd6ca47ac577243aa0c",
+      "license": "Copyright 2018, University of York, Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.",
+      "reference": "https://doi.org/10.3390/app8112029",
+      "maxNearestDegrees": 7.016709298534876e-15,
+      "gain": 2.2275027492255304,
+      "formats": {
+        "48000": {
+          "file": "D2-48000.bin",
+          "taps": 256,
+          "scale": 6.254857540208717e-05,
+          "sha256": "61d115ec4e43da7f2383acb54d68ec8342690bc91814959f1ac9e221a966232a",
+          "bytes": 958464
+        },
+        "44100": {
+          "file": "D2-44100.bin",
+          "taps": 236,
+          "scale": 5.788314268697771e-05,
+          "sha256": "bdfc9b04932eeb0cfed4c48f1f771406d8ffad57b2909c8ec7c510e888426fdc",
+          "bytes": 883584
+        }
+      }
+    }
+  }
+}

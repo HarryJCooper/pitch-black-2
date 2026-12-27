@@ -1,0 +1,32 @@
+[
+  {
+    "id": "n3m_archive_shutter",
+    "speaker": "archivist",
+    "text": "Use the old works passage behind my shutter. It comes out by the memorial. There's a key in the loading bay.",
+    "direction": "Quiet sincere practical direction from someone risking a small breach of the rules. Crisp landmarks, no long pauses."
+  },
+  {
+    "id": "n3m_works_key",
+    "speaker": "passer",
+    "text": "Take the key. Lantern House, lower landing. While the bell rings, one knock and turn. Don't say where you got it.",
+    "direction": "Brief close furtive gift; practical instruction spoken clearly, a dry little warning at the end."
+  },
+  {
+    "id": "n3m_church_passage",
+    "speaker": "ear",
+    "text": "The chain below marks a service landing. Stay quiet and we can bypass the first patrol.",
+    "direction": "Quiet practical radio guidance, clearly articulate 'stay quiet' and 'first patrol'. Direct, no uncertain wording or lengthy pauses."
+  },
+  {
+    "id": "n3c_ward_post",
+    "speaker": "ear",
+    "text": "Correction accepted. A walkway's open above the second pressure gallery. Follow the chain on the right and Inspect if you want.",
+    "direction": "Relieved and practical, concrete consequence, clear location and optional Inspect action. Natural continuous phrases."
+  },
+  {
+    "id": "n3c_tower_flag",
+    "speaker": "pro",
+    "text": "A wind flag. It'll snap on the side the next gust comes from. Brace away from it.",
+    "direction": "An understated tactile discovery turning into a useful observation; clear direction rule without a lecture."
+  }
+]

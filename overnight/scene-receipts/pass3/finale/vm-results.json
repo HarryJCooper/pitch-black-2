@@ -1,0 +1,3213 @@
+{
+  "method": "actual arena/scene functions, synthetic controls and clock, mocked audio/DOM/other epic module; not browser/device/listening",
+  "results": [
+    {
+      "name": "mastery-with-repeat",
+      "scene": 8,
+      "diff": 1,
+      "t": 22.29,
+      "falls": 0,
+      "stats": [
+        {
+          "phase": 0,
+          "training": true,
+          "kindOnly": "swing",
+          "kinds": [],
+          "aid": "cf1",
+          "maxFoe": 999,
+          "foe": 999,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0,
+          "travel": 1.6960000000000006,
+          "activeTime": 0.68,
+          "state": "approach",
+          "hp": 20,
+          "damage": 0
+        },
+        {
+          "phase": 0,
+          "training": true,
+          "kindOnly": "swing",
+          "kinds": [
+            "swing"
+          ],
+          "aid": "cf2",
+          "maxFoe": 999,
+          "foe": 999,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 0,
+          "travel": 0,
+          "activeTime": 3.28,
+          "state": "recover",
+          "hp": 20,
+          "damage": 0,
+          "replay": {
+            "time": 1.5200000000000007,
+            "attempt": 1,
+            "at": 5.320000000000002,
+            "completed": true,
+            "afterTime": 1.5200000000000007,
+            "afterAttempt": 1
+          }
+        },
+        {
+          "phase": 0,
+          "training": true,
+          "kindOnly": "charge",
+          "kinds": [
+            "charge"
+          ],
+          "aid": "cf3",
+          "maxFoe": 999,
+          "foe": 999,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 0,
+          "travel": 4.663999999999998,
+          "activeTime": 3.04,
+          "state": "recover",
+          "hp": 20,
+          "damage": 0
+        },
+        {
+          "phase": 0,
+          "training": true,
+          "kindOnly": "grab",
+          "kinds": [
+            "grab"
+          ],
+          "aid": "cf4",
+          "maxFoe": 999,
+          "foe": 999,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 0,
+          "travel": 4.663999999999998,
+          "activeTime": 3.28,
+          "state": "recover",
+          "hp": 20,
+          "damage": 0
+        },
+        {
+          "phase": 0,
+          "training": true,
+          "kindOnly": "swing",
+          "kinds": [
+            "swing"
+          ],
+          "aid": "cf5",
+          "maxFoe": 999,
+          "foe": 997,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 2,
+          "travel": 0.106,
+          "activeTime": 4,
+          "state": "recover",
+          "hp": 20,
+          "damage": 0
+        }
+      ],
+      "voice": [
+        "q0",
+        "nf_lara_shake",
+        "nf_lara_cold",
+        "nf_lara_no",
+        "nf_lara_stay",
+        "nf_lara_listen",
+        "cf1",
+        "cf2",
+        "cf2",
+        "nf_lara_good",
+        "cf3",
+        "cf4",
+        "cf5",
+        "cf6",
+        "n3f_train_ready",
+        "nf_lara_whatif",
+        "nf_lara_stop",
+        "nf_lara_end"
+      ],
+      "epicCalls": [],
+      "choiceLabels": [],
+      "store": {
+        "combatV2Learned": true
+      },
+      "allEvents": [
+        {
+          "event": "voice",
+          "id": "q0",
+          "t": 1.3
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_shake",
+          "t": 2.38
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_cold",
+          "t": 2.48
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_no",
+          "t": 2.58
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_stay",
+          "t": 2.68
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_listen",
+          "t": 2.7800000000000002
+        },
+        {
+          "event": "voice",
+          "id": "cf1",
+          "t": 2.8800000000000003
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 2.9800000000000004,
+          "aid": "cf1"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 3.660000000000001,
+          "aid": "cf1"
+        },
+        {
+          "event": "voice",
+          "id": "cf2",
+          "t": 3.660000000000001
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 3.760000000000001,
+          "aid": "cf2"
+        },
+        {
+          "event": "help",
+          "id": "cf2",
+          "t": 5.320000000000002
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 9.679999999999968,
+          "aid": "cf2"
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_good",
+          "t": 9.819999999999968
+        },
+        {
+          "event": "voice",
+          "id": "cf3",
+          "t": 9.919999999999968
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 10.019999999999968,
+          "aid": "cf3"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 13.059999999999903,
+          "aid": "cf3"
+        },
+        {
+          "event": "voice",
+          "id": "cf4",
+          "t": 13.199999999999903
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 13.299999999999903,
+          "aid": "cf4"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 16.579999999999835,
+          "aid": "cf4"
+        },
+        {
+          "event": "voice",
+          "id": "cf5",
+          "t": 16.719999999999835
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 16.819999999999837,
+          "aid": "cf5"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 20.81999999999975,
+          "aid": "cf5"
+        },
+        {
+          "event": "voice",
+          "id": "cf6",
+          "t": 20.959999999999752
+        },
+        {
+          "event": "voice",
+          "id": "n3f_train_ready",
+          "t": 21.059999999999754
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_whatif",
+          "t": 21.379999999999747
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_stop",
+          "t": 21.479999999999748
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_end",
+          "t": 21.57999999999975
+        }
+      ],
+      "replaySamples": [
+        {
+          "t": 5.320000000000002,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 5.360000000000002,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 5.400000000000002,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 5.440000000000002,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 5.480000000000002,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 5.520000000000002,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 5.560000000000002,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 5.600000000000002,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 5.640000000000002,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 5.680000000000002,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 5.720000000000002,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 5.7600000000000025,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 5.8000000000000025,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 5.8400000000000025,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 5.880000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 5.920000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 5.960000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.000000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.040000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.080000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.120000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.160000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.200000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.240000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.280000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.320000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.360000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.400000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.440000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.480000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.520000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.560000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.600000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.640000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.680000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.720000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.760000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.800000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.840000000000003,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.8800000000000034,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.9200000000000035,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 6.9600000000000035,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.0000000000000036,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.040000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.080000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.120000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.160000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.200000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.240000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.280000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.320000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.360000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.400000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.440000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.480000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.520000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.560000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.600000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.640000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.680000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.720000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.760000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.800000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.840000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.880000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        },
+        {
+          "t": 7.920000000000004,
+          "activeTime": 1.5200000000000007,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "name": "failed-guard-remediation",
+      "scene": 8,
+      "diff": 1,
+      "t": 46.85,
+      "falls": 0,
+      "stats": [
+        {
+          "phase": 0,
+          "training": true,
+          "kindOnly": "swing",
+          "kinds": [],
+          "aid": "cf1",
+          "maxFoe": 999,
+          "foe": 999,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0,
+          "travel": 1.6960000000000006,
+          "activeTime": 0.68,
+          "state": "approach",
+          "hp": 20,
+          "damage": 0
+        },
+        {
+          "phase": 0,
+          "training": true,
+          "kindOnly": "swing",
+          "kinds": [
+            "swing"
+          ],
+          "aid": "cf2",
+          "maxFoe": 999,
+          "foe": 999,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0,
+          "travel": 0,
+          "activeTime": 26.8,
+          "state": "recover",
+          "hp": 15,
+          "damage": 5
+        },
+        {
+          "phase": 0,
+          "training": true,
+          "kindOnly": "charge",
+          "kinds": [
+            "charge"
+          ],
+          "aid": "cf3",
+          "maxFoe": 999,
+          "foe": 999,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 0,
+          "travel": 4.663999999999998,
+          "activeTime": 3.04,
+          "state": "recover",
+          "hp": 20,
+          "damage": 0
+        },
+        {
+          "phase": 0,
+          "training": true,
+          "kindOnly": "grab",
+          "kinds": [
+            "grab"
+          ],
+          "aid": "cf4",
+          "maxFoe": 999,
+          "foe": 999,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 0,
+          "travel": 4.663999999999998,
+          "activeTime": 3.28,
+          "state": "recover",
+          "hp": 20,
+          "damage": 0
+        },
+        {
+          "phase": 0,
+          "training": true,
+          "kindOnly": "swing",
+          "kinds": [
+            "swing"
+          ],
+          "aid": "cf5",
+          "maxFoe": 999,
+          "foe": 997,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 2,
+          "travel": 0.106,
+          "activeTime": 4,
+          "state": "recover",
+          "hp": 20,
+          "damage": 0
+        },
+        {
+          "phase": 0,
+          "training": true,
+          "kindOnly": "swing",
+          "kinds": [
+            "swing"
+          ],
+          "aid": "cf2",
+          "maxFoe": 999,
+          "foe": 999,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 0,
+          "travel": 0,
+          "activeTime": 3.28,
+          "state": "recover",
+          "hp": 20,
+          "damage": 0
+        }
+      ],
+      "voice": [
+        "q0",
+        "nf_lara_shake",
+        "nf_lara_cold",
+        "nf_lara_no",
+        "nf_lara_stay",
+        "nf_lara_listen",
+        "cf1",
+        "cf2",
+        "nf_lara_retry",
+        "cf8",
+        "cf3",
+        "nf_lara_good",
+        "cf4",
+        "cf5",
+        "n3f_train_choice",
+        "cf2",
+        "cf6",
+        "n3f_train_ready",
+        "nf_lara_whatif",
+        "nf_lara_stop",
+        "nf_lara_end"
+      ],
+      "epicCalls": [],
+      "choiceLabels": [
+        [
+          "Practise missed skills",
+          "Move on"
+        ]
+      ],
+      "store": {
+        "combatV2Learned": true
+      },
+      "allEvents": [
+        {
+          "event": "voice",
+          "id": "q0",
+          "t": 1.3
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_shake",
+          "t": 2.38
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_cold",
+          "t": 2.48
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_no",
+          "t": 2.58
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_stay",
+          "t": 2.68
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_listen",
+          "t": 2.7800000000000002
+        },
+        {
+          "event": "voice",
+          "id": "cf1",
+          "t": 2.8800000000000003
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 2.9800000000000004,
+          "aid": "cf1"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 3.660000000000001,
+          "aid": "cf1"
+        },
+        {
+          "event": "voice",
+          "id": "cf2",
+          "t": 3.660000000000001
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 3.760000000000001,
+          "aid": "cf2"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 30.559999999999523,
+          "aid": "cf2"
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_retry",
+          "t": 30.559999999999523
+        },
+        {
+          "event": "voice",
+          "id": "cf8",
+          "t": 30.659999999999524
+        },
+        {
+          "event": "voice",
+          "id": "cf3",
+          "t": 30.759999999999525
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 30.859999999999527,
+          "aid": "cf3"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 33.899999999999466,
+          "aid": "cf3"
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_good",
+          "t": 34.03999999999945
+        },
+        {
+          "event": "voice",
+          "id": "cf4",
+          "t": 34.13999999999945
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 34.239999999999455,
+          "aid": "cf4"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 37.519999999999385,
+          "aid": "cf4"
+        },
+        {
+          "event": "voice",
+          "id": "cf5",
+          "t": 37.65999999999937
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 37.75999999999937,
+          "aid": "cf5"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 41.75999999999929,
+          "aid": "cf5"
+        },
+        {
+          "event": "voice",
+          "id": "n3f_train_choice",
+          "t": 41.899999999999274
+        },
+        {
+          "event": "mode",
+          "m": "choice",
+          "t": 41.999999999999275,
+          "aid": "n3f_train_choice"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 41.999999999999275,
+          "aid": "n3f_train_choice"
+        },
+        {
+          "event": "voice",
+          "id": "cf2",
+          "t": 41.999999999999275
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 42.09999999999928,
+          "aid": "cf2"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 45.37999999999921,
+          "aid": "cf2"
+        },
+        {
+          "event": "voice",
+          "id": "cf6",
+          "t": 45.51999999999919
+        },
+        {
+          "event": "voice",
+          "id": "n3f_train_ready",
+          "t": 45.619999999999195
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_whatif",
+          "t": 45.93999999999921
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_stop",
+          "t": 46.03999999999921
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_end",
+          "t": 46.13999999999921
+        }
+      ],
+      "replaySamples": []
+    },
+    {
+      "name": "failed-all-exit",
+      "scene": 8,
+      "diff": 1,
+      "t": 124.25,
+      "falls": 0,
+      "stats": [
+        {
+          "phase": 0,
+          "training": true,
+          "kindOnly": "swing",
+          "kinds": [
+            "swing"
+          ],
+          "aid": "cf1",
+          "maxFoe": 999,
+          "foe": 999,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0,
+          "travel": 0,
+          "activeTime": 12.04,
+          "state": "recover",
+          "hp": 18,
+          "damage": 2
+        },
+        {
+          "phase": 0,
+          "training": true,
+          "kindOnly": "swing",
+          "kinds": [
+            "swing"
+          ],
+          "aid": "cf2",
+          "maxFoe": 999,
+          "foe": 999,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0,
+          "travel": 0,
+          "activeTime": 26.8,
+          "state": "recover",
+          "hp": 15,
+          "damage": 5
+        },
+        {
+          "phase": 0,
+          "training": true,
+          "kindOnly": "charge",
+          "kinds": [
+            "charge"
+          ],
+          "aid": "cf3",
+          "maxFoe": 999,
+          "foe": 999,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0,
+          "travel": 0,
+          "activeTime": 26.52,
+          "state": "recover",
+          "hp": 10,
+          "damage": 5
+        },
+        {
+          "phase": 0,
+          "training": true,
+          "kindOnly": "grab",
+          "kinds": [
+            "grab"
+          ],
+          "aid": "cf4",
+          "maxFoe": 999,
+          "foe": 999,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0,
+          "travel": 0,
+          "activeTime": 26.64,
+          "state": "recover",
+          "hp": 10,
+          "damage": 5
+        },
+        {
+          "phase": 0,
+          "training": true,
+          "kindOnly": "swing",
+          "kinds": [
+            "swing"
+          ],
+          "aid": "cf5",
+          "maxFoe": 999,
+          "foe": 999,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0,
+          "travel": 0,
+          "activeTime": 26.64,
+          "state": "recover",
+          "hp": 15,
+          "damage": 5
+        }
+      ],
+      "voice": [
+        "q0",
+        "nf_lara_shake",
+        "nf_lara_cold",
+        "nf_lara_no",
+        "nf_lara_stay",
+        "nf_lara_listen",
+        "cf1",
+        "cf7",
+        "cf2",
+        "nf_lara_retry",
+        "cf8",
+        "cf3",
+        "cf4",
+        "cf5",
+        "n3f_train_choice",
+        "cf8",
+        "nf_lara_whatif",
+        "nf_lara_stop",
+        "nf_lara_end"
+      ],
+      "epicCalls": [],
+      "choiceLabels": [
+        [
+          "Practise missed skills",
+          "Move on"
+        ]
+      ],
+      "store": {},
+      "allEvents": [
+        {
+          "event": "voice",
+          "id": "q0",
+          "t": 1.3
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_shake",
+          "t": 2.38
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_cold",
+          "t": 2.48
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_no",
+          "t": 2.58
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_stay",
+          "t": 2.68
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_listen",
+          "t": 2.7800000000000002
+        },
+        {
+          "event": "voice",
+          "id": "cf1",
+          "t": 2.8800000000000003
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 2.9800000000000004,
+          "aid": "cf1"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 15.019999999999856,
+          "aid": "cf1"
+        },
+        {
+          "event": "voice",
+          "id": "cf7",
+          "t": 15.019999999999856
+        },
+        {
+          "event": "voice",
+          "id": "cf2",
+          "t": 15.119999999999855
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 15.219999999999855,
+          "aid": "cf2"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 42.019999999999285,
+          "aid": "cf2"
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_retry",
+          "t": 42.019999999999285
+        },
+        {
+          "event": "voice",
+          "id": "cf8",
+          "t": 42.11999999999929
+        },
+        {
+          "event": "voice",
+          "id": "cf3",
+          "t": 42.21999999999929
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 42.31999999999929,
+          "aid": "cf3"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 68.83999999999958,
+          "aid": "cf3"
+        },
+        {
+          "event": "voice",
+          "id": "cf4",
+          "t": 69.03999999999961
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 69.1399999999996,
+          "aid": "cf4"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 95.78000000000377,
+          "aid": "cf4"
+        },
+        {
+          "event": "voice",
+          "id": "cf5",
+          "t": 95.9800000000038
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 96.08000000000379,
+          "aid": "cf5"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 122.72000000000796,
+          "aid": "cf5"
+        },
+        {
+          "event": "voice",
+          "id": "n3f_train_choice",
+          "t": 122.92000000000799
+        },
+        {
+          "event": "mode",
+          "m": "choice",
+          "t": 123.02000000000798,
+          "aid": "n3f_train_choice"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 123.02000000000798,
+          "aid": "n3f_train_choice"
+        },
+        {
+          "event": "voice",
+          "id": "cf8",
+          "t": 123.02000000000798
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_whatif",
+          "t": 123.34000000000795
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_stop",
+          "t": 123.44000000000794
+        },
+        {
+          "event": "voice",
+          "id": "nf_lara_end",
+          "t": 123.54000000000794
+        }
+      ],
+      "replaySamples": []
+    },
+    {
+      "name": "learned-skip",
+      "scene": 8,
+      "diff": 1,
+      "t": 1.4,
+      "falls": 0,
+      "stats": [],
+      "voice": [
+        "qs"
+      ],
+      "epicCalls": [],
+      "choiceLabels": [
+        [
+          "Train with Lara",
+          "Go to the fight"
+        ]
+      ],
+      "store": {
+        "combatV2Learned": true
+      },
+      "allEvents": [
+        {
+          "event": "voice",
+          "id": "qs",
+          "t": 1.3
+        },
+        {
+          "event": "mode",
+          "m": "choice",
+          "t": 1.4000000000000001,
+          "aid": "qs"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 1.4000000000000001,
+          "aid": "qs"
+        }
+      ],
+      "replaySamples": []
+    },
+    {
+      "name": "captain-locked",
+      "scene": 9,
+      "diff": 1,
+      "t": 35.62,
+      "falls": 0,
+      "stats": [
+        {
+          "phase": 0,
+          "training": false,
+          "kindOnly": "swing",
+          "kinds": [
+            "swing"
+          ],
+          "aid": "n3f_cap_guard",
+          "maxFoe": 4,
+          "foe": 0,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 4,
+          "travel": 0.636,
+          "activeTime": 4.72,
+          "state": "won",
+          "hp": 8,
+          "damage": 0
+        },
+        {
+          "phase": 1,
+          "training": false,
+          "kindOnly": "charge",
+          "kinds": [
+            "charge"
+          ],
+          "aid": "n3f_cap_charge",
+          "maxFoe": 4,
+          "foe": 0,
+          "blocked": 0,
+          "evades": 2,
+          "hits": 4,
+          "travel": 13.567999999999987,
+          "activeTime": 7.92,
+          "state": "won",
+          "hp": 8,
+          "damage": 0
+        },
+        {
+          "phase": 2,
+          "training": false,
+          "kindOnly": null,
+          "kinds": [
+            "charge",
+            "swing"
+          ],
+          "aid": "cf11",
+          "maxFoe": 6,
+          "foe": 0,
+          "blocked": 1,
+          "evades": 1,
+          "hits": 6,
+          "travel": 6.041999999999996,
+          "activeTime": 7.36,
+          "state": "won",
+          "hp": 8,
+          "damage": 0
+        },
+        {
+          "phase": 1,
+          "training": false,
+          "kindOnly": "grab",
+          "kinds": [
+            "grab"
+          ],
+          "aid": "cf13",
+          "maxFoe": 1,
+          "foe": 0,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 1,
+          "travel": 8.373999999999993,
+          "activeTime": 3.96,
+          "state": "won",
+          "hp": 8,
+          "damage": 0
+        }
+      ],
+      "voice": [
+        "m1",
+        "d1",
+        "nf_cap_tape",
+        "nf_cap_names",
+        "nf_cap_cost",
+        "d2",
+        "cf9",
+        "n3f_cap_guard",
+        "nf_cap_training",
+        "nf_cap_finn",
+        "n3f_cap_charge",
+        "dq3",
+        "nf_cap_locked",
+        "dt2",
+        "cf11",
+        "nf_cap_tune",
+        "dt4",
+        "nf_cap_wait",
+        "cf13"
+      ],
+      "epicCalls": [],
+      "choiceLabels": [],
+      "store": {},
+      "allEvents": [
+        {
+          "event": "voice",
+          "id": "m1",
+          "t": 0
+        },
+        {
+          "event": "voice",
+          "id": "d1",
+          "t": 2.9500000000000006
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_tape",
+          "t": 3.250000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_names",
+          "t": 3.350000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_cost",
+          "t": 3.6900000000000013
+        },
+        {
+          "event": "voice",
+          "id": "d2",
+          "t": 3.7900000000000014
+        },
+        {
+          "event": "voice",
+          "id": "cf9",
+          "t": 4.0600000000000005
+        },
+        {
+          "event": "voice",
+          "id": "n3f_cap_guard",
+          "t": 4.16
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 4.26,
+          "aid": "n3f_cap_guard"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 8.979999999999983,
+          "aid": "n3f_cap_guard"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 9.319999999999988,
+          "aid": "n3f_cap_guard"
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_training",
+          "t": 9.559999999999983
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_finn",
+          "t": 9.659999999999982
+        },
+        {
+          "event": "voice",
+          "id": "n3f_cap_charge",
+          "t": 9.959999999999978
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 10.059999999999977,
+          "aid": "n3f_cap_charge"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 17.97999999999981,
+          "aid": "n3f_cap_charge"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 18.319999999999798,
+          "aid": "n3f_cap_charge"
+        },
+        {
+          "event": "voice",
+          "id": "dq3",
+          "t": 18.63999999999979
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_locked",
+          "t": 18.739999999999792
+        },
+        {
+          "event": "voice",
+          "id": "dt2",
+          "t": 18.839999999999794
+        },
+        {
+          "event": "voice",
+          "id": "cf11",
+          "t": 18.939999999999795
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 19.039999999999797,
+          "aid": "cf11"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 26.39999999999964,
+          "aid": "cf11"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 26.39999999999964,
+          "aid": "cf11"
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_tune",
+          "t": 30.07999999999968
+        },
+        {
+          "event": "voice",
+          "id": "dt4",
+          "t": 30.17999999999968
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_wait",
+          "t": 30.27999999999968
+        },
+        {
+          "event": "voice",
+          "id": "cf13",
+          "t": 30.379999999999683
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 30.479999999999684,
+          "aid": "cf13"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 34.4399999999996,
+          "aid": "cf13"
+        }
+      ],
+      "replaySamples": []
+    },
+    {
+      "name": "captain-mercy-retry",
+      "scene": 9,
+      "diff": 1,
+      "t": 75.32,
+      "falls": 1,
+      "stats": [
+        {
+          "phase": 0,
+          "training": false,
+          "kindOnly": "swing",
+          "kinds": [
+            "swing"
+          ],
+          "aid": "n3f_cap_guard",
+          "maxFoe": 4,
+          "foe": 3,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1,
+          "travel": 0.636,
+          "activeTime": 41.4,
+          "state": "down",
+          "hp": 0,
+          "damage": 8
+        },
+        {
+          "phase": 0,
+          "training": false,
+          "kindOnly": "swing",
+          "kinds": [
+            "swing"
+          ],
+          "aid": "n3f_cap_guard",
+          "maxFoe": 3,
+          "foe": 0,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 3,
+          "travel": 0.636,
+          "activeTime": 4.2,
+          "state": "won",
+          "hp": 9,
+          "damage": 0
+        },
+        {
+          "phase": 1,
+          "training": false,
+          "kindOnly": "charge",
+          "kinds": [
+            "charge"
+          ],
+          "aid": "n3f_cap_charge",
+          "maxFoe": 4,
+          "foe": 0,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 4,
+          "travel": 7.949999999999994,
+          "activeTime": 5.6,
+          "state": "won",
+          "hp": 9,
+          "damage": 0
+        },
+        {
+          "phase": 2,
+          "training": false,
+          "kindOnly": null,
+          "kinds": [
+            "charge",
+            "swing"
+          ],
+          "aid": "cf11",
+          "maxFoe": 4,
+          "foe": 0,
+          "blocked": 1,
+          "evades": 1,
+          "hits": 4,
+          "travel": 6.6779999999999955,
+          "activeTime": 6.52,
+          "state": "won",
+          "hp": 9,
+          "damage": 0
+        },
+        {
+          "phase": 1,
+          "training": false,
+          "kindOnly": "grab",
+          "kinds": [
+            "grab"
+          ],
+          "aid": "cf13",
+          "maxFoe": 1,
+          "foe": 0,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 1,
+          "travel": 9.009999999999993,
+          "activeTime": 4.2,
+          "state": "won",
+          "hp": 9,
+          "damage": 0
+        }
+      ],
+      "voice": [
+        "m1",
+        "d1",
+        "nf_cap_tape",
+        "nf_cap_names",
+        "nf_cap_cost",
+        "d2",
+        "cf9",
+        "n3f_cap_guard",
+        "dt3",
+        "dl",
+        "cf12",
+        "nf_cap_training",
+        "nf_cap_finn",
+        "n3f_cap_charge",
+        "dt2",
+        "dq1",
+        "nf_cap_husk",
+        "nf_cap_go",
+        "cf11",
+        "nf_cap_tune",
+        "dt4",
+        "nf_cap_wait",
+        "cf13"
+      ],
+      "epicCalls": [],
+      "choiceLabels": [],
+      "store": {},
+      "allEvents": [
+        {
+          "event": "voice",
+          "id": "m1",
+          "t": 0
+        },
+        {
+          "event": "voice",
+          "id": "d1",
+          "t": 2.9500000000000006
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_tape",
+          "t": 3.250000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_names",
+          "t": 3.350000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_cost",
+          "t": 3.6900000000000013
+        },
+        {
+          "event": "voice",
+          "id": "d2",
+          "t": 3.7900000000000014
+        },
+        {
+          "event": "voice",
+          "id": "cf9",
+          "t": 4.0600000000000005
+        },
+        {
+          "event": "voice",
+          "id": "n3f_cap_guard",
+          "t": 4.16
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 4.26,
+          "aid": "n3f_cap_guard"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 45.6599999999992,
+          "aid": "n3f_cap_guard"
+        },
+        {
+          "event": "voice",
+          "id": "dt3",
+          "t": 45.979999999999194
+        },
+        {
+          "event": "voice",
+          "id": "dl",
+          "t": 46.079999999999195
+        },
+        {
+          "event": "voice",
+          "id": "cf12",
+          "t": 46.1799999999992
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 46.2799999999992,
+          "aid": "n3f_cap_guard"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 50.47999999999911,
+          "aid": "n3f_cap_guard"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 50.8199999999991,
+          "aid": "n3f_cap_guard"
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_training",
+          "t": 51.05999999999909
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_finn",
+          "t": 51.159999999999094
+        },
+        {
+          "event": "voice",
+          "id": "n3f_cap_charge",
+          "t": 51.45999999999909
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 51.55999999999909,
+          "aid": "n3f_cap_charge"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 57.15999999999897,
+          "aid": "n3f_cap_charge"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 57.49999999999896,
+          "aid": "n3f_cap_charge"
+        },
+        {
+          "event": "voice",
+          "id": "dt2",
+          "t": 57.819999999998956
+        },
+        {
+          "event": "voice",
+          "id": "dq1",
+          "t": 58.369999999998946
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_husk",
+          "t": 58.71999999999894
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_go",
+          "t": 58.81999999999894
+        },
+        {
+          "event": "voice",
+          "id": "cf11",
+          "t": 59.239999999998936
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 59.33999999999894,
+          "aid": "cf11"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 65.85999999999913,
+          "aid": "cf11"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 65.85999999999913,
+          "aid": "cf11"
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_tune",
+          "t": 69.53999999999947
+        },
+        {
+          "event": "voice",
+          "id": "dt4",
+          "t": 69.63999999999946
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_wait",
+          "t": 69.73999999999945
+        },
+        {
+          "event": "voice",
+          "id": "cf13",
+          "t": 69.83999999999945
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 69.93999999999944,
+          "aid": "cf13"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 74.1400000000001,
+          "aid": "cf13"
+        }
+      ],
+      "replaySamples": []
+    },
+    {
+      "name": "captain-easy-mercy",
+      "scene": 9,
+      "diff": 0,
+      "t": 32.98,
+      "falls": 0,
+      "stats": [
+        {
+          "phase": 0,
+          "training": false,
+          "kindOnly": "swing",
+          "kinds": [
+            "swing"
+          ],
+          "aid": "n3f_cap_guard",
+          "maxFoe": 3,
+          "foe": 0,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 3,
+          "travel": 0.636,
+          "activeTime": 4.64,
+          "state": "won",
+          "hp": 10,
+          "damage": 0
+        },
+        {
+          "phase": 1,
+          "training": false,
+          "kindOnly": "charge",
+          "kinds": [
+            "charge"
+          ],
+          "aid": "n3f_cap_charge",
+          "maxFoe": 3,
+          "foe": 0,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 3,
+          "travel": 9.857999999999992,
+          "activeTime": 5.64,
+          "state": "won",
+          "hp": 10,
+          "damage": 0
+        },
+        {
+          "phase": 2,
+          "training": false,
+          "kindOnly": null,
+          "kinds": [
+            "charge"
+          ],
+          "aid": "cf11",
+          "maxFoe": 3,
+          "foe": 0,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 3,
+          "travel": 8.373999999999993,
+          "activeTime": 4.92,
+          "state": "won",
+          "hp": 10,
+          "damage": 0
+        },
+        {
+          "phase": 1,
+          "training": false,
+          "kindOnly": "grab",
+          "kinds": [
+            "grab"
+          ],
+          "aid": "cf13",
+          "maxFoe": 1,
+          "foe": 0,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 1,
+          "travel": 11.12999999999999,
+          "activeTime": 5,
+          "state": "won",
+          "hp": 10,
+          "damage": 0
+        }
+      ],
+      "voice": [
+        "m1",
+        "d1",
+        "nf_cap_tape",
+        "nf_cap_names",
+        "nf_cap_cost",
+        "d2",
+        "cf9",
+        "n3f_cap_guard",
+        "nf_cap_training",
+        "nf_cap_finn",
+        "n3f_cap_charge",
+        "dt2",
+        "dq1",
+        "nf_cap_husk",
+        "nf_cap_go",
+        "cf11",
+        "nf_cap_tune",
+        "dt4",
+        "nf_cap_wait",
+        "cf13"
+      ],
+      "epicCalls": [],
+      "choiceLabels": [],
+      "store": {},
+      "allEvents": [
+        {
+          "event": "voice",
+          "id": "m1",
+          "t": 0
+        },
+        {
+          "event": "voice",
+          "id": "d1",
+          "t": 2.9500000000000006
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_tape",
+          "t": 3.250000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_names",
+          "t": 3.350000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_cost",
+          "t": 3.6900000000000013
+        },
+        {
+          "event": "voice",
+          "id": "d2",
+          "t": 3.7900000000000014
+        },
+        {
+          "event": "voice",
+          "id": "cf9",
+          "t": 4.0600000000000005
+        },
+        {
+          "event": "voice",
+          "id": "n3f_cap_guard",
+          "t": 4.16
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 4.26,
+          "aid": "n3f_cap_guard"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 8.899999999999984,
+          "aid": "n3f_cap_guard"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 9.23999999999999,
+          "aid": "n3f_cap_guard"
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_training",
+          "t": 9.479999999999984
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_finn",
+          "t": 9.579999999999984
+        },
+        {
+          "event": "voice",
+          "id": "n3f_cap_charge",
+          "t": 9.87999999999998
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 9.979999999999979,
+          "aid": "n3f_cap_charge"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 15.619999999999859,
+          "aid": "n3f_cap_charge"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 15.959999999999864,
+          "aid": "n3f_cap_charge"
+        },
+        {
+          "event": "voice",
+          "id": "dt2",
+          "t": 16.27999999999986
+        },
+        {
+          "event": "voice",
+          "id": "dq1",
+          "t": 16.82999999999985
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_husk",
+          "t": 17.179999999999843
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_go",
+          "t": 17.279999999999845
+        },
+        {
+          "event": "voice",
+          "id": "cf11",
+          "t": 17.69999999999984
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 17.79999999999984,
+          "aid": "cf11"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 22.719999999999736,
+          "aid": "cf11"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 22.719999999999736,
+          "aid": "cf11"
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_tune",
+          "t": 26.399999999999775
+        },
+        {
+          "event": "voice",
+          "id": "dt4",
+          "t": 26.499999999999776
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_wait",
+          "t": 26.599999999999778
+        },
+        {
+          "event": "voice",
+          "id": "cf13",
+          "t": 26.69999999999978
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 26.79999999999978,
+          "aid": "cf13"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 31.799999999999674,
+          "aid": "cf13"
+        }
+      ],
+      "replaySamples": []
+    },
+    {
+      "name": "captain-hard-locked",
+      "scene": 9,
+      "diff": 2,
+      "t": 37.54,
+      "falls": 0,
+      "stats": [
+        {
+          "phase": 0,
+          "training": false,
+          "kindOnly": "swing",
+          "kinds": [
+            "swing"
+          ],
+          "aid": "n3f_cap_guard",
+          "maxFoe": 5,
+          "foe": 0,
+          "blocked": 2,
+          "evades": 0,
+          "hits": 5,
+          "travel": 0.636,
+          "activeTime": 6.4,
+          "state": "won",
+          "hp": 7,
+          "damage": 0
+        },
+        {
+          "phase": 1,
+          "training": false,
+          "kindOnly": "charge",
+          "kinds": [
+            "charge"
+          ],
+          "aid": "n3f_cap_charge",
+          "maxFoe": 5,
+          "foe": 0,
+          "blocked": 0,
+          "evades": 2,
+          "hits": 5,
+          "travel": 11.12999999999999,
+          "activeTime": 7.24,
+          "state": "won",
+          "hp": 7,
+          "damage": 0
+        },
+        {
+          "phase": 2,
+          "training": false,
+          "kindOnly": null,
+          "kinds": [
+            "charge",
+            "swing",
+            "grab"
+          ],
+          "aid": "cf11",
+          "maxFoe": 7,
+          "foe": 0,
+          "blocked": 1,
+          "evades": 2,
+          "hits": 7,
+          "travel": 8.903999999999993,
+          "activeTime": 8.84,
+          "state": "won",
+          "hp": 7,
+          "damage": 0
+        },
+        {
+          "phase": 1,
+          "training": false,
+          "kindOnly": "grab",
+          "kinds": [
+            "grab"
+          ],
+          "aid": "cf13",
+          "maxFoe": 1,
+          "foe": 0,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 1,
+          "travel": 6.889999999999995,
+          "activeTime": 3.4,
+          "state": "won",
+          "hp": 7,
+          "damage": 0
+        }
+      ],
+      "voice": [
+        "m1",
+        "d1",
+        "nf_cap_tape",
+        "nf_cap_names",
+        "nf_cap_cost",
+        "d2",
+        "cf9",
+        "n3f_cap_guard",
+        "nf_cap_training",
+        "nf_cap_finn",
+        "n3f_cap_charge",
+        "dq3",
+        "nf_cap_locked",
+        "dt2",
+        "cf11",
+        "nf_cap_tune",
+        "dt4",
+        "nf_cap_wait",
+        "cf13"
+      ],
+      "epicCalls": [],
+      "choiceLabels": [],
+      "store": {},
+      "allEvents": [
+        {
+          "event": "voice",
+          "id": "m1",
+          "t": 0
+        },
+        {
+          "event": "voice",
+          "id": "d1",
+          "t": 2.9500000000000006
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_tape",
+          "t": 3.250000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_names",
+          "t": 3.350000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_cost",
+          "t": 3.6900000000000013
+        },
+        {
+          "event": "voice",
+          "id": "d2",
+          "t": 3.7900000000000014
+        },
+        {
+          "event": "voice",
+          "id": "cf9",
+          "t": 4.0600000000000005
+        },
+        {
+          "event": "voice",
+          "id": "n3f_cap_guard",
+          "t": 4.16
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 4.26,
+          "aid": "n3f_cap_guard"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 10.659999999999947,
+          "aid": "n3f_cap_guard"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 10.999999999999952,
+          "aid": "n3f_cap_guard"
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_training",
+          "t": 11.239999999999947
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_finn",
+          "t": 11.339999999999947
+        },
+        {
+          "event": "voice",
+          "id": "n3f_cap_charge",
+          "t": 11.639999999999942
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 11.739999999999942,
+          "aid": "n3f_cap_charge"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 18.979999999999787,
+          "aid": "n3f_cap_charge"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 19.319999999999776,
+          "aid": "n3f_cap_charge"
+        },
+        {
+          "event": "voice",
+          "id": "dq3",
+          "t": 19.63999999999977
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_locked",
+          "t": 19.73999999999977
+        },
+        {
+          "event": "voice",
+          "id": "dt2",
+          "t": 19.839999999999772
+        },
+        {
+          "event": "voice",
+          "id": "cf11",
+          "t": 19.939999999999774
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 20.039999999999775,
+          "aid": "cf11"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 28.879999999999587,
+          "aid": "cf11"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 28.879999999999587,
+          "aid": "cf11"
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_tune",
+          "t": 32.5599999999996
+        },
+        {
+          "event": "voice",
+          "id": "dt4",
+          "t": 32.6599999999996
+        },
+        {
+          "event": "voice",
+          "id": "nf_cap_wait",
+          "t": 32.7599999999996
+        },
+        {
+          "event": "voice",
+          "id": "cf13",
+          "t": 32.8599999999996
+        },
+        {
+          "event": "mode",
+          "m": "arena",
+          "t": 32.9599999999996,
+          "aid": "cf13"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 36.35999999999953,
+          "aid": "cf13"
+        }
+      ],
+      "replaySamples": []
+    },
+    {
+      "name": "hand-reciprocity",
+      "scene": 10,
+      "diff": 1,
+      "t": 11.34,
+      "falls": 0,
+      "stats": [],
+      "voice": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "nf_rec_tape",
+        "nf_rec_ask",
+        "nf_rec_who",
+        "nf_rec_no",
+        "e5",
+        "nf_finn_motor",
+        "nf_charlie_stair",
+        "nf_choose_tape",
+        "nf_charlie_leave",
+        "e7",
+        "nf_hand_trust",
+        "nf_hand_hold",
+        "h1",
+        "h2",
+        "n3f_hand_action",
+        "n3f_hand_reply",
+        "h3",
+        "h4",
+        "nf_hand_water",
+        "nf_hand_just",
+        "nf_hand_before",
+        "h5",
+        "z1",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "epicCalls": [
+        [
+          "escape",
+          true
+        ],
+        [
+          "ward"
+        ]
+      ],
+      "choiceLabels": [
+        [
+          "Take Charlie's hand",
+          "Take the tape and run"
+        ]
+      ],
+      "store": {
+        "epic.wardRecord": "keep",
+        "epic.escapeRoute": "hand",
+        "epic.charlieSharedLoad": true,
+        "epic.finnYardHold": false,
+        "ends": [
+          "hand"
+        ]
+      },
+      "allEvents": [
+        {
+          "event": "voice",
+          "id": "e1",
+          "t": 1.1900000000000002
+        },
+        {
+          "event": "voice",
+          "id": "e2",
+          "t": 1.6500000000000006
+        },
+        {
+          "event": "voice",
+          "id": "e3",
+          "t": 1.7500000000000007
+        },
+        {
+          "event": "voice",
+          "id": "e4",
+          "t": 1.8500000000000008
+        },
+        {
+          "event": "voice",
+          "id": "nf_rec_tape",
+          "t": 1.9500000000000008
+        },
+        {
+          "event": "voice",
+          "id": "nf_rec_ask",
+          "t": 2.0500000000000007
+        },
+        {
+          "event": "voice",
+          "id": "nf_rec_who",
+          "t": 2.150000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_rec_no",
+          "t": 2.250000000000001
+        },
+        {
+          "event": "voice",
+          "id": "e5",
+          "t": 2.350000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_finn_motor",
+          "t": 2.450000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_charlie_stair",
+          "t": 2.550000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_choose_tape",
+          "t": 2.790000000000002
+        },
+        {
+          "event": "voice",
+          "id": "nf_charlie_leave",
+          "t": 2.890000000000002
+        },
+        {
+          "event": "voice",
+          "id": "e7",
+          "t": 2.990000000000002
+        },
+        {
+          "event": "mode",
+          "m": "choice",
+          "t": 3.090000000000002,
+          "aid": "e7"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 3.090000000000002,
+          "aid": "e7"
+        },
+        {
+          "event": "voice",
+          "id": "nf_hand_trust",
+          "t": 3.090000000000002
+        },
+        {
+          "event": "voice",
+          "id": "nf_hand_hold",
+          "t": 3.190000000000002
+        },
+        {
+          "event": "voice",
+          "id": "h1",
+          "t": 3.2900000000000023
+        },
+        {
+          "event": "voice",
+          "id": "h2",
+          "t": 4.310000000000002
+        },
+        {
+          "event": "voice",
+          "id": "n3f_hand_action",
+          "t": 4.410000000000002
+        },
+        {
+          "event": "voice",
+          "id": "n3f_hand_reply",
+          "t": 4.510000000000002
+        },
+        {
+          "event": "ward",
+          "t": 4.610000000000001
+        },
+        {
+          "event": "voice",
+          "id": "h3",
+          "t": 4.96
+        },
+        {
+          "event": "voice",
+          "id": "h4",
+          "t": 5.06
+        },
+        {
+          "event": "voice",
+          "id": "nf_hand_water",
+          "t": 7.179999999999993
+        },
+        {
+          "event": "voice",
+          "id": "nf_hand_just",
+          "t": 7.279999999999992
+        },
+        {
+          "event": "voice",
+          "id": "nf_hand_before",
+          "t": 7.379999999999992
+        },
+        {
+          "event": "voice",
+          "id": "h5",
+          "t": 7.4799999999999915
+        },
+        {
+          "event": "voice",
+          "id": "z1",
+          "t": 8.139999999999993
+        },
+        {
+          "event": "voice",
+          "id": "c1",
+          "t": 9.739999999999993
+        },
+        {
+          "event": "voice",
+          "id": "c2",
+          "t": 9.839999999999993
+        },
+        {
+          "event": "voice",
+          "id": "c3",
+          "t": 9.939999999999992
+        },
+        {
+          "event": "voice",
+          "id": "c4",
+          "t": 10.039999999999992
+        },
+        {
+          "event": "voice",
+          "id": "c5",
+          "t": 10.139999999999992
+        },
+        {
+          "event": "voice",
+          "id": "c6",
+          "t": 10.239999999999991
+        }
+      ],
+      "replaySamples": []
+    },
+    {
+      "name": "run-exposure",
+      "scene": 10,
+      "diff": 1,
+      "t": 11.06,
+      "falls": 0,
+      "stats": [],
+      "voice": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "nf_rec_tape",
+        "nf_rec_ask",
+        "nf_rec_who",
+        "nf_rec_no",
+        "e5",
+        "nf_finn_motor",
+        "nf_charlie_stair",
+        "nf_choose_tape",
+        "nf_charlie_leave",
+        "e7",
+        "nf_run_reason",
+        "n1",
+        "n2",
+        "n3",
+        "n3f_run_radio",
+        "n4",
+        "nf_run_listen",
+        "n5",
+        "n6",
+        "nl_evidence",
+        "n7",
+        "z1",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "epicCalls": [
+        [
+          "escape",
+          false
+        ],
+        [
+          "ward"
+        ]
+      ],
+      "choiceLabels": [
+        [
+          "Take Charlie's hand",
+          "Take the tape and run"
+        ]
+      ],
+      "store": {
+        "epic.finnExposed": true,
+        "epic.wardRecord": "keep",
+        "epic.escapeRoute": "run",
+        "epic.charlieSharedLoad": false,
+        "epic.finnYardHold": true,
+        "ends": [
+          "run"
+        ]
+      },
+      "allEvents": [
+        {
+          "event": "voice",
+          "id": "e1",
+          "t": 1.1900000000000002
+        },
+        {
+          "event": "voice",
+          "id": "e2",
+          "t": 1.6500000000000006
+        },
+        {
+          "event": "voice",
+          "id": "e3",
+          "t": 1.7500000000000007
+        },
+        {
+          "event": "voice",
+          "id": "e4",
+          "t": 1.8500000000000008
+        },
+        {
+          "event": "voice",
+          "id": "nf_rec_tape",
+          "t": 1.9500000000000008
+        },
+        {
+          "event": "voice",
+          "id": "nf_rec_ask",
+          "t": 2.0500000000000007
+        },
+        {
+          "event": "voice",
+          "id": "nf_rec_who",
+          "t": 2.150000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_rec_no",
+          "t": 2.250000000000001
+        },
+        {
+          "event": "voice",
+          "id": "e5",
+          "t": 2.350000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_finn_motor",
+          "t": 2.450000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_charlie_stair",
+          "t": 2.550000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_choose_tape",
+          "t": 2.790000000000002
+        },
+        {
+          "event": "voice",
+          "id": "nf_charlie_leave",
+          "t": 2.890000000000002
+        },
+        {
+          "event": "voice",
+          "id": "e7",
+          "t": 2.990000000000002
+        },
+        {
+          "event": "mode",
+          "m": "choice",
+          "t": 3.090000000000002,
+          "aid": "e7"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 3.090000000000002,
+          "aid": "e7"
+        },
+        {
+          "event": "voice",
+          "id": "nf_run_reason",
+          "t": 3.090000000000002
+        },
+        {
+          "event": "voice",
+          "id": "n1",
+          "t": 3.3500000000000023
+        },
+        {
+          "event": "voice",
+          "id": "n2",
+          "t": 4.050000000000003
+        },
+        {
+          "event": "voice",
+          "id": "n3",
+          "t": 4.150000000000003
+        },
+        {
+          "event": "voice",
+          "id": "n3f_run_radio",
+          "t": 4.250000000000003
+        },
+        {
+          "event": "voice",
+          "id": "n4",
+          "t": 4.350000000000002
+        },
+        {
+          "event": "voice",
+          "id": "nf_run_listen",
+          "t": 4.450000000000002
+        },
+        {
+          "event": "voice",
+          "id": "n5",
+          "t": 5.990000000000014
+        },
+        {
+          "event": "voice",
+          "id": "n6",
+          "t": 6.090000000000014
+        },
+        {
+          "event": "ward",
+          "t": 6.190000000000014
+        },
+        {
+          "event": "voice",
+          "id": "nl_evidence",
+          "t": 6.190000000000014
+        },
+        {
+          "event": "voice",
+          "id": "n7",
+          "t": 6.6300000000000106
+        },
+        {
+          "event": "voice",
+          "id": "z1",
+          "t": 7.86000000000001
+        },
+        {
+          "event": "voice",
+          "id": "c1",
+          "t": 9.46000000000001
+        },
+        {
+          "event": "voice",
+          "id": "c2",
+          "t": 9.56000000000001
+        },
+        {
+          "event": "voice",
+          "id": "c3",
+          "t": 9.660000000000009
+        },
+        {
+          "event": "voice",
+          "id": "c4",
+          "t": 9.760000000000009
+        },
+        {
+          "event": "voice",
+          "id": "c5",
+          "t": 9.860000000000008
+        },
+        {
+          "event": "voice",
+          "id": "c6",
+          "t": 9.960000000000008
+        }
+      ],
+      "replaySamples": []
+    },
+    {
+      "name": "run-shaun-otherwise",
+      "scene": 10,
+      "diff": 1,
+      "t": 11.06,
+      "falls": 0,
+      "stats": [],
+      "voice": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "nf_rec_tape",
+        "nf_rec_ask",
+        "nf_rec_who",
+        "nf_rec_no",
+        "e5",
+        "nf_finn_motor",
+        "nf_charlie_stair",
+        "nf_choose_tape",
+        "nf_charlie_leave",
+        "e7",
+        "nf_run_reason",
+        "n1",
+        "n2",
+        "n3",
+        "nf_run_shaun_no",
+        "n4",
+        "nf_run_listen",
+        "n5",
+        "n6",
+        "nf_run_finn",
+        "n7",
+        "z1",
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "epicCalls": [
+        [
+          "escape",
+          false
+        ],
+        [
+          "ward"
+        ]
+      ],
+      "choiceLabels": [
+        [
+          "Take Charlie's hand",
+          "Take the tape and run"
+        ]
+      ],
+      "store": {
+        "epic.wardRecord": "destroy",
+        "epic.escapeRoute": "run",
+        "epic.charlieSharedLoad": false,
+        "epic.finnYardHold": true,
+        "ends": [
+          "run"
+        ]
+      },
+      "allEvents": [
+        {
+          "event": "voice",
+          "id": "e1",
+          "t": 1.1900000000000002
+        },
+        {
+          "event": "voice",
+          "id": "e2",
+          "t": 1.6500000000000006
+        },
+        {
+          "event": "voice",
+          "id": "e3",
+          "t": 1.7500000000000007
+        },
+        {
+          "event": "voice",
+          "id": "e4",
+          "t": 1.8500000000000008
+        },
+        {
+          "event": "voice",
+          "id": "nf_rec_tape",
+          "t": 1.9500000000000008
+        },
+        {
+          "event": "voice",
+          "id": "nf_rec_ask",
+          "t": 2.0500000000000007
+        },
+        {
+          "event": "voice",
+          "id": "nf_rec_who",
+          "t": 2.150000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_rec_no",
+          "t": 2.250000000000001
+        },
+        {
+          "event": "voice",
+          "id": "e5",
+          "t": 2.350000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_finn_motor",
+          "t": 2.450000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_charlie_stair",
+          "t": 2.550000000000001
+        },
+        {
+          "event": "voice",
+          "id": "nf_choose_tape",
+          "t": 2.790000000000002
+        },
+        {
+          "event": "voice",
+          "id": "nf_charlie_leave",
+          "t": 2.890000000000002
+        },
+        {
+          "event": "voice",
+          "id": "e7",
+          "t": 2.990000000000002
+        },
+        {
+          "event": "mode",
+          "m": "choice",
+          "t": 3.090000000000002,
+          "aid": "e7"
+        },
+        {
+          "event": "mode",
+          "m": "none",
+          "t": 3.090000000000002,
+          "aid": "e7"
+        },
+        {
+          "event": "voice",
+          "id": "nf_run_reason",
+          "t": 3.090000000000002
+        },
+        {
+          "event": "voice",
+          "id": "n1",
+          "t": 3.3500000000000023
+        },
+        {
+          "event": "voice",
+          "id": "n2",
+          "t": 4.050000000000003
+        },
+        {
+          "event": "voice",
+          "id": "n3",
+          "t": 4.150000000000003
+        },
+        {
+          "event": "voice",
+          "id": "nf_run_shaun_no",
+          "t": 4.250000000000003
+        },
+        {
+          "event": "voice",
+          "id": "n4",
+          "t": 4.350000000000002
+        },
+        {
+          "event": "voice",
+          "id": "nf_run_listen",
+          "t": 4.450000000000002
+        },
+        {
+          "event": "voice",
+          "id": "n5",
+          "t": 5.990000000000014
+        },
+        {
+          "event": "voice",
+          "id": "n6",
+          "t": 6.090000000000014
+        },
+        {
+          "event": "ward",
+          "t": 6.190000000000014
+        },
+        {
+          "event": "voice",
+          "id": "nf_run_finn",
+          "t": 6.190000000000014
+        },
+        {
+          "event": "voice",
+          "id": "n7",
+          "t": 6.6300000000000106
+        },
+        {
+          "event": "voice",
+          "id": "z1",
+          "t": 7.86000000000001
+        },
+        {
+          "event": "voice",
+          "id": "c1",
+          "t": 9.46000000000001
+        },
+        {
+          "event": "voice",
+          "id": "c2",
+          "t": 9.56000000000001
+        },
+        {
+          "event": "voice",
+          "id": "c3",
+          "t": 9.660000000000009
+        },
+        {
+          "event": "voice",
+          "id": "c4",
+          "t": 9.760000000000009
+        },
+        {
+          "event": "voice",
+          "id": "c5",
+          "t": 9.860000000000008
+        },
+        {
+          "event": "voice",
+          "id": "c6",
+          "t": 9.960000000000008
+        }
+      ],
+      "replaySamples": []
+    }
+  ]
+}

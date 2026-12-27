@@ -1,0 +1,746 @@
+[
+  {
+    "id": "da_f_chart1",
+    "expected": "Someone left a pressure chart nailed to the wall. They crossed out the numbers and wrote their names underneath.",
+    "recognized": "Someone left a pressure chart nailed to the wall. They crossed out the numbers and wrote their names underneath.",
+    "duration": 6.487,
+    "wer": 0.0,
+    "sha256": "d613ad4d0caf1d2f0ce54653acc4a9ce3e316131536c6b28d9cc38e5e3f09065"
+  },
+  {
+    "id": "da_f_chart2",
+    "expected": "There's a bypass marked on it. When we reach the last bank, we'll be able to empty it through a single valve.",
+    "recognized": "There's a bypass marked on it. When we reach the last bank, we'll be able to empty it through a single valve.",
+    "duration": 7.404,
+    "wer": 0.0,
+    "sha256": "c4611c36300433c58166b84922bf86e9f558738ff7ff7a945a4a736b0e7b90e9"
+  },
+  {
+    "id": "da_f_names2",
+    "expected": "Leave them where they are. Somebody might come back looking for one.",
+    "recognized": "Leave them where they are! Somebody might come back looking for one.",
+    "duration": 4.8,
+    "wer": 0.0,
+    "sha256": "70a73f182dcb99283b917aafd4ea5af090fb3f1190922492d3ab3be9844952f8"
+  },
+  {
+    "id": "da_r_map1",
+    "expected": "You looking for a way across? Old maintenance map under the bench. Nobody pays me to tell you that.",
+    "recognized": "You looking for a way across? Old maintenance map under the bench. Nobody pays me to tell you that.",
+    "duration": 6.88,
+    "wer": 0.0,
+    "sha256": "a031281dc8e2960dceb1c09bb8f6731e976753c9cf75c3f753476f65eaa889f6"
+  },
+  {
+    "id": "da_r_map2",
+    "expected": "There it is. A maintenance footway cuts across the tram routes. That saves us a stretch of exposed track.",
+    "recognized": "There it is. A maintenance footway cuts across the tram routes. That saves us a stretch of exposed track.",
+    "duration": 9.92,
+    "wer": 0.0,
+    "sha256": "ca758bc0cf006405185d00c571a4fd080b3e68077f33b1451a1da0537dc1205e"
+  },
+  {
+    "id": "da_r_whistle2",
+    "expected": "Keep it. It doesn't belong in a box.",
+    "recognized": "Keep it. It doesn't belong in a box.",
+    "duration": 2.8,
+    "wer": 0.0,
+    "sha256": "7d660290193431a2326df609e8901e7715a0ef7bd3ee6dc0a37894f3da2e602f"
+  },
+  {
+    "id": "da_l_bait",
+    "expected": "They're not just talking to each other. They're listening for us.",
+    "recognized": "They're not just talking to each other. They're listening for us.",
+    "duration": 4.272,
+    "wer": 0.0,
+    "sha256": "4415a6f98fdb1f819fe25d000d253a2b667755bbfe321c295a94d248772c35b4"
+  },
+  {
+    "id": "da_l_quiet",
+    "expected": "Back away from the receiver a second. Let them go quiet. Then we take the arch.",
+    "recognized": "Back away from the receiver a second. Let them go quiet. Then we take the arch.",
+    "duration": 5.236,
+    "wer": 0.0,
+    "sha256": "944c24babe981b6fe7951ca80d510ef3b92e1dd065108599af19a0b96a3cf2a9"
+  },
+  {
+    "id": "da_l_daughter",
+    "expected": "She used to count the bells. Even when she was tiny. She knew which part of the city we were in just by listening.",
+    "recognized": "She used to count the bells. Even when she was tiny, she knew which part of the city we were in just by listening.",
+    "duration": 7.353,
+    "wer": 0.0,
+    "sha256": "eba909f3645cdeb094628c21f187a52691377773b744f1457b5db0e1e447780a"
+  },
+  {
+    "id": "da_l_release",
+    "expected": "There. Last footstep. Go.",
+    "recognized": "There. Last footstep. Go.",
+    "duration": 3.72,
+    "wer": 0.0,
+    "sha256": "627e7152b29b724a9037a1c38c89950cf7369beee47694081d0e6d0be81da773"
+  },
+  {
+    "id": "db_r01",
+    "expected": "Wait. Those aren't footsteps. There's a machine counting something, one mark at a time.",
+    "recognized": "Wait, those aren't footsteps. There's a machine counting something. One market of time.",
+    "duration": 6.067,
+    "wer": 0.188,
+    "sha256": "7edb60bd1017b9f8d56af623d7538edfbd571881e9d4cb793afd7bfc225b2e1f"
+  },
+  {
+    "id": "db_r02",
+    "expected": "Mara. Ivo. Edda. They were people before they were entries in this book.",
+    "recognized": "Mara, Evo, Edda. They were people before they were entries in this book.",
+    "duration": 7.065,
+    "wer": 0.077,
+    "sha256": "9ca38ff2c46685fbca293c1ffb0357928f270765a89d5bfefe8335fa5ecc14a5"
+  },
+  {
+    "id": "db_r03",
+    "expected": "That is the dispatch seal. Match it, and the ledger drawer should release. The chimes are your key.",
+    "recognized": "That is the dispatch seal. Match it and the ledger drawer should release. The chimes are your key.",
+    "duration": 8.204,
+    "wer": 0.0,
+    "sha256": "45104b05e7cd4e2110a9e1303ab1f13bf77ca46aab1b195d9a25e05575978582"
+  },
+  {
+    "id": "db_w02",
+    "expected": "Hear the chamber opening? The water was holding that whole ceiling of sound in. It is a different room now.",
+    "recognized": "Here the chamber opening, the water was holding that whole ceiling of sound in. It is a different room now.",
+    "duration": 6.681,
+    "wer": 0.05,
+    "sha256": "9ba5e94547fac01685994a74ee8aef010da0cd509e0ee7b9ece04a080fa60d52"
+  },
+  {
+    "id": "db_wx3",
+    "expected": "I can reach this valve. There. If that takes some strain off the pump, we'll have a better chance.",
+    "recognized": "I can reach this valve. There. If that takes some strain off the pump, we'll have a better chance.",
+    "duration": 7.258,
+    "wer": 0.0,
+    "sha256": "90880d2196e807c6b8dff26beee90c114f299d10ad11c25916b8601a6eeab16a"
+  },
+  {
+    "id": "db_c01",
+    "expected": "Wait. Is it me, or has the city gone away?",
+    "recognized": "Wait, is it me? Oh, has the city gone away?",
+    "duration": 4.177,
+    "wer": 0.1,
+    "sha256": "fcffa4bb64f831c4761aae26ab303a961f63988169f6f8881f681942c1bb8899"
+  },
+  {
+    "id": "db_c02",
+    "expected": "That was no hymn. Someone was teaching a child to find a door with their ears.",
+    "recognized": "That was no him. Someone was teaching a child to find a door with their ears.",
+    "duration": 5.444,
+    "wer": 0.062,
+    "sha256": "5faf43ce94ec945d3afe6a3927e3d4f6a68de7bebf078e3e72a960572ed0616b"
+  },
+  {
+    "id": "db_c03",
+    "expected": "Names in the ledger. Numbers in this room. Somewhere between the two, people stopped being people.",
+    "recognized": "Names in the ledger, numbers in this room. Somewhere between the two, people stopped being people.",
+    "duration": 11.12,
+    "wer": 0.0,
+    "sha256": "2916d5bd3c5e7fd4290063529e1e39df4a69b372773bfee4df5eff282d234399"
+  },
+  {
+    "id": "db_near",
+    "expected": "You're beside it now. Press interact if you want to look more closely.",
+    "recognized": "You're beside it now. Press Interact if you want to look more closely.",
+    "duration": 4.617,
+    "wer": 0.0,
+    "sha256": "096ec5633dde08328d56f15e529389dbab980e9342d43de736c1a1c65f4b1f52"
+  },
+  {
+    "id": "db_c04",
+    "expected": "I'm here. Follow my voice.",
+    "recognized": "I'm here. Follow my voice.",
+    "duration": 2.654,
+    "wer": 0.0,
+    "sha256": "8f50c1548bb99764238aa0528016fb36ccce9b50e723c5c66ec024a43bf98dbe"
+  },
+  {
+    "id": "dc_ward_testimony_pro",
+    "expected": "Someone risked their life keeping that. I'll remember the voice, even if I leave the names.",
+    "recognized": "Someone risked their life keeping that. I'll remember the voice, even if I leave the names.",
+    "duration": 6.291,
+    "wer": 0.0,
+    "sha256": "0c43b3693c540e238900dee96364da55088a0ac3e3d584149a2a2872672ee473"
+  },
+  {
+    "id": "dc_tunnel_tools",
+    "expected": "An old toolbox. Another bolt. Someone's been making places to hide down here.",
+    "recognized": "An old toolbox, another bolt. Someone's been making places to hide down here.",
+    "duration": 6.543,
+    "wer": 0.0,
+    "sha256": "985dcc0d81633d1d6049a2c053c0bd49e3d31c972c56e0bb4f9e19350a7e904d"
+  },
+  {
+    "id": "dc_tower_clamp",
+    "expected": "A rail clamp, still attached to a safety line. I can use this across the gantries.",
+    "recognized": "A rail clamp, still attached to a safety line. I can use this across the gantries.",
+    "duration": 6.412,
+    "wer": 0.0,
+    "sha256": "3e8ee9f30b327e45b4a36b75ba7ef94f47abcd1f324815b2d9b341991ec90d6e"
+  },
+  {
+    "id": "dc_tower_reply",
+    "expected": "A voice that never reached anybody. Not until tonight.",
+    "recognized": "a voice that never reached anybody. Not until tonight.",
+    "duration": 3.484,
+    "wer": 0.0,
+    "sha256": "8846b658635ceab0805898293e92af1cbd6e14a33402080cb0b93b38986fd231"
+  },
+  {
+    "id": "dm_market_switch",
+    "expected": "Hear that loose wire? A listening post. There used to be a public telephone here.",
+    "recognized": "Hear that, Loose Wire? A listening post? There used to be a public telephone here.",
+    "duration": 5.548,
+    "wer": 0.0,
+    "sha256": "66cbb28d84bca5e89a07802b509c62525aa7095f913cb89e90a042e22b61df67"
+  },
+  {
+    "id": "dm_market_ledger_lost",
+    "expected": "Shaun. There's no date beside his name. We write down the missing, not the dead. There's a difference.",
+    "recognized": "Sean, there's no date beside his name. We write down the missing, not the dead. There's a difference.",
+    "duration": 11.656,
+    "wer": 0.0,
+    "sha256": "e835a2fe368abf7ef6b0e8380ef8915ac2b613c2fc18da99d807e1ef553fd0d4"
+  },
+  {
+    "id": "dm_arcade_radio_reply",
+    "expected": "They're playing recordings of people who aren't there.",
+    "recognized": "They're playing recordings of people who aren't there.",
+    "duration": 2.24,
+    "wer": 0.0,
+    "sha256": "651ff487ab9a4b4bfb8fa317b406d72ce5a43369cd06555c18fe1ef9857c554f"
+  },
+  {
+    "id": "dm_arcade_machine_reply",
+    "expected": "So wait for the ping. Not the first movement.",
+    "recognized": "So wait for the ping. Not the first movement.",
+    "duration": 4.146,
+    "wer": 0.0,
+    "sha256": "e3cc9e7282380b4ed54ee029bdf591f0f13826429aba64949719b3345115de45"
+  },
+  {
+    "id": "dm_arcade_stakes",
+    "expected": "You win, I give you the lead. You lose, and I still have a conscience. Just don't tell anybody.",
+    "recognized": "You win. I give you the lead. You lose and I still have a conscience. Just don't tell anybody.",
+    "duration": 10.453,
+    "wer": 0.0,
+    "sha256": "e48e0ca442c1c6deee51b7ac2dcf1250dc895e7a9fd5be9b7777b62d7f213a55"
+  },
+  {
+    "id": "dm_arcade_point",
+    "expected": "One more. This one's got a nasty little twist.",
+    "recognized": "One more. This one's got a nasty little twist.",
+    "duration": 3.218,
+    "wer": 0.0,
+    "sha256": "cfd4dc3f005e51ab4f1d53b690e62111469294d1c672ea5e866f88d807668dd9"
+  },
+  {
+    "id": "dm_church_stair_unknown",
+    "expected": "A service stair. Someone has left a pebble under the bottom step. That could be useful in the nave.",
+    "recognized": "A service stare. Someone has left a pebble under the bottom step. That could be useful in the nave.",
+    "duration": 7.235,
+    "wer": 0.053,
+    "sha256": "37cc7487470e46a1cf6ed55a8729878d0d47b7be92594a2b680daaa5532d6d47"
+  },
+  {
+    "id": "dm_church_cache",
+    "expected": "Got it. Someone's been hiding things here.",
+    "recognized": "Got it. Someone's been hiding things here.",
+    "duration": 3.548,
+    "wer": 0.0,
+    "sha256": "0558cd41b1cf2e5680d7b7b19f07993d225ab9fa9da360a6af939a85b095e0bd"
+  },
+  {
+    "id": "dm_church_chapel",
+    "expected": "If the light knows everything, why do they need so many wardens? There. I've said it. Don't tell anyone.",
+    "recognized": "If the light knows everything, why do they need so many wardens? There, I've said it. Don't tell anyone.",
+    "duration": 12.023,
+    "wer": 0.0,
+    "sha256": "090f11e05688cb0e55dc55a43bd7d2d706ad196bee4eccf7e208276193089687"
+  },
+  {
+    "id": "dm_church_chapel_reply",
+    "expected": "Even their own priests are frightened. Come on. The bells aren't going to ring forever.",
+    "recognized": "Even their own priests are frightened. Come on. The bells aren't going to ring forever.",
+    "duration": 6.121,
+    "wer": 0.0,
+    "sha256": "055ba26282a92e6a20dc161240bf89ee4616cbdb1b82783b1c48137efb704bdf"
+  },
+  {
+    "id": "df_lara_arrive",
+    "expected": "Easy. Hear the fire? You're here with me, for now. Find my feet.",
+    "recognized": "Easy. Hear the fire? You're here with me for now. Find my feet.",
+    "duration": 6.4,
+    "wer": 0.0,
+    "sha256": "756d9945a2d3a54ac0f18d885380732a6afd3f470259d1e83987e59b037f9207"
+  },
+  {
+    "id": "df_lara_ready",
+    "expected": "Listen before you move. Fear makes you hurry. Let it pass.",
+    "recognized": "Listen before you move. Fear makes you hurry. Let it pass.",
+    "duration": 4.8,
+    "wer": 0.0,
+    "sha256": "01531a7328bb4fa519eab40419cf2364cf951a14b69432d5350760c22a639375"
+  },
+  {
+    "id": "df_lara_release",
+    "expected": "And when the fighting stops? Listen again. You might hear something you didn't expect.",
+    "recognized": "And when the fighting stops, listen again. You might hear something you didn't expect.",
+    "duration": 6.0,
+    "wer": 0.0,
+    "sha256": "a68172afbc1daffd5eb4a3eef637a6eb2e809e9a3d0e597791223317ae9bb1fe"
+  },
+  {
+    "id": "df_captain_approach",
+    "expected": "You heard me coming. Good.",
+    "recognized": "You heard me coming. Good.",
+    "duration": 2.501,
+    "wer": 0.0,
+    "sha256": "0e2953b54546e4b70b090789bad363acf9cb9c2e7ffc641329e2356f67dc81aa"
+  },
+  {
+    "id": "df_captain_pause",
+    "expected": "That was my tune. Why does he know it?",
+    "recognized": "That was my tune. Why does he know it?",
+    "duration": 3.426,
+    "wer": 0.0,
+    "sha256": "95f689991542319a8d23dd0aaf0f1a113716b258d801bade1781f43128c7c037"
+  },
+  {
+    "id": "df_charlie_breath",
+    "expected": "That sound. I know that sound.",
+    "recognized": "That sound. I know that sound.",
+    "duration": 2.827,
+    "wer": 0.0,
+    "sha256": "22db7969b66c5e9f7fd46f406cbe22de4a3b921972c1023a1ad1184ec4790b20"
+  },
+  {
+    "id": "df_tape_near",
+    "expected": "The tape. It's still here.",
+    "recognized": "the tape. It's still here.",
+    "duration": 2.247,
+    "wer": 0.0,
+    "sha256": "9b08bdc48dc54ae635af2ee44c25ed7ca11d2e442ba550aba1620187cc914b3d"
+  },
+  {
+    "id": "df_finn_cut",
+    "expected": "Agent? Answer me.",
+    "recognized": "Agent, answer me!",
+    "duration": 2.188,
+    "wer": 0.0,
+    "sha256": "dda3e82ea1bb4bead0aab43555cce30c24a5d3f0f0323be675cec579e37fc147"
+  },
+  {
+    "id": "df_hand_beat",
+    "expected": "I'm here. Take your time.",
+    "recognized": "I'm here. Take your time.",
+    "duration": 2.72,
+    "wer": 0.0,
+    "sha256": "4e7cdbc9fb45b4cfc7dbd73381a62dd4773338d14ec0ba238499a23fba55b2a6"
+  },
+  {
+    "id": "df_run_beat",
+    "expected": "I can still hear him.",
+    "recognized": "I can still hear him.",
+    "duration": 2.237,
+    "wer": 0.0,
+    "sha256": "dab0f97ba3e2d8e3b64390401c8b7ab30cf194df62cccb53256574517b487049"
+  },
+  {
+    "id": "da_f_gallery",
+    "expected": "We're out of sight. The valve rack is hissing ahead. The side passages are yours to explore. If you find something, press Interact.",
+    "recognized": "We're out of sight! The Valrak is hissing ahead. The side passages are yours to explore. If you find something, press Interact.",
+    "duration": 10.153,
+    "wer": 0.083,
+    "sha256": "3de9d5e3a42748a5c54cfa022d8184190573cf40574ee6affddfb852ed055798"
+  },
+  {
+    "id": "da_f_names",
+    "expected": "These aren't maintenance markings. They're names. Someone has been scratching the names of the missing into the pipes.",
+    "recognized": "These aren't maintenance markings. They're names. Someone has been scratching the names of the missing into the pipes.",
+    "duration": 9.44,
+    "wer": 0.0,
+    "sha256": "c9593163e5a8611432fb445e0244a713c7ba097aff77bccf906cbeba39af4c0f"
+  },
+  {
+    "id": "da_r_whistle1",
+    "expected": "Lost property. That's a passenger's whistle. When I was little you could stop a train with it. They don't listen now.",
+    "recognized": "Lust property. That's a passenger's whistle. When I was little, you could stop a train with it. They don't listen now.",
+    "duration": 8.688,
+    "wer": 0.042,
+    "sha256": "3841109c990aef608c5d1faf76f2a27777a915fb37c45ea26025b58ba0f64137"
+  },
+  {
+    "id": "db_rx",
+    "expected": "Loose paper, rustling off the corridor. A duplicate desk? Might be worth a look.",
+    "recognized": "Loose paper, wrestling off the corridor. A duplicate desk? Might be worth a look.",
+    "duration": 6.24,
+    "wer": 0.071,
+    "sha256": "fdf8844fa560d82cbcd2210bd990c80dd9d00e035730792b44371ce13d0165da"
+  },
+  {
+    "id": "db_rx2",
+    "expected": "Appeal returned unopened. Household reports a missing person. Rejected: no address of transfer.",
+    "recognized": "A peel returned unopened. Household reports a missing person. Rejected. No address of transfer.",
+    "duration": 11.433,
+    "wer": 0.154,
+    "sha256": "4b4a0a762ade43ab2488715d386b3951844fd1886b78358cb27bcba5f5d7c948"
+  },
+  {
+    "id": "db_rx3",
+    "expected": "They have to know where someone disappeared to, before they're allowed to report that they've disappeared. Take this copy.",
+    "recognized": "They have to know where someone disappeared to before they're allowed to report that they've disappeared. Take this copy.",
+    "duration": 6.48,
+    "wer": 0.0,
+    "sha256": "34e17beeca1149f77b056b7a06be91f26925736092c25c3acc4192cbd237f731"
+  },
+  {
+    "id": "db_w01",
+    "expected": "Custodial care. That is what they called it. What does a register of missing people have to do with all these pipes?",
+    "recognized": "Custodial care. That is what they called it. What does a register of missing people have to do with all these pipes?",
+    "duration": 8.54,
+    "wer": 0.0,
+    "sha256": "cf5aed6d3014666036c104364b36e8cb02a35651923f41d5e2c07247f24f8ebd"
+  },
+  {
+    "id": "db_wx2",
+    "expected": "Maintenance instruction. Open the return bypass before raising intake pressure. Civic supply must remain allocated to upper districts.",
+    "recognized": "Maintenance instruction. Open the return bypass before raising intake pressure. Civic supply must remain allocated to upper districts.",
+    "duration": 10.976,
+    "wer": 0.0,
+    "sha256": "e98a50015afc9d909ab5eea7088898524757967f64cf21d8637b7e68783d2e6c"
+  },
+  {
+    "id": "db_cx2",
+    "expected": "If the listening exercise frightens you, tap twice. The door will open from the outside. Lesson suspended on further complaint.",
+    "recognized": "If the listening exercise frightens you, tap twice. The door will open from the outside. Lesson suspended on further complaint.",
+    "duration": 12.358,
+    "wer": 0.0,
+    "sha256": "7e4199ced020e1188a5bcc62f871f00d4fc3e942e2124a77710d4b534c5f7e8f"
+  },
+  {
+    "id": "dc_ward_service",
+    "expected": "That's the maintenance bypass. Release the latch now and we won't have to go all the way round the ward if we leave quietly.",
+    "recognized": "That's the maintenance bypass. Release the latch now, and we won't have to go all the way around the ward if we leave quietly.",
+    "duration": 8.24,
+    "wer": 0.038,
+    "sha256": "7ef06f31e48e3f211c2b4c4788d2c0ae7b0223da09aaa826d8c3a40d83bca258"
+  },
+  {
+    "id": "dc_ward_names",
+    "expected": "We've got the witness account separately. Whatever you do with the list, they won't be able to change what we heard.",
+    "recognized": "We've got the witness accounts separately. Whatever you do with the list, they won't be able to change what we heard.",
+    "duration": 6.16,
+    "wer": 0.043,
+    "sha256": "4b382df322ba22f49596387ce7c8b334c9e24cd91c06517f14042d655db66983"
+  },
+  {
+    "id": "dc_tunnel_hint",
+    "expected": "Drainage recesses. Safer places to stop, if you can reach one. Listen for a clinking toolbox.",
+    "recognized": "Trainage recesses. Safe replaces to stop if you can reach one. Listen for a clinking toolbox.",
+    "duration": 7.12,
+    "wer": 0.188,
+    "sha256": "fa7193b83bf7d46fee88be867f05a821fb67635fef92145a45a0acdc756d3fd7"
+  },
+  {
+    "id": "dc_tunnel_note",
+    "expected": "If you are sheltering here, wait for the next pump cycle. Keep out of the warden's hearing. Whoever you are, don't let them hear you run.",
+    "recognized": "If you are sheltering here, wait for the next pump cycle. Keep out of the wardens, hearing, whoever you are, don't let them hear you run.",
+    "duration": 12.563,
+    "wer": 0.071,
+    "sha256": "467e4a0cec7636a194f1b6e7a931f83ba10df70f0a26031e212a45dee4f1c535"
+  },
+  {
+    "id": "dc_tower_hint",
+    "expected": "The relay deck's open. Knocking service panel ahead. Anything else you hear is yours to investigate.",
+    "recognized": "The relay deck's open, knocking service panel ahead. Anything else you hear is yours to investigate.",
+    "duration": 6.72,
+    "wer": 0.0,
+    "sha256": "bfd9f159a0d1d13b626ca4f409efb0c6586cd4ed054f8e50d28053a9908c963f"
+  },
+  {
+    "id": "dc_tower_testimony",
+    "expected": "To anyone on the east receiver. We are still here. If the authorized channel goes quiet, turn the dial past it. We are still here.",
+    "recognized": "to anyone on the East receiver. We are still here. If the authorized channel goes quiet, turn the dial past it. We are still here.",
+    "duration": 13.278,
+    "wer": 0.0,
+    "sha256": "ca37ead9bba8f0003a5ed1dcb6cdb049ffd6e292d1a01804332b9ff93f9f905d"
+  },
+  {
+    "id": "dm_market_switchline",
+    "expected": "Someone's been listening from inside the Lantern House. The old service stair is still open. Remember that. It might be our way around the wardens.",
+    "recognized": "Someone's been listening from inside the lantern house. The old service stair is still open. Remember that? It might be our way around the wardens.",
+    "duration": 11.832,
+    "wer": 0.0,
+    "sha256": "e72bfcaa1255f284ae7942cd7576080ed61c5c7a2026113611c2f9b87506735a"
+  },
+  {
+    "id": "dm_market_memorial",
+    "expected": "Those little bells are for the workers who never came home. The Ministry took away our names. We kept the bells.",
+    "recognized": "Those little bells are for the workers who never came home. The ministry took away our names. We kept the bells.",
+    "duration": 11.28,
+    "wer": 0.0,
+    "sha256": "4fddaec874a064a156090f05150299ff08ef57b44a9f5cbe30e51cbf494b1188"
+  },
+  {
+    "id": "dm_market_ledger",
+    "expected": "There's one name that hasn't been crossed out. Shaun. Someone came back for him. Don't let them tell you that nobody gets out.",
+    "recognized": "There's one name that hasn't been crossed out. Sean, someone came back for him. Don't let them tell you that nobody gets out.",
+    "duration": 9.978,
+    "wer": 0.0,
+    "sha256": "57977cb88c416638042c9676a56651dc7371587197c1109be66587b0e8cf72a4"
+  },
+  {
+    "id": "dm_arcade_entry",
+    "expected": "That's Slater in the far room. Follow his tune when you're ready. Those other machines sound interesting.",
+    "recognized": "at Slater in the far room. Follow his tune when you're ready. Those other machines sound interesting.",
+    "duration": 8.16,
+    "wer": 0.105,
+    "sha256": "3edd400aea45f37651721520986f2b822cdacfea3fc6d11ad705fcdab4857d55"
+  },
+  {
+    "id": "dm_church_stair",
+    "expected": "Yes. This is the service stair from the listening post. There should be a little cache under the step. Feel for it.",
+    "recognized": "Yes, this is the service stair from the listening post. There should be a little cash under the step. Feel for it.",
+    "duration": 8.88,
+    "wer": 0.045,
+    "sha256": "5d54b0bbef8fd4f86a5d2f50eda77d7240e4e603afb43db97feabd86aafdd250"
+  },
+  {
+    "id": "dm_church_threshold",
+    "expected": "This is it. Past the gate, every step is heard. Walk with the bell, not after it. Let the silence pass. Then move.",
+    "recognized": "This is it. Pass the gate. Every step is heard. Walk with the bell, not after it. Let the silence pass. Then move.",
+    "duration": 9.44,
+    "wer": 0.043,
+    "sha256": "66533e5adbfab9ecfea8c8a86dabb1364adc0707a9347ae0a2cc0b99a7d004b6"
+  },
+  {
+    "id": "da_r_gallery",
+    "expected": "Safe island. The courier's rattling tin is ahead. Other voices too. Nobody's forcing us back onto those tracks just yet.",
+    "recognized": "Say, Faisalent. The courier's rattling tin is ahead. Other voices too. Nobody's forcing us back onto those tracks just yet.",
+    "duration": 8.774,
+    "wer": 0.091,
+    "sha256": "1a931c074603bc5e749b966829580d8ed4c311f797f755bdcf400f21dfeb7739"
+  },
+  {
+    "id": "db_wx",
+    "expected": "Hear that little mechanical clack? A maintenance bypass, perhaps. It might take the strain off the pump.",
+    "recognized": "Here that little mechanical clack, a maintenance bypass perhaps. It might take the strain off the pump.",
+    "duration": 6.791,
+    "wer": 0.059,
+    "sha256": "03af158803d3dfe98fd799cb3247c0479c4a3d2eda43072414a8d18df8ee8c1f"
+  },
+  {
+    "id": "db_cx",
+    "expected": "Clockwork ticking, faintly. It's not on the way to the chapel. Wonder what's in there.",
+    "recognized": "Clockwork ticking faintly. It's not on the way to the chapel. Wonder what's in there.",
+    "duration": 6.021,
+    "wer": 0.0,
+    "sha256": "a0a056dc33921797b3fd9603d73fe2fffd889cf0267fd3f00a36385420148123"
+  },
+  {
+    "id": "dc_ward_hint",
+    "expected": "Hear that? Something in this ward doesn't belong to the examinations. There are rooms off the corridor.",
+    "recognized": "Hear that? Something in this war doesn't belong to the examinations. There are rooms off the corridor.",
+    "duration": 6.804,
+    "wer": 0.056,
+    "sha256": "bec711afb7c9693b8f86da7861044c958c43bafbb2f0530fb8f262edc50b4b84"
+  },
+  {
+    "id": "dc_ward_testimony",
+    "expected": "Night register, unofficial copy. They asked me to put the alarm after the water. I refused. If anyone hears this, there were people still below the gate. I heard them.",
+    "recognized": "Night register. Unofficial copy. They asked me to put the alarm after the water. I refused. If anyone hears this, there were people still below the gate. I heard them.",
+    "duration": 16.465,
+    "wer": 0.0,
+    "sha256": "04772f37210b91dab3f24a20eba5a059285f8be1e07857965fc03b072af1b6d3"
+  },
+  {
+    "id": "dm_arcade_machine",
+    "expected": "Old training cabinet. The curveball changes late. Wait for the last ping, then swing.",
+    "recognized": "Old training cabinet, the curveball changes late. Wait for the last ping, then swing.",
+    "duration": 7.871,
+    "wer": 0.0,
+    "sha256": "35086fe26b22414185ad16ede934611a836504a5d0c8340f112c2b10d5b57140"
+  },
+  {
+    "id": "dm_arcade_radio",
+    "expected": "I pinch their patrol broadcasts. They keep sending orders to people they've already arrested. Even after they're gone.",
+    "recognized": "I pinch their patrol broadcasts. They keep sending orders to people they've already arrested, even after they're gone.",
+    "duration": 8.8,
+    "wer": 0.0,
+    "sha256": "8f80fd9e4f02bf408474feb7ff538f3fd1dcc64180517ce091482996c1a1777c"
+  },
+  {
+    "id": "db_cx3",
+    "expected": "Outside. Not inside. Whoever put this here didn't want them to leave on their own. Remember the sound just now. The screen throws a false reflection, but the real voice is clearer.",
+    "recognized": "Outside, not inside. Whoever put this here didn't want them to leave on their own. Remember the sound just now. The screen throws a false reflection, but the real voice is clearer.",
+    "duration": 11.76,
+    "wer": 0.0,
+    "sha256": "f00d1f940fbd11f2df05cb1b212898864c8237b53e7cac6611e625ca9d30ab36"
+  },
+  {
+    "id": "dm_market_objective",
+    "expected": "Slater knows where Force Nine took our evidence. His service door has a little tune. Keep it in mind. You're free to look around.",
+    "recognized": "Slater knows where Force Nine took our evidence. His service door has a little tune. Keep it in mind. You're free to look around.",
+    "duration": 9.069,
+    "wer": 0.0,
+    "sha256": "8a7d4e8276b96b1a84b3157d2175418027aa4c6e1ab3ba0d22423a32e7769600"
+  },
+  {
+    "id": "dm_church_entry",
+    "expected": "Listen to the size of it. The great bell leads to the nave. A side chapel, a service stair. No wardens this side of the gate.",
+    "recognized": "Listen to the size of it. The great bell leads to the nave. A side chapel, a service stair. No wardens this side of the gate.",
+    "duration": 9.919,
+    "wer": 0.0,
+    "sha256": "39904aaba987f147fff07550b868266d696d7f6b48551620a4bc93adf631f870"
+  },
+  {
+    "id": "da_near",
+    "expected": "Something is close. Press Interact to examine it.",
+    "recognized": "Something is close. Press interact to examine it.",
+    "duration": 5.083,
+    "wer": 0.0,
+    "sha256": "c99647ea74b346d9965d5ab1ab41bdab498a14f6eeb88a0e015bd5682a24469c"
+  },
+  {
+    "id": "du_crypt_route",
+    "expected": "The water's low here, little boy. What else is in these galleries? Follow the draught to the stairs when you're ready.",
+    "recognized": "The water's low here, little boy. What else is in these galleries? Follow the draft of the stairs when you're ready.",
+    "duration": 9.244,
+    "wer": 0.087,
+    "sha256": "3bedf21e9f86ea7775174eee3b38d86d85e5537efba33d1b2604e2762ba40d81"
+  },
+  {
+    "id": "du_crypt_rags",
+    "expected": "Someone wrapped cloth round their shoes. They were trying not to be heard. I'll take it.",
+    "recognized": "Someone wrapped cloth around their shoes. They were trying not to be heard. I'll take it.",
+    "duration": 6.732,
+    "wer": 0.059,
+    "sha256": "da51fc0fb5f8eb23efc41c77de6a12881def2b22126883b6c76624fa9fb30955"
+  },
+  {
+    "id": "du_crypt_names",
+    "expected": "There are names scratched in the wall. They tried to cross them out. Whoever's down here used to be somebody.",
+    "recognized": "There are names scratched in the wall. They tried to cross them out. Whoever's down here used to be somebody.",
+    "duration": 11.812,
+    "wer": 0.0,
+    "sha256": "8d4bccafe401d726578eb37cc159f1aa27e7e353b949b3ddee9b77b11cc369d3"
+  },
+  {
+    "id": "du_crypt_bottle",
+    "expected": "An empty bottle. The same mark as the water pipes. Everything comes back to the water, doesn't it?",
+    "recognized": "an empty bottle. The same mark as the water pipes. Everything comes back to the water, doesn't it?",
+    "duration": 7.373,
+    "wer": 0.0,
+    "sha256": "8f56ba603b3aada43ad902c9a04b3ad5782e6e8e15811a3901558844c3593217"
+  },
+  {
+    "id": "du_tune_radio",
+    "expected": "Agent? I've got you again. Not for long. Listen to the lock; I'll keep off the line while you work.",
+    "recognized": "Agent? I've got you again. Not for long. Listen to the lock. I'll keep off the line while you work.",
+    "duration": 8.56,
+    "wer": 0.0,
+    "sha256": "9560c1469d2a5221f344f0c72424820e86d318af7873d348ad61319ed5571286"
+  },
+  {
+    "id": "du_tune_pattern",
+    "expected": "That last pattern. I know it. Don't I?",
+    "recognized": "At last, pattern. I know it. Don't I?",
+    "duration": 4.64,
+    "wer": 0.111,
+    "sha256": "6c7f226a27a508bcb9f7c5637ae1a8b93e0245dbe813cd81beaeb832d6d1b863"
+  },
+  {
+    "id": "du_vault_route",
+    "expected": "The archive. Follow the ticking when you're ready. These side rooms may hold something they forgot to destroy.",
+    "recognized": "The archive. Follow the ticking when you're ready. These side rooms may hold something they forgot to destroy.",
+    "duration": 8.495,
+    "wer": 0.0,
+    "sha256": "34972c8c9b8701d3241f4b6ccfe3d9c37a53fcf4d95df752426401f99dd42048"
+  },
+  {
+    "id": "du_vault_registry",
+    "expected": "These aren't book titles. They're people's names, and numbers. They filed people like books.",
+    "recognized": "These aren't book titles. They're people's names and numbers. They file people like books.",
+    "duration": 6.432,
+    "wer": 0.059,
+    "sha256": "c9e0953a03e5fd4147c0878cda99979f835df62922acef705cea81db35a9990c"
+  },
+  {
+    "id": "du_vault_note",
+    "expected": "If anyone finds this, don't trust the copies. They gave the records new names. Keep the names people give you. Not the ones on their files.",
+    "recognized": "If anyone finds this, don't trust the copies. They gave the records new names. Keep the names people give you. Not the ones on their files.",
+    "duration": 13.588,
+    "wer": 0.0,
+    "sha256": "70895f2737775bf714c298005a7aea776178cdf4f63217a648958a141ca4054c"
+  },
+  {
+    "id": "du_vault_wedge",
+    "expected": "A little brass wedge in the maintenance drawer. That should steady the old safe dial.",
+    "recognized": "A little brass wedge in the maintenance drawer. That should steady the old safe dial.",
+    "duration": 7.537,
+    "wer": 0.0,
+    "sha256": "f4796a86f8e71ad3902829c9e5482463bf1936cfa334e75dd905ceeda194b8c2"
+  },
+  {
+    "id": "dr_market_gate",
+    "expected": "Slater's door. Interact when you're ready.",
+    "recognized": "Slater's Door. Interact when you're ready.",
+    "duration": 3.204,
+    "wer": 0.0,
+    "sha256": "8ce79c2cd329faa34831ab4e9dbb7350fd508b619edef693ed3ffd47ee8a3ad8"
+  },
+  {
+    "id": "dr_arcade_gate",
+    "expected": "Over here, friend. Interact when you're ready.",
+    "recognized": "Over here, friend. Interact when you're ready.",
+    "duration": 6.478,
+    "wer": 0.0,
+    "sha256": "eb0435851152369bd38c68f54552d318f0e100f738a9b7162d3eaf86838b9220"
+  },
+  {
+    "id": "dr_lantern_gate",
+    "expected": "The nave gate. Interact when you're ready.",
+    "recognized": "The Navgate. Interact when you're ready.",
+    "duration": 2.861,
+    "wer": 0.25,
+    "sha256": "5db405a2a4887f3ced4cbdddc3e62a688f6bc9052f1a933145ef3aec5cfdf4f3"
+  },
+  {
+    "id": "dr_crypt_gate",
+    "expected": "The stairs, little boy. Interact when you're ready.",
+    "recognized": "The stairs, little boy. Interact when you're ready.",
+    "duration": 4.56,
+    "wer": 0.0,
+    "sha256": "1c1e73e9986d2b8bd64e938107eae373691275b2c0529cf60d5ce1a7b81e89cb"
+  },
+  {
+    "id": "dr_vault_gate",
+    "expected": "The safe. Interact when you're ready.",
+    "recognized": "The safe. Interact when you're ready.",
+    "duration": 2.571,
+    "wer": 0.0,
+    "sha256": "4c25429f91f6d5299f10320640b9ff439ae000e0eb6a90ca94f19deac1ab6bbc"
+  },
+  {
+    "id": "dr_flood_gate",
+    "expected": "The valve rack. Interact to start.",
+    "recognized": "The Valverac, Interact to start.",
+    "duration": 2.153,
+    "wer": 0.333,
+    "sha256": "f2ccf4f49d93162865aea700c3bd4edea0955b5acfded783df4bd9b62513fed6"
+  },
+  {
+    "id": "dr_rail_gate",
+    "expected": "There's the courier. Interact to speak.",
+    "recognized": "There's the courier. Interact to speak.",
+    "duration": 3.403,
+    "wer": 0.0,
+    "sha256": "71d7b868eb4978db3d4c7bba6cad91fd76861e7b4cf0b237ffb075dabdbcb132"
+  }
+]

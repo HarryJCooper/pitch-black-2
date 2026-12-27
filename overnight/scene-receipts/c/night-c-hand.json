@@ -1,0 +1,266 @@
+{
+  "chapter": "final",
+  "seen": [],
+  "history": [
+    [
+      10,
+      "Little brother",
+      1.5733333333333333
+    ],
+    [
+      -1,
+      null,
+      129.04533333333333
+    ]
+  ],
+  "phases": [
+    [
+      "Little brother",
+      "",
+      "none",
+      1.5733333333333333
+    ],
+    [
+      "Little brother",
+      "",
+      "skip",
+      5.68
+    ],
+    [
+      "Little brother",
+      "",
+      "none",
+      6.074666666666666
+    ],
+    [
+      "Little brother",
+      "",
+      "skip",
+      6.490666666666667
+    ],
+    [
+      "Little brother",
+      "",
+      "none",
+      8.32
+    ],
+    [
+      "Little brother",
+      "",
+      "skip",
+      8.501333333333333
+    ],
+    [
+      "Little brother",
+      "",
+      "none",
+      8.682666666666666
+    ],
+    [
+      "Little brother",
+      "",
+      "choice",
+      21.968
+    ],
+    [
+      "Little brother",
+      "",
+      "skip",
+      22
+    ],
+    [
+      "Little brother",
+      "",
+      "none",
+      23.082666666666668
+    ],
+    [
+      "Little brother",
+      "escape-hand",
+      "none",
+      23.472
+    ],
+    [
+      "Little brother",
+      "hand-brace",
+      "none",
+      43.952
+    ],
+    [
+      "Little brother",
+      "hand-brace",
+      "epc-span",
+      47.616
+    ],
+    [
+      "Little brother",
+      "hand-brace",
+      "none",
+      51.08266666666667
+    ],
+    [
+      "Little brother",
+      "handrail",
+      "epc-rail",
+      81.74133333333333
+    ],
+    [
+      "Little brother",
+      "handrail",
+      "none",
+      91.32533333333333
+    ],
+    [
+      "Little brother",
+      "handrail",
+      "epc-rail",
+      93.45066666666666
+    ],
+    [
+      "Little brother",
+      "handrail",
+      "none",
+      103.07733333333333
+    ],
+    [
+      "Little brother",
+      "",
+      "none",
+      118.42133333333334
+    ],
+    [
+      "Little brother",
+      "",
+      "skip",
+      119.408
+    ],
+    [
+      "Little brother",
+      "",
+      "none",
+      119.44
+    ],
+    [
+      "Little brother",
+      "",
+      "skip",
+      119.82933333333334
+    ],
+    [
+      "Little brother",
+      "",
+      "none",
+      120.21866666666666
+    ],
+    [
+      "Little brother",
+      "",
+      "skip",
+      121.65866666666666
+    ],
+    [
+      "Little brother",
+      "",
+      "none",
+      121.69066666666667
+    ],
+    [
+      "Little brother",
+      "",
+      "skip",
+      125.86133333333333
+    ],
+    [
+      "Little brother",
+      "",
+      "none",
+      127.69066666666667
+    ],
+    [
+      null,
+      "",
+      "none",
+      129.04533333333333
+    ]
+  ],
+  "records": [],
+  "selected": [],
+  "falls": 0,
+  "maxBolts": 0,
+  "maxBrake": 0,
+  "calmBrake": false,
+  "maxLoad": 1,
+  "heldCrane": false,
+  "voices": [
+    "v_df_charlie_breath",
+    "v_e1",
+    "v_e2",
+    "v_e3",
+    "v_e4",
+    "v_df_finn_cut",
+    "v_e5",
+    "v_e6",
+    "v_df_tape_near",
+    "v_e7",
+    "v_df_hand_beat",
+    "v_h1",
+    "v_epd35",
+    "v_epc_h1",
+    "v_epc_h2",
+    "v_epc_h3",
+    "v_epc_h5",
+    "v_epc_h6",
+    "v_nc_h_hold",
+    "v_nc_h_ready",
+    "v_nc_h_thanks",
+    "v_epc_h9",
+    "v_epc_h10",
+    "v_epc_h11",
+    "v_epc_h12",
+    "v_epc_h15",
+    "v_epc_h13",
+    "v_epc_h14",
+    "v_epc_h16",
+    "v_epc_h17",
+    "v_epc_h18",
+    "v_epc_h19",
+    "v_epc_h20",
+    "v_h2",
+    "v_h3",
+    "v_h4",
+    "v_h5",
+    "v_z1",
+    "v_c1",
+    "v_c2",
+    "v_c3",
+    "v_c4",
+    "v_c5",
+    "v_c6"
+  ],
+  "state": {
+    "wardRecord": "keep",
+    "wardTrace": null,
+    "wardWitness": null,
+    "wardBypass": null,
+    "optional2": null,
+    "optional4": null,
+    "wardExit": null,
+    "wardDone": null,
+    "tunnels": null,
+    "tower": null,
+    "capsule": null,
+    "decoded": null,
+    "clamp": null,
+    "finnExposed": true,
+    "charlieLoad": true,
+    "finnYardHold": null,
+    "escape": "hand"
+  },
+  "world": null,
+  "finished": true,
+  "mode": "none",
+  "scene": -1,
+  "now": 129.04533333333333,
+  "errs": [],
+  "warn": []
+}

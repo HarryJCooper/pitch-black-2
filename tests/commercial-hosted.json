@@ -1,0 +1,73 @@
+{
+  "url": "(private link removed)",
+  "demos": [
+    {
+      "id": "D1",
+      "demo": "directions",
+      "seen": [
+        {
+          "n": "lw_throw",
+          "profile": "D1"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "demo": "depth",
+      "seen": [
+        {
+          "n": "lw_drip",
+          "profile": "D2"
+        },
+        {
+          "n": "step0",
+          "profile": "D2"
+        }
+      ]
+    },
+    {
+      "id": "native",
+      "demo": "combat",
+      "seen": [
+        {
+          "n": "boot1",
+          "profile": "native"
+        }
+      ]
+    }
+  ],
+  "denied": 401,
+  "previous": {
+    "/paced/": 200,
+    "/epic/": 200,
+    "/v4/": 200,
+    "/spatial-lab/": 200
+  },
+  "valve": {
+    "target": 0,
+    "pressure": 0.4815253333333333,
+    "done": 0,
+    "profiles": [
+      "D1",
+      "D1",
+      "D1",
+      "D1",
+      "D1"
+    ]
+  },
+  "after": {
+    "pressure": 0.38623466666666645,
+    "done": 0
+  },
+  "combat": {
+    "x": -1.3285333333333322,
+    "profiles": [
+      "D2",
+      "D2"
+    ],
+    "mode": "arena"
+  },
+  "saveIsolation": true,
+  "errors": [],
+  "physicalDevice": false
+}

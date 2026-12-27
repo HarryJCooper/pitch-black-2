@@ -1,0 +1,74 @@
+[
+  {
+    "choice": "R",
+    "explore": true,
+    "times": [
+      {
+        "chapter": "epb-register",
+        "seconds": 236,
+        "reached": [
+          "Retained registry",
+          "Custodial ledger",
+          "Pending dispatch",
+          "Quiet audit passage",
+          "Lower stair"
+        ],
+        "errors": 0,
+        "evidence": [
+          "An unopened appeal",
+          "ledger left intact"
+        ],
+        "optional": true
+      },
+      {
+        "chapter": "epb-works",
+        "seconds": 236,
+        "reached": [
+          "Intake pump",
+          "Distribution bridge",
+          "Drain catwalk",
+          "Lower walkway"
+        ],
+        "errors": 0,
+        "evidence": [
+          "The maintenance bypass",
+          "street supply diverted"
+        ],
+        "optional": true
+      },
+      {
+        "chapter": "epb-chapel",
+        "seconds": 244,
+        "reached": [
+          "First opening",
+          "Ringing steps",
+          "Carved screen opening"
+        ],
+        "errors": 0,
+        "evidence": [
+          "A door from the outside",
+          "private lesson left unheard"
+        ],
+        "optional": true
+      }
+    ],
+    "discoveries": [
+      {
+        "id": "register-copy",
+        "title": "An unopened appeal",
+        "line": "db_rx2"
+      },
+      {
+        "id": "works-bypass",
+        "title": "The maintenance bypass",
+        "line": "db_wx2"
+      },
+      {
+        "id": "chapel-practice",
+        "title": "A door from the outside",
+        "line": "db_cx2"
+      }
+    ],
+    "totalSeconds": 715
+  }
+]

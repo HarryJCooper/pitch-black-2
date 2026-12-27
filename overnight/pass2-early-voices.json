@@ -1,0 +1,152 @@
+[
+  {
+    "id": "no_shaun",
+    "speaker": "sys",
+    "text": "At the pumping station, did you save Shaun? Left, yes. Right, no.",
+    "direction": "Quiet neutral memory prompt. Spare, clear choice, slight pause."
+  },
+  {
+    "id": "no_dodge",
+    "speaker": "finn",
+    "text": "Megapedes! Lean away from the sound. Left sound, lean right. Right sound, lean left.",
+    "direction": "Urgent and practical over a moving bike, very clear enunciation. Short breaths."
+  },
+  {
+    "id": "no_queen",
+    "speaker": "finn",
+    "text": "Queen behind us! The swarm's coming up both sides. Lean away!",
+    "direction": "Sudden alarm, then clear practical command. No theatrical shout."
+  },
+  {
+    "id": "na_f01",
+    "speaker": "ear",
+    "text": "Lower gate. Force Nine brought our papers through here. Find their freight docket.",
+    "direction": "Brisk, close earpiece. Practical, not an exposition read."
+  },
+  {
+    "id": "na_f03",
+    "speaker": "ear",
+    "text": "Hissing rack ahead. Explore if you like. Interact near any find, or at the rack.",
+    "direction": "Low, relaxed. Welcome curiosity; crisp control words."
+  },
+  {
+    "id": "na_f07",
+    "speaker": "ear",
+    "text": "Two pipes now. Either first. Hold until the bell, then release.",
+    "direction": "Quick coaching, reassuring but urgent."
+  },
+  {
+    "id": "na_f09",
+    "speaker": "ear",
+    "text": "Divert the tanks to lift their grate. Or vent and leave quickly. Either opens the cabinet.",
+    "direction": "A difficult practical dilemma, no judgement or padding."
+  },
+  {
+    "id": "na_f11",
+    "speaker": "passer",
+    "text": "He's breathing. Thank you. Tell somebody we were here.",
+    "direction": "Overwhelmed relief, worker almost out of breath. Let last sentence land."
+  },
+  {
+    "id": "na_r01",
+    "speaker": "ear",
+    "text": "Hold forward to cross. Left and right change lanes. Stop for the horn.",
+    "direction": "Clear practical directions in short bursts. No speech under impending action."
+  },
+  {
+    "id": "na_r02",
+    "speaker": "ear",
+    "text": "Good. Low knock: clear lane. The horn means wait.",
+    "direction": "Short relieved coaching, easy to understand."
+  },
+  {
+    "id": "na_r05",
+    "speaker": "ear",
+    "text": "Here's that footway. Narrow and shorter, or the public platform. Which way?",
+    "direction": "Neutral choice, brisk."
+  },
+  {
+    "id": "na_r06",
+    "speaker": "courier",
+    "text": "Medicine for a woman on platform four. Her boy's waiting for this tin. Please.",
+    "direction": "Real worry, restrained, warm humanity, small pause before please."
+  },
+  {
+    "id": "na_r07",
+    "speaker": "ear",
+    "text": "Carry it and make one extra crossing, or let him try the back steps.",
+    "direction": "Matter of fact choice, not moralizing."
+  },
+  {
+    "id": "na_l01",
+    "speaker": "ear",
+    "text": "Slater was right. The guards are reading that stamp over the radio. We need their call.",
+    "direction": "Close, focused, low energy. Guard threat nearby."
+  },
+  {
+    "id": "na_l02",
+    "speaker": "ear",
+    "text": "Tune until the crackle fades. Hold Listen to lock the channel.",
+    "direction": "Direct, succinct practical instruction."
+  },
+  {
+    "id": "na_l03",
+    "speaker": "archivist",
+    "text": "Packet Five. Sealed papers beneath Lantern House. No names on this channel. Here's the call.",
+    "direction": "Discreet coded dispatch. Crisp final line heralds an actual note sequence."
+  },
+  {
+    "id": "na_l05",
+    "speaker": "ear",
+    "text": "Answer that call. Left is low, middle is middle, right is high. Repeat to hear it again.",
+    "direction": "Quiet practical, clear mapping, no urgency."
+  },
+  {
+    "id": "na_l06",
+    "speaker": "w1",
+    "text": "Refile all names under numbers. The east arch countersign follows.",
+    "direction": "Clipped authoritarian dispatch. Final words lead to actual pattern."
+  },
+  {
+    "id": "na_l07",
+    "speaker": "ear",
+    "text": "That's the guard's call. At the arch, answer with it. Repeat if you need to.",
+    "direction": "Small private tactical warning, controlled."
+  },
+  {
+    "id": "na_l08",
+    "speaker": "ear",
+    "text": "One pass. Keep it for the short route, or give it to her and take the service arch.",
+    "direction": "Warm, respectful, never moralizing; genuine choice."
+  },
+  {
+    "id": "na_l_pass_offer",
+    "speaker": "archivist",
+    "text": "Here. One blank pass. It's all I've got.",
+    "direction": "Hushed, apologetic, slightly rushed, pass handed over."
+  },
+  {
+    "id": "na_l_arch_aid",
+    "speaker": "ear",
+    "text": "Wait for the boots to fade. Then forward.",
+    "direction": "Short whispered tactical reminder, distinct words."
+  },
+  {
+    "id": "na_r_foot_aid",
+    "speaker": "ear",
+    "text": "One track here. Wait for the low knock, then forward.",
+    "direction": "Quiet practical reminder."
+  },
+  {
+    "id": "na_f_chart_use",
+    "speaker": "ear",
+    "text": "That chart. There's our bypass. Just the right valve.",
+    "direction": "A small bright recognition of earlier discovery, brisk."
+  },
+  {
+    "id": "na_r_whistle2",
+    "speaker": "ear",
+    "text": "They'd have listened once. Leave it for whoever lost it.",
+    "direction": "Quiet sadness, no promise of inventory."
+  }
+]

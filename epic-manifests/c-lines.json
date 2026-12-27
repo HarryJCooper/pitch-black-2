@@ -1,0 +1,602 @@
+[
+  {
+    "id": "epc_t1",
+    "speaker": "pro",
+    "text": "The whistle. Again. It travels through the pipes. I can't tell how far away he is.",
+    "intent": "urgent low"
+  },
+  {
+    "id": "epc_t2",
+    "speaker": "ear",
+    "text": "Leave the vault. Look for a pump running on your right. I'm getting a maintenance map. It isn't a very honest map.",
+    "intent": "radio low"
+  },
+  {
+    "id": "epc_t3",
+    "speaker": "pro",
+    "text": "They wrote down everything we said. Everything we drank. Except what happened to us.",
+    "intent": "pensive"
+  },
+  {
+    "id": "epc_t4",
+    "speaker": "ear",
+    "text": "You can decide what that means when you're out of there. Right now, listen. That water goes somewhere.",
+    "intent": "grounding"
+  },
+  {
+    "id": "epc_t5",
+    "speaker": "tan",
+    "text": "Pressure crew. Please keep your boots clean. Remember, the products of the church are not for personal use.",
+    "intent": "industrial calm"
+  },
+  {
+    "id": "epc_t6",
+    "speaker": "w1",
+    "text": "Sweep from the manifold. Search the access shafts after. If anyone runs, follow the feet.",
+    "intent": "distant"
+  },
+  {
+    "id": "epc_t7",
+    "speaker": "ear",
+    "text": "There are two sides to this passage. A guard is walking between them. Keep moving forward on the quieter side. The hatch is knocking at the far end.",
+    "intent": "instruction"
+  },
+  {
+    "id": "epc_t8",
+    "speaker": "ear",
+    "text": "Tap Crouch to switch to quiet footsteps. Left and right shift across the passage. Hold Forward to advance. You don't have to hold two buttons at once.",
+    "intent": "instruction"
+  },
+  {
+    "id": "epc_t9",
+    "speaker": "ear",
+    "text": "When the pump lets off steam, its noise covers your boots. Move quickly then. If the guard hears you, move away and crouch. Don't give him the same sound twice.",
+    "intent": "instruction"
+  },
+  {
+    "id": "epc_t10",
+    "speaker": "pro",
+    "text": "That pump has a pulse. Fine. I'll borrow it.",
+    "intent": "observant"
+  },
+  {
+    "id": "epc_t11",
+    "speaker": "w1",
+    "text": "Who was that?",
+    "intent": "suspicious"
+  },
+  {
+    "id": "epc_t12",
+    "speaker": "w1",
+    "text": "Stop. Where are you?",
+    "intent": "alert"
+  },
+  {
+    "id": "epc_t13",
+    "speaker": "ear",
+    "text": "He's coming towards that sound. Change sides while he's searching. Stay quiet.",
+    "intent": "supportive"
+  },
+  {
+    "id": "epc_t14",
+    "speaker": "ear",
+    "text": "Back under the inlet. Catch your breath. We know where he is now. Try the other side.",
+    "intent": "supportive"
+  },
+  {
+    "id": "epc_t15",
+    "speaker": "pro",
+    "text": "The latch. Made it.",
+    "intent": "quiet relief"
+  },
+  {
+    "id": "epc_t16",
+    "speaker": "tan",
+    "text": "Water transfer complete. Manual isolation permitted only by authorized persons. Authorized persons must submit a request in triplicate.",
+    "intent": "routine"
+  },
+  {
+    "id": "epc_t17",
+    "speaker": "pro",
+    "text": "I'll submit a request to get murdered in triplicate, shall I?",
+    "intent": "dry"
+  },
+  {
+    "id": "epc_t18",
+    "speaker": "ear",
+    "text": "That's probably a different form. Hold a moment. I can hear people on your circuit.",
+    "intent": "dry"
+  },
+  {
+    "id": "epc_t19",
+    "speaker": "w2",
+    "text": "Drain branch clear. Moving to the west pipe.",
+    "intent": "behind"
+  },
+  {
+    "id": "epc_t20",
+    "speaker": "ear",
+    "text": "The next passage is narrow, with running water on the left. Stay near it for cover. Another warden is sweeping between the banks. Listen to his boots, not the echoes.",
+    "intent": "instruction"
+  },
+  {
+    "id": "epc_t21",
+    "speaker": "pro",
+    "text": "There are names scratched into this rail. Not numbers. Names.",
+    "intent": "wonder"
+  },
+  {
+    "id": "epc_t22",
+    "speaker": "ear",
+    "text": "People don't stop being people just because someone changes the label on their door.",
+    "intent": "sober"
+  },
+  {
+    "id": "epc_t23",
+    "speaker": "pro",
+    "text": "There's a capsule jammed under the drain cover. Something's inside.",
+    "intent": "discovering"
+  },
+  {
+    "id": "epc_t24",
+    "speaker": "ear",
+    "text": "You can take the capsule, or leave their little hiding place intact. Left to carry it. Right to leave it.",
+    "intent": "choice"
+  },
+  {
+    "id": "epc_t25",
+    "speaker": "pro",
+    "text": "I'm taking it. Whoever put this here wanted it to leave the building.",
+    "intent": "resolved"
+  },
+  {
+    "id": "epc_t26",
+    "speaker": "pro",
+    "text": "I'll leave it. If someone's coming back for this, it ought to be here.",
+    "intent": "soft"
+  },
+  {
+    "id": "epc_t27",
+    "speaker": "ear",
+    "text": "One more passage. The far hatch is almost silent. Its release bolt clicks twice. The guard here is quicker. Break away from his search before you advance.",
+    "intent": "instruction"
+  },
+  {
+    "id": "epc_t28",
+    "speaker": "w1",
+    "text": "The captain wants one person. Don't bring me a list of people who might be him.",
+    "intent": "distant uncertain"
+  },
+  {
+    "id": "epc_t29",
+    "speaker": "pro",
+    "text": "He knew to come down here.",
+    "intent": "uneasy"
+  },
+  {
+    "id": "epc_t30",
+    "speaker": "ear",
+    "text": "Up that iron stair. The roof relay is our next way out. Keep your radio low. The towers used to be the city's ears.",
+    "intent": "urgent"
+  },
+  {
+    "id": "epc_b1",
+    "speaker": "pro",
+    "text": "That's the first open air I've felt since we went in.",
+    "intent": "awe"
+  },
+  {
+    "id": "epc_b2",
+    "speaker": "ear",
+    "text": "Don't get sentimental. You're standing on a listening tower built out of old train equipment. It wasn't exactly new before the world ended.",
+    "intent": "warm"
+  },
+  {
+    "id": "epc_b3",
+    "speaker": "tan",
+    "text": "Dusklight municipal emergency channel. All households are instructed to listen for the authorized voice.",
+    "intent": "broken announcement"
+  },
+  {
+    "id": "epc_b4",
+    "speaker": "pro",
+    "text": "One voice. Everybody else quiet.",
+    "intent": "bitter"
+  },
+  {
+    "id": "epc_b5",
+    "speaker": "ear",
+    "text": "We need to tell the next relay to open a service door. Three switches are connected to three signal bells. I'm sending you their positions one at a time.",
+    "intent": "instruction"
+  },
+  {
+    "id": "epc_b6",
+    "speaker": "ear",
+    "text": "You will hear a reference signal and three possible replies. Left, middle, or right. Select the reply with the same number of knocks. No need to identify the pitch.",
+    "intent": "instruction"
+  },
+  {
+    "id": "epc_b7",
+    "speaker": "pro",
+    "text": "Short call. Short reply. Like a knock on a door.",
+    "intent": "focused"
+  },
+  {
+    "id": "epc_b8",
+    "speaker": "ear",
+    "text": "That's the one. The relay woke up.",
+    "intent": "affirming"
+  },
+  {
+    "id": "epc_b9",
+    "speaker": "ear",
+    "text": "Wrong circuit. Nothing damaged. Listen again and choose the matching knocks.",
+    "intent": "reassuring"
+  },
+  {
+    "id": "epc_b10",
+    "speaker": "tan",
+    "text": "Unauthorized speech detected. Please remain at your assigned listening position.",
+    "intent": "fragmented"
+  },
+  {
+    "id": "epc_b11",
+    "speaker": "ear",
+    "text": "There's a recording coming through this one. A dead channel, I think.",
+    "intent": "observing"
+  },
+  {
+    "id": "epc_b12",
+    "speaker": "tape",
+    "text": "Maintenance log. We took the east receiver down at dusk. People were calling from below. There will be no more calls logged after tonight.",
+    "intent": "weary archival"
+  },
+  {
+    "id": "epc_b13",
+    "speaker": "pro",
+    "text": "They simply stopped listening.",
+    "intent": "anger restrained"
+  },
+  {
+    "id": "epc_b14",
+    "speaker": "ear",
+    "text": "We'll keep ours open. One more relay.",
+    "intent": "quiet"
+  },
+  {
+    "id": "epc_b15",
+    "speaker": "ear",
+    "text": "The service gate is unlocked. Now comes the bad bit. There are two open gantries through the wind. Follow the rope rubbing at the far end.",
+    "intent": "triumph restrained"
+  },
+  {
+    "id": "epc_b16",
+    "speaker": "ear",
+    "text": "Hold Forward to step across. A sudden gust will push you off balance. Stop moving and hold the opposite side to straighten up. Your boot scraping tells you you're leaning.",
+    "intent": "instruction"
+  },
+  {
+    "id": "epc_b17",
+    "speaker": "pro",
+    "text": "When did you become an expert on rooftops?",
+    "intent": "dry"
+  },
+  {
+    "id": "epc_b18",
+    "speaker": "ear",
+    "text": "I am an expert on not being found. A roof is just somewhere somebody hasn't looked yet.",
+    "intent": "soft joke"
+  },
+  {
+    "id": "epc_b19",
+    "speaker": "ear",
+    "text": "The wind's shifted. Stay on the rail. Then go.",
+    "intent": "urgent"
+  },
+  {
+    "id": "epc_b20",
+    "speaker": "pro",
+    "text": "It's all space under my feet. Don't think about that.",
+    "intent": "strained"
+  },
+  {
+    "id": "epc_b21",
+    "speaker": "ear",
+    "text": "You're holding the safety cable. That was close. Straighten up, and try those last steps again.",
+    "intent": "reassuring"
+  },
+  {
+    "id": "epc_b22",
+    "speaker": "ear",
+    "text": "Second gantry. This one's steel. The wind comes from the other side now. Use short steps. Let the rope take your weight when you stop.",
+    "intent": "instruction"
+  },
+  {
+    "id": "epc_b23",
+    "speaker": "pro",
+    "text": "There's a whole city down there. People who think the church knows what it's doing.",
+    "intent": "low"
+  },
+  {
+    "id": "epc_b24",
+    "speaker": "ear",
+    "text": "Some of them do. Some just want tomorrow to be less frightening than yesterday.",
+    "intent": "sober"
+  },
+  {
+    "id": "epc_b25",
+    "speaker": "pro",
+    "text": "I can hear the service door.",
+    "intent": "determined"
+  },
+  {
+    "id": "epc_b26",
+    "speaker": "ear",
+    "text": "Through it. A descending stair, right to the bell chamber. The captain's crossed over beneath you. He's coming up.",
+    "intent": "urgent"
+  },
+  {
+    "id": "epc_b27",
+    "speaker": "pro",
+    "text": "He's not going to stop.",
+    "intent": "cold"
+  },
+  {
+    "id": "epc_b28",
+    "speaker": "ear",
+    "text": "Neither are you. Whatever Lara taught you, now might be a good time to remember it.",
+    "intent": "quiet"
+  },
+  {
+    "id": "epc_h1",
+    "speaker": "cha",
+    "text": "Come. The bells are still moving. The old passage is under their frame. They won't hear us between the strokes.",
+    "intent": "intimate urgent"
+  },
+  {
+    "id": "epc_h2",
+    "speaker": "pro",
+    "text": "You make it sound as if we've done this before.",
+    "intent": "shaken"
+  },
+  {
+    "id": "epc_h3",
+    "speaker": "cha",
+    "text": "We did. Not here. Not exactly.",
+    "intent": "contained"
+  },
+  {
+    "id": "epc_h4",
+    "speaker": "cha",
+    "text": "Three catches in the passage. I can hold the other end if you choose which catch to pull. Listen for my finger tapping, and press the same side.",
+    "intent": "instruction"
+  },
+  {
+    "id": "epc_h5",
+    "speaker": "pro",
+    "text": "You're going to have to trust me to get it right.",
+    "intent": "suspicious"
+  },
+  {
+    "id": "epc_h6",
+    "speaker": "cha",
+    "text": "I do.",
+    "intent": "warm"
+  },
+  {
+    "id": "epc_h7",
+    "speaker": "cha",
+    "text": "That's it. I've got the weight.",
+    "intent": "encouraging"
+  },
+  {
+    "id": "epc_h8",
+    "speaker": "cha",
+    "text": "Other catch. Don't worry. Let it settle and listen again.",
+    "intent": "patient"
+  },
+  {
+    "id": "epc_h9",
+    "speaker": "pro",
+    "text": "There are little shoes in this cupboard.",
+    "intent": "uneasy"
+  },
+  {
+    "id": "epc_h10",
+    "speaker": "cha",
+    "text": "They never threw anything away.",
+    "intent": "soft"
+  },
+  {
+    "id": "epc_h11",
+    "speaker": "cha",
+    "text": "Wait. The floor opens into water here. I can walk the edge. You follow the handrail.",
+    "intent": "urgent"
+  },
+  {
+    "id": "epc_h12",
+    "speaker": "cha",
+    "text": "Use Forward along the rail. When I tap to the left or right, follow that side. If I stop tapping, stop walking. There are breaks in the rail.",
+    "intent": "instruction"
+  },
+  {
+    "id": "epc_h13",
+    "speaker": "pro",
+    "text": "Don't let go.",
+    "intent": "fear"
+  },
+  {
+    "id": "epc_h14",
+    "speaker": "cha",
+    "text": "Not yet.",
+    "intent": "soft"
+  },
+  {
+    "id": "epc_h15",
+    "speaker": "cha",
+    "text": "The rail's broken there. Back one step. Follow the tap.",
+    "intent": "urgent"
+  },
+  {
+    "id": "epc_h16",
+    "speaker": "pro",
+    "text": "You said the old passage. Did you come to look for me?",
+    "intent": "choice"
+  },
+  {
+    "id": "epc_h17",
+    "speaker": "cha",
+    "text": "I came to find the person who knew the way.",
+    "intent": "guarded"
+  },
+  {
+    "id": "epc_h18",
+    "speaker": "pro",
+    "text": "That isn't an answer.",
+    "intent": "low"
+  },
+  {
+    "id": "epc_h19",
+    "speaker": "cha",
+    "text": "It is tonight.",
+    "intent": "close"
+  },
+  {
+    "id": "epc_h20",
+    "speaker": "cha",
+    "text": "This is the stair. Stay close enough that I can hear you breathe.",
+    "intent": "relief"
+  },
+  {
+    "id": "epc_r1",
+    "speaker": "pro",
+    "text": "No. I can't. I have the tape.",
+    "intent": "urgent"
+  },
+  {
+    "id": "epc_r2",
+    "speaker": "ear",
+    "text": "I've got a pickup point outside the bell yard. Follow the dispatch motor. But you have to get yourself through the yard first.",
+    "intent": "radio urgent"
+  },
+  {
+    "id": "epc_r3",
+    "speaker": "pro",
+    "text": "He's still back there.",
+    "intent": "breath"
+  },
+  {
+    "id": "epc_r4",
+    "speaker": "ear",
+    "text": "Delivery cranes move crates through the passage. Cross one lane at a time. The crossing buzzer sounds when the track is clear. Hold Forward through the opening. Stop at the clank of the barriers.",
+    "intent": "instruction"
+  },
+  {
+    "id": "epc_r5",
+    "speaker": "ear",
+    "text": "Don't hurry after the crane sound. Wait for the clear buzzer, then move. If you miss it, another opening will come.",
+    "intent": "instruction"
+  },
+  {
+    "id": "epc_r6",
+    "speaker": "tan",
+    "text": "Operational staff have right of way. All other personnel should keep their hands visible.",
+    "intent": "yard announcement"
+  },
+  {
+    "id": "epc_r7",
+    "speaker": "pro",
+    "text": "Good luck with that.",
+    "intent": "dry tense"
+  },
+  {
+    "id": "epc_r8",
+    "speaker": "ear",
+    "text": "Crane coming through. Get back against the post. You're safe there. Wait for the next opening.",
+    "intent": "warning"
+  },
+  {
+    "id": "epc_r9",
+    "speaker": "ear",
+    "text": "That's one lane. Two to go. You can hear the motor nearer now.",
+    "intent": "encouraging"
+  },
+  {
+    "id": "epc_r10",
+    "speaker": "w1",
+    "text": "Check the loading platform. I'll keep the stair clear.",
+    "intent": "distant"
+  },
+  {
+    "id": "epc_r11",
+    "speaker": "pro",
+    "text": "I think they've seen me.",
+    "intent": "strained"
+  },
+  {
+    "id": "epc_r12",
+    "speaker": "ear",
+    "text": "Keep moving only when that track is clear. Getting there alive is more important than getting there first.",
+    "intent": "urgent"
+  },
+  {
+    "id": "epc_r13",
+    "speaker": "pro",
+    "text": "Did you know who he'd turn out to be?",
+    "intent": "quiet"
+  },
+  {
+    "id": "epc_r14",
+    "speaker": "ear",
+    "text": "I knew what the job was. That's all I knew when this started.",
+    "intent": "guarded"
+  },
+  {
+    "id": "epc_r15",
+    "speaker": "pro",
+    "text": "That's not quite the same thing.",
+    "intent": "bitter"
+  },
+  {
+    "id": "epc_r16",
+    "speaker": "ear",
+    "text": "Last bit: the loading ramp forks. The dispatch motor is hidden underneath the awning. Follow where the engine is loudest and move forward, steering left and right. I'll get round to the other side.",
+    "intent": "instruction"
+  },
+  {
+    "id": "epc_r17",
+    "speaker": "pro",
+    "text": "There. An engine. Not the crane.",
+    "intent": "determined"
+  },
+  {
+    "id": "epc_r18",
+    "speaker": "ear",
+    "text": "That's our way out. Keep going. I'm nearly with you.",
+    "intent": "urgent"
+  },
+  {
+    "id": "epc_r19",
+    "speaker": "pro",
+    "text": "Don't let this have been for nothing.",
+    "intent": "low"
+  },
+  {
+    "id": "epc_r20",
+    "speaker": "ear",
+    "text": "We're not finished yet.",
+    "intent": "soft"
+  },
+  {
+    "id": "epc_b29",
+    "speaker": "ear",
+    "text": "That capsule you found fits the reader. Plug it in. We can hear what they cut from the records. One more signal for this recorder.",
+    "intent": "discovery, urgent but intrigued"
+  },
+  {
+    "id": "epc_t31",
+    "speaker": "ear",
+    "text": "There are loose bolts underfoot. If you are cornered, Throw sends one at the opposite wall. He will search for that noise instead of your feet. You have one bolt in each passage.",
+    "intent": "practical urgent stealth coaching"
+  }
+]

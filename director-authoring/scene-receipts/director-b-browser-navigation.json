@@ -1,0 +1,61 @@
+{
+  "temporaryVoiceAliases": true,
+  "results": [
+    {
+      "chapter": "epb-register",
+      "entered": true,
+      "interacted": true,
+      "foot": 225,
+      "modes": [
+        "none",
+        "skip",
+        "walk"
+      ],
+      "reached": [
+        "Retained registry"
+      ],
+      "evidence": [
+        "An unopened appeal"
+      ],
+      "discovery": "register-copy"
+    },
+    {
+      "chapter": "epb-works",
+      "entered": true,
+      "interacted": true,
+      "foot": 271,
+      "modes": [
+        "none",
+        "skip",
+        "walk"
+      ],
+      "reached": [
+        "Intake pump"
+      ],
+      "evidence": [
+        "The maintenance bypass"
+      ],
+      "discovery": "works-bypass"
+    },
+    {
+      "chapter": "epb-chapel",
+      "entered": true,
+      "interacted": true,
+      "foot": 549,
+      "modes": [
+        "none",
+        "skip",
+        "walk"
+      ],
+      "reached": [
+        "First opening"
+      ],
+      "evidence": [
+        "A door from the outside"
+      ],
+      "discovery": "chapel-practice"
+    }
+  ],
+  "navigationPassed": true,
+  "journalTest": "Original test read legacy pb2 key instead of pbopening. Corrected separate final run; this receipt does not claim journal."
+}

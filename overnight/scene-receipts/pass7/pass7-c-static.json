@@ -1,0 +1,126 @@
+{
+  "ok": true,
+  "geometry": {
+    "ward": 1270,
+    "roofWest": 585,
+    "roofEast": 503,
+    "roofLoop": 397
+  },
+  "plates": [
+    {
+      "ready": false,
+      "decision": "L",
+      "calls": [
+        "unready"
+      ]
+    },
+    {
+      "ready": true,
+      "decision": "R",
+      "calls": [
+        "relay",
+        "choice"
+      ]
+    },
+    {
+      "ready": true,
+      "decision": "L",
+      "calls": [
+        "relay",
+        "choice",
+        "ep_archive_paper",
+        "ns3_correction_stamp",
+        "post",
+        "journal"
+      ]
+    }
+  ],
+  "hunts": [
+    {
+      "posted": true,
+      "use": true,
+      "gate": true,
+      "used": true,
+      "falls": 0,
+      "y": 28.602000000000135
+    },
+    {
+      "posted": false,
+      "use": false,
+      "gate": false,
+      "used": false,
+      "falls": 1,
+      "y": 28.61000000000023
+    }
+  ],
+  "spans": [
+    {
+      "index": 0,
+      "delivery": false,
+      "returnKnown": false,
+      "repeated": false,
+      "flag": true,
+      "warnings": 2,
+      "gusts": 2,
+      "brakeEnd": 0
+    },
+    {
+      "index": 1,
+      "delivery": false,
+      "returnKnown": false,
+      "repeated": false,
+      "flag": true,
+      "warnings": 2,
+      "gusts": 2,
+      "brakeEnd": 5.25
+    },
+    {
+      "index": 1,
+      "delivery": true,
+      "returnKnown": false,
+      "repeated": false,
+      "flag": true,
+      "warnings": 2,
+      "gusts": 1,
+      "brakeEnd": 6.15
+    },
+    {
+      "index": 0,
+      "delivery": false,
+      "returnKnown": false,
+      "repeated": false,
+      "flag": false,
+      "warnings": 0,
+      "gusts": 2,
+      "brakeEnd": 0
+    },
+    {
+      "index": 1,
+      "delivery": true,
+      "returnKnown": true,
+      "repeated": true,
+      "flag": true,
+      "warnings": 2,
+      "gusts": 1,
+      "brakeEnd": 6.65
+    }
+  ],
+  "hand": {
+    "pausedWhileCommitted": true,
+    "completed": true,
+    "falls": 0
+  },
+  "yard": {
+    "heldForwardReleasedAtClosure": true,
+    "retreated": true,
+    "repeated": true,
+    "clearSignals": 3,
+    "completed": true
+  },
+  "spare": {
+    "found": true,
+    "carried": true,
+    "spent": true,
+    "throws": 2
+  }
+}

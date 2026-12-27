@@ -1,0 +1,1056 @@
+/* Pitch Black, episode two: the scenes. */
+'use strict';
+{
+const { need, play, silence, wait, until, me, rel, clamp, rnd, pick, ticks, now } = PB;
+const $ = i => document.getElementById(i), L = PB.lines;
+// Fork the Opening edition checkpoint once; never write it back.
+try{if(!localStorage.getItem('pbdirector.migrated')){for(const k of Object.keys(localStorage))if(k.startsWith('pbopening.')){const to='pbdirector.'+k.slice('pbopening.'.length);if(localStorage.getItem(to)===null)localStorage.setItem(to,localStorage.getItem(k));}localStorage.setItem('pbdirector.migrated','1');}}catch(e){}
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('pbdirector.' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('pbdirector.' + k, JSON.stringify(v)); } catch (e) {} } };
+const S = PB.state = { saved: store.get('saved', true), scene: -1, diff: store.get('diff', 1), aid: null, mode: 'none', caps: store.get('caps', true), falls: 0, freed: store.get('freed', null) };
+
+// how forgiving the timing is: gentle, standard, sharp
+const soft = () => [1.35, 1, .82][S.diff], pace = () => [1.18, 1, .9][S.diff];
+
+// ------------------------------------------------------------------ input
+const held = PB.held = {}; let presses = [], epoch = 0; const downKeys = new Map();
+function clearInput() { epoch++; for (const k in held) held[k] = false; presses = []; downKeys.clear(); for (const b of document.querySelectorAll("#pad button.on")) b.classList.remove("on"); }
+const EPIC_KEYS={};
+const MODES = {
+  none: [], skip: [['skip', 'Skip']],
+  choice: [['L', 'Left'], ['R', 'Right']],
+  ride: [['L', 'Lean left'], ['R', 'Lean right']],
+  walk: [['L', 'Turn left'], ['F', 'Walk'], ['R', 'Turn right'], ['Z', 'Hold to listen'],['I','Interact']],
+  pong: [['L', 'Hit left'], ['R', 'Hit right']],
+  nave: [['F', 'Hold to walk'],['L','Throw left'],['R','Throw right']],
+  feet: [['L', 'Left foot'], ['R', 'Right foot']],
+  dial: [['L', 'Turn left'], ['R', 'Turn right'], ['A', 'Press']],
+  bells: [['L', 'Left'], ['M', 'Middle'], ['R', 'Right']],
+  arena: [['L','Step left'],['F','Advance'],['R','Step right'],['B','Retreat'],['G','Guard'],['A','Strike']],
+};
+function registerMode(name,defs,keys={}) { if(MODES[name])throw new Error('Duplicate control mode '+name); MODES[name]=defs.map(v=>[...v]);EPIC_KEYS[name]={...keys}; }
+function mode(m, labels) {
+  clearInput(); S.mode = m; $('repeat').disabled = m === 'none' || m === 'skip';
+  const pad = $('pad'); const focusedPad = pad.contains(document.activeElement); pad.className = 'm-' + m + (m==='walk'&&(S.scene===2||S.scene>=11||!!S.world?.part)?' market-walk':'');
+  pad.replaceChildren(...MODES[m].filter(([k])=>k!=='I'||S.scene===2||S.scene>=11||!!S.world?.part||m!=='walk').map(([k, t], i) => { const b = document.createElement('button'); b.id = 'k' + k; b.className = 'k' + k; b.type = 'button'; b.textContent = labels ? labels[i] : t; bind(b, k); return b; }));
+  if(focusedPad) $('game').focus();
+}
+function press(k, on) {
+  if(k==='I'&&S.scene!==2&&S.scene<11&&S.mode==='walk'&&!S.world?.part)return;
+  if (on && (S.scene < 0 || $('game').classList.contains('paused') || !MODES[S.mode].some(([x])=>x===k))) return;
+  if (on && !held[k]) { presses.push({ k, t: now() }); if (presses.length > 32) presses.shift(); }
+  held[k] = on; const b = $('k' + k); b && b.classList.toggle('on', on);
+}
+function bind(b, k) {
+  let pointerEpoch = -1, clicked = false;
+  const up = () => { if (pointerEpoch === epoch) press(k, false); };
+  b.addEventListener('pointerdown', e => { e.preventDefault(); clicked = true; pointerEpoch = epoch; try { b.setPointerCapture(e.pointerId); } catch (x) {} press(k, true); });
+  for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(n, up);
+  // A native keyboard/assistive click has detail 0. Give it an actual press; a
+  // physical pointer already produced one and must not trigger a second action.
+  b.addEventListener('click', e => { if (e.detail === 0 || !clicked) { const id = epoch; press(k, true); setTimeout(() => { if (id === epoch) press(k, false); }, (S.mode==='epb-latch'&&k==='A')?1700: ['F','Z','L','R','B','G','M'].includes(k) && (S.mode==='arena'||S.scene>=11||!!S.world?.part) ? 1200 : (k === 'F' || k === 'Z' ? 1200 : 120)); } clicked = false; });
+}
+const KEYS = { ArrowDown:'B', s:'B', ArrowLeft: 'L', a: 'L', ArrowRight: 'R', d: 'R', ArrowUp: 'F', w: 'F', e:'I' };
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (S.scene >= 0) pause(!$('game').classList.contains('paused')); return; }
+  if (S.scene < 0 || $('game').classList.contains('paused') || e.repeat) { if (S.scene >= 0 && /Arrow| /.test(e.key) && !$('game').classList.contains('paused')) e.preventDefault(); return; }
+  if (e.key === 'h' || e.key === 'H') { e.preventDefault(); return repeat(); }
+  const focus = document.activeElement;
+  if ((e.key === ' ' || e.key === 'Enter') && focus && focus.matches('button') && focus !== document.body) return;
+  const k = keyFor(e); if (k && MODES[S.mode].some(([x])=>x===k)) { e.preventDefault(); downKeys.set(e.code || e.key, k); press(k, true); }
+});
+addEventListener('keyup', e => { const id = e.code || e.key, k = downKeys.get(id); downKeys.delete(id); if (k) press(k, false); });
+addEventListener('blur', clearInput);
+function keyFor(e) {
+  const custom=EPIC_KEYS[S.mode]; if(custom){const key=e.key===' '||e.key==='Enter'?'space':e.key, alias={a:'ArrowLeft',d:'ArrowRight',w:'ArrowUp',s:'ArrowDown'}[key.toLowerCase()], found=custom[key]??custom[key.toLowerCase()]??(alias?custom[alias]:undefined);if(found!==undefined)return found;} 
+  if (e.key === ' ' || e.key === 'Enter') return { skip: 'skip', walk: 'Z', dial: 'A', arena: 'A', nave: 'F', bells: 'M' }[S.mode];
+  if (S.mode === 'nave' && (e.key==='q'||e.key==='Q'))return 'L'; if(S.mode==='nave'&&(e.key==='e'||e.key==='E'))return 'R';
+  if (S.mode === 'bells' && e.key === 'ArrowUp') return 'M';
+  if(S.mode==='arena' && (e.key.toLowerCase()==='g'||e.key==='Shift'))return 'G';
+  return KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+}
+const take = ks => { const i = presses.findIndex(p => ks.includes(p.k)); return i < 0 ? null : presses.splice(i, 1)[0]; };
+async function choose(a, b) { mode('choice', [a, b]); const p = await until(() => take('LR')); play('ok', { mode: 'self', g: .4 }); mode('none'); await wait(.35); return p.k; }
+
+// ------------------------------------------------------------------ voices
+const WHO = { sys: '', finn: 'Finn', ear: 'Finn', lar: 'Lara', pro: 'You', sla: 'Slater', cha: 'Charlie', mask: 'Captain', mum: 'Mother', tape: 'Tape', tan: 'Tannoy', w1: 'Warden', w2: 'Warden', bnc: 'Doorman', la: 'Lad', lb: 'Other lad', v1: 'Candle seller', v2: 'Mirror seller', v3: 'Snack seller', pre: 'Preacher', bel: 'Bell ringer', seller:'Seller',courier:'Courier',passer:'Passer-by',archivist:'Archivist' };
+function caption(id) { const l = L[id], c = $('cap'); c.replaceChildren(); delete c.dataset.id; if (!l || !S.caps) return; const w = WHO[l[0]]; if (w) { const b = document.createElement('b'); b.textContent = w; c.append(b, ' '); } c.append(l[1]); c.dataset.id = id; }
+const uncap = id => { if ($('cap').dataset.id === id) caption(''); };
+// where each voice sits if the scene does not say
+const HOME = { sys: { mode: 'self', g: .9 }, pro: { mode: 'self', g: .85 }, ear: { fix: true, x: .5, z: -.12, g: 1.35, ref: 3, wet: .02 }, finn: { fix: true, x: .15, z: -1.1, g: 1.1, ref: 3, wet: .1 }, tan: { x: 6, z: -14, y: 6, g: 2.2, ref: 5, wet: .7 } };
+/* One line of dialogue. Resolves when it ends, or as soon as the player skips it. */
+function narrativeBeat(l) {
+  // Meaning, not a random timer: sharp calls and closely exchanged questions
+  // leave space for action/response, heavier statements get an actual breath.
+  const text=l?.[1]?.trim()||'', words=text.split(/\s+/).length;
+  if(/[!]$/.test(text))return .055;
+  if(/[?]$/.test(text))return .085;
+  if(/(?:\.\.\.|…)\s*$/.test(text))return .40;
+  if(words<=4)return .07;
+  if(l?.[0]==='mum'||l?.[0]==='tape')return .28;
+  if(words>=20)return .21;
+  return .135;
+}
+async function say(id, pos, { gap = null, skip = true } = {}) {
+  const l = L[id]; if(gap===null)gap=narrativeBeat(l);
+  const o = { mode: 'poi', g: 1.15, ref: 3, ...(HOME[l[0]] || {}), ...(pos || {}) };
+  const s = play('v_' + id, o); const voiced=s.asset?.startsWith('v_')?s.asset.slice(2):id; PB.focusEnd = now() + s.dur; caption(voiced); const end = now() + s.dur + gap;
+  const show = skip && S.mode === 'none'; if (show) mode('skip');
+  await until(() => now() >= end || (show && take(['skip'])));
+  if (show && S.mode === 'skip') mode('none');
+  if (now() < end - gap) { s.stop(.05); PB.focusEnd = Math.min(PB.focusEnd, now() + .08); } uncap(voiced); return s;
+}
+const bark = (id, pos) => { const active=[...PB.srcs].find(s=>s.n==='v_'+id&&!s.dead&&!s.stopping&&s.g>0); if(active)return active; const l = L[id]; const s = play('v_' + id, { mode: 'poi', g: 1.1, ref: 3, ...(HOME[l[0]] || {}), ...(pos || {}) }); const voiced=s.asset?.startsWith('v_')?s.asset.slice(2):id; caption(voiced); if (!/^(mc|dg|dy)/.test(id)) PB.focusEnd = now() + s.dur; wait(s.dur + .3).then(() => uncap(voiced), () => {}); return s; };
+/* The Repeat button: says what to do again, whenever it is wanted. */
+function repeat() { if(S.replayAction){S.replayAction();return;} if(S.mode==='walk'&&S.scene===2&&S.world?.near&&!S.goal?.listen){bark('lw_nearPerson');return;} if(S.mode==='walk'&&(S.scene===2||S.scene===7)&&S.nav&&!S.goal?.listen){const a=rel(S.nav.x,S.nav.z).a;bark(Math.abs(a)<.4?'hf':Math.abs(a)>2.3?'hb':a<0?'hl':'hr');return;} if (S.mode === 'bells' && S.replayTune) { S.replayTune(); return; } const id = S.aid; if(S.mode==='arena'&&id&&!combatAsset(id)){combatHint(id);return;} if (!id || S.mode === 'none' || S.mode === 'skip' || [...PB.srcs].some(s => s.n === 'v_' + id && s.g)) return; bark(id, HOME[L[id][0]] ? {} : { fix: true, x: .1, z: -1.2, g: 1.2 }); }
+/* A hidden tape. Found ones stay found, and can be heard again from the title page. */
+async function tape(n) {
+  const got = store.get('tapes', []); if (!got.includes(n) && n < 4) store.set('tapes', [...got, n].sort()); if (n === 4) store.set('last', true);
+  me_('tapeon', .5); await wait(.5); const h = play('tapehiss', { fix: true, x: 0, z: -.7, g: .4, loop: true }); await say('x' + n, { fix: true, x: 0, z: -.7 }); h.stop(.2); await wait(.2);
+}
+const fx = (n, o) => play(n, { ref: 3, ...o });
+const me_ = (n, g = .6) => play(n, { mode: 'self', g });
+const put = (x, z, h = 0) => { me.x = x; me.z = z; me.h = h; };
+const V = (...p) => Object.keys(L).filter(k => p.some(q => typeof q === 'string' ? k === q : q.test(k))).map(k => 'v_' + k);
+const tick = f => { ticks.add(f); return () => ticks.delete(f); };
+
+// ------------------------------------------------------------------ 0. in the dark
+// Opening direction: sound first, a close memory, then a choice with consequence.
+// Deliberately unequal beats; leave silence after the disturbing voice and do
+// not interrupt the memory with a technical tutorial. Channel practice is on
+// the title screen and remains available separately.
+const SC = [];
+SC.push({ name: 'In the dark', need: () => [...V(/^i\d/, 'op_title', 'op_choice'), 'mbox', 'boom', 'woosh', 'mdark', 'ok', 'heart', 'breath', 'chain', 'wind'], async go() {
+  PB.setRoom(1.8,.42,2300,.05); put(0,0);
+  // Start in an almost empty, close space. The air and music box give the
+  // listener a point to locate before anything speaks.
+  const air=play('wind',{mode:'bed',loop:true,g:.075});
+  const box=play('mbox',{x:-4,z:5,g:.66,mode:'poi',wet:.65}); let theta=-2.45;
+  const endBox=tick(dt=>{theta+=dt*.16;box.x=Math.sin(theta)*4;box.z=-Math.cos(theta)*4;});
+  const breath=play('breath',{fix:true,x:.4,z:.55,g:.5,ref:1.8,wet:.05});
+  await wait(.48); me_('heart',.26);
+  await wait(.82);
+  air.fade(.025,.4); box.fade(.21,.55);
+  await say('i5',{fix:true,x:.28,z:.88,g:1.55,ref:2,wet:.08},{gap:.02});
+  // A moment of genuine quiet after Mother; distant metal collapses into the
+  // recollection of the pumping station. No dialogue competes with this beat.
+  box.stop(.32);endBox();breath.stop(.1);
+  await wait(.76);fx('chain',{x:-3,z:-5,g:.43,ref:4,wet:.55});
+  await wait(.22);me_('boom',.26);air.fade(.075,.35);await wait(.55);
+  S.aid='op_choice';await say('op_choice',null,{skip:false,gap:.04});
+  mode('choice',['Yes, I saved him','No, I left him']);
+  const p=await until(()=>take('LR'));S.saved=p.k==='L';store.set('saved',S.saved);mode('none');me_('ok',.32);
+  // The title is a reveal following the player's choice, not a preamble.
+  const theme=play('mdark',{mode:'music',g:.48,loop:false});
+  await wait(.42);await say('op_title',null,{gap:.04});
+  theme.stop(.38);air.stop(.25);
+  me_('woosh',.38);await wait(.43);silence(.35);
+} });
+
+// ------------------------------------------------------------------ 1. the ride
+SC.push({ name: 'The ride', need: () => [...V(/^r/, 'op_wake','op_mission','op_hear','op_now','op_quiet','op_queen','op_gate','op_radio'), 'quad', 'wind', 'mega', 'burst', 'queen', 'pass', 'crash', 'lean0', 'mride', 'point', 'siren', 'heart', 'cloth', 'zin', 'breath'], async go() {
+  PB.setRoom(.5,.09,5100,.025);put(0,0);
+  const wind=play('wind',{mode:'bed',loop:true,g:.45});
+  const quad=play('quad',{loop:true,fix:true,x:0,y:-.8,z:-.5,g:.44,ref:3,wet:.05});quad.speed(.58,.01);
+  const finn={fix:true,x:.1,z:-.95,g:1.35};
+  // In medias res. Engine catches under the first line; Finn names the
+  // destination and stakes before the first threat, with nothing extraneous.
+  await wait(.24);quad.speed(.93,.25);
+  await say('op_wake',finn,{gap:.06});
+  await say('op_mission',finn,{gap:.14});
+  const distant=play('mega',{loop:true,x:-12,z:-35,g:1.35,ref:4,mode:'poi',rate:.8,wet:.12});
+  quad.speed(.72,.30);await wait(.38);
+  await say('op_hear',finn,{gap:.03});
+  distant.stop(.14);await wait(.1);
+  let lean=0,leanT=-9,sway=0,hits=0;
+  S.aid='op_hear';mode('ride');
+  const music=play('mride',{mode:'music',loop:true,g:.20,sync:true}); 
+  tick((dt,t)=>{const p=take('LR');if(p){lean=p.k==='L'?-1:1;leanT=t;fx('lean0',{fix:true,x:lean*1.2,z:-.3,g:.5});}
+    const go=t-leanT<.9?lean:0;sway+=(go-sway)*dt*6;quad.x=sway*.8;
+    if(S.mode==='ride')quad.speed(1.05+Math.abs(sway)*.16,.05);
+  });
+  async function mega(side,T,big){
+    const t0=now(),m=play('mega',{loop:true,x:side*5,z:-26,g:2.1,ref:4,mode:'poi',rate:big?.72:rnd(.92,1.1),wet:.12});
+    fx(big?'queen':'burst',{x:side*5,z:-20,g:1.6,ref:6,mode:'poi',rate:rnd(.92,1.08)});
+    const off=tick((dt,t)=>{const k=(t-t0)/T;m.z=-26+26*k;m.x=side*(5-3.2*Math.min(1,k))-sway*1.5;});
+    await until(()=>m.z>-1.2);
+    const ok=leanT>t0&&lean===-side;
+    if(ok){fx('pass',{x:side*1.6,z:-.4,g:1.3});me_('point',.12);}
+    else{fx('crash',{fix:true,x:side*.6,z:-.4,g:1.5});me_('breath',.5);hits++;m.g*=1.35;quad.speed(.6,.02);}
+    // No bark over a decision. Stop the old threat before the new one begins.
+    wait(.4).then(()=>{m.stop(.18);off();},()=>{});await wait(.34);return ok;
+  }
+  let good=0;let lastWarning='';
+  async function wave(spec,big=false){
+    for(let i=0;i<spec.length;i++){
+      const [side,T,space]=spec[i];const ok=await mega(side,T*pace(),big);
+      if(ok){good++;await wait(space);}
+      else {
+        // Space feedback only once the cue has passed; do not begin the
+        // next approach while the line is audible.
+        await wait(.12);
+        if(hits>=4){
+          hits=0;S.falls++;mode('none');music.fade(.08,.3);
+          await say('rx',finn,{skip:false,gap:.1});
+          music.fade(big?.62:.42,.3);mode('ride');i=Math.max(-1,i-2);
+        }else if(!big){
+          const choices=['rb1','rb2','rb3'].filter(k=>k!==lastWarning);lastWarning=pick(choices);
+          mode('none');await say(lastWarning,finn,{skip:false,gap:.05});mode('ride');
+        }
+        await wait(Math.max(.12,space*.55));
+      }
+    }
+  }
+  // First pair: a readable answer on both sides, followed by a brief calm
+  // that gives weight to the rescued/left Shaun history.
+  await wave([[-1,3.15,.24],[1,2.75,.08]]);
+  mode('none');music.fade(.03,.28);quad.speed(.72,.3);wind.fade(.26,.35);
+  if(good===2)await say('rg1',finn,{gap:.02});else await wait(.15);
+  const v=S.saved?'s':'l';await say('r2'+v,finn,{gap:.04});await say('r3'+v,null,{gap:.11});
+  // A second distinct pace. The queen is audible at distance before the
+  // warnings. This is story information, not a simultaneous dodge cue.
+  const tremor=fx('queen',{x:1,z:22,g:.75,ref:6,wet:.15});await wait(.8);
+  await say('op_quiet',finn,{gap:.05});tremor.stop(.28);
+  wind.fade(.53,.45);music.fade(.56,.32);quad.speed(1.18,.18);
+  await say('op_now',finn,{skip:false,gap:.025});
+  mode('ride');
+  const s=Math.random()<.5?-1:1;
+  await wave([[s,2.60,.11],[-s,2.08,.68],[-s,2.78,.04],[s,1.94,.18]]);
+  // False relief, then the reveal behind. Pause never competes with a
+  // required input; the faster final wave starts after the full warning.
+  mode('none');music.fade(.13,.24);quad.speed(.76,.22);await wait(.42);
+  fx('queen',{x:0,z:9,g:2.4,ref:6,mode:'poi'});await wait(.66);
+  await say('op_queen',finn,{skip:false,gap:.025});music.speed(1.08,.2);music.fade(.68,.28);
+  mode('ride');
+  await wave([[-s,1.9,.02],[s,1.64,.16],[s,1.85,.04],[-s,1.5,.08]],true);
+  // Open up the space and let the distant city replace the chase before
+  // the final hand-over; the objective remains explicit.
+  mode('none');music.stop(.68);quad.speed(.79,.3);wind.fade(.24,.5);
+  play('siren',{x:6,z:-40,g:.9,ref:8,wet:.5});await wait(.64);
+  await say('op_gate',finn,{gap:.12});quad.speed(.55,.23);me_('cloth',.5);
+  await say('op_radio',finn,{gap:.035});await say('re3',null,{gap:.02});
+  quad.fix=false;quad.x=0;quad.z=-1;quad.speed(1.10,.22);tick(dt=>{quad.z+=dt*13;quad.x+=dt*3;});
+  await wait(1.1);silence(.5);await wait(.42);
+} });
+
+/* A navigable acoustic map: union of rooms/passages, not a scripted rail.
+   A shortest walkable route is used only to make a destination audible through
+   the right opening and give recovery hints. The player still turns and walks. */
+function acousticMap(rects, zones = []) {
+  const inside = (x,z) => rects.some(([a,b,c,d])=>x>=a&&x<=b&&z>=c&&z<=d);
+  const clear = (x,z) => inside(x,z) && [[.30,0],[-.30,0],[0,.30],[0,-.30]].every(([a,b])=>inside(x+a,z+b));
+  const ray=(ax,az,bx,bz)=>{const dx=bx-ax,dz=bz-az,spans=[];
+    for(const [x0,x1,z0,z1] of rects){let lo=0,hi=1;
+      for(const [o,d,min,max] of [[ax,dx,x0,x1],[az,dz,z0,z1]]){if(Math.abs(d)<1e-9){if(o<min||o>max){lo=2;break;}}else{const u=(min-o)/d,v=(max-o)/d;lo=Math.max(lo,Math.min(u,v));hi=Math.min(hi,Math.max(u,v));}}
+      if(lo<=hi)spans.push([lo,hi]);}
+    spans.sort((a,b)=>a[0]-b[0]);let end=0;for(const [lo,hi] of spans){if(lo>end+1e-7)return false;end=Math.max(end,hi);if(end>=1-1e-7)return true;}return false;};
+  const sight=(a,b)=>[[0,0],[.30,0],[-.30,0],[0,.30],[0,-.30]].every(([x,z])=>ray(a.x+x,a.z+z,b.x+x,b.z+z));
+  const near = (x,z) => {const a=Math.round(x), b=Math.round(z);let best=null,d=99;for(let i=a-2;i<=a+2;i++)for(let j=b-2;j<=b+2;j++){const r=Math.hypot(x-i,z-j);if(r<d&&clear(i,j)&&sight({x,z},{x:i,z:j})){best={x:i,z:j};d=r;}}return best;};
+  let cached=null, key='';
+  function route(goal) {
+    if(sight(me,goal))return {x:goal.x,z:goal.z};
+    const a=near(me.x,me.z), b=near(goal.x,goal.z);if(!a||!b)return goal;
+    const id=(x,z)=>x+','+z, k=id(a.x,a.z)+'>'+id(b.x,b.z);
+    if(k!==key){key=k;cached=null;const q=[a], prev=new Map([[id(a.x,a.z),null]]);
+      for(let i=0;i<q.length;i++){const v=q[i];if(v.x===b.x&&v.z===b.z){let p=v;cached=[];while(p){cached.unshift(p);p=prev.get(id(p.x,p.z));}break;}
+        for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=v.x+dx,z=v.z+dz,j=id(x,z);if(!prev.has(j)&&clear(x,z)&&sight(v,{x,z})){prev.set(j,v);q.push({x,z});}}
+      }
+    }
+    if(!cached)return goal;
+    for(let i=cached.length-1;i>=0;i--)if(Math.hypot(cached[i].x-me.x,cached[i].z-me.z)>.65&&sight(me,cached[i]))return cached[i];
+    return cached[Math.min(1,cached.length-1)]||goal;
+  }
+  function zone(x,z){return zones.find(v=>v.test(x,z))||zones.at(-1);}
+  return {inside,clear,sight,route,zone};
+}
+function navigateMap(map,{free=()=>true,speed=3,stepGain=.48,onZone=()=>{},wall=()=>{}}={}) {
+  let foot=0, st=0, bump=0, was=null, zoom=false;
+  const stop=tick((dt,t)=>{
+    if(!free()||S.mode!=='walk'){PB.zoomOn=false;return;}
+    const z=!!held.Z; if(z!==zoom){zoom=z;me_(z?'zin':'zout',.16);}PB.zoomOn=z;
+    const turn=(held.R?1:0)-(held.L?1:0);me.h+=turn*dt*(z?1.1:1.75);
+    const here=map.zone(me.x,me.z);if(here!==was){was=here;onZone(here);}
+    if(!held.F||z){st=0;return;}
+    const dx=Math.sin(me.h)*speed*dt,dz=-Math.cos(me.h)*speed*dt;let moved=false;
+    if(map.clear(me.x+dx,me.z+dz)){me.x+=dx;me.z+=dz;moved=true;}
+    else {
+      if(map.clear(me.x+dx,me.z)&&Math.abs(dx)>.001){me.x+=dx;moved=true;}
+      if(map.clear(me.x,me.z+dz)&&Math.abs(dz)>.001){me.z+=dz;moved=true;}
+      if(t>bump){bump=t+.75;me_('bump',.42);wall();}
+    }
+    if(moved){st-=dt;if(st<=0){st=.43;foot^=1;fx('step'+Math.floor(rnd(0,5)),{fix:true,x:foot?.29:-.29,z:-.1,y:-1.3,g:stepGain,wet:here?.stepWet??.28,rate:here?.rate??1});}}
+  });
+  return stop;
+}
+/* The actual sound stays where it belongs. If walls conceal it, a quieter copy
+   radiates from the next open doorway: useful spatial information, not a compass. */
+function routeCue(map,goal,source,extra={}) {
+  let proxy=null, next=0;const original=source?.g??1;
+  const stop=tick((dt,t)=>{if(t<next)return;next=t+.16;
+    const portal=map.route(goal);S.nav={...portal,final:{x:goal.x,z:goal.z}};
+    const blocked=!map.sight(me,goal);
+    if(source)source.mapOcc=blocked?.70:0;
+    if(blocked&&S.mode==='walk'){
+      if(!proxy)proxy=play(extra.name||source?.n||'fountain',{x:portal.x,z:portal.z,mode:'poi',loop:!!PB.loops[extra.name||source?.n||'fountain'],g:0,ref:4,wet:.32,...extra});
+      if(proxy.dead)proxy=null;
+      else {proxy.x=portal.x;proxy.z=portal.z;proxy.g=Math.min(1.4,original*.82)*(levels?.guide??1);proxy.mapOcc=0;proxy.skipMap=true;}
+    }else if(proxy){proxy.stop(.10);proxy=null;}
+  });
+  return ()=>{stop();if(proxy)proxy.stop(.10);if(source)source.mapOcc=0;S.nav=null;};
+}
+
+// ------------------------------------------------------------------ 2. district five: a living district
+SC.push({ name:'District Five',need:()=>[...V(/^m/,/^h[lrbf]$/,'pz','x','navmarket',/^lw_/),'market','cab','fountain','fire','zin','zout','ok','no','good','bump','door','doorc','creak','coins','step0','step1','step2','step3','step4','bell0','mbox','siren','cloth',...V('pm','pt','x1'),'tapeon','tapehiss','lw_market','lw_market_rustle','lw_cart','lw_creak','lw_vault','lw_throw'],async go(){
+  PB.setRoom(.7,.22,4500,.018);put(0,2);
+  const ARC={x:14,z:-24},FTN={x:-9,z:-24},STALL={x:4.4,z:-1.8},COINS={x:23,z:-7},ARCHIVE={x:-19,z:-13};
+  const map=acousticMap([
+    [-6,7,-5,5],[4,13,-2,3],[10,18,-11,3],[12,16,-21,-8],
+    [5,18,-29,-19],[-12,8,-29,-19],[-14,-7,-22,-8],[-12,-6,-12,3],[-10,-3,-4,4],
+    [1,6,-24,-17],[-2,5,-18,-14],
+    [16,22,-9,-5],[20,27,-12,-3],[-19,-12,-16,-11],[-23,-17,-18,-9]
+  ],[
+    {test:(x,z)=>x>19,name:'Cart workshop',room:[.72,.48,2700,.020],rate:1.06,stepWet:.46},
+    {test:(x,z)=>x<-16,name:'Forgotten archive',room:[2.0,.63,2200,.042],rate:.8,stepWet:.85},
+    {test:(x,z)=>z<-19,name:'Courtyard',room:[1.35,.34,3300,.032],rate:.92,stepWet:.58},
+    {test:(x,z)=>z<-5,name:'Covered passage',room:[.86,.45,2700,.024],rate:1.05,stepWet:.66},
+    {test:()=>true,name:'Market square',room:[.55,.16,4800,.014],stepWet:.12}
+  ]);PB.map=map;
+  const world=S.world={area:'District Five',phase:'arrival',near:null,route:null,aid:store.get('marketAid',false),archive:store.get('stories',[]).includes('archive'),courier:{state:'idle',waits:0},events:0,conversations:0};
+  const marketBed=play('market',{mode:'bed',loop:true,g:.58});
+  play('lw_market',{x:-4,z:2,loop:true,g:.34,ref:4,wet:.10});
+  play('lw_market',{x:16,z:-6,loop:true,g:.31,ref:4,wet:.22,rate:.93});
+  play('fire',{x:-10,z:-12,loop:true,g:.48,ref:2.8});
+  play('fire',{x:1,z:-26,loop:true,g:.35,ref:3.4});
+  play('lw_vault',{...ARCHIVE,loop:true,g:.38,ref:4,wet:.72});
+  const cab=play('cab',{...ARC,loop:true,mode:'poi',g:1.5,ref:5,wet:.3});
+  const ftn=play('fountain',{...FTN,loop:true,mode:'poi',g:.75,ref:3.4});
+  play('fire',{x:5,z:-3,loop:true,g:.52,ref:2});
+  const stalls=[['mv1',-4.5,-2.5,2.5],['mv2',15,-5,6],['mv3',-10,-14,10],['mp',4,-25,13]].map(([id,x,z,t])=>({id,x,z,next:t+now(),near:false}));
+  let tan=now()+.8,tn=0,quiet=false,free=true,cityT=now()+5,streetT=now()+3,cartT=now()+11,archiveT=now()+2,convoT=now()+2,sideEnabled=true,said={};
+  // Voices address passers-by when they walk past; background foley has its own world
+  // position and moves independently. Foreground dialogue and zoom get priority.
+  tick((dt,t)=>{
+    if(quiet||PB.zoomOn||PB.focus>.22)return;
+    for(const s of stalls){const d=rel(s.x,s.z).d;
+      if(d<5&&!s.near&&map.sight(me,s)){s.near=true;s.next=t+.1;}
+      if(d>7)s.near=false;
+      if(t>s.next&&!([...PB.srcs].some(v=>v.n==='v_'+s.id&&v.g&&!v.dead))){const v=play('v_'+s.id,{x:s.x,z:s.z,g:s.near?1.10:.63,ref:3,wet:.25});s.next=t+v.dur+rnd(s.near?10:20,s.near?17:32);}
+    }
+    if(t>tan){const v=play('v_'+['m1','m1b'][tn++%2],HOME.tan);tan=t+v.dur+32;}
+    if(t>cityT){cityT=t+rnd(14,25);play('siren',{x:-13,z:-24,y:7,g:.18,ref:5,wet:.9});world.events++;}
+    if(t>streetT){streetT=t+rnd(2.8,5.4);const x=me.x+rnd(-4,4),z=me.z+rnd(-4,4);if(map.inside(x,z))play('lw_market_rustle',{x,z,g:.37,ref:2,wet:.18,rate:rnd(.88,1.12)});}
+    if(t>cartT){cartT=t+rnd(13,24);const start={x:11,z:-1},end={x:16,z:-1},v=play('lw_cart',{...start,g:.48,ref:4,wet:.25});const a=t;const stop=tick((dd,tt)=>{const k=clamp((tt-a)/2.8,0,1);v.x=start.x+(end.x-start.x)*k;if(k===1)stop();});world.events++;}
+    if(t>archiveT&&!world.archive){archiveT=t+rnd(13,22);play('lw_creak',{...ARCHIVE,y:1.5,g:.72,ref:5,wet:.67});if(rel(ARCHIVE.x,ARCHIVE.z).d<8)play('v_lw_archiveCall',{...ARCHIVE,g:1.05,ref:6,wet:.35});}
+    const corners=[{x:-3,z:-1},{x:14,z:-5},{x:-9,z:-22}];
+    const nearby=corners.find(a=>rel(a.x,a.z).d<4.8&&map.sight(me,a));
+    if(nearby&&t>convoT){convoT=t+rnd(19,29);world.conversations++;const key=world.aid?'lw_crowdHelp':world.conversations%3===0?'lw_crowdBroke':'lw_crowd1';const v=play('v_'+key,{...nearby,g:.96,ref:3.5,wet:.26});
+      if(key==='lw_crowd1')wait(v.dur+.22).then(()=>{if(!quiet&&PB.focus<.25&&rel(nearby.x,nearby.z).d<8)play('v_lw_crowd2',{x:nearby.x+.8,z:nearby.z-.4,g:.98,ref:3.5,wet:.26});},()=>{});
+    }
+  });
+  await wait(2.0);await say('m2');await say('lw_intro');
+  const movement=navigateMap(map,{free:()=>free,speed:3.55,onZone:z=>{if(!z)return;S.area=z.name;world.area=z.name;PB.setRoom(...z.room);marketBed.fade(z.name==='Market square'?.70:z.name==='Covered passage'?.36:z.name==='Forgotten archive'?.14:.45,.45);}});
+  const talk=on=>{free=!on;quiet=on;if(on){mode('none');for(const v of PB.srcs)if(/^v_(mv[123]|mp|m1b?|lw_(crowd|archiveCall|sellerCall|wait))/.test(v.n))v.stop(.12);}PB.duck(on?.42:1,.4);};
+  const branch=async(a,b,kind)=>{S.choiceKind=kind;const r=await choose(a,b);S.choiceKind=null;return r;};
+  const box=store.get('tapes',[]).includes(1)?null:play('mbox',{x:2,z:-16,loop:true,mode:'poi',g:1,ref:2.2,wet:.15});
+  S.side=box;S.found=false;
+  tick(()=>{
+    if(!free||S.mode!=='walk')return;
+    if(sideEnabled&&box&&S.side){const d=rel(box.x,box.z).d;S.sideNav=map.route(box);if(d<6&&!said.box){said.box=true;bark('pm');}if(d<1.7){S.side=S.sideNav=null;S.found=true;}}
+    if(!sideEnabled){world.near=null;return;}
+    const seller=rel(STALL.x,STALL.z).d,archive=rel(ARCHIVE.x,ARCHIVE.z).d;
+    world.near=(!world.aid&&seller<4.5&&map.sight(me,STALL))?'seller':(!world.archive&&archive<3.8&&map.sight(me,ARCHIVE))?'archive':null;
+    if(world.near==='seller'&&!said.seller&&!PB.zoomOn&&PB.focus<.1){said.seller=true;bark('lw_sellerCall',{...STALL,g:1.45,ref:3.5});}
+    if(world.near==='archive'&&!said.archive&&!PB.zoomOn&&PB.focus<.1){said.archive=true;bark('lw_archive');}
+  });
+  async function reach(goal,r,{src=null,side=true,beacon=null}={}){
+    const oldAid=S.aid;sideEnabled=side;let best=99,last=now(),attempt=0;
+    while(true){
+      S.goal=goal;mode('walk');const endCue=routeCue(map,goal,src|| (goal===ARC?cab:goal===FTN?ftn:null),beacon?{name:beacon}:{});let reason;
+      try{reason=await until(()=>{
+        if(rel(goal.x,goal.z).d<r)return 'arrived';
+        if(side&&S.found)return 'tape';
+        if(take('I')&&side&&world.near)return world.near;
+        const p=rel(map.route(goal).x,map.route(goal).z),d=rel(goal.x,goal.z).d;
+        if(d<best-1.1){best=d;last=now();}
+        if(now()-last>8&&!PB.zoomOn&&PB.focus<.15){last=now();best=d;if(attempt++===1&&!said.z){said.z=true;bark('m2b');}else bark(Math.abs(p.a)<.4?'hf':Math.abs(p.a)>2.3?'hb':p.a<0?'hl':'hr');}
+        return false;
+      });}finally{endCue();}
+      if(reason==='arrived'){sideEnabled=true;return;}
+      if(reason==='tape'){S.found=false;box.stop(.2);talk(true);await say('pt');await tape(1);talk(false);}
+      if(reason==='seller'){await helpSeller();}
+      if(reason==='archive'){talk(true);await say('lw_archiveStory',{...ARCHIVE,ref:4});fx('lw_creak',{...ARCHIVE,g:.7,wet:.8});await wait(.8);world.archive=true;const stories=store.get('stories',[]);if(!stories.includes('archive'))store.set('stories',[...stories,'archive']);me_('good',.25);talk(false);}
+      sideEnabled=side;S.aid=oldAid;best=99;last=now();
+    }
+  }
+  async function helpSeller(){
+    talk(true);S.aid='lw_helpChoice';await say('lw_sellerCall',{fix:true,x:.5,z:-1,g:1.1});await say('lw_helpChoice',{},{skip:false});
+    const choice=await branch('Help the seller','Keep exploring','seller');
+    if(choice==='R'){talk(false);return;}
+    await say('lw_coinhunt',{fix:true,x:.3,z:-1,g:1.15});talk(false);world.phase='coins';S.aid='lw_coinhunt';
+    const cart=play('lw_cart',{...COINS,loop:true,mode:'poi',g:.70,ref:5,wet:.2});
+    const roll=tick((dt,t)=>{if(S.mode==='walk'&&t>(world.coinAt||0)){world.coinAt=t+2.2;fx('coins',{...COINS,g:1.1,ref:4,mode:'poi'});}});
+    await reach(COINS,1.9,{src:cart,side:false,beacon:'lw_cart'});roll();cart.stop(.15);me_('coins',.7);talk(true);await say('lw_return');talk(false);
+    world.phase='return-coins';S.aid='lw_return';let callAt=now()+4;
+    // The seller asked for the lost coins already; now the sound of their stall
+    // is the beacon, so avoid replaying the old request after the coins are found.
+    const voice=tick((dt,t)=>{if(t>callAt&&PB.focus<.15){callAt=t+rnd(5.0,7.0);play('coins',{...STALL,g:1.05,ref:5,mode:'poi'});}});
+    await reach(STALL,2.1,{side:false,beacon:'coins'});voice();talk(true);await say('lw_reward',{fix:true,x:.3,z:-1.2,g:1.15});world.aid=true;store.set('marketAid',true);store.set('stories',[...new Set([...store.get('stories',[]),'seller'])]);me_('good',.3);talk(false);
+    world.phase='explore';
+  }
+  async function fountain(){
+    world.route='fountain';world.phase='fountain';S.aid='mb4';cab.fade(.55);ftn.fade(1.5);await reach(FTN,4.2);
+    bark('pz');ftn.fade(1);const lads={x:FTN.x-1.5,z:FTN.z-2.2},ids=['ml1','ml2','ml3','ml4'];let i=0,t0=now()+9;
+    S.goal={...lads,listen:true};S.sideNav=null;const mur=play('v_ml1',{...lads,loop:true,mode:'poi',g:.22,ref:2.5});mur.s.playbackRate.value=1.25;await wait(2);
+    while(i<4){await until(()=>{const p=rel(lads.x,lads.z);if(now()>t0){t0=now()+7;bark(Math.abs(p.a)<.4?'pz':p.a<0?'hl':'hr');}return held.Z&&Math.abs(p.a)<.42;});
+      mur.g=0;PB.focusEnd=now()+3;const s=play('v_'+ids[i],{...lads,x:lads.x+(i%2)*.8,mode:'poi',g:1.4,ref:5,wet:.1});caption(ids[i]);const end=now()+s.dur+.15;
+      const lost=await until(()=>!held.Z||Math.abs(rel(lads.x,lads.z).a)>.6?'lost':now()>end);uncap(ids[i]);if(lost==='lost'){s.stop();mur.g=.22;t0=now()+6;}else i++;
+    }mur.stop();ftn.fade(.5);me_('good',.2);
+  }
+  async function courier(){
+    world.route='courier';world.phase='tail';S.aid='lw_tail';talk(true);await say('lw_tail');await say('lw_courierEscape');talk(false);mode('walk');sideEnabled=false;
+    const c={x:14,z:-22},way=[{x:14,z:-18},{x:14,z:-10},{x:14,z:-1},{x:8,z:0},{x:3,z:0}];
+    let wi=0,keyAt=0,stepAt=0,waitAt=0,stopped=false,waitStart=0,closeUntil=0,closeCooldown=0;world.courier.state='moving';
+    S.goal=c;const off=tick((dt,t)=>{
+      if(!free||S.mode!=='walk')return;const d=rel(c.x,c.z).d;stopped=d>8.5||!map.sight(me,c)&&d>4.5;
+      if(!stopped&&wi<way.length&&d<1.15&&t>closeCooldown){closeCooldown=t+9;closeUntil=t+1.25;world.courier.close=(world.courier.close||0)+1;play('v_lw_courierNear',{...c,g:1.1,ref:3,mode:'poi'});}
+      if(stopped){if(!waitStart){waitStart=t;world.courier.waits++;}world.courier.state='waiting';if(t>waitAt){waitAt=t+11;play('v_lw_wait',{...c,g:.85,ref:5,mode:'poi'});}}
+      else if(t<closeUntil){world.courier.state='making-space';}
+      else{waitStart=0;world.courier.state='moving';if(wi<way.length){const g=way[wi],dx=g.x-c.x,dz=g.z-c.z,dist=Math.hypot(dx,dz);if(dist<.15)wi++;else{const k=Math.min(dist,dt*1.9)/dist;c.x+=dx*k;c.z+=dz*k;} }}
+      S.goal=c;const portal=map.route(c);S.nav={...portal,final:{...c}};world.courier.position={...c};world.courier.waypoint=wi;
+      if(t>keyAt){keyAt=t+(stopped?.8:1.05);play('coins',{...c,g:1.2,ref:5,mode:'poi',wet:.16});if(!map.sight(me,c))play('coins',{...portal,g:.62,ref:4,mode:'poi',skipMap:true,wet:.32});}
+      if(t>stepAt&&!stopped&&wi<way.length){stepAt=t+.52;play('lw_market_rustle',{...c,g:.45,ref:3,wet:.15});}
+    });
+    while(true){
+      const r=await until(()=>wi>=way.length&&rel(c.x,c.z).d<3.5?'arrived':take('I')?'options':false);
+      if(r==='arrived')break;
+      talk(true);await say('lw_courierOffer',null,{skip:false});const choice=await branch('Keep following','Go to fountain','courier-switch');talk(false);mode('walk');
+      if(choice==='R'){off();world.courier.state='abandoned';S.nav=null;sideEnabled=true;talk(true);await say('mb4');talk(false);await fountain();return;}
+      S.aid='lw_tail';world.courier.state='moving';
+    }
+    off();world.courier.state='arrived';S.nav=null;sideEnabled=true;
+    world.phase='courier-listen';S.goal={...c,listen:true};S.aid='pz';bark('pz');let next=now()+3;
+    while(true){await until(()=>{const p=rel(c.x,c.z);if(now()>next){next=now()+3;fx('coins',{...c,g:1.05,ref:4,mode:'poi'});}return held.Z&&Math.abs(p.a)<.45;});
+      const v=play('v_lw_password',{...c,g:1.6,ref:6,mode:'poi',wet:.1});caption('lw_password');PB.focusEnd=now()+v.dur;const end=now()+v.dur+.15;
+      const lost=await until(()=>!held.Z||Math.abs(rel(c.x,c.z).a)>.68?'lost':now()>=end);uncap('lw_password');if(lost==='lost'){v.stop();continue;}break;
+    }me_('good',.2);
+  }
+  world.phase='explore';S.aid='m2';await reach(ARC,2.6);
+  talk(true);const v=S.saved?'s':'l',D={fix:true,x:.2,z:-1.6,g:1.2};cab.fade(.5);await say('mb1',D);await say('mb2'+v);await say('mb3'+v,D);
+  let route=null;
+  if(world.aid){await say('lw_useClue',null,{skip:false});if(await branch('Use seller’s password','Investigate another route','use-clue')==='L')route='seller';}
+  if(!route){await say('lw_courierChoice',null,{skip:false});route=(await branch('Fountain conversation','Follow courier','route'))==='L'?'fountain':'courier';}
+  talk(false);if(route==='fountain'){talk(true);await say('mb4');talk(false);await fountain();}else if(route==='courier'){await courier();}else{world.route='seller';world.phase='seller-clue';}
+  store.set('marketRoute',world.route);talk(true);await say('mb5');talk(false);S.aid='mb5';world.phase='return-arcade';cab.fade(1.6);await reach(ARC,2.6);
+  talk(true);cab.fade(.4);S.aid='mb6';await say('mb6',D,{skip:false});S.choiceKind='password';mode('choice',['The night has ears','The night has knees']);me_('ok',.2);
+  const p=await until(()=>take('LR'));S.choiceKind=null;mode('none');me_('ok',.4);await wait(.4);S.knees=p.k==='R';await say(S.knees?'mb7':'mb8',D);
+  world.phase='complete';movement();fx('creak',{fix:true,x:0,z:-1.2,g:1});await wait(.6);fx('doorc',{fix:true,x:0,z:.8,g:1});silence(.5);PB.duck(1);PB.map=null;await wait(.6);
+} });
+
+// ------------------------------------------------------------------ 3. slater's arcade
+SC.push({ name: "Slater's arcade", need: () => [...V(/^a/), 'bar', 'cab', 'ball', 'ping', 'smack', 'win', 'point', 'lose', 'no', 'coins', 'applause', 'swing', 'good', 'woosh', ...V('x2'), 'tapeon', 'tapehiss'], async go() {
+  PB.setRoom(.7, .22, 4200, .015); put(0, 0);
+  play('bar', { mode: 'bed', loop: true, g: .9 }); const cab = play('cab', { x: 5, z: 3, loop: true, g: .5, ref: 2.5 });
+  const sl = { x: 0, z: -3.2, g: 1.35 };
+  let roomT = now() + 3; tick((dt,t) => { if (t>roomT && S.mode!=='pong' && PB.focus<.15) { roomT=t+rnd(4,9); fx(pick(['coins','applause']), {x:rnd(-5,5),z:rnd(2,5),g:.12,ref:2,wet:.55}); } });
+  await wait(.8); await say('a1', { x: -2, z: -4, g: 1.5 }); fx('applause', { x: 3, z: -2, g: .3 }); await wait(1.3); await say('a2' + (S.saved ? 's' : 'l'), sl); await say('a3'); await say('a4', sl);
+  fx('coins', { x: 0, z: -2, g: .8 }); mode('pong'); cab.x = 0; cab.z = -7; cab.fade(.9);
+  let you = 0, him = 0, T = 1.75 * pace(), n = 0; const N = 5; S.aid = 'a4';
+  while (you < N && him < N) {
+    // three returns wins the first point, two wins each one after
+    let need_ = you ? 2 : 3, alive = true;
+    while (need_ > 0 && alive) {
+      const side = Math.random() < .5 ? -1 : 1, curve = you >= 2 && Math.random() < .45, t0 = now(); presses = [];
+      const b = play('ball', { x: 0, z: -6, loop: true, mode: 'poi', g: .9, ref: 3, wet: .1, rate: .8 }); fx('smack', { x: 0, z: -6, g: .9, mode: 'poi' }); b.speed(1.7, T * .6);
+      let rung = false;
+      const off = tick((dt, t) => { const k = Math.min(1, (t - t0) / T), dir = curve ? (k < .5 ? -side * k * 2 : -side + 2 * side * Math.min(1, (k - .5) * 2.6)) : side * k; b.x = dir * 1.3; b.z = -6 * (1 - k); if (k >= 1 && !rung) { rung = true; fx('ping', { x: side * 1.1, z: 0, g: 1.3, mode: 'poi' }); b.g = .2; } });
+      const at = t0 + T; let p = await until(() => { const q = take('LR'); if (q && q.t < at - .3) { fx('swing', { fix: true, x: q.k === 'L' ? -.8 : .8, z: -.3, g: .35 }); return null; } return q || (now() > at + .55 * soft() && 'late'); });
+      off(); b.stop(.04); n++;
+      if (p !== 'late' && (p.k === 'L' ? -1 : 1) === side) {
+        need_--; fx('smack', { x: side * 1.1, z: -.1, g: 1.4, mode: 'poi', rate: 1 + n * .012 });
+        const r = play('ball', { x: side, z: 0, loop: true, mode: 'poi', g: .7, ref: 3, rate: 1.6 }), t1 = now(), R = T * .42; const o2 = tick((dt, t) => { const k = (t - t1) / R; r.x = side * (1 - k); r.z = -6 * k; });
+        await wait(R); o2(); r.stop(.03);
+      } else { alive = false; fx('swing', { fix: true, x: -side * .8, z: -.3, g: .5 }); fx('lose', { x: side * 1.4, z: .8, g: .6 }); }
+    }
+    if (alive) { you++; me_('point', .28); T = Math.max(.85, T * .87); if (you < N) { if (you === 2) { bark('as', sl); await wait(2.1); } else { const q = bark('ag' + Math.min(3, you), sl); await wait(q.dur + .15); } } }
+    else { him++; T = Math.min(1.75, T * 1.12); if (him < N) { const q = bark(pick(['ab1', 'ab2', 'ab3']), sl); await wait(q.dur + .2); } }
+  }
+  mode('none'); cab.fade(.25); me_(you >= N ? 'win' : 'lose', .4); fx('applause', { x: -2.5, z: -3, g: .8 }); await wait(.9);
+  await say(you >= N ? 'aw' : 'al', sl);
+  if (you >= N && him <= 1 && !store.get('tapes', []).includes(2)) { await say('at', sl); await tape(2); }
+  await say('a5', { x: -.8, z: -1.6, g: 1.2 });
+  PB.duck(.25, 1); cab.fade(.08); await say('a6', { fix: true, x: -.55, z: -.35, g: 1 }); me_('woosh', .5); silence(.6); PB.duck(1); await wait(1);
+} });
+
+// ------------------------------------------------------------------ 4. the lantern house
+const BOOTS = ['boot0', 'boot1', 'boot2', 'boot3', 'boot4'];
+SC.push({ name: 'The Lantern House', need: () => [...V(/^l/), ...BOOTS, 'lw_church','lw_creak','lw_throw','step0', 'step1', 'step2', 'step3', 'step4', 'nave', 'bell0', 'bell1', 'bell2', 'heart', 'baton', 'creak', 'doorc', 'chain', 'good', 'woosh', 'bump'], async go() {
+  PB.setRoom(4.2, .85, 2600, .06); put(0, 0);
+  play('nave', { mode: 'bed', loop: true, g: .45 }); play('lw_church',{x:4,z:-17,y:9,loop:true,g:.35,ref:9,wet:.9}); play('lw_church',{x:-6,z:-43,y:7,loop:true,g:.26,ref:7,wet:.8,rate:.94}); fx('creak', { x: 0, z: 1.5, g: .7 }); await wait(1.2);
+  await say('l1'); await say('l2'); await say('lw_churchIntro');if(store.get('marketAid',false))await say('lw_churchBonus');
+  const END=-59;
+  const sections=[
+    {z:0,x:0,bell:{x:-3,z:-9,y:5}, room:[1.25,.42,3200,.027],rate:1.12},
+    {z:-14,x:0,bell:{x:0,z:-26,y:13},room:[4.2,.85,2600,.06],rate:.88},
+    {z:-35,x:5,bell:{x:7,z:-44,y:7}, room:[2.4,.52,2300,.038],rate:1.03},
+    {z:-49,x:-3,bell:{x:-3,z:-54,y:4},room:[1.25,.48,1900,.025],rate:.94}
+  ];
+  let section=0,BELL=sections[0].bell; PB.setRoom(...sections[0].room);
+  const W=[{z:-11,x:-5,v:1.25,r:6},{z:-29,x:5,v:-1.4,r:6},{z:-47,x:7,v:1.1,r:8}].map(w=>({...w,baseZ:w.z,state:'patrol',target:null,until:0}));
+  let ringing=false,loud=0,warned=false,caught=false,warnT=0,busy=false,throws=store.get('marketAid',false)?3:2,distraction=0,throwAt=0,creakAt=now()+5,firstThrow=true,suspectUntil=0;
+  const world=S.world={area:'Entrance gallery',phase:'patrol',throws,ringing:false,distracted:false,guards:[],throwCount:0,heardCount:0,bonus:store.get('marketAid',false)};
+  const near=()=>W.reduce((a,b)=>Math.abs(a.z-me.z)<Math.abs(b.z-me.z)?a:b);
+  let stepT=0,foot=0,check=0,beat=0;
+  tick((dt,t)=>{
+    world.ringing=ringing;world.distracted=t<distraction;world.throws=throws;world.guards=W.map(w=>({x:w.x,z:w.z,state:w.state}));
+    for(const w of W){
+      if(w.target&&t>=w.until){w.target=null;w.state='returning';}
+      if(w.target){const dx=w.target.x-w.x,dz=w.target.z-w.z,d=Math.hypot(dx,dz);if(d>.2){const k=Math.min(d,dt*(w.state==='investigate'?2.9:2.2))/d;w.x+=dx*k;w.z+=dz*k;}}
+      else if(w.state==='returning'){const dz=w.baseZ-w.z;if(Math.abs(dz)<.15){w.z=w.baseZ;w.state='patrol';}else w.z+=Math.sign(dz)*Math.min(Math.abs(dz),dt*1.6);}
+      else{w.x+=w.v*dt;if(Math.abs(w.x)>w.r){w.v*=-1;w.x=Math.sign(w.x)*w.r;}}
+      w.t=(w.t||0)-dt;if(w.t<=0){w.t=w.target?.43:.64;play(pick(BOOTS),{x:w.x,z:w.z,g:w.target?1.06:.80,ref:3.2,wet:.5,rate:w.target?1.05:.92});}
+    }
+    if(busy)return;
+    if(t>creakAt&&!ringing&&!world.distracted&&PB.focus<.15){creakAt=t+rnd(9,16);play('lw_creak',{x:me.x+pick([-5,5]),z:me.z-9,y:5,g:.25,ref:4,wet:.8});}
+    const toss=take('LR');
+    if(toss&&t>=throwAt){
+      throwAt=t+.7;
+      if(!throws){bark('lw_churchEmpty');}
+      else if(ringing){if(PB.focus<.2)bark('lw_naveWait');}
+      else if(!ringing&&t>=distraction){throws--;world.throwCount++;world.throws=throws;distraction=t+4.4*soft();world.distracted=true;world.phase='distraction';const side=toss.k==='L'?-1:1,guard=near();const at={x:me.x+side*6,z:me.z-5};guard.target=at;guard.until=distraction+.3;guard.state='investigate';warned=false;loud=0;suspectUntil=0;
+        fx('lw_throw',{...at,g:1.3,ref:6,wet:.55,mode:'poi'});me_('woosh',.18);
+        if(firstThrow){firstThrow=false;bark('lw_churchThrow');}
+      }
+    }
+    if(t>=distraction&&world.phase==='distraction')world.phase='patrol';
+    if(warned&&t>suspectUntil&&!held.F){warned=false;loud=0;}
+
+    if (held.F) {
+      me.z-=2.65*dt; stepT-=dt;
+      const j=sections.findLastIndex(v=>me.z<=v.z);
+      if(j>=0&&j!==section){section=j;S.area=['Entrance gallery','Great nave','Side chapel','Stair gallery'][j];world.area=S.area; BELL=sections[j].bell; PB.setRoom(...sections[j].room); fx('creak',{x:me.x,z:me.z-.9,g:.28,wet:.45});}
+      const x=sections[section].x;me.x+=(x-me.x)*Math.min(1,dt*1.7);
+      if (stepT <= 0) { stepT = .5; foot ^= 1; play('step' + Math.floor(rnd(0, 5)), { fix: true, x: foot ? .3 : -.3, y: -1.4, z: -.1, g:ringing||t<distraction?.30:.95,ref:3,wet:ringing?.15:1,rate:sections[section].rate }); }
+      if(!ringing&&t>=distraction){loud+=dt;if(loud>.42*soft()){loud=0;if(warned)caught=true;else{warned=true;warnT=t;suspectUntil=t+4.3*soft();world.heardCount++;const w=near();w.target={x:me.x,z:me.z};w.until=suspectUntil;w.state='suspicious';}}}
+    } else { stepT = 0; loud = Math.max(0, loud - dt * .3); }
+    if (!ringing) { beat -= dt; if (beat <= 0) { beat = 1.1; me_('heart', .22); } }
+    if(me.z<-14&&check===0)check=-14; if(me.z<-35&&check>-35)check=-35; if(me.z<-49&&check>-49)check=-49;
+  });
+  mode('nave');S.aid='lw_churchIntro';let i=0,joked=false,chat=false;
+  const done = () => me.z <= END;
+  while (!done()) {
+    // one peal: the last strike rings on for a moment, and that moment is the player's to judge
+    const short = i === 4, n = short ? 2 : 4 + (i % 2);
+    for (let k = 0; k < n && !done() && !caught; k++) { ringing = true; play('bell' + [0, 1, 2, 1, 0][k % 5], { ...BELL, g: 1.15, ref: 9, wet: .3 }); await until(() => done() || caught, .92); }
+    await until(() => done() || caught, .55); if (done()) break; ringing = false; loud = 0;
+    if (!caught) {
+      const quietFor = 2.9; let line = null;
+      if (i === 1 && !chat) { chat = true; for (const [id, w] of [['l3', 0], ['l4', 1], ['l5', 0], ['l6', 1]]) { if (caught) break; const s = bark(id, { x: w ? W[0].x + 1.5 : W[0].x, z: W[0].z, wet: .22, g: 2.3, ref: 8 }); await until(() => caught, s.dur + .25); } }
+      else if (i === 2) bark('lb1', { ...BELL, y: 7, g: 2.2, ref: 9, wet: .3 }); else if (short && !joked) { joked = true; bark('lb2', { ...BELL, y: 7, g: 2.2, ref: 9, wet: .3 }); }
+      const w0 = warned; await until(() => caught || (warned && !w0), quietFor);
+      if (warned && !w0 && !caught) { const w = near(); const s = bark(pick(['lh1', 'lh2']), { x: w.x, z: w.z, g: 2.2, ref: 8, wet: .22 }); await until(() => caught, s.dur + 1.1); if (!caught) { const q = bark('lh3', { x: w.x, z: w.z, g: 2, ref: 8, wet: .22 }); await until(() => caught, q.dur + .2); } }
+    }
+    if (caught) {
+      busy = true; S.falls++; mode('none'); const w = near(); w.v = 0; await say('lc', { x: w.x * .3, z: me.z - 2, g: 1.7 }, { skip: false }); fx('baton', { x: 0, z: me.z - 1, g: 1 }); fx('bump', { x: 0, z: me.z - .5, g: 1.2 }); me_('woosh', .5); await wait(1);
+      me.z=check;section=Math.max(0,sections.findLastIndex(v=>me.z<=v.z));me.x=sections[section].x;BELL=sections[section].bell;PB.setRoom(...sections[section].room);W[0].v=1.25;W[1].v=-1.4;W[2].v=1.1;for(const w of W){w.target=null;w.z=w.baseZ;w.state='patrol';}distraction=0;throws=Math.max(throws,1);await say('lcr');caught=warned=false;loud=0;busy=false; mode('nave');
+    }
+    i++;
+  }
+  busy = true; mode('none'); me_('good', .2); await say('l7'); fx('doorc', { x: 0, z: me.z - 1, g: .8 }); await wait(.4); silence(.8); await wait(.8);
+} });
+
+// ------------------------------------------------------------------ 5. the crypt
+/* Two taps make a walk: left foot, right foot. Tapped slowly it is a tiptoe, tapped fast it is a
+   run, and tapped too fast it is a fall. Two taps on the same side step that way. */
+SC.push({ name: 'The crypt', need: () => [...V(/^u/, 'x3', 'pt'), 'lw_crypt','lw_drip','lw_grit','husk', 'draft', 'drip0', 'drip1', 'slap0', 'slap1', 'slap2', 'trip', 'breath', 'vault', 'heart', 'bump', 'bell1', 'whistle', 'doorc', 'creak', 'clunk', 'chain', 'woosh', 'tapeon', 'tapehiss', 'mbox', 'mride', 'good', 'step0', 'step1', 'step2', 'step3', 'step4'], async go() {
+  PB.setRoom(1.25,.55,1800,.025); put(0,0); const cryptBed=play('vault',{mode:'bed',loop:true,g:.45});const water=play('lw_crypt',{fix:true,x:-2.2,z:-4,y:-1,loop:true,g:.38,ref:4,wet:.5});
+  const mum = { fix: true, x: -.5, z: .3, g: 1.7, ref: 3, wet: .1, mode: 'poi' }, K = soft();
+  let nd=0,depth=0;const pools=[[-2,-4],[3,-12],[-4,-21],[2,-30]];
+  tick((dt,t)=>{if(t>nd){nd=t+rnd(.85,2.2);const q=pools[Math.min(3,depth)];fx(pick(['drip0','drip1','lw_drip']),{fix:true,x:q[0]+rnd(-1,1),z:depth<1?-3:rnd(-5,3),y:rnd(-1,2),g:rnd(.25,.55),wet:1.4,rate:rnd(.8,1.3)});}});
+  // the player's feet
+  let last = '', lastT = -9, down = 0, fast = 0, trips = 0, beat = 0;
+  const W = { on: false, steps: 0, run: false, double: null, step: null };
+  tick((dt, t) => {
+    beat -= dt; if (W.on && beat <= 0) { beat = W.run ? .62 : 1; me_('heart', W.run ? .3 : .2); }
+    const p = W.on && take('LR'); if (!p || t < down) return;
+    const gap = p.t - lastT, same = p.k === last && gap < .9; lastT = p.t; const side = p.k === 'L' ? -1 : 1;
+    if (same) { last = ''; W.double && W.double(side); return; }
+    last = p.k; fast = gap < .14 ? fast + 1 : 0;
+    if (W.run && fast > 2) { fast = 0; trips++; down = t + .85; last = ''; me_('trip', .8); me_('breath', .4); if (trips % 3 === 1) bark('u8b', { ...mum, z: -.35, g: 2.4 }); return; }
+    fx('step' + Math.floor(rnd(0, 5)), { fix: true, x: side * .3, y: -1.4, z: -.1, g: W.run ? .9 : .6, wet: .6, ref: 3 }); if(W.steps%3===1)fx('lw_grit',{fix:true,x:side*.35,y:-1.3,z:-.2,g:W.run?.34:.23,wet:.35,rate:rnd(.92,1.1)});W.steps++;W.step&&W.step(gap);
+  });
+  await wait(.4); await say('u1'); await wait(.2); await say('u2', mum);
+  S.aid = 'u3'; mode('feet'); bark('u3', mum); W.on = true; W.steps = 0; await until(()=>W.steps>=5,14);
+  // The stairwell opens into a vaulted cistern; water drips move overhead.
+  depth=1;S.area='Cistern';water.x=-3;water.z=-3;water.g=.44;PB.setRoom(3.0,.69,2400,.05);cryptBed.fade(.72,.5);
+  fx('creak',{fix:true,x:0,z:-2,g:.55,wet:.8});await wait(.75);
+
+  // creeping past him
+  W.on = false; mode('none'); const H = { x: 1.5, z: -7 }; let pos = 0, want = 0, stir = 0, woke = false, took = false, calm = 0, ease = 1, deaf = false;     // each time he wakes, his ears get a little duller
+  const h = play('husk', { fix: true, ...H, g: 1.7, ref: 4, wet: .25, loop: true, mode: 'poi' });
+  const box = store.get('tapes', []).includes(3) ? null : play('mbox', { fix: true, x: -1.6, z: -4.6, g: .5, loop: true, mode: 'poi', wet: .1 });
+  tick(dt => { if (h.dead || W.run) return; pos += clamp(want - pos, -dt * 2.4, dt * 2.4); h.z = H.z + pos; h.speed(stir ? 1.5 : 1, .1); if (box) box.z = -4.6 + pos; });
+  await say('u4', mum); S.aid = 'u4'; let next = now() + 3; W.steps = 0;
+  W.step = gap => {
+    want += .85; if (stir && !deaf && now() > calm - 1.6 * K) { woke = true; return; }
+    if (gap < .42 / (K * ease)) { stir = 1; calm = now() + 2.6 * K; h.g = 2.3; }
+  };
+  W.double = side => { if (side < 0 && box && !took && Math.abs(box.z) < 2.2) took = true; };
+  mode('feet'); W.on = true; let near = false, praised = false;
+  while (want < 11.5) {
+    await until(() => woke || took === true || stir === 1 || now() > next || (box && !near && box.z > -2.2) || (!praised && want > 8.2) || want >= 11.5);
+    if (woke) {                                                       // he heard two loud steps: start the creep again
+      S.falls++; W.on = false; mode('none'); h.x = 0; h.z = -.8; h.g = 2.4; me_('heart', .8); await say('uc', { fix: true, x: .3, z: -.4, g: 1.5 }, { skip: false }); me_('trip', .7); me_('woosh', .5); h.g = 0; await wait(.9);
+      want = pos = 0; stir = 0; woke = false; ease += .22; Object.assign(h, { x: H.x, g: 1.7 }); await say('ux', mum); lastT = -9; mode('feet'); W.on = true;
+    } else if (stir === 1) { stir = 2; bark('uh2', { fix: true, x: h.x, z: h.z, g: 1.5 }); if (!W.warned) { W.warned = true; deaf = true; await wait(.9); const s = bark('u5', mum); await wait(s.dur + .4); deaf = false; calm = now() + .9; } await until(() => woke || now() > calm); if (!woke) { stir = 0; h.g = 1.7; } }
+    else if (took === true) { took = 'done'; W.on = false; mode('none'); box.stop(.1); await tape(3); mode('feet'); W.on = true; lastT = -9; }
+    else if (box && !near && box.z > -2.2) { near = true; next = now() + 8; const s = bark('u4b'); await wait(s.dur + .1); bark('u4c', mum); }
+    else if (!praised && want > 8.2) { praised = true; bark('u6', mum); }
+    else if (now() > next) { next = now() + rnd(4, 6.5); bark(pick(['uh1', 'uh3']), { fix: true, x: h.x, z: h.z, g: 1.2 }); }
+  }
+  W.on = false; mode('none'); box && box.stop(.4); if (!W.warned) await wait(.3);
+  play('whistle', { fix: true, x: 0, y: 5, z: 4, g: .8, ref: 4, wet: 1.2 }); await wait(1.5); h.speed(1.9, .2); h.g = 2.6; await say('u7', { fix: true, x: .8, z: 4, g: 2 }, { skip: false });
+
+  // the run: he is behind, and the way out is wherever the draught comes from
+  const near_ = { ...mum, x: -.35, z: -.35, g: 2.6 }, mus = play('mride', { mode: 'music', loop: true, g: .12, sync: true }); S.aid = 'u8';
+  let gap = 6, turn = 0, leg = 0, sway = 0, slapT = 0, tries = 0, dr = null, hold = 0; const LEG=[22,10,13,10,11],sides=[pick([-1,1])]; sides.push(-sides[0],pick([-1,1]),-sides[0]);
+  const reset = () => { W.run = true;depth=1;S.area='Cistern';PB.setRoom(3,.6,2200,.05);gap = 6; leg = 0; W.steps = 0; turn = 0; last = ''; fast = 0; };
+  W.step = () => { if (turn) { W.steps--; hold++; if (hold > 1) { me_('bump', .5); down = now() + .25; hold = 0; } } else { gap += .92; if (gap > 7) gap = 7; } };
+  W.double = side => {
+    if (!turn && !dr) return; if (!turn) return;
+    if (side === turn) { me_('woosh', .3); sway = -side * 3; gap += 1.2; turn = 0; hold = 0; leg++;W.steps=0;depth=Math.min(3,leg+1);S.area=['Cistern','Narrow passage','Flooded chamber','Ventilation passage','Exit passage'][leg];
+      const spaces=[[3,.6,2200,.05],[1.0,.43,1800,.018],[2.7,.72,3000,.05],[.85,.27,3900,.015],[1.7,.5,2500,.035]];
+      PB.setRoom(...spaces[leg]);water.x=side*3;water.z=-2;water.g=leg===2?.6:.25;cryptBed.fade(leg===2?.85:.48,.3);
+      fx('drip0',{fix:true,x:-side*2,z:-3,y:2,g:.45,wet:.7});
+      if (dr) { dr.stop(.4); dr = null; } } else { me_('bump', .7); down = now() + .3; }
+  };
+  tick((dt, t) => {
+    if (!W.run || !W.on) return; gap -= dt * (2.15 + leg * .16) / K / (1 + .12 * tries); sway *= Math.exp(-dt * 2.2); h.x = sway + Math.sin(t * 7) * .25; h.z = Math.max(.35, gap * .8);
+    slapT -= dt; if (slapT <= 0) { slapT = .27; fx('slap' + pick([0, 1, 2]), { fix: true, x: h.x, y: -1.3, z: h.z, g: 1.5, wet: .4, mode: 'poi' }); }
+    if (leg < LEG.length-1 && W.steps > LEG[leg] - 6 && !dr) { dr = play('draft', { fix: true, x: sides[leg] * 2.2, z: -2.4, g: .2, loop: true, mode: 'poi', wet: .1, ref: 3 }); if (leg === 0) { mus.fade(.15, .2); const s = bark(sides[0] < 0 ? 'ul' : 'ur', near_); wait(s.dur).then(() => mus.fade(.42, .5), () => {}); }; }
+    if (dr) { const k = clamp(1 - (LEG[leg] - W.steps) / 6, 0, 1); dr.z = -2.4 * (1 - k) - .1; dr.x = sides[leg] * (2.2 - k * .8); dr.g = .8 + 1.7 * k; }
+    if (leg < LEG.length-1 && W.steps >= LEG[leg]) turn = sides[leg];
+  });
+  const run = bark('u8', near_); wait(run.dur).then(() => mus.fade(.42, .8), () => {}); reset(); W.on = true; mode('feet'); gap = 11;
+  for (;;) {
+    const r = await until(() => (gap < .3 && 'caught') || (leg>=LEG.length-1&&W.steps>=LEG.at(-1) && 'out')); if (r === 'out') break;
+    S.falls++; W.on = false; mode('none'); dr && dr.stop(.1); dr = null; h.z = .3; mus.fade(.1, .2); me_('trip', .9); await say('uc', { fix: true, x: -.3, z: .35, g: 1.6 }, { skip: false }); me_('woosh', .6); h.g = 0; await wait(.7); await say('ux', mum);
+    h.g = 2.6; mus.fade(.45, .3); reset(); W.steps = LEG[0] - 9; gap = 8 + Math.min(4, ++tries); trips = 0; mode('feet'); W.on = true;
+  }
+  W.on = W.run = false; mode('none'); mus.fade(0, .4); bark('u9'); await wait(.5); h.g = 0; fx('doorc', { fix: true, x: 0, z: .8, g: 1.6 }); await wait(.45);
+  const door = { fix: true, x: 0, z: 1.3, wet: .4 }; for (let i = 0; i < 4; i++) { fx('bump', { ...door, g: 1.7, rate: .7 + i * .03, mode: 'poi' }); await wait(i < 2 ? .28 : .6); }
+  h.g = .7; h.z = 1.6; h.x = 0; h.speed(.9, .3); await say('u10', { ...door, g: 1.3 }); S.aid = 'u12'; await say('u12', mum, {skip:false}); mode('choice', ['Leave it unlocked', 'Lock him in']); me_('good', .17);
+  const p = await until(() => take('LR')); mode('none'); S.aid = null; caption(''); for (const s of PB.srcs) if (s.n === 'v_u12') s.stop(.1); S.freed = p.k === 'L'; store.set('freed', S.freed);
+  if (S.freed) { fx('chain', { ...door, g: .8 }); await say('uo1'); await say('uo2', { ...door, g: 1.2 }); } else { fx('clunk', { ...door, g: 1.5 }); await say('us1'); await say('us2', { ...door, g: 1.3 }); fx('bump', { ...door, g: 1.2, rate: .7 }); }
+  h.stop(.8); await wait(.5); await say('u15'); silence(.6); await wait(.6);
+} });
+
+// ------------------------------------------------------------------ 6. the tune lock
+SC.push({ name: 'The tune lock', need: () => [...V(/^k/), 'nave', 'chime0', 'chime1', 'chime2', 'no', 'good', 'clunk', 'vaultopen', 'boot0', 'boot1', 'boot2', 'boot3', 'boot4'], async go() {
+  PB.setRoom(2.6, .5, 3000, .04); put(0, 0); play('nave', { mode: 'bed', loop: true, g: .35 });
+  let bt = 0; tick((dt, t) => { bt -= dt; if (bt <= 0) { bt = .66; play(pick(BOOTS), { x: Math.sin(t * .35) * 7, z: 9, g: .7, wet: .8 }); } });
+  await wait(.5); await say('k1'); await say('k2'); S.aid = 'k2';
+  const AT = [{ x: -1.3, z: -.25 }, { x: 0, z: -1.4 }, { x: 1.3, z: -.25 }], KEY = ['L', 'M', 'R'];
+  const ring = i => play('chime' + i, { fix: true, ...AT[i], g: 1.2, ref: 3, mode: 'poi', wet: .35 });
+  // the last round is the opening of the lullaby
+  const a = Math.floor(rnd(0, 3)), b = (a + pick([1, 2])) % 3, rounds = [[a, b, 3 - a - b], [b, b, a, 3 - a - b], [0, 1, 2, 1, 0]];
+  for (let r = 0; r < rounds.length; r++) {
+    const seq = rounds[r]; let ok = false;
+    while (!ok) {
+      mode('none'); await wait(.35); for (const i of seq) { ring(i); await wait(r === 2 ? .52 : .62); } await wait(.15);
+      let replay = false; S.replayTune = () => { replay = true; clearInput(); };
+      mode('bells'); ok = true;
+      for (const i of seq) { const p = await until(() => replay ? 'replay' : take('LMR'), 18); if (p === 'replay') { ok = false; break; } const j = p ? KEY.indexOf(p.k) : -1; if (j >= 0) ring(j); if (j !== i) { ok = false; break; } await wait(.08); }
+      S.replayTune = null;
+      if (!ok) { mode('none'); await wait(.3); if (!replay) { me_('no', .25); await say('kb'); } }
+    }
+    mode('none'); await wait(.6); fx('clunk', { fix: true, x: 0, z: -.9, g: .9 }); await wait(.5);
+    if (r === 0) { await say('k3', { x: -4, z: 5, g: 1.8, ref: 6, wet: .25 }); await say('k4', { x: 3, z: 5, g: 1.8, ref: 6, wet: .25 }); }
+  }
+  await say('k5'); fx('vaultopen', { fix: true, x: 0, z: -1, g: 1.1 }); await wait(1.9); silence(.6); await wait(.7);
+} });
+
+// ------------------------------------------------------------------ 7. the vault
+SC.push({ name: 'The vault', need: () => [...V(/^s/, /^t\d/, /^h[lrbf]$/,'navvault'), 'lw_vault','lw_creak','vault', 'tick', 'dial', 'clunk', 'no', 'whistle', 'vaultopen', 'tapeon', 'tapehiss', 'heart', 'mdark', 'zin','zout','bump','step0','step1','step2','step3','step4',...BOOTS], async go() {
+  PB.setRoom(1.0,.38,2400,.02);put(0,0);
+  const vaultBed=play('vault',{mode:'bed',loop:true,g:.47});play('lw_vault',{x:-7,z:-12,loop:true,g:.36,ref:5,wet:.67});play('lw_vault',{x:8,z:-9,loop:true,g:.27,ref:4,wet:.4,rate:.93});
+  const vaultMap=acousticMap([[-5,5,-5,4],[3,10,-3,1],[7,13,-12,1],[1,10,-15,-10],[-5,4,-19,-10],[-2,2,-23,-16],[-11,-3,-3,1],[-12,-8,-14,1],[-11,-3,-17,-12]],[
+    {test:(x,z)=>z<-16,name:'Safe chamber',room:[1.1,.32,2300,.019],stepWet:.35,rate:.89},
+    {test:(x,z)=>z<-8,name:'Stone archive',room:[2.9,.66,2900,.046],stepWet:.85,rate:.95},
+    {test:()=>true,name:'Entrance passage',room:[.85,.36,2000,.02],stepWet:.38,rate:1.05}
+  ]);
+  PB.map=vaultMap;const goal={x:0,z:-21};
+  // Follow the rhythmic metal mechanism through a right-hand passage and
+  // stone archive. A distant whistle behind is atmosphere, not a false target.
+  const mover=navigateMap(vaultMap,{speed:3.5,onZone:z=>{S.area=z.name;PB.setRoom(...z.room);vaultBed.fade(z.name==='Stone archive'?.72:.50,.4);}});
+  let pulseAt=0,lastHint=now()+7,findBest=99;
+  await say('navvault');mode('walk');S.goal=goal;S.aid='navvault';
+  const cues=tick((dt,t)=>{if(S.mode!=='walk')return;const portal=vaultMap.route(goal);S.nav={...portal,final:goal};const p=rel(goal.x,goal.z);
+    if(p.d<findBest-.8){findBest=p.d;lastHint=t+7;}
+    if(t>=pulseAt){pulseAt=t+(p.d<4?.52:.85);play('tick',{...portal,g:1.28,ref:5,wet:.22,mode:'poi',skipMap:true,rate:1});}
+    if(t>lastHint){lastHint=t+8;const a=rel(portal.x,portal.z).a;bark(Math.abs(a)<.4?'hf':Math.abs(a)>2.3?'hb':a<0?'hl':'hr');}
+  });
+  // Existing generic voice cues identify direction, and a looping mechanical
+  // pulse gives orientation even if captions are turned off.
+  
+  await until(()=>rel(goal.x,goal.z).d<1.8);cues();mover();S.nav=null;PB.map=null;mode('none');fx('clunk',{fix:true,x:0,z:-1,g:.7});put(0,0);
+  PB.setRoom(1.3,.35,2400,.02);await wait(.4);await say('s1');
+  let ang = 0, target = 0, tt = 0, notch = 0, whis = null, done = 0;
+  const diff = () => { let d = (target - ang) % 360; return d > 180 ? d - 360 : d < -180 ? d + 360 : d; };
+  const newPin = () => { target = ang + pick([-1, 1]) * rnd(60, 140); };
+  newPin(); mode('dial'); S.aid = 's1';
+  tick((dt, t) => {
+    if (S.mode !== 'dial') return;
+    const turn = (held.R ? 1 : 0) - (held.L ? 1 : 0), d0 = Math.abs(diff()); ang += turn * dt * (d0 < 22 ? 34 : 82);
+    if (Math.floor(ang / 9) !== notch) { notch = Math.floor(ang / 9); fx('dial', { fix: true, x: 0, z: -.7, y: -.4, g: .16, rate: rnd(1.1, 1.25) }); }
+    const d = diff(), a = clamp(d, -90, 90) * Math.PI / 180, near = 1 - Math.min(1, Math.abs(d) / 90); tt -= dt;
+    if (tt <= 0) { tt = Math.abs(d) < 8 ? .11 : .5 - near * .27; fx('tick', { fix: true, x: Math.sin(a) * 1.4, z: -Math.cos(a) * 1.4, g: .8 + near * .9, mode: 'poi', rate: Math.abs(d) < 8 ? 1.5 : .85 + near * .3, wet: .15 }); }
+  });
+  while (done < 3) {
+    const p = await until(() => take(['A']));
+    if (p && Math.abs(diff()) < 10) {
+      done++; fx('clunk', { fix: true, x: 0, z: -.8, g: 1.2 });
+      if (done === 1) { bark('s2'); await wait(.7); newPin(); whis = play('whistle', { x: 6, z: 34, g: 2.4, ref: 5, wet: 1.6, mode: 'poi', loop: true }); tick(dt => { whis.z = Math.max(7, whis.z - dt * 1.35); whis.x = Math.max(1, whis.x - dt * .25); }); let st = 0; tick(dt => { st -= dt; if (st <= 0) { st = .68; play(pick(BOOTS), { x: whis.x, z: whis.z, g: 1, ref: 3, wet: 1 }); } }); }
+      else if (done === 2) { mode('none'); bark('s3'); await wait(.8); await say('s4'); newPin(); mode('dial'); bark('s5'); }
+    } else { me_('no', .25); bark('sm'); await wait(.5); presses = []; }
+  }
+  mode('none'); fx('vaultopen', { fix: true, x: 0, z: -1, g: 1.3 }); whis.fade(.9); await wait(1.7); await say('s6');
+  whis.stop(1.2); me_('tapeon', .6); await wait(.8); const hiss = play('tapehiss', { fix: true, x: 0, z: -.7, g: .5, loop: true }); play('mdark', { mode: 'music', loop: true, g: .35 });
+  await say('t1', { fix: true, x: 0, z: -.7 }); await say('t2', { fix: true, x: 0, z: -.7 }); hiss.stop(); await say('t3'); await wait(.4);
+  play('whistle', { fix: true, x: -.35, z: 1.1, g: .8, ref: 3, wet: .5, mode: 'poi' }); await wait(2.3); silence(.12); await wait(.5);
+} });
+
+// ------------------------------------------------------------------ the fight: free-moving, audio-first arena
+const FIGHTFX=['swoop','charge','zap','grab','ring','clang','rattle','whiff','swing','punch0','punch1','punch2','breath','chain','bump','woosh','boom','heart','cloth','fall','baton','crack','slap0','slap1','slap2','step0','step1',...BOOTS];
+const COMBAT_LINES=['cf1','cf2','cf3','cf4','cf5','cf6','cf7','cf8','cf9','cf10','cf11','cf12','cf13'];
+// Narration assets are indexed by the voice-authoring pass. The text fallback
+// preserves the control semantics during development, never old QTE instructions.
+const COMBAT_TEXT={
+cf1:'Keep your feet moving. Hold step left or right to circle, advance to close the gap, retreat to make space. Listen to my footsteps, not the music.',
+cf2:"I'm going to swing. Hold guard when you hear the rush of air. Don't tap. Keep it up until the blow passes.",
+cf3:"That crackle is a charged blow. A guard won't stop it. Retreat or move sideways until it misses.",
+cf4:'Hear the chains? Move out of the way before I reach you. Keep moving across my path.',
+cf5:"When my armour rattles, I'm open. Advance until I'm close, then strike. Take one clean hit and get out. Don't swing at thin air.",
+cf6:"That's it. Remember: listen, make room, get close when they're open. Now use it for real.",
+cf7:'Listen for my steps. Try moving first.',
+cf8:"Breathe. You're not on a timer. Move, guard, let your strength come back, then strike when you're close.",
+cf9:'That is the Captain. Keep moving. Rushing air means guard. Electricity or chains means move away. Hear the rattle? Close the gap and strike.',
+cf10:"He's coming after you now. Keep circling. Don't stay in his path.",
+cf11:"He's faster and changing direction. Listen for his boots. Let the blow miss, get close, then strike.",
+cf12:"You've got another chance. Take your time, use your feet. Guard when it's close, and listen for the opening.",
+cf13:"He's shaken. Get close and finish it."
+};
+for(const id of COMBAT_LINES)if(!L[id])L[id]=[Number(id.slice(2))<=8?'lar':'ear',COMBAT_TEXT[id]];
+const combatAsset=id=>PB.index['v_'+id];
+async function combatSay(id,pos={fix:true,x:.15,z:-1,g:1.15,wet:.06}){
+  if(combatAsset(id))return say(id,pos);
+  caption(id);mode('skip');await until(()=>take(['skip']),2.2);mode('none');uncap(id);
+}
+function combatHint(id){if(combatAsset(id))return bark(id,{fix:true,x:.15,z:-1,g:1.15,wet:.07});caption(id);wait(2.5).then(()=>uncap(id),()=>{});}
+function arena({phase=0,training=false,kindOnly=null,hp=8,foe=6,assist=0}={}){
+  // World positions are actual PB listener and source positions. No snap-to-side attack mapping.
+  const A={phase,training,kindOnly,hp,maxHP:hp,foe,maxFoe:foe,energy:1,x:0,z:-3.9,state:'approach',kind:null,
+    blocked:0,evades:0,hits:0,misses:0,damage:0,travel:0,guardTime:0,attackAt:0,attempts:0,finished:false,
+    recoverUntil:0,windEnd:0,tele:null,stepAt:0,enemyStepAt:0,openAt:0,heartAt:0,nextCue:0,orbit:Math.random()<.5?-1:1,
+    target:null,attackNumber:0,breathAt:0,wallAt:0,wasGuard:false,start:now()};
+  put(0,0);
+  const limit=(x,z)=>({x:clamp(x,-5.2,5.2),z:clamp(z,-4.3,4.3)});
+  const d=()=>Math.hypot(A.x-me.x,A.z-me.z);
+  const side=()=>Math.sign(A.x-me.x)||1;
+  const position=()=>({x:A.x,z:A.z,mode:'poi',wet:.10});
+  function sound(n,g=1,extra={}){return fx(n,{...position(),g,...extra});}
+  function enemyMove(x,z,speed,dt){const dx=x-A.x,dz=z-A.z,l=Math.hypot(dx,dz);if(l<.03)return;
+    const v=Math.min(l,speed*dt);let p=limit(A.x+dx/l*v,A.z+dz/l*v);
+    // Enemies stay outside the listener's body; attacks can still reach.
+    if(Math.hypot(p.x-me.x,p.z-me.z)<.66)return;A.x=p.x;A.z=p.z;
+  }
+  function recovery(t,evaded){
+    A.state='recover';A.recoverUntil=t+(training?3.8:phase===2?2.35:2.85)*soft()+assist*.28;
+    A.openAt=t;A.nextCue=t+.55;
+    if(evaded){A.evades++;sound('whiff',1.05);}
+    sound('rattle',1.8,{ref:4,wet:.12});
+  }
+  function telegraph(t){
+    const sequence=phase===0?['swing','swing','charge','swing','grab']:phase===1?['grab','charge','swing','grab','swing']:['charge','swing','grab','swing','charge'];
+    A.kind=kindOnly||sequence[A.attackNumber++%sequence.length];A.attempts++;A.state='windup';A.target={x:me.x,z:me.z};
+    const duration=(training?1.75:phase===2?1.28:phase===1?1.5:1.65)*soft()+assist*.14;
+    A.windEnd=t+duration;A.windStart=t;
+    A.tele=sound({swing:'swoop',charge:'charge',grab:'grab'}[A.kind],A.kind==='charge'?1.7:2.1,{ref:4,wet:.025,rate:clamp(1/duration,.65,1.1)});
+    PB.musicVol(.18,.12);A.nextCue=t+.62;
+  }
+  function impact(t){
+    const kind=A.kind,dist=d(),offset=Math.hypot(me.x-A.target.x,me.z-A.target.z);
+    if(A.tele)A.tele.stop(.05);A.tele=null;
+    // The committed target cannot magically follow the player. Evade physically.
+    const hit=dist<(kind==='grab'?1.55:kind==='charge'?2.05:1.72)&&offset<(kind==='grab'?1.3:kind==='charge'?1.45:1.75);
+    const guarding=held.G&&A.energy>.18;
+    if(!hit) recovery(t,true);
+    else if(kind==='swing'&&guarding){A.blocked++;A.energy=Math.max(0,A.energy-.15);sound('clang',1.5,{wet:.07});me_('ring',.65);recovery(t,false);}
+    else {
+      A.hp=Math.max(0,A.hp-(kind==='swing'?1:2));A.damage++;A.energy=Math.max(.10,A.energy-.08);
+      fx(kind==='charge'?'zap':kind==='grab'?'chain':'punch1',{fix:true,x:clamp((A.x-me.x)*.3,-.55,.55),z:-.2,g:1.6,mode:'poi'});me_('breath',.65);
+      recovery(t,false);
+    }
+    PB.musicVol(.39,.45);
+  }
+  function strike(t){
+    if(t<A.attackAt)return;
+    A.attackAt=t+.64;
+    if(A.energy<.17){if(t>A.breathAt){A.breathAt=t+1;me_('breath',.85);}return;}
+    A.energy-=.17;me_('swing',.42);
+    // A short in-range step follows the direction of the audible opponent; it is not
+    // a teleport and cannot rescue distance mistakes. This makes touch single-finger viable.
+    const dist=d(),dx=A.x-me.x,dz=A.z-me.z;
+    if(dist<2.15&&dist>.76){const v=Math.min(.42,dist-.76),p=limit(me.x+dx/dist*v,me.z+dz/dist*v);me.x=p.x;me.z=p.z;}
+    if(d()>1.8){A.misses++;me_('whiff',.64);return;}
+    if(A.state==='recover'){
+      A.hits++;A.foe=Math.max(0,A.foe-1);sound(pick(['punch0','punch1','punch2']),1.7,{wet:.08});sound('chain',.75);me_('good',.32);
+      // Pushback is real: stay close for a follow-up or retreat.
+      const r=d();if(r>.01){const p=limit(A.x+(A.x-me.x)/r*.33,A.z+(A.z-me.z)/r*.33);A.x=p.x;A.z=p.z;}
+      A.energy=Math.min(1,A.energy+.035);if(A.foe<=0){A.finished=true;A.state='won';}
+    }else if(A.state==='windup'&&A.kind==='swing'&&d()<1.23&&t<A.windEnd-.4){
+      // A risky close interrupt, not a mandatory response to chains.
+      A.hits++;A.foe=Math.max(0,A.foe-1);sound('punch0',1.65);A.tele?.stop(.07);A.tele=null;recovery(t,false);if(A.foe<=0){A.finished=true;A.state='won';}
+    }else {A.misses++;sound('clang',.95);A.energy=Math.max(0,A.energy-.10);}
+  }
+  const off=tick((dt,t)=>{
+    if(S.mode!=='arena'||A.finished)return;
+    dt=Math.min(dt,.060);
+    const sx=(held.R?1:0)-(held.L?1:0),sz=(held.B?1:0)-(held.F?1:0),moving=Math.hypot(sx,sz);
+    const guard=!!held.G&&A.energy>.08;if(guard&&!A.wasGuard)me_('cloth',.35);A.wasGuard=guard;
+    if(moving){const speed=(guard?1.58:2.65)*(A.energy<.12?.80:1),p=limit(me.x+sx/moving*speed*dt,me.z+sz/moving*speed*dt);
+      if(Math.hypot(p.x-me.x,p.z-me.z)<.001&&t>A.wallAt){A.wallAt=t+.85;me_('bump',.25);}
+      if(Math.hypot(p.x-A.x,p.z-A.z)>.69){A.travel+=Math.hypot(p.x-me.x,p.z-me.z);me.x=p.x;me.z=p.z;}
+      if(t>=A.stepAt){A.stepAt=t+.29;me_(pick(['step0','step1']),.35);}
+    }
+    if(guard){A.guardTime+=dt;A.energy=Math.max(0,A.energy-dt*.105);}
+    else A.energy=Math.min(1,A.energy+dt*(moving?.15:.27));
+    if(A.hp<3&&t>A.heartAt){A.heartAt=t+1.6;me_('heart',.50);}
+    let p;while((p=take('LRFBGA'))){if(p.k==='A')strike(t);}
+    if(A.finished)return;
+    if(held.A&&t>=A.attackAt)strike(t); // deliberate held attack, capped by recovery and stamina
+    if(A.state==='approach'){
+      const dx=me.x-A.x,dz=me.z-A.z,r=Math.hypot(dx,dz),wanted=kindOnly==='charge'||phase===2?1.85:1.52;
+      if(r>wanted+.14){enemyMove(me.x-(dx/r)*wanted,me.z-(dz/r)*wanted,training?1.55:phase===2?2.3:1.8,dt);}
+      else if(t>A.start+.55)telegraph(t);
+      if(phase>0&&!training&&r>1.8&&r<4.5){const dx=A.x-me.x,dz=A.z-me.z;enemyMove(A.x-dz/r*A.orbit,A.z+dx/r*A.orbit,phase===2?1.2:.75,dt);}
+    }else if(A.state==='windup'){
+      const k=clamp((t-A.windStart)/(A.windEnd-A.windStart),0,1);
+      if(A.kind!=='swing'&&k>.56)enemyMove(A.target.x,A.target.z,(A.kind==='grab'?3.5:2.6)*(phase===2?1.2:1),dt);
+      if(A.tele){A.tele.x=A.x;A.tele.z=A.z;}
+      if(t>A.nextCue&&t<A.windEnd-.26){A.nextCue=t+.6;sound(A.kind==='charge'?'charge':A.kind==='grab'?'grab':'swoop',1.0,{ref:4,wet:.03,rate:1.35});}
+      if(t>=A.windEnd)impact(t);
+    }else if(A.state==='recover'){
+      if(t>A.nextCue){A.nextCue=t+.78;sound('rattle',1.3,{ref:4,wet:.05});}
+      if(t>=A.recoverUntil){A.state='approach';A.start=t-.3;A.kind=null;A.orbit*=-1;}
+    }
+    if(A.state==='approach'||A.state==='windup'){
+      if(t>A.enemyStepAt){A.enemyStepAt=t+(phase===2?.34:.48);sound(pick(BOOTS),.92,{ref:4,wet:.2,rate:phase===2?1.12:.96});}
+    }
+    if(A.hp<=0){A.finished=true;A.state='down';}
+    S.world.combat={phase:A.phase+1,training:A.training,kind:A.kind,state:A.state,x:A.x,z:A.z,playerX:me.x,playerZ:me.z,distance:d(),
+      hp:A.hp,maxHP:A.maxHP,foe:A.foe,maxFoe:A.maxFoe,energy:A.energy,blocked:A.blocked,evades:A.evades,hits:A.hits,misses:A.misses,
+      damage:A.damage,travel:A.travel,attempts:A.attempts,guard:guard,remaining:Math.max(0,(A.state==='windup'?A.windEnd:A.recoverUntil)-t)};
+
+  });
+  A.stop=()=>{off();A.tele?.stop(.07);PB.musicVol(.4,.3);};
+  return A;
+}
+const allCombatAssets=()=>V(...COMBAT_LINES).filter(n=>PB.index[n]);
+// ------------------------------------------------------------------ 8. a lesson, remembered
+SC.push({name:"Lara's lesson",need:()=>[...V('q0','qs'),...allCombatAssets(),...FIGHTFX,'wind','fire','vault','ok','good'],async go(){
+  put(0,0);PB.setRoom(1.3,.35,2400,.02);play('vault',{mode:'bed',loop:true,g:.55});me_('heart',.4);
+  if(!S.practice&&store.get('combatV2Learned',false)){S.aid='qs';await say('qs',null,{skip:false});mode('choice',['Train with Lara','Go to the fight']);const p=await until(()=>take('LR'));mode('none');if(p.k==='R')return;}
+  await say('q0');silence(.65);me_('woosh',.45);await wait(.8);
+  PB.setRoom(.5,.12,5000,.03);play('wind',{mode:'bed',loop:true,g:.3});play('fire',{x:3.5,z:-4,g:.45,loop:true});
+  S.world={combat:null};S.aid='cf1';await combatSay('cf1');
+  mode('arena');let practice=arena({training:true,kindOnly:'swing',hp:20,foe:999});
+  let reached=await until(()=>practice.travel>1.6,12);
+  practice.stop();mode('none');if(!reached)await combatSay('cf7');
+  async function drill(line,kind,success){
+    S.aid=line;await combatSay(line);mode('arena');let A=arena({training:true,kindOnly:kind,hp:20,foe:999});
+    const result=await until(()=>success(A)||A.attempts>=5,32);A.stop();mode('none');
+    if(!result||!success(A))await combatSay('cf8');else me_('good',.3);
+    await wait(.4);
+  }
+  await drill('cf2','swing',a=>a.blocked>=1);
+  await drill('cf3','charge',a=>a.evades>=1);
+  await drill('cf4','grab',a=>a.evades>=1);
+  await drill('cf5','swing',a=>a.hits>=2);
+  S.aid=null;await combatSay('cf6');if(!S.practice)store.set('combatV2Learned',true);silence(.3);me_('woosh',.45);await wait(.9);
+}});
+// ------------------------------------------------------------------ 9. the captain
+SC.push({name:'The captain',need:()=>[...V('d1','d2','dt1','dt2','dt3','dt4','dq1','dq2','dq3','dl'),...allCombatAssets(),...FIGHTFX,'mfight','vault','good','mbox'],async go(){
+  PB.setRoom(1.5,.35,3000,.025);put(0,0);play('vault',{mode:'bed',loop:true,g:.48});
+  await say('d1',{x:0,z:2.2,g:1.3});await say('d2',{x:.4,z:-2.2,g:1.3});fx('baton',{x:0,z:-2.2,g:1});await combatSay('cf9');
+  const mus=play('mfight',{mode:'music',loop:true,g:.37,sync:true});S.world={combat:null};
+  const HP=[10,8,7][S.diff];let assist=0;
+  for(let ph=0;ph<3;ph++){
+    if(ph===1){mode('none');await say('dt1',{x:0,z:-2.1,g:1.3});await combatSay('cf10');mus.speed(1.03,.3);}
+    if(ph===2){
+      mode('none');if(S.freed===false)await say('dq3',{x:0,z:-2.1,g:1.3});
+      await say('dt2',{x:0,z:-2.1,g:1.3});await combatSay('cf11');mus.speed(1.07,.3);
+      if(S.freed){
+        for(let k=0;k<6;k++){fx('slap'+(k%3),{x:-7+k,z:-4+k*.4,g:1.3,mode:'poi'});await wait(.13);}
+        await say('dq1',{x:-1.5,z:-2,g:1.4});fx('fall',{x:.5,z:-1.8,g:1.3,mode:'poi'});fx('chain',{x:.5,z:-1.6,g:1.3});await say('dq2');
+      }
+    }
+    const base=[5,7,9][ph]-(S.diff===0?1:0)-(ph===2&&S.freed?2:0);let remaining=base;
+    for(;;){
+      S.aid=ph===0?'cf9':ph===1?'cf10':'cf11';mode('arena');
+      const A=arena({phase:ph,hp:HP+assist,foe:remaining,assist});
+      await until(()=>A.finished);A.stop();mode('none');remaining=A.foe;
+      if(A.state==='won'){if(ph!==2){soundBreak();await wait(.65);}break;}
+      S.falls++;assist=Math.min(5,assist+1);me_('fall',.55);await wait(.5);
+      await say('dt3',{x:0,z:-1.4,g:1.2});await say('dl');await combatSay('cf12');
+      // A phase checkpoint retains damage dealt; retry cannot erase progress.
+      remaining=Math.max(1,remaining);
+    }
+  }
+  function soundBreak(){fx('chain',{x:.2,z:-1.6,g:1.0});me_('breath',.5);}
+  mode('none');mus.fade(0,.6);const memoryBox=play('mbox',{x:0,z:-1.8,g:.6,wet:.25});await wait(Math.min(memoryBox.dur,2.5));memoryBox.stop(.3);await say('dt4',{x:0,z:-1.6,g:1.4});await combatSay('cf13');
+  // He breaks his grip in the final free-moving exchange rather than a mash QTE.
+  for(;;){mode('arena');S.aid='cf13';const last=arena({phase:1,kindOnly:'grab',hp:HP+assist,foe:1,assist:2+assist});
+    await until(()=>last.finished);last.stop();mode('none');
+    if(last.state==='won')break;
+    S.falls++;assist=Math.min(5,assist+1);await combatSay('cf12');}
+  me_('swing',.5);await wait(.16);fx('punch2',{x:0,z:-.8,g:1.8,mode:'poi'});fx('crack',{x:0,z:-1.1,g:1.6,mode:'poi',wet:.55});me_('boom',.55);await wait(.75);fx('fall',{x:0,z:-1.6,g:1.5,mode:'poi'});await wait(1.8);
+}});
+
+// ------------------------------------------------------------------ 10. the choice, and what it costs
+SC.push({ name: 'Little brother', need: () => [...V(/^[ehncz]\d/, 'x0', 'x4'), 'tapeon', 'tapehiss', 'mdark', 'vault', 'breath', 'mask', 'chain', 'clunk', 'siren', 'step0', 'step1', 'step2', 'step3', 'step4', 'quad', 'wind', 'crunch', 'pour', 'whistle', 'mbox', 'boom', 'glass', 'bell2', 'market', 'cab', 'bar', 'woosh', 'ok', ...BOOTS].filter(n => n !== 'mask'), async go() {
+  PB.setRoom(1.8, .4, 2800, .03); put(0, 0); play('vault', { mode: 'bed', loop: true, g: .5 }); let mus = play('mdark', { mode: 'music', loop: true, g: .55 });
+  const c = { x: .3, z: -1.5, g: 1.25 };
+  fx('breath', { ...c, g: 1.4, rate: .8 }); await wait(1.6); await say('e1', c); fx('clunk', { ...c, g: .7 }); fx('chain', { ...c, g: .5 }); await wait(.7);
+  await say('e2', c); await say('e3'); await say('e4', c); let alarm = play('siren', { x: -8, z: 10, y: 5, g: 1.1, ref: 5, wet: .6, loop: true }); await say('e5'); await say('e6', c);
+  PB.duck(.4, 1); S.aid = 'e7'; await say('e7', { fix: true, x: 0, z: .8, g: 1.3 }, {skip:false}); mode('choice', ["Take Charlie's hand", 'Take the tape and run']); me_('ok', .2);
+  const p = await until(() => take('LR')); mode('none'); me_('boom', .5); caption(''); for (const s of PB.srcs) if (s.n === 'v_e7') s.stop(.2); PB.duck(1, 1);
+  const hand = S.hand = p.k === 'L';
+  if(epicWardCoda)await epicWardCoda();
+  if(epicFinalEscape){await epicFinalEscape(hand);ticks.clear();silence(.25);await wait(.30);put(0,0);PB.map=null;PB.setRoom(1.8,.4,2800,.025);play('vault',{mode:'bed',loop:true,g:.4});mus=play('mdark',{mode:'music',loop:true,g:.35});alarm=play('siren',{x:-8,z:10,y:4,g:.7,ref:6,wet:1.2,loop:true});}
+
+  let run = 0; tick(dt => { if (!run) return; me.z -= dt * run; run_.t -= dt; if (run_.t <= 0) { run_.t = run > 3 ? .27 : .5; run_.f ^= 1; play('step' + Math.floor(rnd(0, 5)), { fix: true, x: run_.f ? .3 : -.3, y: -1.4, z: -.1, g: .55, ref: 3 }); } }); const run_ = { t: 0, f: 0 };
+  if (hand) {
+    run = 1.7; const w = { fix: true, x: -.8, z: -.5, g: 1.15 }; await wait(.6); alarm.fade(.35, 3); await say('h1', w); fx('bell2', { x: 0, z: me.z - 4, y: 9, g: 2.4, ref: 8 }); await say('h2'); run = 0; await wait(.3);
+    fx('crunch', { fix: true, x: .3, y: -1.3, z: -.3, g: 1.2 }); await wait(.6); await say('h3'); run = 1.4; await say('h4', w); run = 0; alarm.fade(0, 1); await wait(.4);
+    fx('pour', { fix: true, x: -.5, z: -.8, g: 1.1 }); await wait(1); play('whistle', { fix: true, x: -.9, z: -.4, g: .35, ref: 3, mode: 'poi' }); await wait(2); await say('h5', { ...w, x: -.5, z: -.3 });
+  } else {
+    run = 4.6; await wait(.4); fx('glass', { fix: true, x: .5, z: -.8, g: 1.1 }); await say('n1', { x: 0, z: 1, g: 2, ref: 6, wet: 1 }); await wait(.5);
+    run = 0; alarm.fade(.2, 2); PB.setRoom(.5, .1, 5000, .03); play('wind', { mode: 'bed', loop: true, g: .5 }); const q = play('quad', { loop: true, x: 2, z: me.z - 16, g: 1.2, ref: 4 }); const z = me.z; tick(dt => { if (q.fix) return; q.z = Math.min(z - .6, q.z + dt * 9); q.x = Math.max(0, q.x - dt); });
+    await say('n2', { x: 1, z: z - 4, g: 1.6 }); q.fix = true; q.x = 0; q.y = -.8; q.z = -.5; q.g = .5; q.speed(1.1, .5); const f = { fix: true, x: .1, z: -.95, g: 1.35 }; await wait(.7);
+    await say('n3'); await say('n4', f); await wait(.5); await say('n5'); await wait(.6); await say('n6', f); q.speed(.95, 1); await wait(.8); await say('n7', { fix: true, x: .1, z: -1.1, g: .8 });
+  }
+  await wait(.4); silence(.15); await wait(1.1); await say('z1', { fix: true, x: 0, z: .55, g: 1.5, wet: .3 }, { skip: false }); const endings = store.get('ends', []), ending = hand ? 'hand' : 'run'; if (!endings.includes(ending)) store.set('ends', [...endings, ending]); me_('boom', .9); await wait(2.2);
+  // credits
+  PB.setRoom(.7, .2, 4200, .015); play('mbox', { x: -2, z: -3, g: 1, mode: 'poi', wet: .6 }); play('bar', { mode: 'bed', loop: true, g: .35 }); play('mdark', { mode: 'music', loop: true, g: .4 }); play('cab', { x: 6, z: -5, loop: true, g: .35 });
+  const a = { fix: true, x: -1.1, z: -.9 }, b = { fix: true, x: 1.1, z: -.9 };
+  await wait(.8); await say('c1', a); await say('c2', b); await say('c3', a); await say('c4', b); await say('c5', a); await wait(.3); await say('c6'); if (store.get('tapes', []).length === 3) { silence(1); await wait(1.2); await say('x0'); await tape(4); }
+  silence(1.5); await wait(1.4);
+} });
+
+// ------------------------------------------------------------------ Epic chapter registry
+// Baseline indices 0-10 stay stable for the original scene interactions;
+// the expanded episode uses a separately ordered route and separate pb3 saves.
+const EPIC_ORDER=[]; const epicByAnchor=new Map();let epicFinalEscape=null,epicFinalEscapeNeed=null,epicWardCoda=null,epicWardCodaNeed=null;
+const epicAPI={PB,SC,S,store,mode,held,take,registerMode,clearInput,say,bark,caption,uncap,play,fx,me_,put,tick,wait,until,rel,acousticMap,navigateMap,routeCue,choose,clamp,rnd,pick,soft,pace,BOOTS,V,arena,FIGHTFX,combatSay};
+for(const make of PB.epicParts||[]){const part=make(epicAPI);for(const ch of part.chapters||[]){if(!(ch.after>=0&&ch.after<=9)||typeof ch.go!=='function')throw Error('Invalid epic chapter '+ch.id);const id=SC.length;SC.push(ch);const list=epicByAnchor.get(ch.after)||[];list.push(id);epicByAnchor.set(ch.after,list);}
+  if(part.finalEscape){epicFinalEscape=part.finalEscape;epicFinalEscapeNeed=part.finalEscapeNeed;}if(part.wardCoda){epicWardCoda=part.wardCoda;epicWardCodaNeed=part.wardCodaNeed;}}
+if(epicFinalEscapeNeed||epicWardCodaNeed){const original=SC[10].need;SC[10].need=()=>[...original(),...(epicFinalEscapeNeed?.()||[]),...(epicWardCodaNeed?.()||[])];}
+for(let i=0;i<11;i++)EPIC_ORDER.push(i,...(epicByAnchor.get(i)||[]));
+PB.epicOrder=EPIC_ORDER;PB.epicChapters=SC.slice(11).map((v,i)=>({scene:i+11,id:v.id,name:v.name,after:v.after}));
+// ------------------------------------------------------------------ running order
+let generation = 0, busyStart = false;
+let lastFocus = null;
+const levelKeys = ['master','ambience','music','guide'];
+const levels = Object.fromEntries(levelKeys.map(k => [k, store.get(k, k==='master'?.8:1)]));
+PB.setLevels(levels);
+async function run(from,practice=false) {
+  const g = ++generation; PB.cancel(); S.finished = false; S.falls = 0; S.scene = from; S.practice=practice;
+  if (from === 0) {for(const k of Object.keys(localStorage))if(k.startsWith('pbdirector.epic.'))localStorage.removeItem(k); store.set('marketAid',false);store.set('marketRoute',null);S.freed = null; S.saved = true; store.set('freed', null); }
+  S.replayTune = null; $('resume').disabled=false; $('error').hidden = true; $('error').textContent = ''; S.t0 = performance.now(); $('home').hidden = true; $('game').hidden = false; pause(false); $('game').focus(); document.body.classList.add('dark');
+  try {
+    const order=practice?[8]:EPIC_ORDER.slice(Math.max(0,EPIC_ORDER.indexOf(from)));
+    for (let seq=0;seq<order.length;seq++) {const i=order[seq];
+      if (g !== generation) return; S.scene = i; S.aid=S.side=S.sideNav=S.nav=S.replayTune=S.replayAction=S.goal=S.area=S.world=S.choiceKind=null;PB.map=null; if(!practice)store.set('at', i); me.x = me.z = me.h = 0; PB.tone(20000, .05); if(!practice){store.set('far',Math.max(i,store.get('far',0)));store.set('visited',[...new Set([...store.get('visited',[]),i])]);} mode('none'); caption(''); PB.musicVol(.5, .1); PB.duck(1, .1); PB.zoomOn = false; PB.zoom = 0;
+      const names = [...new Set(SC[i].need())]; let slow = setTimeout(() => { if(g===generation) $('cap').textContent = 'Loading ' + SC[i].name.toLowerCase(); }, 500);
+      try { await need(names); } finally { clearTimeout(slow); } if(g!==generation)return;const next=order[seq+1];if(next!==undefined)PB.fetchAll([...new Set(SC[next].need())]).catch(()=>{}); caption(''); await SC[i].go(); ticks.clear(); silence(.3); await wait(.35);
+    }
+    if(!practice)store.set('at',0); S.finished=true;home();
+  } catch (e) {
+    if (e instanceof PB.Stop || g !== generation) return;
+    console.error(e); $('error').textContent = 'A sound did not load. Check your connection and choose Restart this scene.'; $('error').hidden=false;$('resume').disabled=true;pause(true);
+  }
+}
+function pause(on) {
+  if(!on&&!$('error').hidden)return;
+  const was = $('game').classList.contains('paused'); clearInput();
+  if (on && !was) lastFocus = document.activeElement;
+  $('game').classList.toggle('paused', on); $('menu').hidden = !on; $('top').inert = on; $('pad').inert = on;
+  if (PB.ctx) (on ? PB.ctx.suspend() : PB.ctx.resume()).catch(()=>{});
+  if (on) ($('error').hidden ? $('resume') : $('again')).focus();
+  else if (was) { if(lastFocus?.isConnected && lastFocus !== $('pause')) lastFocus.focus(); else $('game').focus(); }
+}
+function home() {
+  generation++;PB.cancel();PB.map=null; $('unmute').pause();clearInput(); S.scene = -1; S.practice=false; S.replayTune = null; $('home').hidden = false; $('game').hidden = true; document.body.classList.remove('dark');
+  const at = store.get('at', 0), far = store.get('far', 0), ends = store.get('ends', []);
+  $('cont').hidden = !at; if (at) $('cont').textContent = 'Continue: ' + SC[at].name; $('begin').textContent = at ? 'Start over' : ends.length ? 'Play again' : 'Play';
+  const visited=store.get('visited',[]);$('scenes').hidden=!visited.length; $('list').replaceChildren(...EPIC_ORDER.filter(i=>visited.includes(i)).map(i=>{const b=document.createElement('button');b.type='button';b.textContent=SC[i].name;b.onclick=()=>go(i);return b;}));
+  const got = store.get('tapes', []), best = store.get('rings', 0);
+  $('ends').textContent = [ends.length && ends.length + ' of 2 endings', got.length && got.length + ' of 3 hidden tapes',store.get('stories',[]).length&&store.get('stories',[]).length+' of 2 street discoveries', (store.get('discoveries',[])||[]).length&&((store.get('discoveries',[])||[]).length+' optional discoveries'), best > 1 && best + ' perfect blocks in a row'].filter(Boolean).join(', ');
+  if(S.finished)$('begin').focus();
+  const storedDiscoveries=store.get('discoveries',[]);const journal=(Array.isArray(storedDiscoveries)?storedDiscoveries:[]).filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&typeof x.line==='string'&&L[x.line]&&PB.index['v_'+x.line]);
+  $('discoveries').hidden=!journal.length;
+  $('journal-summary').textContent='Discoveries · '+journal.length+' found';
+  $('journal').replaceChildren(...journal.map(entry=>{const b=document.createElement('button');b.type='button';b.textContent=entry.title;b.onclick=()=>listenDiscovery(entry);return b;}));
+  $('discovery-said').textContent='';
+  $('tapes').hidden = !got.length; $('reel').replaceChildren(...[...got, ...(store.get('last', false) ? [4] : [])].map(n => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n === 4 ? 'The last tape' : 'Tape ' + n; b.onclick = () => listen(n); return b; }));
+}
+async function go(i,practice=false) {
+  if (busyStart) return; busyStart = true; const a = $('unmute'); a.play && a.play().catch(() => {});
+  try { await PB.start(); $('game').focus(); run(i,practice); }
+  catch(e) { $('ready').textContent = 'Audio could not start. Try Play again.'; console.error(e); }
+  finally { busyStart = false; }
+}
+async function listen(n) {
+  await PB.start(); const g=++generation; PB.cancel(); try { await need(['v_x' + n, 'tapeon', 'tapehiss']); } catch(e) { if(e instanceof PB.Stop)return; throw e; } if(g!==generation)return; $('said').textContent = L['x' + n][1]; me_('tapeon', .5); const h = play('tapehiss', { fix: true, x: 0, z: -.7, g: .4, loop: true }), s = play('v_x' + n, { fix: true, x: 0, z: -.7, g: 1.2, ref: 3, mode: 'poi' });
+  wait(s.dur + .3).then(() => h.stop(.2), () => {});
+}
+async function listenDiscovery(entry){
+  if(S.scene>=0||!L[entry?.line]||!PB.index['v_'+entry.line])return;
+  try{
+    await PB.start();const g=++generation;PB.cancel();
+    $('discovery-said').textContent='Loading discovered voice…';await need(['v_'+entry.line,'tapeon']);
+    if(g!==generation)return;
+    put(0,0);PB.setRoom(.6,.12,3200,.025);me_('tapeon',.28);await wait(.22);
+    if(g!==generation)return;
+    const line=L[entry.line];$('discovery-said').textContent=line[1];
+    play('v_'+entry.line,{mode:'self',g:.95,wet:.02,invariant:true});
+  }catch(e){if(!(e instanceof PB.Stop))$('discovery-said').textContent='Unable to replay the discovery. Try again.';}
+}
+for (const b of document.querySelectorAll('[name=diff]')) { b.checked = +b.value === S.diff; b.onchange = () => { S.diff = +b.value; store.set('diff', S.diff); }; }
+for(const k of levelKeys){
+  for(const slider of document.querySelectorAll('[data-level="'+k+'"]')) {
+    slider.value = Math.round(levels[k]*100);
+    slider.oninput = () => { levels[k]=+slider.value/100; store.set(k,levels[k]); PB.setLevels(levels); for (const mirror of document.querySelectorAll('[data-level="'+k+'"]')) mirror.value=slider.value; };
+  }
+}
+$('audio-check').onclick = async () => {
+  if(busyStart||S.scene>=0)return;
+  const g=++generation; $('check-status').textContent = 'Checking sound…'; $('audio-check').disabled=true;
+  try { await PB.start(); PB.cancel(); put(0,0); PB.setRoom(.5,0); await need(['v_i3','v_i4']); if(g!==generation)return;
+    for(const [id,x] of [['i3',-1.5],['i4',1.5]]) { const sound=play('v_'+id,{fix:true,x,z:-.1,g:1.2,mode:'poi',wet:0}); await wait(sound.dur+.45); }
+    if(g===generation)$('check-status').textContent='If left and right were reversed, swap your headphones. Set a comfortable volume, then play.';
+  } catch(e) { if(!(e instanceof PB.Stop))$('check-status').textContent='Sound check failed. Try again.'; }
+  finally { $('audio-check').disabled=false; }
+};
+$('repeat').onclick = repeat;
+PB.go = go; PB.scenes = SC;
+window.render_game_to_text = () => JSON.stringify({scene:S.scene,name:SC[S.scene]?.name||'Title screen',area:S.area||null,mode:S.mode,world:S.world||null,chapter:SC[S.scene]?.id||null,choiceKind:S.choiceKind||null,paused:$('game').classList.contains('paused'),caption:$('cap').textContent,falls:S.falls,controls:[...$('pad').querySelectorAll('button')].map(b=>b.textContent),audio:PB.ctx?.state||'not started'});
+$('begin').onclick = () => go(0); $('practice-combat').onclick=()=>go(8,true); $('cont').onclick = () => go(store.get('at', 0));
+$('pause').onclick = () => pause(true); $('resume').onclick = () => { pause(false); $('unmute').play().catch(() => {}); }; $('quit').onclick = async () => { await PB.ctx.resume(); home(); $('unmute').pause(); $('begin').focus(); };
+$('again').onclick = async () => { await PB.ctx.resume(); go(S.scene,S.practice); };
+$('caps').checked = S.caps; $('caps').onchange = e => { S.caps = e.target.checked; store.set('caps', S.caps); if (!S.caps) caption(''); };
+document.addEventListener('visibilitychange', () => { if (document.hidden && S.scene >= 0) pause(true); });
+addEventListener('contextmenu', e => { if (S.scene >= 0) e.preventDefault(); });
+home();
+// fetch the opening before anyone presses Play
+PB.fetchAll([...new Set(SC[store.get('at', 0)].need())]).then(() => { $('ready').textContent = 'Sound ready'; }, () => { $('ready').textContent = 'The sound did not load. Check your connection and reload.'; });
+}

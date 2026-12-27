@@ -1,0 +1,32 @@
+{
+  "temporaryVoiceAliases": true,
+  "results": [
+    {
+      "chapter": "epb-chapel",
+      "entered": true,
+      "interacted": true,
+      "foot": 548,
+      "modes": [
+        "none",
+        "skip",
+        "walk"
+      ],
+      "reached": [
+        "First opening"
+      ],
+      "evidence": [
+        "A door from the outside"
+      ],
+      "discovery": "chapel-practice",
+      "journal": [
+        {
+          "id": "chapel-practice",
+          "title": "A door from the outside",
+          "line": "db_cx2"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "warns": []
+}

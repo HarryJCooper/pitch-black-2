@@ -1,0 +1,26 @@
+{
+  "no_dodge": {
+    "text": "Megapedes. Hear one on your left? Lean right. On your right? Lean left.",
+    "direction": "Brisk clear actionable directions in about five seconds. Natural immediately responsive friend; both directions clear, no fillers."
+  },
+  "na_r08": {
+    "text": "You brought it. Thank you. Take my Lantern Quarter token. Tell them you helped us.",
+    "direction": "Genuine relief, small gift, close and sincere but not slow or sentimental. A linked conversational exchange; no long silences."
+  },
+  "nb_r04": {
+    "text": "Mara Venn. Retained. Household confirmed. One bell, one bell, two bells.",
+    "direction": "A near clerical recorder, formal efficient reading, each bell group crisply distinguished. Do not impose long pauses."
+  },
+  "nb_r05": {
+    "text": "Ivo Tern. Transferred to custodial service. Name no longer required. Two bells, one bell, one bell.",
+    "direction": "A distant official record delivered at a brisk neutral bureaucratic pace; chilling because ordinary, not theatrical."
+  },
+  "nu_c_tradeoff": {
+    "text": "Leave it open and he may follow. He could hurt someone. Lock it, and you can get away.",
+    "direction": "Soft protective reasoning beneath quiet menace, connected natural phrases, one modest pause after someone."
+  },
+  "nu_k_radio": {
+    "text": "I'm back. Copy the notes you hear, left, middle or right. I'll stay quiet.",
+    "direction": "Relieved direct whisper over radio. Concise and intelligible; then yield to listen."
+  }
+}

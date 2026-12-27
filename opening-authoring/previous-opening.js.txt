@@ -1,0 +1,57 @@
+// ------------------------------------------------------------------ 0. in the dark
+const SC = [];
+SC.push({ name: 'In the dark', need: () => [...V(/^i\d/), 'mbox', 'boom', 'woosh', 'mdark', 'ok', 'heart'], async go() {
+  PB.setRoom(1.6, .5, 3200); put(0, 0);
+  me_('boom', .5); await wait(1.2);
+  const box = play('mbox', { x: -3, z: -5, g: 1.2, mode: 'poi', wet: .8 }); let a = -.6;
+  tick(dt => { a += dt * .32; box.x = Math.sin(a) * 4; box.z = -Math.cos(a) * 4; });
+  await say('i1'); await say('i2');
+  await say('i3', { mode: 'poi', fix: true, x: -1.2, z: 0 }); await say('i4', { mode: 'poi', fix: true, x: 1.2, z: 0 });
+  await say('i5', { fix: true, x: .15, z: .9, g: 1.3, wet: .1 }); box.fade(.25);
+  S.aid = 'i6'; await say('i6', null, {skip:false}); mode('choice', ['Yes, I saved him', 'No, I left him']); me_('ok', .2);
+  const p = await until(() => take('LR')); S.saved = p.k === 'L'; store.set('saved', S.saved); mode('none'); me_('ok', .4);
+  silence(.6); me_('woosh', .6); await wait(1.6);
+} });
+
+// ------------------------------------------------------------------ 1. the ride
+SC.push({ name: 'The ride', need: () => [...V(/^r/), 'quad', 'wind', 'mega', 'burst', 'queen', 'pass', 'crash', 'lean0', 'mride', 'point', 'siren', 'heart', 'cloth', 'zin', 'breath'], async go() {
+  PB.setRoom(.5, .12, 5000, .03); put(0, 0);
+  play('wind', { mode: 'bed', loop: true, g: .55 });
+  const quad = play('quad', { loop: true, fix: true, x: 0, y: -.8, z: -.5, g: .5, ref: 3, wet: .05 }); quad.speed(.8, .01);
+  const finn = { fix: true, x: .1, z: -.95, g: 1.35 };
+  await wait(.8); await say('r1', finn);
+  const v = S.saved ? 's' : 'l'; await say('r2' + v, finn); await say('r3' + v);
+  await say('r4', finn); await say('r5'); await say('r6', finn); await say('r7'); await say('r8', finn);
+  const mus = play('mride', { mode: 'music', loop: true, g: .5, sync: true });
+  let lean = 0, leanT = -9, sway = 0, hits = 0;
+  mode('ride'); S.aid = 'r6';
+  tick((dt, t) => { const p = take('LR'); if (p) { lean = p.k === 'L' ? -1 : 1; leanT = t; fx('lean0', { fix: true, x: lean * 1.2, z: -.3, g: .5 }); }
+    const go = t - leanT < .9 ? lean : 0; sway += (go - sway) * dt * 6; quad.x = sway * .8; quad.speed(1.05 + Math.abs(sway) * .16, .05); });
+  async function mega(side, T, big) {
+    const t0 = now(), m = play('mega', { loop: true, x: side * 5, z: -26, g: 2.1, ref: 4, mode: 'poi', rate: big ? .72 : rnd(.92, 1.1), wet: .2 });
+    fx(big ? 'queen' : 'burst', { x: side * 5, z: -20, g: 1.6, ref: 6, mode: 'poi', rate: rnd(.92, 1.08) });
+    const off = tick((dt, t) => { const k = (t - t0) / T; m.z = -26 + 26 * k; m.x = side * (5 - 3.2 * Math.min(1, k)) - sway * 1.5; });
+    await until(() => m.z > -1.2);
+    const ok = leanT > t0 && lean === -side;
+    if (ok) { fx('pass', { x: side * 1.6, z: -.4, g: 1.3 }); me_('point', .16); }
+    else { fx('crash', { fix: true, x: side * .6, z: -.4, g: 1.5 }); me_('breath', .5); hits++; m.g *= 1.4; quad.speed(.6, .02); }
+    wait(.7).then(() => { m.stop(.3); off(); }, () => {}); await wait(.55); return ok;
+  }
+  let good = 0, tune = false;
+  const sides = [-1, 1, ...Array.from({ length: 4 }, () => Math.random() < .5 ? -1 : 1)];
+  if (sides.slice(2).every(s => s === sides[2])) sides[4] *= -1;
+  for (let i = 0; i < sides.length; i++) {
+    const ok = await mega(sides[i], (2.9 - i * .13) * pace());
+    if (!ok) { bark(pick(['rb1', 'rb2', 'rb3']), finn); await wait(2.1); if (hits >= 4) { hits = 0; S.falls++; await say('rx', finn, { skip: false }); i = Math.max(1, i - 3); } }
+    else { good++; if (good === 1) { bark('rg1', finn); await wait(1.1); } else if (good === 3) { bark(pick(['rg2', 'rg3']), finn); await wait(1.7); } else if (i === 5 && !tune) { tune = true; bark('rj', finn); await wait(2.9); bark('rj2'); await wait(1); } else await wait(rnd(.1, .5)); }
+  }
+  fx('queen', { x: 0, z: 9, g: 2.4, ref: 6, mode: 'poi' }); mus.speed(1.08, .3); bark('rq', finn); await wait(2.7);
+  let s = Math.random() < .5 ? -1 : 1;
+  for (let i = 0; i < 4; i++) { const ok = await mega(s, (1.65 - i * .1) * pace(), true); if (!ok) await wait(.4); s = i === 1 ? s : -s; }
+  mode('none'); mus.fade(0, 1.5); quad.speed(.85, 1); await wait(.6);
+  play('siren', { x: 6, z: -40, g: .8, ref: 8, wet: .5 });
+  await say('re1', finn); quad.speed(.55, .5); me_('cloth', .5); await say('re2', finn); await say('re3');
+  quad.fix = false; quad.x = 0; quad.z = -1; quad.speed(1.1, .3); tick(dt => { quad.z += dt * 13; quad.x += dt * 3; quad.speed(1.2, .5); });
+  await wait(1.7); silence(.7); await wait(.7);
+} });
+

@@ -1,0 +1,730 @@
+{
+  "url": "http://127.0.0.1:53970",
+  "skipUserSkippable": true,
+  "reports": [
+    {
+      "name": "crypt-sluice",
+      "elapsed": 143.968,
+      "lastWorld": {
+        "part": null,
+        "area": "Exit passage",
+        "phase": "complete",
+        "near": null,
+        "discoveries": [
+          "crypt-sluice"
+        ],
+        "wrapped": false,
+        "bottle": false,
+        "bottleSpent": false,
+        "names": false,
+        "sluiceOpened": true,
+        "sluicePulls": 6,
+        "sluiceLast": "R",
+        "shortcutUsed": true,
+        "steps": 5,
+        "leg": 4,
+        "turn": 0,
+        "huskOutcome": "released",
+        "creepDistance": 11.049999999999997,
+        "gap": 7
+      },
+      "taps": {
+        "skip": 17,
+        "I": 4,
+        "L": 53,
+        "R": 48
+      },
+      "zones": [
+        "Water gallery",
+        "Old sleeping alcove",
+        "Sluice chamber",
+        "Dry service conduit",
+        "Cistern",
+        "Narrow passage",
+        "Flooded chamber",
+        "Ventilation passage",
+        "Exit passage"
+      ],
+      "phases": [
+        "arrival",
+        "search",
+        "sluice",
+        "lesson",
+        "creep",
+        "reveal",
+        "chase",
+        "choice",
+        "escape-care",
+        "complete"
+      ],
+      "voices": [
+        "v_nu_c_radio",
+        "v_nu_c_mother",
+        "v_nu_c_warm",
+        "v_nu_c_route",
+        "v_n3u_c_sluice",
+        "v_n3u_c_pull",
+        "v_n3u_c_sluice",
+        "v_n3u_c_pull",
+        "v_n3u_c_drain",
+        "v_dr_crypt_gate",
+        "v_nu_c_step",
+        "v_nu_c_husk_pro",
+        "v_nu_c_husk_mum",
+        "v_u4b",
+        "v_u4c",
+        "v_x3",
+        "v_nu_c_after_creep",
+        "v_u7",
+        "v_nu_c_run",
+        "v_nu_c_door",
+        "v_u10",
+        "v_nu_c_tradeoff",
+        "v_nu_c_tradeoff_pro",
+        "v_nu_c_choose",
+        "v_uo1",
+        "v_nu_c_free_move",
+        "v_uo2",
+        "v_u15"
+      ],
+      "sounds": [
+        "lw_vault",
+        "lw_crypt",
+        "ep_comms_static",
+        "lw_drip",
+        "slap1",
+        "ep_flood_amb",
+        "ep_waterpump",
+        "draft",
+        "cloth",
+        "step2",
+        "step0",
+        "step1",
+        "lw_grit",
+        "step4",
+        "good",
+        "step3",
+        "ep_valve_clunk",
+        "ns_pipe_drip",
+        "grind",
+        "clunk",
+        "drip1",
+        "ep_shutter",
+        "ns3_sluice_release",
+        "ep_platform_creak",
+        "glass",
+        "heart",
+        "creak",
+        "husk",
+        "mbox",
+        "tapeon",
+        "tapehiss",
+        "whistle",
+        "mride",
+        "slap0",
+        "drip0",
+        "slap2",
+        "woosh",
+        "doorc",
+        "bump",
+        "chain"
+      ],
+      "notes": [],
+      "checks": {
+        "pumpRepeatRejected": true,
+        "pumpLeftClosed": true,
+        "pumpResumed": true,
+        "pumpNoTeleport": true,
+        "pumpOpenedRoute": true
+      },
+      "falls": 0,
+      "openedAt": 24.704,
+      "fitPosition": null,
+      "freed": true,
+      "tapes": [
+        3
+      ],
+      "journal": [
+        {
+          "id": "crypt-sluice",
+          "title": "The service sluice",
+          "line": "n3u_c_drain"
+        }
+      ],
+      "needCheck": {
+        "ns3_sluice_release": true,
+        "v_n3u_c_sluice": true,
+        "v_n3u_c_pull": true,
+        "v_n3u_c_drain": true
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "vault-ring",
+      "elapsed": 72.896,
+      "lastWorld": {
+        "part": null,
+        "area": "Safe chamber",
+        "phase": "complete",
+        "near": null,
+        "discoveries": [
+          "vault-stop-ring",
+          "vault-wedge"
+        ],
+        "wedge": true,
+        "stopRing": true,
+        "stopRingCentered": false,
+        "stopRingFitAttempts": 2,
+        "pins": 3,
+        "stopRingOffset": null,
+        "firstPinSpan": 25.964889532720022,
+        "centered": true
+      },
+      "taps": {
+        "skip": 14,
+        "I": 5,
+        "A": 5
+      },
+      "zones": [
+        "Entrance passage",
+        "Maintenance room",
+        "Service calibration bay",
+        "Stone archive",
+        "Safe chamber"
+      ],
+      "phases": [
+        "search",
+        "ring-workshop",
+        "unlock",
+        "revelation",
+        "complete"
+      ],
+      "voices": [
+        "v_nu_v_enter",
+        "v_nu_v_route",
+        "v_n3u_v_ring",
+        "v_n3u_v_ring_aid",
+        "v_n3u_v_ring",
+        "v_n3u_v_ring_aid",
+        "v_n3u_v_ring_fit",
+        "v_nu_v_wedge",
+        "v_dr_vault_gate",
+        "v_nu_v_safe",
+        "v_n3u_v_ring_use",
+        "v_nu_v_instruction",
+        "v_s2",
+        "v_nu_v_whistle",
+        "v_s3",
+        "v_s4",
+        "v_s6",
+        "v_t1",
+        "v_t2",
+        "v_t3"
+      ],
+      "sounds": [
+        "vault",
+        "lw_vault",
+        "ep_factory",
+        "lw_creak",
+        "tick",
+        "step2",
+        "step4",
+        "step3",
+        "ep_valve_clunk",
+        "step0",
+        "ep_clockwork",
+        "step1",
+        "good",
+        "clunk",
+        "no",
+        "dial",
+        "ns3_wheel_ratchet",
+        "ep_archive_paper",
+        "whistle",
+        "boot0",
+        "boot2",
+        "boot1",
+        "boot3",
+        "boot4",
+        "vaultopen",
+        "tapeon",
+        "tapehiss"
+      ],
+      "notes": [],
+      "checks": {
+        "ringLeftUnfitted": true,
+        "ringResumed": true,
+        "ringNoTeleport": true
+      },
+      "falls": 0,
+      "openedAt": null,
+      "fitPosition": {
+        "x": 14.227923176556011,
+        "z": -10.018808000520428
+      },
+      "freed": null,
+      "tapes": [],
+      "journal": [
+        {
+          "id": "vault-stop-ring",
+          "title": "The service stop ring",
+          "line": "n3u_v_ring_fit"
+        },
+        {
+          "id": "vault-wedge",
+          "title": "The brass wedge",
+          "line": "nu_v_wedge"
+        }
+      ],
+      "needCheck": {
+        "ns3_wheel_ratchet": true,
+        "v_n3u_v_ring": true,
+        "v_n3u_v_ring_aid": true,
+        "v_n3u_v_ring_fit": true,
+        "v_n3u_v_ring_use": true,
+        "v_n3u_v_names_echo": true
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "crypt-direct",
+      "elapsed": 110.38933333333334,
+      "lastWorld": {
+        "part": null,
+        "area": "Exit passage",
+        "phase": "complete",
+        "near": null,
+        "discoveries": [],
+        "wrapped": false,
+        "bottle": false,
+        "bottleSpent": false,
+        "names": false,
+        "sluiceOpened": false,
+        "sluicePulls": 0,
+        "sluiceLast": null,
+        "shortcutUsed": false,
+        "steps": 12,
+        "leg": 4,
+        "turn": 0,
+        "huskOutcome": "sealed",
+        "creepDistance": 10.199999999999998,
+        "gap": 7
+      },
+      "taps": {
+        "skip": 14,
+        "I": 1,
+        "L": 44,
+        "R": 44
+      },
+      "zones": [
+        "Water gallery",
+        "Cistern",
+        "Narrow passage",
+        "Flooded chamber",
+        "Ventilation passage",
+        "Exit passage"
+      ],
+      "phases": [
+        "arrival",
+        "search",
+        "lesson",
+        "creep",
+        "reveal",
+        "chase",
+        "choice",
+        "complete"
+      ],
+      "voices": [
+        "v_nu_c_radio",
+        "v_nu_c_mother",
+        "v_nu_c_warm",
+        "v_nu_c_route",
+        "v_dr_crypt_gate",
+        "v_nu_c_step",
+        "v_nu_c_husk_pro",
+        "v_nu_c_husk_mum",
+        "v_u4b",
+        "v_u4c",
+        "v_x3",
+        "v_uh1",
+        "v_nu_c_after_creep",
+        "v_u7",
+        "v_nu_c_run",
+        "v_nu_c_door",
+        "v_u10",
+        "v_nu_c_tradeoff",
+        "v_nu_c_tradeoff_pro",
+        "v_nu_c_choose",
+        "v_nu_c_lock",
+        "v_us2",
+        "v_u15"
+      ],
+      "sounds": [
+        "lw_vault",
+        "lw_crypt",
+        "ep_comms_static",
+        "lw_drip",
+        "slap1",
+        "ep_flood_amb",
+        "ep_waterpump",
+        "draft",
+        "step4",
+        "cloth",
+        "step1",
+        "step0",
+        "step2",
+        "lw_grit",
+        "step3",
+        "drip0",
+        "heart",
+        "creak",
+        "husk",
+        "mbox",
+        "tapeon",
+        "tapehiss",
+        "ns_pipe_drip",
+        "whistle",
+        "mride",
+        "slap2",
+        "drip1",
+        "slap0",
+        "woosh",
+        "doorc",
+        "bump",
+        "good",
+        "clunk"
+      ],
+      "notes": [],
+      "checks": {},
+      "falls": 0,
+      "openedAt": null,
+      "fitPosition": null,
+      "freed": false,
+      "tapes": [
+        3
+      ],
+      "journal": [],
+      "needCheck": {
+        "ns3_sluice_release": true,
+        "v_n3u_c_sluice": true,
+        "v_n3u_c_pull": true,
+        "v_n3u_c_drain": true
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "vault-direct",
+      "elapsed": 51.184000000000005,
+      "lastWorld": {
+        "part": null,
+        "area": "Safe chamber",
+        "phase": "complete",
+        "near": null,
+        "discoveries": [],
+        "wedge": false,
+        "stopRing": false,
+        "stopRingCentered": false,
+        "stopRingFitAttempts": 0,
+        "pins": 3,
+        "firstPinSpan": 71.49842087457996,
+        "centered": true
+      },
+      "taps": {
+        "skip": 9,
+        "I": 1,
+        "A": 3
+      },
+      "zones": [
+        "Entrance passage",
+        "Stone archive",
+        "Safe chamber"
+      ],
+      "phases": [
+        "search",
+        "unlock",
+        "revelation",
+        "complete"
+      ],
+      "voices": [
+        "v_nu_v_enter",
+        "v_nu_v_route",
+        "v_dr_vault_gate",
+        "v_nu_v_safe",
+        "v_nu_v_instruction",
+        "v_s2",
+        "v_nu_v_whistle",
+        "v_s3",
+        "v_s4",
+        "v_s6",
+        "v_t1",
+        "v_t2",
+        "v_t3"
+      ],
+      "sounds": [
+        "vault",
+        "lw_vault",
+        "ep_factory",
+        "lw_creak",
+        "tick",
+        "step3",
+        "step4",
+        "step2",
+        "step0",
+        "ep_valve_clunk",
+        "ep_clockwork",
+        "step1",
+        "ep_archive_paper",
+        "clunk",
+        "dial",
+        "whistle",
+        "boot2",
+        "boot3",
+        "boot4",
+        "boot0",
+        "vaultopen",
+        "tapeon",
+        "tapehiss"
+      ],
+      "notes": [],
+      "checks": {},
+      "falls": 0,
+      "openedAt": null,
+      "fitPosition": null,
+      "freed": null,
+      "tapes": [],
+      "journal": [],
+      "needCheck": {
+        "ns3_wheel_ratchet": true,
+        "v_n3u_v_ring": true,
+        "v_n3u_v_ring_aid": true,
+        "v_n3u_v_ring_fit": true,
+        "v_n3u_v_ring_use": true,
+        "v_n3u_v_names_echo": true
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "tune-learned",
+      "elapsed": 35.04533333333333,
+      "lastWorld": {
+        "area": "Tune lock",
+        "phase": "complete",
+        "round": 3,
+        "mistakes": 1,
+        "replays": 1,
+        "notes": 5,
+        "knownCall": true,
+        "latches": 3
+      },
+      "taps": {
+        "skip": 6,
+        "R": 3,
+        "L": 5,
+        "M": 4
+      },
+      "zones": [
+        "Tune lock"
+      ],
+      "phases": [
+        "approach",
+        "listen",
+        "repeat",
+        "retry",
+        "released",
+        "recognition",
+        "complete"
+      ],
+      "voices": [
+        "v_nu_k_entry",
+        "v_nu_k_radio",
+        "v_n3u_k_dispatch",
+        "v_nu_k_warden_a",
+        "v_nu_k_warden_b",
+        "v_kb",
+        "v_nu_k_recognize"
+      ],
+      "sounds": [
+        "nave",
+        "lw_church",
+        "clunk",
+        "chime2",
+        "chime0",
+        "chime1",
+        "boot1",
+        "no",
+        "ep_shutter",
+        "vaultopen"
+      ],
+      "notes": [
+        {
+          "round": 1,
+          "notes": [
+            "2",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "round": 1,
+          "notes": [
+            "2",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "round": 2,
+          "notes": [
+            "2",
+            "1",
+            "0"
+          ]
+        },
+        {
+          "round": 2,
+          "notes": [
+            "2",
+            "1",
+            "0"
+          ]
+        },
+        {
+          "round": 3,
+          "notes": [
+            "0",
+            "1",
+            "2",
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "checks": {},
+      "falls": 0,
+      "openedAt": null,
+      "fitPosition": null,
+      "freed": null,
+      "tapes": [],
+      "journal": [],
+      "needCheck": {
+        "v_n3u_k_dispatch": true
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "tune-standalone",
+      "elapsed": 36.10666666666667,
+      "lastWorld": {
+        "area": "Tune lock",
+        "phase": "complete",
+        "round": 3,
+        "mistakes": 1,
+        "replays": 1,
+        "notes": 5,
+        "knownCall": false,
+        "latches": 3
+      },
+      "taps": {
+        "skip": 5,
+        "M": 4,
+        "L": 5,
+        "R": 4
+      },
+      "zones": [
+        "Tune lock"
+      ],
+      "phases": [
+        "approach",
+        "listen",
+        "repeat",
+        "retry",
+        "released",
+        "recognition",
+        "complete"
+      ],
+      "voices": [
+        "v_nu_k_entry",
+        "v_nu_k_radio",
+        "v_nu_k_warden_a",
+        "v_nu_k_warden_b",
+        "v_kb",
+        "v_nu_k_recognize"
+      ],
+      "sounds": [
+        "nave",
+        "lw_church",
+        "clunk",
+        "chime1",
+        "chime0",
+        "chime2",
+        "boot1",
+        "no",
+        "ep_shutter",
+        "vaultopen"
+      ],
+      "notes": [
+        {
+          "round": 1,
+          "notes": [
+            "1",
+            "0",
+            "2"
+          ]
+        },
+        {
+          "round": 1,
+          "notes": [
+            "1",
+            "0",
+            "2"
+          ]
+        },
+        {
+          "round": 2,
+          "notes": [
+            "0",
+            "0",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "round": 2,
+          "notes": [
+            "0",
+            "0",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "round": 3,
+          "notes": [
+            "0",
+            "1",
+            "2",
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "checks": {},
+      "falls": 0,
+      "openedAt": null,
+      "fitPosition": null,
+      "freed": null,
+      "tapes": [],
+      "journal": [],
+      "needCheck": {
+        "v_n3u_k_dispatch": true
+      },
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

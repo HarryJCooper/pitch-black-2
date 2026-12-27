@@ -1,0 +1,1544 @@
+{
+  "method": "VM virtual time, actual map/navigation/coroutines, synthetic sources and key-like simulated inputs; no browser/real audio",
+  "passed": 4,
+  "scenarios": [
+    {
+      "name": "all-discovered-wire",
+      "options": {
+        "explore": "all",
+        "wire": true,
+        "right": false
+      },
+      "states": {
+        "epA-flood": {
+          "part": "a",
+          "chapter": "flood",
+          "phase": "complete",
+          "done": 6,
+          "errors": 0,
+          "gallery": "f",
+          "near": null,
+          "landmarks": [
+            {
+              "id": "flood-pressure-chart",
+              "x": -6.7,
+              "z": -3.7
+            },
+            {
+              "id": "flood-relief-wheel",
+              "x": -6.4,
+              "z": -9.8
+            },
+            {
+              "id": "flood-missing-names",
+              "x": 6.8,
+              "z": -7.6
+            }
+          ],
+          "foundGallery": [
+            "flood-pressure-chart",
+            "flood-relief-wheel",
+            "flood-missing-names"
+          ],
+          "area": "Low service bay",
+          "discoveries": [
+            "flood-pressure-chart",
+            "flood-relief-wheel",
+            "flood-inspection-call",
+            "flood-missing-names"
+          ],
+          "chart": true,
+          "relief": true,
+          "bank": 4,
+          "settled": 1,
+          "stage": 1,
+          "target": 2,
+          "pressure": 0,
+          "flow": 1,
+          "valves": [
+            {
+              "side": 2,
+              "pressure": 0,
+              "settled": true
+            }
+          ],
+          "help": true,
+          "docket": true
+        },
+        "epA-rail": {
+          "part": "a",
+          "chapter": "rail",
+          "phase": "complete",
+          "done": 5,
+          "errors": 0,
+          "crossing": 8,
+          "lane": 0,
+          "progress": 1.0540000000000025,
+          "distance": 1.05,
+          "footwayActive": false,
+          "clocks": [
+            10.600000000000016,
+            10.10000000000001,
+            3.8000000000000766
+          ],
+          "safe": [
+            true,
+            true,
+            false
+          ],
+          "gallery": "r",
+          "near": null,
+          "landmarks": [
+            {
+              "id": "rail-footway-map",
+              "x": -9.6,
+              "z": -3.6
+            },
+            {
+              "id": "rail-lost-whistle",
+              "x": 9.5,
+              "z": -7.4
+            },
+            {
+              "id": "rail-inspection-handset",
+              "x": -10,
+              "z": -13.55
+            }
+          ],
+          "foundGallery": [
+            "rail-footway-map",
+            "rail-lost-whistle",
+            "rail-inspection-handset"
+          ],
+          "area": "Open station island",
+          "discoveries": [
+            "rail-footway-map",
+            "rail-lost-whistle",
+            "rail-inspection-handset"
+          ],
+          "footway": true,
+          "parcel": true,
+          "usedFootway": true,
+          "lanternToken": true
+        },
+        "epA-listen": {
+          "part": "a",
+          "chapter": "listen",
+          "phase": "complete",
+          "done": 6,
+          "errors": 1,
+          "token": true,
+          "round": 4,
+          "correctChannel": 0,
+          "channel": 0,
+          "lock": 1,
+          "pattern": [
+            2,
+            1,
+            0
+          ],
+          "heard": 3,
+          "calls": {
+            "1": [
+              2,
+              0,
+              1
+            ],
+            "2": [
+              2,
+              1,
+              0
+            ]
+          },
+          "dispatch": true,
+          "answered": 3,
+          "gallery": "l",
+          "near": null,
+          "landmarks": [
+            {
+              "id": "listen-wired-receiver",
+              "x": -5.15,
+              "z": -2.55
+            }
+          ],
+          "foundGallery": [
+            "listen-wired-receiver"
+          ],
+          "area": "Lined receiver recess",
+          "wired": true,
+          "pass": true,
+          "gate": 4,
+          "progress": 0.7362500000000005,
+          "safe": true,
+          "cycle": 11.800000000000043
+        }
+      },
+      "flags": {
+        "epic.flood.docket": true,
+        "epic.flood.workerStory": true,
+        "epic.flood.rescue": true,
+        "epic.flood.relief": true,
+        "epic.flood.inspectionCall": true,
+        "discoveries": [
+          {
+            "id": "flood-pressure-chart",
+            "title": "The worker’s pressure chart",
+            "line": "da_f_chart2"
+          },
+          {
+            "id": "flood-relief-wheel",
+            "title": "The overflow relief wheel",
+            "line": "n3a_f_relief"
+          },
+          {
+            "id": "flood-inspection-call",
+            "title": "The old inspection call",
+            "line": "n3a_f_marks"
+          },
+          {
+            "id": "flood-missing-names",
+            "title": "Names in the pipes",
+            "line": "na_f04"
+          },
+          {
+            "id": "rail-footway-map",
+            "title": "The forgotten footway",
+            "line": "na_r04"
+          },
+          {
+            "id": "rail-lost-whistle",
+            "title": "The lost passenger whistle",
+            "line": "da_r_whistle1"
+          },
+          {
+            "id": "rail-inspection-handset",
+            "title": "The old inspection line",
+            "line": "n3a_r_wire"
+          }
+        ],
+        "epic.rail.delivery": true,
+        "epic.rail.lanternToken": true,
+        "epic.rail.footway": true,
+        "epic.rail.parcel": true,
+        "epic.rail.serviceWire": true,
+        "epic.listening.dispatch": true,
+        "epic.listening.womanEscaped": true,
+        "epic.listening.givePass": true,
+        "epic.listening.usedWire": true
+      },
+      "marks": [
+        {
+          "phase": "epA-flood",
+          "id": "flood-pressure-chart",
+          "x": -4.701,
+          "z": -3.323,
+          "t": 3.95,
+          "area": "Low service bay"
+        },
+        {
+          "phase": "epA-flood",
+          "id": "flood-relief-wheel",
+          "x": -6.114,
+          "z": -7.814,
+          "t": 6.85,
+          "area": "Overflow inspection passage"
+        },
+        {
+          "phase": "epA-flood",
+          "id": "flood-missing-names",
+          "x": 4.883,
+          "z": -8.219,
+          "t": 21.45,
+          "area": "Low service bay"
+        },
+        {
+          "phase": "epA-rail",
+          "id": "rail-footway-map",
+          "x": -7.683,
+          "z": -3.067,
+          "t": 84,
+          "area": "Covered ticket bay"
+        },
+        {
+          "phase": "epA-rail",
+          "id": "rail-lost-whistle",
+          "x": 7.469,
+          "z": -7.305,
+          "t": 91.2,
+          "area": "Covered ticket bay"
+        },
+        {
+          "phase": "epA-rail",
+          "id": "rail-inspection-handset",
+          "x": -8.1,
+          "z": -13.336,
+          "t": 99.1,
+          "area": "Covered maintenance spur"
+        },
+        {
+          "phase": "epA-listen",
+          "id": "listen-wired-receiver",
+          "x": -3.332,
+          "z": -1.627,
+          "t": 145.55,
+          "area": "Lined receiver recess"
+        }
+      ],
+      "tunes": [
+        1
+      ],
+      "answers": [
+        [
+          1,
+          [
+            2,
+            0,
+            1
+          ]
+        ],
+        [
+          4,
+          [
+            2,
+            1,
+            0
+          ]
+        ]
+      ],
+      "choices": [
+        "Divert to lift the grating",
+        "Carry the medicine",
+        "Take the narrow footway",
+        "Give her the pass"
+      ],
+      "bankThree": [
+        {
+          "side": 2,
+          "pressure": 0.5274,
+          "settled": false
+        },
+        {
+          "side": 0,
+          "pressure": 0.5692499999999999,
+          "settled": false
+        }
+      ],
+      "newSpeech": [
+        {
+          "phase": "epA-flood",
+          "id": "n3a_f_relief",
+          "t": 7.85,
+          "bark": false
+        },
+        {
+          "phase": "epA-flood",
+          "id": "n3a_f_marks",
+          "t": 22.2,
+          "bark": false
+        },
+        {
+          "phase": "epA-rail",
+          "id": "n3a_r_wire_known",
+          "t": 100.55,
+          "bark": false
+        },
+        {
+          "phase": "epA-rail",
+          "id": "n3a_r_wire",
+          "t": 100.95,
+          "bark": false
+        },
+        {
+          "phase": "epA-listen",
+          "id": "n3a_l_intro",
+          "t": 142.85,
+          "bark": false
+        },
+        {
+          "phase": "epA-listen",
+          "id": "n3a_l_wire_gate",
+          "t": 145.45,
+          "bark": true
+        },
+        {
+          "phase": "epA-listen",
+          "id": "n3a_l_wire_use",
+          "t": 145.5,
+          "bark": false
+        }
+      ],
+      "played": [
+        {
+          "phase": "epA-flood",
+          "n": "ns3_wheel_ratchet",
+          "t": 6.8,
+          "x": -6.4,
+          "z": -9.8,
+          "g": 0.92,
+          "invariant": true
+        },
+        {
+          "phase": "epA-flood",
+          "n": "ns3_sluice_release",
+          "t": 7.15,
+          "x": -6.4,
+          "z": -9.8,
+          "g": 0.82,
+          "invariant": true
+        },
+        {
+          "phase": "epA-flood",
+          "n": "ep_valve_clunk",
+          "t": 22.6,
+          "x": 6.8,
+          "z": -7.6,
+          "g": 0.74,
+          "invariant": true
+        },
+        {
+          "phase": "epA-flood",
+          "n": "ep_valve_clunk",
+          "t": 22.9,
+          "x": 6.8,
+          "z": -7.6,
+          "g": 0.74,
+          "invariant": true
+        },
+        {
+          "phase": "epA-flood",
+          "n": "ep_valve_clunk",
+          "t": 23.7,
+          "x": 6.8,
+          "z": -7.6,
+          "g": 0.74,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 81.95,
+          "x": -10,
+          "z": -13.55,
+          "g": 1.12,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 82.25,
+          "x": -10,
+          "z": -13.55,
+          "g": 1.12,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 83.05,
+          "x": -10,
+          "z": -13.55,
+          "g": 1.12,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 86.05,
+          "x": -10,
+          "z": -13.55,
+          "g": 1.12,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 86.35,
+          "x": -10,
+          "z": -13.55,
+          "g": 1.12,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 87.15,
+          "x": -10,
+          "z": -13.55,
+          "g": 1.12,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 93.6,
+          "x": -10,
+          "z": -13.55,
+          "g": 1.12,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 93.9,
+          "x": -10,
+          "z": -13.55,
+          "g": 1.12,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 94.7,
+          "x": -10,
+          "z": -13.55,
+          "g": 1.12,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 99.05,
+          "x": -10,
+          "z": -13.55,
+          "g": 0.74,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 99.35,
+          "x": -10,
+          "z": -13.55,
+          "g": 0.74,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 100.2,
+          "x": -10,
+          "z": -13.55,
+          "g": 0.74,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 102.65,
+          "x": -10,
+          "z": -13.55,
+          "g": 0.47040000000000004,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 102.95,
+          "x": -10,
+          "z": -13.55,
+          "g": 0.47040000000000004,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 103.75,
+          "x": -10,
+          "z": -13.55,
+          "g": 0.47040000000000004,
+          "invariant": true
+        },
+        {
+          "phase": "epA-listen",
+          "n": "ep_valve_clunk",
+          "t": 143.3,
+          "x": -5.15,
+          "z": -2.55,
+          "g": 0.85,
+          "invariant": true
+        },
+        {
+          "phase": "epA-listen",
+          "n": "ep_valve_clunk",
+          "t": 143.6,
+          "x": -5.15,
+          "z": -2.55,
+          "g": 0.85,
+          "invariant": true
+        },
+        {
+          "phase": "epA-listen",
+          "n": "ep_valve_clunk",
+          "t": 144.4,
+          "x": -5.15,
+          "z": -2.55,
+          "g": 0.85,
+          "invariant": true
+        }
+      ],
+      "virtualSeconds": 169.15,
+      "errors": []
+    },
+    {
+      "name": "direct-no-discoveries",
+      "options": {
+        "explore": "none",
+        "wire": false,
+        "right": true
+      },
+      "states": {
+        "epA-flood": {
+          "part": "a",
+          "chapter": "flood",
+          "phase": "complete",
+          "done": 6,
+          "errors": 0,
+          "gallery": "f",
+          "near": null,
+          "landmarks": [
+            {
+              "id": "flood-pressure-chart",
+              "x": -6.7,
+              "z": -3.7
+            },
+            {
+              "id": "flood-relief-wheel",
+              "x": -6.4,
+              "z": -9.8
+            },
+            {
+              "id": "flood-missing-names",
+              "x": 6.8,
+              "z": -7.6
+            }
+          ],
+          "foundGallery": [],
+          "area": "Narrow sluice walkway",
+          "bank": 4,
+          "settled": 2,
+          "stage": 2,
+          "target": 2,
+          "pressure": 0,
+          "flow": 1,
+          "valves": [
+            {
+              "side": 1,
+              "pressure": 0,
+              "settled": true
+            },
+            {
+              "side": 2,
+              "pressure": 0,
+              "settled": true
+            }
+          ],
+          "help": false,
+          "docket": true
+        },
+        "epA-rail": {
+          "part": "a",
+          "chapter": "rail",
+          "phase": "complete",
+          "done": 4,
+          "errors": 0,
+          "crossing": 8,
+          "lane": 0,
+          "progress": 1.0540000000000025,
+          "distance": 1.05,
+          "footwayActive": false,
+          "clocks": [
+            10.500000000000014,
+            10.000000000000009,
+            3.700000000000077
+          ],
+          "safe": [
+            true,
+            true,
+            false
+          ],
+          "gallery": "r",
+          "near": null,
+          "landmarks": [
+            {
+              "id": "rail-footway-map",
+              "x": -9.6,
+              "z": -3.6
+            },
+            {
+              "id": "rail-lost-whistle",
+              "x": 9.5,
+              "z": -7.4
+            },
+            {
+              "id": "rail-inspection-handset",
+              "x": -10,
+              "z": -13.55
+            }
+          ],
+          "foundGallery": [],
+          "area": "Open station island",
+          "parcel": false
+        },
+        "epA-listen": {
+          "part": "a",
+          "chapter": "listen",
+          "phase": "complete",
+          "done": 5,
+          "errors": 0,
+          "token": false,
+          "round": 4,
+          "correctChannel": 2,
+          "channel": 2,
+          "lock": 1,
+          "pattern": [
+            2,
+            1,
+            0
+          ],
+          "heard": 3,
+          "calls": {
+            "1": [
+              2,
+              0,
+              1
+            ],
+            "2": [
+              2,
+              1,
+              0
+            ]
+          },
+          "dispatch": true,
+          "answered": 3,
+          "pass": false,
+          "gate": 4,
+          "progress": 0.7362500000000005,
+          "safe": true,
+          "cycle": 11.82000000000005
+        }
+      },
+      "flags": {
+        "epic.flood.docket": true,
+        "epic.flood.workerStory": false,
+        "epic.flood.rescue": false,
+        "epic.flood.relief": false,
+        "epic.flood.inspectionCall": false,
+        "epic.rail.delivery": false,
+        "epic.rail.lanternToken": false,
+        "epic.rail.footway": false,
+        "epic.rail.parcel": false,
+        "epic.rail.serviceWire": false,
+        "epic.listening.dispatch": true,
+        "epic.listening.womanEscaped": false,
+        "epic.listening.givePass": false,
+        "epic.listening.usedWire": false
+      },
+      "marks": [],
+      "tunes": [
+        1,
+        2
+      ],
+      "answers": [
+        [
+          1,
+          [
+            2,
+            0,
+            1
+          ]
+        ],
+        [
+          4,
+          [
+            2,
+            1,
+            0
+          ]
+        ]
+      ],
+      "choices": [
+        "Vent to clear the escape",
+        "Leave it with the courier",
+        "Keep the pass"
+      ],
+      "bankThree": [
+        {
+          "side": 1,
+          "pressure": 0.6746000000000001,
+          "settled": false
+        }
+      ],
+      "newSpeech": [],
+      "played": [
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 59.45,
+          "x": -10,
+          "z": -13.55,
+          "g": 1.12,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 59.75,
+          "x": -10,
+          "z": -13.55,
+          "g": 1.12,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 60.55,
+          "x": -10,
+          "z": -13.55,
+          "g": 1.12,
+          "invariant": true
+        }
+      ],
+      "virtualSeconds": 117.7,
+      "errors": []
+    },
+    {
+      "name": "rail-only-wired-clue-but-main-receiver",
+      "options": {
+        "explore": "rail-wire-only",
+        "wire": false,
+        "right": false
+      },
+      "states": {
+        "epA-flood": {
+          "part": "a",
+          "chapter": "flood",
+          "phase": "complete",
+          "done": 7,
+          "errors": 0,
+          "gallery": "f",
+          "near": null,
+          "landmarks": [
+            {
+              "id": "flood-pressure-chart",
+              "x": -6.7,
+              "z": -3.7
+            },
+            {
+              "id": "flood-relief-wheel",
+              "x": -6.4,
+              "z": -9.8
+            },
+            {
+              "id": "flood-missing-names",
+              "x": 6.8,
+              "z": -7.6
+            }
+          ],
+          "foundGallery": [],
+          "area": "Narrow sluice walkway",
+          "bank": 4,
+          "settled": 2,
+          "stage": 2,
+          "target": 2,
+          "pressure": 0,
+          "flow": 1,
+          "valves": [
+            {
+              "side": 1,
+              "pressure": 0,
+              "settled": true
+            },
+            {
+              "side": 2,
+              "pressure": 0,
+              "settled": true
+            }
+          ],
+          "help": true,
+          "docket": true
+        },
+        "epA-rail": {
+          "part": "a",
+          "chapter": "rail",
+          "phase": "complete",
+          "done": 5,
+          "errors": 0,
+          "crossing": 8,
+          "lane": 0,
+          "progress": 1.0540000000000025,
+          "distance": 1.05,
+          "footwayActive": false,
+          "clocks": [
+            10.650000000000016,
+            10.150000000000011,
+            3.8500000000000765
+          ],
+          "safe": [
+            true,
+            true,
+            false
+          ],
+          "gallery": "r",
+          "near": null,
+          "landmarks": [
+            {
+              "id": "rail-footway-map",
+              "x": -9.6,
+              "z": -3.6
+            },
+            {
+              "id": "rail-lost-whistle",
+              "x": 9.5,
+              "z": -7.4
+            },
+            {
+              "id": "rail-inspection-handset",
+              "x": -10,
+              "z": -13.55
+            }
+          ],
+          "foundGallery": [
+            "rail-inspection-handset"
+          ],
+          "area": "Open station island",
+          "discoveries": [
+            "rail-inspection-handset"
+          ],
+          "parcel": true,
+          "lanternToken": true
+        },
+        "epA-listen": {
+          "part": "a",
+          "chapter": "listen",
+          "phase": "complete",
+          "done": 6,
+          "errors": 1,
+          "token": true,
+          "round": 4,
+          "correctChannel": 2,
+          "channel": 2,
+          "lock": 1,
+          "pattern": [
+            2,
+            1,
+            0
+          ],
+          "heard": 3,
+          "calls": {
+            "1": [
+              2,
+              0,
+              1
+            ],
+            "2": [
+              2,
+              1,
+              0
+            ]
+          },
+          "dispatch": true,
+          "answered": 3,
+          "gallery": "l",
+          "near": null,
+          "landmarks": [
+            {
+              "id": "listen-wired-receiver",
+              "x": -5.15,
+              "z": -2.55
+            }
+          ],
+          "foundGallery": [],
+          "area": "A quiet listening booth",
+          "pass": true,
+          "gate": 4,
+          "progress": 0.7362500000000005,
+          "safe": true,
+          "cycle": 11.800000000000043
+        }
+      },
+      "flags": {
+        "epic.flood.docket": true,
+        "epic.flood.workerStory": true,
+        "epic.flood.rescue": true,
+        "epic.flood.relief": false,
+        "epic.flood.inspectionCall": false,
+        "epic.rail.delivery": true,
+        "epic.rail.lanternToken": true,
+        "epic.rail.footway": false,
+        "epic.rail.parcel": true,
+        "epic.rail.serviceWire": true,
+        "discoveries": [
+          {
+            "id": "rail-inspection-handset",
+            "title": "The old inspection line",
+            "line": "n3a_r_wire"
+          }
+        ],
+        "epic.listening.dispatch": true,
+        "epic.listening.womanEscaped": true,
+        "epic.listening.givePass": true,
+        "epic.listening.usedWire": false
+      },
+      "marks": [
+        {
+          "phase": "epA-rail",
+          "id": "rail-inspection-handset",
+          "x": -8.144,
+          "z": -13.199,
+          "t": 74,
+          "area": "Covered maintenance spur"
+        }
+      ],
+      "tunes": [
+        1,
+        2
+      ],
+      "answers": [
+        [
+          1,
+          [
+            2,
+            0,
+            1
+          ]
+        ],
+        [
+          4,
+          [
+            2,
+            1,
+            0
+          ]
+        ]
+      ],
+      "choices": [
+        "Divert to lift the grating",
+        "Carry the medicine",
+        "Give her the pass"
+      ],
+      "bankThree": [
+        {
+          "side": 2,
+          "pressure": 0.7346,
+          "settled": false
+        },
+        {
+          "side": 0,
+          "pressure": 0.79085,
+          "settled": false
+        }
+      ],
+      "newSpeech": [
+        {
+          "phase": "epA-rail",
+          "id": "n3a_r_wire_unknown",
+          "t": 75.45,
+          "bark": false
+        },
+        {
+          "phase": "epA-rail",
+          "id": "n3a_r_wire",
+          "t": 75.85,
+          "bark": false
+        },
+        {
+          "phase": "epA-listen",
+          "id": "n3a_l_intro",
+          "t": 120.95,
+          "bark": false
+        },
+        {
+          "phase": "epA-listen",
+          "id": "n3a_l_main_gate",
+          "t": 122.05,
+          "bark": true
+        }
+      ],
+      "played": [
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 69.2,
+          "x": -10,
+          "z": -13.55,
+          "g": 1.12,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 69.5,
+          "x": -10,
+          "z": -13.55,
+          "g": 1.12,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 70.3,
+          "x": -10,
+          "z": -13.55,
+          "g": 1.12,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 73.95,
+          "x": -10,
+          "z": -13.55,
+          "g": 0.74,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 74.25,
+          "x": -10,
+          "z": -13.55,
+          "g": 0.74,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 75.1,
+          "x": -10,
+          "z": -13.55,
+          "g": 0.74,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 77.55,
+          "x": -10,
+          "z": -13.55,
+          "g": 0.47040000000000004,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 77.85,
+          "x": -10,
+          "z": -13.55,
+          "g": 0.47040000000000004,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 78.65,
+          "x": -10,
+          "z": -13.55,
+          "g": 0.47040000000000004,
+          "invariant": true
+        },
+        {
+          "phase": "epA-listen",
+          "n": "ep_valve_clunk",
+          "t": 121.4,
+          "x": -5.15,
+          "z": -2.55,
+          "g": 0.85,
+          "invariant": true
+        },
+        {
+          "phase": "epA-listen",
+          "n": "ep_valve_clunk",
+          "t": 121.7,
+          "x": -5.15,
+          "z": -2.55,
+          "g": 0.85,
+          "invariant": true
+        }
+      ],
+      "virtualSeconds": 149.85,
+      "errors": []
+    },
+    {
+      "name": "rail-only-wire-without-prior-flood-clue",
+      "options": {
+        "explore": "rail-wire-only",
+        "wire": true,
+        "right": false
+      },
+      "states": {
+        "epA-flood": {
+          "part": "a",
+          "chapter": "flood",
+          "phase": "complete",
+          "done": 7,
+          "errors": 0,
+          "gallery": "f",
+          "near": null,
+          "landmarks": [
+            {
+              "id": "flood-pressure-chart",
+              "x": -6.7,
+              "z": -3.7
+            },
+            {
+              "id": "flood-relief-wheel",
+              "x": -6.4,
+              "z": -9.8
+            },
+            {
+              "id": "flood-missing-names",
+              "x": 6.8,
+              "z": -7.6
+            }
+          ],
+          "foundGallery": [],
+          "area": "Narrow sluice walkway",
+          "bank": 4,
+          "settled": 2,
+          "stage": 2,
+          "target": 2,
+          "pressure": 0,
+          "flow": 1,
+          "valves": [
+            {
+              "side": 1,
+              "pressure": 0,
+              "settled": true
+            },
+            {
+              "side": 2,
+              "pressure": 0,
+              "settled": true
+            }
+          ],
+          "help": true,
+          "docket": true
+        },
+        "epA-rail": {
+          "part": "a",
+          "chapter": "rail",
+          "phase": "complete",
+          "done": 5,
+          "errors": 0,
+          "crossing": 8,
+          "lane": 0,
+          "progress": 1.0540000000000025,
+          "distance": 1.05,
+          "footwayActive": false,
+          "clocks": [
+            10.650000000000016,
+            10.150000000000011,
+            3.8500000000000765
+          ],
+          "safe": [
+            true,
+            true,
+            false
+          ],
+          "gallery": "r",
+          "near": null,
+          "landmarks": [
+            {
+              "id": "rail-footway-map",
+              "x": -9.6,
+              "z": -3.6
+            },
+            {
+              "id": "rail-lost-whistle",
+              "x": 9.5,
+              "z": -7.4
+            },
+            {
+              "id": "rail-inspection-handset",
+              "x": -10,
+              "z": -13.55
+            }
+          ],
+          "foundGallery": [
+            "rail-inspection-handset"
+          ],
+          "area": "Open station island",
+          "discoveries": [
+            "rail-inspection-handset"
+          ],
+          "parcel": true,
+          "lanternToken": true
+        },
+        "epA-listen": {
+          "part": "a",
+          "chapter": "listen",
+          "phase": "complete",
+          "done": 6,
+          "errors": 1,
+          "token": true,
+          "round": 4,
+          "correctChannel": 0,
+          "channel": 0,
+          "lock": 1,
+          "pattern": [
+            2,
+            1,
+            0
+          ],
+          "heard": 3,
+          "calls": {
+            "1": [
+              2,
+              0,
+              1
+            ],
+            "2": [
+              2,
+              1,
+              0
+            ]
+          },
+          "dispatch": true,
+          "answered": 3,
+          "gallery": "l",
+          "near": null,
+          "landmarks": [
+            {
+              "id": "listen-wired-receiver",
+              "x": -5.15,
+              "z": -2.55
+            }
+          ],
+          "foundGallery": [
+            "listen-wired-receiver"
+          ],
+          "area": "Lined receiver recess",
+          "wired": true,
+          "pass": true,
+          "gate": 4,
+          "progress": 0.7362500000000005,
+          "safe": true,
+          "cycle": 11.800000000000043
+        }
+      },
+      "flags": {
+        "epic.flood.docket": true,
+        "epic.flood.workerStory": true,
+        "epic.flood.rescue": true,
+        "epic.flood.relief": false,
+        "epic.flood.inspectionCall": false,
+        "epic.rail.delivery": true,
+        "epic.rail.lanternToken": true,
+        "epic.rail.footway": false,
+        "epic.rail.parcel": true,
+        "epic.rail.serviceWire": true,
+        "discoveries": [
+          {
+            "id": "rail-inspection-handset",
+            "title": "The old inspection line",
+            "line": "n3a_r_wire"
+          }
+        ],
+        "epic.listening.dispatch": true,
+        "epic.listening.womanEscaped": true,
+        "epic.listening.givePass": true,
+        "epic.listening.usedWire": true
+      },
+      "marks": [
+        {
+          "phase": "epA-rail",
+          "id": "rail-inspection-handset",
+          "x": -8.144,
+          "z": -13.199,
+          "t": 74,
+          "area": "Covered maintenance spur"
+        },
+        {
+          "phase": "epA-listen",
+          "id": "listen-wired-receiver",
+          "x": -3.332,
+          "z": -1.627,
+          "t": 123.65,
+          "area": "Lined receiver recess"
+        }
+      ],
+      "tunes": [
+        1
+      ],
+      "answers": [
+        [
+          1,
+          [
+            2,
+            0,
+            1
+          ]
+        ],
+        [
+          4,
+          [
+            2,
+            1,
+            0
+          ]
+        ]
+      ],
+      "choices": [
+        "Divert to lift the grating",
+        "Carry the medicine",
+        "Give her the pass"
+      ],
+      "bankThree": [
+        {
+          "side": 2,
+          "pressure": 0.7346,
+          "settled": false
+        },
+        {
+          "side": 0,
+          "pressure": 0.79085,
+          "settled": false
+        }
+      ],
+      "newSpeech": [
+        {
+          "phase": "epA-rail",
+          "id": "n3a_r_wire_unknown",
+          "t": 75.45,
+          "bark": false
+        },
+        {
+          "phase": "epA-rail",
+          "id": "n3a_r_wire",
+          "t": 75.85,
+          "bark": false
+        },
+        {
+          "phase": "epA-listen",
+          "id": "n3a_l_intro",
+          "t": 120.95,
+          "bark": false
+        },
+        {
+          "phase": "epA-listen",
+          "id": "n3a_l_wire_gate",
+          "t": 123.55,
+          "bark": true
+        },
+        {
+          "phase": "epA-listen",
+          "id": "n3a_l_wire_use",
+          "t": 123.6,
+          "bark": false
+        }
+      ],
+      "played": [
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 69.2,
+          "x": -10,
+          "z": -13.55,
+          "g": 1.12,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 69.5,
+          "x": -10,
+          "z": -13.55,
+          "g": 1.12,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 70.3,
+          "x": -10,
+          "z": -13.55,
+          "g": 1.12,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 73.95,
+          "x": -10,
+          "z": -13.55,
+          "g": 0.74,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 74.25,
+          "x": -10,
+          "z": -13.55,
+          "g": 0.74,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 75.1,
+          "x": -10,
+          "z": -13.55,
+          "g": 0.74,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 77.55,
+          "x": -10,
+          "z": -13.55,
+          "g": 0.47040000000000004,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 77.85,
+          "x": -10,
+          "z": -13.55,
+          "g": 0.47040000000000004,
+          "invariant": true
+        },
+        {
+          "phase": "epA-rail",
+          "n": "ep_valve_clunk",
+          "t": 78.65,
+          "x": -10,
+          "z": -13.55,
+          "g": 0.47040000000000004,
+          "invariant": true
+        },
+        {
+          "phase": "epA-listen",
+          "n": "ep_valve_clunk",
+          "t": 121.4,
+          "x": -5.15,
+          "z": -2.55,
+          "g": 0.85,
+          "invariant": true
+        },
+        {
+          "phase": "epA-listen",
+          "n": "ep_valve_clunk",
+          "t": 121.7,
+          "x": -5.15,
+          "z": -2.55,
+          "g": 0.85,
+          "invariant": true
+        },
+        {
+          "phase": "epA-listen",
+          "n": "ep_valve_clunk",
+          "t": 122.5,
+          "x": -5.15,
+          "z": -2.55,
+          "g": 0.85,
+          "invariant": true
+        }
+      ],
+      "virtualSeconds": 147.4,
+      "errors": []
+    }
+  ]
+}

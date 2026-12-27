@@ -1,0 +1,106 @@
+{
+  "duration": 3227.312,
+  "sampleRate": 48000,
+  "channels": 2,
+  "frames": 154910976,
+  "peaks": [
+    0.88958740234375,
+    0.88958740234375
+  ],
+  "rms": [
+    0.055573752558263426,
+    0.06591152502054477
+  ],
+  "stereoDifferenceRms": 0.06162300905827895,
+  "correlation": 0.49623596857770236,
+  "clippedSamples": 0,
+  "nearSilentSeconds": 2.312,
+  "encodeHeadroomDb": 2,
+  "encoder": "Apple AudioToolbox AAC",
+  "encodedBytes": 103885559,
+  "chapters": [
+    [
+      0,
+      "In the dark"
+    ],
+    [
+      37147,
+      "The ride"
+    ],
+    [
+      135125,
+      "Floodline"
+    ],
+    [
+      346256,
+      "Last Train"
+    ],
+    [
+      534512,
+      "District Five"
+    ],
+    [
+      706608,
+      "Slater's arcade"
+    ],
+    [
+      815904,
+      "Listening Post"
+    ],
+    [
+      1022496,
+      "The Lantern House"
+    ],
+    [
+      1087499,
+      "Register of the Lost"
+    ],
+    [
+      1331531,
+      "The crypt"
+    ],
+    [
+      1444336,
+      "Drowned Works"
+    ],
+    [
+      1649637,
+      "The tune lock"
+    ],
+    [
+      1686027,
+      "Listening Chapel"
+    ],
+    [
+      1899109,
+      "The Examination Ward"
+    ],
+    [
+      2261947,
+      "The vault"
+    ],
+    [
+      2332565,
+      "Pressure Tunnels"
+    ],
+    [
+      2585184,
+      "Broken Signal Tower"
+    ],
+    [
+      2813248,
+      "Lara's lesson"
+    ],
+    [
+      2890768,
+      "The captain"
+    ],
+    [
+      2982736,
+      "Little brother"
+    ]
+  ],
+  "codec": "aac",
+  "decodedVerification": true,
+  "sourcePlaythroughFinished": true
+}

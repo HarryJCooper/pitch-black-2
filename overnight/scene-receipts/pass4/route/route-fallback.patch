@@ -1,0 +1,14 @@
+--- a/game.js
++++ b/game.js
+@@ -376,7 +376,10 @@
+     const path=[a];let v=a;
+     while(v&&id(v.x,v.z)!==bk&&path.length<2500){v=field.next.get(id(v.x,v.z));if(v)path.push(v);}
+     for(let i=path.length-1;i>=0;i--)if(Math.hypot(path[i].x-me.x,path[i].z-me.z)>.65&&sight(me,path[i]))return path[i];
+-    return path[Math.min(1,path.length-1)]||goal;
++    // At a concave turn the nearby visible anchor can be under .65m
++    // away while the next BFS tile is behind a wall. Never skip it.
++    for(let i=path.length-1;i>=0;i--)if(sight(me,path[i]))return path[i];
++    return a;
+   }
+   function zone(x,z){return zones.find(v=>v.test(x,z))||zones.at(-1);}
+   return {inside,clear,sight,route,zone};

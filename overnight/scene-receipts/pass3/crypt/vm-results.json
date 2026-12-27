@@ -1,0 +1,359 @@
+{
+  "disclaimer": "Deterministic Node VM invoking actual scene functions/controls, mock audio and clock; no browser/audio device; new voice and foley index placeholders only.",
+  "geometry": {
+    "closedPortal": {
+      "x": -15,
+      "z": -1
+    },
+    "openedPortal": {
+      "x": -17,
+      "z": -10
+    },
+    "pumpCount": 6,
+    "closedDirect": false,
+    "openDirect": true
+  },
+  "reports": [
+    {
+      "case": "crypt-direct",
+      "choice": "R",
+      "phases": [
+        "arrival",
+        "search",
+        "lesson",
+        "creep",
+        "reveal",
+        "chase",
+        "choice",
+        "complete"
+      ],
+      "zones": [
+        "Water gallery",
+        "Cistern",
+        "Narrow passage",
+        "Flooded chamber",
+        "Ventilation passage",
+        "Exit passage"
+      ],
+      "world": {
+        "part": null,
+        "area": "Exit passage",
+        "phase": "complete",
+        "near": null,
+        "discoveries": [],
+        "wrapped": false,
+        "bottle": false,
+        "bottleSpent": false,
+        "names": false,
+        "sluiceOpened": false,
+        "sluicePulls": 0,
+        "sluiceLast": null,
+        "shortcutUsed": false,
+        "steps": 12,
+        "leg": 4,
+        "turn": 0,
+        "huskOutcome": "sealed",
+        "creepDistance": 11.049999999999997,
+        "gap": 7
+      },
+      "flags": {
+        "drain": false,
+        "shortcut": false
+      },
+      "tapes": [
+        3
+      ],
+      "journal": [],
+      "openAt": null,
+      "walkPositionAfter": null,
+      "falls": 0,
+      "elapsed": 51.8100000000012,
+      "warnings": []
+    },
+    {
+      "case": "crypt-optional",
+      "choice": "L",
+      "phases": [
+        "arrival",
+        "search",
+        "sluice",
+        "lesson",
+        "creep",
+        "reveal",
+        "chase",
+        "choice",
+        "escape-care",
+        "complete"
+      ],
+      "zones": [
+        "Water gallery",
+        "Old sleeping alcove",
+        "Sluice chamber",
+        "Dry service conduit",
+        "Cistern",
+        "Narrow passage",
+        "Flooded chamber",
+        "Ventilation passage",
+        "Exit passage"
+      ],
+      "world": {
+        "part": null,
+        "area": "Exit passage",
+        "phase": "complete",
+        "near": null,
+        "discoveries": [
+          "crypt-sluice"
+        ],
+        "wrapped": false,
+        "bottle": false,
+        "bottleSpent": false,
+        "names": false,
+        "sluiceOpened": true,
+        "sluicePulls": 6,
+        "sluiceLast": "R",
+        "shortcutUsed": true,
+        "steps": 5,
+        "leg": 4,
+        "turn": 0,
+        "huskOutcome": "released",
+        "creepDistance": 11.049999999999997,
+        "gap": 7
+      },
+      "flags": {
+        "drain": true,
+        "shortcut": true
+      },
+      "tapes": [
+        3
+      ],
+      "journal": [
+        {
+          "id": "crypt-sluice",
+          "title": "The service sluice",
+          "line": "n3u_c_drain"
+        }
+      ],
+      "openAt": 12.659999999999922,
+      "walkPositionAfter": {
+        "x": -16.601994287398288,
+        "z": -1.6365513047322522
+      },
+      "falls": 0,
+      "elapsed": 69.99000000000188,
+      "warnings": []
+    },
+    {
+      "case": "tune-standalone",
+      "world": {
+        "area": "Tune lock",
+        "phase": "complete",
+        "round": 3,
+        "mistakes": 1,
+        "replays": 1,
+        "notes": 5,
+        "knownCall": false,
+        "latches": 3
+      },
+      "heard": [
+        {
+          "round": 1,
+          "notes": [
+            "0",
+            "2",
+            "1"
+          ]
+        },
+        {
+          "round": 1,
+          "notes": [
+            "0",
+            "2",
+            "1"
+          ]
+        },
+        {
+          "round": 2,
+          "notes": [
+            "2",
+            "2",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "round": 2,
+          "notes": [
+            "2",
+            "2",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "round": 3,
+          "notes": [
+            "0",
+            "1",
+            "2",
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "elapsed": 29.19000000000035,
+      "warnings": []
+    },
+    {
+      "case": "tune-learned",
+      "world": {
+        "area": "Tune lock",
+        "phase": "complete",
+        "round": 3,
+        "mistakes": 1,
+        "replays": 1,
+        "notes": 5,
+        "knownCall": true,
+        "latches": 3
+      },
+      "heard": [
+        {
+          "round": 1,
+          "notes": [
+            "2",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "round": 1,
+          "notes": [
+            "2",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "round": 2,
+          "notes": [
+            "2",
+            "1",
+            "0"
+          ]
+        },
+        {
+          "round": 2,
+          "notes": [
+            "2",
+            "1",
+            "0"
+          ]
+        },
+        {
+          "round": 3,
+          "notes": [
+            "0",
+            "1",
+            "2",
+            "1",
+            "0"
+          ]
+        }
+      ],
+      "elapsed": 28.14000000000031,
+      "warnings": []
+    },
+    {
+      "case": "vault-direct",
+      "world": {
+        "part": null,
+        "area": "Safe chamber",
+        "phase": "complete",
+        "near": null,
+        "discoveries": [],
+        "wedge": false,
+        "stopRing": false,
+        "stopRingCentered": false,
+        "stopRingFitAttempts": 0,
+        "pins": 3,
+        "firstPinSpan": 133.05463230237365,
+        "centered": true
+      },
+      "phases": [
+        "search",
+        "unlock",
+        "revelation",
+        "complete"
+      ],
+      "zones": [
+        "Entrance passage",
+        "Stone archive",
+        "Safe chamber"
+      ],
+      "fitPosition": null,
+      "enterAt": 11.729999999999942,
+      "elapsed": 27.510000000000286,
+      "flags": {
+        "ring": false
+      },
+      "journal": [],
+      "warnings": []
+    },
+    {
+      "case": "vault-optional",
+      "world": {
+        "part": null,
+        "area": "Safe chamber",
+        "phase": "complete",
+        "near": null,
+        "discoveries": [
+          "vault-stop-ring",
+          "vault-wedge"
+        ],
+        "wedge": true,
+        "stopRing": true,
+        "stopRingCentered": false,
+        "stopRingFitAttempts": 2,
+        "pins": 3,
+        "stopRingOffset": null,
+        "firstPinSpan": 18.630113465711474,
+        "centered": true
+      },
+      "phases": [
+        "search",
+        "ring-workshop",
+        "unlock",
+        "revelation",
+        "complete"
+      ],
+      "zones": [
+        "Entrance passage",
+        "Maintenance room",
+        "Service calibration bay",
+        "Stone archive",
+        "Safe chamber"
+      ],
+      "fitPosition": {
+        "x": 14.288026832177795,
+        "z": -10.076766662441688
+      },
+      "enterAt": 21.600000000000062,
+      "elapsed": 36.24000000000061,
+      "flags": {
+        "ring": true
+      },
+      "journal": [
+        {
+          "id": "vault-stop-ring",
+          "title": "The service stop ring",
+          "line": "n3u_v_ring_fit"
+        },
+        {
+          "id": "vault-wedge",
+          "title": "The brass wedge",
+          "line": "nu_v_wedge"
+        }
+      ],
+      "warnings": []
+    }
+  ]
+}

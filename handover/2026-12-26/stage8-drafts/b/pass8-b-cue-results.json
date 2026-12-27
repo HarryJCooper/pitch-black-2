@@ -1,0 +1,36 @@
+[
+  {
+    "pressure": {
+      "replayFrozen": true,
+      "literalLowKnock": true,
+      "highWhistle": true,
+      "overpressureRecovered": 1
+    }
+  },
+  {
+    "balance": {
+      "closedUpper": true,
+      "reopenedUpper": true,
+      "finalStreet": 0,
+      "finalLower": 1,
+      "replayFrozen": true,
+      "progressMovement": true
+    }
+  },
+  {
+    "latch": {
+      "idleSilent": true,
+      "quietOnlyAtCatch": true,
+      "resetDetents": 2,
+      "notches": 3,
+      "errors": 0
+    }
+  },
+  {
+    "bearing": {
+      "wrongMarkExplained": true,
+      "repeatFrozen": true,
+      "errors": 1
+    }
+  }
+]

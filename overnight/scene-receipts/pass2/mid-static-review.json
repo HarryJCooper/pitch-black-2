@@ -1,0 +1,36 @@
+{
+  "syntax": "node --check passed",
+  "scope": "byte-identical prefix and suffix outside game.js scenes 2\u20137",
+  "preloadExpandedBeforeAfter": {
+    "District Five": [
+      160,
+      154
+    ],
+    "Arcade": [
+      166,
+      99
+    ],
+    "Lantern": [
+      124,
+      93
+    ],
+    "Crypt": [
+      124,
+      124
+    ],
+    "Tune Lock": [
+      37,
+      37
+    ],
+    "Vault": [
+      79,
+      79
+    ]
+  },
+  "literalMissingExceptPendingNewVO": [],
+  "pendingNewVO": [
+    "nm_mid_seller_return",
+    "nm_mid_arcade_left"
+  ],
+  "browser": "not run per integration slot request; static checks only"
+}

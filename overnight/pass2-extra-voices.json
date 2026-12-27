@@ -1,0 +1,5 @@
+[
+ {"id":"no_dodge","speaker":"finn","text":"Megapedes! Sound left? Lean right. Sound right? Lean left.","direction":"Quick real warning in one breath. Clear command words and left-right contrasts; four to five seconds maximum, no exaggerated pauses."},
+ {"id":"no_queen","speaker":"finn","text":"Queen behind us! The little ones are coming at both sides. Same rule!","direction":"Urgent, recognises the threat immediately, then clear instruction. No pause longer than a short breath, no scream."},
+ {"id":"nm_mid_arcade_left","speaker":"sla","text":"Finn sent you? I heard the station came down on Shaun. Were you there?","direction":"A private, direct conversation; curious and uneasy, no blame. Natural quick question, then serious implication."}
+]

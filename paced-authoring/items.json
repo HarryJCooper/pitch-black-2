@@ -1,0 +1,534 @@
+[
+  {
+    "id": "av_epaf10_1",
+    "speaker": "ear",
+    "text": "Let that one go. Follow the strongest rush of water.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epaf10"
+  },
+  {
+    "id": "av_epaf10_2",
+    "speaker": "ear",
+    "text": "Wrong valve. Release it, then listen for the louder pipe.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epaf10"
+  },
+  {
+    "id": "av_epar12_1",
+    "speaker": "ear",
+    "text": "Train! Back to the platform. Wait until it passes.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epar12"
+  },
+  {
+    "id": "av_epar12_2",
+    "speaker": "ear",
+    "text": "Too near. Stay on the platform till the track clears.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epar12"
+  },
+  {
+    "id": "av_epal17_1",
+    "speaker": "ear",
+    "text": "Not quite. I will play the call again.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epal17"
+  },
+  {
+    "id": "av_epal17_2",
+    "speaker": "ear",
+    "text": "That sequence was wrong. Listen to it once more.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epal17"
+  },
+  {
+    "id": "av_epal18_1",
+    "speaker": "w2",
+    "text": "There it is again. Must be the wiring.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epal18"
+  },
+  {
+    "id": "av_epal18_2",
+    "speaker": "w2",
+    "text": "I heard that. These old wires play tricks.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epal18"
+  },
+  {
+    "id": "av_epal27_1",
+    "speaker": "archivist",
+    "text": "Keep the last call in mind. Wait for the guard\u2019s boots to pass before taking the arch.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epal27"
+  },
+  {
+    "id": "av_epal27_2",
+    "speaker": "archivist",
+    "text": "Hold back until those footsteps go by. If you are stopped, remember the last call.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epal27"
+  },
+  {
+    "id": "av_epbr15_1",
+    "speaker": "ear",
+    "text": "Not that one. Hear the gaps between the groups. We can replay this copy safely.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epbr15"
+  },
+  {
+    "id": "av_epbr15_2",
+    "speaker": "ear",
+    "text": "Try again. Count each group and the silence between them. No alarm on a copy.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epbr15"
+  },
+  {
+    "id": "av_epbw07_1",
+    "speaker": "ear",
+    "text": "Pressure is high. Drain the line.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epbw07"
+  },
+  {
+    "id": "av_epbw07_2",
+    "speaker": "ear",
+    "text": "Too much pressure. Use the drain.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epbw07"
+  },
+  {
+    "id": "av_epbw08_1",
+    "speaker": "ear",
+    "text": "Pressure is low. Open the fill.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epbw08"
+  },
+  {
+    "id": "av_epbw08_2",
+    "speaker": "ear",
+    "text": "Not enough water. Let some into the line.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epbw08"
+  },
+  {
+    "id": "av_epbw17_1",
+    "speaker": "ear",
+    "text": "The lower branch needs water. Open its valve.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epbw17"
+  },
+  {
+    "id": "av_epbw17_2",
+    "speaker": "ear",
+    "text": "Give the lower pipe more flow. Open that valve.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epbw17"
+  },
+  {
+    "id": "av_epbw18_1",
+    "speaker": "ear",
+    "text": "The street branch is running dry. Open its valve a little.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epbw18"
+  },
+  {
+    "id": "av_epbw18_2",
+    "speaker": "ear",
+    "text": "That thin rush is the street supply. Give it more flow.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epbw18"
+  },
+  {
+    "id": "av_epbw24_1",
+    "speaker": "ear",
+    "text": "Let go. Wait for the weight to settle. The gate is safe.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epbw24"
+  },
+  {
+    "id": "av_epbw24_2",
+    "speaker": "ear",
+    "text": "It is slipping. Release the chain. Let the weight settle. We still have the gate.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epbw24"
+  },
+  {
+    "id": "av_epbc09_1",
+    "speaker": "ear",
+    "text": "That call was behind a screen. Listen for the echo tail and how it reaches both ears.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epbc09"
+  },
+  {
+    "id": "av_epbc09_2",
+    "speaker": "ear",
+    "text": "Not the open call. Compare the echo and what you hear in each ear.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epbc09"
+  },
+  {
+    "id": "av_epbc18_1",
+    "speaker": "ear",
+    "text": "That is an echo, not the voice. Turn slowly until it sounds clear and centred.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epbc18"
+  },
+  {
+    "id": "av_epbc18_2",
+    "speaker": "ear",
+    "text": "You are facing a reflection. Turn a little until the voice is clear, straight ahead.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epbc18"
+  },
+  {
+    "id": "av_epc_t11_1",
+    "speaker": "w1",
+    "text": "Did you hear something?",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_t11"
+  },
+  {
+    "id": "av_epc_t11_2",
+    "speaker": "w1",
+    "text": "Someone there?",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_t11"
+  },
+  {
+    "id": "av_epc_t12_1",
+    "speaker": "w1",
+    "text": "Halt! Show yourself.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_t12"
+  },
+  {
+    "id": "av_epc_t12_2",
+    "speaker": "w1",
+    "text": "Stay where you are. Where are you?",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_t12"
+  },
+  {
+    "id": "av_epc_t14_1",
+    "speaker": "ear",
+    "text": "Back under the inlet. Breathe. Try the side he is not on.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_t14"
+  },
+  {
+    "id": "av_epc_t14_2",
+    "speaker": "ear",
+    "text": "You are back at the inlet. We know his position. Go the other way.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_t14"
+  },
+  {
+    "id": "av_epc_b8_1",
+    "speaker": "ear",
+    "text": "Good. That relay is live.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_b8"
+  },
+  {
+    "id": "av_epc_b8_2",
+    "speaker": "ear",
+    "text": "Matched it. The circuit is awake.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_b8"
+  },
+  {
+    "id": "av_epc_b9_1",
+    "speaker": "ear",
+    "text": "Wrong match, but it is safe. Listen for the same number of knocks.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_b9"
+  },
+  {
+    "id": "av_epc_b9_2",
+    "speaker": "ear",
+    "text": "No harm done. Hear it again and match the knock count.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_b9"
+  },
+  {
+    "id": "av_epc_b19_1",
+    "speaker": "ear",
+    "text": "Wind changing. Hold the rail till it settles, then move.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_b19"
+  },
+  {
+    "id": "av_epc_b19_2",
+    "speaker": "ear",
+    "text": "Stay on the rail. Let the gust pass before you go.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_b19"
+  },
+  {
+    "id": "av_epc_b21_1",
+    "speaker": "ear",
+    "text": "The cable caught you. Straighten up and try those steps again.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_b21"
+  },
+  {
+    "id": "av_epc_b21_2",
+    "speaker": "ear",
+    "text": "You are safe on the cable. Get your balance, then retrace the last steps.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_b21"
+  },
+  {
+    "id": "av_epc_h8_1",
+    "speaker": "cha",
+    "text": "Try the other catch. Let it settle and listen again.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_h8"
+  },
+  {
+    "id": "av_epc_h8_2",
+    "speaker": "cha",
+    "text": "Not that catch. Take a breath, then listen once more.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_h8"
+  },
+  {
+    "id": "av_epc_h15_1",
+    "speaker": "cha",
+    "text": "Broken rail. Step back and follow my tap.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_h15"
+  },
+  {
+    "id": "av_epc_h15_2",
+    "speaker": "cha",
+    "text": "Stop there. Back one step. Listen for the tapping.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_h15"
+  },
+  {
+    "id": "av_epc_r8_1",
+    "speaker": "ear",
+    "text": "Crane! Back against the post. Wait till the next opening.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_r8"
+  },
+  {
+    "id": "av_epc_r8_2",
+    "speaker": "ear",
+    "text": "Back to the post. The crane is passing. Wait for a clear opening.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epc_r8"
+  },
+  {
+    "id": "av_epd37_1",
+    "speaker": "sys",
+    "text": "Account confirmed. Next recording ready.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epd37"
+  },
+  {
+    "id": "av_epd37_2",
+    "speaker": "sys",
+    "text": "That matches the recording. Proceed to the next one.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epd37"
+  },
+  {
+    "id": "av_epd38_1",
+    "speaker": "sys",
+    "text": "That account does not match the sound. Replay the evidence.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epd38"
+  },
+  {
+    "id": "av_epd38_2",
+    "speaker": "sys",
+    "text": "Incorrect account. Listen to the recording again.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "epd38"
+  },
+  {
+    "id": "av_cf8_1",
+    "speaker": "lar",
+    "text": "Take a breath. No timer here. Move, guard, recover, and strike only when you are close.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "cf8"
+  },
+  {
+    "id": "av_cf8_2",
+    "speaker": "lar",
+    "text": "Steady. Move first, guard, recover your strength, then strike from close range.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "cf8"
+  },
+  {
+    "id": "av_cf12_1",
+    "speaker": "ear",
+    "text": "Another chance. Keep moving. Guard up close, then listen for the opening.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "cf12"
+  },
+  {
+    "id": "av_cf12_2",
+    "speaker": "ear",
+    "text": "We go again. Use your feet, guard when it gets close, and wait for the opening.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "cf12"
+  },
+  {
+    "id": "av_hf_1",
+    "speaker": "ear",
+    "text": "Straight ahead. Keep going.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "hf"
+  },
+  {
+    "id": "av_hf_2",
+    "speaker": "ear",
+    "text": "Right in front of you. Walk on.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "hf"
+  },
+  {
+    "id": "av_hb_1",
+    "speaker": "ear",
+    "text": "It is behind you now. Turn around.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "hb"
+  },
+  {
+    "id": "av_hb_2",
+    "speaker": "ear",
+    "text": "You have passed it. Turn back.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "hb"
+  },
+  {
+    "id": "av_hl_1",
+    "speaker": "ear",
+    "text": "To your left.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "hl"
+  },
+  {
+    "id": "av_hl_2",
+    "speaker": "ear",
+    "text": "Listen left. It is over there.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "hl"
+  },
+  {
+    "id": "av_hr_1",
+    "speaker": "ear",
+    "text": "To your right.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "hr"
+  },
+  {
+    "id": "av_hr_2",
+    "speaker": "ear",
+    "text": "Listen right. It is over there.",
+    "intent": "Short, clear and responsive, natural conversational pace, consistent character. No theatrical exaggeration.",
+    "original": "hr"
+  },
+  {
+    "id": "av_lw_sellerCall_1",
+    "speaker": "seller",
+    "text": "Excuse me, love! My change is by the cart down that alley. Could you help?",
+    "intent": "Natural, brisk, characterful. Street call when vendor, humoured but not exaggerated.",
+    "original": "lw_sellerCall"
+  },
+  {
+    "id": "av_lw_sellerCall_2",
+    "speaker": "seller",
+    "text": "I dropped my coins by the alley cart. Would you mind looking for them?",
+    "intent": "Natural, brisk, characterful. Street call when vendor, humoured but not exaggerated.",
+    "original": "lw_sellerCall"
+  },
+  {
+    "id": "av_lw_wait_1",
+    "speaker": "courier",
+    "text": "Hold on. The cart is in our way again.",
+    "intent": "Natural, brisk, characterful. Street call when vendor, humoured but not exaggerated.",
+    "original": "lw_wait"
+  },
+  {
+    "id": "av_lw_wait_2",
+    "speaker": "courier",
+    "text": "Wait a moment. That cart has blocked the passage.",
+    "intent": "Natural, brisk, characterful. Street call when vendor, humoured but not exaggerated.",
+    "original": "lw_wait"
+  },
+  {
+    "id": "av_mv1_1",
+    "speaker": "v1",
+    "text": "Candles for sale! Burn bright, or at least pretend they do!",
+    "intent": "Natural, brisk, characterful. Street call when vendor, humoured but not exaggerated.",
+    "original": "mv1"
+  },
+  {
+    "id": "av_mv1_2",
+    "speaker": "v1",
+    "text": "Candles! No guarantees about the flame, but the price is lovely!",
+    "intent": "Natural, brisk, characterful. Street call when vendor, humoured but not exaggerated.",
+    "original": "mv1"
+  },
+  {
+    "id": "av_mv2_1",
+    "speaker": "v2",
+    "text": "Mirrors! Every one makes you look splendid, honest!",
+    "intent": "Natural, brisk, characterful. Street call when vendor, humoured but not exaggerated.",
+    "original": "mv2"
+  },
+  {
+    "id": "av_mv2_2",
+    "speaker": "v2",
+    "text": "Lovely mirrors! A handsome face in every single one!",
+    "intent": "Natural, brisk, characterful. Street call when vendor, humoured but not exaggerated.",
+    "original": "mv2"
+  },
+  {
+    "id": "av_mv3_1",
+    "speaker": "v3",
+    "text": "Fresh megapede on a stick! Still kicking!",
+    "intent": "Natural, brisk, characterful. Street call when vendor, humoured but not exaggerated.",
+    "original": "mv3"
+  },
+  {
+    "id": "av_mv3_2",
+    "speaker": "v3",
+    "text": "Hot megapede skewers! Catch one before it gets away!",
+    "intent": "Natural, brisk, characterful. Street call when vendor, humoured but not exaggerated.",
+    "original": "mv3"
+  },
+  {
+    "id": "av_mp_1",
+    "speaker": "pre",
+    "text": "In darkness we seek the light. Let its wisdom guide us. Let it know.",
+    "intent": "Natural, brisk, characterful. Street call when vendor, humoured but not exaggerated.",
+    "original": "mp"
+  },
+  {
+    "id": "av_mp_2",
+    "speaker": "pre",
+    "text": "May the light find us, and may we rest beneath its gaze. Let it know.",
+    "intent": "Natural, brisk, characterful. Street call when vendor, humoured but not exaggerated.",
+    "original": "mp"
+  },
+  {
+    "id": "av_lw_crowdHelp_1",
+    "speaker": "passer",
+    "text": "The seller has her change back. Perhaps there is still kindness in this city.",
+    "intent": "Natural, brisk, characterful. Street call when vendor, humoured but not exaggerated.",
+    "original": "lw_crowdHelp"
+  },
+  {
+    "id": "av_lw_crowdHelp_2",
+    "speaker": "passer",
+    "text": "Someone helped that market seller find her coins. Good to know people still care.",
+    "intent": "Natural, brisk, characterful. Street call when vendor, humoured but not exaggerated.",
+    "original": "lw_crowdHelp"
+  }
+]

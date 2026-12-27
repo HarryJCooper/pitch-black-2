@@ -1,0 +1,1169 @@
+{
+  "r": {
+    "history": [
+      {
+        "scene": 9,
+        "chapter": "The captain",
+        "t": 0.16533333333333333,
+        "falls": 0
+      },
+      {
+        "falls": 1,
+        "scene": 9,
+        "t": 38.896
+      },
+      {
+        "scene": 10,
+        "chapter": "Little brother",
+        "t": 79.18933333333334,
+        "falls": 1
+      }
+    ],
+    "seenModes": [
+      [
+        9,
+        "none",
+        0.2
+      ],
+      [
+        9,
+        "skip",
+        2.1
+      ],
+      [
+        9,
+        "none",
+        2.4
+      ],
+      [
+        9,
+        "skip",
+        5.2
+      ],
+      [
+        9,
+        "none",
+        5.5
+      ],
+      [
+        9,
+        "skip",
+        5.7
+      ],
+      [
+        9,
+        "none",
+        6.3
+      ],
+      [
+        9,
+        "skip",
+        6.5
+      ],
+      [
+        9,
+        "none",
+        7.1
+      ],
+      [
+        9,
+        "skip",
+        7.3
+      ],
+      [
+        9,
+        "arena",
+        7.5
+      ],
+      [
+        9,
+        "none",
+        38.9
+      ],
+      [
+        9,
+        "skip",
+        39.2
+      ],
+      [
+        9,
+        "arena",
+        40.1
+      ],
+      [
+        9,
+        "none",
+        44.9
+      ],
+      [
+        9,
+        "skip",
+        45.5
+      ],
+      [
+        9,
+        "arena",
+        46.4
+      ],
+      [
+        9,
+        "none",
+        56.9
+      ],
+      [
+        9,
+        "skip",
+        57.7
+      ],
+      [
+        9,
+        "none",
+        57.9
+      ],
+      [
+        9,
+        "skip",
+        58.4
+      ],
+      [
+        9,
+        "none",
+        58.6
+      ],
+      [
+        9,
+        "skip",
+        58.9
+      ],
+      [
+        9,
+        "none",
+        59.4
+      ],
+      [
+        9,
+        "skip",
+        59.8
+      ],
+      [
+        9,
+        "arena",
+        60
+      ],
+      [
+        9,
+        "none",
+        68.5
+      ],
+      [
+        9,
+        "skip",
+        72.2
+      ],
+      [
+        9,
+        "arena",
+        73.4
+      ],
+      [
+        9,
+        "none",
+        77.6
+      ],
+      [
+        10,
+        "none",
+        79.2
+      ]
+    ],
+    "inputs": {
+      "9:skip": 22
+    },
+    "worldHistory": [
+      {
+        "scene": 9,
+        "t": 7.525333333333333,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "approach",
+          "foe": 5,
+          "hp": 8,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 9,
+        "t": 8.522666666666666,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "windup",
+          "foe": 5,
+          "hp": 8,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 9,
+        "t": 10.202666666666667,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "recover",
+          "foe": 5,
+          "hp": 8,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 9,
+        "t": 10.234666666666667,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "recover",
+          "foe": 4,
+          "hp": 8,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 13.074666666666667,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "approach",
+          "foe": 4,
+          "hp": 8,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 13.352,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "windup",
+          "foe": 4,
+          "hp": 8,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 14.986666666666666,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "recover",
+          "foe": 4,
+          "hp": 7,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 17.824,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "approach",
+          "foe": 4,
+          "hp": 7,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 18.090666666666667,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "windup",
+          "foe": 4,
+          "hp": 7,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 19.776,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "recover",
+          "foe": 4,
+          "hp": 5,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 22.613333333333333,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "approach",
+          "foe": 4,
+          "hp": 5,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 22.874666666666666,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "windup",
+          "foe": 4,
+          "hp": 5,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 24.528,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "recover",
+          "foe": 4,
+          "hp": 4,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 27.397333333333332,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "approach",
+          "foe": 4,
+          "hp": 4,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 27.626666666666665,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "windup",
+          "foe": 4,
+          "hp": 4,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 29.312,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "recover",
+          "foe": 4,
+          "hp": 2,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 32.14933333333333,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "approach",
+          "foe": 4,
+          "hp": 2,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 32.410666666666664,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "windup",
+          "foe": 4,
+          "hp": 2,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 34.096,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "recover",
+          "foe": 4,
+          "hp": 1,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 36.965333333333334,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "approach",
+          "foe": 4,
+          "hp": 1,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 37.232,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "windup",
+          "foe": 4,
+          "hp": 1,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 38.896,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "down",
+          "foe": 4,
+          "hp": 0,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 40.13333333333333,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "approach",
+          "foe": 4,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 9,
+        "t": 41.072,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "windup",
+          "foe": 4,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 9,
+        "t": 42.885333333333335,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "recover",
+          "foe": 4,
+          "hp": 9,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 9,
+        "t": 42.91733333333333,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "recover",
+          "foe": 3,
+          "hp": 9,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 43.57866666666666,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "recover",
+          "foe": 2,
+          "hp": 9,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 2
+        }
+      },
+      {
+        "scene": 9,
+        "t": 44.208,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "recover",
+          "foe": 1,
+          "hp": 9,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 3
+        }
+      },
+      {
+        "scene": 9,
+        "t": 44.864,
+        "phase": "fight",
+        "combat": {
+          "phase": 1,
+          "state": "won",
+          "foe": 0,
+          "hp": 9,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 4
+        }
+      },
+      {
+        "scene": 9,
+        "t": 46.37866666666667,
+        "phase": "fight",
+        "combat": {
+          "phase": 2,
+          "state": "approach",
+          "foe": 7,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 9,
+        "t": 47.333333333333336,
+        "phase": "fight",
+        "combat": {
+          "phase": 2,
+          "state": "windup",
+          "foe": 7,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 9,
+        "t": 48.986666666666665,
+        "phase": "fight",
+        "combat": {
+          "phase": 2,
+          "state": "recover",
+          "foe": 7,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 9,
+        "t": 50.46933333333333,
+        "phase": "fight",
+        "combat": {
+          "phase": 2,
+          "state": "recover",
+          "foe": 6,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 51.09866666666667,
+        "phase": "fight",
+        "combat": {
+          "phase": 2,
+          "state": "recover",
+          "foe": 5,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 2
+        }
+      },
+      {
+        "scene": 9,
+        "t": 51.754666666666665,
+        "phase": "fight",
+        "combat": {
+          "phase": 2,
+          "state": "recover",
+          "foe": 4,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 3
+        }
+      },
+      {
+        "scene": 9,
+        "t": 52.12266666666667,
+        "phase": "fight",
+        "combat": {
+          "phase": 2,
+          "state": "approach",
+          "foe": 4,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 3
+        }
+      },
+      {
+        "scene": 9,
+        "t": 52.346666666666664,
+        "phase": "fight",
+        "combat": {
+          "phase": 2,
+          "state": "windup",
+          "foe": 4,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 3
+        }
+      },
+      {
+        "scene": 9,
+        "t": 54,
+        "phase": "fight",
+        "combat": {
+          "phase": 2,
+          "state": "recover",
+          "foe": 4,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 2,
+          "hits": 3
+        }
+      },
+      {
+        "scene": 9,
+        "t": 54.992,
+        "phase": "fight",
+        "combat": {
+          "phase": 2,
+          "state": "recover",
+          "foe": 3,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 2,
+          "hits": 4
+        }
+      },
+      {
+        "scene": 9,
+        "t": 55.616,
+        "phase": "fight",
+        "combat": {
+          "phase": 2,
+          "state": "recover",
+          "foe": 2,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 2,
+          "hits": 5
+        }
+      },
+      {
+        "scene": 9,
+        "t": 56.27733333333333,
+        "phase": "fight",
+        "combat": {
+          "phase": 2,
+          "state": "recover",
+          "foe": 1,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 2,
+          "hits": 6
+        }
+      },
+      {
+        "scene": 9,
+        "t": 56.93866666666667,
+        "phase": "fight",
+        "combat": {
+          "phase": 2,
+          "state": "won",
+          "foe": 0,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 2,
+          "hits": 7
+        }
+      },
+      {
+        "scene": 9,
+        "t": 60.04,
+        "phase": "fight",
+        "combat": {
+          "phase": 3,
+          "state": "approach",
+          "foe": 7,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 9,
+        "t": 60.69866666666667,
+        "phase": "fight",
+        "combat": {
+          "phase": 3,
+          "state": "windup",
+          "foe": 7,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 9,
+        "t": 62.14933333333333,
+        "phase": "fight",
+        "combat": {
+          "phase": 3,
+          "state": "recover",
+          "foe": 7,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 9,
+        "t": 63.04533333333333,
+        "phase": "fight",
+        "combat": {
+          "phase": 3,
+          "state": "recover",
+          "foe": 6,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 9,
+        "t": 63.669333333333334,
+        "phase": "fight",
+        "combat": {
+          "phase": 3,
+          "state": "recover",
+          "foe": 5,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 2
+        }
+      },
+      {
+        "scene": 9,
+        "t": 64.33066666666667,
+        "phase": "fight",
+        "combat": {
+          "phase": 3,
+          "state": "recover",
+          "foe": 4,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 3
+        }
+      },
+      {
+        "scene": 9,
+        "t": 64.79466666666667,
+        "phase": "fight",
+        "combat": {
+          "phase": 3,
+          "state": "approach",
+          "foe": 4,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 3
+        }
+      },
+      {
+        "scene": 9,
+        "t": 65.01333333333334,
+        "phase": "fight",
+        "combat": {
+          "phase": 3,
+          "state": "windup",
+          "foe": 4,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 3
+        }
+      },
+      {
+        "scene": 9,
+        "t": 66.47466666666666,
+        "phase": "fight",
+        "combat": {
+          "phase": 3,
+          "state": "recover",
+          "foe": 4,
+          "hp": 9,
+          "blocked": 1,
+          "evades": 1,
+          "hits": 3
+        }
+      },
+      {
+        "scene": 9,
+        "t": 66.50666666666666,
+        "phase": "fight",
+        "combat": {
+          "phase": 3,
+          "state": "recover",
+          "foe": 3,
+          "hp": 9,
+          "blocked": 1,
+          "evades": 1,
+          "hits": 4
+        }
+      },
+      {
+        "scene": 9,
+        "t": 67.136,
+        "phase": "fight",
+        "combat": {
+          "phase": 3,
+          "state": "recover",
+          "foe": 2,
+          "hp": 9,
+          "blocked": 1,
+          "evades": 1,
+          "hits": 5
+        }
+      },
+      {
+        "scene": 9,
+        "t": 67.79733333333333,
+        "phase": "fight",
+        "combat": {
+          "phase": 3,
+          "state": "recover",
+          "foe": 1,
+          "hp": 9,
+          "blocked": 1,
+          "evades": 1,
+          "hits": 6
+        }
+      },
+      {
+        "scene": 9,
+        "t": 68.45333333333333,
+        "phase": "fight",
+        "combat": {
+          "phase": 3,
+          "state": "won",
+          "foe": 0,
+          "hp": 9,
+          "blocked": 1,
+          "evades": 1,
+          "hits": 7
+        }
+      },
+      {
+        "scene": 9,
+        "t": 73.408,
+        "phase": "fight",
+        "combat": {
+          "phase": 2,
+          "state": "approach",
+          "foe": 1,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 9,
+        "t": 74.39466666666667,
+        "phase": "fight",
+        "combat": {
+          "phase": 2,
+          "state": "windup",
+          "foe": 1,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 9,
+        "t": 76.30933333333333,
+        "phase": "fight",
+        "combat": {
+          "phase": 2,
+          "state": "recover",
+          "foe": 1,
+          "hp": 9,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 0
+        }
+      }
+    ],
+    "voiceEvents": [
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 2.1066666666666665,
+        "asset": "v_m1",
+        "duration": 8.017958333333333
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 5.248,
+        "asset": "v_d1",
+        "duration": 3.7699583333333333
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 5.706666666666667,
+        "asset": "v_nf_cap_tape",
+        "duration": 3.7699583333333333
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 5.941333333333334,
+        "asset": "v_nf_cap_names",
+        "duration": 1.6099583333333334
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 6.533333333333333,
+        "asset": "v_nf_cap_cost",
+        "duration": 3.7699583333333333
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 6.8,
+        "asset": "v_d2",
+        "duration": 8.569958333333334
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 7.293333333333333,
+        "asset": "v_cf9",
+        "duration": 11.689958333333333
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 39.221333333333334,
+        "asset": "v_dt3",
+        "duration": 1.1299583333333334
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 39.474666666666664,
+        "asset": "v_dl",
+        "duration": 3.8419583333333334
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 39.80266666666667,
+        "asset": "v_cf12",
+        "duration": 7.057958333333334
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 45.456,
+        "asset": "v_nf_cap_training",
+        "duration": 2.50125
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 45.717333333333336,
+        "asset": "v_nf_cap_finn",
+        "duration": 2.641958333333333
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 46.048,
+        "asset": "v_cf10",
+        "duration": 4.657958333333333
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 57.664,
+        "asset": "v_dt2",
+        "duration": 3.8419583333333334
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 58.38933333333333,
+        "asset": "v_dq1",
+        "duration": 1.6099583333333334
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 58.88,
+        "asset": "v_nf_cap_husk",
+        "duration": 1.5379583333333333
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 59.144,
+        "asset": "v_nf_cap_go",
+        "duration": 1.7779583333333333
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 59.776,
+        "asset": "v_cf11",
+        "duration": 7.441958333333333
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 72.16,
+        "asset": "v_nf_cap_tune",
+        "duration": 2.161958333333333
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 72.416,
+        "asset": "v_dt4",
+        "duration": 3.7699583333333333
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 72.74666666666667,
+        "asset": "v_nf_cap_wait",
+        "duration": 1.2019583333333332
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 73.07733333333333,
+        "asset": "v_cf13",
+        "duration": 2.641958333333333
+      }
+    ],
+    "criticalSamples": 655,
+    "overlapSamples": 0,
+    "overlapHits": [],
+    "finished": false,
+    "stopReached": true,
+    "falls": 1,
+    "endings": [],
+    "escapeRoute": null,
+    "tapes": [],
+    "route": null,
+    "aid": false,
+    "stories": [],
+    "discoveries": [],
+    "elapsed": 79.11039999997615
+  },
+  "errs": [],
+  "warns": []
+}

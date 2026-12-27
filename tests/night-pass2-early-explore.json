@@ -1,0 +1,884 @@
+{
+  "r": {
+    "history": [
+      {
+        "scene": 11,
+        "chapter": "epA-flood",
+        "t": 0.010666666666666666,
+        "falls": 0
+      },
+      {
+        "scene": 12,
+        "chapter": "epA-rail",
+        "t": 54.44266666666667,
+        "falls": 0
+      },
+      {
+        "scene": 2,
+        "chapter": "District Five",
+        "t": 109.35466666666666,
+        "falls": 0
+      }
+    ],
+    "seenModes": [
+      [
+        11,
+        "none",
+        0
+      ],
+      [
+        11,
+        "skip",
+        0.4
+      ],
+      [
+        11,
+        "walk",
+        1
+      ],
+      [
+        11,
+        "skip",
+        3.9
+      ],
+      [
+        11,
+        "walk",
+        4.5
+      ],
+      [
+        11,
+        "skip",
+        9.2
+      ],
+      [
+        11,
+        "walk",
+        9.8
+      ],
+      [
+        11,
+        "skip",
+        12.7
+      ],
+      [
+        11,
+        "epA-valve",
+        13.3
+      ],
+      [
+        11,
+        "none",
+        15.5
+      ],
+      [
+        11,
+        "skip",
+        15.7
+      ],
+      [
+        11,
+        "epA-valve",
+        16.3
+      ],
+      [
+        11,
+        "none",
+        27.9
+      ],
+      [
+        11,
+        "skip",
+        28.3
+      ],
+      [
+        11,
+        "choice",
+        28.9
+      ],
+      [
+        11,
+        "none",
+        28.9
+      ],
+      [
+        11,
+        "skip",
+        29.3
+      ],
+      [
+        11,
+        "epA-valve",
+        29.6
+      ],
+      [
+        11,
+        "none",
+        44.9
+      ],
+      [
+        11,
+        "skip",
+        45.3
+      ],
+      [
+        11,
+        "epA-docket",
+        45.9
+      ],
+      [
+        11,
+        "none",
+        46
+      ],
+      [
+        11,
+        "skip",
+        46.2
+      ],
+      [
+        11,
+        "epA-valve",
+        47.1
+      ],
+      [
+        11,
+        "none",
+        53
+      ],
+      [
+        11,
+        "skip",
+        53.2
+      ],
+      [
+        11,
+        "none",
+        54.1
+      ],
+      [
+        12,
+        "none",
+        54.4
+      ],
+      [
+        12,
+        "skip",
+        54.9
+      ],
+      [
+        12,
+        "epA-rail",
+        55.5
+      ],
+      [
+        12,
+        "none",
+        58.6
+      ],
+      [
+        12,
+        "skip",
+        58.9
+      ],
+      [
+        12,
+        "epA-rail",
+        59.2
+      ],
+      [
+        12,
+        "none",
+        66.5
+      ],
+      [
+        12,
+        "skip",
+        66.8
+      ],
+      [
+        12,
+        "walk",
+        68.1
+      ],
+      [
+        12,
+        "skip",
+        71.4
+      ],
+      [
+        12,
+        "walk",
+        72
+      ],
+      [
+        12,
+        "skip",
+        78.4
+      ],
+      [
+        12,
+        "none",
+        78.7
+      ],
+      [
+        12,
+        "skip",
+        79
+      ],
+      [
+        12,
+        "walk",
+        79.3
+      ],
+      [
+        12,
+        "skip",
+        82.9
+      ],
+      [
+        12,
+        "choice",
+        83.5
+      ],
+      [
+        12,
+        "none",
+        83.6
+      ],
+      [
+        12,
+        "skip",
+        83.9
+      ],
+      [
+        12,
+        "choice",
+        84.5
+      ],
+      [
+        12,
+        "none",
+        84.5
+      ],
+      [
+        12,
+        "epA-footway",
+        84.9
+      ],
+      [
+        12,
+        "none",
+        89.9
+      ],
+      [
+        12,
+        "skip",
+        90.3
+      ],
+      [
+        12,
+        "epA-rail",
+        90.9
+      ],
+      [
+        12,
+        "none",
+        97.2
+      ],
+      [
+        12,
+        "skip",
+        97.6
+      ],
+      [
+        12,
+        "epA-rail",
+        98.5
+      ],
+      [
+        12,
+        "none",
+        107.8
+      ],
+      [
+        12,
+        "skip",
+        108.1
+      ],
+      [
+        12,
+        "none",
+        109
+      ],
+      [
+        2,
+        "none",
+        109.4
+      ]
+    ],
+    "inputs": {
+      "11:skip": 21,
+      "11:I": 4,
+      "11:L": 1,
+      "12:skip": 23,
+      "12:L": 6,
+      "12:R": 3,
+      "12:I": 3
+    },
+    "worldHistory": [
+      {
+        "scene": 11,
+        "t": 0.17066666666666666,
+        "phase": "arrival"
+      },
+      {
+        "scene": 11,
+        "t": 0.656,
+        "phase": "gallery"
+      },
+      {
+        "scene": 11,
+        "t": 13.264,
+        "phase": "valve"
+      },
+      {
+        "scene": 11,
+        "t": 15.472,
+        "phase": "release"
+      },
+      {
+        "scene": 11,
+        "t": 15.504,
+        "phase": "bank-complete"
+      },
+      {
+        "scene": 11,
+        "t": 16.298666666666666,
+        "phase": "valve"
+      },
+      {
+        "scene": 11,
+        "t": 21.509333333333334,
+        "phase": "release"
+      },
+      {
+        "scene": 11,
+        "t": 21.541333333333334,
+        "phase": "valve"
+      },
+      {
+        "scene": 11,
+        "t": 27.850666666666665,
+        "phase": "release"
+      },
+      {
+        "scene": 11,
+        "t": 27.877333333333333,
+        "phase": "bank-complete"
+      },
+      {
+        "scene": 11,
+        "t": 29.562666666666665,
+        "phase": "valve"
+      },
+      {
+        "scene": 11,
+        "t": 36.42666666666667,
+        "phase": "release"
+      },
+      {
+        "scene": 11,
+        "t": 36.458666666666666,
+        "phase": "valve"
+      },
+      {
+        "scene": 11,
+        "t": 44.87466666666667,
+        "phase": "release"
+      },
+      {
+        "scene": 11,
+        "t": 44.906666666666666,
+        "phase": "bank-complete"
+      },
+      {
+        "scene": 11,
+        "t": 45.6,
+        "phase": "docket"
+      },
+      {
+        "scene": 11,
+        "t": 47.088,
+        "phase": "valve"
+      },
+      {
+        "scene": 11,
+        "t": 52.96,
+        "phase": "release"
+      },
+      {
+        "scene": 11,
+        "t": 52.992,
+        "phase": "bank-complete"
+      },
+      {
+        "scene": 11,
+        "t": 54.08,
+        "phase": "complete"
+      },
+      {
+        "scene": 12,
+        "t": 54.512,
+        "phase": "arrival"
+      },
+      {
+        "scene": 12,
+        "t": 55.536,
+        "phase": "rail"
+      },
+      {
+        "scene": 12,
+        "t": 58.57066666666667,
+        "phase": "island"
+      },
+      {
+        "scene": 12,
+        "t": 59.19466666666667,
+        "phase": "rail"
+      },
+      {
+        "scene": 12,
+        "t": 66.45866666666667,
+        "phase": "island"
+      },
+      {
+        "scene": 12,
+        "t": 67.744,
+        "phase": "gallery"
+      },
+      {
+        "scene": 12,
+        "t": 84.90666666666667,
+        "phase": "rail"
+      },
+      {
+        "scene": 12,
+        "t": 89.92,
+        "phase": "island"
+      },
+      {
+        "scene": 12,
+        "t": 90.88,
+        "phase": "rail"
+      },
+      {
+        "scene": 12,
+        "t": 97.216,
+        "phase": "island"
+      },
+      {
+        "scene": 12,
+        "t": 98.46933333333334,
+        "phase": "rail"
+      },
+      {
+        "scene": 12,
+        "t": 107.77066666666667,
+        "phase": "island"
+      },
+      {
+        "scene": 12,
+        "t": 108.992,
+        "phase": "complete"
+      }
+    ],
+    "voiceEvents": [
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 0.3893333333333333,
+        "asset": "v_na_f01",
+        "duration": 5.44
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 0.656,
+        "asset": "v_na_f03",
+        "duration": 6.32
+      },
+      {
+        "scene": 11,
+        "mode": "walk",
+        "t": 3.856,
+        "asset": "v_da_near",
+        "duration": 4.0265
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 3.888,
+        "asset": "v_da_f_chart1",
+        "duration": 6.48675
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 4.1546666666666665,
+        "asset": "v_da_f_chart2",
+        "duration": 7.4045
+      },
+      {
+        "scene": 11,
+        "mode": "walk",
+        "t": 9.2,
+        "asset": "v_da_near",
+        "duration": 4.0265
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 9.237333333333334,
+        "asset": "v_na_f04",
+        "duration": 7.252041666666667
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 9.498666666666667,
+        "asset": "v_na_f05",
+        "duration": 4
+      },
+      {
+        "scene": 11,
+        "mode": "walk",
+        "t": 12.565333333333333,
+        "asset": "v_dr_flood_gate",
+        "duration": 2.1533333333333333
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 12.666666666666666,
+        "asset": "v_epaf04",
+        "duration": 6.409958333333333
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 12.933333333333334,
+        "asset": "v_na_f06",
+        "duration": 6.798375
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 15.701333333333332,
+        "asset": "v_epaf08",
+        "duration": 5.137958333333334
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 15.968,
+        "asset": "v_na_f07",
+        "duration": 4.900458333333333
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 28.309333333333335,
+        "asset": "v_na_f08",
+        "duration": 6.48
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 28.576,
+        "asset": "v_na_f09",
+        "duration": 6.4238333333333335
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 29.301333333333332,
+        "asset": "v_epaf20",
+        "duration": 4.657958333333333
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 45.33866666666667,
+        "asset": "v_na_f11",
+        "duration": 5.032708333333333
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 45.6,
+        "asset": "v_na_f15",
+        "duration": 3.433375
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 46.165333333333336,
+        "asset": "v_na_f13",
+        "duration": 11.032625
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 46.42666666666667,
+        "asset": "v_na_f14",
+        "duration": 6.879541666666666
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 46.757333333333335,
+        "asset": "v_na_f_chart_use",
+        "duration": 5.388416666666667
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 53.18933333333333,
+        "asset": "v_epaf28",
+        "duration": 6.409958333333333
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 53.424,
+        "asset": "v_epaf14",
+        "duration": 4.0099583333333335
+      },
+      {
+        "scene": 11,
+        "mode": "skip",
+        "t": 53.74933333333333,
+        "asset": "v_epaf29",
+        "duration": 11.449958333333333
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 54.93866666666667,
+        "asset": "v_epar01",
+        "duration": 6.889958333333333
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 55.205333333333336,
+        "asset": "v_na_r01",
+        "duration": 6.352375
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 58.93333333333333,
+        "asset": "v_na_r02",
+        "duration": 5.697375
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 66.82133333333333,
+        "asset": "v_epar13",
+        "duration": 6.481958333333333
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 67.08266666666667,
+        "asset": "v_na_r03",
+        "duration": 5.8665416666666665
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 67.41333333333333,
+        "asset": "v_epar09",
+        "duration": 5.689958333333333
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 67.744,
+        "asset": "v_da_r_gallery",
+        "duration": 7.6539166666666665
+      },
+      {
+        "scene": 12,
+        "mode": "walk",
+        "t": 71.408,
+        "asset": "v_da_near",
+        "duration": 4.0265
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 71.44,
+        "asset": "v_da_r_map1",
+        "duration": 6.88
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 71.70133333333334,
+        "asset": "v_na_r04",
+        "duration": 9.12
+      },
+      {
+        "scene": 12,
+        "mode": "walk",
+        "t": 78.40533333333333,
+        "asset": "v_da_near",
+        "duration": 4.0265
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 78.43733333333333,
+        "asset": "v_da_r_whistle1",
+        "duration": 8.687625
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 78.99733333333333,
+        "asset": "v_na_r_whistle2",
+        "duration": 5.68
+      },
+      {
+        "scene": 12,
+        "mode": "walk",
+        "t": 82.89066666666666,
+        "asset": "v_dr_rail_gate",
+        "duration": 3.403125
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 82.928,
+        "asset": "v_na_r06",
+        "duration": 5.586625
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 83.18933333333334,
+        "asset": "v_na_r07",
+        "duration": 5.141333333333334
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 83.91466666666666,
+        "asset": "v_epar16",
+        "duration": 4.729958333333333
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 84.176,
+        "asset": "v_na_r05",
+        "duration": 4.87525
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 90.28266666666667,
+        "asset": "v_epar20",
+        "duration": 3.121958333333333
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 90.54933333333334,
+        "asset": "v_epar21",
+        "duration": 6.0019583333333335
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 97.576,
+        "asset": "v_na_r08",
+        "duration": 6.3935
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 97.808,
+        "asset": "v_epar24",
+        "duration": 6.481958333333333
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 98.13866666666667,
+        "asset": "v_epar25",
+        "duration": 5.449958333333333
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 108.10133333333333,
+        "asset": "v_epar26",
+        "duration": 2.4019583333333334
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 108.336,
+        "asset": "v_epar29",
+        "duration": 1.9219583333333334
+      },
+      {
+        "scene": 12,
+        "mode": "skip",
+        "t": 108.66666666666667,
+        "asset": "v_na_r10",
+        "duration": 7.413916666666666
+      }
+    ],
+    "criticalSamples": 740,
+    "overlapSamples": 0,
+    "overlapHits": [],
+    "finished": false,
+    "stopReached": true,
+    "falls": 0,
+    "tapes": [],
+    "route": null,
+    "aid": false,
+    "stories": [],
+    "discoveries": [
+      {
+        "id": "flood-pressure-chart",
+        "title": "The worker’s pressure chart",
+        "line": "da_f_chart2"
+      },
+      {
+        "id": "flood-missing-names",
+        "title": "Names in the pipes",
+        "line": "na_f04"
+      },
+      {
+        "id": "rail-footway-map",
+        "title": "The forgotten footway",
+        "line": "na_r04"
+      },
+      {
+        "id": "rail-lost-whistle",
+        "title": "The lost passenger whistle",
+        "line": "da_r_whistle1"
+      }
+    ],
+    "elapsed": 109.39569999992847
+  },
+  "errs": [],
+  "warns": []
+}

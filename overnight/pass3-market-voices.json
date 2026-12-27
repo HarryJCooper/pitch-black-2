@@ -1,0 +1,11 @@
+[
+ {"id":"n3m_archive_shutter","speaker":"archivist","text":"Wait. You can use the old works passage behind my shutter. It comes out by the memorial. There's a key hidden in the loading bay, if you can find it.","direction":"Conspiratorial, brisk; opens a heavy shutter, not a grand reveal. Quiet trust."},
+ {"id":"n3m_works_key","speaker":"passer","text":"Take that key. Lower landing, Lantern House. After the first bell, one knock and turn. It won't lift the chain like the bloody brass catch does. Don't say where you got it.","direction":"Close, low, matter-of-fact exhausted worker; urgency without menace."},
+ {"id":"n3m_arcade_latch","speaker":"w2","text":"Lower landing check. One knock if you've got the key. Two for the chain release. Lift it before the bell dies. Do not lift it in the quiet.","direction":"Compressed radio drill, official and impatient; breaks between instructions."},
+ {"id":"n3m_church_passage","speaker":"ear","text":"There's another way down from this stair. Hear the chain underneath us? That's a service landing. It'll take us past the first patrol, if we can get through quietly.","direction":"Close Finn, concise and curious, lowers voice on patrol."},
+ {"id":"n3m_church_latch_key","speaker":"ear","text":"Your key fits. Lift the latch after one knock while the bell's ringing. You can turn back any time.","direction":"Whisper; practical and unhurried."},
+ {"id":"n3m_church_latch_radio","speaker":"ear","text":"The radio check. After two knocks, lift the chain while the bell's ringing. Or go back to the main gate.","direction":"Finn recognizes the cue, whisper and clear."},
+ {"id":"n3m_church_latch_blind","speaker":"ear","text":"Listen. The bell covers the chain, and those two knocks tell us it's ready to lift. Wait for both knocks, then lift. Or we can go back to the main gate.","direction":"Close, gentle and cautious, not ominous."},
+ {"id":"n3m_church_latch_success","speaker":"ear","text":"We're through. That first patrol is behind us. Stay put until I tell you we're ready.","direction":"Breath relieved then returns to tactical whisper."},
+ {"id":"n3m_church_latch_exit","speaker":"ear","text":"No point risking it. The main gate's still open to us.","direction":"Matter-of-fact reassurance, no failure shaming."}
+]

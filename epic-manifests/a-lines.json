@@ -1,0 +1,548 @@
+[
+  {
+    "id": "epaf01",
+    "speaker": "tan",
+    "text": "District Five sanitary checkpoint. Unregistered citizens, keep away from the upper gate.",
+    "intent": "Cold institutional broadcast"
+  },
+  {
+    "id": "epaf02",
+    "speaker": "ear",
+    "text": "Lower gate it is. There used to be a stair here, before the last flood. Follow the overflow into the pump house.",
+    "intent": "Matter of fact"
+  },
+  {
+    "id": "epaf03",
+    "speaker": "pro",
+    "text": "The city has a moat of sewage. Wonderful.",
+    "intent": "Dry"
+  },
+  {
+    "id": "epaf04",
+    "speaker": "passer",
+    "text": "Anyone out there? The floor is going. I can feel it under my feet.",
+    "intent": "Distant frightened worker"
+  },
+  {
+    "id": "epaf05",
+    "speaker": "ear",
+    "text": "There's a maintenance console. Three handles: left, middle and right. The sound of water tells you which pipe needs attention.",
+    "intent": "Clear near-ear instruction"
+  },
+  {
+    "id": "epaf06",
+    "speaker": "ear",
+    "text": "Hold the handle where you hear the rushing water. The pitch will fall as the pressure drains. Release when the little bell sounds.",
+    "intent": "Calm precise instruction"
+  },
+  {
+    "id": "epaf07",
+    "speaker": "pro",
+    "text": "So the machine speaks, if you know how to listen.",
+    "intent": "Quiet realisation"
+  },
+  {
+    "id": "epaf08",
+    "speaker": "passer",
+    "text": "Oh thank the night. I can hear you moving the valves.",
+    "intent": "Relieved from below"
+  },
+  {
+    "id": "epaf09",
+    "speaker": "ear",
+    "text": "Good. That was only the feeder. There are two more banks beneath it. Stay with each pipe until the pressure settles.",
+    "intent": "Escalating"
+  },
+  {
+    "id": "epaf10",
+    "speaker": "ear",
+    "text": "Wrong pipe. Hear that metallic knock? Let go and listen for the louder stream.",
+    "intent": "Correction without blame"
+  },
+  {
+    "id": "epaf11",
+    "speaker": "ear",
+    "text": "That little bell means stable. Don't hold a valve beyond what you need.",
+    "intent": "Positive feedback"
+  },
+  {
+    "id": "epaf12",
+    "speaker": "pro",
+    "text": "These numbers stamped into the handles. They are worker numbers, aren't they?",
+    "intent": "Troubled"
+  },
+  {
+    "id": "epaf13",
+    "speaker": "ear",
+    "text": "They used to give the pump operators names. Then maintenance became a corporation.",
+    "intent": "Bitter"
+  },
+  {
+    "id": "epaf14",
+    "speaker": "ear",
+    "text": "Shaun had a mark like that on his jacket. I keep hearing his voice.",
+    "intent": "Personal"
+  },
+  {
+    "id": "epaf15",
+    "speaker": "ear",
+    "text": "There was a man back there with a mark like that. I keep wondering what he would have said.",
+    "intent": "Regret"
+  },
+  {
+    "id": "epaf16",
+    "speaker": "passer",
+    "text": "Wait. Wait! My mate's under the next grating. They sealed it when the siren went.",
+    "intent": "Urgent"
+  },
+  {
+    "id": "epaf17",
+    "speaker": "ear",
+    "text": "We can divert a tank to lift the grating, or vent it straight up and clear our escape. Nobody will know which you picked.",
+    "intent": "Serious"
+  },
+  {
+    "id": "epaf18",
+    "speaker": "pro",
+    "text": "Someone will know.",
+    "intent": "Understated"
+  },
+  {
+    "id": "epaf19",
+    "speaker": "ear",
+    "text": "Left to divert and help the worker. Right to vent and protect our route.",
+    "intent": "Neutral choice"
+  },
+  {
+    "id": "epaf20",
+    "speaker": "passer",
+    "text": "I'll hold his hand. Just get it open. Please.",
+    "intent": "Desperate"
+  },
+  {
+    "id": "epaf21",
+    "speaker": "ear",
+    "text": "You're giving them a chance. Two holding tanks first, then the final gate. Same valves, but the pressure is building faster.",
+    "intent": "Purposeful"
+  },
+  {
+    "id": "epaf22",
+    "speaker": "ear",
+    "text": "All right. We'll take the safe vent. You still need to get the main gate clear.",
+    "intent": "Restrained disappointment"
+  },
+  {
+    "id": "epaf23",
+    "speaker": "passer",
+    "text": "He's breathing! Get your boots on the rung. I'll do the rest.",
+    "intent": "Overjoyed"
+  },
+  {
+    "id": "epaf24",
+    "speaker": "passer",
+    "text": "You could have opened it. I heard you.",
+    "intent": "Wounded, distant"
+  },
+  {
+    "id": "epaf25",
+    "speaker": "pro",
+    "text": "I can hear the city through that wall. Footsteps. Hundreds of them.",
+    "intent": "Awe mixed with dread"
+  },
+  {
+    "id": "epaf26",
+    "speaker": "ear",
+    "text": "Keep the earpiece in. They can't see us, not if we keep moving.",
+    "intent": "Quiet practical"
+  },
+  {
+    "id": "epaf27",
+    "speaker": "ear",
+    "text": "One last bank and the lock opens. Listen left, middle, right.",
+    "intent": "Instruction"
+  },
+  {
+    "id": "epaf28",
+    "speaker": "tan",
+    "text": "Pressure anomaly detected. Workers are reminded that rescue is forbidden without authorisation.",
+    "intent": "Uncaring announcement"
+  },
+  {
+    "id": "epaf29",
+    "speaker": "ear",
+    "text": "There's a transport interchange beyond here. Don't trust the sound of bells there. People do not ring them for your benefit.",
+    "intent": "Foreboding"
+  },
+  {
+    "id": "epaf30",
+    "speaker": "pro",
+    "text": "By the night.",
+    "intent": "Subdued"
+  },
+  {
+    "id": "epar01",
+    "speaker": "tan",
+    "text": "Departures for District Nine, Three and Five. Passengers must stand clear of all moving stock.",
+    "intent": "Huge station tannoy"
+  },
+  {
+    "id": "epar02",
+    "speaker": "ear",
+    "text": "Welcome to the interchange. The old trains still run. Nobody remembers what they carried before the banks bought them.",
+    "intent": "Darkly humorous"
+  },
+  {
+    "id": "epar03",
+    "speaker": "pro",
+    "text": "Hear those rails singing?",
+    "intent": "Interested"
+  },
+  {
+    "id": "epar04",
+    "speaker": "ear",
+    "text": "Three lanes. A train starts with a faint rumble, then the rails squeal as it passes. Cross only when that sound has receded.",
+    "intent": "Clear"
+  },
+  {
+    "id": "epar05",
+    "speaker": "ear",
+    "text": "Left and right switch your listening lane. Forward holds you moving along it. The low knock is your next safe platform.",
+    "intent": "Instruction"
+  },
+  {
+    "id": "epar06",
+    "speaker": "ear",
+    "text": "If you hear the sharp horn, stop. You can stand on a platform as long as you need.",
+    "intent": "Clear safety"
+  },
+  {
+    "id": "epar07",
+    "speaker": "courier",
+    "text": "Mind your toes! Deliveries for the Lantern quarter. Out the way.",
+    "intent": "Rushing past"
+  },
+  {
+    "id": "epar08",
+    "speaker": "pro",
+    "text": "Is that a child calling tickets?",
+    "intent": "Concern"
+  },
+  {
+    "id": "epar09",
+    "speaker": "seller",
+    "text": "Tickets! Three breaths for a ticket. A memory for a return!",
+    "intent": "Street hawker calls"
+  },
+  {
+    "id": "epar10",
+    "speaker": "ear",
+    "text": "The corporation makes you trade your labour for every mile. They don't ask about the age of the labour.",
+    "intent": "Angry quietly"
+  },
+  {
+    "id": "epar11",
+    "speaker": "ear",
+    "text": "Good; safe island. There are more lanes. Advance when quiet, don't race the train.",
+    "intent": "Encouraging"
+  },
+  {
+    "id": "epar12",
+    "speaker": "ear",
+    "text": "Too close! Back on the platform. Let it pass and try again.",
+    "intent": "Firm but reassuring"
+  },
+  {
+    "id": "epar13",
+    "speaker": "tan",
+    "text": "Stand clear. Unauthorised crossing will be recorded as voluntary departure from the Light.",
+    "intent": "Sinister"
+  },
+  {
+    "id": "epar14",
+    "speaker": "courier",
+    "text": "Please! A woman at platform four needs this medicine. Mine was the last delivery out before curfew.",
+    "intent": "Breathless pleading"
+  },
+  {
+    "id": "epar15",
+    "speaker": "ear",
+    "text": "Your choice. Take the parcel across, or let the courier find another way. Left to take it, right to pass.",
+    "intent": "Clear choice"
+  },
+  {
+    "id": "epar16",
+    "speaker": "courier",
+    "text": "You won't regret it. Her little boy will be looking for the rattle on the tin.",
+    "intent": "Sincere"
+  },
+  {
+    "id": "epar17",
+    "speaker": "courier",
+    "text": "No trouble. I will wait for a gap.",
+    "intent": "Disappointed, brave"
+  },
+  {
+    "id": "epar18",
+    "speaker": "ear",
+    "text": "This part is different. Two platforms, two moving tram routes. Hear the horn rising on one? Change lane and keep to the other.",
+    "intent": "Instruction"
+  },
+  {
+    "id": "epar19",
+    "speaker": "ear",
+    "text": "The drumming is your island, not the train. Keep moving once the line is clear.",
+    "intent": "Distinct landmark"
+  },
+  {
+    "id": "epar20",
+    "speaker": "pro",
+    "text": "How does anyone live like this?",
+    "intent": "Shaken"
+  },
+  {
+    "id": "epar21",
+    "speaker": "ear",
+    "text": "They learn. Or they get told it's punishment.",
+    "intent": "Cold fury"
+  },
+  {
+    "id": "epar22",
+    "speaker": "passer",
+    "text": "The medicine! Here. You saved a life tonight.",
+    "intent": "Gentle gratitude"
+  },
+  {
+    "id": "epar23",
+    "speaker": "passer",
+    "text": "That delivery should be here by now. I hope the courier is all right.",
+    "intent": "Anxious"
+  },
+  {
+    "id": "epar24",
+    "speaker": "tan",
+    "text": "A worker must not interrupt the scheduled flow of commerce, even to prevent another worker's death.",
+    "intent": "Sterile broadcast"
+  },
+  {
+    "id": "epar25",
+    "speaker": "ear",
+    "text": "Last crossing. We need the stairs under the bell, not the rails going overhead.",
+    "intent": "Practical"
+  },
+  {
+    "id": "epar26",
+    "speaker": "pro",
+    "text": "The tracks sound cavernous here.",
+    "intent": "Awe"
+  },
+  {
+    "id": "epar27",
+    "speaker": "ear",
+    "text": "That's the old city underneath us. Some say the rail engineers could navigate the whole place just by the echoes.",
+    "intent": "Wonder"
+  },
+  {
+    "id": "epar28",
+    "speaker": "ear",
+    "text": "The market is above this stair. When you hear the sellers, you are home free.",
+    "intent": "Relief"
+  },
+  {
+    "id": "epar29",
+    "speaker": "pro",
+    "text": "Fine. No more trains.",
+    "intent": "Wry"
+  },
+  {
+    "id": "epar30",
+    "speaker": "ear",
+    "text": "We have got to find Slater before they change the passwords.",
+    "intent": "Quiet urgency"
+  },
+  {
+    "id": "epal01",
+    "speaker": "ear",
+    "text": "Hold it. Lantern House is through that arch, but there's a listening post on this side. They are checking every worker's token.",
+    "intent": "Whisper"
+  },
+  {
+    "id": "epal02",
+    "speaker": "pro",
+    "text": "So we are not walking up and asking nicely.",
+    "intent": "Dry whisper"
+  },
+  {
+    "id": "epal03",
+    "speaker": "ear",
+    "text": "We need a safe call and a safe arch. Someone inside is passing messages to the resistance.",
+    "intent": "Careful"
+  },
+  {
+    "id": "epal04",
+    "speaker": "w1",
+    "text": "Repeat, night patrol. First signal is the key. Anyone offering a second signal report immediately.",
+    "intent": "Distant authoritative guard"
+  },
+  {
+    "id": "epal05",
+    "speaker": "w2",
+    "text": "Copy. The day patrol have got it backwards again.",
+    "intent": "Bored"
+  },
+  {
+    "id": "epal06",
+    "speaker": "ear",
+    "text": "There are three speakers. Turn left or right to select a listening channel. Hold Listen to isolate it. The signal is a three-note call, and you'll be asked to repeat its order.",
+    "intent": "Clear tutorial"
+  },
+  {
+    "id": "epal07",
+    "speaker": "ear",
+    "text": "Listen for low, middle and high bell notes. Then tap the matching three buttons in order. If you miss one, listen again.",
+    "intent": "Clear"
+  },
+  {
+    "id": "epal08",
+    "speaker": "archivist",
+    "text": "By the night. The courier from the south carries no light, only paper. Do not ask them for a name.",
+    "intent": "Quiet coded message"
+  },
+  {
+    "id": "epal09",
+    "speaker": "w1",
+    "text": "New orders: hold all unmarked workers at the east arch. Search their pockets and mouths.",
+    "intent": "Barked"
+  },
+  {
+    "id": "epal10",
+    "speaker": "w2",
+    "text": "Mouths? You do it. The last one bit me.",
+    "intent": "Dark humour"
+  },
+  {
+    "id": "epal11",
+    "speaker": "archivist",
+    "text": "If the west arch sounds twice, wait. If it sounds three times, approach. Keep off the road between the bells.",
+    "intent": "Whispered code"
+  },
+  {
+    "id": "epal12",
+    "speaker": "ear",
+    "text": "We have their rhythm. Now listen for the safe approach. The bell rings three times where our contact is waiting.",
+    "intent": "Instruction"
+  },
+  {
+    "id": "epal13",
+    "speaker": "ear",
+    "text": "One warning. They will sweep the channels with interference. Pull your focus toward the signal until the harsh crackle disappears.",
+    "intent": "Instruction"
+  },
+  {
+    "id": "epal14",
+    "speaker": "archivist",
+    "text": "Don't rush. They are not listening for truth. They are listening for fear.",
+    "intent": "Soft steady"
+  },
+  {
+    "id": "epal15",
+    "speaker": "w1",
+    "text": "Silence! Call and countersign!",
+    "intent": "Abrupt near"
+  },
+  {
+    "id": "epal16",
+    "speaker": "ear",
+    "text": "The resistance call is three notes. Use left for low, middle for middle, right for high.",
+    "intent": "Prompt"
+  },
+  {
+    "id": "epal17",
+    "speaker": "ear",
+    "text": "That was not it. I can replay the transmission.",
+    "intent": "Calm correction"
+  },
+  {
+    "id": "epal18",
+    "speaker": "w2",
+    "text": "There. Heard it again. Probably the old wiring.",
+    "intent": "Suspicious"
+  },
+  {
+    "id": "epal19",
+    "speaker": "archivist",
+    "text": "Come through. Slow. There is someone else on the bench.",
+    "intent": "Soft welcome"
+  },
+  {
+    "id": "epal20",
+    "speaker": "passer",
+    "text": "I am waiting for my daughter. They took her to the Lantern quarter because she did not know the prayers.",
+    "intent": "Quiet grief"
+  },
+  {
+    "id": "epal21",
+    "speaker": "pro",
+    "text": "How long have you been waiting?",
+    "intent": "Gentle"
+  },
+  {
+    "id": "epal22",
+    "speaker": "passer",
+    "text": "I stopped counting when the bells began to sound the same.",
+    "intent": "Fragile"
+  },
+  {
+    "id": "epal23",
+    "speaker": "ear",
+    "text": "Our contact has offered us a blank pass. We can use it ourselves, or give it to her and go through the harder service gate.",
+    "intent": "Serious"
+  },
+  {
+    "id": "epal24",
+    "speaker": "ear",
+    "text": "Left, give her the pass. Right, keep the pass. The service gate is still possible either way.",
+    "intent": "Neutral choice"
+  },
+  {
+    "id": "epal25",
+    "speaker": "passer",
+    "text": "Thank you. Please, if you see a girl with a brass charm, tell her her mother did not leave.",
+    "intent": "Moved"
+  },
+  {
+    "id": "epal26",
+    "speaker": "passer",
+    "text": "I understand. I hope whoever you are looking for is still there.",
+    "intent": "Quiet sorrow"
+  },
+  {
+    "id": "epal27",
+    "speaker": "archivist",
+    "text": "If the guard stops you, keep the last call ready. Wait until the boots have passed, then take the arch.",
+    "intent": "Quiet instruction"
+  },
+  {
+    "id": "epal28",
+    "speaker": "ear",
+    "text": "Hold still until the guard is fading away; move forward when his footsteps change into a soft echo.",
+    "intent": "Precise"
+  },
+  {
+    "id": "epal29",
+    "speaker": "archivist",
+    "text": "One more person through. It matters. Even when the city says it does not.",
+    "intent": "Quiet resolve"
+  },
+  {
+    "id": "epal30",
+    "speaker": "ear",
+    "text": "That is the church. Slater said Lantern House. Let's find out what they're hiding.",
+    "intent": "Low suspense"
+  },
+  {
+    "id": "epal31",
+    "speaker": "pro",
+    "text": "No more pretending this is just about the papers.",
+    "intent": "Determined"
+  }
+]

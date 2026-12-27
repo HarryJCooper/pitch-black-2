@@ -1,0 +1,99 @@
+{
+  "file": "Pitch Black Episode Two - Commercial Candidate Listening Edition.m4a",
+  "verifiedDecodedAAC": true,
+  "durationSeconds": 3227.328,
+  "verifiedCompleteGameplay": true,
+  "measurement": "actual decoded stereo excerpts and gameplay telemetry, not human listening",
+  "excerpts": [
+    {
+      "label": "Directional headphone check",
+      "gameTimeSeconds": 15.0,
+      "sampledDurationSeconds": 19.988,
+      "observedCaption": "This is your left.",
+      "observedMode": "skip",
+      "peak": [
+        0.42110535502433777,
+        0.41735222935676575
+      ],
+      "rms": [
+        0.04474803931649561,
+        0.046209931796731
+      ],
+      "differenceRms": 0.016451226650746522,
+      "correlation": 0.9350746584804098,
+      "clippedSamples": 0
+    },
+    {
+      "label": "Market dialogue",
+      "gameTimeSeconds": 556.0,
+      "sampledDurationSeconds": 20.0,
+      "observedCaption": "Seller Excuse me, love! My change is by the cart down that alley. Could you help?",
+      "observedMode": "skip",
+      "peak": [
+        0.4525175392627716,
+        0.4540724754333496
+      ],
+      "rms": [
+        0.03497094427587393,
+        0.04090961276424659
+      ],
+      "differenceRms": 0.028825370390236957,
+      "correlation": 0.721932058961172,
+      "clippedSamples": 0
+    },
+    {
+      "label": "Room transition",
+      "gameTimeSeconds": 1122.0,
+      "sampledDurationSeconds": 20.0,
+      "observedCaption": "",
+      "observedMode": "walk",
+      "peak": [
+        0.5123775601387024,
+        0.5905153155326843
+      ],
+      "rms": [
+        0.07759642764833746,
+        0.08153735966103395
+      ],
+      "differenceRms": 0.03480712150501417,
+      "correlation": 0.905484171006146,
+      "clippedSamples": 0
+    },
+    {
+      "label": "Free-moving combat exchange",
+      "gameTimeSeconds": 2920.768,
+      "sampledDurationSeconds": 19.988,
+      "observedCaption": "",
+      "observedMode": "",
+      "peak": [
+        0.7103983163833618,
+        0.7307507991790771
+      ],
+      "rms": [
+        0.061884090199577295,
+        0.06445510925387972
+      ],
+      "differenceRms": 0.04752288618156196,
+      "correlation": 0.7176541110523748,
+      "clippedSamples": 0
+    },
+    {
+      "label": "Ending and last tail",
+      "gameTimeSeconds": 3207.328,
+      "sampledDurationSeconds": 19.989333333333335,
+      "observedCaption": "",
+      "observedMode": "",
+      "peak": [
+        0.32580575346946716,
+        0.3255085349082947
+      ],
+      "rms": [
+        0.04252875126693509,
+        0.042760923109346934
+      ],
+      "differenceRms": 0.002390794976463375,
+      "correlation": 0.9984432826971124,
+      "clippedSamples": 0
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+[
+  {
+    "id": "n3m_church_latch_radio",
+    "priority": "P1",
+    "previous_text": "The radio check. After two knocks, lift the chain while the bell's ringing. Or go back to the main gate.",
+    "observed_asr": "The radio check. After two knocks, lift the chain while the bell's ringing. I'll go back to the main gate.",
+    "previous_dir": "Finn recognizes the cue, whisper and clear.",
+    "duration": 5.812,
+    "packed_clip_sha256": "a1f64aebe8ca1f0e087bc0031c83d5abd5c65ac1aa22740294e3cbb404c97c5a",
+    "packed_quiet_spans_seconds": [
+      [
+        0.98,
+        0.6
+      ]
+    ],
+    "max_gap": 0.6,
+    "rationale": "ASR reversed the alternative: “I’ll go back” for “Or go back”. Instruction must keep both playable routes unambiguous.",
+    "acceptance_gate": "ASR preserves two knocks, lift chain during bell, main gate option. ≤8s."
+  },
+  {
+    "id": "n3m_archive_shutter",
+    "priority": "P1",
+    "previous_text": "Use the old works passage behind my shutter. It comes out by the memorial. There's a key in the loading bay.",
+    "observed_asr": "Use the old works passage behind my shadow. It comes out by the memorial. There's a key in the loading bay.",
+    "previous_dir": "Quiet sincere practical direction from someone risking a small breach of the rules. Crisp landmarks, no long pauses.",
+    "duration": 10.8,
+    "packed_clip_sha256": "b28ec3f1970088c0efffb85276e4e585b1ac57ebe8a458e2969c92f2a191c9d3",
+    "packed_quiet_spans_seconds": [
+      [
+        4.12,
+        0.52
+      ],
+      [
+        6.94,
+        0.68
+      ]
+    ],
+    "max_gap": 0.68,
+    "rationale": "Raw ASR shadow for shutter; packed clip still 10.8s after 2.04s quiet trim. Optional route and key are substantive.",
+    "acceptance_gate": "ASR shutter/memorial/key/loading bay all intact, ≤9s, no intra-clause dead pause."
+  },
+  {
+    "id": "nm_post_tune",
+    "priority": "P1",
+    "previous_text": "Turn towards the receiver and hold Listen. Let the message finish. Release Listen, then press Interact if you want to leave.",
+    "observed_asr": "Turn towards the receiver and hold. Listen. Let the message finish. Release, listen. Then press interact if you want to leave.",
+    "previous_dir": "Clear measured accessible instruction, no dramatic affect.",
+    "duration": 11.84,
+    "packed_clip_sha256": "084278db46b47f59516c87ad65baa49720b92fc2c55dd75503b1a2de3970d818",
+    "packed_quiet_spans_seconds": [
+      [
+        2.22,
+        0.94
+      ],
+      [
+        3.62,
+        1.2
+      ],
+      [
+        6.16,
+        0.8
+      ],
+      [
+        8.18,
+        0.68
+      ],
+      [
+        9.200000000000001,
+        0.38
+      ]
+    ],
+    "max_gap": 1.2,
+    "rationale": "ASR segmented “hold. Listen.” and “Release, listen.” Existing packed instruction 11.84s; exact controls matter.",
+    "acceptance_gate": "ASR identifies held Listen until end, release Listen, Interact to leave. ≤10s."
+  },
+  {
+    "id": "n3f_hand_action",
+    "priority": "P1",
+    "previous_text": "He could have let go, Finn. He didn't.",
+    "observed_asr": "He could have let go of Finn. He didn't.",
+    "previous_dir": "Quiet but firm, remembering the actual weight they shared; defending a choice rather than proving a person good. No grand declaration.",
+    "duration": 2.96,
+    "packed_clip_sha256": "5129b7648b50ef91bfca27020608c0a39255b7916bef4442da9bb7b2f24a197e",
+    "packed_quiet_spans_seconds": [
+      [
+        1.26,
+        1.0
+      ]
+    ],
+    "max_gap": 1.0,
+    "rationale": "ASR 'He could have let go of Finn' changes the referent in the climactic callback. Clear that Charlie physically held player, not Finn.",
+    "acceptance_gate": "ASR identifies Finn as addressee, let go of me/held on, no moral verdict. ~2.5–4.5s."
+  },
+  {
+    "id": "no_dodge",
+    "priority": "P1",
+    "previous_text": "They're Megapedes! Left sound, lean right. Right sound, lean left.",
+    "observed_asr": "They're megapedes! Left sound, lean, right. Right sound, lean, left.",
+    "previous_dir": "Urgent Finn catching a friend's attention, natural British man on a bike. Say megapedes as MEG-uh-peeds, brisk clear instruction. Left and right opposites immediately after each sound. Four to five seconds, no long dramatic gaps.",
+    "duration": 7.21,
+    "packed_clip_sha256": "c98416876a2d1bee6762c5ddc0487ab4c4ffe7d7e070fad34f3309a65c03ab77",
+    "packed_quiet_spans_seconds": [
+      [
+        1.18,
+        0.48
+      ],
+      [
+        3.24,
+        0.46
+      ]
+    ],
+    "max_gap": 0.48,
+    "rationale": "Authentic actor desirable, however urgent primary teaching still 7.21s after measured tempo change; 4–5s directed. Preserve explicit both sides, don't gate danger during speech.",
+    "acceptance_gate": "ASR Megapedes or phonetic equivalence plus both inverse directions, ≤6s, don't exceed prior speech rate unnaturally."
+  },
+  {
+    "id": "n3a_f_relief",
+    "priority": "P2",
+    "previous_text": "That's the relief wheel. Hear the water drop? Less pressure on the lower grating now.",
+    "observed_asr": "That's the relief wheel. Hear the water drop. Let's pressure on the lower grating now.",
+    "previous_dir": "Close radio, warm practical satisfaction, slight pause for water. No dramatic narration.",
+    "duration": 5.377,
+    "packed_clip_sha256": "eb8435accbd267df8ad059b7da4d25a347caf88636e4caafc71abe948cdf4d86",
+    "packed_quiet_spans_seconds": [
+      [
+        1.1400000000000001,
+        0.4
+      ],
+      [
+        2.52,
+        0.66
+      ]
+    ],
+    "max_gap": 0.66,
+    "rationale": "ASR confused 'Less pressure' for 'Let's pressure'; actual gameplay effect is reduced water pressure, not next task.",
+    "acceptance_gate": "ASR lower pressure at grating, relief wheel; reference rushing water, no extra instructions. ≤6s."
+  },
+  {
+    "id": "na_f12",
+    "priority": "P2",
+    "previous_text": "Vent's clear. The cabinet's unlocked. We can't know what happened below. Let's get the docket.",
+    "observed_asr": "Vince Clear, the cabinet's unlocked. We can't know what happened below. Let's get the docket.",
+    "previous_dir": "Muted, regret without moral lecture, urgent shift back to the objective.",
+    "duration": 5.883,
+    "packed_clip_sha256": "628d9907c80f7acc6011444bfd909d814439e89fcdbe4b786b68c56cda4bf093",
+    "packed_quiet_spans_seconds": [
+      [
+        2.14,
+        0.62
+      ],
+      [
+        4.2,
+        0.62
+      ]
+    ],
+    "max_gap": 0.62,
+    "rationale": "ASR 'Vince Clear' from contracted vent’s clear can sound like a new character. Critical aftermath remains morally unresolved.",
+    "acceptance_gate": "ASR vent clear/cabinet unlocked/don't know/docket; ≤6.5s."
+  },
+  {
+    "id": "n3b_w_open",
+    "priority": "P2",
+    "previous_text": "The service grate's open. Follow that smaller pump if you want the short way to the intake.",
+    "observed_asr": "The service crates open. Follow that smaller pump if you want the short way to the intake.",
+    "previous_dir": "Practical, understated relief. Not a command; a physical shortcut discovered by the player.",
+    "duration": 5.28,
+    "packed_clip_sha256": "ef5da6e998476e4e50cfc19ff777430391b512a28d51bfeaf24eeaf73cd8bd62",
+    "packed_quiet_spans_seconds": [
+      [
+        1.42,
+        0.46
+      ]
+    ],
+    "max_gap": 0.46,
+    "rationale": "ASR service crates rather than grate’s. A player is choosing physical navigation based on the passage and pump. Gate is an ordinary synonym for opened grate.",
+    "acceptance_gate": "ASR service gate open/smaller pump/shortcut to intake; ≤5.5s."
+  },
+  {
+    "id": "na_r06",
+    "priority": "P2",
+    "previous_text": "Medicine for a woman on platform four. Her boy's waiting for this tin. Please.",
+    "observed_asr": "Medicine for a woman on platform 4. Her boy's waiting for this 10. Please.",
+    "previous_dir": "Real worry, restrained, warm humanity, small pause before please.",
+    "duration": 5.587,
+    "packed_clip_sha256": "e8079fe6975654809a83fd776c97844e2b106109c7d8578e9b37a6ed05ac9494",
+    "packed_quiet_spans_seconds": [
+      [
+        2.0,
+        0.7
+      ],
+      [
+        4.14,
+        0.92
+      ]
+    ],
+    "max_gap": 0.92,
+    "rationale": "ASR 'this 10' vs 'this tin' turns traded medicine into a meaningless numeric instruction; surrounding parcel/medicine premise remains.",
+    "acceptance_gate": "ASR medicine, woman platform four, boy waiting, please; ~4–6s."
+  },
+  {
+    "id": "nc_p_valve",
+    "priority": "P2",
+    "previous_text": "Pressure fault. Shut the service sluice. Nobody comes through until the gauge settles.",
+    "observed_asr": "Pressure fault! Shut the service, loose. Nobody comes through until the gauge settles.",
+    "previous_dir": "Remote authority, shouted over industrial noise.",
+    "duration": 7.064,
+    "packed_clip_sha256": "ecbdd2ba61f387619bdf3ff4e03d875e50426c2f857e80a435a0ccc10afedf41",
+    "packed_quiet_spans_seconds": [
+      [
+        1.06,
+        0.66
+      ],
+      [
+        3.16,
+        0.66
+      ]
+    ],
+    "max_gap": 0.66,
+    "rationale": "ASR 'service, loose' for service sluice; clip warning foreshadows actual gallery access; remove rare homophone without losing effect.",
+    "acceptance_gate": "ASR pressure fault, shut service gate, nobody through until gauge settles. ≤6.5s."
+  },
+  {
+    "id": "nm_arcade_suspicion",
+    "priority": "P2",
+    "previous_text": "You want to talk about the pumping station in the middle of my shop? Are you trying to get me arrested?",
+    "observed_asr": "You want to talk about the pumping station in the middle of my shop? Are you trying to get me arrested?",
+    "previous_dir": "The performance drops; abrupt private whisper, genuine fear.",
+    "duration": 8.8,
+    "packed_clip_sha256": "3bfc5b48f64159e1f16574fa78133d5e80771beec7051f83480bab2431288a81",
+    "packed_quiet_spans_seconds": [
+      [
+        0.48,
+        1.04
+      ],
+      [
+        4.46,
+        1.56
+      ],
+      [
+        6.78,
+        0.72
+      ]
+    ],
+    "max_gap": 1.56,
+    "rationale": "Current 8.8s with measured raw 1.6s long quiet and 3.3s combined internal quiet. ASR correct, meaning good: candidate pacing experiment only in context of antecedent a3.",
+    "acceptance_gate": "Keep station, shop, arrested. ≤7s with clear shift in voice, only adopt if believable role/style, existing take retained if not."
+  },
+  {
+    "id": "nu_c_bottle",
+    "priority": "P3",
+    "previous_text": "Empty. There is a ration seal on the bottle. I can roll this away if something hears me.",
+    "observed_asr": "Empty. There is a russian seal on the bottle. I can roll this away if something hears me.",
+    "previous_dir": "A small sickened realization followed by practical resourcefulness.",
+    "duration": 6.24,
+    "packed_clip_sha256": "6c20520c71c44c6711c20808f5f2726051fc1c4fbc34b1d8b52b187ed20bc216",
+    "packed_quiet_spans_seconds": [
+      [
+        0.5,
+        0.82
+      ],
+      [
+        3.06,
+        0.8
+      ]
+    ],
+    "max_gap": 0.82,
+    "rationale": "ASR 'russian seal' from 'ration seal'; important worldbuilding and usable distraction. Ration office interpretation expands original claim, so safer alternative: 'A ration seal on the empty bottle. I could roll it away if I’m heard.'",
+    "acceptance_gate": "Prefer safer alternative in candidates.json. ASR keeps ration seal, empty bottle, distraction meaning. No new lore/feature."
+  }
+]

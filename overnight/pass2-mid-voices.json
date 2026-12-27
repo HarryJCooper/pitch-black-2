@@ -1,0 +1,4 @@
+[
+ {"id":"nm_mid_seller_return","speaker":"sys","text":"You've found the change. Follow the clinking coins back to the seller's stall.","direction":"Neutral, clear short accessibility instruction, no acting flourish. The actual return beacon is coins, not a voice."},
+ {"id":"nm_mid_arcade_left","speaker":"sla","text":"Finn sent you, did he? Heard the whole station came down on Shaun. You were there, weren't you?","direction":"Slater's amused greeting fades into genuine suspicion, quietly searching rather than lecturing or assuming Shaun's fate."}
+]

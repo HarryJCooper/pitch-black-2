@@ -1,0 +1,278 @@
+[
+  {
+    "id": "epd01",
+    "speaker": "pro",
+    "text": "The bell is gone. Even my footsteps sound different.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd02",
+    "speaker": "ear",
+    "text": "This is the examination ward. The archive led us here. There are records on the other side of it, but keep your voice down.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd03",
+    "speaker": "mum",
+    "text": "The quiet, little boy. Do you remember how the quiet sounded?",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd04",
+    "speaker": "archivist",
+    "text": "Listening examination register. The applicant must identify the source, then decide what occurred. The record is more important than the applicant.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd05",
+    "speaker": "pro",
+    "text": "They had people listening to recordings in here. The dates have been scratched out.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd06",
+    "speaker": "sys",
+    "text": "Follow the mechanical ticking through the first doorway. Hold Listen when the sound is directly ahead to examine the station.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd07",
+    "speaker": "archivist",
+    "text": "Examination one. Incident report: the gate shut, then the alarm sounded. The recording is attached.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd08",
+    "speaker": "sys",
+    "text": "Listen to the incident. Left if the gate shuts before the alarm. Right if the alarm sounds first. Middle replays it.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd09",
+    "speaker": "pro",
+    "text": "Someone has put the report in the wrong order. Or they wanted someone to believe it.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd10",
+    "speaker": "ear",
+    "text": "Keep going. Follow the sound of paper, not the voices coming through the wall.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd11",
+    "speaker": "archivist",
+    "text": "Examination two. One worker pulled the valve before the water rose. Compare the witness recording.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd12",
+    "speaker": "sys",
+    "text": "Left if the valve clanks before the water rises. Right if the water rises first. Middle replays it.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd13",
+    "speaker": "mum",
+    "text": "They asked you questions just like these. What happened first? What happened next?",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd14",
+    "speaker": "pro",
+    "text": "It was never the answer they wanted. It was knowing which answer they expected.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd15",
+    "speaker": "sys",
+    "text": "The next station is across the ward. Follow the distant pump. Listen through the opening, not through the wall.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd16",
+    "speaker": "archivist",
+    "text": "Examination three. The official account says the worker fled when the alarm sounded. The recording may establish when the footsteps began.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd17",
+    "speaker": "sys",
+    "text": "Left if the footsteps began before the alarm. Right if the alarm came first. Middle replays it.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd18",
+    "speaker": "ear",
+    "text": "That one sounds like a deliberate cover story. Don\u2019t lose the record.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd19",
+    "speaker": "pro",
+    "text": "The paper here is marked for destruction.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd20",
+    "speaker": "sys",
+    "text": "Follow the overhead creaking through the narrow passage. The next record is in a much larger room.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd21",
+    "speaker": "archivist",
+    "text": "Examination four. We have two accounts of a machinery failure. In one the valve came after the gate. In the other, the valve came before the gate.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd22",
+    "speaker": "sys",
+    "text": "Left if the valve clanked before the gate shut. Right if the gate shut before the valve. Middle replays it.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd23",
+    "speaker": "mum",
+    "text": "It is easier to believe a voice you know, even when the voice is lying.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd24",
+    "speaker": "pro",
+    "text": "Someone was careful to change these reports. But the sounds were still there.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd25",
+    "speaker": "sys",
+    "text": "The last station has a faint repeating signal beyond the partition. Follow its doorway and hold Listen.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd26",
+    "speaker": "archivist",
+    "text": "Examination five. A signal from the far side of the ward was heard immediately before a door slammed. Witnesses disagree which came first.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd27",
+    "speaker": "sys",
+    "text": "Left if the signal sounded before the door slammed. Right if the door slammed first. Middle replays it.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd28",
+    "speaker": "ear",
+    "text": "There is one more file. It is not about machinery. There are names on it.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd29",
+    "speaker": "archivist",
+    "text": "The list shall be made available to Security Force Nine. Families must remain in the district until further instruction.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd30",
+    "speaker": "pro",
+    "text": "If I keep the list, the people on it could be traced. If I destroy it, no one will know who was here.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd31",
+    "speaker": "sys",
+    "text": "Left, keep the record so the vanished can be accounted for. Right, destroy it so the names cannot be used against their families.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd32",
+    "speaker": "pro",
+    "text": "I will carry it. Not for the church. For the people written down here.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd33",
+    "speaker": "pro",
+    "text": "No more names for Force Nine to use. I have to leave the truth with the people who heard it.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd34",
+    "speaker": "ear",
+    "text": "Whatever you chose, keep moving. The real vault is ahead.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd35",
+    "speaker": "ear",
+    "text": "The people named in that ward deserve to know what happened. Whatever else you carry out tonight, keep the record safe.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd36",
+    "speaker": "ear",
+    "text": "You destroyed the names. Maybe that was the right call. We still know what we heard.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd37",
+    "speaker": "sys",
+    "text": "A correct account. The next recording is ready.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd38",
+    "speaker": "sys",
+    "text": "That does not fit what you heard. Listen once more.",
+    "intent": "Intimate and serious; natural pacing, clear distinguishing sound words."
+  },
+  {
+    "id": "epd39",
+    "speaker": "ear",
+    "text": "There is a warden at the exit. You can slip through the maintenance hatch, or confront him.",
+    "intent": "Firm, grounded, appropriate urgency without a caricature. Clear essential instructions."
+  },
+  {
+    "id": "epd40",
+    "speaker": "sys",
+    "text": "Left, leave quietly through the hatch. Right, confront the warden.",
+    "intent": "Firm, grounded, appropriate urgency without a caricature. Clear essential instructions."
+  },
+  {
+    "id": "epd41",
+    "speaker": "ear",
+    "text": "If you fight, listen to his footsteps. Move to control distance. Hold Guard through a swing. Retreat or step away from electricity and chains. Strike when his armour rattles and you are close.",
+    "intent": "Firm, grounded, appropriate urgency without a caricature. Clear essential instructions."
+  },
+  {
+    "id": "epd42",
+    "speaker": "pro",
+    "text": "I do not want another fight. I will take the maintenance hatch.",
+    "intent": "Firm, grounded, appropriate urgency without a caricature. Clear essential instructions."
+  },
+  {
+    "id": "epd43",
+    "speaker": "ear",
+    "text": "Stay low and follow the clinking hatch. The passage bends to the right.",
+    "intent": "Firm, grounded, appropriate urgency without a caricature. Clear essential instructions."
+  },
+  {
+    "id": "epd44",
+    "speaker": "w1",
+    "text": "Intruder detected. Halt.",
+    "intent": "Firm, grounded, appropriate urgency without a caricature. Clear essential instructions."
+  },
+  {
+    "id": "epd45",
+    "speaker": "ear",
+    "text": "He is down. Get out now, before the others arrive.",
+    "intent": "Firm, grounded, appropriate urgency without a caricature. Clear essential instructions."
+  },
+  {
+    "id": "epd46",
+    "speaker": "ear",
+    "text": "You do not have to win every fight. Back away. Take the maintenance hatch.",
+    "intent": "Firm, grounded, appropriate urgency without a caricature. Clear essential instructions."
+  }
+]

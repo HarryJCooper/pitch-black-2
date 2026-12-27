@@ -1,0 +1,10 @@
+{
+  "original_file_sha256": "1a1f0af5caa76da7db8448fda0b86e3db678d624c4d74c16ef5170dd636d077c",
+  "original_section_sha256": "e1a40058e5fe9fb4faedcfbddc027437e5019e76b675c7235ae0ff882f9ab3fe",
+  "replacement_section_sha256": "19038b6ffe39406d80aaedab268994936dfacdfb553eb62db4a192350a688000",
+  "original_start_line": 319,
+  "original_end_exclusive_line": 728,
+  "replacement_start_line": 319,
+  "replacement_end_exclusive_line": 826,
+  "unchanged_prefix_suffix": true
+}

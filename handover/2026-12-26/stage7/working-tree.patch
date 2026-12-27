@@ -1,0 +1,1195 @@
+diff --git a/calibration.js b/calibration.js
+index eab5e57..3432f14 100644
+--- a/calibration.js
++++ b/calibration.js
+@@ -42,6 +42,7 @@ launch.onclick=async()=>{if(active||PB.state.scene>=0||$('audio-check').disabled
+  try{await PB.start();if(!valid(g))return;PB.cancel();PB.me.x=PB.me.z=PB.me.h=0;PB.setRoom(.5,.06,4000,.018);await PB.need(PB.calibrationNeeds);await speak('n5o_cal_intro',g);await replay(g);if(valid(g)){enable(true);controls[0].focus();}}
+  catch(e){if(valid(g)){status.textContent='Spatial practice could not load. Try again.';close();}}
+ };
++addEventListener('pb-stop-title-media',()=>{if(active)close(false);});
+ for(const b of controls)b.onclick=()=>act(b.dataset.action);
+ $('cal-exit').onclick=()=>close();
+ addEventListener('keydown',e=>{if(!active||PB.state.scene>=0||e.repeat)return;if(e.key==='Escape'){e.preventDefault();close();return;}const a={'1':'0','2':'1','3':'2','4':'3',r:'repeat',t:'turn',y:'sweep'}[e.key.toLowerCase()];if(a!==undefined){e.preventDefault();act(a);}});
+diff --git a/case-notes.js b/case-notes.js
+index 5849c57..ab1015a 100644
+--- a/case-notes.js
++++ b/case-notes.js
+@@ -45,6 +45,26 @@ PB.caseNotes=(()=>{
+    const text=PB.lines[line][1],a=read();const v={logical,line,scene,text};
+    if(!a.some(o=>o.logical===logical&&o.line===line&&o.text===text))write([...a,v].slice(-80));
+  }
++ // The native bundle handler can return exactly one clip. Some static web
++ // hosts ignore Range and return the full pack; preserve that offline path.
++ async function readLocalClip(entry,signal){
++   const [pack,offset,size]=entry,end=offset+size-1;
++   if(!Number.isSafeInteger(pack)||pack<0||!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(size)||size<1||!Number.isSafeInteger(end))throw Error('Invalid sound index');
++   const response=await fetch('audio/scene'+(pack+1)+'.flac',{signal,headers:{Range:'bytes='+offset+'-'+end}});
++   if(!response.ok)throw Error('Local sound unavailable');
++   const data=await response.arrayBuffer();
++   if(response.status===206){
++     const header=response.headers.get('Content-Range');
++     if(header){
++       const bounds=/^bytes (\d+)-(\d+)\/(?:\d+|\*)$/i.exec(header.trim());
++       if(!bounds||Number(bounds[1])!==offset||Number(bounds[2])!==end)throw Error('Incorrect local sound range');
++     }
++     if(data.byteLength!==size)throw Error('Incomplete local sound');
++     return data;
++   }
++   if(response.status!==200||data.byteLength<=end)throw Error('Incomplete sound pack');
++   return data.slice(offset,end+1);
++ }
+  function bounded(p,ms,label){let timer;return Promise.race([p,new Promise((_,no)=>timer=setTimeout(()=>no(new Error(label+' timed out')),ms))]).finally(()=>clearTimeout(timer));}
+  function paused(){return PB.state?.scene>=0&&$('game')?.classList.contains('paused')&&!document.hidden;}
+  function chapter(scene){return PB.scenes?.[scene]?.name||'Earlier';}
+@@ -69,10 +89,7 @@ PB.caseNotes=(()=>{
+      await resume;
+      if(!current()||PB.ctx?.state!=='suspended'){if(g===serial)stop();return;}
+      status('Loading '+(TOPICS[note.logical]||'current instruction')+'…');
+-     const [pack,offset,size]=PB.index['v_'+note.line],r=await fetch('audio/scene'+(pack+1)+'.flac',{signal:controller.signal});
+-     if(!r.ok)throw new Error('Local sound unavailable');
+-     const data=await r.arrayBuffer();if(!current())return;
+-     const clip=data.slice(offset,offset+size);let b;
++     const clip=await readLocalClip(PB.index['v_'+note.line],controller.signal);if(!current())return;let b;
+      try{b=await bounded(local.decodeAudioData(clip.slice(0)),4500,'Sound decode');}catch(e){if(!current())return;b=await bounded(PBFLAC.decode(local,clip),6000,'Fallback decode');}
+      if(!current()||PB.ctx?.state!=='suspended'){if(g===serial)stop();return;}
+      const s=local.createBufferSource(),gain=local.createGain();s.buffer=b;gainNode=gain;
+diff --git a/engine.js b/engine.js
+index c72aea5..8c95629 100644
+--- a/engine.js
++++ b/engine.js
+@@ -121,6 +121,16 @@ function pruneRaw(){
+   const keys=[...rawTouch.entries()].filter(([n])=>!pinned.has(n)).sort((a,b)=>a[1]-b[1]);
+   for(const [n] of keys){if(rawBytes<=RAW_LIMIT)break;if(raw[n]){rawBytes-=raw[n].byteLength;delete raw[n];}rawTouch.delete(n);}
+ }
++// A real iOS memory warning may arrive while a scene is decoding. Keep
++// every pinned slice and pending request; drop only recoverable caches.
++// No live AudioBuffer, panner, filter or running sound is touched.
++function trimIdleCompressed(){
++  let released=0;
++  for(const [i,v] of packs){if(!v.bytes)continue;packs.delete(i);packBytes-=v.bytes;released+=v.bytes;}
++  for(const [n] of rawTouch){if(pinned.has(n))continue;const b=raw[n];if(b){rawBytes-=b.byteLength;released+=b.byteLength;delete raw[n];}rawTouch.delete(n);}
++  return released;
++}
++PB.trimIdleCompressed=trimIdleCompressed;
+ async function getPack(i) {
+   for (let t = 0; ; t++) {
+     try { const r = await fetch('audio/scene' + (i + 1) + '.flac'); if (!r.ok) throw new Error(r.status); return await r.arrayBuffer(); }
+@@ -211,23 +221,30 @@ const CRITICAL=new Set(['mega','ball','ping','ep_train_pass','ns4_train_roll','n
+ class Src {
+   constructor(n, o = {}) {
+     Object.assign(this, { n, x: 0, z: 0, y: 0, g: 1, ref: 2.5, mode: 'world', wet: .25, rate: 1, loop: false, fix: false }, o);
+-    const chosen=this.asset=selectTake(n,o);const role=chosen.startsWith('v_')?PB.lines?.[chosen.slice(2)]?.[0]:null;
+-    this.voiceRole=role;if(role&&!this.voiceLane)this.voiceLane=this.mode==='poi'?'direct':this.mode==='world'?'ambient':null;const b=buf[chosen]||buf[n]; if (!b) { console.warn('missing sound', n); this.dur = 0; return; }
++    // A doorway tap receives the *same running signal* as its obscured
++    // source, not another randomly selected/restarted buffer. Each path
++    // keeps its own position, low-pass, gain and room send.
++    const origin=this.routeFrom;
++    if(origin&&(!origin.input||origin.dead||origin.stopping)){this.dur=0;this.dead=true;return;}
++    const chosen=this.asset=origin?origin.asset:selectTake(n,o);const role=chosen.startsWith('v_')?PB.lines?.[chosen.slice(2)]?.[0]:null;
++    this.voiceRole=role;if(role&&!this.voiceLane)this.voiceLane=this.mode==='poi'?'direct':this.mode==='world'?'ambient':null;const b=origin?origin.s.buffer:buf[chosen]||buf[n]; if (!b) { console.warn('missing sound', n); this.dur = 0; return; }
+     const sampleOffset=!this.loop&&Number.isFinite(o.offset)?clamp(o.offset,0,Math.max(0,b.duration-.02)):0;
+     this.dur = (b.duration-sampleOffset) / this.rate;this.startedAt=ctx.currentTime;
+-    const s = this.s = ctx.createBufferSource(); s.buffer = b; s.playbackRate.value = this.rate;
++    const s = this.s = origin?origin.s:ctx.createBufferSource();
++    if(!origin){s.buffer=b;s.playbackRate.value=this.rate;}
+     const P = PB.loops[chosen]||PB.loops[n];
+-    if (this.loop) { s.loop = true; if (P) { s.loopStart = .12; s.loopEnd = .12 + P; } }
++    if (this.loop&&!origin) { s.loop = true; if (P) { s.loopStart = .12; s.loopEnd = .12 + P; } }
+     this.vol = ctx.createGain();
+     // Actor recordings remain clean originals. The acoustic channel carries
+     // character: near earpiece, a far wall loudspeaker, or a physical tape.
+     // Gentle band shaping is intentionally intelligible, never a telephone
+     // effect on required left/right or combat cues.
+-    let input=s;
+-    if(role==='ear'||role==='tan'||role==='tape'){
++    let input=origin?origin.input:s;
++    if(!origin&&(role==='ear'||role==='tan'||role==='tape')){
+       const hp=this.voiceHP=ctx.createBiquadFilter();hp.type='highpass';hp.Q.value=.55;
+       hp.frequency.value=role==='tan'?180:role==='ear'?105:75;s.connect(hp);input=hp;
+     }
++    this.input=input;
+     if (this.mode === 'self') { this.vol.gain.value = this.g; input.connect(this.vol); this.vol.connect(self); this.tail(.5); }
+     else if (this.mode === 'bed') { this.vol.gain.value = this.g; input.connect(this.vol); this.vol.connect(world); }
+     else if (this.mode === 'music') { this.vol.gain.value = this.g; input.connect(this.vol); this.vol.connect(music); }
+@@ -238,16 +255,29 @@ class Src {
+       this.place(true);
+     }
+     const off = o.loop && P && !o.sync ? Math.random() * P : sampleOffset;
+-    s.start(o.at || 0, off);
+-    s.onended = () => { this.dead = true; srcs.delete(this); for (const n of [this.s, this.voiceHP, this.lp, this.vol, this.pan, this.send]) try { n && n.disconnect(); } catch (e) {} };
++    if(origin){(origin.routeTaps ||= new Set()).add(this);}
++    else {s.start(o.at || 0, off);s.onended=()=>this.dispose();}
+     srcs.add(this);peakSources=Math.max(peakSources,srcs.size);
+   }
++  dispose(){
++    if(this.dead)return;
++    this.dead=true;srcs.delete(this);
++    if(this.routeFrom){
++      this.routeFrom.routeTaps?.delete(this);
++      try{this.input.disconnect(this.lp);}catch(e){}
++    }else{
++      for(const tap of [...(this.routeTaps||[])])tap.dispose();
++      for(const n of [this.s,this.voiceHP])try{n?.disconnect();}catch(e){}
++    }
++    for(const n of [this.lp,this.vol,this.pan,this.send])try{n?.disconnect();}catch(e){}
++  }
+   tail(k) { this.send = ctx.createGain(); this.send.gain.value = this.wet * k; (this.pan || this.vol).connect(this.send); this.send.connect(this.mode==='world'?ambientRoomIn:roomIn); }
+   place(snap) {
++    if(this.disposeAt!==undefined&&now()>=this.disposeAt){this.dispose();return;}
+     if (!this.pan || this.dead || this.stopping) return;
+     const p = this.fix ? { r: this.x, f: -this.z, d: Math.hypot(this.x, this.z), a: Math.atan2(this.x, -this.z) } : rel(this.x, this.z);
+     const d = Math.hypot(p.d, this.y); this.d = d; this.a = p.a;
+-    let g = this.g * this.ref / (this.ref + Math.max(0, d - 1)), f = 20000 / (1 + d * .035);
++    let g = this.g * (this.routeGain??1) * this.ref / (this.ref + Math.max(0, d - 1)), f = 20000 / (1 + d * .035);
+     const back = clamp((Math.abs(p.a) - 1.5) / 1.4, 0, 1);          // behind you: duller and a touch quieter
+     // HRTF already supplies spectral direction information. A moderate
+     // redundant rear shade, not a second severe low-pass over the pinna.
+@@ -257,7 +287,12 @@ class Src {
+     // Doorway cues opt out; fixed-to-head controls and voices are unaffected.
+     if(PB.map&&!this.fix&&!this.skipMap){if(snap||!this.mapAt||now()>this.mapAt){this.mapAt=now()+.18;this.wallOcc=PB.map.sight(me,this)?0:.72;}occ=Math.max(occ,this.wallOcc||0,this.mapOcc||0);}
+     if(occ){f=Math.min(f,20000*Math.pow(.02,occ));g*=1-.60*occ;}
+-    if (this.mode === 'poi' && (this.secret || this.voiceRole!=='ear')) { // Listen narrows the world, not the player's own earpiece.
++    // Listen is a directional search tool, not a hidden volume control for
++    // an already addressed instruction. Preserve a speaking character's true
++    // location, occlusion, distance and room; exempt only script/hint from
++    // the extra artificial spotlight. Physical testimony still requires aim.
++    const addressed = this.voiceLane==='script'||this.voiceLane==='hint';
++    if (this.mode === 'poi' && (this.secret || (!addressed&&this.voiceRole!=='ear'))) {
+       const beam = Math.exp(-Math.pow(p.a / .32, 2)); this.beam = beam;
+       const z = PB.zoom; g *= (1 - z) + z * (.12 + 3.2 * beam); if (this.secret) g *= z * beam;
+     }
+@@ -274,7 +309,11 @@ class Src {
+     };
+     const X = p.r * k, Y = this.y * k, Z = -p.f * k;
+     if (this.pan.positionX) { set(this.pan.positionX, X); set(this.pan.positionY, Y); set(this.pan.positionZ, Z || -.001); }
+-    else if(snap||!this.lastPos||Math.hypot(X-this.lastPos[0],Y-this.lastPos[1],Z-this.lastPos[2])>.003){this.pan.setPosition(X,Y,Z||-.001);this.lastPos=[X,Y,Z];}
++    else if(snap||!this.lastPos||Math.hypot(X-this.lastPos[0],Y-this.lastPos[1],Z-this.lastPos[2])>.003){
++      // Measured FIR crossfade may briefly defer. Commit the coordinate
++      // cache only when accepted, so a turn which stops is retried in place.
++      if(this.pan.setPosition(X,Y,Z||-.001)!==false)this.lastPos=[X,Y,Z];
++    }
+     if(this.voiceRole==='ear')f=Math.min(f,6800);
+     else if(this.voiceRole==='tan')f=Math.min(f,4800);
+     else if(this.voiceRole==='tape')f=Math.min(f,6300);
+@@ -286,13 +325,41 @@ class Src {
+     const directVoice=this.voiceLane==='script'||this.voiceLane==='hint'||this.voiceLane==='direct';
+     set(this.send.gain,this.wet*clamp(.35+d/12,.35,2.2)*(directVoice&&this.voiceRole!=='tan'?1-.42*levels.clarity:1));
+   }
+-  stop(f = .08) { if (!this.s || this.dead || this.stopping) return; this.stopping = true; const t = now(); try { this.vol.gain.cancelScheduledValues(t); this.vol.gain.setTargetAtTime(0, t, f / 3); this.s.stop(t + f * 1.6 + .02); } catch (e) {} this.g = 0; }
++  stop(f = .08) {
++    if (!this.s || this.dead || this.stopping) return;
++    this.stopping=true;const t=now(),duration=Math.max(.005,f);
++    try{this.vol.gain.cancelScheduledValues(t);this.vol.gain.setTargetAtTime(0,t,duration/3);
++      if(this.routeFrom){this.disposeAt=t+duration*1.6+.02;}
++      else this.s.stop(t+duration*1.6+.02);
++    }catch(e){if(this.routeFrom)this.dispose();}
++    for(const tap of [...(this.routeTaps||[])])tap.stop(duration);
++    this.g=0;
++  }
++  // Immediate cut is reserved for interrupted title audio. Shared doorway
++  // taps must never stop their physical source unless the source itself is cut.
++  cut() {
++    if(!this.s||this.dead)return;this.stopping=true;this.g=0;const t=now();
++    try{this.vol.gain.cancelScheduledValues(t);this.vol.gain.setValueAtTime(0,t);}catch(e){}
++    if(this.routeFrom){this.dispose();return;}
++    for(const tap of [...(this.routeTaps||[])])tap.cut();
++    try{this.s.stop(t);}catch(e){}
++  }
+   fade(g, s = .5) { this.g = g; if (!this.pan && this.vol) this.vol.gain.setTargetAtTime(g, now(), s / 3); }
+-  speed(r, s = .1) { this.s && this.s.playbackRate.setTargetAtTime(r, now(), s); }
++  speed(r, s = .1) { !this.routeFrom && this.s && this.s.playbackRate.setTargetAtTime(r, now(), s); }
+ }
+ const play = (n, o) => new Src(n, o);
+ function silence(f = .3) { for (const s of [...srcs]) s.stop(f); }
+-function prepareSpeech(seconds=.12){if(!ctx)return;PB.focus=Math.max(PB.focus,.75);PB.focusEnd=Math.max(PB.focusEnd,now()+seconds);worldG.gain.setTargetAtTime(.44-.17*levels.clarity,now(),.034);ambientRoomGain.gain.setTargetAtTime(levels.ambience*(.44-.17*levels.clarity)*world.gain.value,now(),.034);musicSpeech.gain.setTargetAtTime(.53-.22*levels.clarity,now(),.034);}
++// Equal target and time-constant on an unchanged exponential do not alter
++// its trajectory. Do not enqueue identical Web Audio events every display
++// frame for an hour. Speech preparation writes through the same cache.
++const busTargets=new WeakMap();
++function busTarget(param,value,t,tc){
++  const row=busTargets.get(param);
++  if(row&&row.value===value&&row.tc===tc)return;
++  param.setTargetAtTime(value,t,tc);
++  if(row){row.value=value;row.tc=tc;}else busTargets.set(param,{value,tc});
++}
++function prepareSpeech(seconds=.12){if(!ctx)return;PB.focus=Math.max(PB.focus,.75);PB.focusEnd=Math.max(PB.focusEnd,now()+seconds);busTarget(worldG.gain,.44-.17*levels.clarity,now(),.034);busTarget(ambientRoomGain.gain,levels.ambience*(.44-.17*levels.clarity)*world.gain.value,now(),.034);busTarget(musicSpeech.gain,.53-.22*levels.clarity,now(),.034);}
+ 
+ // ---- time: scenes wait on the audio clock, so pausing the sound pauses the story
+ function wait(s) {
+@@ -312,14 +379,14 @@ function frame() {
+   const z = PB.zoomOn ? 1 : 0; PB.zoom += clamp(z - PB.zoom, -dt * 4, dt * 4);
+   PB.focus += clamp((t < PB.focusEnd ? 1 : 0) - PB.focus, -dt * 2.2, dt * 6);
+   const worldTone=20000*Math.pow(420/20000,PB.zoom),worldFocus=(1-.45*PB.zoom)*(1-(.55+.19*levels.clarity)*PB.focus)*(1-.09*levels.clarity);
+-  worldLP.frequency.setTargetAtTime(worldTone,t,.03);
+-  worldG.gain.setTargetAtTime(worldFocus,t,.03);
++  busTarget(worldLP.frequency,worldTone,t,.03);
++  busTarget(worldG.gain,worldFocus,t,.03);
+   // One shared wet convolver, but a separate world send filter/fader before
+   // it ensures ambience and zoom never erase close, positional cue depth.
+-  ambientRoomLP.frequency.setTargetAtTime(worldTone,t,.03);
+-  ambientRoomGain.gain.setTargetAtTime(levels.ambience*worldFocus*world.gain.value,t,.04);
++  busTarget(ambientRoomLP.frequency,worldTone,t,.03);
++  busTarget(ambientRoomGain.gain,levels.ambience*worldFocus*world.gain.value,t,.04);
+   // Independent speech gain preserves the player fader and chapter score automation.
+-  musicSpeech.gain.setTargetAtTime(1-(.47+.24*levels.clarity)*PB.focus,t,PB.focus>0.25?.045:.12);
++  busTarget(musicSpeech.gain,1-(.47+.24*levels.clarity)*PB.focus,t,PB.focus>0.25?.045:.12);
+   // AudioParams smooth between updates. Keep game/input ticks at display rate;
+   // 30Hz spatial updates avoid redundant HRTF convolution churn on A15.
+   if(t-lastSpatial>=.029){lastSpatial=t;for(const s of srcs)s.place();}
+@@ -330,7 +397,7 @@ function frame() {
+   }
+ }
+ requestAnimationFrame(frame);
+-function cancel() { run++; pinned=new Set();pruneRaw(); variationState.clear(); for (const w of [...waits]) { waits.delete(w); w.ok(); } ticks.clear(); silence(.1); PB.zoomOn = false; PB.focusEnd = 0; PB.focus = 0; PB.map=null; }
++function cancel(immediate=false) { run++; pinned=new Set();pruneRaw(); variationState.clear(); for (const w of [...waits]) { waits.delete(w); w.ok(); } ticks.clear(); if(immediate){for(const s of [...srcs])s.cut();}else silence(.1); PB.zoomOn = false; PB.focusEnd = 0; PB.focus = 0; PB.map=null; }
+ 
+ Object.assign(PB, { start, resumeAudio, prepareSpeech, busy: () => waits.size > 0, setRoom, setLevels, need, fetchAll, play, silence, wait, until, cancel, Stop, me, rel, clamp, rnd, pick, ticks, srcs, now,
+   mixSnapshot:()=>({voiceFocus:PB.focus,scoreVoiceGain:musicSpeech?.gain?.value??1,scoreSceneGain:music?.gain?.value??.5,playerMusic:levels.music,worldSpeechGain:worldG?.gain?.value??1,ambientWetGain:ambientRoomGain?.gain?.value??1,clarity:levels.clarity,renderTrimDb:-2.5}),
+diff --git a/epic-part-a.js b/epic-part-a.js
+index ece2040..86a7d7f 100644
+--- a/epic-part-a.js
++++ b/epic-part-a.js
+@@ -26,8 +26,8 @@ PB.epicParts.push(api=>{
+   // is made. Pressure itself holds while the player asks how to control it.
+   function tacticalHelp(id,onHold=()=>{}){
+     let speech=null,untilTime=-99,heldByHint=false;
+-    const finish=()=>{if(heldByHint){heldByHint=false;clearInput();onHold(false);}};
+-    const repeat=()=>{if(now()<untilTime)return;clearInput();onHold(true);heldByHint=true;
++    const finish=()=>{if(heldByHint){heldByHint=false;w().repeating=false;clearInput();onHold(false);}};
++    const repeat=()=>{if(now()<untilTime)return;clearInput();onHold(true);heldByHint=true;w().repeating=true;
+       speech=bark(id,{fix:true,x:.1,z:-1.2,g:1.2,wet:.035});untilTime=now()+speech.dur+.12;};
+     const waiting=()=>{if(!heldByHint)return false;if(now()<untilTime)return true;finish();return false;};
+     S.replayAction=repeat;
+@@ -68,17 +68,19 @@ PB.epicParts.push(api=>{
+     const exit=play(exitSound,{x:goal.x,z:goal.z,loop:true,mode:'poi',g:exitGain,ref:wired?2.6:3.8,wet:wired?.12:.23});
+     // One-shot landmarks have a clear irregular cadence and never imitate
+     // a gameplay warning. Their actual positions remain stable throughout.
+-    let exploring=false, nearPrompt=-99, nearWas=null, exitRattleAt=now()+.6, nearVoice=null;
++    let exploring=false, nearPrompt=-99, nearWas=null, exitRattleAt=now()+.6, nearVoice=null,markersPaused=false;
+     const due=features.map((_,i)=>now()+.35+i*.72),stages=features.map(()=>0),signalSources=new Set(),markerSources=new Set();
+     const stopMarkers=()=>{for(const a of signalSources)a.stop(.06);for(const a of markerSources)if(!a.dead)a.stop(.14);signalSources.clear();markerSources.clear();};
+     const stopHint=()=>{nearVoice?.stop(.07);nearVoice=null;};
+-    const hint=id=>{stopHint();nearVoice=bark(id);};
++    const hint=id=>{stopHint();stopMarkers();nearVoice=bark(id);features.forEach((f,i)=>{if(f.inspection){stages[i]=0;due[i]=now()+nearVoice.dur+.18;}else due[i]=Math.max(due[i],now()+nearVoice.dur+.10+i*.2);});};
+     const move=navigateMap(map,{free:()=>exploring,speed:wired?2.5:3.25,stepGain:wired?.22:.29,onZone:z=>{world.area=z?.name;if(z?.room)PB.setRoom(...z.room);}});
+     const pulse=tick((dt,t)=>{
+       if(!exploring)return;
+       for(const a of markerSources)if(a.dead)markerSources.delete(a);
+-      if(which==='r'&&t>=exitRattleAt){exitRattleAt=t+2.8;markerSources.add(fx('rattle',{x:goal.x,z:goal.z,g:.93,ref:4.5,wet:.19,mode:'poi'}));}
+-      features.forEach((f,i)=>{if(t<due[i])return;
++      if(PB.focus>.22&&!markersPaused){markersPaused=true;stopMarkers();features.forEach((f,i)=>{if(f.inspection)stages[i]=0;due[i]=Math.max(due[i],t+.20+i*.17);});}
++      else if(PB.focus<=.22&&markersPaused){markersPaused=false;features.forEach((f,i)=>{if(f.inspection)due[i]=t+.24+i*.21;});}
++      if(which==='r'&&t>=exitRattleAt&&PB.focus<.22){exitRattleAt=t+2.8;markerSources.add(fx('rattle',{x:goal.x,z:goal.z,g:.93,ref:4.5,wet:.19,mode:'poi'}));}
++      features.forEach((f,i)=>{if(t<due[i]||PB.focus>.22)return;
+         const g=(f.g||.94)*(world.foundGallery.includes(f.id)?.42:1);
+         // Keep the optional place audible after examining it. The inspection
+         // call is three acoustically identical short clanks, not three
+@@ -157,8 +159,9 @@ PB.epicParts.push(api=>{
+       for(const x of banks){
+         if(x.settled)continue;
+         x.p=clamp(x.p+(x===current?-drainRate*soft():leak)*dt,0,1.10);
+-        x.sound.g=.42+x.p*.88;x.sound.speed(.58+x.p*.57,.06);
+-        pumps[x.side].g=.13+x.p*.15;
++        const focused=current===x,mix=current?(focused?1.12:.64):1;
++        x.sound.g=(.42+x.p*.88)*mix;x.sound.speed(.58+x.p*.57,.06);
++        pumps[x.side].g=(.13+x.p*.15)*(current&&!focused?.72:1);
+       }
+       const wrong=pressed.length>0&&!current;
+       if(wrong&&now()-lastWarn>2.6){lastWarn=now();q.errors++;fx('ep_valve_clunk',fixed(sides[pressed[0]]||0,-.8,.64,.17));me_('no',.17);}
+@@ -241,8 +244,13 @@ PB.epicParts.push(api=>{
+   async function railCross(number,pattern,distance=.99,footway=false){
+     w().phase='rail';w().crossing=number;w().lane=1;w().progress=0;w().distance=distance;w().footwayActive=footway;
+     const cadence=footway?[22,18,22]:number===1?[18,19,20]:number===4?[13,15,17]:number===6?[17,18,19]:number===8?[13,14,16]:[14,16,18];
+-    let clocks=pattern.slice(), times=cadence, trains=[], rollers=[], lastHit=-9, lastStep=0, lastIsland=-9,lastClear=-99,wasSafe=false;
+-    w().clocks=clocks.slice();w().safe=clocks.map((c,i)=>(!footway||i===1)&&(c<1.6||c>9.5));
++    let clocks=pattern.slice(), times=cadence, trains=[], rollers=[], lastHit=-9, lastStep=0, lastIsland=-9,lastClear=-99,wasSafe=false,lastLane=-1,clearCue=null;
++    const WARNING=1.6,CLEAR=9.65,COLLIDE_START=4,COLLIDE_END=9;
++    const safe=(c,i)=>(!footway||i===1)&&(c<WARNING||c>CLEAR);
++    const selectedWarnAt=[-99,-99,-99];
++    const horn=(i,t,selected)=>{if(selected)selectedWarnAt[i]=t;return fx('ep_cross_signal',{x:sides[i]*1.6,z:-9,g:selected?1.0:.73,mode:'poi',ref:6.5,wet:.15,invariant:true});};
++    const clear=(lane,t)=>{lastClear=t;clearCue?.stop(.035);const source=clearCue=fx('ep_valve_clunk',{...fixed(sides[lane]*.35,-.7,.53,.035),invariant:true});wait(.26).then(()=>{source.stop(.05);if(clearCue===source)clearCue=null;},()=>{});};
++    w().clocks=clocks.slice();w().safe=clocks.map(safe);
+     mode(footway?'epA-footway':'epA-rail');S.aid=footway?'na_r_foot_aid':'na_r01';
+     const help=tacticalHelp(S.aid);
+     const off=tick((dt,t)=>{
+@@ -251,20 +259,24 @@ PB.epicParts.push(api=>{
+       for(let i=0;i<3;i++){
+         if(footway&&i!==1)continue;
+         const before=clocks[i];clocks[i]=(clocks[i]+dt)%times[i];
+-        if((before<2 && clocks[i]>=2)||(before>clocks[i]&&clocks[i]>=2)){
++        if(before<WARNING&&clocks[i]>=WARNING){
+           trains[i]?.stop(.2);rollers[i]?.stop(.12);
+           rollers[i]=play('ns4_train_roll',{x:sides[i]*1.6,z:-16,g:.42,mode:'poi',loop:true,ref:5,wet:.10});
+           trains[i]=play('ep_train_pass',{x:sides[i]*1.6,z:-16,g:1.12,mode:'poi',ref:4.5,wet:.2,rate:1});
+-          fx('ep_cross_signal',{x:sides[i]*1.6,z:-17,g:1.1,mode:'poi',ref:8,wet:.15});
++          horn(i,t,i===q.lane);
+         }
+-        if(trains[i]){trains[i].x=sides[i]*1.6;trains[i].z=-16+(clocks[i]-2)*4.7;if(clocks[i]>10||clocks[i]<2){trains[i].stop(.35);trains[i]=null;}}
+-        if(rollers[i]){const c=clocks[i];rollers[i].x=sides[i]*1.6;rollers[i].z=-16+(c-2)*4.7;rollers[i].g=c<4?.40+.16*(c-2):c<=9.5?.78:.45;if(c>9.65||c<2){rollers[i].stop(.25);rollers[i]=null;}}
++        if(trains[i]){trains[i].x=sides[i]*1.6;trains[i].z=-16+(clocks[i]-WARNING)*4.7;if(clocks[i]>10||clocks[i]<WARNING){trains[i].stop(.35);trains[i]=null;}}
++        if(rollers[i]){const c=clocks[i];rollers[i].x=sides[i]*1.6;rollers[i].z=-16+(c-WARNING)*4.7;rollers[i].g=c<COLLIDE_START?.40+.16*(c-WARNING):c<=9.5?.78:.45;if(c>CLEAR||c<WARNING){rollers[i].stop(.25);rollers[i]=null;}}
+       }
+-      q.clocks=clocks.slice();q.safe=clocks.map((c,i)=>(!footway||i===1)&&(c<1.6||c>9.5));
+-      const safeNow=q.safe[q.lane];if(safeNow&&!wasSafe&&t-lastClear>.4){lastClear=t;fx('ep_valve_clunk',fixed(sides[q.lane]*.35,-.7,.46,.035));}wasSafe=safeNow;
+-      // A horn at the approach gives ~2 seconds warning. The live track collision band is
+-      // 4–9s. Waiting leaves crossing progress intact; a near miss returns to island.
+-      const active=clocks[q.lane]>=4&&clocks[q.lane]<=9;
++      q.clocks=clocks.slice();q.safe=clocks.map(safe);
++      const safeNow=q.safe[q.lane],changed=q.lane!==lastLane;
++      if(safeNow&&(changed||!wasSafe)&&(changed||t-lastClear>.4))clear(q.lane,t);
++      if(!safeNow&&(changed||wasSafe)){clearCue?.stop(.04);clearCue=null;if(t-selectedWarnAt[q.lane]>.32)horn(q.lane,t,true);}
++      lastLane=q.lane;wasSafe=safeNow;
++      // The warning horn exactly closes movement, 2.4 s before the collision
++      // band. A new unsafe selection is announced; clear corresponds to the
++      // train tail leaving the crossing. There is no silent unsafe interval.
++      const active=clocks[q.lane]>=COLLIDE_START&&clocks[q.lane]<=COLLIDE_END;
+       if(!helping&&held.F && active && t-lastHit>2.2){lastHit=t;q.errors++;q.progress=0;me_('bump',.65);fx('ep_platform_creak',{...fixed(0,-.6,.60,.13),rate:1.13});}
+       else if(!helping&&held.F&&q.safe[q.lane]&&t-lastHit>1.4){q.progress+=dt*(number===1?.155:.136)*soft();
+         if(t-lastStep>.47){lastStep=t;fx('boot'+(q.done%5),fixed(q.lane-1,-.15,.39,.08));}}
+@@ -272,8 +284,8 @@ PB.epicParts.push(api=>{
+     });
+     // If a lane has a train already on the track, start its spatial representation
+     // immediately rather than leaving the first crossing hazard silent.
+-    for(let i=0;i<3;i++)if((!footway||i===1)&&clocks[i]>=2&&clocks[i]<=10){if(clocks[i]<=9.65)rollers[i]=play('ns4_train_roll',{x:sides[i]*1.6,z:-16+(clocks[i]-2)*4.7,g:.78,mode:'poi',loop:true,ref:5,wet:.10});trains[i]=play('ep_train_pass',{x:sides[i]*1.6,z:-16+(clocks[i]-2)*4.7,g:1.12,mode:'poi',ref:4.5,wet:.2});}
+-    try{await until(()=>w().progress>=distance);}finally{off();help.close();trains.forEach(s=>s?.stop(.35));rollers.forEach(s=>s?.stop(.25));}
++    for(let i=0;i<3;i++)if((!footway||i===1)&&clocks[i]>=WARNING&&clocks[i]<=10){if(clocks[i]<=CLEAR)rollers[i]=play('ns4_train_roll',{x:sides[i]*1.6,z:-16+(clocks[i]-WARNING)*4.7,g:.78,mode:'poi',loop:true,ref:5,wet:.10});trains[i]=play('ep_train_pass',{x:sides[i]*1.6,z:-16+(clocks[i]-WARNING)*4.7,g:1.12,mode:'poi',ref:4.5,wet:.2,offset:Math.min(6.8,clocks[i]-WARNING)});}
++    try{await until(()=>w().progress>=distance);}finally{off();help.close();clearCue?.stop(.08);trains.forEach(s=>s?.stop(.35));rollers.forEach(s=>s?.stop(.25));}
+     w().done++;mode('none');w().phase='island';me_('good',.4);await wait(.35);
+   }
+   async function rail(){
+@@ -351,13 +363,15 @@ PB.epicParts.push(api=>{
+     const noise=play('ep_comms_static',{mode:'bed',loop:true,g:.25});
+     const intel=play('ns6_radio_carrier',{...fixed(sides[channel],-1.7,.66,.08),loop:true,priority:'critical'});
+     mode('epA-tune');S.aid='na_l02';
++    const help=tacticalHelp(S.aid,holding=>{if(holding){PB.zoomOn=false;noise.g=.07;intel.g=.12;}});
+     const off=tick(dt=>{
++      if(help.waiting())return;
+       const p=take('LR');if(p){q.channel=clamp(q.channel+(p.k==='L'?-1:1),0,2);me_('dial',.34);}
+       const fit=q.channel===channel;
+       q.lock=clamp(q.lock+(fit&&held.Z?(known?.34:.23)*soft():-.17)*dt,0,1);
+       PB.zoomOn=!!held.Z;noise.g=fit?.036:.26;intel.g=fit?.82:.14;
+     });
+-    try{await until(()=>q.lock>=1);}finally{off();noise.stop(.17);intel.stop(.2);PB.zoomOn=false;}
++    try{await until(()=>q.lock>=1);}finally{off();help.close();noise.stop(.17);intel.stop(.2);PB.zoomOn=false;}
+     mode('none');fx('ep_valve_clunk',fixed(sides[channel]*.58,-.8,.36,.035));me_('ok',.25);q.done++;await wait(.35);
+     if(brief)await voice(brief,{fix:true,x:sides[channel]*.58,z:-1.3,g:1.23,wet:.045},.06);
+     if(call){await hearCall(call,round);q.calls ||= {};q.calls[round]=call.slice();}
+@@ -391,14 +405,19 @@ PB.epicParts.push(api=>{
+       fx('boot4',{x:-3,z:-9,g:.21,wet:.7});await wait(.24);
+       await voice('da_l_release',{fix:true,x:.6,z:-1.4,g:1.05,wet:.1},.01);
+     }
+-    w().phase='arch';w().gate=number;w().progress=0;let cycle=first?7.02:5.1,lastStep=-9,lastGuard=-9,lastPatrol=-9,patrolStep=0;
++    w().phase='arch';w().gate=number;w().progress=0;let cycle=first?7.02:5.1,lastStep=-9,lastGuard=-9,lastPatrol=-9,patrolStep=0,previousSafe=false,previousReturn=false;
+     mode('epA-arch');S.aid='na_l_arch_aid';const help=tacticalHelp(S.aid);
+     const boots={x:-4,z:-2,g:.33};
+     const off=tick((dt,t)=>{
+       const helping=help.waiting();cycle=(cycle+dt)%16;
+       // The patrol makes a wide arc round the guard post. When walking fades, safe.
+       boots.x=-4+8*Math.sin(cycle/16*Math.PI*2);boots.z=-1-8*Math.exp(-Math.pow((cycle-10)/3.1,2));
+-      boots.g=cycle>7&&cycle<13?.23:.9;if(t-lastPatrol>.52){lastPatrol=t;fx('boot'+(patrolStep++%5),{...boots,wet:.45,mode:'poi',ref:3});}w().safe=cycle>7&&cycle<13;w().cycle=cycle;
++      const safe=cycle>7&&cycle<13,returning=cycle>=12.28&&cycle<13;
++      // Returning steps become distinct 0.72 seconds BEFORE the player must
++      // stop, rather than after the hidden timer has already turned unsafe.
++      boots.g=safe&&!returning?.23:.90;
++      if(t-lastPatrol>.52||((safe&&!previousSafe||returning&&!previousReturn)&&t-lastPatrol>.16)){lastPatrol=t;fx('boot'+(patrolStep++%5),{...boots,wet:.45,mode:'poi',ref:3});}
++      previousSafe=safe;previousReturn=returning;w().safe=safe;w().patrolReturning=returning;w().cycle=cycle;
+       if(!helping&&held.F&&w().safe){w().progress+=dt*.155*soft();if(t-lastStep>.55){lastStep=t;fx('step'+(w().done%5),fixed(0,-.1,.36,.18));}}
+       else if(!helping&&held.F&&t-lastGuard>2.8){lastGuard=t;w().errors++;w().progress=Math.max(0,w().progress-.35);fx('ep_shutter',{x:1,z:-4,g:.55,wet:.4});me_('no',.23);}
+     });
+diff --git a/epic-part-b.js b/epic-part-b.js
+index c0c7492..4afd536 100644
+--- a/epic-part-b.js
++++ b/epic-part-b.js
+@@ -98,7 +98,7 @@ PB.epicParts.push(api => {
+     const side={d,visit,close:()=>{stop();src.stop(.16);if(d.proxy)d.proxy.stop(.16);w.optionalNav=null;}};SIDES.set(w,side);
+     return side;
+   }
+-  async function walkTo(w,map,goal,sound,hint,{speed=3.0,gain=.8,stopDist=1.3,opts={},enterSound='good',stepGain=.48,onJourney=()=>{},confirmExit=false,confirmUse=false}={}){
++  async function walkTo(w,map,goal,sound,hint,{speed=3.0,gain=.8,stopDist=1.3,opts={},enterSound='good',stepGain=.48,onJourney=()=>{},confirmExit=false,confirmUse=false,approachSpeed=false}={}){
+     const confirm=confirmExit||confirmUse,prompt=confirmExit?'nb_exit':'nb_use';let contact=false;
+     const arm=()=>{w.task='navigate';w.target=goal.name;w.goal={x:goal.x,z:goal.z};
+       if(confirm&&setConfirmGoal){setConfirmGoal(goal,stopDist,prompt);
+@@ -109,6 +109,14 @@ PB.epicParts.push(api => {
+       }else S.goal={x:goal.x,z:goal.z};
+       S.aid=hint;mode('walk');};
+     const source=cue(sound,goal.x,goal.z,{g:gain,...opts});
++    // The intake instruction describes a knock that quickens as you approach.
++    // The physical cue (not a disembodied compass beep) changes its cadence
++    // as the player closes on it. The doorway proxy retains a steady cadence.
++    let rateAt=0;const rateStop=approachSpeed?tick((dt,t)=>{
++      if(S.mode!=='walk'||t<rateAt)return;rateAt=t+.12;
++      const d=rel(goal.x,goal.z).d,rate=.76+.62*clamp(1-d/18,0,1);
++      source.speed?.(rate,.14);w.routeRate=rate;
++    }):()=>{};
+     const route=routeCue(map,goal,source,{name:sound,loop:true,wet:.32});
+     const stop=navigateMap(map,{speed,stepGain,onZone:z=>{if(z){PB.setRoom(...z.room);w.zone=z.name;onJourney(z);}}});
+     const side=SIDES.get(w);
+@@ -127,7 +135,14 @@ PB.epicParts.push(api => {
+           // the shared confirm helper sees it.
+           if(nearSide&&take('I'))return 'discovery';
+           if(confirm&&confirmArrival){
+-            if(confirmUse&&w.usePromptCount>0&&map.sight(PB.me,goal)&&rel(goal.x,goal.z).d<stopDist&&!contact){contact=true;fx('clunk',{fix:true,x:.13,z:-.7,g:.23,wet:.08});}
++            const visible=map.sight(PB.me,goal),distance=rel(goal.x,goal.z).d;
++            if(contact&&(!visible||distance>stopDist+.45))contact=false;
++            if(confirmUse&&w.usePromptCount>0&&visible&&distance<stopDist&&!contact){
++              contact=true;
++              // The contact belongs to the actual station, even when the
++              // player walks up backwards or approaches from a side aisle.
++              fx('clunk',{x:goal.x,z:goal.z,mode:'poi',ref:2.1,g:.26,wet:.08});
++            }
+             if(confirmArrival(goal,stopDist,map,prompt))return 'arrived';
+             if(take('I'))me_('no',.14);
+             return false;
+@@ -141,7 +156,7 @@ PB.epicParts.push(api => {
+           arm();S.replayAction=repeat;
+         }
+       }
+-    }finally{stop();route();source.stop(.25);S.replayAction=previousReplay;mode('none');PB.zoomOn=false;S.goal=null;}
++    }finally{rateStop();stop();route();source.stop(.25);S.replayAction=previousReplay;mode('none');PB.zoomOn=false;S.goal=null;}
+     landmark.found=true;w.reached.push(goal.name);w.stage++;if(confirmUse)w.usePromptCount=(w.usePromptCount||0)+1;if(enterSound)me_(enterSound,.32);await wait(.14);
+   }
+   const at=(x,z,name)=>({x:x*SCALE,z:z*SCALE,name});
+@@ -269,38 +284,58 @@ PB.epicParts.push(api => {
+   // A continuously evolving hydraulic head, audible as whistle above the safe band
+   // and low mechanical knocks below. Overpressure opens the bypass, not a death/reload.
+   async function pressure(w){
+-    let value=w.bypass?.37:.27,stable=0,cooldown=0;
++    let value=w.bypass?.37:.27,stable=0,cooldown=0,nextKnock=0;
+     w.task='pressure';S.aid='nb_w03';mode('epb-pressure');
+-    const low=cue('ep_waterpump',-.58,-.82,{fix:true,g:.68,rate:.78,wet:.09,priority:'critical'}),high=cue('ns4_pressure_high',.58,-.82,{fix:true,g:0,wet:.08,priority:'critical'});
+-    const help=puzzleHelp(w);const stop=tick(dt=>{if(help.frozen())return;
++    const high=cue('ns4_pressure_high',.58,-.82,{fix:true,g:0,wet:.08,priority:'critical',invariant:true});
++    const help=puzzleHelp(w);const stop=tick((dt,t)=>{if(help.frozen()){high.g=0;return;}
+       value=clamp(value + dt*((held.L?.12:0)-(held.R?.14:0)-(w.bypass?.005:.009)),0,1);
+       const inBand=value>=.46 && value<=.64;
+       stable=inBand?stable+dt:Math.max(0,stable-dt*.55);
+-      low.g=clamp((.46-value)*4,0,.8);high.g=clamp((value-.64)*4,0,.72);
++      // A literal low mechanical knock and separate high hiss, both quiet
++      // in the taught safe band. Neither competes with the correction voice.
++      if(value<.46&&t>=nextKnock){
++        fx('clunk',{fix:true,mode:'poi',x:-.58,z:-.82,g:clamp(.30+(.46-value)*1.9,.30,.72),wet:.055,rate:.70,priority:'critical',invariant:true});
++        nextKnock=t+.67+value*.48;
++      }
++      high.g=clamp((value-.64)*4,0,.72);
+       w.pressure=value;w.stable=stable;w.expected=value<.51?'L':value>.59?'R':'';
+       cooldown=Math.max(0,cooldown-dt);
+-      if(value>.92&&cooldown===0){value=.7;stable=0;w.errors++;me_('ep_valve_clunk',.95);help.prompt(line('w',7));cooldown=3.5;}
+-      if(value<.06&&cooldown===0){value=.23;stable=0;w.errors++;me_('clunk',.8);help.prompt(line('w',8));cooldown=3.5;}
++      if(value>.92&&cooldown===0){value=.7;stable=0;w.errors++;me_('ep_valve_clunk',.95);high.g=0;help.prompt(line('w',7));cooldown=3.5;}
++      if(value<.06&&cooldown===0){value=.23;stable=0;w.errors++;me_('clunk',.8);high.g=0;help.prompt(line('w',8));cooldown=3.5;}
+     });
+-    try{await until(()=>stable>=(w.bypass?3.9:5.2)/soft());}finally{stop();help.close();low.stop();high.stop();mode('none');}
++    try{await until(()=>stable>=(w.bypass?3.9:5.2)/soft());}finally{stop();help.close();high.stop();mode('none');}
+     fx('ep_valve_clunk',{fix:true,x:.27,z:-.54,g:.77,wet:.05});
+   }
+   async function balance(w,preserve) {
+-    let street=.72,lower=.16,charged=0,warning=2.5;
+-    const streetCue=cue('ep_flood_amb',-2,-1.2,{fix:true,g:.68,ref:3,wet:.6,priority:'critical'});
+-    const lowerCue=cue('ep_flood_amb',2,-1.2,{fix:true,g:.2,ref:3,wet:.6,rate:.86,priority:'critical'});
+-    w.task='balance';S.aid='nb_w06';mode('epb-balance');
+-    const help=puzzleHelp(w);const stop=tick(dt=>{if(help.frozen())return;
++    let street=.72,lower=.28,charged=0,warning=2.5,engaged=false,midLatch=false;
++    // Same continuous sample on two acoustically distinct pipes, rather
++    // than an intermittent flood ambience which can masquerade as starvation.
++    const streetCue=cue('ns5_water_steady',-2,-1.2,{fix:true,g:.68,ref:3,wet:.15,rate:1.08,priority:'critical',invariant:true});
++    const lowerCue=cue('ns5_water_steady',2,-1.2,{fix:true,g:.2,ref:3,wet:.18,rate:.86,priority:'critical',invariant:true});
++    w.task='balance';S.aid=preserve?'nb_w06':line('w',15);mode('epb-balance');
++    const help=puzzleHelp(w);const stop=tick(dt=>{if(help.frozen()){streetCue.g=0;lowerCue.g=0;return;}
+       const change=(held.L?1:0)-(held.R?1:0);
+-      street=clamp(street+dt*.10*change,.04,.92);lower=1-street;
+-      const good=preserve?street>=.35&&street<=.57:lower>=.79;
++      street=clamp(street+dt*.10*change,0,1);
++      // Sending ALL water below must actually seat the upper valve. Snap
++      // the last tiny reserve shut only when turning toward the lower pipe;
++      // the player can still reopen the street valve by choosing left.
++      if(!preserve&&change<0&&street<.045)street=0;
++      lower=1-street;
++      const good=preserve?street>=.35&&street<=.57:street===0;
+       charged=good?Math.min(1,charged+dt/(preserve?(w.bypass?8.2:10):6)):Math.max(0,charged-dt*.017);
+       streetCue.g=street*.85; lowerCue.g=lower*.85;
++      if(good&&!engaged){
++        fx('ep_valve_clunk',{fix:true,mode:'poi',x:preserve?0:-1.8,z:-1.3,g:.42,wet:.12,rate:1.16});
++        engaged=true;
++      }else if(!good)engaged=false;
++      // The distant sluice physically begins to yield halfway through the
++      // charging period. A single quiet progress movement, not an extra line.
++      if(charged>=.5&&!midLatch){midLatch=true;fx('ep_shutter',{fix:true,x:0,z:-3,y:-1,g:.30,ref:3,wet:.32,rate:.76});}
+       w.street=street;w.lower=lower;w.charge=charged;
+-      w.expected=preserve?(street>.51?'R':street<.41?'L':''):(lower<.83?'R':'');
++      w.expected=preserve?(street>.51?'R':street<.41?'L':''):(street>0?'R':'');
+       warning=Math.max(0,warning-dt);
+       if(warning===0&&!good){
+-        help.prompt(line('w',!preserve||street>.57?17:18));warning=6.5;
++        streetCue.g=0;lowerCue.g=0;help.prompt(line('w',!preserve?15:street>.57?17:18));warning=6.5;
+       }
+     });
+     try{await until(()=>charged>=1);}finally{stop();help.close();streetCue.stop();lowerCue.stop();mode('none');}
+@@ -309,21 +344,26 @@ PB.epicParts.push(api => {
+   async function counterweight(w){
+     // sustained tension shifts a heavy gate; chain rattle indicates the slipping
+     // region. Letting go resets tension without discarding achieved ratchet teeth.
+-    let tension=0,notches=0,ready=true,wasHeld=false,errors=0;
+-    const chain=cue('ns4_chain_tension',.4,-1,{fix:true,g:0,ref:3,wet:.68,priority:'critical'});
++    let tension=0,notches=0,ready=true,slipWarned=false;
++    const chain=cue('ns4_chain_tension',.4,-1,{fix:true,g:0,ref:3,wet:.34,priority:'critical',invariant:true});
+     w.task='counterweight';w.notches=0;S.aid=line('w',23);mode('epb-latch');
+-    const help=puzzleHelp(w);const stop=tick(dt=>{if(help.frozen())return;
++    const help=puzzleHelp(w);const stop=tick(dt=>{if(help.frozen()){chain.g=0;return;}
+       if(held.A){
+         tension=clamp(tension+dt*.40,0,1);
+-        if(ready&&tension>=.62){ready=false;notches++;me_('ep_valve_clunk',.74);}
+-        if(tension>=.96&&wasHeld){if(errors===w.errors){w.errors++;help.prompt(line('w',24));} errors=w.errors-1;}
++        // Silence begins at the *actual catch*, not before it. The former
++        // quiet-at-.56 cue told a careful listener to let go too early.
++        if(ready&&tension>=.62){ready=false;notches++;fx('ep_valve_clunk',{fix:true,mode:'poi',x:.4,z:-1,g:.74,wet:.09});}
++        chain.g=ready?.64:tension>=.84?.82:0;
++        if(tension>=.96&&!slipWarned){slipWarned=true;w.errors++;chain.g=0;help.prompt(line('w',24));}
+       }else{
+-        tension=Math.max(0,tension-dt*.7);
+-        if(tension<.15){ready=true;errors=w.errors;}
++        tension=Math.max(0,tension-dt*.7);chain.g=0;
++        if(tension<.15&&!ready){
++          ready=true;slipWarned=false;
++          // Different small return detent means another pull is possible.
++          fx('clunk',{fix:true,mode:'poi',x:.4,z:-1,g:.24,wet:.065,rate:1.24});
++        }
+       }
+-      wasHeld=held.A;
+-      chain.g=tension<.56?.6:tension<.82?.04:.85;
+-      w.tension=tension;w.notches=notches;w.expected=ready&&tension<.63?'A':'';
++      w.tension=tension;w.notches=notches;w.chainReady=ready;w.expected=ready&&tension<.63?'A':'';
+     });
+     try{await until(()=>notches>=3);}finally{stop();help.close();chain.stop();mode('none');}
+     me_('ep_hatch',.85);
+@@ -373,7 +413,7 @@ PB.epicParts.push(api => {
+       factory.fade(.47,.7);await wait(.67);
+       await beat(store.get('epic.registerRubbing',false)?'nb_w01':'nb_w02',.47);
+       await beat(line('w',4),.03);
+-      await walkTo(w,map,at(-26,-14,'Intake pump'),'ep_waterpump',line('w',4),{gain:1.05,speed:2.8,stepGain:.58,enterSound:null,confirmUse:true,stopDist:1.85});
++      await walkTo(w,map,at(-26,-14,'Intake pump'),'ep_valve_clunk',line('w',4),{gain:.92,speed:2.8,approachSpeed:true,stepGain:.58,enterSound:null,confirmUse:true,stopDist:1.85});
+       if(servicePump){servicePump.stop(.24);servicePump=null;}
+       fx('ep_platform_creak',{fix:true,x:-.7,z:-.55,y:-1.2,g:.42,wet:.16});await wait(.32);
+       await beat('nb_w03',.05);pump.fade(.10,.23);factory.fade(.05,.28);flood.fade(.08,.25);
+@@ -390,7 +430,10 @@ PB.epicParts.push(api => {
+       await beat('nb_w05',.44);w.task='water-choice';S.aid='nb_w05';
+       const preserve=(await choose('Keep both branches supplied','Send all water below'))==='L';
+       store.set('epic.waterAllocation',preserve?'shared':'lower');w.evidence.push(preserve?'street supply preserved':'street supply diverted');
+-      if(!preserve)await beat(line('w',15),.13);await beat('nb_w06',.05);
++      await beat('nb_w06',preserve?.05:.09);
++      // Establish left/right first, then the chosen exception. Never end
++      // the instructions by telling a diverted-water player to balance.
++      if(!preserve)await beat(line('w',15),.05);
+       flood.fade(.06,.22);pump.fade(.09,.22);factory.fade(.05,.22);streetLife.fade(.035,.22);streetFlow.fade(.018,.22);lowerFlow.fade(.018,.22);
+       await balance(w,preserve);
+       // The chosen policy is audible. Leave the upper route running, or let
+@@ -445,23 +488,30 @@ PB.epicParts.push(api => {
+     for(let i=0;i<headings.length;i++){
+       const h=headings[i],m=PB.me,target={x:m.x+Math.sin(h)*5,z:m.z-Math.cos(h)*5};
+       // This is a close fixed test array within the lesson booth, above screens.
+-      let voice,againAt=0;
+-      const emit=t=>{voice=play('v_nb_c04',{x:target.x,z:target.z,mode:'poi',g:1.22,ref:4,wet:.42,skipMap:true});againAt=t+(voice.dur||2)+.55;};
++      let voice,againAt=0,hintUntil=-1;
++      const markLimit=.33*soft()*(w.lessonClue?1.20:1);
++      const shade=a=>.68*clamp((Math.abs(a)-markLimit)/1.35,0,1);
++      const emit=t=>{voice=play('v_nb_c04',{x:target.x,z:target.z,mode:'poi',g:1.22,ref:4,wet:.42,occ:shade(rel(target.x,target.z).a),skipMap:true,invariant:true});againAt=t+(voice.dur||2)+.55;};
++      const explain=id=>{
++        voice?.stop(.08);clearInput();PB.zoomOn=false;
++        const info=bark(id,{priority:'critical'});hintUntil=PB.now()+(info?.dur||0)+.20;againAt=hintUntil+.2;w.repeating=true;
++      };
+       emit(PB.now?PB.now():0);
+       w.task='bearing';w.round=i+1; w.target=target;S.aid=line('c',17);
+       w.angle=rel(target.x,target.z).a;w.expected=Math.abs(w.angle)<.20?'A':w.angle<0?'L':'R';mode('epb-bearing');
+-      S.replayAction=()=>{if(voice&&!voice.dead)voice.stop(.08);const info=bark(line('c',17));againAt=(PB.now?PB.now():0)+(info?.dur||4)+.25;};
++      S.replayAction=()=>explain(line('c',17));
+       const stop=tick((dt,t)=>{
++        if(hintUntil>=0){if(t<hintUntil)return;hintUntil=-1;w.repeating=false;clearInput();}
+         if(t>=againAt)emit(t);
+         PB.me.h+=((held.R?1:0)-(held.L?1:0))*dt*(held.Z?.8:1.32);
+         PB.zoomOn=!!held.Z;
+-        const a=rel(target.x,target.z).a;w.angle=a;voice.occ=Math.abs(a)>.6?.46:0;
++        const a=rel(target.x,target.z).a;w.angle=a;if(voice&&!voice.dead)voice.occ=shade(a);
+         w.expected=Math.abs(a)<.20?'A':a<0?'L':'R';
+       });
+       try{
+-        for(;;){const p=await until(()=>take('A'));if(Math.abs(rel(target.x,target.z).a)<.33*soft()*(w.lessonClue?1.20:1))break;
+-          w.errors++;wrong++;me_('no',.3);bark(line('c',18));clearInput();}
+-      }finally{S.replayAction=null;stop();voice.stop(.15);PB.zoomOn=false;mode('none');}
++        for(;;){const p=await until(()=>{const press=take('A');return hintUntil<0&&press;});if(Math.abs(rel(target.x,target.z).a)<markLimit)break;
++          w.errors++;wrong++;me_('no',.3);explain(line('c',18));}
++      }finally{S.replayAction=null;stop();voice?.stop(.15);w.repeating=false;PB.zoomOn=false;mode('none');}
+       me_('good',.19);fx('chime1',{x:target.x,z:target.z,g:.27,ref:4,mode:'poi',wet:.22,skipMap:true});await wait(.68);
+     }
+   }
+@@ -549,7 +599,7 @@ PB.epicParts.push(api => {
+         await beat(line('c',22),.78,{fix:true,x:.3,z:-.8,wet:.09});
+         await beat('nb_c06',.95);
+       }else await beat(line('c',21),.57);
+-      bell.fade(.15,.5);await beat(line('c',25),.04);
++      bell.fade(0,.18);await beat(line('c',25),.04);
+       await walkTo(w,map,at(31,-36,'Carved screen opening'),'ep_bell_air',line('c',25),{gain:1.1,speed:2.8,stepGain:.37,enterSound:null,confirmExit:true,stopDist:1.8});
+       await beat('nb_c07',.53);await beat(line('c',27),.8);
+       fx('ep_hatch',{fix:true,x:.1,z:-1.1,g:.47,wet:.12});w.task='complete';
+@@ -557,7 +607,7 @@ PB.epicParts.push(api => {
+   }
+   return {chapters:[
+     {id:'epb-register',after:4,name:'Register of the Lost',need:()=>need('r','ns3_shutter_slide','lw_vault','ep_clockwork','ep_archive_paper','ep_bell_air','bell0','ep_alarm_distant','ep_shutter','ep_hatch','cloth'),go:archive},
+-    {id:'epb-works',after:5,name:'The Drowned Works',need:()=>need('w','ep_shutter','ns_pump_cavitation','ns4_pressure_high','ns4_chain_tension','ep_waterpump','ep_valve_clunk','ep_flood_amb','ep_water_rise','ep_hatch','whistle','ep_factory','ep_platform_creak','ep_bell_air','lw_market'),go:works},
+-    {id:'epb-chapel',after:6,name:'The Listening Chapel',need:()=>need('c','ep_shutter','lw_church','lw_drip','ep_bell_air','ep_clockwork','ep_hatch','ep_flood_amb','ep_platform_creak','chime0','chime1','chime2'),go:chapel}
++    {id:'epb-works',after:5,name:'The Drowned Works',need:()=>need('w','ep_shutter','ns_pump_cavitation','ns4_pressure_high','ns4_chain_tension','ns5_water_steady','ep_waterpump','ep_valve_clunk','ep_flood_amb','ep_water_rise','ep_hatch','whistle','ep_factory','ep_platform_creak','ep_bell_air','lw_market'),go:works},
++    {id:'epb-chapel',after:6,name:'The Listening Chapel',need:()=>need('c','ep_shutter','ns3_screen_latch','lw_church','lw_drip','ep_bell_air','ep_clockwork','ep_hatch','ep_flood_amb','ep_platform_creak','chime0','chime1','chime2'),go:chapel}
+   ]};
+ });
+diff --git a/epic-part-c.js b/epic-part-c.js
+index 4cf2081..6c6f33e 100644
+--- a/epic-part-c.js
++++ b/epic-part-c.js
+@@ -25,10 +25,10 @@ PB.epicParts.push(({PB,S,store,mode,held,take,registerMode,clearInput,say,bark,p
+  // the audio clock (which must keep playing the requested instruction).
+  // The chapter-specific adjustment shifts absolute timestamps too: no
+  // invisible gust, train or patrol time is lost for asking for help.
+- function tactical(w,shift=()=>{}){
++ function tactical(w,shift=()=>{},resume=()=>{}){
+    let untilTime=-1;const previous=S.replayAction;
+    S.replayAction=()=>{if(untilTime>=0||!S.aid)return;clearInput();const v=bark(S.aid,{priority:'critical'});if(v?.dur){untilTime=PB.now()+v.dur+.10;w.repeating=true;}};
+-   const frozen=dt=>{if(untilTime<0)return false;if(PB.now()<untilTime){shift(dt);return true;}untilTime=-1;w.repeating=false;clearInput();return false;};
++   const frozen=dt=>{if(untilTime<0)return false;if(PB.now()<untilTime){shift(dt);return true;}untilTime=-1;w.repeating=false;clearInput();resume();return false;};
+    return {frozen,close:()=>{S.replayAction=previous;w.repeating=false;}};
+  }
+  // The service path is a genuine parallel walkway, joined to the gallery
+@@ -41,9 +41,9 @@ PB.epicParts.push(({PB,S,store,mode,held,take,registerMode,clearInput,say,bark,p
+  async function hunt(section){
+    const n=section+1,len=[30,29,25][section],period=[11.7,8.8,12.6][section],steamSide=section===1?-1:1;
+    const rescued=store.get('epic.flood.rescue',false),allocation=store.get('epic.waterAllocation',null),traced=store.get('epic.wardTrace',false),warned=store.get('epic.listening.givePass',false);
+-   const big=section===0,still=section===2,serviceAvailable=section===1&&store.get('epic.wardCorrectionRelay',false);const galleryWidth=y=>big?4.8-2.1*clamp((y-len*.56)/(len*.28),0,1):still?2.6:3;
++   const spare=!!store.get('epic.pressureSpareBolt',false),big=section===0,still=section===2,serviceAvailable=section===1&&store.get('epic.wardCorrectionRelay',false);const galleryWidth=y=>big?4.8-2.1*clamp((y-len*.56)/(len*.28),0,1):still?2.6:3;
+    const recessSide=section===1?1:-1,recessY=len*.46,recess={x:recessSide*5.8,y:recessY},secretId=section===0?'tunnel-tools':section===1?'tunnel-note':null;
+-   const world=state('hunt',{section:n,recess,len,x:0,y:0,crouch:false,alarm:0,checkpoint:0,guardX:-2.5,guardY:len*.57,cover:false,recoveries:0,bolt:true,diverted:false,pressurePush:false,wide:big,trace:traced,quiet:still,serviceAvailable,serviceGate:false,inService:false,serviceUsed:false,
++   const world=state('hunt',{section:n,recess,len,x:0,y:0,crouch:false,alarm:0,checkpoint:0,guardX:-2.5,guardY:len*.57,cover:false,recoveries:0,bolt:true,boltCount:spare?2:1,spareBolt:spare,diverted:false,pressurePush:false,wide:big,trace:traced,quiet:still,serviceAvailable,serviceGate:false,inService:false,serviceUsed:false,
+      serviceEntrance:serviceAvailable?{...serviceGeo.entrance}:null,serviceExit:serviceAvailable?{...serviceGeo.exit}:null});
+    const hallRoom=big?[3.7,.67,1800,.085]:still?[.35,.07,3100,.018]:[1.65,.48,2300,.055];PB.setRoom(...hallRoom);put(0,0);PB.map=null;S.surveyLandmarks=[];
+    const vents=(still?[.74]:[.24,.70]).map((p,i)=>({x:steamSide*(big?6.2:4),z:-len*p,offset:i*3.4,hiss:false,src:play('ep_waterpump',{loop:true,x:steamSide*(big?6.2:4),z:-len*p,y:big?-2:0,g:still?.02:.43,ref:big?7:5,wet:big?.72:still?.12:.42})}));
+@@ -51,14 +51,14 @@ PB.epicParts.push(({PB,S,store,mode,held,take,registerMode,clearInput,say,bark,p
+    const waters=[];const wetPockets=[.27,.67];let nextWaterAt=PB.now()+2.1,wetPocket=0;
+    const hatch=play('ns6_hatch_locator',{loop:true,x:0,z:-len,g:still?.72:1.0,ref:still?5:12,mode:'poi',wet:still?.08:.42});
+    const clue=play(still?'lw_drip':section===1?'tapehiss':'ep_clockwork',{loop:true,x:recess.x,z:-recess.y,g:section===1?.54:.66,ref:3.2,mode:'poi',wet:.14});
+-   let x=0,y=0,crouch=false,gx=traced&&section===0?2.2:-2.5,gy=len*(still&&warned?.68:.57),dx=0,dy=0,susp=traced&&section===0?.38:0,lastHeard=traced&&section===0?PB.now():-99,heardX=0,heardY=3.2,st=0,gt=0,breathAt=0,lastBark=-100,checkpoint=0,clock=PB.now(),recovery=0,passed=false,boltCount=1,boltAt=0,boltX=0,boltY=0,divertUntil=-100,found=false,inRecess=false,firstHint=false,paSpoken=false,patrolSpoken=false,pendingDiscovery=null,restSpoken=false,pressureLast=false,roomTight=false,wallAt=-99;
++   let x=0,y=0,crouch=false,gx=traced&&section===0?2.2:-2.5,gy=len*(still&&warned?.68:.57),dx=0,dy=0,susp=traced&&section===0?.38:0,lastHeard=traced&&section===0?PB.now():-99,heardX=0,heardY=3.2,st=0,gt=0,breathAt=0,lastBark=-100,checkpoint=0,clock=PB.now(),recovery=0,passed=false,boltCount=spare?2:1,boltAt=0,boltX=0,boltY=0,divertUntil=-100,found=false,inRecess=false,firstHint=false,paSpoken=false,patrolSpoken=false,pendingDiscovery=null,restSpoken=false,pressureLast=false,roomTight=false,wallAt=-99;
+    let serviceGate=false,onService=false,serviceOrigin=null,serviceMid=false,serviceUsed=false,serviceSound=-99,serviceHinted=false,serviceLine=null,serviceFoot=0;
+    const allowed=(xx,yy)=>yy>=0&&yy<=len&&(Math.abs(xx)<=galleryWidth(yy)+.0001||
+       Math.abs(yy-recessY)<=2.35&&xx*recessSide>=galleryWidth(yy)&&xx*recessSide<=6.4||
+       serviceGate&&serviceGeo.contains(xx,yy));
+    const inServiceAt=(xx,yy)=>serviceGate&&xx>3.1&&serviceGeo.contains(xx,yy);
+    S.aid=id(section===0?'t9':section===1?'t20':'t27');mode('epc-hunt');if(section>0)barkc(section===1?'t19':'t28',near(gx,-gy,1.05));
+-   const help=tactical(world,dt=>{clock+=dt;lastHeard+=dt;divertUntil+=dt;lastBark+=dt;gt+=dt;breathAt+=dt;wallAt+=dt;if(boltAt)boltAt+=dt;serviceSound+=dt;});
++   const help=tactical(world,dt=>{clock+=dt;lastHeard+=dt;divertUntil+=dt;lastBark+=dt;gt+=dt;breathAt+=dt;wallAt+=dt;if(boltAt)boltAt+=dt;serviceSound+=dt;nextWaterAt+=dt;});
+    try{
+      const off=tick((dt,t)=>{
+        if(help.frozen(dt))return;
+@@ -137,26 +137,26 @@ PB.epicParts.push(({PB,S,store,mode,held,take,registerMode,clearInput,say,bark,p
+          serviceGate=true;world.serviceGate=true;pulse('ep_hatch',serviceGeo.entrance.x,-serviceGeo.entrance.y,.9,.14,.8);me_('ok',.30);
+        }else if(inspect&&outside&&Math.hypot(x-recess.x,y-recessY)<2.4&&!found){
+          found=true;if(S.surveyLandmarks?.[0])S.surveyLandmarks[0].found=true;clue.stop(.18);lastBark=t;me_('ok',.3);
+-         if(secretId==='tunnel-tools'){boltCount++;pendingDiscovery={id:secretId,line:'dc_tunnel_tools',title:'A hidden toolbox'};}
++         if(secretId==='tunnel-tools'){if(!store.get('epic.pressureSpareBolt',false)){boltCount++;store.set('epic.pressureSpareBolt',true);}pendingDiscovery={id:secretId,line:'dc_tunnel_tools',title:'A hidden toolbox'};}
+          else if(secretId==='tunnel-note'){pendingDiscovery={id:secretId,line:'dc_tunnel_note',title:'A fugitive’s message'};}
+          world.discovered=secretId||'shelter';
+        }
+        if(pendingDiscovery&&(PB.focusEnd||0)<=t&&PB.focus<.25){const v=pendingDiscovery;pendingDiscovery=null;bark(v.line,{fix:true,x:.35,z:-.55,g:1.1,wet:.04});journal(v.id,v.title,v.line);lastBark=t;}
+        if(inRecess&&world.recoveries>0&&!restSpoken&&!pendingDiscovery&&(PB.focusEnd||0)<=t&&PB.focus<.20){restSpoken=true;ncb('p_recovery');}
+-       world.cover=cover||onService;
++       world.cover=cover||onService||inRecess;
+        if(section===1)S.aid=onService?'n3c_pressure_open':serviceAvailable&&!serviceGate&&x>=1.5&&Math.abs(y-serviceGeo.entrance.y)<2?'n3c_ward_post':id('t20');
+        put(x,-y);
+        const requested=!!(lateral||forward),moving=Math.hypot(x-oldX,y-oldY)>.003;
+        if(requested&&!moving&&t>wallAt){me_('bump',.21);wallAt=t+1.05;}
+        if(take('A')){
+          if(boltCount>0){
+-           boltCount--;boltAt=t+.55;boltX=x>=0?-3.7:3.7;
++           if(boltCount===1&&store.get('epic.pressureSpareBolt',false)&&world.spareBoltSpentBase)store.set('epic.pressureSpareBolt',false);else world.spareBoltSpentBase=true;boltCount--;boltAt=t+.55;boltX=x>=0?-3.7:3.7;
+            boltY=clamp(y+(gy>y?-5:5),2,len-2);
+            fx('lw_throw',{fix:true,x:x>=0?-.55:.55,z:-1,g:.65,wet:.13});
+          }else me_('no',.18);
+        }
+        if(boltAt&&t>=boltAt){
+-         pulse('ep_valve_clunk',boltX,-boltY,1.2,.6);
++         pulse('clunk',boltX,-boltY,1.06,.30);
+          if(Math.hypot(gx-boltX,gy-boltY)<16){
+            // This is a second real acoustic target, at the bolt impact rather
+            // than the player. Fresh nearby footsteps can betray the diversion.
+@@ -183,7 +183,7 @@ PB.epicParts.push(({PB,S,store,mode,held,take,registerMode,clearInput,say,bark,p
+        if(!search&&y>len*.75&&checkpoint<len*.70){checkpoint=len*.70;world.checkpoint=checkpoint;}else if(!search&&y>len*.5&&checkpoint===0){checkpoint=len*.48;world.checkpoint=checkpoint;}
+        // Interception causes a retreat/checkpoint, not a combat lock or terminal failure.
+        if(!inRecess&&!onService&&dist<1.15&&search){world.recoveries++;S.falls++;pulse('bump',gx,-gy,.7);if((PB.focusEnd||0)<=t)barkc('t14');me_('breath',.55);y=checkpoint;x=gx>=0?-2.6:2.6;crouch=true;susp=0;lastHeard=-100;divertUntil=-100;gx=-x;gy=Math.min(len-3,y+10);put(x,-y);recovery=1.8;clearInput();world.crouch=true;}
+-       Object.assign(world,{x,y,guardX:gx,guardY:gy,alarm:susp,search,steamSide,wetSide,steaming:hiss,pressurePush,bolt:boltCount>0,boltCount,inRecess,diverted,searchX:heardX,searchY:heardY,inService:onService,serviceGate,serviceUsed});
++       Object.assign(world,{x,y,guardX:gx,guardY:gy,alarm:susp,search,steamSide,wetSide,steaming:hiss,pressurePush,bolt:boltCount>0,boltCount,spareBolt:!!store.get('epic.pressureSpareBolt',false),inRecess,diverted,searchX:heardX,searchY:heardY,inService:onService,serviceGate,serviceUsed});
+        if(y>=len-.45){passed=true;}
+      });
+      try{await until(()=>passed);}finally{off();}
+@@ -192,7 +192,7 @@ PB.epicParts.push(({PB,S,store,mode,held,take,registerMode,clearInput,say,bark,p
+    }finally{help.close();silenceLocal([...vents.map(v=>v.src),...waters,hatch,clue,machine]);S.surveyLandmarks=[];mode('none');}
+  }
+  const tunnels={id:'pressure-tunnels',after:7,name:'Pressure Tunnels',need:()=>[...need('t',[...common,'ns6_hatch_locator','ep_waterpump','ep_valve_clunk','ep_factory','lw_drip','ep_alarm_distant','lw_crypt','lw_throw','ep_clockwork','tapehiss']),...V(/^dc_tunnel_/,/^nc_p_/,/^n3c_pressure_/,'n3c_ward_post')],async go(){
+-   state('tunnel-intro');store.set('epic.pressureWalkwayUsed',false);put(0,0);PB.setRoom(3.3,.65,1650,.07);
++   state('tunnel-intro');store.set('epic.pressureWalkwayUsed',false);store.set('epic.pressureSpareBolt',false);put(0,0);PB.setRoom(3.3,.65,1650,.07);
+    const amb=play('lw_crypt',{loop:true,mode:'bed',g:.23});
+    pulse('whistle',-4,-17,.72,.72);await sayc('t1');await nc('p_entry');await sayc('t8');await sayc('t31');
+    if(store.get('epic.wardTrace',false))await nc('p_trace');
+@@ -255,7 +255,7 @@ PB.epicParts.push(({PB,S,store,mode,held,take,registerMode,clearInput,say,bark,p
+          const found=S.surveyLandmarks?.find(x=>x.id===v.id);if(found){found.found=true;found.title=v.title;}v.src.stop(.15);v.leak.stop(.15);v.leak2?.stop(.15);panel.fade(.15,.1);below.forEach(v=>v.fade(.05,.3));
+          if(v.id==='tower-clamp'){fx('ns_rope_tension',{fix:true,x:-.68,z:-.58,g:.45,wet:.08});fx('chain',{fix:true,x:-.6,z:-.6,g:.7});await dc(v.line);store.set('epic.towerClamp',true);}
+          else if(v.id==='tower-wind-flag'){fx('cloth',{fix:true,x:.45,z:-.7,g:.65,wet:.05});fx('ns_rope_tension',{fix:true,x:.48,z:-.6,g:.48,wet:.045});await dc(v.line);store.set('epic.towerWindFlag',true);}
+-         else{me_('tapeon',.40);await dc(v.line,{fix:true,x:.3,z:-.8,g:1.08,wet:.06});await dc('dc_tower_reply');}
++         else{me_('tapeon',.40);await dc(v.line,{fix:true,x:.3,z:-.8,g:1.08,wet:.06});await dc('dc_tower_reply');fx('dial',{fix:true,x:.22,z:-.65,g:.56,wet:.035});store.set('epic.towerReturnKnown',true);}
+          journal(v.id,v.title,v.line);world.discoveries.push(v.id);world.phase='tower-deck';panel.fade(.9,.2);below.forEach((v,i)=>v.fade(i?.44:.52,.5));setConfirmGoal(goal,1.9,'nb_exit');S.aid=hint;mode('walk');}
+        else done=true;
+      }
+@@ -279,14 +279,16 @@ PB.epicParts.push(({PB,S,store,mode,held,take,registerMode,clearInput,say,bark,p
+    }
+  }
+  async function span(index){
+-   const secured=store.get('epic.towerClamp',false),flag=store.get('epic.towerWindFlag',false),delivery=store.get('epic.rail.delivery',false),remote=index===1,len=index===0?18:23, world=state('span',{index:index+1,len,y:0,lean:0,windSide:0,windOn:false,slips:0,brake:false,brakeWindows:0,windFlag:flag,flagWarning:false});
++   const secured=store.get('epic.towerClamp',false),flag=store.get('epic.towerWindFlag',false),delivery=store.get('epic.rail.delivery',false),returnKnown=store.get('epic.towerReturnKnown',false),remote=index===1,brakeEnd=(delivery?6.15:5.25)+(returnKnown?.50:0),len=index===0?18:23, world=state('span',{index:index+1,len,y:0,lean:0,windSide:0,windOn:false,slips:0,brake:false,brakeWindows:0,windFlag:flag,flagWarning:false,returnKnown,brakeEnd:remote?brakeEnd:0});
+    PB.setRoom(.45,.12,6500,.025);put(0,0);mode('epc-span');S.aid=id('b16');
+    const wind=play('ep_wind_tower',{loop:true,x:4.8,z:-1,y:1.6,g:.58,ref:5,wet:.035,mode:'poi',priority:'critical'});
+    const thrum=play('ep_rail_amb',{loop:true,x:-6,z:-len*.52,y:-21,g:.48,ref:10,wet:.03});
+    const brakeMotor=remote?play('ep_waterpump',{loop:true,x:4,z:-len*.58,y:-4,g:.03,ref:4,wet:.08}):null;
+    const rope=play('ep_rope',{loop:true,x:0,z:-len,g:.7,ref:5,mode:'poi',wet:.14});
+    let y=0,lean=0,checkpoint=0,clock=PB.now(),st=0,previousWind=0,lock=0,lastHint=-100,done=false,brakeOn=false,brakeKnock=0,alarmSaid=false,brakeCount=0,flagCycle=-1;
+-   const help=tactical(world,dt=>{clock+=dt;lastHint+=dt;if(brakeKnock)brakeKnock+=dt;});
++   const help=tactical(world,dt=>{clock+=dt;lastHint+=dt;if(brakeKnock)brakeKnock+=dt;},()=>{
++     if(flag&&world.flagWarning&&!world.windOn){clock+=Math.max(0,.70-(world.gustStartsIn||0));flagCycle=-1;world.flagWarning=false;}
++   });
+    try{
+     const off=tick((dt,t)=>{
+       if(help.frozen(dt))return;
+@@ -294,16 +296,19 @@ PB.epicParts.push(({PB,S,store,mode,held,take,registerMode,clearInput,say,bark,p
+       const side=((cycle+index)%2===0?1:-1),start=1.4+.45*Math.sin(cycle*2.2+index);
+       // Finn physically opens an old brake, buying a real low-force crossing
+       // window. The delivered parcel supplies a more stable return circuit.
+-      const brake=remote&&phase>=1.25&&phase<(delivery?6.15:5.25);
+-      const gust=!brake&&phase>=start&&phase<start+(index===0?3.6:5.9);
++      const brake=remote&&phase>=1.25&&phase<brakeEnd;
++      const gustStart=remote?Math.max(start,brakeEnd):start,gustEnd=start+(index===0?3.6:5.9);
++      const gust=phase>=gustStart&&phase<gustEnd;
++      // Publish current mechanics before their corresponding audible cue.
++      Object.assign(world,{windSide:side,windOn:gust,brake});
+       // The optional physical flag anticipates actual onset, including the
+       // later start when Finn's brake is holding the wind. One short,
+       // localized fabric snap, never overlapping the critical double knock.
+-      const gustStart=remote?Math.max(start,delivery?6.15:5.25):start;
+-      if(flag&&phase>=gustStart-.70&&phase<gustStart&&gustStart<start+(index===0?3.6:5.9)&&flagCycle!==cycle){
++      if(flag&&phase>=gustStart-.70&&phase<gustStart&&gustStart<gustEnd&&flagCycle!==cycle){
+         flagCycle=cycle;world.flagWarning=true;play('ns3_flag_snap',{mode:'poi',skipMap:true,invariant:true,x:side*2.1,z:-y-.6,y:1.4,g:.94,ref:3,wet:.025});
+       }
+-      if(gust||phase<gustStart-.70)world.flagWarning=false;
++      if(gust||phase<gustStart-.70||!(gustStart<gustEnd))world.flagWarning=false;
++      world.gustStartsIn=gustStart<gustEnd?Math.max(0,gustStart-phase):null;
+       if(brake&&!brakeOn){brakeCount++;world.brakeWindows=brakeCount;pulse('tick',2.1,-y-.5,1.0,.02);brakeKnock=t+.22;if(brakeMotor)brakeMotor.fade(.56,.22);}
+       if(!brake&&brakeOn&&brakeMotor)brakeMotor.fade(.025,.2);brakeOn=brake;
+       if(brakeKnock&&t>=brakeKnock){pulse('tick',2.1,-y-.5,.90,.025);pulse('ep_valve_clunk',3,-y-2,.47,.05);brakeKnock=0;}
+@@ -312,7 +317,7 @@ PB.epicParts.push(({PB,S,store,mode,held,take,registerMode,clearInput,say,bark,p
+       wind.x=side*4.1;wind.z=-y-.6;wind.g=gust?1.23:brake?.08:.26;
+       if(gust&&previousWind!==side){pulse('ep_platform_creak',side*1.8,-y-.2,.61,.08);previousWind=side;}
+       if(!gust)previousWind=0;
+-      if(lock>0){lock-=dt;return;}
++      if(lock>0){lock-=dt;Object.assign(world,{windSide:side,windOn:gust,brake});return;}
+       // The safety rail holds automatically at rest; forward steps require balance.
+       const impulse=gust?side*(secured?.34:.58):0;
+       lean=clamp(lean+(impulse+sideInput*1.65)*dt,-1.35,1.35);
+@@ -328,7 +333,7 @@ PB.epicParts.push(({PB,S,store,mode,held,take,registerMode,clearInput,say,bark,p
+    }finally{help.close();silenceLocal([rope,wind,thrum,brakeMotor]);mode('none');}
+  }
+  const tower={id:'broken-signal-tower',after:7,name:'Broken Signal Tower',need:()=>[...need('b',[...common,'ep_bell_air','ep_comms_static','ep_wind_tower','ep_rail_amb','ep_valve_clunk','ep_clockwork','ep_waterpump','tapeon','zin','zout']),...V(/^dc_tower_/,/^nc_b_/,'n3c_tower_flag','nl_tower_route','nb_exit','da_near'),'ns_rope_tension','ns3_flag_snap'],async go(){
+-   store.set('epic.towerClamp',false);store.set('epic.towerWindFlag',false);store.set('epic.finnExposed',false);state('tower-intro');PB.setRoom(.4,.11,6900,.018);put(0,0);
++   store.set('epic.towerClamp',false);store.set('epic.towerWindFlag',false);store.set('epic.towerReturnKnown',false);store.set('epic.finnExposed',false);state('tower-intro');PB.setRoom(.4,.11,6900,.018);put(0,0);
+    const air=play('ep_bell_air',{loop:true,x:16,z:-18,y:-18,g:.38,ref:10,wet:.03}),radio=play('ep_comms_static',{loop:true,fix:true,x:.5,z:-.2,g:.07,wet:.01});
+    await nc('b_open');await deck();await sayc('b3',{x:-3,z:-12,y:4,g:1.05,wet:.04});await seq(['b4','b5','b6']);await relay(0);
+    // A player-chosen capsule still unlocks a separate suppressed circuit.
+@@ -379,8 +384,8 @@ PB.epicParts.push(({PB,S,store,mode,held,take,registerMode,clearInput,say,bark,p
+     const water=play('ep_water_rise',{loop:true,x:0,z:-8,y:-1,g:.48,ref:5,wet:.49});
+     const ch=play('ep_rope',{loop:true,x:side*2.6,z:-len,g:.65,ref:5,mode:'poi',wet:.36});
+     mode('epc-rail');S.aid=id('h12');
+-    let x=0,y=0,st=0,tapAt=0,warnAt=0,stop=0,done=false,wallAt=-99;let start=PB.now();
+-    const help=tactical(world,dt=>{start+=dt;tapAt+=dt;warnAt+=dt;wallAt+=dt;});
++    let x=0,y=0,st=0,tapAt=0,warnAt=0,stop=0,done=false,wallAt=-99,committed=false,priorTapAllowed=false;let start=PB.now();
++    const help=tactical(world,dt=>{start+=dt;tapAt+=dt;warnAt+=dt;wallAt+=dt;},()=>{tapAt=PB.now()-.05;});
+     const off=tick((dt,t)=>{if(help.frozen(dt))return;
+       if(stop>0){stop-=dt;return;}
+       const lateral=(held.R?1:0)-(held.L?1:0),forward=(held.F?1:0)-(held.B?1:0),oldX=x,oldY=y;
+@@ -391,18 +396,27 @@ PB.epicParts.push(({PB,S,store,mode,held,take,registerMode,clearInput,say,bark,p
+       // tapping pauses while the rail is broken; begin listening before the
+       // actual drop. Crossing the gap requires the distinct resumed tap.
+       const gapStart=len*(i===0?.41:.57),gapEnd=gapStart+(i===0?1.25:1.75),nearGap=y>=gapStart-1.6&&y<gapEnd;
+-      const railHeld=(t-start+i*1.7)%(i===0?5.9:6.8)<(i===0?4.05:4.55);
+-      const canTap=!nearGap||railHeld;
++      const cycle=i===0?5.9:6.8,openFor=i===0?4.05:4.55,phase=((t-start+i*1.7)%cycle+cycle)%cycle;
++      const railHeld=phase<openFor,edge=y>=gapStart-.10&&y<gapEnd;
++      // A fresh invitation is issued only while enough open time remains.
++      // Once the player actually steps onto the invited span, Charlie takes
++      // its load until they cross or deliberately retreat. Never revoke a
++      // valid invitation while the player is already on the broken span.
++      const invitation=railHeld&&openFor-phase>=Math.max(0,gapStart-y)/1.48+.26;
++      const canTap=!nearGap||committed||invitation;
++      world.canTap=canTap;world.railHeld=railHeld||committed;
++      if(canTap&&!priorTapAllowed)tapAt=t-.01;priorTapAllowed=canTap;
+       if(t>tapAt&&canTap){pulse('tick',side*2.6,-Math.min(len,y+3),1.1,.2);tapAt=t+.7;}
+-      const edge=y>=gapStart-.1&&y<gapEnd,passable=!edge||railHeld;
+-      if(forward>0&&rail&&passable)y=Math.min(len,y+1.48*dt);
+-      else if(forward>0&&(!rail||!passable)&&y>0.1&&t>warnAt){world.recoveries++;barkc('h15',{fix:true,x:side,z:-1,g:1.12,wet:.15});y=Math.max(0,y-(rail?1.0:1.2));warnAt=t+2.6;stop=.45;clearInput();}
+-      else if(forward<0)y=Math.max(0,y-1.1*dt);
++      const passable=!edge||committed||(invitation&&canTap);
++      if(forward>0&&rail&&passable&&canTap){const next=Math.min(len,y+1.48*dt);if(next>=gapStart-.10&&y<gapEnd&&invitation)committed=true;y=next;}
++      else if(forward>0&&(!rail||!passable)&&y>0.1&&t>warnAt){committed=false;world.recoveries++;barkc('h15',{fix:true,x:side,z:-1,g:1.12,wet:.15});y=Math.max(0,y-(rail?1.0:1.2));warnAt=t+2.6;stop=.45;clearInput();}
++      else if(forward<0){y=Math.max(0,y-1.1*dt);if(y<gapStart-.20)committed=false;}
++      if(y>=gapEnd)committed=false;
+       const moved=Math.hypot(x-oldX,y-oldY)>.003;
+       if((lateral||forward)&&moved&&stop<=0&&st<=0){stepAt(x,-y,false,rail?boot:['slap0','slap1','slap2']);st=.55;}
+       if((lateral||forward)&&!moved&&stop<=0&&t>wallAt){me_('bump',.19);wallAt=t+1.2;}
+       st-=dt;
+-      put(x,-y);ch.z=-Math.min(len,y+3);Object.assign(world,{x,y,rail,ready:true,canTap,passable});
++      put(x,-y);ch.z=-Math.min(len,y+3);Object.assign(world,{x,y,rail,ready:true,canTap,passable,committed,railHeld:railHeld||committed});
+       if(y>=len-.1)done=true;
+     });
+     try{await until(()=>done);}finally{off();help.close();silenceLocal([water,ch]);mode('none');}
+@@ -415,12 +429,18 @@ PB.epicParts.push(({PB,S,store,mode,held,take,registerMode,clearInput,say,bark,p
+    const rail=play('ep_rail_amb',{loop:true,mode:'bed',g:.32}),motor=play('ep_train_pass',{loop:true,x:-8,z:-6,g:.64,ref:6,mode:'poi',wet:.09});
+    mode('epc-cross');S.aid=id('r4');
+    let y=0,start=PB.now()+(hold?1.25:.85),previous=false,st=0,lock=0,lastBark=-100,done=false,wallAt=-99;
+-   const help=tactical(world,dt=>{start+=dt;lastBark+=dt;wallAt+=dt;});
++   let remind=false;
++   const help=tactical(world,dt=>{start+=dt;lastBark+=dt;wallAt+=dt;},()=>{remind=true;});
+    const off=tick((dt,t)=>{if(help.frozen(dt))return;
+       const elapsed=t-start,phase=((elapsed%cycle)+cycle)%cycle,open=phase<clearLen;
+-      if(open!==previous){previous=open;if(open){if(hold)pulse('ep_valve_clunk',-5,-6,.61,.08);me_('ep_cross_signal',.8);}else pulse('ep_shutter',0,-6,.9,.09);}
++      Object.assign(world,{open,remaining:open?clearLen-phase:cycle-phase});
++      const changedOpen=open!==previous;if(changedOpen){previous=open;if(open){if(hold)pulse('ep_valve_clunk',-5,-6,.61,.08);me_('ep_cross_signal',.8);}else{
++        pulse('ep_shutter',0,-6,.9,.09);
++        if(y>.3&&y<len-.1){y=0;put(0,0);lock=.85;world.stumbles++;clearInput();me_('bump',.55);if(t-lastBark>4){barkc('r8');lastBark=t;}}
++      }}
++      if(remind){remind=false;if(!changedOpen&&open&&clearLen-phase>(len-y)/1.83+.10)me_('ep_cross_signal',.8);else if(!changedOpen&&!open)pulse('ep_shutter',0,-6,.66,.08);}
+       motor.x=open?-11:-10+20*clamp((phase-clearLen)/(cycle-clearLen),0,1);motor.z=-6;motor.g=open?(hold?.025:.14):1.1;
+-      if(lock>0){lock-=dt;return;}
++      if(lock>0){lock-=dt;Object.assign(world,{y,open,remaining:open?clearLen-phase:cycle-phase,locked:true});return;}
+       const oldY=y;
+       if(held.F){
+         if(open){y=Math.min(len,y+1.83*dt);}
+diff --git a/epic-part-d.js b/epic-part-d.js
+index 069f3d5..7bf7f8e 100644
+--- a/epic-part-d.js
++++ b/epic-part-d.js
+@@ -44,8 +44,7 @@ PB.epicParts.push(api=>{
+   const surveyNames={'ward-witness':'Faint recording','ward-bypass':'Service latch','ward-exam-two':'Paper station','ward-exam-four':'Overhead creaking','ward-correction':'Small valve office'};const sideSurvey=sides.map(v=>({id:v.id,title:surveyNames[v.id],x:v.x,z:v.z,found:false}));
+   const survey=goal=>{S.surveyLandmarks=[{id:'ward-main-'+S.world.stage,title:'Current examination',x:goal.x,z:goal.z,found:false},...sideSurvey];};
+   S.world.discoveryClues=sides.filter(v=>v.exam===undefined&&!v.plate).map(v=>({id:v.id,x:v.x,z:v.z}));S.world.optionalClues=sides.filter(v=>v.exam!==undefined).map(v=>({id:v.id,x:v.x,z:v.z}));
+-  const sideLeaks=tick(()=>{for(const v of sides)if(!v.done){
+-    const freeWalk=S.mode==='walk'&&S.world.phase==='walk';
++  let nextLeak=0;const sideLeaks=tick((dt,t)=>{const freeWalk=S.mode==='walk'&&S.world.phase==='walk';if(freeWalk&&t<nextLeak)return;nextLeak=t+.12;for(const v of sides)if(!v.done){
+     v.src.g=freeWalk?(v.plate?.46:v.n==='tapehiss'?.52:.70):0;
+     v.leak.g=freeWalk&&!map.sight(PB.me,v)?(v.plate?.22:.32):0;
+   }});
+@@ -165,7 +164,7 @@ PB.epicParts.push(api=>{
+   }
+   await talk(23,{fix:true,x:-.25,z:.55,g:1.05,wet:.025});
+   stopMove();S.surveyLandmarks=[];sideLeaks();sides.forEach(v=>{v.src.stop(.15);v.leak.stop(.15);});PB.map=null;S.goal=S.nav=null;S.world.phase='names';await talk(28);await talk(29,{fix:true,x:.15,z:-.6,g:1.18,wet:.025});await talk(30);
+-  if(store.get('epic.registerRubbing',false))await nc('rubbing');else if(store.get('epic.wardWitness',false))await dc('dc_ward_names');
++  if(store.get('epic.wardWitness',false))await dc('dc_ward_names');if(store.get('epic.registerRubbing',false))await nc('rubbing');
+   await talk(31,null,{skip:false});
+   S.choiceKind='ward-record';const c=await choose('Keep the names','Destroy the record');S.choiceKind=null;const keep=c==='L';
+   store.set('epic.wardRecord',keep?'keep':'destroy');store.set('epic.wardTrace',keep);store.set('epic.wardDone',true);S.world.choice=keep?'keep':'destroy';
+diff --git a/game.js b/game.js
+index b21a4b0..8fd4228 100644
+--- a/game.js
++++ b/game.js
+@@ -155,7 +155,7 @@ function confirmArrival(goal,r,map,line){
+   return false;
+ }
+ /* The Repeat button: says what to do again, whenever it is wanted. */
+-function repeatImpl() { if(S.mode==='walk'&&S.goal?.confirm&&rel(S.goal.x,S.goal.z).d<S.goal.confirmRadius){bark(S.goal.confirmLine);return;} if(S.replayAction){S.replayAction();return;} if(S.mode==='walk'&&S.scene===2&&S.world?.tapeReady&&!S.goal?.listen){bark('n4m_tape_near');return;} if(S.mode==='walk'&&S.scene===2&&S.world?.near&&!S.goal?.listen){bark('lw_nearPerson');return;} if(S.mode==='walk'&&(S.scene===2||S.scene===7)&&S.nav&&!S.goal?.listen){const a=rel(S.nav.x,S.nav.z).a;bark(Math.abs(a)<.4?'hf':Math.abs(a)>2.3?'hb':a<0?'hl':'hr');return;} if (S.mode === 'bells' && S.replayTune) { S.replayTune(); return; } const id = S.aid; if(S.mode==='arena'&&id&&!combatAsset(id)){combatHint(id);return;} if (!id || S.mode === 'none' || S.mode === 'skip' || [...PB.srcs].some(s => s.n === 'v_' + id && s.g)) return; bark(id, HOME[L[id][0]] ? {} : { fix: true, x: .1, z: -1.2, g: 1.2 }); }
++function repeatImpl() { if(S.mode==='walk'&&S.goal?.confirm&&rel(S.goal.x,S.goal.z).d<S.goal.confirmRadius&&(!PB.map||PB.map.sight(me,S.goal))){bark(S.goal.confirmLine);return;} if(S.replayAction){S.replayAction();return;} if(S.mode==='walk'&&S.scene===2&&S.world?.tapeReady&&!S.goal?.listen){bark('n4m_tape_near');return;} if(S.mode==='walk'&&S.scene===2&&S.world?.near&&!S.goal?.listen){bark('lw_nearPerson');return;} if(S.mode==='walk'&&(S.scene===2||S.scene===7)&&S.nav&&!S.goal?.listen){const a=rel(S.nav.x,S.nav.z).a;bark(Math.abs(a)<.4?'hf':Math.abs(a)>2.3?'hb':a<0?'hl':'hr');return;} if (S.mode === 'bells' && S.replayTune) { S.replayTune(); return; } const id = S.aid; if(S.mode==='arena'&&id&&!combatAsset(id)){combatHint(id);return;} if (!id || S.mode === 'none' || S.mode === 'skip' || [...PB.srcs].some(s => s.n === 'v_' + id && s.g)) return; bark(id, HOME[L[id][0]] ? {} : { fix: true, x: .1, z: -1.2, g: 1.2 }); }
+ function repeat(){requestedVoice=true;try{return repeatImpl();}finally{requestedVoice=false;}}
+ // Survey is opt-in and separate from Repeat/main-route guidance. It never
+ // moves the listener, names an undiscovered object or runs during a danger mode.
+@@ -430,21 +430,38 @@ function navigateMap(map,{free=()=>true,speed=3,stepGain=.48,onZone=()=>{},wall=
+   });
+   return stop;
+ }
+-/* The actual sound stays where it belongs. If walls conceal it, a quieter copy
+-   radiates from the next open doorway: useful spatial information, not a compass. */
++/* The same actual sound travels through the wall and the visible exit.
++   Guide level crossfades apparent paths without rewriting the physical
++   object's gain, restarting its material rhythm or inventing new attacks. */
+ function routeCue(map,goal,source,extra={}) {
+-  let proxy=null, next=0;const original=source?.g??1;
+-  const stop=tick((dt,t)=>{if(t<next)return;next=t+.16;
++  let proxy=null,next=0,closed=false;
++  const name=extra.name||source?.n||'fountain';
++  const same=!!source&&name===source.n;
++  const looping=extra.loop??(same?!!source.loop:!!PB.loops[name]);
++  const originalOcc=source?.mapOcc,originalGain=source?.routeGain;
++  const restore=()=>{if(source){source.mapOcc=originalOcc;source.routeGain=originalGain;}};
++  const stop=tick((dt,t)=>{
++    if(t<next)return;next=t+.16;
+     const portal=map.route(goal);S.nav={...portal,final:{x:goal.x,z:goal.z}};
+-    const blocked=!map.sight(me,goal);
+-    if(source)source.mapOcc=blocked?.70:0;
+-    if(blocked&&S.mode==='walk'){
+-      if(!proxy)proxy=play(extra.name||source?.n||'fountain',{x:portal.x,z:portal.z,mode:'poi',loop:!!PB.loops[extra.name||source?.n||'fountain'],g:0,ref:4,wet:.32,...extra});
+-      if(proxy.dead)proxy=null;
+-      else {proxy.x=portal.x;proxy.z=portal.z;proxy.g=Math.min(1.4,original*.82)*(levels?.guide??1);proxy.mapOcc=0;proxy.skipMap=true;}
+-    }else if(proxy){proxy.stop(.10);proxy=null;}
++    const blocked=!map.sight(me,goal), guide=clamp(levels?.guide??1,0,1);
++    const active=blocked&&S.mode==='walk'&&guide>0&&map.sight(me,portal);
++    if(source)source.mapOcc=blocked?Math.max(originalOcc||0,.70):originalOcc;
++    if(proxy?.dead||proxy?.stopping)proxy=null;
++    if(active&&(!same||(!source.dead&&!source.stopping))){
++      // Retain the loop/tap across visibility and guide changes. It fades
++      // to zero while inactive and resumes its existing phase at the doorway.
++      const strength=Math.min(1.4,Math.max(0,source?.g??extra.g??1)*.82)*guide;
++      if(!proxy)proxy=play(name,{mode:'poi',ref:source?.ref??4,wet:Math.min(.32,source?.wet??.32),
++        ...extra,x:portal.x,z:portal.z,y:0,loop:looping,g:0,skipMap:true,...(same?{routeFrom:source}: {})});
++      if(proxy&&!proxy.dead&&proxy.dur>0){proxy.x=portal.x;proxy.z=portal.z;proxy.g=strength;
++        if(source)source.routeGain=(originalGain??1)*(1-.86*guide);
++      }else {if(source)source.routeGain=originalGain;proxy=null;}
++    }else{
++      if(proxy){if(same||looping)proxy.g=0;else{proxy.stop(.10);proxy=null;}}
++      if(source)source.routeGain=originalGain;
++    }
+   });
+-  return ()=>{stop();if(proxy)proxy.stop(.10);if(source)source.mapOcc=0;S.nav=null;};
++  return ()=>{if(closed)return;closed=true;stop();if(proxy)proxy.stop(.10);restore();S.nav=null;};
+ }
+ 
+ // ------------------------------------------------------------------ 2. district five: a living district
+@@ -562,6 +579,10 @@ SC.push({ name:'District Five',need:()=>[...V(/^m/,/^h[lrbf]$/,'pz','x','navmark
+     if(world.near==='memorial'&&!said.memorial&&PB.focus<.1&&!PB.zoomOn){said.memorial=true;bark('lw_nearPerson');}
+     if(world.near==='archive'&&!said.archive&&!PB.zoomOn&&PB.focus<.1){said.archive=true;bark('lw_archive');}
+   });
++  const listenDirection=(goal,audible,inRangeLine='pz')=>{
++    const target=audible()?goal:map.route(goal),p=rel(target.x,target.z);
++    return Math.abs(p.a)<.4?(audible()?inRangeLine:'hf'):Math.abs(p.a)>2.3?'hb':p.a<0?'hl':'hr';
++  };
+   async function reach(goal,r,{src=null,side=true,beacon=null}={}){
+     const oldAid=S.aid;sideEnabled=side;let best=99,last=now(),attempt=0;
+     while(true){
+@@ -588,22 +609,24 @@ SC.push({ name:'District Five',need:()=>[...V(/^m/,/^h[lrbf]$/,'pz','x','navmark
+           const oldPhase=world.phase;world.phase='post-listen';S.goal={...POST,listen:true};S.sideNav=null;
+           sideEnabled=false;free=true;quiet=true;mode('walk');S.aid='nm_post_tune';
+           const carrier=play('tapehiss',{...POST,loop:true,mode:'poi',g:.60,ref:4,wet:.06,rate:.84});
+-          let active=null,heard=false;
+-          S.replayAction=()=>{if(!active)bark('nm_post_tune');};
++          let active=null,heard=false,repeatPost=false;
++          const audible=()=>rel(POST.x,POST.z).d<5.3&&map.sight(me,POST);
++          const route=routeCue(map,POST,carrier,{name:'tapehiss',loop:true});
++          S.replayAction=()=>{if(active){repeatPost=true;clearInput();}else bark(listenDirection(POST,audible,'nm_post_tune'));};
+           try{
+             while(true){
+-              const r=await until(()=>take('I')||rel(POST.x,POST.z).d>5.3?'leave':held.Z&&Math.abs(rel(POST.x,POST.z).a)<.50?'listen':false);
++              const r=await until(()=>take('I')||rel(POST.x,POST.z).d>5.3?'leave':held.Z&&audible()&&Math.abs(rel(POST.x,POST.z).a)<.50?'listen':false);
+               if(r==='leave')break;
+               // Once aligned, keep the exact source spatially stable;
+               // losing alignment or releasing listen interrupts the message.
+               active=play('v_nm_post_transmission',{...POST,mode:'poi',g:1.45,ref:6,wet:.06});
+               caption('nm_post_transmission');PB.focusEnd=now()+active.dur;carrier.fade(.12,.10);const end=now()+active.dur+.06;
+-              const res=await until(()=>take('I')?'leave':!held.Z||Math.abs(rel(POST.x,POST.z).a)>.66?'lost':now()>=end?'heard':false);
+-              uncap('nm_post_transmission');if(res!=='heard'){active.stop(.06);PB.focusEnd=Math.min(PB.focusEnd,now()+.08);}active=null;
++              const res=await until(()=>take('I')||rel(POST.x,POST.z).d>5.3?'leave':repeatPost||!held.Z||!audible()||Math.abs(rel(POST.x,POST.z).a)>.66?'lost':now()>=end?'heard':false);
++              uncap('nm_post_transmission');if(res!=='heard'){active.stop(.06);syncSpeechFocus();}if(repeatPost){repeatPost=false;clearInput();}active=null;
+               if(res==='heard'){heard=true;break;}if(res==='leave')break;
+               carrier.fade(.58,.10);await wait(.14);
+             }
+-          }finally{carrier.stop(.12);if(active)active.stop(.06);S.replayAction=null;}
++          }finally{route();carrier.stop(.12);if(active)active.stop(.06);S.replayAction=null;}
+           talk(true);world.phase=oldPhase;completed=heard;
+           if(heard){PB.caseNotes?.record('nm_post_transmission','nm_post_transmission',S.scene,S.practice);world.post=world.postHeard=true;postWire.fade(.10,.4);store.set('marketService',true);store.set('epic.market.post',true);await say('nm_post_ack',null,{gap:.10});}
+           else world.postCanceled++;
+@@ -658,11 +681,17 @@ SC.push({ name:'District Five',need:()=>[...V(/^m/,/^h[lrbf]$/,'pz','x','navmark
+     talk(true);ftn.fade(.65,.25);await say('pz',null,{gap:.04});free=true;quiet=true;mode('walk');
+     const lads={x:FTN.x-1.5,z:FTN.z-2.2},ids=['ml1','ml2','ml3','ml4'];let i=0,t0=now()+9;
+     const audible=()=>rel(lads.x,lads.z).d<7&&map.sight(me,lads);
+-    S.goal={...lads,listen:true};S.aid='pz';S.sideNav=null;const mur=play('lw_market',{...lads,loop:true,mode:'poi',g:.18,ref:2.5,rate:.89});await wait(.18);
+-    while(i<4){await until(()=>{const p=rel(lads.x,lads.z);if(now()>t0){t0=now()+7;bark(Math.abs(p.a)<.4?'pz':p.a<0?'hl':'hr');}return held.Z&&Math.abs(p.a)<.42&&audible();});
+-      stopOlderVoice();mur.g=0;const s=play('v_'+ids[i],{...lads,x:lads.x+(i%2)*.8,mode:'poi',g:1.4,ref:5,wet:.1});PB.focusEnd=now()+s.dur;caption(ids[i]);const end=now()+s.dur+.12;
+-      const lost=await until(()=>!held.Z||Math.abs(rel(lads.x,lads.z).a)>.6||!audible()?'lost':now()>end);uncap(ids[i]);if(lost==='lost'){s.stop(.06);PB.focusEnd=Math.min(PB.focusEnd,now()+.08);mur.g=.22;t0=now()+6;}else{if(ids[i]==='ml2')PB.caseNotes?.record('ml2','ml2',S.scene,S.practice);i++;}
+-    }mur.stop();ftn.fade(.5);me_('good',.2);
++    S.goal={...lads,listen:true};S.aid='pz';S.sideNav=null;const mur=play('lw_market',{...lads,loop:true,mode:'poi',g:.27,ref:3.6,rate:.89});
++    const route=routeCue(map,lads,mur,{name:'lw_market',loop:true,rate:.89});let active=null,repeatPhrase=false;
++    S.replayAction=()=>{if(active){repeatPhrase=true;clearInput();}else bark(listenDirection(lads,audible));};
++    try{await wait(.18);
++      while(i<4){await until(()=>{const p=rel(lads.x,lads.z);if(now()>t0){t0=now()+7;bark(listenDirection(lads,audible));}return held.Z&&Math.abs(p.a)<.42&&audible();});
++        stopOlderVoice();mur.g=0;active=play('v_'+ids[i],{...lads,x:lads.x+(i%2)*.8,mode:'poi',g:1.4,ref:5,wet:.1});PB.focusEnd=now()+active.dur;caption(ids[i]);const end=now()+active.dur+.12;
++        const lost=await until(()=>repeatPhrase||!held.Z||Math.abs(rel(lads.x,lads.z).a)>.6||!audible()?'lost':now()>end);
++        uncap(ids[i]);if(lost==='lost'){active.stop(.06);syncSpeechFocus();mur.g=.27;t0=now()+6;}else{if(ids[i]==='ml2')PB.caseNotes?.record('ml2','ml2',S.scene,S.practice);i++;mur.g=.27;}
++        if(repeatPhrase){repeatPhrase=false;clearInput();}active=null;
++      }
++    }finally{route();S.replayAction=null;active?.stop(.06);mur.stop();}ftn.fade(.5);me_('good',.2);
+   }
+   async function courier(){
+     world.route='courier';world.phase='tail';S.aid='lw_tail';talk(true);await say('lw_tail');await say('lw_courierEscape');talk(false);mode('walk');sideEnabled=false;
+@@ -687,11 +716,14 @@ SC.push({ name:'District Five',need:()=>[...V(/^m/,/^h[lrbf]$/,'pz','x','navmark
+     }
+     off();world.courier.state='arrived';S.nav=null;sideEnabled=true;
+     talk(true);await say('pz',null,{gap:.03});free=true;quiet=true;mode('walk');
+-    world.phase='courier-listen';S.goal={...c,listen:true};S.aid='pz';let next=now()+3;const audible=()=>rel(c.x,c.z).d<5.2&&map.sight(me,c);
+-    while(true){await until(()=>{const p=rel(c.x,c.z);if(now()>next){next=now()+3;fx('coins',{...c,g:1.05,ref:4,mode:'poi'});}return held.Z&&Math.abs(p.a)<.45&&audible();});
+-      stopOlderVoice();const v=play('v_lw_password',{...c,g:1.6,ref:6,mode:'poi',wet:.1});caption('lw_password');PB.focusEnd=now()+v.dur;const end=now()+v.dur+.12;
+-      const lost=await until(()=>!held.Z||Math.abs(rel(c.x,c.z).a)>.68||!audible()?'lost':now()>=end);uncap('lw_password');if(lost==='lost'){v.stop(.06);PB.focusEnd=Math.min(PB.focusEnd,now()+.08);continue;}PB.caseNotes?.record('lw_password','lw_password',S.scene,S.practice);break;
+-    }me_('good',.2);
++    world.phase='courier-listen';S.goal={...c,listen:true};S.aid='pz';let next=now()+1.1,active=null,repeatPhrase=false;const audible=()=>rel(c.x,c.z).d<5.2&&map.sight(me,c);
++    S.replayAction=()=>{if(active){repeatPhrase=true;clearInput();}else bark(listenDirection(c,audible));};
++    try{while(true){await until(()=>{const p=rel(c.x,c.z);if(now()>next){next=now()+3;const portal=map.route(c),visible=map.sight(me,c);S.nav={...portal,final:{...c}};fx('coins',{...(visible?c:portal),g:visible?1.05:.82,ref:4,mode:'poi',skipMap:!visible});}return held.Z&&Math.abs(p.a)<.45&&audible();});
++      stopOlderVoice();active=play('v_lw_password',{...c,g:1.6,ref:6,mode:'poi',wet:.1});caption('lw_password');PB.focusEnd=now()+active.dur;const end=now()+active.dur+.12;
++      const lost=await until(()=>repeatPhrase||!held.Z||Math.abs(rel(c.x,c.z).a)>.68||!audible()?'lost':now()>=end);uncap('lw_password');
++      if(lost==='lost'){active.stop(.06);syncSpeechFocus();if(repeatPhrase){repeatPhrase=false;clearInput();}active=null;continue;}
++      PB.caseNotes?.record('lw_password','lw_password',S.scene,S.practice);active=null;break;
++    }}finally{S.replayAction=null;S.nav=null;active?.stop(.06);}me_('good',.2);
+   }
+   world.phase='explore';S.aid='nm_market_arrival';await reach(ARC,2.6);
+   talk(true);const v=S.saved?'s':'l',D={fix:true,x:.2,z:-1.6,g:1.2};cab.fade(.5);await say('nm_market_door',D,{gap:.05});await say('mb2'+v,null,{gap:.08});await say('mb3'+v,D,{gap:.17});
+@@ -917,17 +949,20 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
+       while(!success&&!leave){
+         resumeChoice();world.serviceCueReady=false;cueCaption('Bell ringing. Wait for the latch knock.');
+         const count=world.hasKey?1:2;
+-        fx('bell0',{...LANDING,y:7,g:1.04,ref:7,wet:.56,rate:.81,mode:'poi',invariant:true});
++        const cover=fx('bell0',{...LANDING,y:7,g:1.04,ref:7,wet:.56,rate:.81,mode:'poi',invariant:true});
++        // Exact invariant bell lasts 4.520229s at native rate. Reserve the
++        // measured 1.55s shutter plus key lead and a frame/audio tail margin.
++        const maskLimit=now()+cover.dur-(1.55+.26+.12);
+         const watch=(duration,ready=false)=>until(()=>{
+           if(repeat)return 'repeat';
+           if(take('R'))return 'leave';
+-          if(take('L'))return ready?'success':'early';
++          if(take('L'))return ready&&now()<=maskLimit?'success':'early';
+           return false;
+         },duration);
+         let result=await watch(.74);
+         for(let i=0;!result&&i<count;i++){
+           fx('clunk',{...LANDING,x:LANDING.x+(i===0?-.45:.35),g:.96,ref:4,wet:.14,rate:.98+i*.08,mode:'poi',invariant:true});
+-          if(i===count-1){world.serviceCueReady=true;cueCaption('Latch ready. Lift now.');result=await watch((world.hasKey?2.0:1.55)*soft(),true);}
++          if(i===count-1){world.serviceCueReady=true;cueCaption('Latch ready. Lift now.');result=await watch(Math.max(0,Math.min((world.hasKey?2.0:1.55)*soft(),maskLimit-now())),true);}
+           else{cueCaption('First knock. Wait for the second.');result=await watch(.57);}
+         }
+         clearCue(result==='success');
+@@ -942,7 +977,10 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
+       }
+     }finally{clearCue(success);S.choiceKind=null;S.replayAction=oldReplay;mode('none');caption('');}
+     if(success){
+-      fx(world.hasKey?'ns3_brass_key':'chain',{...LANDING,g:.82,ref:4,wet:.20});await wait(.26);const slide=fx('ns3_shutter_slide',{...LANDING,g:.70,ref:4,wet:.30});await wait(Math.min(1.45,slide.dur+.06));clearServiceSounds();
++      fx(world.hasKey?'ns3_brass_key':'chain',{...LANDING,g:.82,ref:4,wet:.20});
++      // Schedule the shutter against the audio clock now; a later visual
++      // frame cannot postpone it until after the cover has died.
++      const slide=fx('ns3_shutter_slide',{...LANDING,g:.70,ref:4,wet:.30,at:now()+.26});await wait(.26+slide.dur+.06);clearServiceSounds();
+       store.set('epic.lantern.serviceUsed',true);await say('n3m_church_latch_success',null,{gap:.12});return true;
+     }
+     landingAir?.fade(.38,.24);hum.fade(.91,.25);await say('n3m_church_latch_exit',null,{gap:.07});return false;
+@@ -1030,8 +1068,8 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
+   // dangerous quiet interval. The patrol/bells remain a continuing world.
+   S.replayAction=()=>{
+     if(S.mode!=='nave'||helping||busy||caught)return;
+-    helping=true;clearInput();const v=bark('n5m_lantern_help');
+-    wait(v.dur+.08).then(()=>{helping=false;if(S.world===world&&S.mode==='nave')clearInput();},()=>{helping=false;});
++    helping=true;world.repeating=true;clearInput();const v=bark('n5m_lantern_help');
++    wait(v.dur+.08).then(()=>{helping=false;world.repeating=false;if(S.world===world&&S.mode==='nave')clearInput();},()=>{helping=false;world.repeating=false;});
+   };
+   const done = () => me.z <= END;
+   while (!done()) {
+@@ -2170,7 +2208,7 @@ const extraFoley={1:['ns_wind_shear'],2:['ns_relay_chatter'],5:['ns_pipe_drip'],
+ for(const [i,sc] of SC.entries()){const prior=sc.need;sc.need=()=>[...prior(),'ns_survey_knock0','ns_survey_knock1','v_no_survey_hint','v_no_survey_empty','v_n5o_bearing_ahead','v_n5o_bearing_behind','v_n5o_bearing_left','v_n5o_bearing_right',...(extraFoley[i]||[])];}
+ PB.epicOrder=EPIC_ORDER;PB.epicChapters=SC.slice(11).map((v,i)=>({scene:i+11,id:v.id,name:v.name,after:v.after}));
+ // ------------------------------------------------------------------ running order
+-let generation = 0, busyStart = false;
++let generation = 0, busyStart = false, interruption = 0;
+ let lastFocus = null;
+ const levelKeys = ['master','ambience','music','guide','clarity','bearing'];
+ const levels = Object.fromEntries(levelKeys.map(k => [k, store.get(k, k==='master'?.8:(k==='clarity'||k==='bearing')?0:1)]));
+@@ -2218,28 +2256,36 @@ function home() {
+   $('discovery-said').textContent='';
+   $('tapes').hidden = !got.length; $('reel').replaceChildren(...[...got, ...(store.get('last', false) ? [4] : [])].map(n => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n === 4 ? 'The last tape' : 'Tape ' + n; b.onclick = () => listen(n); return b; }));
+ }
++// Title utilities are audio too: stop calibration, comparisons, archive
++// and unsatisfied play gestures on route loss. Never automatically move
++// a headphone preview onto the phone speaker. Gameplay keeps its pause.
++function haltTitleAudio(message) {
++  ++generation;dispatchEvent(new Event('pb-stop-title-media'));
++  PB.cancel(true);PB.me.x=PB.me.z=PB.me.h=0;$('unmute').pause();
++  if(PB.ctx){PB.ctx.suspend().catch(()=>{});if(message)$('check-status').textContent=message;}
++}
+ // The sound stopped without anyone pausing: show the pause menu instead of a silent, frozen scene.
+ PB.onStall = () => {
+   if(document.hidden)return;
+   if (S.scene >= 0) { if ($('game').classList.contains('paused')) return; console.warn('[PB-STALL] audio stopped in scene', S.scene, PB.ctx.state); $('stall').textContent = 'The sound was interrupted. Choose Resume when you are ready.'; pause(true); $('stall').hidden = false; return; }
+-  PB.resumeAudio().catch(() => {}); if (PB.busy()) { console.warn('[PB-STALL] audio stopped on the title screen', PB.ctx.state); PB.cancel(); $('check-status').textContent = 'The sound was interrupted. Try again.'; }
++  if(PB.busy()||[...PB.srcs].some(s=>!s.dead&&!s.stopping)){++interruption;haltTitleAudio('Sound interrupted. Select a title control to play it again.');}
+ };
+ // The app calls this when headphones are unplugged or drop out.
+-PB.onUnplug = () => { PB.caseNotes?.stop();if (S.scene < 0 || $('game').classList.contains('paused')) return; pause(true); $('stall').textContent = 'Your headphones were disconnected. Plug them back in, then choose Resume.'; $('stall').hidden = false; };
++PB.onUnplug = () => { ++interruption;PB.caseNotes?.stop();if(S.scene<0){haltTitleAudio('Headphones disconnected. Reconnect them, then choose a sound or Play.');return;}if (!$('game').classList.contains('paused'))pause(true);else PB.ctx?.suspend().catch(()=>{}); $('stall').textContent = 'Your headphones were disconnected. Plug them back in, then choose Resume.'; $('stall').hidden = false; };
+ async function go(i,practice=false) {
+-  if (busyStart) return; PB.caseNotes?.stop();busyStart = true; const a = $('unmute'); a.play && a.play().catch(() => {});
+-  try { await PB.start(); $('game').focus(); run(i,practice); }
++  if (busyStart) return; PB.caseNotes?.stop();busyStart = true; const guard=interruption;const a = $('unmute'); a.play && a.play().catch(() => {});
++  try { await PB.start(); if(guard!==interruption||document.hidden)return;$('game').focus(); run(i,practice); }
+   catch(e) { $('ready').textContent = 'Audio could not start. Try Play again.'; console.error(e); }
+   finally { busyStart = false; }
+ }
+ async function listen(n) {
+-  try { await PB.start(); } catch (e) { $('said').textContent = 'Audio could not start. Try again.'; return; } const g=++generation; PB.cancel(); try { await need(['v_x' + n, 'tapeon', 'tapehiss']); } catch(e) { if(e instanceof PB.Stop)return; throw e; } if(g!==generation)return; $('said').textContent = L['x' + n][1]; me_('tapeon', .5); const h = play('tapehiss', { fix: true, x: 0, z: -.7, g: .4, loop: true }), s = play('v_x' + n, { fix: true, x: 0, z: -.7, g: 1.2, ref: 3, mode: 'poi' });
++  const g=++generation;try { await PB.start(); } catch (e) { $('said').textContent = 'Audio could not start. Try again.'; return; } if(g!==generation||document.hidden)return;PB.cancel(); try { await need(['v_x' + n, 'tapeon', 'tapehiss']); } catch(e) { if(e instanceof PB.Stop)return; throw e; } if(g!==generation)return; $('said').textContent = L['x' + n][1]; me_('tapeon', .5); const h = play('tapehiss', { fix: true, x: 0, z: -.7, g: .4, loop: true }), s = play('v_x' + n, { fix: true, x: 0, z: -.7, g: 1.2, ref: 3, mode: 'poi' });
+   wait(s.dur + .3).then(() => h.stop(.2), () => {});
+ }
+ async function listenDiscovery(entry){
+   if(S.scene>=0||!L[entry?.line]||!PB.index['v_'+entry.line])return;
+   try{
+-    await PB.start();const g=++generation;PB.cancel();
++    const g=++generation;await PB.start();if(g!==generation||document.hidden)return;PB.cancel();
+     $('discovery-said').textContent='Loading discovered voice…';await need(['v_'+entry.line,'tapeon']);
+     if(g!==generation)return;
+     put(0,0);PB.setRoom(.6,.12,3200,.025);me_('tapeon',.28);await wait(.22);
+@@ -2258,7 +2304,7 @@ for(const k of levelKeys){
+ $('audio-check').onclick = async () => {
+   if(busyStart||S.scene>=0)return;
+   const g=++generation; $('check-status').textContent = 'Checking sound…'; $('audio-check').disabled=true;
+-  try { await PB.start(); PB.cancel(); put(0,0); PB.setRoom(.5,0); await need(['v_i3','v_i4']); if(g!==generation)return;
++  try { await PB.start();if(g!==generation||document.hidden)return;PB.cancel(); put(0,0); PB.setRoom(.5,0); await need(['v_i3','v_i4']); if(g!==generation)return;
+     for(const [id,x] of [['i3',-1.5],['i4',1.5]]) { const sound=play('v_'+id,{fix:true,x,z:-.1,g:1.2,mode:'poi',wet:0}); await wait(sound.dur+.45); }
+     if(g===generation)$('check-status').textContent='If left and right were reversed, swap your headphones. Set a comfortable volume, then play.';
+   } catch(e) { if(!(e instanceof PB.Stop))$('check-status').textContent='Sound check failed. Try again.'; }
+@@ -2270,11 +2316,11 @@ PB.go = go; PB.scenes = SC;
+ window.render_game_to_text = () => JSON.stringify({scene:S.scene,name:SC[S.scene]?.name||'Title screen',area:S.area||null,mode:S.mode,world:S.world||null,chapter:SC[S.scene]?.id||null,choiceKind:S.choiceKind||null,paused:$('game').classList.contains('paused'),caption:$('cap').textContent,falls:S.falls,controls:[...$('pad').querySelectorAll('button')].map(b=>b.textContent),audio:PB.ctx?.state||'not started'});
+ $('begin').onclick = () => go(0); $('practice-combat').onclick=()=>go(8,true); $('cont').onclick = () => go(store.get('at', 0));
+ $('pause').onclick=()=>pause(true);
+-$('resume').onclick=async()=>{PB.caseNotes?.stop();try{await PB.resumeAudio(3500);pause(false);$('unmute').play().catch(()=>{});}catch(e){$('stall').textContent='The sound is still interrupted. Try Resume again.';$('stall').hidden=false;}};
++$('resume').onclick=async()=>{const guard=interruption;PB.caseNotes?.stop();try{await PB.resumeAudio(3500);if(guard!==interruption||document.hidden){if($('game').classList.contains('paused'))PB.ctx?.suspend().catch(()=>{});return;}pause(false);$('unmute').play().catch(()=>{});}catch(e){$('stall').textContent='The sound is still interrupted. Try Resume again.';$('stall').hidden=false;}};
+ $('quit').onclick=async()=>{PB.caseNotes?.stop();try{await PB.resumeAudio(2500);}catch(e){location.reload();return;}home();$('unmute').pause();$('begin').focus();};
+-$('again').onclick=async()=>{PB.caseNotes?.stop();try{await PB.resumeAudio(2500);}catch(e){$('stall').hidden=false;return;}go(S.scene,S.practice);};
++$('again').onclick=async()=>{const guard=interruption;PB.caseNotes?.stop();try{await PB.resumeAudio(2500);if(guard!==interruption||document.hidden){if($('game').classList.contains('paused'))PB.ctx?.suspend().catch(()=>{});return;}}catch(e){$('stall').hidden=false;return;}go(S.scene,S.practice);};
+ $('caps').checked = S.caps; $('caps').onchange = e => { S.caps = e.target.checked; store.set('caps', S.caps); if (!S.caps) caption(''); };
+-document.addEventListener('visibilitychange', () => { if (document.hidden && S.scene >= 0) pause(true); });
++document.addEventListener('visibilitychange', () => { if (!document.hidden)return;++interruption;if(S.scene>=0)pause(true);else haltTitleAudio(''); });
+ addEventListener('contextmenu', e => { if (S.scene >= 0) e.preventDefault(); });
+ home();
+ // fetch the opening before anyone presses Play
+diff --git a/hrtf-demo.js b/hrtf-demo.js
+index 9d23ab4..dcaafa2 100644
+--- a/hrtf-demo.js
++++ b/hrtf-demo.js
+@@ -24,6 +24,7 @@ async function start(kind){if(active||PB.state.scene>=0||$('cal-practice').disab
+  }
+  if(valid(g)){stop();status.textContent='Finished. Choose another profile and replay the same sample.';}
+  }catch(e){if(valid(g)){stop();status.textContent='Comparison could not play; please retry.';console.error(e)}}}
++ addEventListener('pb-stop-title-media',()=>{if(active)stop();});
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>start(keys[i])));$('hrtf-stop').addEventListener('click',stop);
+  new MutationObserver(()=>{if($('home').hidden&&active)stop()}).observe($('home'),{attributes:true,attributeFilter:['hidden']});
+ })();
+diff --git a/hrtf-renderer.js b/hrtf-renderer.js
+index 91ec7d4..8e53287 100644
+--- a/hrtf-renderer.js
++++ b/hrtf-renderer.js
+@@ -60,7 +60,7 @@ const PBHRTF=(()=>{
+       if(this.dead)return;const i=index(x,y,z), t=this.ctx.currentTime;
+       if(i===this.last)return;
+       if(this.last<0){updates++;this.cv[0].buffer=response(this.ctx,this.ds,i);this.g[0].gain.value=1;this.last=i;return}
+-      if(t<this.nextAt){deferred++;return;} // next spatial update catches the newest direction.
++      if(t<this.nextAt){deferred++;return false;} // next spatial update catches the newest direction.
+       updates++;
+       const a=this.active,b=1-a;this.cv[b].buffer=response(this.ctx,this.ds,i);
+       // Linear crossfade avoids doubling identical correlated signals.

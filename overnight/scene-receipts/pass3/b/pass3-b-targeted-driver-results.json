@@ -1,0 +1,446 @@
+[
+  {
+    "chooseReg": "L",
+    "chooseWater": "L",
+    "explore": false,
+    "out": [
+      {
+        "id": "epb-register",
+        "seconds": 176.2,
+        "opened": false,
+        "closedChecked": true,
+        "openChecked": false,
+        "traversed": false,
+        "errors": 0,
+        "visited": [
+          "Retained registry",
+          "Custodial ledger",
+          "Pending dispatch",
+          "Audit latch",
+          "Lower stair"
+        ]
+      },
+      {
+        "id": "epb-works",
+        "seconds": 156.6,
+        "opened": false,
+        "closedChecked": true,
+        "openChecked": false,
+        "traversed": false,
+        "errors": 0,
+        "visited": [
+          "Intake pump",
+          "Distribution bridge",
+          "Drain catwalk",
+          "Lower walkway"
+        ]
+      },
+      {
+        "id": "epb-chapel",
+        "seconds": 139,
+        "opened": false,
+        "closedChecked": true,
+        "openChecked": false,
+        "traversed": false,
+        "errors": 0,
+        "visited": [
+          "First opening",
+          "Ringing steps",
+          "Carved screen opening"
+        ]
+      }
+    ],
+    "discoveries": [],
+    "browserRouteDiagnostics": []
+  },
+  {
+    "chooseReg": "R",
+    "chooseWater": "L",
+    "explore": false,
+    "out": [
+      {
+        "id": "epb-register",
+        "seconds": 169.8,
+        "opened": true,
+        "closedChecked": true,
+        "openChecked": true,
+        "traversed": true,
+        "errors": 0,
+        "visited": [
+          "Retained registry",
+          "Custodial ledger",
+          "Pending dispatch",
+          "Lower stair"
+        ]
+      },
+      {
+        "id": "epb-works",
+        "seconds": 156.2,
+        "opened": false,
+        "closedChecked": true,
+        "openChecked": false,
+        "traversed": false,
+        "errors": 0,
+        "visited": [
+          "Intake pump",
+          "Distribution bridge",
+          "Drain catwalk",
+          "Lower walkway"
+        ]
+      },
+      {
+        "id": "epb-chapel",
+        "seconds": 139,
+        "opened": false,
+        "closedChecked": true,
+        "openChecked": false,
+        "traversed": false,
+        "errors": 0,
+        "visited": [
+          "First opening",
+          "Ringing steps",
+          "Carved screen opening"
+        ]
+      }
+    ],
+    "discoveries": [],
+    "browserRouteDiagnostics": []
+  },
+  {
+    "chooseReg": "L",
+    "chooseWater": "L",
+    "explore": true,
+    "out": [
+      {
+        "id": "epb-register",
+        "seconds": 195.1,
+        "opened": false,
+        "closedChecked": true,
+        "openChecked": false,
+        "traversed": false,
+        "errors": 0,
+        "visited": [
+          "Retained registry",
+          "Custodial ledger",
+          "Pending dispatch",
+          "Audit latch",
+          "Lower stair"
+        ],
+        "discovered": "register-copy"
+      },
+      {
+        "id": "epb-works",
+        "seconds": 179.6,
+        "opened": true,
+        "closedChecked": true,
+        "openChecked": true,
+        "traversed": true,
+        "errors": 0,
+        "visited": [
+          "Intake pump",
+          "Distribution bridge",
+          "Drain catwalk",
+          "Lower walkway"
+        ],
+        "discovered": "works-bypass"
+      },
+      {
+        "id": "epb-chapel",
+        "seconds": 184,
+        "opened": true,
+        "closedChecked": true,
+        "openChecked": true,
+        "traversed": true,
+        "errors": 0,
+        "visited": [
+          "First opening",
+          "Ringing steps",
+          "Carved screen opening"
+        ],
+        "discovered": "chapel-practice"
+      }
+    ],
+    "discoveries": [
+      {
+        "id": "register-copy",
+        "title": "An unopened appeal",
+        "line": "nb_rx1"
+      },
+      {
+        "id": "works-bypass",
+        "title": "The maintenance bypass",
+        "line": "nb_wx1"
+      },
+      {
+        "id": "chapel-practice",
+        "title": "A door from the outside",
+        "line": "nb_cx1"
+      }
+    ],
+    "browserRouteDiagnostics": [
+      {
+        "area": "Register of the Lost",
+        "event": "geometry",
+        "t": 21.679999999999715,
+        "id": "staff-closed",
+        "clear": false,
+        "sight": false,
+        "expected": false
+      },
+      {
+        "area": "The Drowned Works",
+        "event": "geometry",
+        "t": 209.9199999999925,
+        "id": "grate-closed",
+        "clear": false,
+        "sight": false,
+        "expected": false
+      },
+      {
+        "area": "The Drowned Works",
+        "event": "geometry",
+        "t": 236.1199999999873,
+        "id": "grate-open",
+        "clear": true,
+        "sight": true,
+        "expected": true
+      },
+      {
+        "area": "The Drowned Works",
+        "event": "walked",
+        "t": 239.99999999998653,
+        "id": "grate",
+        "me": {
+          "x": -17.478729912448436,
+          "z": 7.387458553792803,
+          "h": -1.3300000000000005
+        }
+      },
+      {
+        "area": "The Listening Chapel",
+        "event": "geometry",
+        "t": 387.1200000000504,
+        "id": "aisle-closed",
+        "clear": false,
+        "sight": false,
+        "expected": false
+      },
+      {
+        "area": "The Listening Chapel",
+        "event": "geometry",
+        "t": 387.1200000000504,
+        "id": "threshold-closed",
+        "clear": false,
+        "sight": false,
+        "expected": false
+      },
+      {
+        "area": "The Listening Chapel",
+        "event": "geometry",
+        "t": 422.56000000006856,
+        "id": "aisle-open",
+        "clear": true,
+        "sight": true,
+        "expected": true
+      },
+      {
+        "area": "The Listening Chapel",
+        "event": "geometry",
+        "t": 422.56000000006856,
+        "id": "threshold-open",
+        "clear": true,
+        "sight": true,
+        "expected": true
+      },
+      {
+        "area": "The Listening Chapel",
+        "event": "walked",
+        "t": 426.7600000000707,
+        "id": "threshold",
+        "me": {
+          "x": 19.175195757401177,
+          "z": 4.805055217079248,
+          "h": 0.6299999999999999
+        }
+      },
+      {
+        "area": "The Listening Chapel",
+        "event": "walked",
+        "t": 484.48000000010023,
+        "id": "aisle",
+        "me": {
+          "x": -13.572573886153599,
+          "z": -14.409916776516623,
+          "h": 1.4700000000000006
+        }
+      }
+    ]
+  },
+  {
+    "chooseReg": "R",
+    "chooseWater": "R",
+    "explore": true,
+    "out": [
+      {
+        "id": "epb-register",
+        "seconds": 188.8,
+        "opened": true,
+        "closedChecked": true,
+        "openChecked": true,
+        "traversed": true,
+        "errors": 0,
+        "visited": [
+          "Retained registry",
+          "Custodial ledger",
+          "Pending dispatch",
+          "Lower stair"
+        ],
+        "discovered": "register-copy"
+      },
+      {
+        "id": "epb-works",
+        "seconds": 183.5,
+        "opened": true,
+        "closedChecked": true,
+        "openChecked": true,
+        "traversed": true,
+        "errors": 0,
+        "visited": [
+          "Intake pump",
+          "Distribution bridge",
+          "Drain catwalk",
+          "Lower walkway"
+        ],
+        "discovered": "works-bypass"
+      },
+      {
+        "id": "epb-chapel",
+        "seconds": 185.8,
+        "opened": false,
+        "closedChecked": true,
+        "openChecked": false,
+        "traversed": false,
+        "errors": 0,
+        "visited": [
+          "First opening",
+          "Ringing steps",
+          "Carved screen opening"
+        ],
+        "discovered": "chapel-practice"
+      }
+    ],
+    "discoveries": [
+      {
+        "id": "register-copy",
+        "title": "An unopened appeal",
+        "line": "nb_rx1"
+      },
+      {
+        "id": "works-bypass",
+        "title": "The maintenance bypass",
+        "line": "nb_wx1"
+      },
+      {
+        "id": "chapel-practice",
+        "title": "A door from the outside",
+        "line": "nb_cx1"
+      }
+    ],
+    "browserRouteDiagnostics": [
+      {
+        "area": "Register of the Lost",
+        "event": "geometry",
+        "t": 21.679999999999715,
+        "id": "staff-closed",
+        "clear": false,
+        "sight": false,
+        "expected": false
+      },
+      {
+        "area": "Register of the Lost",
+        "event": "geometry",
+        "t": 179.8799999999985,
+        "id": "staff-open",
+        "clear": true,
+        "sight": true,
+        "expected": true
+      },
+      {
+        "area": "Register of the Lost",
+        "event": "walked",
+        "t": 182.03999999999806,
+        "id": "staff",
+        "me": {
+          "x": -10.625570495278785,
+          "z": -22.940844781676645,
+          "h": -3.0799999999999987
+        }
+      },
+      {
+        "area": "The Drowned Works",
+        "event": "geometry",
+        "t": 203.23999999999384,
+        "id": "grate-closed",
+        "clear": false,
+        "sight": false,
+        "expected": false
+      },
+      {
+        "area": "The Drowned Works",
+        "event": "geometry",
+        "t": 229.43999999998863,
+        "id": "grate-open",
+        "clear": true,
+        "sight": true,
+        "expected": true
+      },
+      {
+        "area": "The Drowned Works",
+        "event": "walked",
+        "t": 233.31999999998786,
+        "id": "grate",
+        "me": {
+          "x": -17.478729912448436,
+          "z": 7.387458553792803,
+          "h": -1.3300000000000005
+        }
+      },
+      {
+        "area": "The Listening Chapel",
+        "event": "geometry",
+        "t": 384.64000000004916,
+        "id": "aisle-closed",
+        "clear": false,
+        "sight": false,
+        "expected": false
+      },
+      {
+        "area": "The Listening Chapel",
+        "event": "geometry",
+        "t": 384.64000000004916,
+        "id": "threshold-closed",
+        "clear": false,
+        "sight": false,
+        "expected": false
+      },
+      {
+        "area": "The Listening Chapel",
+        "event": "geometry",
+        "t": 419.7600000000671,
+        "id": "aisle-flooded",
+        "clear": false,
+        "sight": false,
+        "expected": false
+      },
+      {
+        "area": "The Listening Chapel",
+        "event": "geometry",
+        "t": 419.7600000000671,
+        "id": "threshold-flooded",
+        "clear": false,
+        "sight": false,
+        "expected": false
+      }
+    ]
+  }
+]

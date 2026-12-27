@@ -1,0 +1,494 @@
+[
+  {
+    "id": "epbr01",
+    "speaker": "ear",
+    "text": "Stop. There is a room behind the stairs. Hear that dry little scratching? Someone has been keeping accounts down here.",
+    "intent": "hushed warning"
+  },
+  {
+    "id": "epbr02",
+    "speaker": "pro",
+    "text": "I thought the Lantern House was a refuge. Why does it need an office?",
+    "intent": "doubt"
+  },
+  {
+    "id": "epbr03",
+    "speaker": "ear",
+    "text": "Church and corporation. One issues a blessing, the other issues a receipt. The poor get both.",
+    "intent": "bitter"
+  },
+  {
+    "id": "epbr04",
+    "speaker": "archivist",
+    "text": "Department of transfer. State your given name, your household and the date on your ration card.",
+    "intent": "recorded official"
+  },
+  {
+    "id": "epbr05",
+    "speaker": "pro",
+    "text": "A recording. No one came back to turn it off.",
+    "intent": "observational"
+  },
+  {
+    "id": "epbr06",
+    "speaker": "ear",
+    "text": "Three departments. Find the clicking typewriter first. Listen as you move; these shelves make the echoes sound like doors.",
+    "intent": "navigation"
+  },
+  {
+    "id": "epbr07",
+    "speaker": "archivist",
+    "text": "Mara Venn. Household twelve. Retained by family. Mark one bell, one bell, then two bells.",
+    "intent": "record clue"
+  },
+  {
+    "id": "epbr08",
+    "speaker": "pro",
+    "text": "A person reduced to a sound and a stamp.",
+    "intent": "disgust"
+  },
+  {
+    "id": "epbr09",
+    "speaker": "ear",
+    "text": "That is the record for retained. Remember its little three-part signature. Now find the rattling chain to the east.",
+    "intent": "navigation"
+  },
+  {
+    "id": "epbr10",
+    "speaker": "archivist",
+    "text": "Ivo Tern. Household seventeen. Transferred to custodial care. Mark two bells, one bell, then one bell.",
+    "intent": "record clue"
+  },
+  {
+    "id": "epbr11",
+    "speaker": "pro",
+    "text": "Custodial care. What a lovely phrase to put over a locked door.",
+    "intent": "angry quiet"
+  },
+  {
+    "id": "epbr12",
+    "speaker": "ear",
+    "text": "The third should be a worn-out bell beside the dispatch desk. Try going back around the shelves.",
+    "intent": "navigation"
+  },
+  {
+    "id": "epbr13",
+    "speaker": "archivist",
+    "text": "Edda Sorn. Household nine. Status pending verification. Mark one bell, two bells, then one bell.",
+    "intent": "record clue"
+  },
+  {
+    "id": "epbr14",
+    "speaker": "ear",
+    "text": "Three signatures. Hear the one on the dispatch wax cylinder. Choose retained, transferred or pending. Keep your ears on the groups, not the pitch.",
+    "intent": "puzzle instruction"
+  },
+  {
+    "id": "epbr15",
+    "speaker": "ear",
+    "text": "No. Let me replay it. Count the spaces between the groups. No alarm if we make a mistake on a copy.",
+    "intent": "gentle correction"
+  },
+  {
+    "id": "epbr16",
+    "speaker": "ear",
+    "text": "Right. That determines the seal on this cylinder. But it is the original ledger we need.",
+    "intent": "affirm"
+  },
+  {
+    "id": "epbr17",
+    "speaker": "tan",
+    "text": "By order of the joint civic authority, all unauthorized copying of family records is forbidden.",
+    "intent": "sterile recorded announcement"
+  },
+  {
+    "id": "epbr18",
+    "speaker": "pro",
+    "text": "If we open the drawer, the alarm will reach the stairs. If we leave it, nobody has proof.",
+    "intent": "decision"
+  },
+  {
+    "id": "epbr19",
+    "speaker": "ear",
+    "text": "We can take a rubbing of the names or leave the originals untouched. A rubbing will wake the old warning bell, so we will have to leave by the quieter passage.",
+    "intent": "choice instructions"
+  },
+  {
+    "id": "epbr20",
+    "speaker": "pro",
+    "text": "Take the rubbing. Names are all some families have left.",
+    "intent": "resolve"
+  },
+  {
+    "id": "epbr21",
+    "speaker": "pro",
+    "text": "Leave the pages. If they catch us, nobody gets told anything.",
+    "intent": "resolve"
+  },
+  {
+    "id": "epbr22",
+    "speaker": "ear",
+    "text": "The little clicking thing beside the exit is the alarm reset. Find it before we leave. Do not trail the loud bell; that leads back upstairs.",
+    "intent": "urgent navigation"
+  },
+  {
+    "id": "epbr23",
+    "speaker": "ear",
+    "text": "This automatic audit is looking for the open drawer, not for us. Close the latch to cut the noise.",
+    "intent": "recovery"
+  },
+  {
+    "id": "epbr24",
+    "speaker": "pro",
+    "text": "I have the names. I wish I knew where to bring them.",
+    "intent": "reflective"
+  },
+  {
+    "id": "epbr25",
+    "speaker": "ear",
+    "text": "We know the words they used for the disappearances. That is a place to start.",
+    "intent": "resolve"
+  },
+  {
+    "id": "epbr26",
+    "speaker": "pro",
+    "text": "We need to keep going down.",
+    "intent": "transition"
+  },
+  {
+    "id": "epbw01",
+    "speaker": "ear",
+    "text": "Water. Not a river; listen to the throb. This is something built to move water.",
+    "intent": "suspense"
+  },
+  {
+    "id": "epbw02",
+    "speaker": "pro",
+    "text": "Why would a crypt need pumps this big?",
+    "intent": "unease"
+  },
+  {
+    "id": "epbw03",
+    "speaker": "ear",
+    "text": "We are beneath Dusklight. Old systems kept the city alive long before they put their crosses on them.",
+    "intent": "history"
+  },
+  {
+    "id": "epbw04",
+    "speaker": "ear",
+    "text": "The sluice ahead is too deep to cross. Find the pump on the left. The repeating knock gets faster as you approach it.",
+    "intent": "navigation"
+  },
+  {
+    "id": "epbw05",
+    "speaker": "pro",
+    "text": "This thing is trying to work. It cannot get the water out.",
+    "intent": "observation"
+  },
+  {
+    "id": "epbw06",
+    "speaker": "ear",
+    "text": "There are two pressure lines. When the pressure climbs, the pipe whistles. If we let it fall too far, there is a heavy knock. Hold the fill or drain control to bring it into the quiet band.",
+    "intent": "puzzle instruction"
+  },
+  {
+    "id": "epbw07",
+    "speaker": "ear",
+    "text": "Too high. Open the drain, not the fill.",
+    "intent": "guidance"
+  },
+  {
+    "id": "epbw08",
+    "speaker": "ear",
+    "text": "Too low. Let water into the line.",
+    "intent": "guidance"
+  },
+  {
+    "id": "epbw09",
+    "speaker": "ear",
+    "text": "There. The knocking stopped. The first gate has released.",
+    "intent": "reward"
+  },
+  {
+    "id": "epbw10",
+    "speaker": "pro",
+    "text": "The smaller pipe feels hollow. It runs under the walkway.",
+    "intent": "observation"
+  },
+  {
+    "id": "epbw11",
+    "speaker": "ear",
+    "text": "Follow the hollow tapping to the distribution bridge. It changes as we walk over the channels.",
+    "intent": "navigation"
+  },
+  {
+    "id": "epbw12",
+    "speaker": "tan",
+    "text": "Failure to maintain minimum head will result in redistribution of civic water allotment.",
+    "intent": "recorded authority"
+  },
+  {
+    "id": "epbw13",
+    "speaker": "ear",
+    "text": "Two branches. The east channel goes to the street cisterns. The west one goes further down. We need enough pressure in the lower branch, but the city will lose its supply if we shut the other one entirely.",
+    "intent": "stakes"
+  },
+  {
+    "id": "epbw14",
+    "speaker": "pro",
+    "text": "We can keep both alive. It will take longer.",
+    "intent": "humane option"
+  },
+  {
+    "id": "epbw15",
+    "speaker": "pro",
+    "text": "We cannot stay here. Send the pressure down.",
+    "intent": "pragmatic option"
+  },
+  {
+    "id": "epbw16",
+    "speaker": "ear",
+    "text": "The side with the stronger surge is getting more water. Use the two branch valves. Balance them, then hold steady while the gate fills.",
+    "intent": "puzzle instruction"
+  },
+  {
+    "id": "epbw17",
+    "speaker": "ear",
+    "text": "The lower branch is losing water. Open its valve.",
+    "intent": "guidance"
+  },
+  {
+    "id": "epbw18",
+    "speaker": "ear",
+    "text": "Hear that thin rushing? The street channel is being starved. Open it a little more.",
+    "intent": "guidance"
+  },
+  {
+    "id": "epbw19",
+    "speaker": "ear",
+    "text": "Both channels are carrying water. The lower gate is opening slowly.",
+    "intent": "reward"
+  },
+  {
+    "id": "epbw20",
+    "speaker": "ear",
+    "text": "Street branch shut. The lower gate is opening quickly.",
+    "intent": "reward"
+  },
+  {
+    "id": "epbw21",
+    "speaker": "ear",
+    "text": "The floor is wet. Hear the falling water on the far side? That is the final drain. Follow it along the dry catwalk.",
+    "intent": "navigation"
+  },
+  {
+    "id": "epbw22",
+    "speaker": "pro",
+    "text": "The water smells wrong.",
+    "intent": "unease"
+  },
+  {
+    "id": "epbw23",
+    "speaker": "ear",
+    "text": "The counterweight is stuck. Pull and release when the chain falls quiet. Listen for the latch to catch, then brace again.",
+    "intent": "puzzle instruction"
+  },
+  {
+    "id": "epbw24",
+    "speaker": "ear",
+    "text": "It is slipping. Release and let the counterweight settle. We have not lost the gate.",
+    "intent": "recovery"
+  },
+  {
+    "id": "epbw25",
+    "speaker": "pro",
+    "text": "There. It caught.",
+    "intent": "reward"
+  },
+  {
+    "id": "epbw26",
+    "speaker": "ear",
+    "text": "You can hear the lower chamber now. The machinery up here was keeping that whole space drowned.",
+    "intent": "discovery"
+  },
+  {
+    "id": "epbw27",
+    "speaker": "pro",
+    "text": "Whatever they were hiding, it was not only under stone.",
+    "intent": "foreshadow"
+  },
+  {
+    "id": "epbw28",
+    "speaker": "ear",
+    "text": "The walkway is clear. Go through.",
+    "intent": "transition"
+  },
+  {
+    "id": "epbc01",
+    "speaker": "ear",
+    "text": "A chapel. No congregation. Listen to how much of that room has disappeared behind the screens.",
+    "intent": "discovery"
+  },
+  {
+    "id": "epbc02",
+    "speaker": "pro",
+    "text": "The water and the machinery are gone. It is like being inside a breath.",
+    "intent": "quiet"
+  },
+  {
+    "id": "epbc03",
+    "speaker": "ear",
+    "text": "Do not trust the loudest sound in here. The altar is behind a stone wall; its echo will reach you through the side doors. We need to map the openings.",
+    "intent": "instruction"
+  },
+  {
+    "id": "epbc04",
+    "speaker": "ear",
+    "text": "The little drip marks the first opening. Walk to it. Notice how the reflection moves as you round the corner.",
+    "intent": "navigation"
+  },
+  {
+    "id": "epbc05",
+    "speaker": "mum",
+    "text": "A room need not be bright to be safe. A room needs a door that opens from the inside.",
+    "intent": "recorded tender voice"
+  },
+  {
+    "id": "epbc06",
+    "speaker": "pro",
+    "text": "Who was that meant for?",
+    "intent": "unsettled"
+  },
+  {
+    "id": "epbc07",
+    "speaker": "ear",
+    "text": "An old lesson cylinder. These rooms used to teach children to navigate by echo. Maybe before the church took over.",
+    "intent": "speculative"
+  },
+  {
+    "id": "epbc08",
+    "speaker": "ear",
+    "text": "Stand here and listen to these two calls. One echoes from the open side, the other dies behind a screen. Tell me which is clear.",
+    "intent": "puzzle instruction"
+  },
+  {
+    "id": "epbc09",
+    "speaker": "ear",
+    "text": "That was the screened one. Listen again; compare the tail and the two ears.",
+    "intent": "correction"
+  },
+  {
+    "id": "epbc10",
+    "speaker": "ear",
+    "text": "Yes. An open path sounds nearer even when the source is further away.",
+    "intent": "reward"
+  },
+  {
+    "id": "epbc11",
+    "speaker": "ear",
+    "text": "Find the chain on the far side. Pass through whichever opening makes the footsteps ring.",
+    "intent": "navigation"
+  },
+  {
+    "id": "epbc12",
+    "speaker": "pro",
+    "text": "There is a place to sit here. Worn wood under my fingers.",
+    "intent": "quiet"
+  },
+  {
+    "id": "epbc13",
+    "speaker": "ear",
+    "text": "Take a breath. We have spent all night listening for things trying to kill us. There must have been a time when sound meant something else.",
+    "intent": "character moment"
+  },
+  {
+    "id": "epbc14",
+    "speaker": "pro",
+    "text": "A voice through a wall meant somebody was home.",
+    "intent": "memory"
+  },
+  {
+    "id": "epbc15",
+    "speaker": "ear",
+    "text": "Hold on to that.",
+    "intent": "soft"
+  },
+  {
+    "id": "epbc16",
+    "speaker": "archivist",
+    "text": "Instruction record forty-five. The purpose of the exercise is to find a familiar voice without following a physical guide.",
+    "intent": "recorded lesson"
+  },
+  {
+    "id": "epbc17",
+    "speaker": "ear",
+    "text": "The voice will ring from different recesses. Turn towards the source before you answer. Listen to its reflection, and press mark when it is in front of you.",
+    "intent": "direction exercise"
+  },
+  {
+    "id": "epbc18",
+    "speaker": "ear",
+    "text": "You are facing a reflection. Slowly turn until the voice is centred and clearer.",
+    "intent": "correction"
+  },
+  {
+    "id": "epbc19",
+    "speaker": "ear",
+    "text": "We have the path. There is another lesson marked private. We can listen to a copy or shut it away and leave the room as we found it.",
+    "intent": "choice instruction"
+  },
+  {
+    "id": "epbc20",
+    "speaker": "pro",
+    "text": "Let me hear it.",
+    "intent": "curious"
+  },
+  {
+    "id": "epbc21",
+    "speaker": "pro",
+    "text": "No. It belonged to someone. Leave it there.",
+    "intent": "respectful"
+  },
+  {
+    "id": "epbc22",
+    "speaker": "archivist",
+    "text": "Private record. In future sessions, no names are to be spoken. Each learner will be assigned a number. Water is to remain above the indicated line at all times.",
+    "intent": "recorded threat"
+  },
+  {
+    "id": "epbc23",
+    "speaker": "pro",
+    "text": "What kind of lesson needs water? What happened to the children?",
+    "intent": "fear"
+  },
+  {
+    "id": "epbc24",
+    "speaker": "ear",
+    "text": "I cannot answer that. Not yet.",
+    "intent": "uncertainty"
+  },
+  {
+    "id": "epbc25",
+    "speaker": "ear",
+    "text": "One last opening. Follow the single bell beyond the carved screen. This time hear the gap rather than the wall.",
+    "intent": "navigation"
+  },
+  {
+    "id": "epbc26",
+    "speaker": "pro",
+    "text": "Keep your voice where it is. I do not want to lose it.",
+    "intent": "intimate"
+  },
+  {
+    "id": "epbc27",
+    "speaker": "ear",
+    "text": "I am here.",
+    "intent": "reassurance"
+  },
+  {
+    "id": "epbc28",
+    "speaker": "ear",
+    "text": "The door is open.",
+    "intent": "transition"
+  }
+]

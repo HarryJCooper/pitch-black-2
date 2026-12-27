@@ -1,0 +1,96 @@
+[
+  {
+    "chapter": "epD-ward",
+    "seen": [
+      "ward-witness",
+      "ward-bypass"
+    ],
+    "phaseHistory": [
+      [
+        "arrival",
+        "skip",
+        3.904
+      ],
+      [
+        "arrival",
+        "none",
+        46.944
+      ],
+      [
+        "walk",
+        "skip",
+        55.056
+      ],
+      [
+        "walk",
+        "walk",
+        63.52
+      ],
+      [
+        "discovery",
+        "none",
+        71.41866666666667
+      ],
+      [
+        "walk",
+        "walk",
+        87.888
+      ],
+      [
+        "discovery",
+        "none",
+        103.46133333333333
+      ],
+      [
+        "walk",
+        "walk",
+        111.584
+      ],
+      [
+        "listen",
+        "walk",
+        123.232
+      ]
+    ],
+    "world": {
+      "part": "d",
+      "chapter": "Examination Ward",
+      "phase": "listen",
+      "stage": 0,
+      "solved": 0,
+      "errors": 0,
+      "near": null,
+      "discoveries": [
+        "ward-witness",
+        "ward-bypass"
+      ],
+      "discoveryClues": [
+        {
+          "id": "ward-witness",
+          "x": -22,
+          "z": -10
+        },
+        {
+          "id": "ward-bypass",
+          "x": 23,
+          "z": -28
+        }
+      ],
+      "destination": "Admitting room",
+      "discovery": null,
+      "focused": 0
+    },
+    "falls": 0,
+    "maxBolts": 0,
+    "storage": [
+      [
+        "pbopening.discoveries",
+        "[{\"id\":\"ward-witness\",\"title\":\"An unofficial register\",\"line\":\"dc_ward_testimony\"},{\"id\":\"ward-bypass\",\"title\":\"The maintenance bypass\",\"line\":\"dc_ward_service\"}]"
+      ],
+      [
+        "pbopening.epic.wardBypass",
+        "true"
+      ]
+    ]
+  }
+]

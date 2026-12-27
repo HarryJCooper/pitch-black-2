@@ -1,0 +1,76 @@
+{
+  "url": "http://127.0.0.1:53937/",
+  "demos": [
+    {
+      "id": "D1",
+      "demo": "directions",
+      "seen": [
+        {
+          "n": "lw_throw",
+          "profile": "D1"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "demo": "depth",
+      "seen": [
+        {
+          "n": "lw_throw",
+          "profile": "D1"
+        },
+        {
+          "n": "lw_drip",
+          "profile": "D2"
+        },
+        {
+          "n": "step0",
+          "profile": "D2"
+        }
+      ]
+    },
+    {
+      "id": "native",
+      "demo": "combat",
+      "seen": [
+        {
+          "n": "lw_drip",
+          "profile": "D2"
+        },
+        {
+          "n": "boot1",
+          "profile": "native"
+        }
+      ]
+    }
+  ],
+  "denied": null,
+  "previous": {},
+  "valve": {
+    "target": 0,
+    "pressure": 0.48152533333333325,
+    "done": 0,
+    "profiles": [
+      "D1",
+      "D1",
+      "D1",
+      "D1",
+      "D1"
+    ]
+  },
+  "after": {
+    "pressure": 0.3847333333333331,
+    "done": 0
+  },
+  "combat": {
+    "x": -1.3214666666666655,
+    "profiles": [
+      "D2",
+      "D2"
+    ],
+    "mode": "arena"
+  },
+  "saveIsolation": true,
+  "errors": [],
+  "physicalDevice": false
+}

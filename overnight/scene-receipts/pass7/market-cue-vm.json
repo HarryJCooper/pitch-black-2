@@ -1,0 +1,454 @@
+[
+  {
+    "kind": "market-post",
+    "t": 11.4,
+    "position": {
+      "x": -17.88091249544766,
+      "z": -0.7692318999034251,
+      "h": -1.4874999999999996
+    },
+    "world": {
+      "area": "Disused listening post",
+      "phase": "explore",
+      "near": null,
+      "route": null,
+      "aid": false,
+      "archive": false,
+      "archiveKnown": false,
+      "courier": {
+        "state": "idle",
+        "waits": 0
+      },
+      "events": 2,
+      "conversations": 1,
+      "post": true,
+      "memorial": false,
+      "discoveries": [],
+      "postHeard": true,
+      "postCanceled": 0,
+      "propaganda": 1,
+      "worksOpen": false,
+      "worksKey": false,
+      "worksVisited": false,
+      "tapeReady": false,
+      "noticeHushed": false,
+      "noticeHushCount": 1
+    },
+    "observations": {
+      "blocked": true,
+      "repeated": true
+    },
+    "voices": [],
+    "latchClunks": 1,
+    "flags": {
+      "marketService": true,
+      "epic.market.post": true
+    }
+  },
+  {
+    "kind": "market-fountain",
+    "t": 31.8,
+    "position": {
+      "x": 12.786793834383571,
+      "z": -24.165778971770752,
+      "h": 1.6299999999999994
+    },
+    "world": {
+      "area": "Courtyard",
+      "phase": "complete",
+      "near": null,
+      "route": "fountain",
+      "aid": false,
+      "archive": false,
+      "archiveKnown": false,
+      "courier": {
+        "state": "idle",
+        "waits": 0
+      },
+      "events": 5,
+      "conversations": 1,
+      "post": false,
+      "memorial": false,
+      "discoveries": [],
+      "postHeard": false,
+      "postCanceled": 0,
+      "propaganda": 2,
+      "worksOpen": false,
+      "worksKey": false,
+      "worksVisited": false,
+      "tapeReady": false,
+      "noticeHushed": false,
+      "noticeHushCount": 2
+    },
+    "observations": {
+      "repeated": true
+    },
+    "voices": [],
+    "latchClunks": 0,
+    "flags": {
+      "marketRoute": "fountain"
+    }
+  },
+  {
+    "kind": "market-courier",
+    "t": 47,
+    "position": {
+      "x": 13.989610229501961,
+      "z": -22.742730895468526,
+      "h": 6.387500000000006
+    },
+    "world": {
+      "area": "Courtyard",
+      "phase": "complete",
+      "near": null,
+      "route": "courier",
+      "aid": false,
+      "archive": false,
+      "archiveKnown": false,
+      "courier": {
+        "state": "arrived",
+        "waits": 0,
+        "close": 1,
+        "position": {
+          "x": 3.0781561649748967,
+          "z": -0.00031698476657024595
+        },
+        "waypoint": 5,
+        "portal": false
+      },
+      "events": 5,
+      "conversations": 1,
+      "post": false,
+      "memorial": false,
+      "discoveries": [],
+      "postHeard": false,
+      "postCanceled": 0,
+      "propaganda": 2,
+      "worksOpen": false,
+      "worksKey": false,
+      "worksVisited": false,
+      "tapeReady": false,
+      "noticeHushed": false,
+      "noticeHushCount": 2
+    },
+    "observations": {
+      "repeated": true
+    },
+    "voices": [],
+    "latchClunks": 0,
+    "flags": {
+      "marketRoute": "courier"
+    }
+  },
+  {
+    "kind": "lantern-key",
+    "t": 42.3,
+    "position": {
+      "x": -2.9914396379261725,
+      "z": -59,
+      "h": 0
+    },
+    "world": {
+      "part": "lantern-house",
+      "area": "Stair gallery",
+      "phase": "exit",
+      "near": null,
+      "cache": true,
+      "chapel": false,
+      "chapelPealUsed": false,
+      "peals": 4,
+      "discoveries": [
+        "lantern-stair-cache"
+      ],
+      "throws": 3,
+      "ringing": false,
+      "distracted": false,
+      "guards": [
+        {
+          "x": 2.125,
+          "z": -11,
+          "state": "patrol"
+        },
+        {
+          "x": -5.9000000000000075,
+          "z": -29,
+          "state": "patrol"
+        },
+        {
+          "x": 2.4499999999999855,
+          "z": -47,
+          "state": "patrol"
+        }
+      ],
+      "throwCount": 0,
+      "heardCount": 0,
+      "bonus": false,
+      "serviceOpen": true,
+      "serviceUsed": true,
+      "serviceAttempts": 1,
+      "serviceCueReady": false,
+      "hasKey": true,
+      "hasLatchIntel": false,
+      "pealStrikes": 5
+    },
+    "observations": {
+      "z": -14.2,
+      "used": true,
+      "attempts": 1,
+      "coverMargin": 2.97,
+      "end": -59,
+      "falls": 0,
+      "peals": 4
+    },
+    "voices": [
+      "n3m_church_passage",
+      "n3m_church_latch_key",
+      "n3m_church_latch_success"
+    ],
+    "latchClunks": 1,
+    "flags": {
+      "epic.market.worksKey": true,
+      "discoveries": [
+        {
+          "id": "lantern-stair-cache",
+          "title": "A service stair cache",
+          "line": "nm_church_cache_unknown"
+        }
+      ],
+      "epic.lantern.serviceUsed": true
+    }
+  },
+  {
+    "kind": "lantern-retry",
+    "t": 43.7,
+    "position": {
+      "x": -2.9914396379261725,
+      "z": -59,
+      "h": 0
+    },
+    "world": {
+      "part": "lantern-house",
+      "area": "Stair gallery",
+      "phase": "exit",
+      "near": null,
+      "cache": true,
+      "chapel": false,
+      "chapelPealUsed": false,
+      "peals": 4,
+      "discoveries": [
+        "lantern-stair-cache"
+      ],
+      "throws": 3,
+      "ringing": false,
+      "distracted": false,
+      "guards": [
+        {
+          "x": 2.1875,
+          "z": -11,
+          "state": "patrol"
+        },
+        {
+          "x": -5.970000000000008,
+          "z": -29,
+          "state": "patrol"
+        },
+        {
+          "x": 2.5049999999999857,
+          "z": -47,
+          "state": "patrol"
+        }
+      ],
+      "throwCount": 0,
+      "heardCount": 0,
+      "bonus": false,
+      "serviceOpen": true,
+      "serviceUsed": true,
+      "serviceAttempts": 2,
+      "serviceCueReady": false,
+      "hasKey": false,
+      "hasLatchIntel": true,
+      "pealStrikes": 5
+    },
+    "observations": {
+      "early": true,
+      "z": -14.2,
+      "used": true,
+      "attempts": 2,
+      "coverMargin": 2.37,
+      "end": -59,
+      "falls": 0,
+      "peals": 4
+    },
+    "voices": [
+      "n3m_church_passage",
+      "n3m_church_latch_radio",
+      "n3m_church_latch_success"
+    ],
+    "latchClunks": 2,
+    "flags": {
+      "epic.arcade.latchHeard": true,
+      "discoveries": [
+        {
+          "id": "lantern-stair-cache",
+          "title": "A service stair cache",
+          "line": "nm_church_cache_unknown"
+        }
+      ],
+      "epic.lantern.serviceUsed": true
+    }
+  },
+  {
+    "kind": "lantern-gentle",
+    "t": 44.9,
+    "position": {
+      "x": -2.9914396379261725,
+      "z": -59,
+      "h": 0
+    },
+    "world": {
+      "part": "lantern-house",
+      "area": "Stair gallery",
+      "phase": "exit",
+      "near": null,
+      "cache": true,
+      "chapel": false,
+      "chapelPealUsed": false,
+      "peals": 4,
+      "discoveries": [
+        "lantern-stair-cache"
+      ],
+      "throws": 3,
+      "ringing": false,
+      "distracted": false,
+      "guards": [
+        {
+          "x": 2.1875,
+          "z": -11,
+          "state": "patrol"
+        },
+        {
+          "x": -5.970000000000008,
+          "z": -29,
+          "state": "patrol"
+        },
+        {
+          "x": 2.5049999999999857,
+          "z": -47,
+          "state": "patrol"
+        }
+      ],
+      "throwCount": 0,
+      "heardCount": 0,
+      "bonus": false,
+      "serviceOpen": true,
+      "serviceUsed": true,
+      "serviceAttempts": 1,
+      "serviceCueReady": false,
+      "hasKey": true,
+      "hasLatchIntel": false,
+      "pealStrikes": 5
+    },
+    "observations": {
+      "z": -14.2,
+      "used": true,
+      "attempts": 1,
+      "coverMargin": 0.47,
+      "end": -59,
+      "falls": 0,
+      "peals": 4
+    },
+    "voices": [
+      "n3m_church_passage",
+      "n3m_church_latch_key",
+      "n3m_church_latch_success"
+    ],
+    "latchClunks": 1,
+    "flags": {
+      "epic.market.worksKey": true,
+      "discoveries": [
+        {
+          "id": "lantern-stair-cache",
+          "title": "A service stair cache",
+          "line": "nm_church_cache_unknown"
+        }
+      ],
+      "epic.lantern.serviceUsed": true
+    }
+  },
+  {
+    "kind": "lantern-abort",
+    "t": 60.2,
+    "position": {
+      "x": -2.9914396783863757,
+      "z": -59,
+      "h": 0
+    },
+    "world": {
+      "part": "lantern-house",
+      "area": "Stair gallery",
+      "phase": "exit",
+      "near": null,
+      "cache": true,
+      "chapel": false,
+      "chapelPealUsed": false,
+      "peals": 6,
+      "discoveries": [
+        "lantern-stair-cache"
+      ],
+      "throws": 3,
+      "ringing": false,
+      "distracted": false,
+      "guards": [
+        {
+          "x": -4.0625,
+          "z": -11,
+          "state": "patrol"
+        },
+        {
+          "x": 2.4999999999999956,
+          "z": -29,
+          "state": "patrol"
+        },
+        {
+          "x": 1.2350000000000154,
+          "z": -47,
+          "state": "patrol"
+        }
+      ],
+      "throwCount": 0,
+      "heardCount": 0,
+      "bonus": false,
+      "serviceOpen": true,
+      "serviceUsed": false,
+      "serviceAttempts": 0,
+      "serviceCueReady": false,
+      "hasKey": false,
+      "hasLatchIntel": false,
+      "pealStrikes": 4
+    },
+    "observations": {
+      "aborted": true,
+      "z": 0,
+      "used": false,
+      "attempts": 0,
+      "end": -59,
+      "falls": 0,
+      "peals": 6
+    },
+    "voices": [
+      "n3m_church_passage",
+      "n3m_church_latch_blind",
+      "n3m_church_latch_exit"
+    ],
+    "latchClunks": 0,
+    "flags": {
+      "discoveries": [
+        {
+          "id": "lantern-stair-cache",
+          "title": "A service stair cache",
+          "line": "nm_church_cache_unknown"
+        }
+      ]
+    }
+  }
+]

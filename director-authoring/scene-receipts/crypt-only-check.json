@@ -1,0 +1,161 @@
+{
+  "reports": [
+    {
+      "target": 5,
+      "taps": {
+        "skip": 13,
+        "I": 3,
+        "L": 44,
+        "R": 44
+      },
+      "zones": [
+        "Water gallery",
+        "Old sleeping alcove",
+        "Names gallery",
+        "Abandoned drainage room",
+        "Cistern",
+        "Narrow passage",
+        "Flooded chamber",
+        "Ventilation passage",
+        "Exit passage"
+      ],
+      "states": [
+        "arrival:none",
+        "arrival:skip",
+        "arrival:none",
+        "arrival:skip",
+        "arrival:none",
+        "search:none",
+        "search:walk",
+        "search:none",
+        "search:skip",
+        "search:walk",
+        "search:none",
+        "search:skip",
+        "search:walk",
+        "search:none",
+        "search:skip",
+        "search:walk",
+        "lesson:none",
+        "lesson:feet",
+        "creep:none",
+        "creep:feet",
+        "creep:skip",
+        "creep:feet",
+        "creep:none",
+        "creep:skip",
+        "creep:none",
+        "creep:feet",
+        "reveal:none",
+        "chase:feet",
+        "choice:skip",
+        "choice:none",
+        "choice:skip",
+        "choice:none",
+        "choice:choice",
+        "choice:skip",
+        "choice:none",
+        "choice:skip",
+        "complete:none"
+      ],
+      "voices": [
+        "v_u1",
+        "v_u2",
+        "v_du_crypt_route",
+        "v_du_crypt_rags",
+        "v_du_crypt_names",
+        "v_du_crypt_bottle",
+        "v_u3",
+        "v_u4",
+        "v_u4b",
+        "v_u4c",
+        "v_x3",
+        "v_u6",
+        "v_u7",
+        "v_u8",
+        "v_ul",
+        "v_u9",
+        "v_u10",
+        "v_u12",
+        "v_uo1",
+        "v_uo2",
+        "v_u15"
+      ],
+      "sounds": [
+        "vault",
+        "lw_crypt",
+        "drip0",
+        "draft",
+        "cloth",
+        "lw_grit",
+        "glass",
+        "step4",
+        "step0",
+        "step3",
+        "step1",
+        "step2",
+        "good",
+        "drip1",
+        "heart",
+        "lw_drip",
+        "creak",
+        "husk",
+        "mbox",
+        "tapeon",
+        "tapehiss",
+        "whistle",
+        "mride",
+        "slap2",
+        "slap0",
+        "slap1",
+        "woosh",
+        "doorc",
+        "bump",
+        "chain"
+      ],
+      "lastWorld": {
+        "part": "crypt-gallery",
+        "area": "Exit passage",
+        "phase": "complete",
+        "near": null,
+        "discoveries": [
+          "crypt-shoes",
+          "crypt-names",
+          "crypt-bottle"
+        ],
+        "wrapped": true,
+        "steps": 12,
+        "leg": 4,
+        "turn": 0,
+        "creepDistance": 11.049999999999997,
+        "gap": 7
+      },
+      "falls": 0,
+      "elapsed": 112.21333333333334,
+      "tapes": [
+        3
+      ],
+      "journal": [
+        {
+          "id": "crypt-shoes",
+          "title": "Quiet shoes",
+          "line": "du_crypt_rags"
+        },
+        {
+          "id": "crypt-names",
+          "title": "Names in the stone",
+          "line": "du_crypt_names"
+        },
+        {
+          "id": "crypt-bottle",
+          "title": "The marked bottle",
+          "line": "du_crypt_bottle"
+        }
+      ],
+      "freed": true
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "dialogue": "Temporary aliases only; central Qwen clips pending"
+}

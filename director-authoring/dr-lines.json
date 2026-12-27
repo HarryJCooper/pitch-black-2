@@ -1,0 +1,9 @@
+[
+ {"id":"dr_market_gate","speaker":"ear","text":"Slater's door. Interact when you're ready.","direction":"Finn, a short quiet confirmation, not impatient; natural brisk delivery."},
+ {"id":"dr_arcade_gate","speaker":"sla","text":"Over here, friend. Interact when you're ready.","direction":"Slater warmly calls from his own arcade, friendly and playful without laughter."},
+ {"id":"dr_lantern_gate","speaker":"ear","text":"The nave gate. Interact when you're ready.","direction":"Soft and serious, near radio, not a warning shout."},
+ {"id":"dr_crypt_gate","speaker":"mum","text":"The stairs, little boy. Interact when you're ready.","direction":"Close soft intimate whisper with a subtle unsettling warmth; clear brisk phrase."},
+ {"id":"dr_vault_gate","speaker":"ear","text":"The safe. Interact when you're ready.","direction":"Quiet discovery, purposeful and short."},
+ {"id":"dr_flood_gate","speaker":"ear","text":"The valve rack. Interact to start.","direction":"Low, practical, precise."},
+ {"id":"dr_rail_gate","speaker":"ear","text":"There's the courier. Interact to speak.","direction":"Quietly relieved, quick practical delivery."}
+]

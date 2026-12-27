@@ -1,0 +1,177 @@
+{
+  "base": "(private link removed)",
+  "hashes": [
+    {
+      "rel": "opening/index.html",
+      "bytes": 18405,
+      "sha256": "f4d76dffeaf9bf92910afacedb98c68f8b8060f4f9659e322a04c9d379850c1d",
+      "exact": false
+    },
+    {
+      "rel": "opening/game.js",
+      "bytes": 90582,
+      "sha256": "e3c009c447282b593f512541a3e9694d77aacd8b5a169a016cea8443fb047877",
+      "exact": true
+    },
+    {
+      "rel": "opening/data.js",
+      "bytes": 130315,
+      "sha256": "def2c0b8a5e2dc4f0dcc39f4f8255f50b0595f898fefe649ab282930537af15c",
+      "exact": true
+    },
+    {
+      "rel": "opening/engine.js",
+      "bytes": 15041,
+      "sha256": "669e74855e84a45c8732c54181e1e84510e88956e422c499a4fcd7205018599e",
+      "exact": true
+    },
+    {
+      "rel": "opening/audio/scene24.flac",
+      "bytes": 1129326,
+      "sha256": "cfeb35130d5fe9892f4e538927adcdcf467e8c19d4d709e793f560142b12ee3e",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene1.flac",
+      "bytes": 2944345,
+      "sha256": "bcf018ecb918e9be69ad3487d90648fd291ca918a41b4884b914fc2944099e53",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene10.flac",
+      "bytes": 4309524,
+      "sha256": "fb7a8de1773ee1f07479c1b73f07ad3b19f9d5f0764aa63040c2497dc46328de",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene11.flac",
+      "bytes": 3561501,
+      "sha256": "a4e37125739f1a90cfe45413fc173ef5d919f146583586ae194a71d9c3521646",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene12.flac",
+      "bytes": 518509,
+      "sha256": "d5ef99186427ba8e6777ffb5c86d3322db7c59b5adf0c668bd3201b9b34c2de3",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene13.flac",
+      "bytes": 5796191,
+      "sha256": "61a1ad9bbb5b641f1ee1115f3089d4887aa83e8a542ea0c145389f934053ab63",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene14.flac",
+      "bytes": 1409937,
+      "sha256": "6481bdd2b6d4b25474be908432eaa41e229f451d9d6e46be2bcf890a02495021",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene15.flac",
+      "bytes": 2605402,
+      "sha256": "c515ee0e14e4b7b0b2dcc67d8e55b3ea9c2aed6905fe3419530d5ddc17dc8490",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene16.flac",
+      "bytes": 3721806,
+      "sha256": "367e732b0ae740d23f904d0fb0d0b30d78121ee734f41effaa7e7e968b07ba88",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene17.flac",
+      "bytes": 14885403,
+      "sha256": "b5c98293b35971257a017b24cdad275fc0e789fc7915712a50504c1a5dd511e3",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene18.flac",
+      "bytes": 14848367,
+      "sha256": "d4ed2aa890d0b395dcf45823fdaaa884792f293c0a941f47537f41d3d0ca2ebe",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene19.flac",
+      "bytes": 15875707,
+      "sha256": "a5e8396fd9686046ddc521d0cadc602802e70a7996c8e86146569465cfc4cc32",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene2.flac",
+      "bytes": 6450142,
+      "sha256": "24ee315750f5548fa14adebb661f27a7e03203c63f884bb83f2a38d19af76d9a",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene20.flac",
+      "bytes": 8937954,
+      "sha256": "40fa5bd8b248f486bf50cc4e38f747e501c7f3583396a2d6194554029b4c86ea",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene21.flac",
+      "bytes": 9210146,
+      "sha256": "297a8adca4d5d535b3801118336709c340b615201be1b282c0c3039369a51981",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene23.flac",
+      "bytes": 4761756,
+      "sha256": "7d2406b1b88053ccf35eb9b9fc6cf11f927c7cfb48ae2803e62598c58989e371",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene3.flac",
+      "bytes": 7644082,
+      "sha256": "43fc375de92834044e1b75e7bcbb43d9acd1f9238ce6ce2079506c8dff81b55c",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene4.flac",
+      "bytes": 4857106,
+      "sha256": "ad605fd5ac82910835a9a7a3f2ef94e3af11c60eea2c0105e1ba08d3fef8c74f",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene5.flac",
+      "bytes": 2549622,
+      "sha256": "f7fd2da51f09930e597c43c62986406a7490bdffc0e318e53821be9295b28d7c",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene6.flac",
+      "bytes": 4608011,
+      "sha256": "c6195807bcedf8ca5bfba041829c9325239408d3c6aa40866b89743b5eea5689",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene7.flac",
+      "bytes": 787195,
+      "sha256": "fa3ba52704852a2cecd79e8a3e2732238bf5d452c6092da12ce4cfbb35ce5652",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene8.flac",
+      "bytes": 1026589,
+      "sha256": "5146c8e4af00394bb95958b4fe6dff8698ba2a986ebc267a3543aac0aba8d3d0",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/scene9.flac",
+      "bytes": 4193838,
+      "sha256": "81a12c04ab32b4b99a31a7f71c812ec0abfc527d0de75673648baf2219dcae06",
+      "exact": true
+    },
+    {
+      "rel": "commercial/audio/silent.wav",
+      "bytes": 48078,
+      "sha256": "5b79dc661ce1a57f703f4718aa6b97050248faf12e451b970adb68b94a20f460",
+      "exact": true
+    }
+  ],
+  "playedChoice": true,
+  "playedWake": true,
+  "ownerOnly": true,
+  "errors": []
+}

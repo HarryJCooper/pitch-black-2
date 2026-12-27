@@ -1,0 +1,11 @@
+[
+ {"id":"n3a_f_relief","speaker":"ear","text":"That's the relief wheel. Hear the water drop? Less pressure on the lower grating now.","direction":"Close radio, warm practical satisfaction, slight pause for water. No dramatic narration."},
+ {"id":"n3a_f_marks","speaker":"ear","text":"Two close cuts, one apart. Old inspection call. Two knocks, then one after a gap.","direction":"Quiet recognition, practical discovery; demonstrate the timing without imitating the sound."},
+ {"id":"n3a_r_wire_known","speaker":"ear","text":"Same inspection call as the Floodline. They kept this line alive.","direction":"Immediate genuine recognition, a small lift of surprise, close earpiece."},
+ {"id":"n3a_r_wire_unknown","speaker":"ear","text":"An inspection handset. Two knocks, then one. The old maintenance line.","direction":"Curious, practical discovery, listen before explaining."},
+ {"id":"n3a_r_wire","speaker":"ear","text":"It's wired to the Lantern listening post. Find those knocks there and we can hear the guards without tuning.","direction":"Purposeful low voice, delighted at usefulness, not a tutorial."},
+ {"id":"n3a_l_intro","speaker":"ear","text":"Main receiver ahead. That inspection wire's in a side bay. Follow its knocks if you want.","direction":"Low, controlled, practical choice; real quiet contrast after radio signals."},
+ {"id":"n3a_l_main_gate","speaker":"ear","text":"Main receiver. Interact to tune it.","direction":"Short and direct, hushed."},
+ {"id":"n3a_l_wire_gate","speaker":"ear","text":"Wired receiver. Interact to use it.","direction":"Short, hushed, evidence of a real object ahead."},
+ {"id":"n3a_l_wire_use","speaker":"ear","text":"We're on the guard channel. Listen.","direction":"Whisper of relief; brief and crisp, leave silence for the actual call."}
+]

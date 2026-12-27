@@ -1,0 +1,21 @@
+const {chromium}=require('./pw.cjs');
+const fs=require('fs'),assert=require('node:assert/strict');
+(async()=>{const b=await chromium.launch({channel:'chrome',headless:true});try{
+ const p=await b.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});const errors=[];p.on('pageerror',e=>errors.push(String(e)));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+ await p.addInitScript(()=>{if(localStorage.getItem('pbopening.at')===null){localStorage.setItem('pbopening.at','7');localStorage.setItem('pbopening.saved','false');localStorage.setItem('pbdirector.discoveries',JSON.stringify([{id:'qa-synthetic-journal-entry',title:'QA sample',line:'op_title'}]));}});
+ await p.goto('http://127.0.0.1:53966');await p.waitForFunction(()=>document.querySelector('#ready').textContent==='Sound ready',{},{timeout:60000});
+ assert.ok(await p.locator('#discoveries').isVisible());await p.locator('#discoveries summary').tap();await p.getByRole('button',{name:'QA sample'}).tap();
+ await p.waitForFunction(()=>[...PB.srcs].some(s=>s.n==='v_op_title'&&!s.dead));assert.match(await p.locator('#discovery-said').textContent(),/Pitch Black/);
+ await p.locator('details').filter({has:p.locator('summary',{hasText:'Sound mix'})}).first().locator('summary').tap();
+ await p.locator('[data-level=guide]').first().evaluate(e=>{e.value='55';e.dispatchEvent(new Event('input',{bubbles:true}));});
+ assert.equal(await p.evaluate(()=>localStorage.getItem('pbdirector.guide')),'0.55');
+ assert.equal(await p.locator('#menu [data-level=guide]').inputValue(),'55');
+ await p.getByRole('button',{name:'Start over',exact:true}).tap();
+ await p.waitForFunction(()=>[...PB.srcs].some(s=>s.n==='v_i5'&&!s.dead));
+ await p.waitForTimeout(450);const focus=await p.evaluate(()=>PB.mixSnapshot());assert.ok(focus.voiceFocus>.75&&focus.scoreVoiceGain<.75);
+ await p.waitForFunction(()=>PB.state.mode==='choice');await p.screenshot({path:'tests/director-choice.png'});await p.locator('#kL').tap();
+ await p.waitForFunction(()=>[...PB.srcs].some(s=>s.n==='v_op_wake'&&!s.dead),{},{timeout:20000});
+ const state=await p.evaluate(()=>({oldAt:localStorage.getItem('pbopening.at'),oldSaved:localStorage.getItem('pbopening.saved'),newAt:localStorage.getItem('pbdirector.at'),newSaved:localStorage.getItem('pbdirector.saved'),journal:JSON.parse(localStorage.getItem('pbdirector.discoveries'))}));
+ assert.equal(state.oldAt,'7');assert.equal(state.oldSaved,'false');assert.equal(state.newAt,'1');assert.equal(state.newSaved,'true');assert.equal(state.journal.length,1);assert.deepEqual(errors,[]);
+ fs.writeFileSync('tests/director-common.json',JSON.stringify({focus,state,errors},null,2));console.log('PASS journal replay, guide control, independent save, actual new opening with speech score-duck',focus);
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});

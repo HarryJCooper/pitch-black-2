@@ -1,0 +1,50 @@
+{
+  "grab": {
+    "before": {
+      "rmsDb": -30.87,
+      "peakDb": -5.8,
+      "below6kRmsDb": -48.73
+    },
+    "after": {
+      "rmsDb": -19.58,
+      "peakDb": -7.99,
+      "below6kRmsDb": -20.41
+    },
+    "duration": 1.1765833333333333,
+    "sourceHash": "5b4e90abc8ab51f4b62e390f340922b70880f613d5144a3e130d99c7545db27e",
+    "refinedHash": "1e807d31547061988c1070f57ef0b66c893518f841e6244dbaa34a5d57d46568",
+    "class": "commercial-cleared CC0 chain with original procedural Foley and dynamics"
+  },
+  "chain": {
+    "before": {
+      "rmsDb": -28.86,
+      "peakDb": -1.5,
+      "below6kRmsDb": -54.14
+    },
+    "after": {
+      "rmsDb": -24.44,
+      "peakDb": -10.46,
+      "below6kRmsDb": -25.4
+    },
+    "duration": 1.8557596371882086,
+    "sourceHash": "c75fe0aec07717e388bd616a3ee7f370b1a3da17183146535094166c03727238",
+    "refinedHash": "d39c9a8ea6c74e24b8724ec9bab1f21682b0baa06017e63d8d4b67d476623509",
+    "class": "commercial-cleared CC0 chain with original procedural Foley and dynamics"
+  },
+  "rattle": {
+    "before": {
+      "rmsDb": -19.37,
+      "peakDb": -2.14,
+      "below6kRmsDb": -27.15
+    },
+    "after": {
+      "rmsDb": -21.41,
+      "peakDb": -7.59,
+      "below6kRmsDb": -23.13
+    },
+    "duration": 0.5235208333333333,
+    "sourceHash": "0d9959211ebe874f97b14f809e581360f59898c199094dc9dc75a34015f46ed1",
+    "refinedHash": "36c0794ee62a43ca5eea4e9f8880af24a5d0c5b6738285889fe0e3d0561edf9f",
+    "class": "commercial-cleared CC0 chain with original procedural Foley and dynamics"
+  }
+}

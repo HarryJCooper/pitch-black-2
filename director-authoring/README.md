@@ -1,0 +1,3 @@
+# Director's Cut
+Harry's feedback: the original opening was oddly consistent, with little drama, flow or sense of purpose; review every scene and improve it. Broad regions must allow the player to explore at will, and reward curiosity with discoveries worth finding.
+Baseline: Dramatic Opening edition (v7). Keep prior commercial rights, existing combat, story decisions and both endings. Original sound/score supplied by owner; no externally sourced music or new third-party effects. Independent saves copied from opening edition. New optional discoveries are stored once, replayable from a spoiler-free title journal. Every chapter will be reviewed separately.

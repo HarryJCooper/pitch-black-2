@@ -1,0 +1,2417 @@
+{
+  "count": 305,
+  "total": 1263,
+  "needs": [
+    {
+      "i": 0,
+      "name": "In the dark",
+      "missing": [],
+      "newVoices": [
+        "v_no_mother",
+        "v_no_you",
+        "v_no_memory",
+        "v_no_shaun",
+        "v_no_saved",
+        "v_no_left",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    },
+    {
+      "i": 1,
+      "name": "The ride",
+      "missing": [],
+      "newVoices": [
+        "v_no_wake",
+        "v_no_docs",
+        "v_no_question",
+        "v_no_dodge",
+        "v_no_good",
+        "v_no_miss",
+        "v_no_saved_cb",
+        "v_no_saved_pro",
+        "v_no_left_cb",
+        "v_no_left_pro",
+        "v_no_sound",
+        "v_no_quiet",
+        "v_no_now",
+        "v_no_queen",
+        "v_no_city",
+        "v_no_radio",
+        "v_no_parting",
+        "v_no_finn_reply",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    },
+    {
+      "i": 2,
+      "name": "District Five",
+      "missing": [],
+      "newVoices": [
+        "v_n3m_archive_shutter",
+        "v_n3m_works_key",
+        "v_n4m_tape_near",
+        "v_nm_market_arrival",
+        "v_nm_market_notice",
+        "v_nm_market_notice2",
+        "v_nm_market_passer",
+        "v_nm_market_passer_reply",
+        "v_nm_post_prompt",
+        "v_nm_post_tune",
+        "v_nm_post_transmission",
+        "v_nm_post_ack",
+        "v_nm_memorial",
+        "v_nm_memorial_saved",
+        "v_nm_memorial_left",
+        "v_nm_market_door",
+        "v_nm_market_password",
+        "v_nm_mid_seller_return",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    },
+    {
+      "i": 3,
+      "name": "Slater's arcade",
+      "missing": [],
+      "newVoices": [
+        "v_n3m_arcade_latch",
+        "v_nm_arcade_arrival",
+        "v_nm_arcade_radio",
+        "v_nm_arcade_radio_known",
+        "v_nm_arcade_radio_unknown",
+        "v_nm_arcade_hello",
+        "v_nm_arcade_suspicion",
+        "v_nm_arcade_cover",
+        "v_nm_arcade_mid",
+        "v_nm_arcade_won",
+        "v_nm_arcade_lost",
+        "v_nm_arcade_vault",
+        "v_nm_arcade_docket",
+        "v_nm_mid_arcade_left",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    },
+    {
+      "i": 4,
+      "name": "The Lantern House",
+      "missing": [],
+      "newVoices": [
+        "v_n5m_lantern_help",
+        "v_n3m_church_passage",
+        "v_n3m_church_latch_key",
+        "v_n3m_church_latch_radio",
+        "v_n3m_church_latch_blind",
+        "v_n3m_church_latch_success",
+        "v_n3m_church_latch_exit",
+        "v_nm_church_entry",
+        "v_nm_church_cache_known",
+        "v_nm_church_cache_unknown",
+        "v_nm_church_chapel",
+        "v_nm_church_chapel_ack",
+        "v_nm_church_threshold",
+        "v_nm_church_cache_payoff",
+        "v_nm_church_exit",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    },
+    {
+      "i": 5,
+      "name": "The crypt",
+      "missing": [],
+      "newVoices": [
+        "v_n3u_c_sluice",
+        "v_n3u_c_pull",
+        "v_n3u_c_drain",
+        "v_nu_c_radio",
+        "v_nu_c_mother",
+        "v_nu_c_warm",
+        "v_nu_c_route",
+        "v_nu_c_shoes",
+        "v_nu_c_names",
+        "v_nu_c_names_mum",
+        "v_nu_c_bottle",
+        "v_nu_c_step",
+        "v_nu_c_husk_pro",
+        "v_nu_c_husk_mum",
+        "v_nu_c_stop",
+        "v_nu_c_decoy",
+        "v_nu_c_after_creep",
+        "v_nu_c_run",
+        "v_nu_c_door",
+        "v_nu_c_tradeoff",
+        "v_nu_c_tradeoff_pro",
+        "v_nu_c_choose",
+        "v_nu_c_free_move",
+        "v_nu_c_lock",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    },
+    {
+      "i": 6,
+      "name": "The tune lock",
+      "missing": [],
+      "newVoices": [
+        "v_n3u_k_dispatch",
+        "v_nu_k_entry",
+        "v_nu_k_radio",
+        "v_nu_k_warden_a",
+        "v_nu_k_warden_b",
+        "v_nu_k_recognize",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    },
+    {
+      "i": 7,
+      "name": "The vault",
+      "missing": [],
+      "newVoices": [
+        "v_n3u_v_ring",
+        "v_n3u_v_ring_aid",
+        "v_n3u_v_ring_fit",
+        "v_n3u_v_ring_use",
+        "v_n3u_v_names_echo",
+        "v_nu_v_enter",
+        "v_nu_v_route",
+        "v_nu_v_register",
+        "v_nu_v_record",
+        "v_nu_v_record_reply",
+        "v_nu_v_wedge",
+        "v_nu_v_safe",
+        "v_nu_v_instruction",
+        "v_nu_v_whistle",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    },
+    {
+      "i": 8,
+      "name": "Lara's lesson",
+      "missing": [],
+      "newVoices": [
+        "v_n3f_train_choice",
+        "v_n3f_train_ready",
+        "v_nf_lara_shake",
+        "v_nf_lara_cold",
+        "v_nf_lara_no",
+        "v_nf_lara_stay",
+        "v_nf_lara_listen",
+        "v_nf_lara_good",
+        "v_nf_lara_retry",
+        "v_nf_lara_whatif",
+        "v_nf_lara_stop",
+        "v_nf_lara_end",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    },
+    {
+      "i": 9,
+      "name": "The captain",
+      "missing": [],
+      "newVoices": [
+        "v_n3f_cap_guard",
+        "v_n3f_cap_charge",
+        "v_n4f_cap_mix",
+        "v_nf_cap_tape",
+        "v_nf_cap_names",
+        "v_nf_cap_cost",
+        "v_nf_cap_training",
+        "v_nf_cap_finn",
+        "v_nf_cap_husk",
+        "v_nf_cap_go",
+        "v_nf_cap_locked",
+        "v_nf_cap_tune",
+        "v_nf_cap_wait",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    },
+    {
+      "i": 10,
+      "name": "Little brother",
+      "missing": [],
+      "newVoices": [
+        "v_n3f_hand_action",
+        "v_n3f_hand_reply",
+        "v_n3f_run_radio",
+        "v_nf_rec_tape",
+        "v_nf_rec_ask",
+        "v_nf_rec_who",
+        "v_nf_rec_no",
+        "v_nf_finn_motor",
+        "v_nf_charlie_stair",
+        "v_nf_choose_tape",
+        "v_nf_charlie_leave",
+        "v_nf_hand_trust",
+        "v_nf_hand_hold",
+        "v_nf_hand_finn",
+        "v_nf_hand_water",
+        "v_nf_hand_just",
+        "v_nf_hand_before",
+        "v_nf_run_reason",
+        "v_nf_run_shaun_yes",
+        "v_nf_run_shaun_no",
+        "v_nf_run_listen",
+        "v_nf_run_finn",
+        "v_nl_evidence",
+        "v_nc_h_hold",
+        "v_nc_h_ready",
+        "v_nc_h_thanks",
+        "v_nc_r_help",
+        "v_nc_r_warning",
+        "v_nc_r_cost",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    },
+    {
+      "i": 11,
+      "name": "The Floodline",
+      "missing": [],
+      "newVoices": [
+        "v_n3a_f_relief",
+        "v_n3a_f_marks",
+        "v_na_f01",
+        "v_na_f02",
+        "v_na_f03",
+        "v_na_f04",
+        "v_na_f05",
+        "v_na_f06",
+        "v_na_f07",
+        "v_na_f08",
+        "v_na_f09",
+        "v_na_f10",
+        "v_na_f11",
+        "v_na_f12",
+        "v_na_f13",
+        "v_na_f14",
+        "v_na_f15",
+        "v_na_f_chart_use",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    },
+    {
+      "i": 12,
+      "name": "The last train",
+      "missing": [],
+      "newVoices": [
+        "v_n3a_r_wire_known",
+        "v_n3a_r_wire_unknown",
+        "v_n3a_r_wire",
+        "v_na_r01",
+        "v_na_r02",
+        "v_na_r03",
+        "v_na_r04",
+        "v_na_r05",
+        "v_na_r06",
+        "v_na_r07",
+        "v_na_r08",
+        "v_na_r09",
+        "v_na_r10",
+        "v_na_r_foot_aid",
+        "v_na_r_whistle2",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    },
+    {
+      "i": 13,
+      "name": "The listening post",
+      "missing": [],
+      "newVoices": [
+        "v_n3a_l_intro",
+        "v_n3a_l_main_gate",
+        "v_n3a_l_wire_gate",
+        "v_n3a_l_wire_use",
+        "v_na_l01",
+        "v_na_l02",
+        "v_na_l03",
+        "v_na_l04",
+        "v_na_l05",
+        "v_na_l06",
+        "v_na_l07",
+        "v_na_l08",
+        "v_na_l09",
+        "v_na_l10",
+        "v_na_l11",
+        "v_na_l12",
+        "v_na_l_pass_offer",
+        "v_na_l_arch_aid",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    },
+    {
+      "i": 14,
+      "name": "Register of the Lost",
+      "missing": [],
+      "newVoices": [
+        "v_nb_r01",
+        "v_nb_r02",
+        "v_nb_r03",
+        "v_nb_rx1",
+        "v_nb_rx2",
+        "v_nb_r04",
+        "v_nb_r05",
+        "v_nb_r06",
+        "v_nb_r07",
+        "v_nb_r08",
+        "v_nb_r09",
+        "v_nb_r10",
+        "v_nb_r11",
+        "v_nb_r12",
+        "v_nb_exit",
+        "v_nb_use",
+        "v_nb_dup_bypass",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    },
+    {
+      "i": 15,
+      "name": "The Drowned Works",
+      "missing": [],
+      "newVoices": [
+        "v_n3b_w_open",
+        "v_nb_w01",
+        "v_nb_w02",
+        "v_nb_w03",
+        "v_nb_wx1",
+        "v_nb_wx2",
+        "v_nb_w04",
+        "v_nb_w05",
+        "v_nb_w06",
+        "v_nb_w07",
+        "v_nb_w08",
+        "v_nb_w09",
+        "v_nb_w10",
+        "v_nb_exit",
+        "v_nb_use",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    },
+    {
+      "i": 16,
+      "name": "The Listening Chapel",
+      "missing": [],
+      "newVoices": [
+        "v_n3b_c_open",
+        "v_n3b_c_flooded",
+        "v_nb_c01",
+        "v_nb_c02",
+        "v_nb_c03",
+        "v_nb_c04",
+        "v_nb_cx1",
+        "v_nb_cx2",
+        "v_nb_c05",
+        "v_nb_c06",
+        "v_nb_c07",
+        "v_nb_exit",
+        "v_nb_use",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    },
+    {
+      "i": 17,
+      "name": "Pressure Tunnels",
+      "missing": [],
+      "newVoices": [
+        "v_n3c_ward_post",
+        "v_n3c_pressure_open",
+        "v_n3c_pressure_exit",
+        "v_nc_p_entry",
+        "v_nc_p_trace",
+        "v_nc_p_rescue",
+        "v_nc_p_shared",
+        "v_nc_p_lower",
+        "v_nc_p_valve",
+        "v_nc_p_still",
+        "v_nc_p_recovery",
+        "v_nc_p_pass",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    },
+    {
+      "i": 18,
+      "name": "Broken Signal Tower",
+      "missing": [],
+      "newVoices": [
+        "v_n3c_tower_flag",
+        "v_nb_exit",
+        "v_nc_b_open",
+        "v_nc_b_route",
+        "v_nc_b_delivery",
+        "v_nc_b_risk",
+        "v_nc_b_noise",
+        "v_nc_b_ack",
+        "v_nc_b_reply",
+        "v_nc_b_safe",
+        "v_nl_tower_route",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    },
+    {
+      "i": 19,
+      "name": "The Examination Ward",
+      "missing": [],
+      "newVoices": [
+        "v_n3c_ward_unready",
+        "v_n3c_ward_relay",
+        "v_n3c_ward_post",
+        "v_nc_w_entry",
+        "v_nc_w_intake",
+        "v_nc_w_guidance",
+        "v_nc_w_private",
+        "v_nc_w_false_one",
+        "v_nc_w_false_two",
+        "v_nc_w_stamp",
+        "v_nc_w_rubbing",
+        "v_nc_w_keep",
+        "v_nc_w_destroy",
+        "v_nc_w_trace",
+        "v_nc_w_norecord",
+        "v_no_survey_hint",
+        "v_no_survey_empty",
+        "v_n5o_bearing_ahead",
+        "v_n5o_bearing_behind",
+        "v_n5o_bearing_left",
+        "v_n5o_bearing_right"
+      ]
+    }
+  ],
+  "titleNeeds": [
+    "lw_throw",
+    "ns4_chain_tension",
+    "v_n5o_cal_intro",
+    "v_cal_correct",
+    "v_cal_wrong",
+    "v_cal_end",
+    "v_cal_turn",
+    "v_cal_left",
+    "v_cal_right",
+    "v_cal_front",
+    "v_cal_back",
+    "v_n5o_cal_sweep"
+  ],
+  "fail": [],
+  "out": [
+    {
+      "n": "v_n3a_r_wire_known",
+      "frames": 222720,
+      "sr": 48000,
+      "duration": 4.64
+    },
+    {
+      "n": "v_n3a_f_relief",
+      "frames": 258088,
+      "sr": 48000,
+      "duration": 5.376833333333333
+    },
+    {
+      "n": "v_n3a_r_wire_unknown",
+      "frames": 280004,
+      "sr": 48000,
+      "duration": 5.8334166666666665
+    },
+    {
+      "n": "v_n3a_l_intro",
+      "frames": 290846,
+      "sr": 48000,
+      "duration": 6.059291666666667
+    },
+    {
+      "n": "v_n3a_f_marks",
+      "frames": 303360,
+      "sr": 48000,
+      "duration": 6.32
+    },
+    {
+      "n": "v_n3a_r_wire",
+      "frames": 379034,
+      "sr": 48000,
+      "duration": 7.896541666666667
+    },
+    {
+      "n": "v_n3a_l_wire_use",
+      "frames": 99840,
+      "sr": 48000,
+      "duration": 2.08
+    },
+    {
+      "n": "v_n3a_l_wire_gate",
+      "frames": 145920,
+      "sr": 48000,
+      "duration": 3.04
+    },
+    {
+      "n": "v_n3a_l_main_gate",
+      "frames": 142080,
+      "sr": 48000,
+      "duration": 2.96
+    },
+    {
+      "n": "v_n3b_w_open",
+      "frames": 253440,
+      "sr": 48000,
+      "duration": 5.28
+    },
+    {
+      "n": "v_n3b_c_open",
+      "frames": 290608,
+      "sr": 48000,
+      "duration": 6.054333333333333
+    },
+    {
+      "n": "v_n3b_c_flooded",
+      "frames": 297524,
+      "sr": 48000,
+      "duration": 6.198416666666667
+    },
+    {
+      "n": "v_n3c_pressure_exit",
+      "frames": 244410,
+      "sr": 48000,
+      "duration": 5.091875
+    },
+    {
+      "n": "v_n3c_pressure_open",
+      "frames": 331134,
+      "sr": 48000,
+      "duration": 6.898625
+    },
+    {
+      "n": "v_n3c_tower_flag",
+      "frames": 309016,
+      "sr": 48000,
+      "duration": 6.437833333333334
+    },
+    {
+      "n": "v_n3c_ward_post",
+      "frames": 387688,
+      "sr": 48000,
+      "duration": 8.076833333333333
+    },
+    {
+      "n": "v_n3c_ward_unready",
+      "frames": 388848,
+      "sr": 48000,
+      "duration": 8.101
+    },
+    {
+      "n": "v_n3c_ward_relay",
+      "frames": 415440,
+      "sr": 48000,
+      "duration": 8.655
+    },
+    {
+      "n": "v_n3f_hand_reply",
+      "frames": 69120,
+      "sr": 48000,
+      "duration": 1.44
+    },
+    {
+      "n": "v_n3f_train_ready",
+      "frames": 98076,
+      "sr": 48000,
+      "duration": 2.04325
+    },
+    {
+      "n": "v_n3f_hand_action",
+      "frames": 142080,
+      "sr": 48000,
+      "duration": 2.96
+    },
+    {
+      "n": "v_n3f_cap_charge",
+      "frames": 218880,
+      "sr": 48000,
+      "duration": 4.56
+    },
+    {
+      "n": "v_n3f_cap_guard",
+      "frames": 226056,
+      "sr": 48000,
+      "duration": 4.7095
+    },
+    {
+      "n": "v_n3f_train_choice",
+      "frames": 229778,
+      "sr": 48000,
+      "duration": 4.787041666666667
+    },
+    {
+      "n": "v_n3f_run_radio",
+      "frames": 154800,
+      "sr": 48000,
+      "duration": 3.225
+    },
+    {
+      "n": "v_n3m_church_passage",
+      "frames": 355630,
+      "sr": 48000,
+      "duration": 7.4089583333333335
+    },
+    {
+      "n": "v_n3m_works_key",
+      "frames": 410702,
+      "sr": 48000,
+      "duration": 8.556291666666667
+    },
+    {
+      "n": "v_n3m_church_latch_radio",
+      "frames": 278960,
+      "sr": 48000,
+      "duration": 5.8116666666666665
+    },
+    {
+      "n": "v_n3m_church_latch_key",
+      "frames": 314880,
+      "sr": 48000,
+      "duration": 6.56
+    },
+    {
+      "n": "v_n3m_archive_shutter",
+      "frames": 518416,
+      "sr": 48000,
+      "duration": 10.800333333333333
+    },
+    {
+      "n": "v_n3m_arcade_latch",
+      "frames": 538526,
+      "sr": 48000,
+      "duration": 11.219291666666667
+    },
+    {
+      "n": "v_n3m_church_latch_exit",
+      "frames": 207360,
+      "sr": 48000,
+      "duration": 4.32
+    },
+    {
+      "n": "v_n3m_church_latch_success",
+      "frames": 303042,
+      "sr": 48000,
+      "duration": 6.313375
+    },
+    {
+      "n": "v_n3m_church_latch_blind",
+      "frames": 563456,
+      "sr": 48000,
+      "duration": 11.738666666666667
+    },
+    {
+      "n": "v_n3u_k_dispatch",
+      "frames": 251724,
+      "sr": 48000,
+      "duration": 5.24425
+    },
+    {
+      "n": "v_n3u_c_pull",
+      "frames": 249046,
+      "sr": 48000,
+      "duration": 5.188458333333333
+    },
+    {
+      "n": "v_n3u_v_ring",
+      "frames": 295680,
+      "sr": 48000,
+      "duration": 6.16
+    },
+    {
+      "n": "v_n3u_v_ring_aid",
+      "frames": 288000,
+      "sr": 48000,
+      "duration": 6
+    },
+    {
+      "n": "v_n3u_c_drain",
+      "frames": 321202,
+      "sr": 48000,
+      "duration": 6.691708333333334
+    },
+    {
+      "n": "v_n3u_c_sluice",
+      "frames": 306394,
+      "sr": 48000,
+      "duration": 6.383208333333333
+    },
+    {
+      "n": "v_n3u_v_ring_use",
+      "frames": 190870,
+      "sr": 48000,
+      "duration": 3.9764583333333334
+    },
+    {
+      "n": "v_n3u_v_ring_fit",
+      "frames": 250274,
+      "sr": 48000,
+      "duration": 5.214041666666667
+    },
+    {
+      "n": "v_n3u_v_names_echo",
+      "frames": 261792,
+      "sr": 48000,
+      "duration": 5.454
+    },
+    {
+      "n": "v_n4f_cap_mix",
+      "frames": 461156,
+      "sr": 48000,
+      "duration": 9.607416666666667
+    },
+    {
+      "n": "v_n4m_tape_near",
+      "frames": 111360,
+      "sr": 48000,
+      "duration": 2.32
+    },
+    {
+      "n": "v_n5m_lantern_help",
+      "frames": 414720,
+      "sr": 48000,
+      "duration": 8.64
+    },
+    {
+      "n": "v_n5o_bearing_behind",
+      "frames": 29906,
+      "sr": 48000,
+      "duration": 0.6230416666666667
+    },
+    {
+      "n": "v_n5o_bearing_right",
+      "frames": 43366,
+      "sr": 48000,
+      "duration": 0.9034583333333334
+    },
+    {
+      "n": "v_n5o_bearing_ahead",
+      "frames": 46080,
+      "sr": 48000,
+      "duration": 0.96
+    },
+    {
+      "n": "v_n5o_bearing_left",
+      "frames": 63920,
+      "sr": 48000,
+      "duration": 1.3316666666666668
+    },
+    {
+      "n": "v_n5o_cal_sweep",
+      "frames": 209986,
+      "sr": 48000,
+      "duration": 4.374708333333333
+    },
+    {
+      "n": "v_n5o_cal_intro",
+      "frames": 628446,
+      "sr": 48000,
+      "duration": 13.092625
+    },
+    {
+      "n": "v_na_f02",
+      "frames": 111360,
+      "sr": 48000,
+      "duration": 2.32
+    },
+    {
+      "n": "v_na_f05",
+      "frames": 142080,
+      "sr": 48000,
+      "duration": 2.96
+    },
+    {
+      "n": "v_na_f01",
+      "frames": 245604,
+      "sr": 48000,
+      "duration": 5.11675
+    },
+    {
+      "n": "v_na_f03",
+      "frames": 303360,
+      "sr": 48000,
+      "duration": 6.32
+    },
+    {
+      "n": "v_na_f04",
+      "frames": 348098,
+      "sr": 48000,
+      "duration": 7.252041666666667
+    },
+    {
+      "n": "v_na_f06",
+      "frames": 326322,
+      "sr": 48000,
+      "duration": 6.798375
+    },
+    {
+      "n": "v_na_f10",
+      "frames": 205068,
+      "sr": 48000,
+      "duration": 4.27225
+    },
+    {
+      "n": "v_na_f11",
+      "frames": 241570,
+      "sr": 48000,
+      "duration": 5.032708333333333
+    },
+    {
+      "n": "v_na_f07",
+      "frames": 235222,
+      "sr": 48000,
+      "duration": 4.900458333333333
+    },
+    {
+      "n": "v_na_f08",
+      "frames": 311040,
+      "sr": 48000,
+      "duration": 6.48
+    },
+    {
+      "n": "v_na_f09",
+      "frames": 308344,
+      "sr": 48000,
+      "duration": 6.4238333333333335
+    },
+    {
+      "n": "v_na_f12",
+      "frames": 282408,
+      "sr": 48000,
+      "duration": 5.8835
+    },
+    {
+      "n": "v_na_r02",
+      "frames": 273474,
+      "sr": 48000,
+      "duration": 5.697375
+    },
+    {
+      "n": "v_na_r03",
+      "frames": 281594,
+      "sr": 48000,
+      "duration": 5.8665416666666665
+    },
+    {
+      "n": "v_na_r01",
+      "frames": 304914,
+      "sr": 48000,
+      "duration": 6.352375
+    },
+    {
+      "n": "v_na_f14",
+      "frames": 330218,
+      "sr": 48000,
+      "duration": 6.879541666666666
+    },
+    {
+      "n": "v_na_f13",
+      "frames": 357120,
+      "sr": 48000,
+      "duration": 7.44
+    },
+    {
+      "n": "v_na_r04",
+      "frames": 437760,
+      "sr": 48000,
+      "duration": 9.12
+    },
+    {
+      "n": "v_na_r10",
+      "frames": 218880,
+      "sr": 48000,
+      "duration": 4.56
+    },
+    {
+      "n": "v_na_r05",
+      "frames": 234012,
+      "sr": 48000,
+      "duration": 4.87525
+    },
+    {
+      "n": "v_na_r07",
+      "frames": 246784,
+      "sr": 48000,
+      "duration": 5.141333333333334
+    },
+    {
+      "n": "v_na_r06",
+      "frames": 268158,
+      "sr": 48000,
+      "duration": 5.586625
+    },
+    {
+      "n": "v_na_r08",
+      "frames": 306888,
+      "sr": 48000,
+      "duration": 6.3935
+    },
+    {
+      "n": "v_na_r09",
+      "frames": 403200,
+      "sr": 48000,
+      "duration": 8.4
+    },
+    {
+      "n": "v_na_l04",
+      "frames": 244826,
+      "sr": 48000,
+      "duration": 5.1005416666666665
+    },
+    {
+      "n": "v_na_l02",
+      "frames": 210518,
+      "sr": 48000,
+      "duration": 4.385791666666667
+    },
+    {
+      "n": "v_na_l01",
+      "frames": 280320,
+      "sr": 48000,
+      "duration": 5.84
+    },
+    {
+      "n": "v_na_l06",
+      "frames": 314876,
+      "sr": 48000,
+      "duration": 6.559916666666667
+    },
+    {
+      "n": "v_na_l03",
+      "frames": 383648,
+      "sr": 48000,
+      "duration": 7.992666666666667
+    },
+    {
+      "n": "v_na_l05",
+      "frames": 413036,
+      "sr": 48000,
+      "duration": 8.604916666666666
+    },
+    {
+      "n": "v_na_f15",
+      "frames": 164802,
+      "sr": 48000,
+      "duration": 3.433375
+    },
+    {
+      "n": "v_na_l08",
+      "frames": 211200,
+      "sr": 48000,
+      "duration": 4.4
+    },
+    {
+      "n": "v_na_l07",
+      "frames": 268800,
+      "sr": 48000,
+      "duration": 5.6
+    },
+    {
+      "n": "v_na_l11",
+      "frames": 291840,
+      "sr": 48000,
+      "duration": 6.08
+    },
+    {
+      "n": "v_na_l09",
+      "frames": 333394,
+      "sr": 48000,
+      "duration": 6.945708333333333
+    },
+    {
+      "n": "v_na_l10",
+      "frames": 324184,
+      "sr": 48000,
+      "duration": 6.753833333333334
+    },
+    {
+      "n": "v_na_l_arch_aid",
+      "frames": 155520,
+      "sr": 48000,
+      "duration": 3.24
+    },
+    {
+      "n": "v_na_l_pass_offer",
+      "frames": 191682,
+      "sr": 48000,
+      "duration": 3.993375
+    },
+    {
+      "n": "v_na_r_foot_aid",
+      "frames": 258074,
+      "sr": 48000,
+      "duration": 5.376541666666666
+    },
+    {
+      "n": "v_na_f_chart_use",
+      "frames": 258644,
+      "sr": 48000,
+      "duration": 5.388416666666667
+    },
+    {
+      "n": "v_na_r_whistle2",
+      "frames": 272640,
+      "sr": 48000,
+      "duration": 5.68
+    },
+    {
+      "n": "v_na_l12",
+      "frames": 304916,
+      "sr": 48000,
+      "duration": 6.352416666666667
+    },
+    {
+      "n": "v_nb_rx2",
+      "frames": 178792,
+      "sr": 48000,
+      "duration": 3.724833333333333
+    },
+    {
+      "n": "v_nb_r04",
+      "frames": 203520,
+      "sr": 48000,
+      "duration": 4.24
+    },
+    {
+      "n": "v_nb_r01",
+      "frames": 256874,
+      "sr": 48000,
+      "duration": 5.351541666666667
+    },
+    {
+      "n": "v_nb_rx1",
+      "frames": 450740,
+      "sr": 48000,
+      "duration": 9.390416666666667
+    },
+    {
+      "n": "v_nb_r03",
+      "frames": 330240,
+      "sr": 48000,
+      "duration": 6.88
+    },
+    {
+      "n": "v_nb_r02",
+      "frames": 578488,
+      "sr": 48000,
+      "duration": 12.051833333333333
+    },
+    {
+      "n": "v_nb_r07",
+      "frames": 214686,
+      "sr": 48000,
+      "duration": 4.472625
+    },
+    {
+      "n": "v_nb_r08",
+      "frames": 253440,
+      "sr": 48000,
+      "duration": 5.28
+    },
+    {
+      "n": "v_nb_r06",
+      "frames": 266880,
+      "sr": 48000,
+      "duration": 5.56
+    },
+    {
+      "n": "v_nb_r09",
+      "frames": 340890,
+      "sr": 48000,
+      "duration": 7.101875
+    },
+    {
+      "n": "v_nb_r10",
+      "frames": 399584,
+      "sr": 48000,
+      "duration": 8.324666666666667
+    },
+    {
+      "n": "v_nb_r05",
+      "frames": 310728,
+      "sr": 48000,
+      "duration": 6.4735
+    },
+    {
+      "n": "v_nb_r12",
+      "frames": 177776,
+      "sr": 48000,
+      "duration": 3.703666666666667
+    },
+    {
+      "n": "v_nb_r11",
+      "frames": 280320,
+      "sr": 48000,
+      "duration": 5.84
+    },
+    {
+      "n": "v_nb_w02",
+      "frames": 280320,
+      "sr": 48000,
+      "duration": 5.84
+    },
+    {
+      "n": "v_nb_w01",
+      "frames": 237210,
+      "sr": 48000,
+      "duration": 4.941875
+    },
+    {
+      "n": "v_nb_w03",
+      "frames": 320824,
+      "sr": 48000,
+      "duration": 6.683833333333333
+    },
+    {
+      "n": "v_nb_wx1",
+      "frames": 579832,
+      "sr": 48000,
+      "duration": 12.079833333333333
+    },
+    {
+      "n": "v_nb_w08",
+      "frames": 168144,
+      "sr": 48000,
+      "duration": 3.503
+    },
+    {
+      "n": "v_nb_w07",
+      "frames": 256624,
+      "sr": 48000,
+      "duration": 5.346333333333333
+    },
+    {
+      "n": "v_nb_wx2",
+      "frames": 248958,
+      "sr": 48000,
+      "duration": 5.186625
+    },
+    {
+      "n": "v_nb_w06",
+      "frames": 429906,
+      "sr": 48000,
+      "duration": 8.956375
+    },
+    {
+      "n": "v_nb_w05",
+      "frames": 435366,
+      "sr": 48000,
+      "duration": 9.070125
+    },
+    {
+      "n": "v_nb_w04",
+      "frames": 663564,
+      "sr": 48000,
+      "duration": 13.82425
+    },
+    {
+      "n": "v_nb_c04",
+      "frames": 140454,
+      "sr": 48000,
+      "duration": 2.926125
+    },
+    {
+      "n": "v_nb_w10",
+      "frames": 199116,
+      "sr": 48000,
+      "duration": 4.14825
+    },
+    {
+      "n": "v_nb_c03",
+      "frames": 233956,
+      "sr": 48000,
+      "duration": 4.874083333333333
+    },
+    {
+      "n": "v_nb_c01",
+      "frames": 292046,
+      "sr": 48000,
+      "duration": 6.084291666666667
+    },
+    {
+      "n": "v_nb_c02",
+      "frames": 317232,
+      "sr": 48000,
+      "duration": 6.609
+    },
+    {
+      "n": "v_nb_w09",
+      "frames": 537200,
+      "sr": 48000,
+      "duration": 11.191666666666666
+    },
+    {
+      "n": "v_nb_c07",
+      "frames": 207360,
+      "sr": 48000,
+      "duration": 4.32
+    },
+    {
+      "n": "v_nb_c06",
+      "frames": 247958,
+      "sr": 48000,
+      "duration": 5.165791666666666
+    },
+    {
+      "n": "v_nb_cx2",
+      "frames": 295922,
+      "sr": 48000,
+      "duration": 6.165041666666666
+    },
+    {
+      "n": "v_nb_exit",
+      "frames": 278702,
+      "sr": 48000,
+      "duration": 5.806291666666667
+    },
+    {
+      "n": "v_nb_c05",
+      "frames": 381720,
+      "sr": 48000,
+      "duration": 7.9525
+    },
+    {
+      "n": "v_nb_cx1",
+      "frames": 907750,
+      "sr": 48000,
+      "duration": 18.911458333333332
+    },
+    {
+      "n": "v_nb_use",
+      "frames": 114992,
+      "sr": 48000,
+      "duration": 2.3956666666666666
+    },
+    {
+      "n": "v_nb_dup_bypass",
+      "frames": 299520,
+      "sr": 48000,
+      "duration": 6.24
+    },
+    {
+      "n": "v_nc_w_entry",
+      "frames": 290270,
+      "sr": 48000,
+      "duration": 6.047291666666666
+    },
+    {
+      "n": "v_nc_w_false_one",
+      "frames": 289004,
+      "sr": 48000,
+      "duration": 6.0209166666666665
+    },
+    {
+      "n": "v_nc_w_false_two",
+      "frames": 321826,
+      "sr": 48000,
+      "duration": 6.7047083333333335
+    },
+    {
+      "n": "v_nc_w_private",
+      "frames": 370296,
+      "sr": 48000,
+      "duration": 7.7145
+    },
+    {
+      "n": "v_nc_w_guidance",
+      "frames": 422400,
+      "sr": 48000,
+      "duration": 8.8
+    },
+    {
+      "n": "v_nc_w_intake",
+      "frames": 571166,
+      "sr": 48000,
+      "duration": 11.899291666666667
+    },
+    {
+      "n": "v_nc_w_keep",
+      "frames": 177974,
+      "sr": 48000,
+      "duration": 3.7077916666666666
+    },
+    {
+      "n": "v_nc_w_destroy",
+      "frames": 203520,
+      "sr": 48000,
+      "duration": 4.24
+    },
+    {
+      "n": "v_nc_w_stamp",
+      "frames": 287126,
+      "sr": 48000,
+      "duration": 5.981791666666667
+    },
+    {
+      "n": "v_nc_w_norecord",
+      "frames": 320378,
+      "sr": 48000,
+      "duration": 6.674541666666666
+    },
+    {
+      "n": "v_nc_w_trace",
+      "frames": 353158,
+      "sr": 48000,
+      "duration": 7.357458333333334
+    },
+    {
+      "n": "v_nc_w_rubbing",
+      "frames": 426240,
+      "sr": 48000,
+      "duration": 8.88
+    },
+    {
+      "n": "v_nc_p_rescue",
+      "frames": 287694,
+      "sr": 48000,
+      "duration": 5.993625
+    },
+    {
+      "n": "v_nc_p_valve",
+      "frames": 339058,
+      "sr": 48000,
+      "duration": 7.0637083333333335
+    },
+    {
+      "n": "v_nc_p_lower",
+      "frames": 349440,
+      "sr": 48000,
+      "duration": 7.28
+    },
+    {
+      "n": "v_nc_p_trace",
+      "frames": 357120,
+      "sr": 48000,
+      "duration": 7.44
+    },
+    {
+      "n": "v_nc_p_entry",
+      "frames": 430298,
+      "sr": 48000,
+      "duration": 8.964541666666667
+    },
+    {
+      "n": "v_nc_p_shared",
+      "frames": 471674,
+      "sr": 48000,
+      "duration": 9.826541666666667
+    },
+    {
+      "n": "v_nc_p_still",
+      "frames": 153600,
+      "sr": 48000,
+      "duration": 3.2
+    },
+    {
+      "n": "v_nc_b_open",
+      "frames": 269608,
+      "sr": 48000,
+      "duration": 5.616833333333333
+    },
+    {
+      "n": "v_nc_p_recovery",
+      "frames": 314880,
+      "sr": 48000,
+      "duration": 6.56
+    },
+    {
+      "n": "v_nc_b_delivery",
+      "frames": 347766,
+      "sr": 48000,
+      "duration": 7.245125
+    },
+    {
+      "n": "v_nc_b_route",
+      "frames": 432708,
+      "sr": 48000,
+      "duration": 9.01475
+    },
+    {
+      "n": "v_nc_p_pass",
+      "frames": 444802,
+      "sr": 48000,
+      "duration": 9.266708333333334
+    },
+    {
+      "n": "v_nc_b_ack",
+      "frames": 156312,
+      "sr": 48000,
+      "duration": 3.2565
+    },
+    {
+      "n": "v_nc_b_safe",
+      "frames": 197430,
+      "sr": 48000,
+      "duration": 4.113125
+    },
+    {
+      "n": "v_nc_b_reply",
+      "frames": 273640,
+      "sr": 48000,
+      "duration": 5.700833333333334
+    },
+    {
+      "n": "v_nc_b_noise",
+      "frames": 258830,
+      "sr": 48000,
+      "duration": 5.392291666666667
+    },
+    {
+      "n": "v_nc_b_risk",
+      "frames": 380138,
+      "sr": 48000,
+      "duration": 7.9195416666666665
+    },
+    {
+      "n": "v_nc_h_hold",
+      "frames": 476160,
+      "sr": 48000,
+      "duration": 9.92
+    },
+    {
+      "n": "v_nc_h_ready",
+      "frames": 188128,
+      "sr": 48000,
+      "duration": 3.9193333333333333
+    },
+    {
+      "n": "v_nc_h_thanks",
+      "frames": 230400,
+      "sr": 48000,
+      "duration": 4.8
+    },
+    {
+      "n": "v_nc_r_cost",
+      "frames": 239202,
+      "sr": 48000,
+      "duration": 4.983375
+    },
+    {
+      "n": "v_nc_r_warning",
+      "frames": 371924,
+      "sr": 48000,
+      "duration": 7.7484166666666665
+    },
+    {
+      "n": "v_nc_r_help",
+      "frames": 436106,
+      "sr": 48000,
+      "duration": 9.085541666666666
+    },
+    {
+      "n": "v_nf_lara_no",
+      "frames": 46080,
+      "sr": 48000,
+      "duration": 0.96
+    },
+    {
+      "n": "v_nf_lara_cold",
+      "frames": 57256,
+      "sr": 48000,
+      "duration": 1.1928333333333334
+    },
+    {
+      "n": "v_nf_lara_stay",
+      "frames": 73734,
+      "sr": 48000,
+      "duration": 1.536125
+    },
+    {
+      "n": "v_nf_lara_shake",
+      "frames": 119040,
+      "sr": 48000,
+      "duration": 2.48
+    },
+    {
+      "n": "v_nf_lara_good",
+      "frames": 129736,
+      "sr": 48000,
+      "duration": 2.7028333333333334
+    },
+    {
+      "n": "v_nf_lara_listen",
+      "frames": 163318,
+      "sr": 48000,
+      "duration": 3.402458333333333
+    },
+    {
+      "n": "v_nf_lara_whatif",
+      "frames": 122880,
+      "sr": 48000,
+      "duration": 2.56
+    },
+    {
+      "n": "v_nf_cap_names",
+      "frames": 173150,
+      "sr": 48000,
+      "duration": 3.607291666666667
+    },
+    {
+      "n": "v_nf_lara_stop",
+      "frames": 169294,
+      "sr": 48000,
+      "duration": 3.5269583333333334
+    },
+    {
+      "n": "v_nf_cap_tape",
+      "frames": 197208,
+      "sr": 48000,
+      "duration": 4.1085
+    },
+    {
+      "n": "v_nf_lara_end",
+      "frames": 218880,
+      "sr": 48000,
+      "duration": 4.56
+    },
+    {
+      "n": "v_nf_lara_retry",
+      "frames": 245760,
+      "sr": 48000,
+      "duration": 5.12
+    },
+    {
+      "n": "v_nf_cap_husk",
+      "frames": 49920,
+      "sr": 48000,
+      "duration": 1.04
+    },
+    {
+      "n": "v_nf_cap_locked",
+      "frames": 61440,
+      "sr": 48000,
+      "duration": 1.28
+    },
+    {
+      "n": "v_nf_cap_go",
+      "frames": 71826,
+      "sr": 48000,
+      "duration": 1.496375
+    },
+    {
+      "n": "v_nf_cap_training",
+      "frames": 103120,
+      "sr": 48000,
+      "duration": 2.1483333333333334
+    },
+    {
+      "n": "v_nf_cap_finn",
+      "frames": 119040,
+      "sr": 48000,
+      "duration": 2.48
+    },
+    {
+      "n": "v_nf_cap_cost",
+      "frames": 152528,
+      "sr": 48000,
+      "duration": 3.1776666666666666
+    },
+    {
+      "n": "v_nf_cap_wait",
+      "frames": 27930,
+      "sr": 48000,
+      "duration": 0.581875
+    },
+    {
+      "n": "v_nf_rec_ask",
+      "frames": 30720,
+      "sr": 48000,
+      "duration": 0.64
+    },
+    {
+      "n": "v_nf_cap_tune",
+      "frames": 60456,
+      "sr": 48000,
+      "duration": 1.2595
+    },
+    {
+      "n": "v_nf_rec_who",
+      "frames": 71790,
+      "sr": 48000,
+      "duration": 1.495625
+    },
+    {
+      "n": "v_nf_rec_no",
+      "frames": 90240,
+      "sr": 48000,
+      "duration": 1.88
+    },
+    {
+      "n": "v_nf_rec_tape",
+      "frames": 159556,
+      "sr": 48000,
+      "duration": 3.3240833333333333
+    },
+    {
+      "n": "v_nf_choose_tape",
+      "frames": 42240,
+      "sr": 48000,
+      "duration": 0.88
+    },
+    {
+      "n": "v_nf_hand_trust",
+      "frames": 56490,
+      "sr": 48000,
+      "duration": 1.176875
+    },
+    {
+      "n": "v_nf_hand_hold",
+      "frames": 107520,
+      "sr": 48000,
+      "duration": 2.24
+    },
+    {
+      "n": "v_nf_charlie_stair",
+      "frames": 180480,
+      "sr": 48000,
+      "duration": 3.76
+    },
+    {
+      "n": "v_nf_finn_motor",
+      "frames": 199680,
+      "sr": 48000,
+      "duration": 4.16
+    },
+    {
+      "n": "v_nf_charlie_leave",
+      "frames": 241920,
+      "sr": 48000,
+      "duration": 5.04
+    },
+    {
+      "n": "v_nf_hand_just",
+      "frames": 99840,
+      "sr": 48000,
+      "duration": 2.08
+    },
+    {
+      "n": "v_nf_run_reason",
+      "frames": 99840,
+      "sr": 48000,
+      "duration": 2.08
+    },
+    {
+      "n": "v_nf_hand_before",
+      "frames": 105726,
+      "sr": 48000,
+      "duration": 2.202625
+    },
+    {
+      "n": "v_nf_hand_water",
+      "frames": 113576,
+      "sr": 48000,
+      "duration": 2.3661666666666665
+    },
+    {
+      "n": "v_nf_hand_finn",
+      "frames": 153600,
+      "sr": 48000,
+      "duration": 3.2
+    },
+    {
+      "n": "v_nf_run_shaun_yes",
+      "frames": 184320,
+      "sr": 48000,
+      "duration": 3.84
+    },
+    {
+      "n": "v_nf_run_listen",
+      "frames": 30720,
+      "sr": 48000,
+      "duration": 0.64
+    },
+    {
+      "n": "v_nf_run_finn",
+      "frames": 66318,
+      "sr": 48000,
+      "duration": 1.381625
+    },
+    {
+      "n": "v_nf_run_shaun_no",
+      "frames": 223064,
+      "sr": 48000,
+      "duration": 4.647166666666666
+    },
+    {
+      "n": "v_nl_evidence",
+      "frames": 234116,
+      "sr": 48000,
+      "duration": 4.877416666666667
+    },
+    {
+      "n": "v_nl_tower_route",
+      "frames": 407886,
+      "sr": 48000,
+      "duration": 8.497625
+    },
+    {
+      "n": "v_nm_market_passer_reply",
+      "frames": 126340,
+      "sr": 48000,
+      "duration": 2.6320833333333336
+    },
+    {
+      "n": "v_nm_market_passer",
+      "frames": 166890,
+      "sr": 48000,
+      "duration": 3.476875
+    },
+    {
+      "n": "v_nm_post_prompt",
+      "frames": 210940,
+      "sr": 48000,
+      "duration": 4.394583333333333
+    },
+    {
+      "n": "v_nm_market_arrival",
+      "frames": 248242,
+      "sr": 48000,
+      "duration": 5.171708333333333
+    },
+    {
+      "n": "v_nm_market_notice2",
+      "frames": 312900,
+      "sr": 48000,
+      "duration": 6.51875
+    },
+    {
+      "n": "v_nm_market_notice",
+      "frames": 426584,
+      "sr": 48000,
+      "duration": 8.887166666666667
+    },
+    {
+      "n": "v_nm_post_ack",
+      "frames": 233438,
+      "sr": 48000,
+      "duration": 4.863291666666667
+    },
+    {
+      "n": "v_nm_memorial_saved",
+      "frames": 370784,
+      "sr": 48000,
+      "duration": 7.724666666666667
+    },
+    {
+      "n": "v_nm_memorial",
+      "frames": 381162,
+      "sr": 48000,
+      "duration": 7.940875
+    },
+    {
+      "n": "v_nm_memorial_left",
+      "frames": 405282,
+      "sr": 48000,
+      "duration": 8.443375
+    },
+    {
+      "n": "v_nm_post_transmission",
+      "frames": 475518,
+      "sr": 48000,
+      "duration": 9.906625
+    },
+    {
+      "n": "v_nm_post_tune",
+      "frames": 568320,
+      "sr": 48000,
+      "duration": 11.84
+    },
+    {
+      "n": "v_nm_market_password",
+      "frames": 272618,
+      "sr": 48000,
+      "duration": 5.679541666666666
+    },
+    {
+      "n": "v_nm_arcade_radio_known",
+      "frames": 298654,
+      "sr": 48000,
+      "duration": 6.221958333333333
+    },
+    {
+      "n": "v_nm_arcade_radio_unknown",
+      "frames": 299520,
+      "sr": 48000,
+      "duration": 6.24
+    },
+    {
+      "n": "v_nm_market_door",
+      "frames": 337920,
+      "sr": 48000,
+      "duration": 7.04
+    },
+    {
+      "n": "v_nm_arcade_arrival",
+      "frames": 348816,
+      "sr": 48000,
+      "duration": 7.267
+    },
+    {
+      "n": "v_nm_arcade_radio",
+      "frames": 370798,
+      "sr": 48000,
+      "duration": 7.724958333333333
+    },
+    {
+      "n": "v_nm_arcade_mid",
+      "frames": 214566,
+      "sr": 48000,
+      "duration": 4.470125
+    },
+    {
+      "n": "v_nm_arcade_lost",
+      "frames": 283846,
+      "sr": 48000,
+      "duration": 5.913458333333334
+    },
+    {
+      "n": "v_nm_arcade_won",
+      "frames": 311040,
+      "sr": 48000,
+      "duration": 6.48
+    },
+    {
+      "n": "v_nm_arcade_cover",
+      "frames": 366104,
+      "sr": 48000,
+      "duration": 7.627166666666667
+    },
+    {
+      "n": "v_nm_arcade_hello",
+      "frames": 390574,
+      "sr": 48000,
+      "duration": 8.136958333333334
+    },
+    {
+      "n": "v_nm_arcade_suspicion",
+      "frames": 422400,
+      "sr": 48000,
+      "duration": 8.8
+    },
+    {
+      "n": "v_nm_church_chapel_ack",
+      "frames": 127962,
+      "sr": 48000,
+      "duration": 2.665875
+    },
+    {
+      "n": "v_nm_church_cache_unknown",
+      "frames": 324406,
+      "sr": 48000,
+      "duration": 6.7584583333333335
+    },
+    {
+      "n": "v_nm_church_entry",
+      "frames": 335550,
+      "sr": 48000,
+      "duration": 6.990625
+    },
+    {
+      "n": "v_nm_arcade_vault",
+      "frames": 496484,
+      "sr": 48000,
+      "duration": 10.343416666666666
+    },
+    {
+      "n": "v_nm_church_cache_known",
+      "frames": 507440,
+      "sr": 48000,
+      "duration": 10.571666666666667
+    },
+    {
+      "n": "v_nm_church_chapel",
+      "frames": 534970,
+      "sr": 48000,
+      "duration": 11.145208333333333
+    },
+    {
+      "n": "v_nm_church_exit",
+      "frames": 220216,
+      "sr": 48000,
+      "duration": 4.587833333333333
+    },
+    {
+      "n": "v_nm_church_cache_payoff",
+      "frames": 225330,
+      "sr": 48000,
+      "duration": 4.694375
+    },
+    {
+      "n": "v_nm_mid_seller_return",
+      "frames": 222720,
+      "sr": 48000,
+      "duration": 4.64
+    },
+    {
+      "n": "v_nm_mid_arcade_left",
+      "frames": 272640,
+      "sr": 48000,
+      "duration": 5.68
+    },
+    {
+      "n": "v_nm_arcade_docket",
+      "frames": 334080,
+      "sr": 48000,
+      "duration": 6.96
+    },
+    {
+      "n": "v_nm_church_threshold",
+      "frames": 463718,
+      "sr": 48000,
+      "duration": 9.660791666666666
+    },
+    {
+      "n": "v_no_you",
+      "frames": 38400,
+      "sr": 48000,
+      "duration": 0.8
+    },
+    {
+      "n": "v_no_saved",
+      "frames": 88320,
+      "sr": 48000,
+      "duration": 1.84
+    },
+    {
+      "n": "v_no_memory",
+      "frames": 130560,
+      "sr": 48000,
+      "duration": 2.72
+    },
+    {
+      "n": "v_no_left",
+      "frames": 131354,
+      "sr": 48000,
+      "duration": 2.7365416666666667
+    },
+    {
+      "n": "v_no_mother",
+      "frames": 173672,
+      "sr": 48000,
+      "duration": 3.6181666666666668
+    },
+    {
+      "n": "v_no_shaun",
+      "frames": 376320,
+      "sr": 48000,
+      "duration": 7.84
+    },
+    {
+      "n": "v_no_good",
+      "frames": 103680,
+      "sr": 48000,
+      "duration": 2.16
+    },
+    {
+      "n": "v_no_wake",
+      "frames": 167600,
+      "sr": 48000,
+      "duration": 3.4916666666666667
+    },
+    {
+      "n": "v_no_question",
+      "frames": 168960,
+      "sr": 48000,
+      "duration": 3.52
+    },
+    {
+      "n": "v_no_miss",
+      "frames": 165746,
+      "sr": 48000,
+      "duration": 3.4530416666666666
+    },
+    {
+      "n": "v_no_docs",
+      "frames": 252908,
+      "sr": 48000,
+      "duration": 5.268916666666667
+    },
+    {
+      "n": "v_no_dodge",
+      "frames": 346094,
+      "sr": 48000,
+      "duration": 7.2102916666666665
+    },
+    {
+      "n": "v_no_saved_pro",
+      "frames": 66842,
+      "sr": 48000,
+      "duration": 1.3925416666666666
+    },
+    {
+      "n": "v_no_left_pro",
+      "frames": 92160,
+      "sr": 48000,
+      "duration": 1.92
+    },
+    {
+      "n": "v_no_sound",
+      "frames": 96000,
+      "sr": 48000,
+      "duration": 2
+    },
+    {
+      "n": "v_no_quiet",
+      "frames": 107520,
+      "sr": 48000,
+      "duration": 2.24
+    },
+    {
+      "n": "v_no_left_cb",
+      "frames": 225964,
+      "sr": 48000,
+      "duration": 4.707583333333333
+    },
+    {
+      "n": "v_no_saved_cb",
+      "frames": 257412,
+      "sr": 48000,
+      "duration": 5.36275
+    },
+    {
+      "n": "v_no_now",
+      "frames": 42240,
+      "sr": 48000,
+      "duration": 0.88
+    },
+    {
+      "n": "v_no_parting",
+      "frames": 42240,
+      "sr": 48000,
+      "duration": 0.88
+    },
+    {
+      "n": "v_no_finn_reply",
+      "frames": 135020,
+      "sr": 48000,
+      "duration": 2.8129166666666667
+    },
+    {
+      "n": "v_no_queen",
+      "frames": 231326,
+      "sr": 48000,
+      "duration": 4.8192916666666665
+    },
+    {
+      "n": "v_no_radio",
+      "frames": 263546,
+      "sr": 48000,
+      "duration": 5.490541666666667
+    },
+    {
+      "n": "v_no_city",
+      "frames": 314880,
+      "sr": 48000,
+      "duration": 6.56
+    },
+    {
+      "n": "v_no_survey_empty",
+      "frames": 161280,
+      "sr": 48000,
+      "duration": 3.36
+    },
+    {
+      "n": "v_no_survey_hint",
+      "frames": 184320,
+      "sr": 48000,
+      "duration": 3.84
+    },
+    {
+      "n": "v_nu_c_warm",
+      "frames": 209060,
+      "sr": 48000,
+      "duration": 4.355416666666667
+    },
+    {
+      "n": "v_nu_c_shoes",
+      "frames": 285516,
+      "sr": 48000,
+      "duration": 5.94825
+    },
+    {
+      "n": "v_nu_c_route",
+      "frames": 300416,
+      "sr": 48000,
+      "duration": 6.258666666666667
+    },
+    {
+      "n": "v_nu_c_mother",
+      "frames": 314978,
+      "sr": 48000,
+      "duration": 6.5620416666666666
+    },
+    {
+      "n": "v_nu_c_radio",
+      "frames": 344370,
+      "sr": 48000,
+      "duration": 7.174375
+    },
+    {
+      "n": "v_nu_c_names",
+      "frames": 341760,
+      "sr": 48000,
+      "duration": 7.12
+    },
+    {
+      "n": "v_nu_c_husk_pro",
+      "frames": 95328,
+      "sr": 48000,
+      "duration": 1.986
+    },
+    {
+      "n": "v_nu_c_stop",
+      "frames": 149172,
+      "sr": 48000,
+      "duration": 3.10775
+    },
+    {
+      "n": "v_nu_c_names_mum",
+      "frames": 301098,
+      "sr": 48000,
+      "duration": 6.272875
+    },
+    {
+      "n": "v_nu_c_step",
+      "frames": 299520,
+      "sr": 48000,
+      "duration": 6.24
+    },
+    {
+      "n": "v_nu_c_bottle",
+      "frames": 299520,
+      "sr": 48000,
+      "duration": 6.24
+    },
+    {
+      "n": "v_nu_c_husk_mum",
+      "frames": 485376,
+      "sr": 48000,
+      "duration": 10.112
+    },
+    {
+      "n": "v_nu_c_door",
+      "frames": 91212,
+      "sr": 48000,
+      "duration": 1.90025
+    },
+    {
+      "n": "v_nu_c_after_creep",
+      "frames": 106392,
+      "sr": 48000,
+      "duration": 2.2165
+    },
+    {
+      "n": "v_nu_c_decoy",
+      "frames": 147280,
+      "sr": 48000,
+      "duration": 3.0683333333333334
+    },
+    {
+      "n": "v_nu_c_tradeoff_pro",
+      "frames": 195260,
+      "sr": 48000,
+      "duration": 4.067916666666667
+    },
+    {
+      "n": "v_nu_c_run",
+      "frames": 372004,
+      "sr": 48000,
+      "duration": 7.750083333333333
+    },
+    {
+      "n": "v_nu_c_tradeoff",
+      "frames": 382886,
+      "sr": 48000,
+      "duration": 7.976791666666666
+    },
+    {
+      "n": "v_nu_k_warden_a",
+      "frames": 168960,
+      "sr": 48000,
+      "duration": 3.52
+    },
+    {
+      "n": "v_nu_c_lock",
+      "frames": 193412,
+      "sr": 48000,
+      "duration": 4.029416666666667
+    },
+    {
+      "n": "v_nu_k_entry",
+      "frames": 222720,
+      "sr": 48000,
+      "duration": 4.64
+    },
+    {
+      "n": "v_nu_k_radio",
+      "frames": 239884,
+      "sr": 48000,
+      "duration": 4.997583333333333
+    },
+    {
+      "n": "v_nu_c_free_move",
+      "frames": 258060,
+      "sr": 48000,
+      "duration": 5.37625
+    },
+    {
+      "n": "v_nu_c_choose",
+      "frames": 430642,
+      "sr": 48000,
+      "duration": 8.971708333333334
+    },
+    {
+      "n": "v_nu_v_route",
+      "frames": 178192,
+      "sr": 48000,
+      "duration": 3.7123333333333335
+    },
+    {
+      "n": "v_nu_v_enter",
+      "frames": 188376,
+      "sr": 48000,
+      "duration": 3.9245
+    },
+    {
+      "n": "v_nu_k_recognize",
+      "frames": 182566,
+      "sr": 48000,
+      "duration": 3.8034583333333334
+    },
+    {
+      "n": "v_nu_k_warden_b",
+      "frames": 238876,
+      "sr": 48000,
+      "duration": 4.976583333333333
+    },
+    {
+      "n": "v_nu_v_register",
+      "frames": 336398,
+      "sr": 48000,
+      "duration": 7.008291666666667
+    },
+    {
+      "n": "v_nu_v_record",
+      "frames": 428906,
+      "sr": 48000,
+      "duration": 8.935541666666667
+    },
+    {
+      "n": "v_nu_v_record_reply",
+      "frames": 108390,
+      "sr": 48000,
+      "duration": 2.258125
+    },
+    {
+      "n": "v_nu_v_safe",
+      "frames": 161672,
+      "sr": 48000,
+      "duration": 3.3681666666666668
+    },
+    {
+      "n": "v_nu_v_whistle",
+      "frames": 207668,
+      "sr": 48000,
+      "duration": 4.326416666666667
+    },
+    {
+      "n": "v_nu_v_wedge",
+      "frames": 245760,
+      "sr": 48000,
+      "duration": 5.12
+    },
+    {
+      "n": "v_nu_v_instruction",
+      "frames": 357302,
+      "sr": 48000,
+      "duration": 7.443791666666667
+    }
+  ],
+  "errors": []
+}

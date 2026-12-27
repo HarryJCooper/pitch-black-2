@@ -1,0 +1,80 @@
+[
+  {
+    "kind": "tower",
+    "explicitSideInteractions": [
+      "tower-clamp",
+      "tower-transmission"
+    ],
+    "heldListenDidNotExit": true,
+    "prompted": true,
+    "discoveries": [
+      {
+        "id": "tower-clamp",
+        "title": "A rail safety clamp",
+        "line": "dc_tower_clamp"
+      },
+      {
+        "id": "tower-transmission",
+        "title": "The lost transmission",
+        "line": "dc_tower_testimony"
+      }
+    ],
+    "seconds": 65.75999999999908
+  },
+  {
+    "kind": "ward",
+    "explicitSideInteractions": [
+      "ward-witness",
+      "ward-bypass",
+      "ward-exam-two",
+      "ward-exam-four"
+    ],
+    "optionalExams": [
+      2,
+      4
+    ],
+    "discoveries": [
+      {
+        "id": "ward-witness",
+        "title": "An unofficial register",
+        "line": "dc_ward_testimony"
+      },
+      {
+        "id": "ward-bypass",
+        "title": "The maintenance bypass",
+        "line": "dc_ward_service"
+      },
+      {
+        "id": "ward-exam-two",
+        "title": "Unscheduled examination: water",
+        "line": "epd14"
+      },
+      {
+        "id": "ward-exam-four",
+        "title": "Unscheduled examination: machinery",
+        "line": "epd24"
+      }
+    ],
+    "hatchAid": "epd43",
+    "seconds": 114.12000000000664
+  },
+  {
+    "kind": "run",
+    "probe": {
+      "stationarySeconds": 0.85,
+      "steps": 0,
+      "contact": true
+    },
+    "radioStatic": true,
+    "seconds": 40.479999999999315
+  },
+  {
+    "kind": "hand",
+    "probe": {
+      "stationarySeconds": 0.85,
+      "steps": 0,
+      "contact": true
+    },
+    "seconds": 29.759999999999543
+  }
+]

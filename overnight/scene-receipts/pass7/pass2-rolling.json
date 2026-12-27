@@ -1,0 +1,19 @@
+{
+  "file": "pb2-night-pass2-listening.pcm",
+  "30min_windows": 18458,
+  "hop_seconds": 0.1,
+  "loudest_window_LUFS": -20.156,
+  "loudest_start_s": 1297.1,
+  "quietest_window_LUFS": -20.825,
+  "quietest_start_s": 96.2,
+  "sample_windows": {
+    "0.0": -20.723,
+    "900.0": -20.338,
+    "1845.7": -20.264
+  },
+  "ffmpeg_integrated_LUFS": -20.506,
+  "reconstructed_integrated_LUFS": -20.5,
+  "max_shortterm3s_LUFS": -12.753,
+  "true_peak_dBTP_approx": -0.49,
+  "note": "Digital stereo game output only. Momentary blocks rounded 0.001 LU; TP metadata rounded 0.001 linear. Window grid includes wholly contained 400ms blocks. Continuous K weighting; not physical SPL, human audibility or certified conformance."
+}

@@ -1,0 +1,750 @@
+{
+  "acceptedForAudition": [
+    "no_dodge",
+    "no_radio",
+    "na_f01",
+    "na_f05",
+    "na_f13",
+    "na_r10",
+    "nm_market_arrival",
+    "nm_post_ack",
+    "nm_arcade_arrival",
+    "nm_arcade_mid",
+    "nm_arcade_won",
+    "nm_arcade_lost",
+    "na_l11",
+    "nm_church_entry",
+    "nm_church_exit",
+    "nb_r01",
+    "nu_c_route",
+    "nu_c_husk_mum",
+    "nb_w10",
+    "nu_k_radio",
+    "nb_c06",
+    "nc_w_false_one",
+    "nc_w_false_two",
+    "nc_w_keep",
+    "nc_w_destroy",
+    "nu_v_route",
+    "nc_p_entry",
+    "nc_p_rescue",
+    "nc_p_still",
+    "nc_b_delivery",
+    "nc_b_risk",
+    "nc_b_reply",
+    "nf_lara_stop",
+    "nf_cap_names"
+  ],
+  "reframed": {
+    "nm_market_arrival": "District Five. Slater can read that stamp. Follow his arcade tune when you're ready.",
+    "nc_w_false_one": "Alarm first, then the gate shut. They still had time. That report's backwards.",
+    "nc_w_destroy": "We lose the original, but they lose the names. We know what we heard.",
+    "nu_c_husk_mum": "He drank the water too. Still thirsty. Slow steps. Left foot, right foot. Stop if his breathing changes.",
+    "nc_p_entry": "Wide gallery, narrow exit. Follow the far hatch. Move when steam hisses. Crouch when it's quiet."
+  },
+  "retained": [
+    "nf_run_finn"
+  ],
+  "originalAgentCandidates": [
+    {
+      "id": "no_dodge",
+      "speaker": "finn",
+      "chapter": 2,
+      "priority": "P0",
+      "old_text": "Megapedes! Sound left? Lean right. Sound right? Lean left.",
+      "text": "Megapedes! Sound on your left, lean right. On your right, lean left.",
+      "direction": "Urgent close bike warning to a friend, clear left/right opposites, one continuous breath, no long gaps or filler. Say Megapedes distinctly. Never bark the control words too fast.",
+      "purpose": "Current 7.6s warning exceeds previous 4–5s intent; connected simple if/response rhythm gets player into play.",
+      "preserve": "Both correct opposite lean directions; original species word; essential warning and Repeat content, no added mechanics.",
+      "old_words": 9,
+      "words": 12,
+      "old_duration_s": 7.6,
+      "target_duration_s": [
+        3.5,
+        5
+      ],
+      "current_ASR": "Mega peaties, sound left, lean right. Sound right, lean left.",
+      "current_raw_WER": 0.222
+    },
+    {
+      "id": "no_radio",
+      "speaker": "finn",
+      "chapter": 2,
+      "priority": "P1",
+      "old_text": "Here. Earpiece. When you need me, just listen. Slater’s the one with the arcade.",
+      "text": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "direction": "Close physical Finn, passing the object to his friend, practical first then a small genuine reassurance. Warm dry conversational delivery, not an announcement.",
+      "purpose": "The earpiece becomes a personal promise instead of generic Listen instruction. Later Crypt silence and contradictory final radio matter.",
+      "preserve": "Handoff of earpiece; Slater at arcade; next partner remains radio voice. No new info about identity.",
+      "old_words": 14,
+      "words": 14,
+      "old_duration_s": 6.59,
+      "target_duration_s": [
+        4.5,
+        6.2
+      ],
+      "current_ASR": "Here, earpiece, when you need me, just listen. Slaters the one with the arcade.",
+      "current_raw_WER": 0.133
+    },
+    {
+      "id": "na_f01",
+      "speaker": "ear",
+      "chapter": 3,
+      "priority": "P1",
+      "old_text": "Lower gate. Force Nine brought our papers through here. Find their freight docket.",
+      "text": "Lower gate. Our papers came through here. Find Force Nine's freight docket.",
+      "direction": "Brisk radio Finn with focused purpose, words naturally connected, clear Force Nine and freight docket; no clipped item-by-item enumeration.",
+      "purpose": "Reduce repeating the destination exposition immediately after ride; goal anchored to concrete object.",
+      "preserve": "Lower gate, Force Nine transit and need to find freight docket.",
+      "old_words": 13,
+      "words": 12,
+      "old_duration_s": 5.44,
+      "target_duration_s": [
+        4,
+        5.4
+      ],
+      "current_ASR": "LORGATE! Force 9 brought our papers through here. Find their freight docket.",
+      "current_raw_WER": 0.154
+    },
+    {
+      "id": "na_f05",
+      "speaker": "ear",
+      "chapter": 3,
+      "priority": "P2",
+      "old_text": "There. Every name a person the city couldn't quite erase.",
+      "text": "They'd have to take the whole pipe to get rid of those.",
+      "direction": "Quiet dry Finn, impressed by workers scratching names into metal; humour very faint, admiration underneath. A single natural sentence.",
+      "purpose": "Replace abstract dehumanisation slogan with ordinary material observation; human solidarity without explaining theme.",
+      "preserve": "Optional names discovery remains, next maintenance-call clue follows. No new lore.",
+      "old_words": 10,
+      "words": 12,
+      "old_duration_s": 4.0,
+      "target_duration_s": [
+        3.4,
+        4.7
+      ],
+      "current_ASR": "There, every name a person the city couldn't quite erase.",
+      "current_raw_WER": 0.0
+    },
+    {
+      "id": "na_f13",
+      "speaker": "pro",
+      "chapter": 3,
+      "priority": "P1",
+      "old_text": "Freight docket. Force Nine. Sealed papers. Destination scratched off. But they marked the collection point with a stamp.",
+      "text": "Force Nine freight docket. Sealed papers. They've scratched the destination out, but left the stamp.",
+      "direction": "Protagonist feels the paper, recognition shifts into a quiet discovery of the stamp. Clearly connected final phrase; short curious pauses only. Pronounce Force Nine.",
+      "purpose": "Tactile investigation rather than lengthy narrated inventory; clue causes Slater next.",
+      "preserve": "Document type, Force Nine, sealed papers, destination removed and surviving stamp. Next line says Slater can read it.",
+      "old_words": 18,
+      "words": 15,
+      "old_duration_s": 11.03,
+      "target_duration_s": [
+        5,
+        7
+      ],
+      "current_ASR": "Freight docket. Force nine. Sealed papers. Destination scratched off. But they marked the collection point with a stamp.",
+      "current_raw_WER": 0.0
+    },
+    {
+      "id": "na_r10",
+      "speaker": "ear",
+      "chapter": 4,
+      "priority": "P1",
+      "old_text": "That's Slater's market above us. The docket's still safe? Good. Let's get him to read that stamp.",
+      "text": "That's Slater's market above us. Keep the docket safe, he'll know that stamp.",
+      "direction": "Finn grateful to leave tracks, slight familiar smile followed by practical reminder. No artificial question-and-answer pause.",
+      "purpose": "Avoid fake question about inventory and third reprise of dossier exposition.",
+      "preserve": "Market is above; Slater knows the stamp; keep docket safely.",
+      "old_words": 17,
+      "words": 13,
+      "old_duration_s": 7.41,
+      "target_duration_s": [
+        4.3,
+        5.6
+      ],
+      "current_ASR": "That slaters market above us. The docket's still safe. Good. Let's get him to read that stamp.",
+      "current_raw_WER": 0.143
+    },
+    {
+      "id": "nm_market_arrival",
+      "speaker": "ear",
+      "chapter": 5,
+      "priority": "P1",
+      "old_text": "District Five. Slater knows where Force Nine took the pumping-station evidence. Hear that arcade tune? That's him. No rush, not yet.",
+      "text": "District Five. That's Slater's arcade tune. Take your time. I'll keep the line open.",
+      "direction": "Finn in earpiece, tension easing into familiar wry warmth. Name and tune clear. Reassurance aimed at a friend, not a quest log. Brief breath before final promise.",
+      "purpose": "Stop repeating Force Nine mission, allow safe wandering and establish trust in radio connection. Long Repeat becomes useful rather than tedious.",
+      "preserve": "District Five, arcade tune is Slater goal, no hurry; subsequent lw_intro remains accessible exploration controls.",
+      "old_words": 21,
+      "words": 14,
+      "old_duration_s": 10.75,
+      "target_duration_s": [
+        4.7,
+        6.3
+      ],
+      "current_ASR": "District 5. Slater knows where force 9 took the pumping station evidence. Hear that arcade tune? That's him. No rush, not yet.",
+      "current_raw_WER": 0.0
+    },
+    {
+      "id": "nm_post_ack",
+      "speaker": "ear",
+      "chapter": 5,
+      "priority": "P2",
+      "old_text": "Lantern House. Service stair. That's a useful scrap, isn't it? Keep it in mind.",
+      "text": "Lantern House, service stair. I'll remember that one.",
+      "direction": "Finn registers the intercepted clue and quietly takes responsibility for remembering it. No leading question or artificial gaps; enunciate stair.",
+      "purpose": "Removes redundant explanation of a useful clue and creates later cache/latch payoff through his memory.",
+      "preserve": "Exact Lantern House/service stair clue; no guarantee of bypass or stolen key.",
+      "old_words": 14,
+      "words": 8,
+      "old_duration_s": 7.85,
+      "target_duration_s": [
+        2.8,
+        4.2
+      ],
+      "current_ASR": "Lantern House? Service stare. That's a useful scrap, isn't it? Keep it in mind.",
+      "current_raw_WER": 0.062
+    },
+    {
+      "id": "nm_arcade_arrival",
+      "speaker": "ear",
+      "chapter": 6,
+      "priority": "P1",
+      "old_text": "Listen. We're inside. That's the cabinet in Slater's back room. Find him when you're ready; the Ministry can't hear over all this racket.",
+      "text": "There's Slater's cabinet. Lovely racket, isn't it? Ministry won't hear us over that. Find him when you're ready.",
+      "direction": "Finn amused by familiar noise, lowering his voice just for Ministry. Natural friendly question then permission. Strongly intelligible, no sing-song.",
+      "purpose": "Give Finn his dry humour back and remove announcing Listen/inside/room already audible.",
+      "preserve": "Cabinet/Slater target, cover noise, player may explore at leisure.",
+      "old_words": 23,
+      "words": 18,
+      "old_duration_s": 8.53,
+      "target_duration_s": [
+        5.7,
+        7.2
+      ],
+      "current_ASR": "Listen, we're inside. That's the cabinet in Slater's back room. Find him when you're ready. The ministry can't hear over all this racket.",
+      "current_raw_WER": 0.0
+    },
+    {
+      "id": "nm_arcade_mid",
+      "speaker": "sla",
+      "chapter": 6,
+      "priority": "P0",
+      "old_text": "Steady now. People in uniform took boxes from the station. Keep playing. Don't look over your shoulder.",
+      "text": "Uniforms took boxes from the station. Keep the ball coming.",
+      "direction": "Slater drops the show voice for a quick confidential aside during the rally break. One low connected thought, then a brisk return to the game.",
+      "purpose": "9.9s mid-rally interruption undermines cover and tension. The action and changed vocal register tell the rest.",
+      "preserve": "Uniforms and boxes from station, continue playing; no changed pong inputs or score.",
+      "old_words": 17,
+      "words": 10,
+      "old_duration_s": 9.93,
+      "target_duration_s": [
+        3.5,
+        4.8
+      ],
+      "current_ASR": "Steady now. People in uniform took boxes from the station. Keep playing. Don't look over your shoulder.",
+      "current_raw_WER": 0.0
+    },
+    {
+      "id": "nm_arcade_won",
+      "speaker": "sla",
+      "chapter": 6,
+      "priority": "P1",
+      "old_text": "That's my reputation gone. Right, come in close. They moved the evidence to the church vault.",
+      "text": "My reputation's gone. Come close. The evidence is in the church vault.",
+      "direction": "Slater mock wounded pride, immediately turns confidential in the final phrase. Warm, deft, clipped only where necessary; no filler.",
+      "purpose": "Winning branch should feel like a comedian using a loss as cover, not an extended mission briefing.",
+      "preserve": "Won result, private proximity, evidence location church vault; receiving stamp later validates.",
+      "old_words": 16,
+      "words": 12,
+      "old_duration_s": 9.83,
+      "target_duration_s": [
+        4,
+        5.6
+      ],
+      "current_ASR": "That's my reputation, uh, gone. Right? Come. In close. They move the evidence to the church vault.",
+      "current_raw_WER": 0.118
+    },
+    {
+      "id": "nm_arcade_lost",
+      "speaker": "sla",
+      "chapter": 6,
+      "priority": "P1",
+      "old_text": "Well, there's no one policing the scoreboard. You gave us enough noise. They moved the evidence to the church vault.",
+      "text": "Terrible racket. Perfect cover. The evidence is in the church vault.",
+      "direction": "Slater dry affection, rapid comic contrast, then voice lowers for the genuine secret. Never mock the player for losing.",
+      "purpose": "Lose branch gives success of actual cover, not moralised or repetitive score explanation.",
+      "preserve": "Loss still supplies lead; church vault; noise made cover.",
+      "old_words": 20,
+      "words": 11,
+      "old_duration_s": 7.58,
+      "target_duration_s": [
+        3.8,
+        5.3
+      ],
+      "current_ASR": "Well, there's no one policing the scoreboard. You gave us enough noise. They moved the evidence to the church vault.",
+      "current_raw_WER": 0.0
+    },
+    {
+      "id": "na_l11",
+      "speaker": "pro",
+      "chapter": 7,
+      "priority": "P1",
+      "old_text": "We came for those papers. Every station we've passed is hiding the people behind them. I need to know why.",
+      "text": "That woman knows who she's looking for. The papers might tell us where they went.",
+      "direction": "Protagonist after meeting the waiting mother, subdued recognition of a real person rather than large moral declaration. Gentle uncertainty on might.",
+      "purpose": "Concrete mother/daughter stakes reframe paperwork as finding missing people. Avoid repeating theme and promise only a possible lead.",
+      "preserve": "Both pass choices reach this line; woman still has a missing daughter. No promise to find specific child or invented resolution.",
+      "old_words": 20,
+      "words": 15,
+      "old_duration_s": 7.8,
+      "target_duration_s": [
+        4.5,
+        6.3
+      ],
+      "current_ASR": "We came for those papers. Every station we've passed is hiding the people behind them. I need to know why.",
+      "current_raw_WER": 0.0
+    },
+    {
+      "id": "nm_church_entry",
+      "speaker": "ear",
+      "chapter": 8,
+      "priority": "P1",
+      "old_text": "Twenty steps and the city's gone. Listen to the space. The great bell comes from the gate; it's safe on this side. Explore if you need to.",
+      "text": "Twenty steps and the city's gone. The bell marks the gate. Safe this side. Have a wander.",
+      "direction": "Quiet astonishment at huge room, then Finn returns to practical warmth. Short natural phrases, give the acoustic space room; no unnaturally long gaps.",
+      "purpose": "Remove telling player to listen to scale already conveyed by reverb; clear safe exploration.",
+      "preserve": "Bell as gate landmark, safe entry side, optional wandering.",
+      "old_words": 27,
+      "words": 17,
+      "old_duration_s": 9.81,
+      "target_duration_s": [
+        5.5,
+        7
+      ],
+      "current_ASR": "20 steps and the city's gone. Listen to the space. The great bell comes from the gate. It's safe on this side. Explore if you need to.",
+      "current_raw_WER": 0.034
+    },
+    {
+      "id": "nm_church_exit",
+      "speaker": "pro",
+      "chapter": 8,
+      "priority": "P2",
+      "old_text": "Cold air. Stairs. The evidence is below us. No going back now.",
+      "text": "Cold air coming up the stairs. The evidence is down there.",
+      "direction": "Protagonist feels the change in air, quietly determined; connected natural sentence, no trailer voice or exaggerated pause.",
+      "purpose": "No need for generic no-going-back declaration; acoustic stairs and goal do the transition.",
+      "preserve": "Stairs below, evidence still goal.",
+      "old_words": 12,
+      "words": 11,
+      "old_duration_s": 7.74,
+      "target_duration_s": [
+        3.3,
+        4.7
+      ],
+      "current_ASR": "Cold air... Stairs... The evidence is below us. No going back now.",
+      "current_raw_WER": 0.0
+    },
+    {
+      "id": "nb_r01",
+      "speaker": "pro",
+      "chapter": 9,
+      "priority": "P2",
+      "old_text": "That stamping. If Force Nine took our documents, this is where things like that end up.",
+      "text": "That stamping. If our papers came through here, somebody stamped them.",
+      "direction": "Protagonist in a new large clerical room, suddenly recognising the stamp sound; quiet curiosity, not narrator explaining a thesis.",
+      "purpose": "Turns bureaucratic exposition into tactile connection to actual docket.",
+      "preserve": "Only a hypothesis about papers passing through, not an invented confirmed transfer.",
+      "old_words": 16,
+      "words": 11,
+      "old_duration_s": 7.11,
+      "target_duration_s": [
+        3.8,
+        5.2
+      ],
+      "current_ASR": "That's stamping. If Force 9 took our documents, this is where things like that end up.",
+      "current_raw_WER": 0.062
+    },
+    {
+      "id": "nu_c_route",
+      "speaker": "mum",
+      "chapter": 10,
+      "priority": "P1",
+      "old_text": "Feel the draught? That's the stairs. The little rooms are yours to explore. I'll wait.",
+      "text": "That draught leads to the stairs, darling. Go where you like. I'll be here.",
+      "direction": "Mother intimate, apparently generous permission, still possessive certainty beneath final phrase. Calm and clearly audible, no exaggerated menace.",
+      "purpose": "Mother should offer an uncanny relationship, not the same exploration system prompt as Finn.",
+      "preserve": "Draught marks stair; player may freely explore safe rooms; not a forced exit.",
+      "old_words": 15,
+      "words": 14,
+      "old_duration_s": 8.96,
+      "target_duration_s": [
+        4,
+        5.9
+      ],
+      "current_ASR": "Feel the draft? That's the stairs. The little rooms are yours to explore. I'll wait.",
+      "current_raw_WER": 0.059
+    },
+    {
+      "id": "nu_c_husk_mum",
+      "speaker": "mum",
+      "chapter": 10,
+      "priority": "P0",
+      "old_text": "He drank the water too. Now he's always thirsty. Slow steps. Left, right. Wait if his breathing changes.",
+      "text": "He drank the water too. Still thirsty. Left foot, right foot. Stop if his breathing changes.",
+      "direction": "Tender private knowledge with a disturbing understatement, then clear measured practical instruction. No long pause; distinguish stop condition crisply.",
+      "purpose": "12s line before creeping deflates fright. Same water implication, more unsettling elliptical knowledge; danger cue takes priority.",
+      "preserve": "He drank water; ongoing thirst; alternating left/right steps, stop when breathing changes. No diagnosis/new lore.",
+      "old_words": 18,
+      "words": 16,
+      "old_duration_s": 12.01,
+      "target_duration_s": [
+        5,
+        7.4
+      ],
+      "current_ASR": "He drank the water too. Now he's always thirsty. Slow steps. Left, right. Wait if his breathing changes.",
+      "current_raw_WER": 0.0
+    },
+    {
+      "id": "nb_w10",
+      "speaker": "pro",
+      "chapter": 11,
+      "priority": "P1",
+      "old_text": "Younger recipients. Listen. That little bell underneath the water. Someone was down there.",
+      "text": "Younger recipients. There's a bell under the water. Somebody was down there.",
+      "direction": "Quiet shock at the recorded phrase, not narrator pointing at sound. The bell is already audible. Slight break after younger recipients, then concrete deduction.",
+      "purpose": "Remove redundant Listen and use the disturbing detail to draw protagonist toward personal history.",
+      "preserve": "Younger recipients, actual bell under water, someone's presence; no identity claim.",
+      "old_words": 13,
+      "words": 12,
+      "old_duration_s": 8.38,
+      "target_duration_s": [
+        4.5,
+        6.2
+      ],
+      "current_ASR": "Younger recipients. Listen. That little bell underneath the water. Someone was down there.",
+      "current_raw_WER": 0.0
+    },
+    {
+      "id": "nu_k_radio",
+      "speaker": "ear",
+      "chapter": 12,
+      "priority": "P1",
+      "old_text": "I'm back. Copy the notes you hear, left, middle or right. I'll stay quiet.",
+      "text": "I'm back, mate. Copy the notes, left, middle or right. I'll be quiet.",
+      "direction": "Finn returns after losing contact; genuine relief in brief first phrase, then exact puzzle response directions. Promise quiet, no added chatter.",
+      "purpose": "Radio reconnection fulfills earlier promise, giving human reason for voluntary silence without extra speech.",
+      "preserve": "Copy heard pitches using left/middle/right; Finn remains quiet; Repeat untouched.",
+      "old_words": 14,
+      "words": 13,
+      "old_duration_s": 6.04,
+      "target_duration_s": [
+        4.3,
+        5.8
+      ],
+      "current_ASR": "I'm back! Copy the notes you hear. Left, middle or right. I'll stay quiet.",
+      "current_raw_WER": 0.0
+    },
+    {
+      "id": "nb_c06",
+      "speaker": "pro",
+      "chapter": 13,
+      "priority": "P1",
+      "old_text": "They were given names, then numbers. A bell, a locked door, and that water. I wish we'd been here before.",
+      "text": "They learned how to find a door they couldn't open.",
+      "direction": "Protagonist grieved by a simple concrete contradiction; intimate, as if the words are just occurring to him, not a moral lecture. Let final word settle in the room.",
+      "purpose": "Compress names/numbers/water theme recap to one painful image; gives space before request that Finn keep talking.",
+      "preserve": "Learned finding a door, original locked door implied. Do not name Charlie or Mother here.",
+      "old_words": 20,
+      "words": 10,
+      "old_duration_s": 8.94,
+      "target_duration_s": [
+        3.9,
+        5.5
+      ],
+      "current_ASR": "They were given names, then numbers. A bell, a locked door, and that water. I wish we'd been here before.",
+      "current_raw_WER": 0.0
+    },
+    {
+      "id": "nc_w_false_one",
+      "speaker": "pro",
+      "chapter": 14,
+      "priority": "P1",
+      "old_text": "The alarm came first. The gate shut after it. They could have opened it. The record says they did not have time.",
+      "text": "Alarm first, then the gate shut. That report's backwards.",
+      "direction": "Protagonist immediate clear deduction after player hears evidence. Anger is contained under the final statement; distinctly pronounce alarm and gate.",
+      "purpose": "Underplay triumph; sound evidence proves ordering, not automatically motive/opportunity to rescue.",
+      "preserve": "Actual correct order alarm before gate shut, report is reversed. No unsupported accusation.",
+      "old_words": 22,
+      "words": 9,
+      "old_duration_s": 7.96,
+      "target_duration_s": [
+        3.3,
+        4.8
+      ],
+      "current_ASR": "The alarm came first. The gates shot after it. They could have opened it. The record says they did not have time.",
+      "current_raw_WER": 0.091
+    },
+    {
+      "id": "nc_w_false_two",
+      "speaker": "ear",
+      "chapter": 14,
+      "priority": "P1",
+      "old_text": "Those footsteps started before the alarm. The worker knew already. Somebody wrote that he panicked afterwards. Keep listening.",
+      "text": "Boots first, then the alarm. He was already moving. They've written it backwards.",
+      "direction": "Finn controlled anger at the proven contradiction, not broadcast exposition. Quick two-part order, then human realisation, clear speech.",
+      "purpose": "9.3s explanation overstates worker knew; concrete evidence supports movement, not knowledge. Remove repetitive Keep listening.",
+      "preserve": "Footsteps precede alarm, written account disagrees. No inference about worker intent beyond moving.",
+      "old_words": 18,
+      "words": 13,
+      "old_duration_s": 9.25,
+      "target_duration_s": [
+        4.5,
+        6
+      ],
+      "current_ASR": "Those footsteps started before the alarm. The worker knew already. Somebody wrote that he panicked afterwards. Keep listening.",
+      "current_raw_WER": 0.0
+    },
+    {
+      "id": "nc_w_keep",
+      "speaker": "pro",
+      "chapter": 14,
+      "priority": "P1",
+      "old_text": "These are people, not proof by itself. I'll carry the paper, but I will not read their names over an open channel.",
+      "text": "I'll take the list. But their names stay off the radio.",
+      "direction": "Protagonist quietly decisive, protective rather than heroic declaration. Natural low tone, clear off the radio.",
+      "purpose": "Choice becomes a concrete ethical promise, not repeated people/proof mantra.",
+      "preserve": "Carry original list, do not read names over open channel; trace consequence remains.",
+      "old_words": 22,
+      "words": 11,
+      "old_duration_s": 8.3,
+      "target_duration_s": [
+        3.3,
+        4.8
+      ],
+      "current_ASR": "These are people, not proof by itself. I'll carry the paper, but I will not read their names over an open channel.",
+      "current_raw_WER": 0.0
+    },
+    {
+      "id": "nc_w_destroy",
+      "speaker": "pro",
+      "chapter": 14,
+      "priority": "P1",
+      "old_text": "They cannot search for names they do not have. We lose the original record. We do not lose what happened here.",
+      "text": "They won't get the names from me. We know what we heard.",
+      "direction": "Quiet resolve with loss beneath it, no triumph. Connected second sentence, leave a breath for torn paper.",
+      "purpose": "Avoid overclaim that Force Nine has no other copies; player protects information at real evidence cost.",
+      "preserve": "Original destroyed, heard testimony persists; no claim all records gone.",
+      "old_words": 21,
+      "words": 12,
+      "old_duration_s": 7.36,
+      "target_duration_s": [
+        4,
+        5.5
+      ],
+      "current_ASR": "They cannot search for names they do not have. We lose the original record. We do not lose what happened here.",
+      "current_raw_WER": 0.0
+    },
+    {
+      "id": "nu_v_route",
+      "speaker": "ear",
+      "chapter": 15,
+      "priority": "P2",
+      "old_text": "The archive. Follow the ticking when you're ready. Search the rooms either side if something catches your ear.",
+      "text": "Follow the ticking to the safe. I'll wait if you want to look around.",
+      "direction": "Radio Finn near and calm, concise guide and permission to explore, no artificial pacing. Second thought genuinely patient.",
+      "purpose": "Replace repetitive archive announcement and let player discover surrounding space unaided.",
+      "preserve": "Ticking main target is safe; optional exploration remains available, explicit Interact gate unchanged.",
+      "old_words": 18,
+      "words": 14,
+      "old_duration_s": 6.9,
+      "target_duration_s": [
+        4.6,
+        6
+      ],
+      "current_ASR": "The archive, follow the ticking when you're ready. Search the rooms either side of something catches your ear.",
+      "current_raw_WER": 0.053
+    },
+    {
+      "id": "nc_p_entry",
+      "speaker": "ear",
+      "chapter": 16,
+      "priority": "P0",
+      "old_text": "There is a pressure gallery beyond this door. It is vast, but it squeezes down to a single throat. Follow the far hatch. Move under the steam, or crouch in the quiet.",
+      "text": "Wide gallery, narrow exit. Follow the far hatch. Move under steam; crouch when it's quiet.",
+      "direction": "Urgent practical radio Finn speaking clearly through danger, one connected instruction after brief spatial map. No long gaps, distinguish steam and quiet.",
+      "purpose": "14.1s entry delay with overlapping descriptive exposition. Short physical map then actionable sound masking.",
+      "preserve": "Large-to-narrow gallery, far hatch target, move under steam, crouch in quiet; detailed controls in epc_t8/t31 unchanged.",
+      "old_words": 32,
+      "words": 15,
+      "old_duration_s": 14.1,
+      "target_duration_s": [
+        5.2,
+        7.2
+      ],
+      "current_ASR": "There is a pressure gallery beyond this door. It is fast, but it squeezes down to a single throat. Follow the far hatch. Move under the steam or crouch in the quiet.",
+      "current_raw_WER": 0.031
+    },
+    {
+      "id": "nc_p_rescue",
+      "speaker": "ear",
+      "chapter": 16,
+      "priority": "P1",
+      "old_text": "Remember the worker you pulled out of the flood? He passed a maintenance schedule to our contact. The first discharge lasts longer. Use it.",
+      "text": "That worker you saved sent a maintenance schedule. First steam release lasts longer. You've got time.",
+      "direction": "Finn pleased because actual earlier generosity paid off, urgent practical confirmation of extended steam window. No sentimental speech.",
+      "purpose": "Reward specific action, no recap question and no tally. Clear physical benefit.",
+      "preserve": "Conditional only rescue true; maintenance schedule; first discharge lasts longer.",
+      "old_words": 24,
+      "words": 16,
+      "old_duration_s": 9.12,
+      "target_duration_s": [
+        5.3,
+        7
+      ],
+      "current_ASR": "Remember the worker you pulled out of the flood? He passed a maintenance schedule to our contact. The first discharge lasts longer. Use it.",
+      "current_raw_WER": 0.0
+    },
+    {
+      "id": "nc_p_still",
+      "speaker": "pro",
+      "chapter": 16,
+      "priority": "P0",
+      "old_text": "It's stopped. All that noise and suddenly nothing. Don't speak for a moment. I want to hear where he's gone.",
+      "text": "Finn. Quiet. Where's he gone?",
+      "direction": "Protagonist suddenly hushed after machine stops. Brief connected whispered question, intimate fear, no breathy drawn-out filler. End in genuine silence.",
+      "purpose": "8.8s of speech requesting silence destroys the acoustic beat. Allow guard sound to answer the question.",
+      "preserve": "Machine has stopped in actual sound bed; protagonist asks Finn for quiet and listens for patrol. No new control.",
+      "old_words": 20,
+      "words": 5,
+      "old_duration_s": 8.8,
+      "target_duration_s": [
+        1.5,
+        2.8
+      ],
+      "current_ASR": "It stopped. All that noise and suddenly nothing. Don't speak for a moment. I want to hear where he's gone.",
+      "current_raw_WER": 0.043
+    },
+    {
+      "id": "nc_b_delivery",
+      "speaker": "ear",
+      "chapter": 17,
+      "priority": "P1",
+      "old_text": "That parcel you carried across the tracks reached the depot. They've left me the old relay return. We can use it to open the brake without tripping the first alarm.",
+      "text": "That medicine made it to the depot. They've sent me the relay return. We can open the brake without setting off the first alarm.",
+      "direction": "Finn quietly grateful and practical, pleased earlier good deed mattered. Clear relay return, brake and first alarm; one natural medium sentence plus response.",
+      "purpose": "14.8s payoff currently a long explanation. Specific evidence and mechanical benefit establish independent Finn contact without a scorecard.",
+      "preserve": "Conditional medicine delivered, relay return; first alarm avoided, brake still needs actual interaction.",
+      "old_words": 30,
+      "words": 24,
+      "old_duration_s": 14.8,
+      "target_duration_s": [
+        7,
+        9.5
+      ],
+      "current_ASR": "That parcel you carried across the tracks reached the depot. They've left me the old relay return. We can use it to open the break without tripping the first alarm.",
+      "current_raw_WER": 0.033
+    },
+    {
+      "id": "nc_b_risk",
+      "speaker": "ear",
+      "chapter": 17,
+      "priority": "P0",
+      "old_text": "I'm going to route the brake through my own radio. It may give Force Nine my position. If you hear the double knock, I've got it open. Keep moving while the wind drops.",
+      "text": "I'll put the brake through my radio. Force Nine could find me. Double knock, then cross while the wind drops.",
+      "direction": "Finn decides before player can object, hides fear under practical competence. Concise clear Force Nine, double knock and wind drops. No long mid-sentence gaps.",
+      "purpose": "11.7s monologue slows physical danger; active risk is more dramatic than describing it. Agency and trust pivot.",
+      "preserve": "Finn routes brake through own radio risking detection; double knock signals opening, cross during reduced wind.",
+      "old_words": 33,
+      "words": 20,
+      "old_duration_s": 11.7,
+      "target_duration_s": [
+        6.5,
+        8.5
+      ],
+      "current_ASR": "I'm going to route the breakthrough my own radio. It may give Force 9 my position. If you hear the double knock, I've got it open. Keep moving while the wind drops.",
+      "current_raw_WER": 0.057
+    },
+    {
+      "id": "nc_b_reply",
+      "speaker": "ear",
+      "chapter": 17,
+      "priority": "P1",
+      "old_text": "I did if I wanted you across. Don't make it a speech. Just tell me when your boots are on something solid.",
+      "text": "Bit late to be sensible. Tell me when your boots hit solid ground.",
+      "direction": "Finn masks fear with small dry humour, then drops it and asks his friend for actual safety confirmation. Two naturally connected thoughts, no grand gesture or laughter.",
+      "purpose": "11.1s response explaining bravery adds a speech about not making a speech. This leaves motivation implicit; next protagonist confirms crossing.",
+      "preserve": "Finn voluntarily took risk, asks for confirmation; no invented injury, no certain identity conclusion.",
+      "old_words": 22,
+      "words": 13,
+      "old_duration_s": 11.12,
+      "target_duration_s": [
+        4.2,
+        5.8
+      ],
+      "current_ASR": "I did if I wanted you across. Don't make it a speech. Just tell me when your boots are on something solid.",
+      "current_raw_WER": 0.0
+    },
+    {
+      "id": "nf_lara_stop",
+      "speaker": "lar",
+      "chapter": 18,
+      "priority": "P2",
+      "old_text": "Then make room. Listen. You only need the next move.",
+      "text": "Make yourself room. You've only got to hear the next move.",
+      "direction": "Lara gently practical, reassuring frightened pupil; easy unhurried connection between two thoughts, no inspirational or metronomic phrasing.",
+      "purpose": "Warmer conversational alternative to three clipped commands. Preserve final listen-again payoff.",
+      "preserve": "Make room, focus on one move at a time. Core tutorial cues cf1–8 unchanged.",
+      "old_words": 10,
+      "words": 11,
+      "old_duration_s": 5.2,
+      "target_duration_s": [
+        3.7,
+        5.1
+      ],
+      "current_ASR": "Then make room. Listen. You only need the next move.",
+      "current_raw_WER": 0.0
+    },
+    {
+      "id": "nf_cap_names",
+      "speaker": "pro",
+      "chapter": 19,
+      "priority": "P1",
+      "old_text": "They're people. Not numbers.",
+      "text": "You keep them in files. I heard their voices.",
+      "direction": "Protagonist contained anger and physical exhaustion; emphasis on heard their voices, not loud melodrama. One breath, restrained.",
+      "purpose": "Avoid another slogan repeated across the act. Concrete clash between lived testimony and Captain treating people as property.",
+      "preserve": "Player heard actual records; Captain authority uses files, no claim he personally wrote them. Existing next line about names cost remains thematic.",
+      "old_words": 4,
+      "words": 9,
+      "old_duration_s": 2.24,
+      "target_duration_s": [
+        3,
+        4.5
+      ],
+      "current_ASR": "They're people, not numbers.",
+      "current_raw_WER": 0.0
+    },
+    {
+      "id": "nf_run_finn",
+      "speaker": "finn",
+      "chapter": 20,
+      "priority": "P2",
+      "old_text": "We'll find another way.",
+      "text": "Put it away, mate. We'll find another way.",
+      "direction": "Physical Finn beside player, softly familiar reassurance with a hint of haste, not overt villainy. Two connected thoughts, not suspicious theatrical accent.",
+      "purpose": "Blank tape aftermath benefits from a specific physical dismissal, leaving contradictory radio claim to undermine trust.",
+      "preserve": "Only if no independent evidence callback; he promises another way, does not prove lie. Canonical n5/n6/n7 and Mother z1 unchanged.",
+      "old_words": 4,
+      "words": 8,
+      "old_duration_s": 1.38,
+      "target_duration_s": [
+        2.5,
+        3.7
+      ],
+      "current_ASR": "We'll find another way.",
+      "current_raw_WER": 0.0
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "baseline": false,
+  "rows": [
+    {
+      "bank": "D1",
+      "side": -1,
+      "def": 1,
+      "interim": 435,
+      "expected": 450,
+      "settled": 450
+    },
+    {
+      "bank": "D1",
+      "side": 1,
+      "def": 1,
+      "interim": 501,
+      "expected": 486,
+      "settled": 486
+    },
+    {
+      "bank": "D2",
+      "side": -1,
+      "def": 1,
+      "interim": 435,
+      "expected": 450,
+      "settled": 450
+    },
+    {
+      "bank": "D2",
+      "side": 1,
+      "def": 1,
+      "interim": 501,
+      "expected": 486,
+      "settled": 486
+    }
+  ],
+  "metric": {
+    "updates": 12,
+    "deferred": 4,
+    "created": 4
+  }
+}

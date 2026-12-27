@@ -1,0 +1,12 @@
+P1 n3m_church_latch_radio 5.812 0.6 The radio check. After two knocks, lift the chain while the bell's ringing. I'll go back to the main gate.
+P1 n3m_archive_shutter 10.8 0.68 Use the old works passage behind my shadow. It comes out by the memorial. There's a key in the loading bay.
+P1 nm_post_tune 11.84 1.2 Turn towards the receiver and hold. Listen. Let the message finish. Release, listen. Then press interact if you want to leave.
+P1 n3f_hand_action 2.96 1.0 He could have let go of Finn. He didn't.
+P1 no_dodge 7.21 0.48 They're megapedes! Left sound, lean, right. Right sound, lean, left.
+P2 n3a_f_relief 5.377 0.66 That's the relief wheel. Hear the water drop. Let's pressure on the lower grating now.
+P2 na_f12 5.883 0.62 Vince Clear, the cabinet's unlocked. We can't know what happened below. Let's get the docket.
+P2 n3b_w_open 5.28 0.46 The service crates open. Follow that smaller pump if you want the short way to the intake.
+P2 na_r06 5.587 0.92 Medicine for a woman on platform 4. Her boy's waiting for this 10. Please.
+P2 nc_p_valve 7.064 0.66 Pressure fault! Shut the service, loose. Nobody comes through until the gauge settles.
+P2 nm_arcade_suspicion 8.8 1.56 You want to talk about the pumping station in the middle of my shop? Are you trying to get me arrested?
+P3 nu_c_bottle 6.24 0.82 Empty. There is a russian seal on the bottle. I can roll this away if something hears me.

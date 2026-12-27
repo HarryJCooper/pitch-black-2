@@ -1,0 +1,50 @@
+[
+  {
+    "id": "n5o_bearing_ahead",
+    "speaker": "ear",
+    "text": "Knocks ahead.",
+    "direction": "Brief practical radio cue to a friend, natural voice, clearly speak direction, about a second, no other words."
+  },
+  {
+    "id": "n5o_bearing_behind",
+    "speaker": "ear",
+    "text": "Behind you.",
+    "direction": "Finn's brief optional radio direction, clear behind, naturally calm, no other words."
+  },
+  {
+    "id": "n5o_bearing_left",
+    "speaker": "ear",
+    "text": "Knocks to your left.",
+    "direction": "Brief practical radio cue to a friend, natural voice, clearly speak direction, about a second, no other words."
+  },
+  {
+    "id": "n5o_bearing_right",
+    "speaker": "ear",
+    "text": "To your right.",
+    "direction": "Finn's brief optional radio direction, clear 'right', one natural sentence, no other words."
+  },
+  {
+    "id": "n5o_cal_sweep",
+    "speaker": "sys",
+    "text": "Listen while you turn a little. The sound stays put.",
+    "direction": "Calm accessibility guide, one short natural explanation, clear words, no excess pause."
+  },
+  {
+    "id": "n5o_cal_intro",
+    "speaker": "sys",
+    "text": "Four sounds. One left, two right, three ahead, four behind. R repeats, T turns, Y turns while you listen. Escape exits.",
+    "direction": "Warm precise accessibility guide, brisk exact number and direction pairs, pronounce R, T, Y as letters. Brief natural instructions, no long pauses."
+  },
+  {
+    "id": "nm_church_threshold",
+    "speaker": "ear",
+    "text": "The church has ears. Move when the bell rings. Stop at the latch click, even if you hear the echo. The vault is straight ahead.",
+    "direction": "Intimate earpiece warning, practical and tense. Clearly enunciate bell rings, latch click and echo; natural concise speech."
+  },
+  {
+    "id": "n5m_lantern_help",
+    "speaker": "ear",
+    "text": "Move while bells ring. The latch means stop. During silence, throw left or right to distract the guard.",
+    "direction": "Practical urgent radio reminder. Clear stop condition and both directions. No filler or long pauses."
+  }
+]

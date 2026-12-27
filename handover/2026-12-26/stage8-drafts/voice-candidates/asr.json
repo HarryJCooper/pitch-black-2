@@ -1,0 +1,98 @@
+[
+  {
+    "id": "n3m_church_latch_radio",
+    "expected": "That radio check. After two knocks, lift the chain while the bell rings. The main gate is still open.",
+    "recognized": "That radio check. After two knocks, lift the chain while the bell rings. The main gate is still open.",
+    "duration": 7.17,
+    "wer": 0.0,
+    "sha256": "4c9be51a09cada3fe1de53ed506aaae4a5e21d5af805c4d550e32306bb162ff3"
+  },
+  {
+    "id": "n3m_archive_shutter",
+    "expected": "The old works passage is behind this shutter. It leads to the memorial. There's a key in the loading bay.",
+    "recognized": "The old works passage is behind this shutter. It leads to the memorial. There's a key in the loading bay.",
+    "duration": 7.964,
+    "wer": 0.0,
+    "sha256": "a5764cbd80f87f38432bedb2cab255fa47ecc8e3bd4eda79aee603ef24102121"
+  },
+  {
+    "id": "nm_post_tune",
+    "expected": "Face the receiver. Hold Listen until the message ends. Then release the Listen button. Press Interact to leave.",
+    "recognized": "Face the receiver, hold listen until the message ends. Then release the listen button. Press interact to leave.",
+    "duration": 9.189,
+    "wer": 0.0,
+    "sha256": "696754001ea5ec3e29604289e4260541bd1f9439831509b637a0d2152cd25fdb"
+  },
+  {
+    "id": "n3f_hand_action",
+    "expected": "Finn, he could have let go of me. He held on.",
+    "recognized": "Finn, he could have let go of me. He held on.",
+    "duration": 4.32,
+    "wer": 0.0,
+    "sha256": "a5e24124f7033f5da9ac25c899df9013d6e36f7d6bb617e09fcf9d0856af0040"
+  },
+  {
+    "id": "no_dodge",
+    "expected": "Megapedes! Sound on the left, lean right. Sound on the right, lean left.",
+    "recognized": "Macapedes! Sound on the left, lean right. Sound on the right, lean left.",
+    "duration": 6.466,
+    "wer": 0.077,
+    "sha256": "5d824b88dcf16be50f2e5ce2be17926323a81c2416aab710a9133ac61a6eec88"
+  },
+  {
+    "id": "n3a_f_relief",
+    "expected": "That's the relief wheel. Hear the rush fade? Pressure's lower at the grating now.",
+    "recognized": "That's the relief wheel. Here the rush fade. Pressure's lower at the grating now.",
+    "duration": 6.754,
+    "wer": 0.062,
+    "sha256": "dd4ed408b5e00a58d6566a175d75d16b745d2e675490623e3c3edad7c823c185"
+  },
+  {
+    "id": "na_f12",
+    "expected": "The vent is clear. The cabinet is unlocked. We don't know what happened below. Get the docket.",
+    "recognized": "The vent is clear. The cabinet is unlocked. We don't know what happened below. Get the docket.",
+    "duration": 8.8,
+    "wer": 0.0,
+    "sha256": "43eb35f281cd2aa6ae3770966c7e284b898bb2f62c0ea1190c313de551b91b4e"
+  },
+  {
+    "id": "n3b_w_open",
+    "expected": "The service gate is open. Follow the smaller pump for a shortcut to the intake.",
+    "recognized": "The service gate is open. Follow the smaller pump for a shortcut to the intake.",
+    "duration": 5.109,
+    "wer": 0.0,
+    "sha256": "1bd211db158ad9963b5fb8cb4be5e28151570cca0e20b980527fe1d56270b202"
+  },
+  {
+    "id": "na_r06",
+    "expected": "Medicine for a woman on platform four. Her boy is waiting for it. Please.",
+    "recognized": "Medicine for a woman on platform 4. Her boy is waiting for it. Please.",
+    "duration": 5.44,
+    "wer": 0.071,
+    "sha256": "ca01a89a2b83d88eb46f21a90cbf7f7f80027c0046ab40077d1a98dfe80313cb"
+  },
+  {
+    "id": "nc_p_valve",
+    "expected": "Pressure fault. Shut the service gate. Nobody through until the gauge settles.",
+    "recognized": "Pressure fault! Shut the service gate. Nobody threw until the gauge settles.",
+    "duration": 6.046,
+    "wer": 0.083,
+    "sha256": "04b827f49fdda97e9d7611e0b4ded113119df618e072a0f7493c8287bb430ad1"
+  },
+  {
+    "id": "nm_arcade_suspicion",
+    "expected": "The pumping station? Here, in my shop? Are you trying to get me arrested?",
+    "recognized": "The pumping station here in my shop, are you trying to get me arrested?",
+    "duration": 5.821,
+    "wer": 0.0,
+    "sha256": "8d26961a2bb05eec86f72e964abb0bd5c3e7666a818af3562ddeca7637619b3a"
+  },
+  {
+    "id": "nu_c_bottle",
+    "expected": "A ration seal on the empty bottle. I could roll it away if I'm heard.",
+    "recognized": "A ration seal on the empty bottle. I could roll it away if I'm heard.",
+    "duration": 4.268,
+    "wer": 0.0,
+    "sha256": "c18858b15a5d2f18f35cc733475e5f25bf57c5dcc8fa6d6469972b92ff745d04"
+  }
+]

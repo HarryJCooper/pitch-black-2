@@ -1,0 +1,1070 @@
+{
+  "kind": "chromium",
+  "profile": "native",
+  "strafe": "none",
+  "skipIntro": false,
+  "url": "http://127.0.0.1:53976",
+  "report": {
+    "events": [
+      {
+        "t": 46.23466666666667,
+        "key": "g",
+        "on": true
+      },
+      {
+        "t": 47.67466666666667,
+        "key": "g",
+        "on": false
+      }
+    ],
+    "arenaAt": 44.752,
+    "firstAt": 45.99466666666667,
+    "recoverAt": 47.67466666666667,
+    "qaError": null
+  },
+  "result": {
+    "sampleRate": 48000,
+    "cue": {
+      "at": 45.99466666666667,
+      "n": "swoop",
+      "asset": "swoop",
+      "rate": 0.65,
+      "g": 2.1,
+      "wet": 0.025,
+      "refDistance": 4,
+      "x": 0,
+      "z": -1.6535999999999909,
+      "y": 0,
+      "heading": 0,
+      "player": {
+        "x": 0,
+        "z": 0,
+        "h": 0
+      },
+      "relative": {
+        "r": 0,
+        "f": 1.6535999999999909,
+        "d": 1.6535999999999909,
+        "a": 0
+      },
+      "sourceStartedAt": 45.99466666666667,
+      "sourceDur": 1.568974358974359
+    },
+    "onsetAudioClock": 46.004666666666665,
+    "onsetDelayMs": 10,
+    "analysisWindows": [
+      {
+        "ms": [
+          0,
+          50
+        ],
+        "cueRmsDbfs": -18.01439130377606,
+        "mixRmsDbfs": -18.019954111784703,
+        "finalRmsDbfs": -22.585376050428568,
+        "cueToResidualDb": 23.26265383681725,
+        "cueILDdB": 0,
+        "mixILDdB": 0.03410633455108325,
+        "finalILDdB": 0.02455230344839876,
+        "finalPeak": 0.2654794156551361,
+        "bands": [
+          {
+            "hz": [
+              100,
+              500
+            ],
+            "cueDbfs": -22.546466123648518,
+            "residualDbfs": -48.02701389740925,
+            "cueToResidualDb": 25.48054777376073
+          },
+          {
+            "hz": [
+              500,
+              2000
+            ],
+            "cueDbfs": -24.82337783204319,
+            "residualDbfs": -51.12788562236272,
+            "cueToResidualDb": 26.30450779031953
+          },
+          {
+            "hz": [
+              2000,
+              6000
+            ],
+            "cueDbfs": -26.022581670658592,
+            "residualDbfs": -62.47232456023806,
+            "cueToResidualDb": 36.44974288957947
+          },
+          {
+            "hz": [
+              6000,
+              12000
+            ],
+            "cueDbfs": -45.15028529585396,
+            "residualDbfs": -77.8049996930404,
+            "cueToResidualDb": 32.65471439718644
+          },
+          {
+            "hz": [
+              12000,
+              20000
+            ],
+            "cueDbfs": -61.676159516072424,
+            "residualDbfs": -89.85135119520683,
+            "cueToResidualDb": 28.175191679134407
+          }
+        ]
+      },
+      {
+        "ms": [
+          50,
+          150
+        ],
+        "cueRmsDbfs": -13.925548331701362,
+        "mixRmsDbfs": -13.91584206370348,
+        "finalRmsDbfs": -18.19284559375433,
+        "cueToResidualDb": 29.129623727424637,
+        "cueILDdB": 0,
+        "mixILDdB": -0.007572857295599533,
+        "finalILDdB": -0.0038195248688381866,
+        "finalPeak": 0.4408394694328308,
+        "bands": [
+          {
+            "hz": [
+              100,
+              500
+            ],
+            "cueDbfs": -18.769103226926553,
+            "residualDbfs": -48.7762367763342,
+            "cueToResidualDb": 30.007133549407648
+          },
+          {
+            "hz": [
+              500,
+              2000
+            ],
+            "cueDbfs": -21.324737088432553,
+            "residualDbfs": -52.55769114048218,
+            "cueToResidualDb": 31.232954052049624
+          },
+          {
+            "hz": [
+              2000,
+              6000
+            ],
+            "cueDbfs": -22.289007723132926,
+            "residualDbfs": -63.732081261769196,
+            "cueToResidualDb": 41.44307353863627
+          },
+          {
+            "hz": [
+              6000,
+              12000
+            ],
+            "cueDbfs": -40.40219340511719,
+            "residualDbfs": -78.19665650244963,
+            "cueToResidualDb": 37.79446309733244
+          },
+          {
+            "hz": [
+              12000,
+              20000
+            ],
+            "cueDbfs": -56.26321022639434,
+            "residualDbfs": -84.78690671012814,
+            "cueToResidualDb": 28.523696483733794
+          }
+        ]
+      },
+      {
+        "ms": [
+          0,
+          150
+        ],
+        "cueRmsDbfs": -14.912698487283807,
+        "mixRmsDbfs": -14.905480408447378,
+        "finalRmsDbfs": -19.228128967681823,
+        "cueToResidualDb": 27.465619749744114,
+        "cueILDdB": 0,
+        "mixILDdB": -0.0007909954154641241,
+        "finalILDdB": 0.0005460393380154471,
+        "finalPeak": 0.4408394694328308,
+        "bands": [
+          {
+            "hz": [
+              100,
+              500
+            ],
+            "cueDbfs": -19.61105199667555,
+            "residualDbfs": -48.73187684645367,
+            "cueToResidualDb": 29.120824849778124
+          },
+          {
+            "hz": [
+              500,
+              2000
+            ],
+            "cueDbfs": -22.080426284128446,
+            "residualDbfs": -52.244451333815036,
+            "cueToResidualDb": 30.16402504968659
+          },
+          {
+            "hz": [
+              2000,
+              6000
+            ],
+            "cueDbfs": -23.14464889945539,
+            "residualDbfs": -63.21743256820363,
+            "cueToResidualDb": 40.07278366874824
+          },
+          {
+            "hz": [
+              6000,
+              12000
+            ],
+            "cueDbfs": -41.466005842621705,
+            "residualDbfs": -77.27781083784122,
+            "cueToResidualDb": 35.81180499521951
+          },
+          {
+            "hz": [
+              12000,
+              20000
+            ],
+            "cueDbfs": -55.42778813742334,
+            "residualDbfs": -83.63697084167487,
+            "cueToResidualDb": 28.209182704251525
+          }
+        ]
+      },
+      {
+        "ms": [
+          150,
+          300
+        ],
+        "cueRmsDbfs": -11.574414678054975,
+        "mixRmsDbfs": -10.915296744205428,
+        "finalRmsDbfs": -15.374000276194632,
+        "cueToResidualDb": 8.003988468152354,
+        "cueILDdB": 0,
+        "mixILDdB": -0.0023919113200321362,
+        "finalILDdB": -0.0024890628869354003,
+        "finalPeak": 0.6199297308921814,
+        "bands": [
+          {
+            "hz": [
+              100,
+              500
+            ],
+            "cueDbfs": -16.565945461068303,
+            "residualDbfs": -21.463098756341353,
+            "cueToResidualDb": 4.89715329527305
+          },
+          {
+            "hz": [
+              500,
+              2000
+            ],
+            "cueDbfs": -19.583649825221688,
+            "residualDbfs": -31.84079529325698,
+            "cueToResidualDb": 12.257145468035294
+          },
+          {
+            "hz": [
+              2000,
+              6000
+            ],
+            "cueDbfs": -20.107588052542763,
+            "residualDbfs": -33.21718989222425,
+            "cueToResidualDb": 13.109601839681485
+          },
+          {
+            "hz": [
+              6000,
+              12000
+            ],
+            "cueDbfs": -38.35135830525002,
+            "residualDbfs": -52.86416780253554,
+            "cueToResidualDb": 14.512809497285524
+          },
+          {
+            "hz": [
+              12000,
+              20000
+            ],
+            "cueDbfs": -54.56164251951445,
+            "residualDbfs": -59.58268647146894,
+            "cueToResidualDb": 5.021043951954489
+          }
+        ]
+      }
+    ],
+    "directionalTruth": {
+      "expectedSide": "near-center",
+      "cueDryILDdB": 0,
+      "initialRelativeAngle": 0,
+      "worldPath": [
+        {
+          "t": 46.010666666666665,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.026666666666664,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.04533333333333,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.064,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.08,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.096,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.112,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.128,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.144,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.16,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.178666666666665,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.19733333333333,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.21333333333333,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.22933333333334,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.245333333333335,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.26133333333333,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.27733333333333,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.29333333333334,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.31466666666667,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.330666666666666,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.346666666666664,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.36266666666667,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.37866666666667,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.394666666666666,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.410666666666664,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.42666666666667,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.44533333333333,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.464,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.48,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        },
+        {
+          "t": 46.496,
+          "player": {
+            "x": 0,
+            "z": 0,
+            "h": 0
+          },
+          "target": {
+            "x": 0,
+            "z": -1.6535999999999909,
+            "d": 1.6535999999999909,
+            "a": 0,
+            "g": 2.1,
+            "stopping": false,
+            "dead": false
+          },
+          "enemy": {
+            "x": 0,
+            "z": -1.6535999999999909
+          }
+        }
+      ]
+    },
+    "semanticCompetitor": {
+      "onsetWindowMs": 300,
+      "activeSpeechCount": 0,
+      "voices": [],
+      "activeMixSources": [
+        {
+          "n": "vault",
+          "asset": "vault",
+          "lane": null,
+          "role": null,
+          "g": 0.16,
+          "mode": "bed",
+          "startedAt": 3.648,
+          "dur": 8.804333333333334,
+          "x": 0,
+          "z": 0
+        },
+        {
+          "n": "mfight",
+          "asset": "mfight",
+          "lane": null,
+          "role": null,
+          "g": 0.18,
+          "mode": "music",
+          "startedAt": 44.730666666666664,
+          "dur": 13.323520833333333,
+          "x": 0,
+          "z": 0
+        },
+        {
+          "n": "boot3",
+          "asset": "boot4",
+          "lane": null,
+          "role": null,
+          "g": 0.92,
+          "mode": "poi",
+          "startedAt": 45.728,
+          "dur": 0.5453342013888889,
+          "x": 0,
+          "z": -2.1047999999999925
+        },
+        {
+          "n": "swoop",
+          "asset": "swoop",
+          "lane": null,
+          "role": null,
+          "g": 2.1,
+          "mode": "poi",
+          "startedAt": 45.99466666666667,
+          "dur": 1.568974358974359,
+          "x": 0,
+          "z": -1.6535999999999909
+        }
+      ]
+    },
+    "action": {
+      "syntheticNotHuman": true,
+      "firstHeldAction": {
+        "t": 46.245333333333335,
+        "delayMs": 250.66666666666748,
+        "held": {
+          "G": true
+        }
+      },
+      "initial": {
+        "phase": 1,
+        "training": false,
+        "kind": "swing",
+        "state": "windup",
+        "x": 0,
+        "z": -1.6535999999999909,
+        "playerX": 0,
+        "playerZ": 0,
+        "distance": 1.6535999999999909,
+        "hp": 8,
+        "maxHP": 8,
+        "foe": 4,
+        "maxFoe": 4,
+        "energy": 1,
+        "blocked": 0,
+        "evades": 0,
+        "hits": 0,
+        "misses": 0,
+        "damage": 0,
+        "travel": 0,
+        "attempts": 1,
+        "activeTime": 1.264000000000003,
+        "helping": false,
+        "guard": false,
+        "remaining": 1.6499999999999986
+      },
+      "result": {
+        "phase": 1,
+        "training": false,
+        "kind": "swing",
+        "state": "recover",
+        "x": 0,
+        "z": -1.6535999999999909,
+        "playerX": 0,
+        "playerZ": 0,
+        "distance": 1.6535999999999909,
+        "hp": 8,
+        "maxHP": 8,
+        "foe": 4,
+        "maxFoe": 4,
+        "energy": 0.699640000000001,
+        "blocked": 1,
+        "evades": 0,
+        "hits": 0,
+        "misses": 0,
+        "damage": 0,
+        "travel": 0,
+        "attempts": 1,
+        "activeTime": 2.930666666666667,
+        "helping": false,
+        "guard": true,
+        "remaining": 2.8500000000000014
+      },
+      "resultTime": 47.68,
+      "guardDelta": 1,
+      "damageDelta": 0,
+      "evadeDelta": 0
+    },
+    "limitations": [
+      "Cue branch is exact spatialized dry path before shared master. Residual contains other inputs and cue wet return; conservative masker estimate, not perceptual audibility.",
+      "Final mix recorded separately post compressor/limiter; subtracting dry cue from final would be invalid.",
+      "No claim of hearing, recognition, localization or human action. Automated response uses game telegraph timing, not audio classification.",
+      "Actual cue onset clock estimate not physical headphone latency. Measured ILD sign alone cannot establish binaural front/back/elevation."
+    ]
+  },
+  "errors": [],
+  "warnings": []
+}

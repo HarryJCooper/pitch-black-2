@@ -1,0 +1,22 @@
+{
+  "focus": {
+    "voiceFocus": 1,
+    "scoreVoiceGain": 0.5302326679229736,
+    "scoreSceneGain": 0.5,
+    "playerMusic": 1
+  },
+  "state": {
+    "oldAt": "7",
+    "oldSaved": "false",
+    "newAt": "1",
+    "newSaved": "true",
+    "journal": [
+      {
+        "id": "qa-synthetic-journal-entry",
+        "title": "QA sample",
+        "line": "op_title"
+      }
+    ]
+  },
+  "errors": []
+}

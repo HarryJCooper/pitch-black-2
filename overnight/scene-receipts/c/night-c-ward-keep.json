@@ -1,0 +1,486 @@
+{
+  "chapter": "epD-ward",
+  "seen": [
+    "ward-witness",
+    "ward-bypass"
+  ],
+  "history": [
+    [
+      19,
+      "epD-ward",
+      1.824
+    ],
+    [
+      7,
+      "The vault",
+      278.368
+    ]
+  ],
+  "phases": [
+    [
+      "epD-ward",
+      "",
+      "none",
+      1.824
+    ],
+    [
+      "epD-ward",
+      "arrival",
+      "none",
+      6.229333333333333
+    ],
+    [
+      "epD-ward",
+      "arrival",
+      "skip",
+      10.4
+    ],
+    [
+      "epD-ward",
+      "walk",
+      "none",
+      10.432
+    ],
+    [
+      "epD-ward",
+      "walk",
+      "walk",
+      18.56
+    ],
+    [
+      "epD-ward",
+      "discovery",
+      "none",
+      26.261333333333333
+    ],
+    [
+      "epD-ward",
+      "walk",
+      "walk",
+      49.477333333333334
+    ],
+    [
+      "epD-ward",
+      "discovery",
+      "none",
+      66.64266666666667
+    ],
+    [
+      "epD-ward",
+      "walk",
+      "walk",
+      75.08266666666667
+    ],
+    [
+      "epD-ward",
+      "discovery",
+      "skip",
+      79.488
+    ],
+    [
+      "epD-ward",
+      "play-record",
+      "none",
+      79.84533333333333
+    ],
+    [
+      "epD-ward",
+      "answer",
+      "epD-record",
+      94.02666666666667
+    ],
+    [
+      "epD-ward",
+      "answer",
+      "skip",
+      94.05866666666667
+    ],
+    [
+      "epD-ward",
+      "play-record",
+      "none",
+      94.432
+    ],
+    [
+      "epD-ward",
+      "answer",
+      "epD-record",
+      100.688
+    ],
+    [
+      "epD-ward",
+      "answer",
+      "none",
+      100.71466666666667
+    ],
+    [
+      "epD-ward",
+      "answer",
+      "skip",
+      101.104
+    ],
+    [
+      "epD-ward",
+      "walk",
+      "walk",
+      101.49866666666667
+    ],
+    [
+      "epD-ward",
+      "listen",
+      "walk",
+      108.8
+    ],
+    [
+      "epD-ward",
+      "listen",
+      "none",
+      110.032
+    ],
+    [
+      "epD-ward",
+      "listen",
+      "skip",
+      110.28533333333333
+    ],
+    [
+      "epD-ward",
+      "listen",
+      "none",
+      110.36266666666667
+    ],
+    [
+      "epD-ward",
+      "listen",
+      "skip",
+      128.05866666666665
+    ],
+    [
+      "epD-ward",
+      "play-record",
+      "none",
+      128.09066666666666
+    ],
+    [
+      "epD-ward",
+      "answer",
+      "epD-record",
+      146.74133333333333
+    ],
+    [
+      "epD-ward",
+      "answer",
+      "none",
+      146.768
+    ],
+    [
+      "epD-ward",
+      "answer",
+      "skip",
+      164.94933333333333
+    ],
+    [
+      "epD-ward",
+      "walk",
+      "walk",
+      164.992
+    ],
+    [
+      "epD-ward",
+      "listen",
+      "walk",
+      178.62933333333334
+    ],
+    [
+      "epD-ward",
+      "listen",
+      "none",
+      179.49866666666668
+    ],
+    [
+      "epD-ward",
+      "listen",
+      "skip",
+      179.68
+    ],
+    [
+      "epD-ward",
+      "play-record",
+      "none",
+      179.70933333333332
+    ],
+    [
+      "epD-ward",
+      "answer",
+      "epD-record",
+      194.58133333333333
+    ],
+    [
+      "epD-ward",
+      "answer",
+      "none",
+      194.61333333333334
+    ],
+    [
+      "epD-ward",
+      "answer",
+      "skip",
+      203.04533333333333
+    ],
+    [
+      "epD-ward",
+      "walk",
+      "walk",
+      203.08266666666665
+    ],
+    [
+      "epD-ward",
+      "listen",
+      "walk",
+      218.736
+    ],
+    [
+      "epD-ward",
+      "listen",
+      "none",
+      219.57333333333332
+    ],
+    [
+      "epD-ward",
+      "listen",
+      "skip",
+      219.78133333333332
+    ],
+    [
+      "epD-ward",
+      "play-record",
+      "none",
+      219.81333333333333
+    ],
+    [
+      "epD-ward",
+      "answer",
+      "epD-record",
+      235.472
+    ],
+    [
+      "epD-ward",
+      "answer",
+      "none",
+      235.504
+    ],
+    [
+      "epD-ward",
+      "answer",
+      "skip",
+      235.89333333333335
+    ],
+    [
+      "epD-ward",
+      "names",
+      "skip",
+      235.92266666666666
+    ],
+    [
+      "epD-ward",
+      "names",
+      "none",
+      237.00266666666667
+    ],
+    [
+      "epD-ward",
+      "names",
+      "choice",
+      253.86666666666667
+    ],
+    [
+      "epD-ward",
+      "names",
+      "none",
+      253.89333333333335
+    ],
+    [
+      "epD-ward",
+      "names",
+      "skip",
+      266.61333333333334
+    ],
+    [
+      "epD-ward",
+      "names",
+      "none",
+      266.6453333333333
+    ],
+    [
+      "epD-ward",
+      "names",
+      "choice",
+      273.184
+    ],
+    [
+      "epD-ward",
+      "names",
+      "none",
+      273.216
+    ],
+    [
+      "epD-ward",
+      "names",
+      "skip",
+      273.5733333333333
+    ],
+    [
+      "epD-ward",
+      "slip",
+      "skip",
+      273.6053333333333
+    ],
+    [
+      "epD-ward",
+      "slip",
+      "walk",
+      273.9626666666667
+    ],
+    [
+      "epD-ward",
+      "slip",
+      "skip",
+      277.56266666666664
+    ],
+    [
+      "epD-ward",
+      "complete",
+      "none",
+      277.5946666666667
+    ],
+    [
+      "The vault",
+      "",
+      "none",
+      278.368
+    ]
+  ],
+  "records": [
+    {
+      "stage": 1,
+      "played": [
+        "ep_water_rise",
+        "ep_clockwork",
+        "ep_valve_clunk"
+      ],
+      "answer": "R"
+    },
+    {
+      "stage": 0,
+      "played": [
+        "ep_alarm_distant",
+        "ep_archive_paper",
+        "ep_hatch"
+      ],
+      "answer": "R"
+    },
+    {
+      "stage": 2,
+      "played": [
+        "boot2",
+        "boot4",
+        "ep_hatch",
+        "ep_alarm_distant"
+      ],
+      "answer": "L"
+    },
+    {
+      "stage": 4,
+      "played": [
+        "ep_hatch",
+        "ep_clockwork",
+        "ep_cross_signal"
+      ],
+      "answer": "R"
+    }
+  ],
+  "selected": [
+    [
+      "ward-record",
+      "L"
+    ],
+    [
+      "ward-exit",
+      "L"
+    ]
+  ],
+  "falls": 0,
+  "maxBolts": 0,
+  "maxBrake": 0,
+  "calmBrake": false,
+  "maxLoad": 0,
+  "heldCrane": false,
+  "voices": [
+    "v_nc_w_entry",
+    "v_epd02",
+    "v_nc_w_guidance",
+    "v_dc_ward_testimony",
+    "v_dc_ward_testimony_pro",
+    "v_dc_ward_service",
+    "v_epd11",
+    "v_epd12",
+    "v_epd38",
+    "v_epd13",
+    "v_epd14",
+    "v_epd03",
+    "v_nc_w_intake",
+    "v_nc_w_private",
+    "v_epd07",
+    "v_epd08",
+    "v_nc_w_stamp",
+    "v_nc_w_false_one",
+    "v_epd05",
+    "v_epd15",
+    "v_epd16",
+    "v_epd17",
+    "v_nc_w_false_two",
+    "v_epd19",
+    "v_epd25",
+    "v_epd26",
+    "v_epd27",
+    "v_epd23",
+    "v_epd28",
+    "v_epd29",
+    "v_epd30",
+    "v_nc_w_rubbing",
+    "v_epd31",
+    "v_nc_w_keep",
+    "v_nc_w_trace",
+    "v_epd39",
+    "v_epd40",
+    "v_epd42",
+    "v_epd43",
+    "v_epd34"
+  ],
+  "state": {
+    "wardRecord": "keep",
+    "wardTrace": true,
+    "wardWitness": true,
+    "wardBypass": true,
+    "optional2": true,
+    "optional4": false,
+    "wardExit": "stealth",
+    "wardDone": true,
+    "tunnels": null,
+    "tower": null,
+    "capsule": null,
+    "decoded": null,
+    "clamp": null,
+    "finnExposed": null,
+    "charlieLoad": null,
+    "finnYardHold": null,
+    "escape": null
+  },
+  "world": null,
+  "finished": false,
+  "mode": "none",
+  "scene": 7,
+  "now": 278.368,
+  "errs": [],
+  "warn": []
+}

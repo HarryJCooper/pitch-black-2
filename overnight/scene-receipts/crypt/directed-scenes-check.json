@@ -1,0 +1,432 @@
+{
+  "reports": [
+    {
+      "target": 5,
+      "taps": {
+        "skip": 19,
+        "I": 4,
+        "L": 48,
+        "R": 47
+      },
+      "zones": [
+        "Water gallery",
+        "Old sleeping alcove",
+        "Names gallery",
+        "Abandoned drainage room",
+        "Cistern",
+        "Narrow passage",
+        "Flooded chamber",
+        "Ventilation passage",
+        "Exit passage"
+      ],
+      "states": [
+        "arrival:none",
+        "arrival:skip",
+        "arrival:none",
+        "arrival:skip",
+        "arrival:none",
+        "arrival:skip",
+        "search:skip",
+        "search:walk",
+        "search:none",
+        "search:skip",
+        "search:walk",
+        "search:none",
+        "search:skip",
+        "search:none",
+        "search:skip",
+        "search:walk",
+        "search:none",
+        "search:skip",
+        "search:walk",
+        "lesson:none",
+        "lesson:feet",
+        "creep:none",
+        "creep:skip",
+        "creep:none",
+        "creep:feet",
+        "creep:none",
+        "creep:feet",
+        "creep:none",
+        "creep:skip",
+        "creep:feet",
+        "creep:skip",
+        "creep:feet",
+        "creep:none",
+        "creep:skip",
+        "creep:none",
+        "creep:feet",
+        "reveal:none",
+        "reveal:skip",
+        "reveal:none",
+        "chase:feet",
+        "choice:skip",
+        "choice:none",
+        "choice:skip",
+        "choice:none",
+        "choice:choice",
+        "choice:skip",
+        "choice:none",
+        "escape-care:feet",
+        "escape-care:none",
+        "escape-care:skip",
+        "escape-care:none",
+        "escape-care:skip",
+        "complete:none"
+      ],
+      "voices": [
+        "v_nu_c_radio",
+        "v_nu_c_mother",
+        "v_nu_c_warm",
+        "v_nu_c_route",
+        "v_nu_c_shoes",
+        "v_nu_c_names",
+        "v_nu_c_names_mum",
+        "v_nu_c_bottle",
+        "v_dr_crypt_gate",
+        "v_nu_c_step",
+        "v_nu_c_husk_pro",
+        "v_nu_c_husk_mum",
+        "v_uh2",
+        "v_nu_c_stop",
+        "v_nu_c_decoy",
+        "v_u4b",
+        "v_u4c",
+        "v_x3",
+        "v_uh1",
+        "v_nu_c_after_creep",
+        "v_u7",
+        "v_nu_c_run",
+        "v_ul",
+        "v_nu_c_door",
+        "v_u10",
+        "v_nu_c_tradeoff",
+        "v_nu_c_tradeoff_pro",
+        "v_nu_c_choose",
+        "v_uo1",
+        "v_nu_c_free_move",
+        "v_uo2",
+        "v_u15"
+      ],
+      "sounds": [
+        "lw_vault",
+        "lw_crypt",
+        "ep_comms_static",
+        "lw_drip",
+        "slap1",
+        "ep_flood_amb",
+        "draft",
+        "cloth",
+        "step0",
+        "step3",
+        "lw_grit",
+        "step1",
+        "step2",
+        "good",
+        "step4",
+        "glass",
+        "slap0",
+        "drip1",
+        "heart",
+        "drip0",
+        "creak",
+        "husk",
+        "mbox",
+        "tapeon",
+        "tapehiss",
+        "whistle",
+        "mride",
+        "slap2",
+        "woosh",
+        "doorc",
+        "bump",
+        "chain"
+      ],
+      "lastWorld": {
+        "part": null,
+        "area": "Exit passage",
+        "phase": "complete",
+        "near": null,
+        "discoveries": [
+          "crypt-shoes",
+          "crypt-names",
+          "crypt-bottle"
+        ],
+        "wrapped": true,
+        "bottle": false,
+        "bottleSpent": true,
+        "names": true,
+        "steps": 5,
+        "leg": 4,
+        "turn": 0,
+        "huskOutcome": "released",
+        "creepDistance": 10.199999999999998,
+        "gap": 7
+      },
+      "falls": 0,
+      "elapsed": 144.112,
+      "tapes": [
+        3
+      ],
+      "journal": [
+        {
+          "id": "crypt-shoes",
+          "title": "Quiet shoes",
+          "line": "nu_c_shoes"
+        },
+        {
+          "id": "crypt-names",
+          "title": "Names in the stone",
+          "line": "nu_c_names"
+        },
+        {
+          "id": "crypt-bottle",
+          "title": "The marked bottle",
+          "line": "nu_c_bottle"
+        }
+      ],
+      "freed": true
+    },
+    {
+      "target": 6,
+      "taps": {
+        "skip": 5,
+        "M": 4,
+        "L": 5,
+        "R": 4
+      },
+      "zones": [
+        "Tune lock"
+      ],
+      "states": [
+        "approach:none",
+        "approach:skip",
+        "approach:none",
+        "listen:none",
+        "repeat:bells",
+        "retry:none",
+        "listen:none",
+        "repeat:bells",
+        "released:none",
+        "released:skip",
+        "released:none",
+        "released:skip",
+        "released:none",
+        "listen:none",
+        "repeat:bells",
+        "retry:none",
+        "retry:skip",
+        "listen:none",
+        "repeat:bells",
+        "released:none",
+        "listen:none",
+        "repeat:bells",
+        "released:none",
+        "recognition:none",
+        "recognition:skip",
+        "recognition:none",
+        "complete:none"
+      ],
+      "voices": [
+        "v_nu_k_entry",
+        "v_nu_k_radio",
+        "v_nu_k_warden_a",
+        "v_nu_k_warden_b",
+        "v_kb",
+        "v_nu_k_recognize"
+      ],
+      "sounds": [
+        "nave",
+        "lw_church",
+        "clunk",
+        "chime1",
+        "chime0",
+        "chime2",
+        "boot1",
+        "no",
+        "ep_shutter",
+        "vaultopen"
+      ],
+      "lastWorld": {
+        "area": "Tune lock",
+        "phase": "complete",
+        "round": 3,
+        "mistakes": 1,
+        "replays": 1,
+        "notes": 5
+      },
+      "falls": 0,
+      "elapsed": 40.22933333333333,
+      "tapes": [
+        3
+      ],
+      "journal": [
+        {
+          "id": "crypt-shoes",
+          "title": "Quiet shoes",
+          "line": "nu_c_shoes"
+        },
+        {
+          "id": "crypt-names",
+          "title": "Names in the stone",
+          "line": "nu_c_names"
+        },
+        {
+          "id": "crypt-bottle",
+          "title": "The marked bottle",
+          "line": "nu_c_bottle"
+        }
+      ],
+      "freed": true
+    },
+    {
+      "target": 7,
+      "taps": {
+        "skip": 13,
+        "I": 4,
+        "A": 3
+      },
+      "zones": [
+        "Entrance passage",
+        "Records alcove",
+        "Stone archive",
+        "Maintenance room",
+        "Safe chamber"
+      ],
+      "states": [
+        "search:none",
+        "search:skip",
+        "search:walk",
+        "search:none",
+        "search:skip",
+        "search:none",
+        "search:skip",
+        "search:walk",
+        "search:none",
+        "search:skip",
+        "search:walk",
+        "search:none",
+        "search:skip",
+        "search:walk",
+        "unlock:none",
+        "unlock:skip",
+        "unlock:none",
+        "unlock:dial",
+        "unlock:none",
+        "unlock:skip",
+        "unlock:none",
+        "unlock:skip",
+        "unlock:dial",
+        "unlock:none",
+        "unlock:skip",
+        "unlock:none",
+        "unlock:skip",
+        "unlock:none",
+        "unlock:dial",
+        "revelation:none",
+        "revelation:skip",
+        "revelation:none",
+        "revelation:skip",
+        "revelation:none",
+        "complete:none"
+      ],
+      "voices": [
+        "v_nu_v_enter",
+        "v_nu_v_route",
+        "v_nu_v_record",
+        "v_nu_v_record_reply",
+        "v_nu_v_register",
+        "v_nu_v_wedge",
+        "v_dr_vault_gate",
+        "v_nu_v_safe",
+        "v_nu_v_instruction",
+        "v_s2",
+        "v_nu_v_whistle",
+        "v_s3",
+        "v_s4",
+        "v_s6",
+        "v_t1",
+        "v_t2",
+        "v_t3"
+      ],
+      "sounds": [
+        "vault",
+        "lw_vault",
+        "lw_creak",
+        "tick",
+        "step4",
+        "step0",
+        "tapeon",
+        "step1",
+        "step3",
+        "good",
+        "tapehiss",
+        "ep_archive_paper",
+        "step2",
+        "ep_valve_clunk",
+        "clunk",
+        "dial",
+        "whistle",
+        "boot0",
+        "boot4",
+        "boot3",
+        "vaultopen"
+      ],
+      "lastWorld": {
+        "part": null,
+        "area": "Safe chamber",
+        "phase": "complete",
+        "near": null,
+        "discoveries": [
+          "vault-testament",
+          "vault-register",
+          "vault-wedge"
+        ],
+        "wedge": true,
+        "pins": 3,
+        "centered": true
+      },
+      "falls": 0,
+      "elapsed": 65.70666666666665,
+      "tapes": [
+        3
+      ],
+      "journal": [
+        {
+          "id": "crypt-shoes",
+          "title": "Quiet shoes",
+          "line": "nu_c_shoes"
+        },
+        {
+          "id": "crypt-names",
+          "title": "Names in the stone",
+          "line": "nu_c_names"
+        },
+        {
+          "id": "crypt-bottle",
+          "title": "The marked bottle",
+          "line": "nu_c_bottle"
+        },
+        {
+          "id": "vault-testament",
+          "title": "An anonymous recording",
+          "line": "nu_v_record"
+        },
+        {
+          "id": "vault-register",
+          "title": "The numbered register",
+          "line": "nu_v_register"
+        },
+        {
+          "id": "vault-wedge",
+          "title": "The brass wedge",
+          "line": "nu_v_wedge"
+        }
+      ],
+      "freed": true
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "dialogue": "Temporary aliases only; central Qwen clips pending"
+}

@@ -1,0 +1,158 @@
+[
+  {
+    "id": "no_mother",
+    "speaker": "mum",
+    "text": "Shh. Listen. There you are.",
+    "direction": "Almost inaudible intimate recognition, loving on surface but with disturbing certainty. Pause meaningfully after listen; not whispered theatrically."
+  },
+  {
+    "id": "no_you",
+    "speaker": "pro",
+    "text": "Where am I?",
+    "direction": "Waking from sleep, dry throat, quiet startled thought. Quick question."
+  },
+  {
+    "id": "no_memory",
+    "speaker": "mum",
+    "text": "You remember that noise, don’t you?",
+    "direction": "Quiet invitation, knows answer, restrained; as if just behind his shoulder."
+  },
+  {
+    "id": "no_shaun",
+    "speaker": "sys",
+    "text": "At the pumping station, Shaun lay beneath the fallen beams. Did you pull him free? Left, yes. Right, no.",
+    "direction": "Plain and empathetic, direct interactive recap, conversational pacing, not judgmental."
+  },
+  {
+    "id": "no_saved",
+    "speaker": "pro",
+    "text": "I can still feel his hand.",
+    "direction": "Very soft, remembering the effort, private, no melodrama."
+  },
+  {
+    "id": "no_left",
+    "speaker": "pro",
+    "text": "I heard him calling. I kept going.",
+    "direction": "Quiet admission; short gap between sentences, no artificial rhythm."
+  },
+  {
+    "id": "no_wake",
+    "speaker": "finn",
+    "text": "Oi. Back with me? Keep your head down.",
+    "direction": "Concern disguised as brisk banter; first question then firm but not shouted."
+  },
+  {
+    "id": "no_docs",
+    "speaker": "finn",
+    "text": "Force Nine took the pumping station papers to Dusklight. Slater knows where they went.",
+    "direction": "Brisk while driving, matter-of-fact, specific stakes, not an announcement."
+  },
+  {
+    "id": "no_question",
+    "speaker": "pro",
+    "text": "Then we find Slater. Before they make those papers disappear.",
+    "direction": "A decision now, practical resolve, not exposition."
+  },
+  {
+    "id": "no_dodge",
+    "speaker": "finn",
+    "text": "That scraping? Megapedes. Hear it left, lean right. Hear it right, lean left.",
+    "direction": "Voice shifts from listening to concise instruction, urgent, clear sides and words."
+  },
+  {
+    "id": "no_good",
+    "speaker": "finn",
+    "text": "That’s it. We’re still attached to the bike.",
+    "direction": "Relieved grin, dry humor, fast first sentence, conversational."
+  },
+  {
+    "id": "no_miss",
+    "speaker": "finn",
+    "text": "You felt that, yeah? Next one we move together.",
+    "direction": "Gentle recovery, concern not shaming, slight breath after question."
+  },
+  {
+    "id": "no_saved_cb",
+    "speaker": "finn",
+    "text": "Shaun remembered a name. Said Slater would understand. Good thing you went back for him.",
+    "direction": "Grateful and specific, quieter in short safety lull."
+  },
+  {
+    "id": "no_saved_pro",
+    "speaker": "pro",
+    "text": "Let’s make that count.",
+    "direction": "Quiet firm reply, emotionally grounded."
+  },
+  {
+    "id": "no_left_cb",
+    "speaker": "finn",
+    "text": "Shaun could have told us more. Doesn’t mean we leave the others down here.",
+    "direction": "Muted, sincere, no blame, then determination."
+  },
+  {
+    "id": "no_left_pro",
+    "speaker": "pro",
+    "text": "No. We don’t.",
+    "direction": "Low and troubled, then agrees, a little breath between."
+  },
+  {
+    "id": "no_sound",
+    "speaker": "pro",
+    "text": "Listen. It’s stopped.",
+    "direction": "Barely above breeze, tension caused by sudden silence."
+  },
+  {
+    "id": "no_quiet",
+    "speaker": "finn",
+    "text": "That is not good news.",
+    "direction": "Dry but genuinely anxious, deliberately low."
+  },
+  {
+    "id": "no_now",
+    "speaker": "finn",
+    "text": "Hold tight!",
+    "direction": "Sharp instinctive immediate warning, not screaming."
+  },
+  {
+    "id": "no_queen",
+    "speaker": "finn",
+    "text": "Queen. Behind us! Get ready!",
+    "direction": "Recognition, escalating urgent short phrases with urgency but clear."
+  },
+  {
+    "id": "no_city",
+    "speaker": "finn",
+    "text": "City gates. Listen to that. All those people, and nobody’s allowed to see a thing.",
+    "direction": "Relief mixed with unease, first phrase crisp, last reflective."
+  },
+  {
+    "id": "no_radio",
+    "speaker": "finn",
+    "text": "Here. Earpiece. When you need me, just listen. Slater’s the one with the arcade.",
+    "direction": "Quiet close trust, not instructional lecture."
+  },
+  {
+    "id": "no_parting",
+    "speaker": "pro",
+    "text": "Don’t get caught.",
+    "direction": "Brief warm concern, sincere but dry."
+  },
+  {
+    "id": "no_finn_reply",
+    "speaker": "finn",
+    "text": "Why ruin my perfect record?",
+    "direction": "Warm quick quip, slight energy, no laugh."
+  },
+  {
+    "id": "no_survey_hint",
+    "speaker": "ear",
+    "text": "Something else nearby. Follow the two knocks if you want to investigate.",
+    "direction": "Quiet informal radio advice, concise and nonurgent, never commanding."
+  },
+  {
+    "id": "no_survey_empty",
+    "speaker": "ear",
+    "text": "Nothing new in earshot. You can keep exploring.",
+    "direction": "Matter-of-fact optional guidance, relaxed and encouraging."
+  }
+]

@@ -1,0 +1,1919 @@
+{
+  "r": {
+    "railRolling": {
+      "samples": 0,
+      "misses": [],
+      "byLane": [
+        0,
+        0,
+        0
+      ]
+    },
+    "tapeInteractions": [],
+    "lateRouteQA": [
+      {
+        "kind": "ward-plate",
+        "x": 21.41784163081851,
+        "z": -63.976849276037186,
+        "d": 2.5822621477212584,
+        "t": 123.888
+      },
+      {
+        "kind": "walkway-gate",
+        "x": 2.446329600000007,
+        "y": 6.08844800000001,
+        "t": 359.11466666666666
+      },
+      {
+        "kind": "walkway-mid",
+        "x": 7.644050304000074,
+        "y": 10.020459520000077,
+        "t": 363.8666666666667
+      },
+      {
+        "kind": "walkway-exit",
+        "x": 3.0483045120000467,
+        "y": 21.74786047999999,
+        "t": 372.016
+      },
+      {
+        "kind": "tower-flag",
+        "x": 2.4313615518961376,
+        "z": -23.729786392313212,
+        "d": 2.446330801387642,
+        "t": 482.46933333333334
+      }
+    ],
+    "lateFlags": {
+      "epic.wardCorrectionRelay": true,
+      "epic.pressureWalkwayUsed": true,
+      "epic.towerWindFlag": true
+    },
+    "earlyEvidence": null,
+    "earlyFlags": {},
+    "bRoutes": [],
+    "history": [
+      {
+        "scene": 19,
+        "chapter": "epD-ward",
+        "t": 0.010666666666666666,
+        "falls": 0
+      },
+      {
+        "scene": 7,
+        "chapter": "The vault",
+        "t": 208.17066666666668,
+        "falls": 0
+      },
+      {
+        "scene": 17,
+        "chapter": "pressure-tunnels",
+        "t": 260.31466666666665,
+        "falls": 0
+      },
+      {
+        "falls": 1,
+        "scene": 17,
+        "t": 307.1093333333333
+      },
+      {
+        "falls": 2,
+        "scene": 17,
+        "t": 429.89866666666666
+      },
+      {
+        "falls": 3,
+        "scene": 17,
+        "t": 440.29333333333335
+      },
+      {
+        "scene": 18,
+        "chapter": "broken-signal-tower",
+        "t": 463.5253333333333,
+        "falls": 3
+      },
+      {
+        "scene": 8,
+        "chapter": "Lara's lesson",
+        "t": 697.2693333333333,
+        "falls": 3
+      },
+      {
+        "scene": 9,
+        "chapter": "The captain",
+        "t": 718.7253333333333,
+        "falls": 3
+      }
+    ],
+    "seenModes": [
+      [
+        19,
+        "none",
+        0
+      ],
+      [
+        19,
+        "skip",
+        6.4
+      ],
+      [
+        19,
+        "none",
+        6.6
+      ],
+      [
+        19,
+        "walk",
+        15.6
+      ],
+      [
+        19,
+        "none",
+        24.4
+      ],
+      [
+        19,
+        "skip",
+        24.6
+      ],
+      [
+        19,
+        "none",
+        24.8
+      ],
+      [
+        19,
+        "skip",
+        36.9
+      ],
+      [
+        19,
+        "none",
+        37.1
+      ],
+      [
+        19,
+        "epD-record",
+        55.8
+      ],
+      [
+        19,
+        "none",
+        55.9
+      ],
+      [
+        19,
+        "skip",
+        68.4
+      ],
+      [
+        19,
+        "walk",
+        68.7
+      ],
+      [
+        19,
+        "none",
+        83.2
+      ],
+      [
+        19,
+        "skip",
+        83.4
+      ],
+      [
+        19,
+        "none",
+        83.7
+      ],
+      [
+        19,
+        "epD-record",
+        98.6
+      ],
+      [
+        19,
+        "none",
+        98.6
+      ],
+      [
+        19,
+        "skip",
+        105.8
+      ],
+      [
+        19,
+        "walk",
+        106.1
+      ],
+      [
+        19,
+        "none",
+        123.9
+      ],
+      [
+        19,
+        "choice",
+        136.8
+      ],
+      [
+        19,
+        "none",
+        136.8
+      ],
+      [
+        19,
+        "walk",
+        145.7
+      ],
+      [
+        19,
+        "none",
+        154.1
+      ],
+      [
+        19,
+        "skip",
+        154.3
+      ],
+      [
+        19,
+        "none",
+        154.5
+      ],
+      [
+        19,
+        "epD-record",
+        170.3
+      ],
+      [
+        19,
+        "none",
+        170.3
+      ],
+      [
+        19,
+        "skip",
+        170.7
+      ],
+      [
+        19,
+        "none",
+        171.9
+      ],
+      [
+        19,
+        "choice",
+        180.7
+      ],
+      [
+        19,
+        "none",
+        180.7
+      ],
+      [
+        19,
+        "skip",
+        192.6
+      ],
+      [
+        19,
+        "none",
+        192.9
+      ],
+      [
+        19,
+        "choice",
+        199.4
+      ],
+      [
+        19,
+        "none",
+        199.5
+      ],
+      [
+        19,
+        "skip",
+        199.8
+      ],
+      [
+        19,
+        "walk",
+        200.4
+      ],
+      [
+        19,
+        "skip",
+        207.1
+      ],
+      [
+        19,
+        "none",
+        207.4
+      ],
+      [
+        7,
+        "none",
+        208.2
+      ],
+      [
+        7,
+        "skip",
+        208.9
+      ],
+      [
+        7,
+        "walk",
+        209.9
+      ],
+      [
+        7,
+        "none",
+        219.7
+      ],
+      [
+        7,
+        "skip",
+        220
+      ],
+      [
+        7,
+        "none",
+        220.3
+      ],
+      [
+        7,
+        "dial",
+        227.8
+      ],
+      [
+        7,
+        "none",
+        229.5
+      ],
+      [
+        7,
+        "skip",
+        229.7
+      ],
+      [
+        7,
+        "none",
+        229.9
+      ],
+      [
+        7,
+        "skip",
+        230.7
+      ],
+      [
+        7,
+        "dial",
+        231
+      ],
+      [
+        7,
+        "none",
+        232.8
+      ],
+      [
+        7,
+        "skip",
+        232.9
+      ],
+      [
+        7,
+        "none",
+        233.2
+      ],
+      [
+        7,
+        "skip",
+        234.2
+      ],
+      [
+        7,
+        "none",
+        234.4
+      ],
+      [
+        7,
+        "dial",
+        234.8
+      ],
+      [
+        7,
+        "none",
+        236.6
+      ],
+      [
+        7,
+        "skip",
+        237.9
+      ],
+      [
+        7,
+        "none",
+        238.2
+      ],
+      [
+        7,
+        "skip",
+        256.8
+      ],
+      [
+        7,
+        "none",
+        257.1
+      ],
+      [
+        17,
+        "none",
+        260.3
+      ],
+      [
+        17,
+        "epc-hunt",
+        299.7
+      ],
+      [
+        17,
+        "none",
+        325
+      ],
+      [
+        17,
+        "epc-hunt",
+        356.2
+      ],
+      [
+        17,
+        "none",
+        375.8
+      ],
+      [
+        17,
+        "choice",
+        398.1
+      ],
+      [
+        17,
+        "none",
+        398.2
+      ],
+      [
+        17,
+        "epc-hunt",
+        421.1
+      ],
+      [
+        17,
+        "none",
+        450
+      ],
+      [
+        18,
+        "none",
+        463.5
+      ],
+      [
+        18,
+        "skip",
+        469.4
+      ],
+      [
+        18,
+        "walk",
+        469.6
+      ],
+      [
+        18,
+        "none",
+        482.5
+      ],
+      [
+        18,
+        "walk",
+        489.1
+      ],
+      [
+        18,
+        "none",
+        502.2
+      ],
+      [
+        18,
+        "epc-signal",
+        539
+      ],
+      [
+        18,
+        "none",
+        544.6
+      ],
+      [
+        18,
+        "epc-signal",
+        556.9
+      ],
+      [
+        18,
+        "none",
+        562.5
+      ],
+      [
+        18,
+        "epc-signal",
+        586.3
+      ],
+      [
+        18,
+        "none",
+        591.5
+      ],
+      [
+        18,
+        "epc-span",
+        615.3
+      ],
+      [
+        18,
+        "none",
+        626.9
+      ],
+      [
+        18,
+        "epc-span",
+        645.9
+      ],
+      [
+        18,
+        "none",
+        660.6
+      ],
+      [
+        8,
+        "none",
+        697.3
+      ],
+      [
+        8,
+        "skip",
+        698.6
+      ],
+      [
+        8,
+        "none",
+        698.9
+      ],
+      [
+        8,
+        "skip",
+        699.9
+      ],
+      [
+        8,
+        "arena",
+        701.8
+      ],
+      [
+        8,
+        "skip",
+        702.4
+      ],
+      [
+        8,
+        "arena",
+        702.7
+      ],
+      [
+        8,
+        "none",
+        705.9
+      ],
+      [
+        8,
+        "skip",
+        706.1
+      ],
+      [
+        8,
+        "arena",
+        706.7
+      ],
+      [
+        8,
+        "none",
+        709.7
+      ],
+      [
+        8,
+        "skip",
+        709.8
+      ],
+      [
+        8,
+        "arena",
+        710.1
+      ],
+      [
+        8,
+        "none",
+        712.4
+      ],
+      [
+        8,
+        "skip",
+        712.6
+      ],
+      [
+        8,
+        "arena",
+        712.8
+      ],
+      [
+        8,
+        "none",
+        715.8
+      ],
+      [
+        8,
+        "skip",
+        716
+      ],
+      [
+        8,
+        "none",
+        716.6
+      ],
+      [
+        8,
+        "skip",
+        716.8
+      ],
+      [
+        8,
+        "none",
+        717.7
+      ],
+      [
+        9,
+        "skip",
+        718.7
+      ]
+    ],
+    "inputs": {
+      "19:skip": 15,
+      "19:R": 3,
+      "19:L": 3,
+      "19:I": 1,
+      "7:skip": 10,
+      "7:I": 1,
+      "7:A": 3,
+      "17:Z": 15,
+      "17:A": 3,
+      "17:I": 1,
+      "17:L": 1,
+      "18:skip": 1,
+      "18:I": 2,
+      "18:R": 1,
+      "18:L": 2,
+      "8:skip": 17
+    },
+    "worldHistory": [
+      {
+        "scene": 19,
+        "t": 0.208,
+        "phase": "arrival"
+      },
+      {
+        "scene": 19,
+        "t": 6.64,
+        "phase": "walk"
+      },
+      {
+        "scene": 19,
+        "t": 23.173333333333332,
+        "phase": "listen"
+      },
+      {
+        "scene": 19,
+        "t": 37.13066666666667,
+        "phase": "play-record"
+      },
+      {
+        "scene": 19,
+        "t": 55.845333333333336,
+        "phase": "answer"
+      },
+      {
+        "scene": 19,
+        "t": 68.69866666666667,
+        "phase": "walk"
+      },
+      {
+        "scene": 19,
+        "t": 82.34133333333334,
+        "phase": "listen"
+      },
+      {
+        "scene": 19,
+        "t": 83.664,
+        "phase": "play-record"
+      },
+      {
+        "scene": 19,
+        "t": 98.576,
+        "phase": "answer"
+      },
+      {
+        "scene": 19,
+        "t": 106.10666666666667,
+        "phase": "walk"
+      },
+      {
+        "scene": 19,
+        "t": 123.92,
+        "phase": "correction-plate"
+      },
+      {
+        "scene": 19,
+        "t": 145.73866666666666,
+        "phase": "walk"
+      },
+      {
+        "scene": 19,
+        "t": 153.22666666666666,
+        "phase": "listen"
+      },
+      {
+        "scene": 19,
+        "t": 154.54933333333332,
+        "phase": "play-record"
+      },
+      {
+        "scene": 19,
+        "t": 170.288,
+        "phase": "answer"
+      },
+      {
+        "scene": 19,
+        "t": 170.94933333333333,
+        "phase": "names"
+      },
+      {
+        "scene": 19,
+        "t": 200.05333333333334,
+        "phase": "slip"
+      },
+      {
+        "scene": 19,
+        "t": 207.41333333333333,
+        "phase": "complete"
+      },
+      {
+        "scene": 7,
+        "t": 208.208,
+        "phase": "search"
+      },
+      {
+        "scene": 7,
+        "t": 219.69066666666666,
+        "phase": "unlock"
+      },
+      {
+        "scene": 7,
+        "t": 236.58666666666667,
+        "phase": "revelation"
+      },
+      {
+        "scene": 7,
+        "t": 259.488,
+        "phase": "complete"
+      },
+      {
+        "scene": 17,
+        "t": 260.38933333333335,
+        "phase": "tunnel-intro"
+      },
+      {
+        "scene": 17,
+        "t": 299.71733333333333,
+        "phase": "hunt"
+      },
+      {
+        "scene": 17,
+        "t": 398.12266666666665,
+        "phase": "capsule-choice"
+      },
+      {
+        "scene": 17,
+        "t": 421.056,
+        "phase": "hunt"
+      },
+      {
+        "scene": 18,
+        "t": 463.5946666666667,
+        "phase": "tower-intro"
+      },
+      {
+        "scene": 18,
+        "t": 469.368,
+        "phase": "tower-deck"
+      },
+      {
+        "scene": 18,
+        "t": 482.5013333333333,
+        "phase": "tower-discovery"
+      },
+      {
+        "scene": 18,
+        "t": 489.06666666666666,
+        "phase": "tower-deck"
+      },
+      {
+        "scene": 18,
+        "t": 539.0293333333333,
+        "phase": "relay"
+      },
+      {
+        "scene": 18,
+        "t": 615.328,
+        "phase": "span"
+      },
+      {
+        "scene": 8,
+        "t": 701.4933333333333,
+        "phase": "lesson"
+      },
+      {
+        "scene": 8,
+        "t": 701.8186666666667,
+        "phase": "lesson",
+        "combat": {
+          "phase": 1,
+          "state": "approach",
+          "foe": 999,
+          "hp": 20,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 8,
+        "t": 704.1653333333334,
+        "phase": "lesson",
+        "combat": {
+          "phase": 1,
+          "state": "windup",
+          "foe": 999,
+          "hp": 20,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 8,
+        "t": 705.9466666666667,
+        "phase": "lesson",
+        "combat": {
+          "phase": 1,
+          "state": "recover",
+          "foe": 999,
+          "hp": 20,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 8,
+        "t": 706.672,
+        "phase": "lesson",
+        "combat": {
+          "phase": 1,
+          "state": "approach",
+          "foe": 999,
+          "hp": 20,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 8,
+        "t": 707.9253333333334,
+        "phase": "lesson",
+        "combat": {
+          "phase": 1,
+          "state": "windup",
+          "foe": 999,
+          "hp": 20,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 8,
+        "t": 709.7066666666667,
+        "phase": "lesson",
+        "combat": {
+          "phase": 1,
+          "state": "recover",
+          "foe": 999,
+          "hp": 20,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 8,
+        "t": 710.1013333333333,
+        "phase": "lesson",
+        "combat": {
+          "phase": 1,
+          "state": "approach",
+          "foe": 999,
+          "hp": 20,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 8,
+        "t": 710.664,
+        "phase": "lesson",
+        "combat": {
+          "phase": 1,
+          "state": "windup",
+          "foe": 999,
+          "hp": 20,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 8,
+        "t": 712.448,
+        "phase": "lesson",
+        "combat": {
+          "phase": 1,
+          "state": "recover",
+          "foe": 999,
+          "hp": 20,
+          "blocked": 0,
+          "evades": 1,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 8,
+        "t": 712.8426666666667,
+        "phase": "lesson",
+        "combat": {
+          "phase": 1,
+          "state": "approach",
+          "foe": 999,
+          "hp": 20,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 8,
+        "t": 713.4026666666666,
+        "phase": "lesson",
+        "combat": {
+          "phase": 1,
+          "state": "windup",
+          "foe": 999,
+          "hp": 20,
+          "blocked": 0,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 8,
+        "t": 715.152,
+        "phase": "lesson",
+        "combat": {
+          "phase": 1,
+          "state": "recover",
+          "foe": 999,
+          "hp": 20,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 0
+        }
+      },
+      {
+        "scene": 8,
+        "t": 715.184,
+        "phase": "lesson",
+        "combat": {
+          "phase": 1,
+          "state": "recover",
+          "foe": 998,
+          "hp": 20,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 1
+        }
+      },
+      {
+        "scene": 8,
+        "t": 715.8453333333333,
+        "phase": "lesson",
+        "combat": {
+          "phase": 1,
+          "state": "recover",
+          "foe": 997,
+          "hp": 20,
+          "blocked": 1,
+          "evades": 0,
+          "hits": 2
+        }
+      }
+    ],
+    "voiceEvents": [
+      {
+        "scene": 19,
+        "mode": "none",
+        "t": 0.208,
+        "asset": "v_nc_w_entry",
+        "duration": 6.047291666666666
+      },
+      {
+        "scene": 19,
+        "mode": "skip",
+        "t": 6.378666666666667,
+        "asset": "v_epd02",
+        "duration": 9.121958333333334
+      },
+      {
+        "scene": 19,
+        "mode": "none",
+        "t": 6.64,
+        "asset": "v_nc_w_guidance",
+        "duration": 8.8
+      },
+      {
+        "scene": 19,
+        "mode": "skip",
+        "t": 24.56,
+        "asset": "v_epd03",
+        "duration": 5.929958333333333
+      },
+      {
+        "scene": 19,
+        "mode": "none",
+        "t": 24.826666666666668,
+        "asset": "v_nc_w_intake",
+        "duration": 11.899291666666667
+      },
+      {
+        "scene": 19,
+        "mode": "skip",
+        "t": 36.86933333333333,
+        "asset": "v_epd07",
+        "duration": 8.809958333333332
+      },
+      {
+        "scene": 19,
+        "mode": "none",
+        "t": 43.861333333333334,
+        "asset": "v_epd08",
+        "duration": 11.761958333333334
+      },
+      {
+        "scene": 19,
+        "mode": "none",
+        "t": 56.10666666666667,
+        "asset": "v_nc_w_stamp",
+        "duration": 5.981791666666667
+      },
+      {
+        "scene": 19,
+        "mode": "none",
+        "t": 62.245333333333335,
+        "asset": "v_nc_w_false_one",
+        "duration": 6.0209166666666665
+      },
+      {
+        "scene": 19,
+        "mode": "skip",
+        "t": 68.416,
+        "asset": "v_epd05",
+        "duration": 8.257958333333333
+      },
+      {
+        "scene": 19,
+        "mode": "walk",
+        "t": 68.69866666666667,
+        "asset": "v_epd15",
+        "duration": 7.921958333333333
+      },
+      {
+        "scene": 19,
+        "mode": "skip",
+        "t": 83.40266666666666,
+        "asset": "v_epd16",
+        "duration": 10.009958333333334
+      },
+      {
+        "scene": 19,
+        "mode": "none",
+        "t": 89.33866666666667,
+        "asset": "v_epd17",
+        "duration": 9.121958333333334
+      },
+      {
+        "scene": 19,
+        "mode": "none",
+        "t": 98.97333333333333,
+        "asset": "v_nc_w_false_two",
+        "duration": 6.7047083333333335
+      },
+      {
+        "scene": 19,
+        "mode": "skip",
+        "t": 105.84,
+        "asset": "v_epd19",
+        "duration": 2.8099583333333333
+      },
+      {
+        "scene": 19,
+        "mode": "walk",
+        "t": 106.10666666666667,
+        "asset": "v_epd25",
+        "duration": 7.609958333333333
+      },
+      {
+        "scene": 19,
+        "mode": "walk",
+        "t": 123.888,
+        "asset": "v_da_near",
+        "duration": 4.0265
+      },
+      {
+        "scene": 19,
+        "mode": "none",
+        "t": 127.952,
+        "asset": "v_n3c_ward_relay",
+        "duration": 8.655
+      },
+      {
+        "scene": 19,
+        "mode": "none",
+        "t": 137.456,
+        "asset": "v_n3c_ward_post",
+        "duration": 8.076833333333333
+      },
+      {
+        "scene": 19,
+        "mode": "skip",
+        "t": 154.28266666666667,
+        "asset": "v_epd26",
+        "duration": 11.041958333333334
+      },
+      {
+        "scene": 19,
+        "mode": "none",
+        "t": 160.352,
+        "asset": "v_epd27",
+        "duration": 9.769958333333333
+      },
+      {
+        "scene": 19,
+        "mode": "skip",
+        "t": 170.71466666666666,
+        "asset": "v_epd23",
+        "duration": 4.9699583333333335
+      },
+      {
+        "scene": 19,
+        "mode": "skip",
+        "t": 170.94933333333333,
+        "asset": "v_epd28",
+        "duration": 4.9699583333333335
+      },
+      {
+        "scene": 19,
+        "mode": "skip",
+        "t": 171.28,
+        "asset": "v_epd29",
+        "duration": 8.881958333333333
+      },
+      {
+        "scene": 19,
+        "mode": "skip",
+        "t": 171.60533333333333,
+        "asset": "v_epd30",
+        "duration": 7.609958333333333
+      },
+      {
+        "scene": 19,
+        "mode": "none",
+        "t": 171.936,
+        "asset": "v_epd31",
+        "duration": 8.497958333333333
+      },
+      {
+        "scene": 19,
+        "mode": "none",
+        "t": 181.344,
+        "asset": "v_nc_w_destroy",
+        "duration": 4.24
+      },
+      {
+        "scene": 19,
+        "mode": "none",
+        "t": 185.73333333333332,
+        "asset": "v_nc_w_norecord",
+        "duration": 6.674541666666666
+      },
+      {
+        "scene": 19,
+        "mode": "skip",
+        "t": 192.62933333333334,
+        "asset": "v_epd39",
+        "duration": 4.657958333333333
+      },
+      {
+        "scene": 19,
+        "mode": "none",
+        "t": 192.896,
+        "asset": "v_epd40",
+        "duration": 6.409958333333333
+      },
+      {
+        "scene": 19,
+        "mode": "skip",
+        "t": 199.792,
+        "asset": "v_epd42",
+        "duration": 5.857958333333333
+      },
+      {
+        "scene": 19,
+        "mode": "skip",
+        "t": 200.05333333333334,
+        "asset": "v_epd43",
+        "duration": 4.897958333333333
+      },
+      {
+        "scene": 19,
+        "mode": "skip",
+        "t": 207.14933333333335,
+        "asset": "v_epd34",
+        "duration": 4.9699583333333335
+      },
+      {
+        "scene": 7,
+        "mode": "skip",
+        "t": 208.93333333333334,
+        "asset": "v_nu_v_enter",
+        "duration": 3.9245
+      },
+      {
+        "scene": 7,
+        "mode": "skip",
+        "t": 209.19466666666668,
+        "asset": "v_nu_v_route",
+        "duration": 3.7123333333333335
+      },
+      {
+        "scene": 7,
+        "mode": "skip",
+        "t": 209.52533333333332,
+        "asset": "v_navvault",
+        "duration": 12.097958333333333
+      },
+      {
+        "scene": 7,
+        "mode": "walk",
+        "t": 219.58933333333334,
+        "asset": "v_dr_vault_gate",
+        "duration": 2.5710416666666664
+      },
+      {
+        "scene": 7,
+        "mode": "skip",
+        "t": 220.02133333333333,
+        "asset": "v_nu_v_safe",
+        "duration": 3.3681666666666668
+      },
+      {
+        "scene": 7,
+        "mode": "none",
+        "t": 220.28266666666667,
+        "asset": "v_nu_v_instruction",
+        "duration": 7.443791666666667
+      },
+      {
+        "scene": 7,
+        "mode": "skip",
+        "t": 229.65333333333334,
+        "asset": "v_s2",
+        "duration": 0.5779583333333334
+      },
+      {
+        "scene": 7,
+        "mode": "skip",
+        "t": 230.74666666666667,
+        "asset": "v_nu_v_whistle",
+        "duration": 5.086416666666667
+      },
+      {
+        "scene": 7,
+        "mode": "skip",
+        "t": 232.89066666666668,
+        "asset": "v_s3",
+        "duration": 0.7219583333333334
+      },
+      {
+        "scene": 7,
+        "mode": "skip",
+        "t": 234.208,
+        "asset": "v_s4",
+        "duration": 5.137958333333334
+      },
+      {
+        "scene": 7,
+        "mode": "skip",
+        "t": 237.904,
+        "asset": "v_s6",
+        "duration": 3.0499583333333335
+      },
+      {
+        "scene": 7,
+        "mode": "none",
+        "t": 238.69866666666667,
+        "asset": "v_t1",
+        "duration": 6.649958333333333
+      },
+      {
+        "scene": 7,
+        "mode": "none",
+        "t": 246.352,
+        "asset": "v_t2",
+        "duration": 9.289958333333333
+      },
+      {
+        "scene": 7,
+        "mode": "skip",
+        "t": 256.848,
+        "asset": "v_t3",
+        "duration": 0.4099583333333333
+      },
+      {
+        "scene": 17,
+        "mode": "none",
+        "t": 260.38933333333335,
+        "asset": "v_epc_t1",
+        "duration": 8.089958333333334
+      },
+      {
+        "scene": 17,
+        "mode": "none",
+        "t": 268.6293333333333,
+        "asset": "v_nc_p_entry",
+        "duration": 8.964541666666667
+      },
+      {
+        "scene": 17,
+        "mode": "none",
+        "t": 277.7013333333333,
+        "asset": "v_epc_t8",
+        "duration": 11.137958333333334
+      },
+      {
+        "scene": 17,
+        "mode": "none",
+        "t": 289.056,
+        "asset": "v_epc_t31",
+        "duration": 10.417958333333333
+      },
+      {
+        "scene": 17,
+        "mode": "epc-hunt",
+        "t": 299.94666666666666,
+        "asset": "v_dc_tunnel_hint",
+        "duration": 6.28
+      },
+      {
+        "scene": 17,
+        "mode": "epc-hunt",
+        "t": 307.1093333333333,
+        "asset": "v_epc_t14",
+        "duration": 6.409958333333333
+      },
+      {
+        "scene": 17,
+        "mode": "epc-hunt",
+        "t": 318.95466666666664,
+        "asset": "v_nc_p_valve",
+        "duration": 7.0637083333333335
+      },
+      {
+        "scene": 17,
+        "mode": "none",
+        "t": 326.608,
+        "asset": "v_epc_t15",
+        "duration": 2.161958333333333
+      },
+      {
+        "scene": 17,
+        "mode": "none",
+        "t": 328.8213333333333,
+        "asset": "v_epc_t3",
+        "duration": 6.409958333333333
+      },
+      {
+        "scene": 17,
+        "mode": "none",
+        "t": 335.38666666666666,
+        "asset": "v_epc_t4",
+        "duration": 9.121958333333334
+      },
+      {
+        "scene": 17,
+        "mode": "none",
+        "t": 344.66133333333335,
+        "asset": "v_epc_t20",
+        "duration": 11.377958333333334
+      },
+      {
+        "scene": 17,
+        "mode": "epc-hunt",
+        "t": 356.24533333333335,
+        "asset": "v_epc_t19",
+        "duration": 3.2899583333333333
+      },
+      {
+        "scene": 17,
+        "mode": "epc-hunt",
+        "t": 359.90933333333334,
+        "asset": "v_n3c_pressure_open",
+        "duration": 6.898625
+      },
+      {
+        "scene": 17,
+        "mode": "epc-hunt",
+        "t": 372.5973333333333,
+        "asset": "v_epc_t11",
+        "duration": 0.8899583333333333
+      },
+      {
+        "scene": 17,
+        "mode": "epc-hunt",
+        "t": 373.8666666666667,
+        "asset": "v_n3c_pressure_exit",
+        "duration": 5.091875
+      },
+      {
+        "scene": 17,
+        "mode": "none",
+        "t": 378.94933333333336,
+        "asset": "v_epc_t21",
+        "duration": 5.521958333333333
+      },
+      {
+        "scene": 17,
+        "mode": "none",
+        "t": 384.624,
+        "asset": "v_epc_t23",
+        "duration": 6.9619583333333335
+      },
+      {
+        "scene": 17,
+        "mode": "none",
+        "t": 391.71733333333333,
+        "asset": "v_epc_t24",
+        "duration": 6.169958333333334
+      },
+      {
+        "scene": 17,
+        "mode": "none",
+        "t": 398.48533333333336,
+        "asset": "v_epc_t25",
+        "duration": 5.281958333333334
+      },
+      {
+        "scene": 17,
+        "mode": "none",
+        "t": 403.93066666666664,
+        "asset": "v_epc_t27",
+        "duration": 11.929958333333333
+      },
+      {
+        "scene": 17,
+        "mode": "none",
+        "t": 416.69866666666667,
+        "asset": "v_nc_p_still",
+        "duration": 3.2
+      },
+      {
+        "scene": 17,
+        "mode": "epc-hunt",
+        "t": 421.056,
+        "asset": "v_epc_t28",
+        "duration": 6.0019583333333335
+      },
+      {
+        "scene": 17,
+        "mode": "epc-hunt",
+        "t": 427.8186666666667,
+        "asset": "v_av_epc_t11_1",
+        "duration": 1.2019583333333332
+      },
+      {
+        "scene": 17,
+        "mode": "epc-hunt",
+        "t": 429.89866666666666,
+        "asset": "v_av_epc_t14_1",
+        "duration": 4.321958333333333
+      },
+      {
+        "scene": 17,
+        "mode": "epc-hunt",
+        "t": 440.29333333333335,
+        "asset": "v_av_epc_t14_2",
+        "duration": 4.897958333333333
+      },
+      {
+        "scene": 17,
+        "mode": "none",
+        "t": 450.22933333333333,
+        "asset": "v_epc_t29",
+        "duration": 1.5379583333333333
+      },
+      {
+        "scene": 17,
+        "mode": "none",
+        "t": 451.90933333333334,
+        "asset": "v_epc_t30",
+        "duration": 11.041958333333334
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 463.5946666666667,
+        "asset": "v_nc_b_open",
+        "duration": 5.616833333333333
+      },
+      {
+        "scene": 18,
+        "mode": "skip",
+        "t": 469.368,
+        "asset": "v_nl_tower_route",
+        "duration": 8.497625
+      },
+      {
+        "scene": 18,
+        "mode": "walk",
+        "t": 482.46933333333334,
+        "asset": "v_da_near",
+        "duration": 4.0265
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 482.5013333333333,
+        "asset": "v_n3c_tower_flag",
+        "duration": 6.437833333333334
+      },
+      {
+        "scene": 18,
+        "mode": "walk",
+        "t": 502.13866666666667,
+        "asset": "v_nb_exit",
+        "duration": 5.806291666666667
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 502.17066666666665,
+        "asset": "v_epc_b3",
+        "duration": 6.817958333333333
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 509.1333333333333,
+        "asset": "v_epc_b4",
+        "duration": 3.9379583333333334
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 513.1893333333334,
+        "asset": "v_epc_b5",
+        "duration": 12.241958333333333
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 525.6693333333334,
+        "asset": "v_epc_b6",
+        "duration": 13.129958333333333
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 544.608,
+        "asset": "v_epc_b8",
+        "duration": 2.4979583333333335
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 547.248,
+        "asset": "v_epc_b29",
+        "duration": 9.457958333333334
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 562.7253333333333,
+        "asset": "v_epc_b11",
+        "duration": 3.7699583333333333
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 566.6506666666667,
+        "asset": "v_epc_b12",
+        "duration": 12.097958333333333
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 579.0293333333333,
+        "asset": "v_epc_b13",
+        "duration": 3.601958333333333
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 582.688,
+        "asset": "v_epc_b14",
+        "duration": 3.4579583333333335
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 591.7653333333334,
+        "asset": "v_epc_b15",
+        "duration": 9.217958333333334
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 601.2053333333333,
+        "asset": "v_epc_b16",
+        "duration": 13.921958333333333
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 627.6693333333334,
+        "asset": "v_epc_b23",
+        "duration": 4.729958333333333
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 632.5546666666667,
+        "asset": "v_epc_b24",
+        "duration": 5.0419583333333335
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 637.7333333333333,
+        "asset": "v_nc_b_risk",
+        "duration": 7.9195416666666665
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 660.9653333333333,
+        "asset": "v_nc_b_noise",
+        "duration": 5.392291666666667
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 666.512,
+        "asset": "v_nc_b_ack",
+        "duration": 3.2565
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 669.9093333333333,
+        "asset": "v_nc_b_reply",
+        "duration": 5.700833333333334
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 675.7493333333333,
+        "asset": "v_nc_b_safe",
+        "duration": 4.113125
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 680.0053333333333,
+        "asset": "v_epc_b25",
+        "duration": 1.6099583333333334
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 681.7546666666667,
+        "asset": "v_epc_b26",
+        "duration": 7.777958333333333
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 689.6746666666667,
+        "asset": "v_epc_b27",
+        "duration": 2.161958333333333
+      },
+      {
+        "scene": 18,
+        "mode": "none",
+        "t": 691.952,
+        "asset": "v_epc_b28",
+        "duration": 4.801958333333333
+      },
+      {
+        "scene": 8,
+        "mode": "skip",
+        "t": 698.6186666666666,
+        "asset": "v_q0",
+        "duration": 4.9699583333333335
+      },
+      {
+        "scene": 8,
+        "mode": "skip",
+        "t": 699.9093333333333,
+        "asset": "v_nf_lara_shake",
+        "duration": 2.48
+      },
+      {
+        "scene": 8,
+        "mode": "skip",
+        "t": 700.1706666666666,
+        "asset": "v_nf_lara_cold",
+        "duration": 1.1928333333333334
+      },
+      {
+        "scene": 8,
+        "mode": "skip",
+        "t": 700.5013333333334,
+        "asset": "v_nf_lara_no",
+        "duration": 0.96
+      },
+      {
+        "scene": 8,
+        "mode": "skip",
+        "t": 700.832,
+        "asset": "v_nf_lara_stay",
+        "duration": 1.536125
+      },
+      {
+        "scene": 8,
+        "mode": "skip",
+        "t": 701.1626666666667,
+        "asset": "v_nf_lara_listen",
+        "duration": 3.402458333333333
+      },
+      {
+        "scene": 8,
+        "mode": "skip",
+        "t": 701.4933333333333,
+        "asset": "v_cf1",
+        "duration": 10.417958333333333
+      },
+      {
+        "scene": 8,
+        "mode": "skip",
+        "t": 702.448,
+        "asset": "v_cf2",
+        "duration": 8.089958333333334
+      },
+      {
+        "scene": 8,
+        "mode": "skip",
+        "t": 706.08,
+        "asset": "v_nf_lara_good",
+        "duration": 2.7028333333333334
+      },
+      {
+        "scene": 8,
+        "mode": "skip",
+        "t": 706.3413333333333,
+        "asset": "v_cf3",
+        "duration": 7.201958333333334
+      },
+      {
+        "scene": 8,
+        "mode": "skip",
+        "t": 709.84,
+        "asset": "v_cf4",
+        "duration": 6.169958333333334
+      },
+      {
+        "scene": 8,
+        "mode": "skip",
+        "t": 712.5813333333333,
+        "asset": "v_cf5",
+        "duration": 12.241958333333333
+      },
+      {
+        "scene": 8,
+        "mode": "skip",
+        "t": 715.9786666666666,
+        "asset": "v_cf6",
+        "duration": 9.457958333333334
+      },
+      {
+        "scene": 8,
+        "mode": "skip",
+        "t": 716.24,
+        "asset": "v_n3f_train_ready",
+        "duration": 2.04325
+      },
+      {
+        "scene": 8,
+        "mode": "skip",
+        "t": 716.8053333333334,
+        "asset": "v_nf_lara_whatif",
+        "duration": 2.56
+      },
+      {
+        "scene": 8,
+        "mode": "skip",
+        "t": 717.0666666666667,
+        "asset": "v_nf_lara_stop",
+        "duration": 3.5269583333333334
+      },
+      {
+        "scene": 8,
+        "mode": "skip",
+        "t": 717.3973333333333,
+        "asset": "v_nf_lara_end",
+        "duration": 4.56
+      },
+      {
+        "scene": 9,
+        "mode": "skip",
+        "t": 718.7253333333333,
+        "asset": "v_m1",
+        "duration": 8.017958333333333
+      }
+    ],
+    "criticalSamples": 215,
+    "overlapSamples": 0,
+    "overlapHits": [],
+    "finished": false,
+    "stopReached": true,
+    "falls": 3,
+    "tapes": [],
+    "route": null,
+    "aid": false,
+    "stories": [],
+    "discoveries": [
+      {
+        "id": "ward-correction",
+        "title": "Maintenance corrections",
+        "line": "n3c_ward_post"
+      },
+      {
+        "id": "pressure-walkway",
+        "title": "The elevated service walkway",
+        "line": "n3c_pressure_exit"
+      },
+      {
+        "id": "tower-wind-flag",
+        "title": "A wind flag",
+        "line": "n3c_tower_flag"
+      }
+    ],
+    "elapsed": 718.7481999999285
+  },
+  "errs": [],
+  "warns": []
+}

@@ -1,0 +1,71 @@
+[
+  {
+    "case": "valve-focus-repeat",
+    "time": 9.139999999999894,
+    "settled": 2,
+    "focus": true,
+    "checked": true
+  },
+  {
+    "case": "rail-selected-signal-truth",
+    "time": 11.719999999999839,
+    "errors": 0,
+    "transitions": [
+      {
+        "t": 0.25999999999999995,
+        "chosen": 0,
+        "safe": true,
+        "source": "ep_valve_clunk",
+        "z": -0.7
+      },
+      {
+        "t": 0.5400000000000001,
+        "chosen": 1,
+        "safe": true,
+        "source": "ep_valve_clunk",
+        "z": -0.7
+      },
+      {
+        "t": 0.6200000000000002,
+        "chosen": 1,
+        "safe": false,
+        "source": "ep_cross_signal",
+        "z": -9
+      },
+      {
+        "t": 0.9000000000000005,
+        "chosen": 2,
+        "safe": false,
+        "source": "ep_cross_signal",
+        "z": -9
+      },
+      {
+        "t": 4.379999999999995,
+        "chosen": 2,
+        "safe": true,
+        "source": "ep_valve_clunk",
+        "z": -0.7
+      }
+    ]
+  },
+  {
+    "case": "rail-footway",
+    "time": 5.359999999999974,
+    "changes": 0,
+    "errors": 0
+  },
+  {
+    "case": "receiver-repeat-freezes-lock",
+    "time": 9.699999999999882,
+    "checks": 61,
+    "lock": 1
+  },
+  {
+    "case": "arch-approach-warning",
+    "time": 19.299999999999677,
+    "lead": [
+      0.7399999999999842
+    ],
+    "errors": 0
+  }
+]

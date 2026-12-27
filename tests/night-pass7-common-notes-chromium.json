@@ -1,0 +1,86 @@
+{
+  "kind": "chromium",
+  "before": {
+    "scene": 11,
+    "mode": "walk",
+    "t": 12.048,
+    "pose": {
+      "x": 0,
+      "z": 0.8,
+      "h": 0
+    },
+    "falls": 0,
+    "notes": {
+      "count": 1,
+      "playing": null,
+      "context": "closed",
+      "notes": [
+        {
+          "logical": "na_f01",
+          "line": "na_f01",
+          "scene": 11,
+          "text": "Lower gate. Our papers came through here. Find Force Nine's freight docket."
+        }
+      ]
+    }
+  },
+  "during": {
+    "scene": 11,
+    "mode": "walk",
+    "t": 12.048,
+    "pose": {
+      "x": 0,
+      "z": 0.8,
+      "h": 0
+    },
+    "falls": 0,
+    "gameAudio": "suspended",
+    "notes": {
+      "count": 1,
+      "playing": "na_f01",
+      "context": "running",
+      "notes": [
+        {
+          "logical": "na_f01",
+          "line": "na_f01",
+          "scene": 11,
+          "text": "Lower gate. Our papers came through here. Find Force Nine's freight docket."
+        }
+      ]
+    }
+  },
+  "resumed": {
+    "t": 12.384,
+    "notes": {
+      "count": 1,
+      "playing": null,
+      "context": "closed",
+      "notes": [
+        {
+          "logical": "na_f01",
+          "line": "na_f01",
+          "scene": 11,
+          "text": "Lower gate. Our papers came through here. Find Force Nine's freight docket."
+        }
+      ]
+    },
+    "scene": 11
+  },
+  "fresh": {
+    "notes": {
+      "count": 0,
+      "playing": null,
+      "context": "closed",
+      "notes": []
+    },
+    "oldArchive": [
+      {
+        "id": "old-visit",
+        "title": "Earlier discovery",
+        "line": "n3c_tower_flag"
+      }
+    ]
+  },
+  "errors": [],
+  "warnings": []
+}

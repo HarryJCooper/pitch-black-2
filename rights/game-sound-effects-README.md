@@ -1,0 +1,73 @@
+# Game Sound Effects
+
+997 real sound effects your coding agent can fetch by itself: jump, coin, hit, game over, win, explosion, gunshot, footsteps, doors, rain, thunder, water, animals, bells, car horns, UI clicks.
+
+Tell the agent what happens in your game and pick a style. It gets a sound for each event we have, already trimmed and leveled, with direct MP3 links and a command that downloads them all. CC0: free for commercial games, no credit required.
+
+[Listen to every sound](https://anvolworks.com/games)
+
+## Connect
+
+```bash
+claude mcp add --transport http game-sfx https://anvolworks.com/games/mcp
+```
+
+Codex:
+
+```bash
+codex mcp add game-sfx --url https://anvolworks.com/games/mcp
+```
+
+Any client that speaks MCP over HTTP works. No account, no key.
+
+Then ask: *"Add sound effects to my game: jump, coin, hit and game over."*
+
+## One line, no download
+
+Also works in Claude chats and artifacts, which block sounds from other sites but allow npm files. Put this before your game script:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/game-sound-effects@0.2/sfx.js" data-sounds="jump=digital-audio/phaseJump1 coin=rpg-audio/handleCoins,rpg-audio/handleCoins2"></script>
+```
+
+Then call `sfx("jump")` or `sfx("coin", 0.5)`. Several sounds for one name take turns. Find names on the [sound list](https://anvolworks.com/games/sounds-list).
+
+To work offline, put the sounds inside the file instead:
+
+```bash
+git clone -q --depth 1 https://github.com/ChrisWu132/game-sfx
+node game-sfx/embed.mjs game.html jump=digital-audio/phaseJump1 coin=rpg-audio/handleCoins
+```
+
+The MP3 files are also in the package: `npm i game-sound-effects`, then `node_modules/game-sound-effects/public/sounds/`.
+
+## Styles
+
+| Style | Good for |
+|---|---|
+| `retro` | 8-bit and arcade games |
+| `realistic` | recorded foley: punches, coins, doors, footsteps |
+| `casual` | puzzle and mobile games |
+| `scifi` | space and machines |
+
+## Tools
+
+- `get_game_sounds(events, style, format)`: all your events in one call, as MP3 links. When a style has no version of a sound, or we only have something close, a `note` says so. Anything the library lacks comes back in `missing`. If you ask for WAV, OGG or a loop, `limit_note` says how to make one from the MP3 for free, and what the paid pack has.
+- `search_sounds(query)`: find one specific sound.
+
+The server logs which sounds were asked for and which were missing, so we know what to add.
+
+## Run it yourself
+
+```bash
+npx wrangler dev --port 8790
+npm test
+```
+
+`build.py` rebuilds the library from the original packs and `build-more.py` adds the OpenGameArt recordings (needs Python with numpy, and ffmpeg).
+
+## License
+
+Sounds: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). 606 are by [Kenney](https://kenney.nl), 294 come from authors on [OpenGameArt](https://opengameart.org) and 97 from [Freesound](https://freesound.org) authors through the [FSD50K](https://zenodo.org/records/4060432) dataset (only clips its metadata marks CC0), listed file by file in `more-sounds.json`. We trimmed the silence, evened out the loudness and saved them as mono MP3. If you like them, [support Kenney](https://kenney.nl/donate). Not affiliated with or endorsed by Kenney or OpenGameArt.
+
+Code: MIT.

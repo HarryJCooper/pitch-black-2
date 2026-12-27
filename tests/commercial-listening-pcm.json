@@ -1,0 +1,142 @@
+{
+  "frames": 154910976,
+  "rate": 48000,
+  "ch": 2,
+  "bytes": 619643904,
+  "chunks": 3228,
+  "finished": true,
+  "elapsed": 3225.0092999999524,
+  "history": [
+    {
+      "scene": 0,
+      "chapter": "In the dark",
+      "t": 0.05333333333333334,
+      "falls": 0
+    },
+    {
+      "scene": 1,
+      "chapter": "The ride",
+      "t": 37.14666666666667,
+      "falls": 0
+    },
+    {
+      "scene": 11,
+      "chapter": "epA-flood",
+      "t": 135.12533333333334,
+      "falls": 0
+    },
+    {
+      "scene": 12,
+      "chapter": "epA-rail",
+      "t": 346.256,
+      "falls": 0
+    },
+    {
+      "scene": 2,
+      "chapter": "District Five",
+      "t": 534.512,
+      "falls": 0
+    },
+    {
+      "scene": 3,
+      "chapter": "Slater's arcade",
+      "t": 706.608,
+      "falls": 0
+    },
+    {
+      "scene": 13,
+      "chapter": "epA-listen",
+      "t": 815.904,
+      "falls": 0
+    },
+    {
+      "scene": 4,
+      "chapter": "The Lantern House",
+      "t": 1022.496,
+      "falls": 0
+    },
+    {
+      "scene": 14,
+      "chapter": "epb-register",
+      "t": 1087.4986666666666,
+      "falls": 0
+    },
+    {
+      "scene": 5,
+      "chapter": "The crypt",
+      "t": 1331.5306666666668,
+      "falls": 0
+    },
+    {
+      "scene": 15,
+      "chapter": "epb-works",
+      "t": 1444.336,
+      "falls": 0
+    },
+    {
+      "scene": 6,
+      "chapter": "The tune lock",
+      "t": 1649.6373333333333,
+      "falls": 0
+    },
+    {
+      "scene": 16,
+      "chapter": "epb-chapel",
+      "t": 1686.0266666666666,
+      "falls": 0
+    },
+    {
+      "scene": 19,
+      "chapter": "epD-ward",
+      "t": 1899.1093333333333,
+      "falls": 0
+    },
+    {
+      "scene": 7,
+      "chapter": "The vault",
+      "t": 2261.9466666666667,
+      "falls": 0
+    },
+    {
+      "scene": 17,
+      "chapter": "pressure-tunnels",
+      "t": 2332.5653333333335,
+      "falls": 0
+    },
+    {
+      "falls": 1,
+      "scene": 17,
+      "t": 2435.1653333333334
+    },
+    {
+      "scene": 18,
+      "chapter": "broken-signal-tower",
+      "t": 2585.184,
+      "falls": 1
+    },
+    {
+      "scene": 8,
+      "chapter": "Lara's lesson",
+      "t": 2813.248,
+      "falls": 1
+    },
+    {
+      "scene": 9,
+      "chapter": "The captain",
+      "t": 2890.768,
+      "falls": 1
+    },
+    {
+      "scene": 10,
+      "chapter": "Little brother",
+      "t": 2982.736,
+      "falls": 1
+    },
+    {
+      "scene": -1,
+      "chapter": "Title",
+      "t": 3224.8693333333335,
+      "falls": 1
+    }
+  ]
+}

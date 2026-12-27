@@ -1,0 +1,12 @@
+[
+ {"id":"nb_use","speaker":"ear","text":"You're at it. Interact when you're ready.","direction":"A short optional radio prompt, relaxed, leave room to decide. Clear and quick, not commanding."},
+ {"id":"nb_dup_bypass","speaker":"pro","text":"The copied appeal has an old seal. It opens one catch.","direction":"A small recognition of the actual paper clue and physical release, matter-of-fact, quiet."},
+ {"id":"nb_r04","speaker":"archivist","text":"Mara Venn. Retained. Household confirmed.","direction":"Near mechanical clerk recording. Efficient routine, precise status, no exaggerated silence. The real bell code follows."},
+ {"id":"nb_r05","speaker":"archivist","text":"Ivo Tern. Transferred to custodial service. Name no longer required.","direction":"A distant clerical recorder. Cold bureaucracy delivered with ordinary efficiency. Physical code follows."},
+ {"id":"nb_r06","speaker":"archivist","text":"Edda Sorn. Pending verification. No personal record will be issued.","direction":"Clipped procedural denial, not theatrical. Actual bell code follows."},
+ {"id":"nb_r08","speaker":"ear","text":"Two seals. Match each bell pattern to the clerk's status. Repeat if you need to.","direction":"Clear friend coaching, not a lecture, natural brisk delivery."},
+ {"id":"nb_w03","speaker":"ear","text":"Whistle means pressure high. Knock means low. Fill or drain until both quiet.","direction":"Clear practical instruction at a physical valve, brisk crisp contrast, no pauses longer than a breath."},
+ {"id":"nb_w06","speaker":"ear","text":"Left is the street. Right is below. Give the quieter pipe more water, then let go.","direction":"Calm focused practical directions, emphasize left/right, concise."},
+ {"id":"nb_c02","speaker":"tape","text":"When the bell rings, stop. Turn towards the voice. Find the door yourself.","direction":"A clinical lesson addressed to a child, warm in surface tone but uncomfortably controlled. Natural, no long silences."},
+ {"id":"nb_c05","speaker":"ear","text":"One bell through a doorway, the other behind a screen. Which sounds clearer? Repeat if needed.","direction":"Hushed curiosity, practical invitation to listen, no exposition."}
+]

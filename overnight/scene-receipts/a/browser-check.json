@@ -1,0 +1,835 @@
+{
+  "note": "temporary voice aliases only; actual scene entry, real keyboard inputs, FLAC engine, discovery routes, both choices and choice callback. No final cast or headphone claim.",
+  "passed": 7,
+  "results": [
+    {
+      "id": "epA-flood",
+      "opts": {
+        "label": "direct decline",
+        "explore": false,
+        "right": true,
+        "exercise": false
+      },
+      "result": {
+        "scene": 11,
+        "elapsed": 47,
+        "world": {
+          "part": "a",
+          "chapter": "flood",
+          "phase": "complete",
+          "done": 6,
+          "errors": 0,
+          "gallery": "f",
+          "near": null,
+          "landmarks": [
+            {
+              "id": "flood-pressure-chart",
+              "x": -6.7,
+              "z": -3.7
+            },
+            {
+              "id": "flood-missing-names",
+              "x": 6.8,
+              "z": -7.6
+            }
+          ],
+          "foundGallery": [],
+          "area": "Narrow sluice walkway",
+          "bank": 4,
+          "settled": 2,
+          "stage": 2,
+          "target": 2,
+          "pressure": 0,
+          "flow": 1,
+          "valves": [
+            {
+              "side": 1,
+              "pressure": 0,
+              "settled": true
+            },
+            {
+              "side": 2,
+              "pressure": 0,
+              "settled": true
+            }
+          ],
+          "help": false,
+          "docket": true
+        },
+        "seen": [
+          "none:arrival:::::",
+          "skip:arrival:::::",
+          "skip:gallery:::::",
+          "walk:gallery:::::",
+          "skip:gallery:::::",
+          "epA-valve:valve:1:0:::",
+          "epA-valve:release:1:1:::",
+          "none:bank-complete:1:1:::",
+          "skip:bank-complete:1:1:::",
+          "epA-valve:valve:2:0:::",
+          "epA-valve:release:2:1:::",
+          "epA-valve:valve:2:1:::",
+          "epA-valve:release:2:2:::",
+          "none:bank-complete:2:2:::",
+          "skip:bank-complete:2:2:::",
+          "none:bank-complete:2:2:::",
+          "skip:bank-complete:2:2:::",
+          "choice:bank-complete:2:2:::",
+          "none:bank-complete:2:2:::",
+          "epA-valve:valve:3:0:::",
+          "epA-valve:release:3:1:::",
+          "none:bank-complete:3:1:::",
+          "skip:bank-complete:3:1:::",
+          "skip:docket:3:1:::",
+          "epA-docket:docket:3:1:::",
+          "skip:docket:3:1:::",
+          "epA-valve:valve:4:0:::",
+          "epA-valve:release:4:1:::",
+          "epA-valve:valve:4:1:::",
+          "epA-valve:release:4:2:::",
+          "none:bank-complete:4:2:::",
+          "skip:bank-complete:4:2:::",
+          "none:complete:4:2:::"
+        ],
+        "skips": 22,
+        "replay": false,
+        "replayConfirmed": false,
+        "wrongDone": false,
+        "alternateValve": false,
+        "alternateOrder": [
+          1,
+          2
+        ],
+        "docketSeen": true,
+        "footwayControls": null,
+        "lockDurations": [],
+        "discoveries": [],
+        "epic": {
+          "pbnight.epic.flood.brassTag": false,
+          "pbnight.epic.flood.workerStory": false,
+          "pbnight.epic.flood.docket": true,
+          "pbnight.epic.flood.rescue": false
+        }
+      },
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "id": "epA-flood",
+      "opts": {
+        "label": "helpful explorer",
+        "explore": true,
+        "right": false,
+        "exercise": true
+      },
+      "result": {
+        "scene": 11,
+        "elapsed": 60,
+        "world": {
+          "part": "a",
+          "chapter": "flood",
+          "phase": "complete",
+          "done": 6,
+          "errors": 1,
+          "gallery": "f",
+          "near": null,
+          "landmarks": [
+            {
+              "id": "flood-pressure-chart",
+              "x": -6.7,
+              "z": -3.7
+            },
+            {
+              "id": "flood-missing-names",
+              "x": 6.8,
+              "z": -7.6
+            }
+          ],
+          "foundGallery": [
+            "flood-pressure-chart",
+            "flood-missing-names"
+          ],
+          "area": "Narrow sluice walkway",
+          "discoveries": [
+            "flood-pressure-chart",
+            "flood-missing-names"
+          ],
+          "chart": true,
+          "bank": 4,
+          "settled": 1,
+          "stage": 1,
+          "target": 2,
+          "pressure": 0,
+          "flow": 1,
+          "valves": [
+            {
+              "side": 2,
+              "pressure": 0,
+              "settled": true
+            }
+          ],
+          "help": true,
+          "brassTag": true,
+          "docket": true
+        },
+        "seen": [
+          "none:arrival:::::",
+          "skip:arrival:::::",
+          "skip:gallery:::::",
+          "walk:gallery:::::",
+          "walk:gallery:::::flood-pressure-chart",
+          "skip:gallery:::::",
+          "walk:gallery:::::",
+          "walk:gallery:::::flood-missing-names",
+          "skip:gallery:::::",
+          "walk:gallery:::::",
+          "skip:gallery:::::",
+          "epA-valve:valve:1:0:::",
+          "epA-valve:release:1:1:::",
+          "none:bank-complete:1:1:::",
+          "skip:bank-complete:1:1:::",
+          "epA-valve:valve:2:0:::",
+          "epA-valve:release:2:1:::",
+          "epA-valve:valve:2:1:::",
+          "epA-valve:release:2:2:::",
+          "none:bank-complete:2:2:::",
+          "skip:bank-complete:2:2:::",
+          "none:bank-complete:2:2:::",
+          "skip:bank-complete:2:2:::",
+          "choice:bank-complete:2:2:::",
+          "none:bank-complete:2:2:::",
+          "skip:bank-complete:2:2:::",
+          "epA-valve:valve:3:0:::",
+          "epA-valve:release:3:1:::",
+          "epA-valve:valve:3:1:::",
+          "epA-valve:release:3:2:::",
+          "none:bank-complete:3:2:::",
+          "skip:bank-complete:3:2:::",
+          "skip:docket:3:2:::",
+          "epA-docket:docket:3:2:::",
+          "none:docket:3:2:::",
+          "skip:docket:3:2:::",
+          "epA-valve:valve:4:0:::",
+          "epA-valve:release:4:1:::",
+          "none:bank-complete:4:1:::",
+          "skip:bank-complete:4:1:::",
+          "none:complete:4:1:::"
+        ],
+        "skips": 27,
+        "replay": false,
+        "replayConfirmed": false,
+        "wrongDone": true,
+        "alternateValve": true,
+        "alternateOrder": [
+          2,
+          1
+        ],
+        "docketSeen": true,
+        "footwayControls": null,
+        "lockDurations": [],
+        "discoveries": [
+          {
+            "id": "flood-pressure-chart",
+            "title": "The worker’s pressure chart",
+            "line": "da_f_chart1"
+          },
+          {
+            "id": "flood-missing-names",
+            "title": "Names in the pipes",
+            "line": "na_f04"
+          }
+        ],
+        "epic": {
+          "pbnight.epic.flood.brassTag": true,
+          "pbnight.epic.flood.workerStory": true,
+          "pbnight.epic.flood.docket": true,
+          "pbnight.epic.flood.rescue": true
+        }
+      },
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "id": "epA-rail",
+      "opts": {
+        "label": "direct decline",
+        "explore": false,
+        "right": true,
+        "exercise": false
+      },
+      "result": {
+        "scene": 12,
+        "elapsed": 42,
+        "world": {
+          "part": "a",
+          "chapter": "rail",
+          "phase": "complete",
+          "done": 4,
+          "errors": 0,
+          "crossing": 8,
+          "lane": 2,
+          "progress": 1.0508266666666695,
+          "distance": 1.05,
+          "footwayActive": false,
+          "clocks": [
+            9.307999999999984,
+            13.307999999999984,
+            1.3079999999999856
+          ],
+          "safe": [
+            false,
+            true,
+            true
+          ],
+          "gallery": "r",
+          "near": null,
+          "landmarks": [
+            {
+              "id": "rail-footway-map",
+              "x": -9.6,
+              "z": -3.6
+            },
+            {
+              "id": "rail-lost-whistle",
+              "x": 9.5,
+              "z": -7.4
+            }
+          ],
+          "foundGallery": [],
+          "area": "Open station island",
+          "parcel": false
+        },
+        "seen": [
+          "none:arrival:::::",
+          "skip:arrival:::::",
+          "epA-rail:rail:::1::",
+          "none:island:::1::",
+          "skip:island:::1::",
+          "epA-rail:rail:::2::",
+          "none:island:::2::",
+          "skip:island:::2::",
+          "skip:gallery:::2::",
+          "walk:gallery:::2::",
+          "skip:gallery:::2::",
+          "choice:gallery:::2::",
+          "none:gallery:::2::",
+          "skip:gallery:::2::",
+          "epA-rail:rail:::4::",
+          "none:island:::4::",
+          "skip:island:::4::",
+          "epA-rail:rail:::8::",
+          "none:island:::8::",
+          "skip:island:::8::",
+          "none:complete:::8::"
+        ],
+        "skips": 20,
+        "replay": false,
+        "replayConfirmed": false,
+        "wrongDone": false,
+        "alternateValve": false,
+        "alternateOrder": [],
+        "docketSeen": false,
+        "footwayControls": null,
+        "lockDurations": [],
+        "discoveries": [],
+        "epic": {
+          "pbnight.epic.flood.brassTag": false,
+          "pbnight.epic.flood.workerStory": false,
+          "pbnight.epic.rail.parcel": false,
+          "pbnight.epic.rail.lanternToken": false,
+          "pbnight.epic.flood.rescue": false,
+          "pbnight.epic.rail.delivery": false,
+          "pbnight.epic.flood.docket": true,
+          "pbnight.epic.rail.footway": false
+        }
+      },
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "id": "epA-rail",
+      "opts": {
+        "label": "helpful explorer",
+        "explore": true,
+        "right": false,
+        "exercise": true
+      },
+      "result": {
+        "scene": 12,
+        "elapsed": 54,
+        "world": {
+          "part": "a",
+          "chapter": "rail",
+          "phase": "complete",
+          "done": 5,
+          "errors": 0,
+          "crossing": 8,
+          "lane": 2,
+          "progress": 1.0517333333333365,
+          "distance": 1.05,
+          "footwayActive": false,
+          "clocks": [
+            9.314666666666668,
+            13.314666666666668,
+            1.3146666666666675
+          ],
+          "safe": [
+            false,
+            true,
+            true
+          ],
+          "gallery": "r",
+          "near": null,
+          "landmarks": [
+            {
+              "id": "rail-footway-map",
+              "x": -9.6,
+              "z": -3.6
+            },
+            {
+              "id": "rail-lost-whistle",
+              "x": 9.5,
+              "z": -7.4
+            }
+          ],
+          "foundGallery": [
+            "rail-footway-map",
+            "rail-lost-whistle"
+          ],
+          "area": "Open station island",
+          "discoveries": [
+            "rail-footway-map",
+            "rail-lost-whistle"
+          ],
+          "footway": true,
+          "parcel": true,
+          "usedFootway": true,
+          "lanternToken": true
+        },
+        "seen": [
+          "none:arrival:::::",
+          "skip:arrival:::::",
+          "epA-rail:rail:::1::",
+          "none:island:::1::",
+          "skip:island:::1::",
+          "epA-rail:rail:::2::",
+          "none:island:::2::",
+          "skip:island:::2::",
+          "skip:gallery:::2::",
+          "walk:gallery:::2::",
+          "walk:gallery:::2::rail-footway-map",
+          "skip:gallery:::2::",
+          "walk:gallery:::2::",
+          "walk:gallery:::2::rail-lost-whistle",
+          "skip:gallery:::2::",
+          "none:gallery:::2::",
+          "skip:gallery:::2::",
+          "walk:gallery:::2::",
+          "skip:gallery:::2::",
+          "choice:gallery:::2::",
+          "none:gallery:::2::",
+          "skip:gallery:::2::",
+          "choice:gallery:::2::",
+          "none:gallery:::2::",
+          "epA-footway:rail:::4::",
+          "none:island:::4::",
+          "skip:island:::4::",
+          "epA-rail:rail:::6::",
+          "none:island:::6::",
+          "skip:island:::6::",
+          "epA-rail:rail:::8::",
+          "none:island:::8::",
+          "skip:island:::8::",
+          "none:complete:::8::"
+        ],
+        "skips": 25,
+        "replay": false,
+        "replayConfirmed": false,
+        "wrongDone": false,
+        "alternateValve": false,
+        "alternateOrder": [],
+        "docketSeen": false,
+        "footwayControls": [
+          "kF"
+        ],
+        "lockDurations": [],
+        "discoveries": [
+          {
+            "id": "flood-pressure-chart",
+            "title": "The worker’s pressure chart",
+            "line": "da_f_chart1"
+          },
+          {
+            "id": "flood-missing-names",
+            "title": "Names in the pipes",
+            "line": "na_f04"
+          },
+          {
+            "id": "rail-footway-map",
+            "title": "The forgotten footway",
+            "line": "da_r_map1"
+          },
+          {
+            "id": "rail-lost-whistle",
+            "title": "The lost passenger whistle",
+            "line": "da_r_whistle1"
+          }
+        ],
+        "epic": {
+          "pbnight.epic.flood.brassTag": true,
+          "pbnight.epic.flood.workerStory": true,
+          "pbnight.epic.rail.parcel": true,
+          "pbnight.epic.rail.lanternToken": true,
+          "pbnight.epic.flood.rescue": true,
+          "pbnight.epic.rail.delivery": true,
+          "pbnight.epic.flood.docket": true,
+          "pbnight.epic.rail.footway": true
+        }
+      },
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "id": "epA-listen",
+      "opts": {
+        "label": "direct decline",
+        "explore": false,
+        "right": true,
+        "exercise": false
+      },
+      "result": {
+        "scene": 13,
+        "elapsed": 32,
+        "world": {
+          "part": "a",
+          "chapter": "listen",
+          "phase": "complete",
+          "done": 5,
+          "errors": 0,
+          "token": false,
+          "round": 4,
+          "correctChannel": 2,
+          "channel": 2,
+          "lock": 1,
+          "dispatch": true,
+          "pattern": [
+            2,
+            1,
+            0
+          ],
+          "heard": 3,
+          "answered": 3,
+          "pass": false,
+          "gate": 4,
+          "progress": 0.821706666666664,
+          "safe": true,
+          "cycle": 12.353333333333328
+        },
+        "seen": [
+          "skip:arrival:::::",
+          "epA-tune:tune::::1:",
+          "skip:tune::::1:",
+          "none:call::::1:",
+          "epA-bells:answer::::1:",
+          "none:call::::1:",
+          "epA-bells:answer::::1:",
+          "skip:answer::::1:",
+          "epA-tune:tune::::2:",
+          "skip:tune::::2:",
+          "none:tune::::2:",
+          "skip:tune::::2:",
+          "none:call::::4:",
+          "epA-bells:answer::::4:",
+          "none:answer::::4:",
+          "skip:answer::::4:",
+          "choice:answer::::4:",
+          "none:answer::::4:",
+          "skip:answer::::4:",
+          "none:answer::::4:",
+          "skip:answer::::4:",
+          "epA-arch:arch::::4:",
+          "skip:arch::::4:",
+          "none:complete::::4:"
+        ],
+        "skips": 23,
+        "replay": true,
+        "replayConfirmed": true,
+        "wrongDone": false,
+        "alternateValve": false,
+        "alternateOrder": [],
+        "docketSeen": false,
+        "footwayControls": null,
+        "lockDurations": [
+          {
+            "round": 1,
+            "seconds": 4.42
+          },
+          {
+            "round": 2,
+            "seconds": 4.42
+          }
+        ],
+        "discoveries": [],
+        "epic": {
+          "pbnight.epic.flood.brassTag": false,
+          "pbnight.epic.flood.workerStory": false,
+          "pbnight.epic.rail.parcel": false,
+          "pbnight.epic.rail.lanternToken": false,
+          "pbnight.epic.flood.rescue": false,
+          "pbnight.epic.listening.dispatch": true,
+          "pbnight.epic.listening.givePass": false,
+          "pbnight.epic.listening.womanEscaped": false,
+          "pbnight.epic.rail.delivery": false,
+          "pbnight.epic.flood.docket": true,
+          "pbnight.epic.rail.footway": false
+        }
+      },
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "id": "epA-listen",
+      "opts": {
+        "label": "helpful explorer",
+        "explore": true,
+        "right": false,
+        "exercise": true
+      },
+      "result": {
+        "scene": 13,
+        "elapsed": 36,
+        "world": {
+          "part": "a",
+          "chapter": "listen",
+          "phase": "complete",
+          "done": 6,
+          "errors": 0,
+          "token": true,
+          "round": 4,
+          "correctChannel": 2,
+          "channel": 2,
+          "lock": 1,
+          "dispatch": true,
+          "pattern": [
+            2,
+            1,
+            0
+          ],
+          "heard": 3,
+          "answered": 3,
+          "pass": true,
+          "gate": 4,
+          "progress": 0.8217066666666656,
+          "safe": true,
+          "cycle": 12.331999999999999
+        },
+        "seen": [
+          "skip:arrival:::::",
+          "epA-tune:tune::::1:",
+          "skip:tune::::1:",
+          "none:call::::1:",
+          "epA-bells:answer::::1:",
+          "none:call::::1:",
+          "epA-bells:answer::::1:",
+          "skip:answer::::1:",
+          "epA-tune:tune::::2:",
+          "skip:tune::::2:",
+          "none:tune::::2:",
+          "skip:tune::::2:",
+          "none:call::::4:",
+          "epA-bells:answer::::4:",
+          "none:answer::::4:",
+          "skip:answer::::4:",
+          "choice:answer::::4:",
+          "none:answer::::4:",
+          "skip:answer::::4:",
+          "none:answer::::4:",
+          "skip:answer::::4:",
+          "epA-arch:arch::::4:",
+          "skip:arch::::4:",
+          "epA-arch:arch::::4:",
+          "skip:arch::::4:",
+          "none:complete::::4:"
+        ],
+        "skips": 26,
+        "replay": true,
+        "replayConfirmed": true,
+        "wrongDone": false,
+        "alternateValve": false,
+        "alternateOrder": [],
+        "docketSeen": false,
+        "footwayControls": null,
+        "lockDurations": [
+          {
+            "round": 1,
+            "seconds": 3.06
+          },
+          {
+            "round": 2,
+            "seconds": 4.42
+          }
+        ],
+        "discoveries": [
+          {
+            "id": "flood-pressure-chart",
+            "title": "The worker’s pressure chart",
+            "line": "da_f_chart1"
+          },
+          {
+            "id": "flood-missing-names",
+            "title": "Names in the pipes",
+            "line": "na_f04"
+          },
+          {
+            "id": "rail-footway-map",
+            "title": "The forgotten footway",
+            "line": "da_r_map1"
+          },
+          {
+            "id": "rail-lost-whistle",
+            "title": "The lost passenger whistle",
+            "line": "da_r_whistle1"
+          }
+        ],
+        "epic": {
+          "pbnight.epic.flood.brassTag": true,
+          "pbnight.epic.flood.workerStory": true,
+          "pbnight.epic.rail.parcel": true,
+          "pbnight.epic.rail.lanternToken": true,
+          "pbnight.epic.flood.rescue": true,
+          "pbnight.epic.listening.dispatch": true,
+          "pbnight.epic.listening.givePass": true,
+          "pbnight.epic.listening.womanEscaped": true,
+          "pbnight.epic.rail.delivery": true,
+          "pbnight.epic.flood.docket": true,
+          "pbnight.epic.rail.footway": true
+        }
+      },
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "id": "epA-rail",
+      "opts": {
+        "label": "map but public",
+        "explore": true,
+        "right": true,
+        "exercise": false
+      },
+      "result": {
+        "scene": 12,
+        "elapsed": 50,
+        "world": {
+          "part": "a",
+          "chapter": "rail",
+          "phase": "complete",
+          "done": 4,
+          "errors": 0,
+          "crossing": 8,
+          "lane": 2,
+          "progress": 1.0510079999999948,
+          "distance": 1.05,
+          "footwayActive": false,
+          "clocks": [
+            9.346666666666671,
+            13.346666666666671,
+            1.3466666666666711
+          ],
+          "safe": [
+            false,
+            true,
+            true
+          ],
+          "gallery": "r",
+          "near": null,
+          "landmarks": [
+            {
+              "id": "rail-footway-map",
+              "x": -9.6,
+              "z": -3.6
+            },
+            {
+              "id": "rail-lost-whistle",
+              "x": 9.5,
+              "z": -7.4
+            }
+          ],
+          "foundGallery": [
+            "rail-footway-map",
+            "rail-lost-whistle"
+          ],
+          "area": "Open station island",
+          "discoveries": [
+            "rail-footway-map",
+            "rail-lost-whistle"
+          ],
+          "footway": true,
+          "parcel": false,
+          "usedFootway": false
+        },
+        "seen": [
+          "none:arrival:::::",
+          "skip:arrival:::::",
+          "epA-rail:rail:::1::",
+          "none:island:::1::",
+          "skip:island:::1::",
+          "epA-rail:rail:::2::",
+          "none:island:::2::",
+          "skip:island:::2::",
+          "skip:gallery:::2::",
+          "walk:gallery:::2::",
+          "walk:gallery:::2::rail-footway-map",
+          "skip:gallery:::2::",
+          "walk:gallery:::2::",
+          "walk:gallery:::2::rail-lost-whistle",
+          "skip:gallery:::2::",
+          "none:gallery:::2::",
+          "skip:gallery:::2::",
+          "walk:gallery:::2::",
+          "skip:gallery:::2::",
+          "choice:gallery:::2::",
+          "none:gallery:::2::",
+          "skip:gallery:::2::",
+          "choice:gallery:::2::",
+          "none:gallery:::2::",
+          "epA-rail:rail:::4::",
+          "none:island:::4::",
+          "skip:island:::4::",
+          "epA-rail:rail:::8::",
+          "none:island:::8::",
+          "skip:island:::8::",
+          "none:complete:::8::"
+        ],
+        "skips": 25,
+        "replay": false,
+        "replayConfirmed": false,
+        "wrongDone": false,
+        "alternateValve": false,
+        "alternateOrder": [],
+        "docketSeen": false,
+        "footwayControls": null,
+        "lockDurations": [],
+        "discoveries": [
+          {
+            "id": "rail-footway-map",
+            "title": "The forgotten footway",
+            "line": "da_r_map1"
+          },
+          {
+            "id": "rail-lost-whistle",
+            "title": "The lost passenger whistle",
+            "line": "da_r_whistle1"
+          }
+        ],
+        "epic": {
+          "pbnight.epic.rail.parcel": false,
+          "pbnight.epic.rail.lanternToken": false,
+          "pbnight.epic.rail.delivery": false,
+          "pbnight.epic.rail.footway": false
+        }
+      },
+      "issues": [],
+      "warnings": []
+    }
+  ]
+}

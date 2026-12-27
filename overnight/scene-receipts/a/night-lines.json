@@ -1,0 +1,224 @@
+[
+  {
+    "id": "na_f01",
+    "speaker": "ear",
+    "text": "Gate's shutting behind you. You're under District Five. Force Nine brought our papers through this pumping station. Find their freight docket. It'll tell us where they went.",
+    "direction": "Close Finn radio, quietly practical through a breath after the ride. Urgency on the papers, then exact objective."
+  },
+  {
+    "id": "na_f02",
+    "speaker": "pro",
+    "text": "Then let's find it before they scrub the trail.",
+    "direction": "Tired from the ride but newly focused; not grandiose."
+  },
+  {
+    "id": "na_f03",
+    "speaker": "ear",
+    "text": "Hissing rack ahead. The service bays are clear if you want to search them. Follow a sound and Interact when you're close.",
+    "direction": "Whispered just-in-time guidance; calm reassurance, light on the optional invitation."
+  },
+  {
+    "id": "na_f04",
+    "speaker": "pro",
+    "text": "These aren't serial numbers. Someone scratched the workers' names into the metal. They must have done it in the dark.",
+    "direction": "Soft realisation while touching the metal, not an exposition speech."
+  },
+  {
+    "id": "na_f05",
+    "speaker": "ear",
+    "text": "There. Every name a person the city couldn't quite erase.",
+    "direction": "Unusually sincere; short, restrained."
+  },
+  {
+    "id": "na_f06",
+    "speaker": "ear",
+    "text": "Find the angry pipe. Hold its valve until the pitch falls and you hear the bell. Then let go.",
+    "direction": "Close direct spoken guidance, brisk. Leave silence after 'let go' for the audible action."
+  },
+  {
+    "id": "na_f07",
+    "speaker": "ear",
+    "text": "That's it. Now two pipes are filling together. Bleed whichever you hear first, keep it open until the bell. Either order works. Don't open a quiet one.",
+    "direction": "Earned, friendly confidence. Explain the change, not a repeat of the tutorial."
+  },
+  {
+    "id": "na_f08",
+    "speaker": "passer",
+    "text": "My mate's trapped behind the lower grate. Please. I can hear him knocking. I can't get to him.",
+    "direction": "From below and to the side; out of breath, terrified but understandable, not a scream."
+  },
+  {
+    "id": "na_f09",
+    "speaker": "ear",
+    "text": "We can divert the pressure and lift their grate. More valves, more time exposed. Or vent straight through and clear our escape. The docket cabinet opens either way.",
+    "direction": "Plain, serious. Both options afforded with their concrete costs; don't sound judgmental."
+  },
+  {
+    "id": "na_f10",
+    "speaker": "ear",
+    "text": "Your call. Divert to lift it, or vent to clear our escape.",
+    "direction": "Short, steady, let the player decide without pushing."
+  },
+  {
+    "id": "na_f11",
+    "speaker": "passer",
+    "text": "He's through. He's breathing. There's a little brass tag on the cabinet. Use it, then tell somebody we were here.",
+    "direction": "Shaky relief, voice near surface now. Gratitude without triumph."
+  },
+  {
+    "id": "na_f12",
+    "speaker": "ear",
+    "text": "Vent's clear. The cabinet's unlocked. We can't know what happened below. Let's get the docket.",
+    "direction": "Muted, regret without moral lecture, urgent shift back to the objective."
+  },
+  {
+    "id": "na_f13",
+    "speaker": "pro",
+    "text": "Freight docket. Force Nine. Sealed papers. Destination scratched off. But they marked the collection point with a stamp.",
+    "direction": "Close tactile examination, fragments spoken naturally as details are uncovered."
+  },
+  {
+    "id": "na_f14",
+    "speaker": "ear",
+    "text": "That's our trail. Slater can read those stamps. Pocket it. The last gate is above us.",
+    "direction": "Clear small victory and new goal, Finn competence; no triumph fanfare."
+  },
+  {
+    "id": "na_r01",
+    "speaker": "ear",
+    "text": "Hear the rails singing away to the left? The centre lane is clear. Hold forward to cross. Left and right change lanes. Stop when a horn gets close.",
+    "direction": "A little breath of wonder at the huge station, then concise actionable coaching. End before traffic starts."
+  },
+  {
+    "id": "na_r02",
+    "speaker": "ear",
+    "text": "Good. Low knock means your lane's clear. That little click is just your lane changing. It's the horn you watch for.",
+    "direction": "Pleased after first safe island; teach the new sound by contrast."
+  },
+  {
+    "id": "na_r03",
+    "speaker": "pro",
+    "text": "All those passengers. They don't call their names, do they? Just numbers.",
+    "direction": "A little awed by the scale of the place, quietly troubled."
+  },
+  {
+    "id": "na_r04",
+    "speaker": "ear",
+    "text": "A footway. It'll get us round one live track instead of through it. When we reach the junction, we can take it or stick to the public platform.",
+    "direction": "Discovery is practical. Make route choice real, not an automated prize."
+  },
+  {
+    "id": "na_r05",
+    "speaker": "ear",
+    "text": "This is the junction on that map. Footway's narrow and quiet; the public platform is busier and longer. Which way?",
+    "direction": "Brief route decision, conversational."
+  },
+  {
+    "id": "na_r06",
+    "speaker": "courier",
+    "text": "Please. That tin has medicine in it. A woman on platform four is waiting. I can try to reach her through the crowd, but the next window's closing.",
+    "direction": "Near, tired, quietly imploring; human need rather than melodrama."
+  },
+  {
+    "id": "na_r07",
+    "speaker": "ear",
+    "text": "If you carry it, there's one extra crossing. If not, the courier can try the other way. Take the tin, or leave it with him.",
+    "direction": "Neutral, honest tradeoff. No guilt."
+  },
+  {
+    "id": "na_r08",
+    "speaker": "passer",
+    "text": "The medicine. That's it. Thank you. Here, a Lantern quarter token. If the gate asks where you've been, tell them you helped us.",
+    "direction": "Surprised, relief almost too great to speak. A small sincere gift, no reward voice."
+  },
+  {
+    "id": "na_r09",
+    "speaker": "passer",
+    "text": "The courier hasn't made it yet. He knows the back steps, though. I'll wait for him here. Thank you for stopping.",
+    "direction": "Concerned but hopeful; neither condemns nor excuses the player."
+  },
+  {
+    "id": "na_r10",
+    "speaker": "ear",
+    "text": "That's Slater's market above us. The docket's still safe? Good. Let's get him to read that stamp.",
+    "direction": "A brisk new objective after the last train falls away."
+  },
+  {
+    "id": "na_l01",
+    "speaker": "ear",
+    "text": "Slater pointed us at Lantern House. That stamp on the docket is being read over their guard channels. We need to hear what they're saying, then get through the arch.",
+    "direction": "Close conspiratorial whisper, precise. Link the earlier clue, not a standalone minigame."
+  },
+  {
+    "id": "na_l02",
+    "speaker": "ear",
+    "text": "Tune the receiver left or right until the crackle falls away. Then hold Listen to lock the signal.",
+    "direction": "Very quiet, intelligible, short enough to hear the frequency immediately afterward."
+  },
+  {
+    "id": "na_l03",
+    "speaker": "archivist",
+    "text": "That packet marked Five. The sealed papers are being taken beneath Lantern House. Don't use names on this channel. Only the call.",
+    "direction": "Low, crackly recorded interception; hurried official cadence, not villain monologue."
+  },
+  {
+    "id": "na_l04",
+    "speaker": "pro",
+    "text": "That rhythm. I know it from somewhere. I can't place it.",
+    "direction": "Under breath, fleeting unexpected recognition; don't suggest the later identity reveal."
+  },
+  {
+    "id": "na_l05",
+    "speaker": "ear",
+    "text": "Three notes. Low, middle, high. Play the call back in the order you heard it. Repeat will replay the whole thing.",
+    "direction": "Plain precise, softly sufficient for first-time player; speak before the note sequence."
+  },
+  {
+    "id": "na_l06",
+    "speaker": "w1",
+    "text": "Orders from the quarter: any manifest carrying a person's name is to be refiled under a number. Repeat, a number.",
+    "direction": "Cold routine, slightly distant source, the cruelty is casual."
+  },
+  {
+    "id": "na_l07",
+    "speaker": "ear",
+    "text": "We've got the dispatch. One final call at the arch and they'll let us through. Same rule. Listen, then answer.",
+    "direction": "Low controlled urgency; confidence in learned skill."
+  },
+  {
+    "id": "na_l08",
+    "speaker": "ear",
+    "text": "One pass between us. Keep it and take the short patrol route. Give it to her and we'll have to cross the service arch first. Both routes reach Lantern House.",
+    "direction": "Whispered fair decision. Speak clearly; let the player take responsibility."
+  },
+  {
+    "id": "na_l09",
+    "speaker": "archivist",
+    "text": "She's through. Look at that. One name missing from their queue. Go, before the next patrol.",
+    "direction": "Relief kept quiet, one last practical instruction. No extended moralising."
+  },
+  {
+    "id": "na_l10",
+    "speaker": "passer",
+    "text": "I'll try the other queue. Keep the docket safe. Somebody needs to know where all these papers went.",
+    "direction": "Resigned, brave, private. No punitive tone."
+  },
+  {
+    "id": "na_l11",
+    "speaker": "pro",
+    "text": "We came for those papers. Every station we've passed is hiding the people behind them. I need to know why.",
+    "direction": "Quiet conviction. Not a trailer voice; the discovery has got under the player's skin."
+  },
+  {
+    "id": "na_f15",
+    "speaker": "ear",
+    "text": "Cabinet's here. Interact to examine the freight docket.",
+    "direction": "Quiet and exact, an accessible near-object prompt after the player has opened the station."
+  },
+  {
+    "id": "na_l12",
+    "speaker": "ear",
+    "text": "That token from platform four has a frequency scratched on it. Turn left. The first channel is theirs.",
+    "direction": "A quiet, earned callback to the earlier medicine delivery; useful, not a reward announcement."
+  }
+]

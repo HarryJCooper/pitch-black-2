@@ -1,0 +1,14 @@
+.DS_Store
+*.log
+*.png
+!ios/**/*.png
+__pycache__/
+node_modules/
+*.pid
+*.checkpoint
+*.orig
+overnight/native-*/
+output/
+ios/games/
+ios/build/
+xcuserdata/

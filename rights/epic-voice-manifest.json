@@ -1,0 +1,5476 @@
+{
+  "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit",
+  "revision": "5c390979e4b93af5f2932f90742ca99c7dd04687",
+  "count": 319,
+  "roles": [
+    "archivist",
+    "cha",
+    "courier",
+    "ear",
+    "mum",
+    "passer",
+    "pro",
+    "seller",
+    "sys",
+    "tan",
+    "tape",
+    "w1",
+    "w2"
+  ],
+  "total_duration_s": 1978.16,
+  "total_bytes": 14046668,
+  "median_rms_dbfs": -19.58,
+  "max_peak_dbfs": -1.72,
+  "pcm_clipped_samples": 0,
+  "clip_quality": {
+    "epaf01": {
+      "duration_s": 7.44,
+      "rms_dbfs": -20.29,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 178607,
+      "sha256": "257b8da7e1f44424ba95667c20cbbd60a6cf3e03e76f17d360301804360ba4d0"
+    },
+    "epaf02": {
+      "duration_s": 7.68,
+      "rms_dbfs": -20.77,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 184367,
+      "sha256": "af5584e77cb8c35a747b9e2856a4a6e5d8fed18f906d9f95b54a5880743aa88a"
+    },
+    "epaf03": {
+      "duration_s": 3.6,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.55,
+      "clipped_samples": 0,
+      "decoded_sample_count": 86447,
+      "sha256": "d6f473b7fda075b11b35f181881352fa19af16ee5b8c4554d59a97b1434e6c2f"
+    },
+    "epaf04": {
+      "duration_s": 6.4,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -6.49,
+      "clipped_samples": 0,
+      "decoded_sample_count": 153839,
+      "sha256": "e7c1780bfe58f26d4f6fe39d0fcf70eccf98b2c65f7fb912c4c31fb42b119831"
+    },
+    "epaf05": {
+      "duration_s": 8.24,
+      "rms_dbfs": -22.1,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 198191,
+      "sha256": "5dbd1c6128d1c719e8536eb775685ec0e48eb675975a531caf213c36aefb9011"
+    },
+    "epaf06": {
+      "duration_s": 8.4,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.39,
+      "clipped_samples": 0,
+      "decoded_sample_count": 201647,
+      "sha256": "db61f5958d9b0e7d9fff98e92d9b903d748379f8c626130e4d8cb68fcbd52116"
+    },
+    "epaf07": {
+      "duration_s": 4.0,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.48,
+      "clipped_samples": 0,
+      "decoded_sample_count": 96239,
+      "sha256": "367ca32de07503098c991b7bd372cb77c1d889e8ed474b1d02651f642b0acc41"
+    },
+    "epaf08": {
+      "duration_s": 5.12,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.74,
+      "clipped_samples": 0,
+      "decoded_sample_count": 123311,
+      "sha256": "c9c4cb0322b96f8b6da6b8eb568c0e344d8c1202d82a1ea08b580bc21212e79d"
+    },
+    "epaf09": {
+      "duration_s": 7.44,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.81,
+      "clipped_samples": 0,
+      "decoded_sample_count": 178607,
+      "sha256": "4ef1ca3fdce8b9a9325b5f38ddf4b456a32cece8c4ec9a2448f56e4e4dcbff13"
+    },
+    "epaf10": {
+      "duration_s": 5.28,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.2,
+      "clipped_samples": 0,
+      "decoded_sample_count": 126767,
+      "sha256": "f4fb69d7b132ff992cd21f3ef08bd096237ce1c0ea5dbfc750d24e5bfda1fa00"
+    },
+    "epaf11": {
+      "duration_s": 4.72,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -1.96,
+      "clipped_samples": 0,
+      "decoded_sample_count": 113519,
+      "sha256": "ff2192e2c213537075677d4027a86268eaab3f1833b966b02c2bbe46efac4907"
+    },
+    "epaf12": {
+      "duration_s": 6.32,
+      "rms_dbfs": -20.79,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 152111,
+      "sha256": "101dc562a0c920ea30503f73d78b4d975ba726c520526dca6584e4c162f82000"
+    },
+    "epaf13": {
+      "duration_s": 6.48,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.27,
+      "clipped_samples": 0,
+      "decoded_sample_count": 155567,
+      "sha256": "b03fe7882ce50a5a0186a8dab831bb297f94d222d55f5914f787054ff9904c8c"
+    },
+    "epaf14": {
+      "duration_s": 4.0,
+      "rms_dbfs": -20.96,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 96239,
+      "sha256": "a9cfa89859a5e51413da98d38a24f0ae6b451cb1449a16640e27276d1b39e59c"
+    },
+    "epaf15": {
+      "duration_s": 5.28,
+      "rms_dbfs": -20.13,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 126767,
+      "sha256": "1bf039f8214d2456ad3dc658cbae9aeed7e3ce6d864da9be849fdaa1fbf5671b"
+    },
+    "epaf16": {
+      "duration_s": 5.76,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.33,
+      "clipped_samples": 0,
+      "decoded_sample_count": 138287,
+      "sha256": "2fbe6cddbfaf2b458647e1074150eb8fd245e9940bef68ed662636f63ebac918"
+    },
+    "epaf17": {
+      "duration_s": 7.76,
+      "rms_dbfs": -23.65,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 186671,
+      "sha256": "60df8a53aecee7ad403a258a266f2c6ae93b05453c2d9747fd5f372916129626"
+    },
+    "epaf18": {
+      "duration_s": 1.12,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -6.46,
+      "clipped_samples": 0,
+      "decoded_sample_count": 27119,
+      "sha256": "19ca745e3481a77f871ef5502a94757be70f2aab0dd91092ba73a7c5a3c1c33c"
+    },
+    "epaf19": {
+      "duration_s": 4.96,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.73,
+      "clipped_samples": 0,
+      "decoded_sample_count": 119279,
+      "sha256": "9909201de59693d018f2f5c5f7d07611a399ebab7e87290c8bb7f961acfb9b69"
+    },
+    "epaf20": {
+      "duration_s": 4.64,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.07,
+      "clipped_samples": 0,
+      "decoded_sample_count": 111791,
+      "sha256": "3c1596c9b05da2c4e759dd62476b1314445763b9d71cb98d1349f09a04f50eb5"
+    },
+    "epaf21": {
+      "duration_s": 8.08,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -1.76,
+      "clipped_samples": 0,
+      "decoded_sample_count": 194159,
+      "sha256": "bcbc7e1dfffe8b499f1a52cff566a77b54bea690594d0979a87b152982b9b1d9"
+    },
+    "epaf22": {
+      "duration_s": 4.72,
+      "rms_dbfs": -22.09,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 113519,
+      "sha256": "cdfd0e64298894987b3c3470d7184da5f7b5ea605a832bd3718dfebce50753f6"
+    },
+    "epaf23": {
+      "duration_s": 4.64,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.59,
+      "clipped_samples": 0,
+      "decoded_sample_count": 111791,
+      "sha256": "df87643e6f5e75266f1270917353b6b3734e90fe12c4f2457f1fbb80f0e6dec1"
+    },
+    "epaf24": {
+      "duration_s": 5.28,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.24,
+      "clipped_samples": 0,
+      "decoded_sample_count": 126767,
+      "sha256": "67c89fc24c1fff9d280da0c51f557d0af56f2542dab328ca01b88393d9b5d5f1"
+    },
+    "epaf25": {
+      "duration_s": 4.8,
+      "rms_dbfs": -19.8,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 115247,
+      "sha256": "c5980791194a6e26f8fe71caed94098dc53054baa4df9db754b1fc845e0a9d9e"
+    },
+    "epaf26": {
+      "duration_s": 5.36,
+      "rms_dbfs": -21.88,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 129071,
+      "sha256": "0c534dafb3361e954ade44ab34839f1e3e3d1fcc5409acd5514432c7698d44ac"
+    },
+    "epaf27": {
+      "duration_s": 5.28,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.35,
+      "clipped_samples": 0,
+      "decoded_sample_count": 126767,
+      "sha256": "3947648583415895639ea8f7a30723fe0fb0db798375eda05ea4a7a38d57acaf"
+    },
+    "epaf28": {
+      "duration_s": 6.4,
+      "rms_dbfs": -20.31,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 153839,
+      "sha256": "e9862fbf6f5d047837ec8f7772bac64d3117c8754b344627f99a5946250fbeea"
+    },
+    "epaf29": {
+      "duration_s": 11.44,
+      "rms_dbfs": -21.41,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 274799,
+      "sha256": "6e8764a66675dc50fb2d0e7cc382b36c768972acdba6e8d67aa81579589e3174"
+    },
+    "epaf30": {
+      "duration_s": 0.8,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -7.51,
+      "clipped_samples": 0,
+      "decoded_sample_count": 19631,
+      "sha256": "e559b2a05a63b92ee5ee6696178007c35670305f4ef272352f5809a494e1843b"
+    },
+    "epar01": {
+      "duration_s": 6.88,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.23,
+      "clipped_samples": 0,
+      "decoded_sample_count": 165359,
+      "sha256": "36424bc8dd9c2943ac6f32a23ab7eb15ea08449cafc130bd4819a2fda900752c"
+    },
+    "epar02": {
+      "duration_s": 8.96,
+      "rms_dbfs": -21.82,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 215471,
+      "sha256": "47b6aed09abbacc55858bf7765f96b270c592264305be554f19d76b631ad329c"
+    },
+    "epar03": {
+      "duration_s": 1.76,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.46,
+      "clipped_samples": 0,
+      "decoded_sample_count": 42671,
+      "sha256": "89aafe01008eb6d124c29875203ed411ab560d990268766d5bb81b22db368692"
+    },
+    "epar04": {
+      "duration_s": 10.08,
+      "rms_dbfs": -20.28,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 241967,
+      "sha256": "497958dc313368cba7691afc45d6db4012f8a124db3f4738501e4efd24deb72e"
+    },
+    "epar05": {
+      "duration_s": 8.56,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.21,
+      "clipped_samples": 0,
+      "decoded_sample_count": 205679,
+      "sha256": "68f4f576a4f4d4e12ba86925c7adaea79e9b53c9f924e83cae524e7b9807834e"
+    },
+    "epar06": {
+      "duration_s": 4.64,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -1.8,
+      "clipped_samples": 0,
+      "decoded_sample_count": 111791,
+      "sha256": "8609029875e64e30becd83333ce46f998b15643d598f682fe85493da8e197de7"
+    },
+    "epar07": {
+      "duration_s": 5.52,
+      "rms_dbfs": -20.94,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 132527,
+      "sha256": "2235148e08cf432b51875d27fc505d4eb9122e355b55a22c64676c21cc9e5b92"
+    },
+    "epar08": {
+      "duration_s": 3.04,
+      "rms_dbfs": -20.59,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 73199,
+      "sha256": "74b6f55716850800b77fe67aa83123fa7a3e43db0863d0af66a8a01cf70178f0"
+    },
+    "epar09": {
+      "duration_s": 5.68,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.58,
+      "clipped_samples": 0,
+      "decoded_sample_count": 136559,
+      "sha256": "ef4941f07c2c59ea6fb9f360bb2b297554e046d1c930ead897270091fa0f862a"
+    },
+    "epar10": {
+      "duration_s": 6.0,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.86,
+      "clipped_samples": 0,
+      "decoded_sample_count": 144047,
+      "sha256": "e516c7b8ead2f1d2a6b13a97ec4621417ed828be2d83cb4f931d5158a2dc7349"
+    },
+    "epar11": {
+      "duration_s": 7.28,
+      "rms_dbfs": -21.89,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 175151,
+      "sha256": "9545ac2fcfa382b1979bec4bae4b285559c0da4875bc28097dbc8268a0c72a00"
+    },
+    "epar12": {
+      "duration_s": 3.36,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.35,
+      "clipped_samples": 0,
+      "decoded_sample_count": 80687,
+      "sha256": "47b21fba2bdc4c99676c44cdfdf7e4e50b822e2ad9c9df44b65abc71380ec445"
+    },
+    "epar13": {
+      "duration_s": 6.48,
+      "rms_dbfs": -21.11,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 155567,
+      "sha256": "b4ef1a4d2831bdc0e7b416f4917cd0be1b43e4a64df0c90ad4bb99d3fb88981e"
+    },
+    "epar14": {
+      "duration_s": 6.0,
+      "rms_dbfs": -20.58,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 144047,
+      "sha256": "dea27bbbe91bf2ba7741e9dbe659befd22c386e3805c1696b61a01c541c3dc7d"
+    },
+    "epar15": {
+      "duration_s": 7.76,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.12,
+      "clipped_samples": 0,
+      "decoded_sample_count": 186671,
+      "sha256": "20ce25742b26c674ddc23b05479af54cefdbe459670a25f845bcbe7e3a491a87"
+    },
+    "epar16": {
+      "duration_s": 4.72,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -1.81,
+      "clipped_samples": 0,
+      "decoded_sample_count": 113519,
+      "sha256": "5ceb674a429e1464ecab4929b512c3a2bb202244d46cf4e51d106d48cbd00a50"
+    },
+    "epar17": {
+      "duration_s": 2.72,
+      "rms_dbfs": -20.26,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 65711,
+      "sha256": "cb10f6b55f27053d1281eaac836a2a36da2f660fba589000b872a6685b59a702"
+    },
+    "epar18": {
+      "duration_s": 8.72,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.48,
+      "clipped_samples": 0,
+      "decoded_sample_count": 209711,
+      "sha256": "4775fd2b62c12bbe3ed62fff66f08c94ba2dd5df0a400a9b7de926f83c5b6463"
+    },
+    "epar19": {
+      "duration_s": 6.0,
+      "rms_dbfs": -21.79,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 144047,
+      "sha256": "6d284be1794de94a1a13e2c813c4e6cd1c68a18442f7d338dbfba870293a72dc"
+    },
+    "epar20": {
+      "duration_s": 3.12,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.19,
+      "clipped_samples": 0,
+      "decoded_sample_count": 74927,
+      "sha256": "daa3502f466648cd0cfb16aa1c89cd7030c7bc27184db919810e1ab027439360"
+    },
+    "epar21": {
+      "duration_s": 6.0,
+      "rms_dbfs": -20.92,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 144047,
+      "sha256": "38c8ce78505174e6c8109598e31c734fa124e48c7bd32fa3339068c946ffaf15"
+    },
+    "epar22": {
+      "duration_s": 4.88,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.8,
+      "clipped_samples": 0,
+      "decoded_sample_count": 117551,
+      "sha256": "34bfaecc9103a1a3a2bc12351a75f79a36684cc84bec52d13b68a36288a4a945"
+    },
+    "epar23": {
+      "duration_s": 4.48,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -6.71,
+      "clipped_samples": 0,
+      "decoded_sample_count": 107759,
+      "sha256": "8076c15e8d4124ef4df4fd2cdfe2c4196d0065abdcb5780bbddc0bdfcadf6b76"
+    },
+    "epar24": {
+      "duration_s": 6.48,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.48,
+      "clipped_samples": 0,
+      "decoded_sample_count": 155567,
+      "sha256": "b3e88f3810555c92c5d5384d84f442de71af656653e89dd6a27e16c79d366e98"
+    },
+    "epar25": {
+      "duration_s": 5.44,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.64,
+      "clipped_samples": 0,
+      "decoded_sample_count": 130799,
+      "sha256": "6fca2114de58ee4427052d732afadaf3b2fbd98d381edc06d0a61235aab915bb"
+    },
+    "epar26": {
+      "duration_s": 2.4,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.74,
+      "clipped_samples": 0,
+      "decoded_sample_count": 57647,
+      "sha256": "d29ce650d8f838f1886d523da4eb2917061322317e60cf7756a4ab6a1f29bd2e"
+    },
+    "epar27": {
+      "duration_s": 7.04,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.43,
+      "clipped_samples": 0,
+      "decoded_sample_count": 169391,
+      "sha256": "b20e71033ccd7f1aaa46cf5d890e2152d8ab8deff67aa1add4534422f6e4127b"
+    },
+    "epar28": {
+      "duration_s": 5.92,
+      "rms_dbfs": -19.85,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 142319,
+      "sha256": "699303adfb2cc2ba0e8627309cd9c9b68408c07da4f40ea64dc1611a85a44994"
+    },
+    "epar29": {
+      "duration_s": 1.92,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.41,
+      "clipped_samples": 0,
+      "decoded_sample_count": 46127,
+      "sha256": "0524284725521f1709d751e7bdc8f0cdb4ae6f3eeebe531e7a281bb187a739fe"
+    },
+    "epar30": {
+      "duration_s": 3.6,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.71,
+      "clipped_samples": 0,
+      "decoded_sample_count": 86447,
+      "sha256": "e8aee7f82adf81fa519ed917923929d3aef3ce48751f75c238e498a5bb1cddcd"
+    },
+    "epal01": {
+      "duration_s": 9.92,
+      "rms_dbfs": -20.62,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 238511,
+      "sha256": "d99fe63a17bd6095cdda9af78260faf1f6c7d69e066a515a175dfcf51cf60fac"
+    },
+    "epal02": {
+      "duration_s": 3.6,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.33,
+      "clipped_samples": 0,
+      "decoded_sample_count": 86447,
+      "sha256": "3066d277d6bf80f092752cb0c100ed77727d35caec6a1e54ae2341342ed73897"
+    },
+    "epal03": {
+      "duration_s": 7.2,
+      "rms_dbfs": -21.14,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 172847,
+      "sha256": "bf424da5029c5a0420f72a3abec0e3e5cbb9c0c38d4fdb23ac67a48777deafca"
+    },
+    "epal04": {
+      "duration_s": 8.64,
+      "rms_dbfs": -21.21,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 207407,
+      "sha256": "791b8e0e37ef14f38770113ab6e36b54780271894a5a8209e272474d05f3c18d"
+    },
+    "epal05": {
+      "duration_s": 4.16,
+      "rms_dbfs": -20.77,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 100271,
+      "sha256": "f58e4d4da62792eca8e82eeab4e4b9711c813b7610b1d9974ec6a8b0107f4eb7"
+    },
+    "epal06": {
+      "duration_s": 11.36,
+      "rms_dbfs": -20.16,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 273071,
+      "sha256": "165c9aad36d9e08ff8224a6e43857f6e4cca76a907ac7eda4b72f7cd012612e5"
+    },
+    "epal07": {
+      "duration_s": 8.88,
+      "rms_dbfs": -19.76,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 213167,
+      "sha256": "e86419832644b7dc9c96824a00be06281b1773592735400caf6156db74d207a6"
+    },
+    "epal08": {
+      "duration_s": 6.8,
+      "rms_dbfs": -19.83,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 163631,
+      "sha256": "2c69cc85762964be927fbbaa70e8df4d094b8f07f2f5411ff264bf5aab94433c"
+    },
+    "epal09": {
+      "duration_s": 6.64,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.32,
+      "clipped_samples": 0,
+      "decoded_sample_count": 159599,
+      "sha256": "0ef06f2044e84cdc00ab609563eeadcb17ea7298909ab05c85fb07474a6fe983"
+    },
+    "epal10": {
+      "duration_s": 4.4,
+      "rms_dbfs": -21.04,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 106031,
+      "sha256": "60e79c56d6c640687b820c4ae908c142ce0b474f4481f74095662dc51a491eb4"
+    },
+    "epal11": {
+      "duration_s": 9.04,
+      "rms_dbfs": -21.19,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 217199,
+      "sha256": "5e258a54a8b0621eed824ff938aa72bff9ceefb51390cc802a788d21ede0a19e"
+    },
+    "epal12": {
+      "duration_s": 7.76,
+      "rms_dbfs": -21.22,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 186671,
+      "sha256": "cfb0665261b04903a428e450bb4c3df96102d7957bae7401701fce4e71bf51bb"
+    },
+    "epal13": {
+      "duration_s": 8.88,
+      "rms_dbfs": -21.38,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 213167,
+      "sha256": "62f66e67f582b96f54ada2cc1f97805322bd0709498b43a5e5ee777c73715296"
+    },
+    "epal14": {
+      "duration_s": 6.0,
+      "rms_dbfs": -21.0,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 144047,
+      "sha256": "1c83b2ab77a70ac305f0f7e88f82ea8819b86e794836bd8519dd5eab6a3f0d11"
+    },
+    "epal15": {
+      "duration_s": 2.64,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.82,
+      "clipped_samples": 0,
+      "decoded_sample_count": 63407,
+      "sha256": "517aebfb0652bc7a1fc4f41bf5a8914baa9620ec9065f32e105403980316eea8"
+    },
+    "epal16": {
+      "duration_s": 6.32,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.79,
+      "clipped_samples": 0,
+      "decoded_sample_count": 152111,
+      "sha256": "999f0a17236250dcd6610b1ae770b7fdfee2fc6e41234af75eec91381b3af7f0"
+    },
+    "epal17": {
+      "duration_s": 4.72,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.37,
+      "clipped_samples": 0,
+      "decoded_sample_count": 113519,
+      "sha256": "a937099a2a193efe2b41950aee32086a7148b269ec6f23fc55d383d8347e4706"
+    },
+    "epal18": {
+      "duration_s": 4.72,
+      "rms_dbfs": -21.34,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 113519,
+      "sha256": "14b15088cfadb2b1962c58d21df289e0cd28a73d8251fc76eaf3dd664cbad4c0"
+    },
+    "epal19": {
+      "duration_s": 5.84,
+      "rms_dbfs": -20.27,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 140591,
+      "sha256": "8e483d08d6912f3b5ecc5e4d0868192c848b0574de4d418cd2ef98805eeb2d77"
+    },
+    "epal20": {
+      "duration_s": 6.8,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.01,
+      "clipped_samples": 0,
+      "decoded_sample_count": 163631,
+      "sha256": "8de091be7d17022111af9c63e2282b7863a2f9fbca22ea78351594018c8564af"
+    },
+    "epal21": {
+      "duration_s": 1.36,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.29,
+      "clipped_samples": 0,
+      "decoded_sample_count": 32879,
+      "sha256": "fe4fc5d778d19b7abfaa60f6c032aab1baeb196bb6b88d2e54da8cde22e9fb4e"
+    },
+    "epal22": {
+      "duration_s": 3.12,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -9.23,
+      "clipped_samples": 0,
+      "decoded_sample_count": 74927,
+      "sha256": "5ffff02963d06d101f2593b3da3dacf1fa59bd8ffeee241037990d5a235a5009"
+    },
+    "epal23": {
+      "duration_s": 9.2,
+      "rms_dbfs": -20.32,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 221231,
+      "sha256": "4b79ed7e9305a6e6548cb924db02c72e5f9824c4553f654add276fef0fc88851"
+    },
+    "epal24": {
+      "duration_s": 7.12,
+      "rms_dbfs": -21.21,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 171119,
+      "sha256": "3b34f5a16bf64aaafbe0b192fd9c3bb1b557d623d8caa7609d1fc88feca809e8"
+    },
+    "epal25": {
+      "duration_s": 7.12,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.99,
+      "clipped_samples": 0,
+      "decoded_sample_count": 171119,
+      "sha256": "3656d64d291c3c856f0c765d08e11f4061cd9e7c9e744ca7544ac5e32268e127"
+    },
+    "epal26": {
+      "duration_s": 4.4,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -8.42,
+      "clipped_samples": 0,
+      "decoded_sample_count": 106031,
+      "sha256": "25dc3b836ece8a3810e5699f7b306977cb20953c997064843345edb8ddc71931"
+    },
+    "epal27": {
+      "duration_s": 7.36,
+      "rms_dbfs": -21.88,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 176879,
+      "sha256": "bc3a5f75add9fd95076a9e05958f231869d29664f859a2d2be45ed6a329c57b7"
+    },
+    "epal28": {
+      "duration_s": 6.32,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.63,
+      "clipped_samples": 0,
+      "decoded_sample_count": 152111,
+      "sha256": "c40dc5328c13a7edec64bf8787878ed2cb32c11c066bf37f2a39630b3e289922"
+    },
+    "epal29": {
+      "duration_s": 7.44,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.27,
+      "clipped_samples": 0,
+      "decoded_sample_count": 178607,
+      "sha256": "c60a6695ff7e33ab868ddb2d8060eaa69b6dcf5b0cea8ed25cb4ca575f825556"
+    },
+    "epal30": {
+      "duration_s": 5.84,
+      "rms_dbfs": -20.84,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 140591,
+      "sha256": "3872bcea59723cf497426700581cdfe06f6751561acfb664653b1b4b062919fc"
+    },
+    "epal31": {
+      "duration_s": 4.4,
+      "rms_dbfs": -20.0,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 106031,
+      "sha256": "b773851ffc8f79dd8c8e7de4845a6789d0e2dfae9f36156dd502aea26a1f3773"
+    },
+    "epbr01": {
+      "duration_s": 8.56,
+      "rms_dbfs": -20.51,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 205679,
+      "sha256": "f6935f588411e838bed4e8a0fc5d849bd42ad82ca444c8b2f49477dfb6178a4c"
+    },
+    "epbr02": {
+      "duration_s": 8.56,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.66,
+      "clipped_samples": 0,
+      "decoded_sample_count": 205679,
+      "sha256": "c29d36f41ecad92196ac8bdbe30c1ca13c3c067c9623265013603adf0da745b3"
+    },
+    "epbr03": {
+      "duration_s": 8.96,
+      "rms_dbfs": -20.78,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 215471,
+      "sha256": "20d7e11aeb6a3d3c60d4516e9a6a423db9308785e8cd59403f2d1e6c9ad6b2c2"
+    },
+    "epbr04": {
+      "duration_s": 6.4,
+      "rms_dbfs": -20.35,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 153839,
+      "sha256": "6d61427c5f3217382a43cf5f40f3f1bfdb40abc1bc23e07e37d26395fea6f711"
+    },
+    "epbr05": {
+      "duration_s": 3.44,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 82991,
+      "sha256": "854ec7fefe35c281f7527056a84a4d9aa4e654a2ebcd080b71ad1f50e8ee9980"
+    },
+    "epbr06": {
+      "duration_s": 8.96,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.18,
+      "clipped_samples": 0,
+      "decoded_sample_count": 215471,
+      "sha256": "49590a056180be49d35700f9d852a20936153b953e64d0a9ecd79095fd6c44c5"
+    },
+    "epbr07": {
+      "duration_s": 8.88,
+      "rms_dbfs": -19.9,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 213167,
+      "sha256": "3b827c9f61f647f42db3797e1ae40076c3ac52e43e72d296c6a4576a2be98bf2"
+    },
+    "epbr08": {
+      "duration_s": 4.08,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.74,
+      "clipped_samples": 0,
+      "decoded_sample_count": 97967,
+      "sha256": "700a269f15c7bb5ac8e10512bc9b820c371e2faf0e11a65dd5a22f4a1ebc3008"
+    },
+    "epbr09": {
+      "duration_s": 10.4,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.68,
+      "clipped_samples": 0,
+      "decoded_sample_count": 250031,
+      "sha256": "977a861675ed78a2222b1283d757d76d0d87c3116fbeea05db338fe7ba8ccbea"
+    },
+    "epbr10": {
+      "duration_s": 12.08,
+      "rms_dbfs": -20.31,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 290351,
+      "sha256": "1719caf725cfbde184f034dce7c42d0af3ce529334fc0e33db5e62d1d9c524b6"
+    },
+    "epbr11": {
+      "duration_s": 4.56,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -1.75,
+      "clipped_samples": 0,
+      "decoded_sample_count": 109487,
+      "sha256": "08c2c56b5d926080f40369d63084ed39a6a76d768618892fbd43ae08e0cddf69"
+    },
+    "epbr12": {
+      "duration_s": 6.4,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.94,
+      "clipped_samples": 0,
+      "decoded_sample_count": 153839,
+      "sha256": "219198c819c031dd89c9f9a7345c4adff6cabfad1367918bd77fcdc78e4b0181"
+    },
+    "epbr13": {
+      "duration_s": 14.0,
+      "rms_dbfs": -20.36,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 336431,
+      "sha256": "9d1824c5d279ef5c6489f35b435b90ab280225fd9ba3e51cba3b36d9e215e269"
+    },
+    "epbr14": {
+      "duration_s": 10.64,
+      "rms_dbfs": -20.67,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 255791,
+      "sha256": "48146bfe09a201012dc7a4ff013d2d45cd0f5904c5e65f3a2f97823c1c07b1e7"
+    },
+    "epbr15": {
+      "duration_s": 7.12,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -1.74,
+      "clipped_samples": 0,
+      "decoded_sample_count": 171119,
+      "sha256": "bd1745de4cb1b3553a8f24fee3b2b17f25f814338ecdeee769147d08ef2d2f90"
+    },
+    "epbr16": {
+      "duration_s": 6.08,
+      "rms_dbfs": -20.18,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 146351,
+      "sha256": "aac76e896627b91e63404b36ba89a8f3e2b4a5b9144fb500904e88893e807b27"
+    },
+    "epbr17": {
+      "duration_s": 6.48,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.84,
+      "clipped_samples": 0,
+      "decoded_sample_count": 155567,
+      "sha256": "cfe072c78c7ad29b95a7377b5dd619e3037109b506270abab663839af788ca7e"
+    },
+    "epbr18": {
+      "duration_s": 8.0,
+      "rms_dbfs": -22.08,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 192431,
+      "sha256": "7651ea877da9985553473fc1d92e377200bb23628bc85df46702e37e2e4bb82a"
+    },
+    "epbr19": {
+      "duration_s": 12.88,
+      "rms_dbfs": -22.42,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 309359,
+      "sha256": "f78b37000bba1d0207827b75f1183ad011ea766b092323a1dd98e7016bd294ac"
+    },
+    "epbr20": {
+      "duration_s": 3.44,
+      "rms_dbfs": -20.68,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 82991,
+      "sha256": "0f6ad2ba25a12d183a83c18f07bd3dc39687a7a57b1e0bc91dc148498b64048a"
+    },
+    "epbr21": {
+      "duration_s": 3.84,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.24,
+      "clipped_samples": 0,
+      "decoded_sample_count": 92207,
+      "sha256": "e5df5c33f6aab503aa406cf93b40f708cac1d7d613fe5e202666f80a540cc8a2"
+    },
+    "epbr22": {
+      "duration_s": 11.04,
+      "rms_dbfs": -22.13,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 265007,
+      "sha256": "2d2db100f6c8fef58bb6c5c6306699adbbdd8a13006af92835df750357b5a1ee"
+    },
+    "epbr23": {
+      "duration_s": 6.96,
+      "rms_dbfs": -19.96,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 167087,
+      "sha256": "62fa214058ac677fb0ac73a375bb9ce399a8b1c080bfe8da2e75f3e054e1f873"
+    },
+    "epbr24": {
+      "duration_s": 3.92,
+      "rms_dbfs": -20.09,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 94511,
+      "sha256": "65e51e2543c71801b0614805066c963921d2bee47ab7435af48305a91a8d2891"
+    },
+    "epbr25": {
+      "duration_s": 5.2,
+      "rms_dbfs": -20.46,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 125039,
+      "sha256": "9371e0d17f2da0b9b6995bc87891616542ff52bc20aebddd123fd78e5df7fa1a"
+    },
+    "epbr26": {
+      "duration_s": 3.2,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.04,
+      "clipped_samples": 0,
+      "decoded_sample_count": 77231,
+      "sha256": "00d125b1479a9c98a24e459e837269c6852c85fa4596a1236edc16e6143ac0e9"
+    },
+    "epbw01": {
+      "duration_s": 6.88,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.12,
+      "clipped_samples": 0,
+      "decoded_sample_count": 165359,
+      "sha256": "69b24b66fc2030e7f8a8dd188d0aa0498ba1706e2947e049841030c4c173f7e9"
+    },
+    "epbw02": {
+      "duration_s": 1.92,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.43,
+      "clipped_samples": 0,
+      "decoded_sample_count": 46127,
+      "sha256": "aa01b89e2fd3e2f0118fb99ecd6f217d2c8809e3f763424c3bc6cd28d8ce9dd6"
+    },
+    "epbw03": {
+      "duration_s": 6.0,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.57,
+      "clipped_samples": 0,
+      "decoded_sample_count": 144047,
+      "sha256": "55afc83e6dc179b4b84475cc9d7119e1b7ae58bbf9df9c00a47317233e1452cc"
+    },
+    "epbw04": {
+      "duration_s": 7.68,
+      "rms_dbfs": -20.23,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 184367,
+      "sha256": "6a3856883208ad2411b2ce2a724080fb082e277b5d29eeccd837607d9869c7f6"
+    },
+    "epbw05": {
+      "duration_s": 5.84,
+      "rms_dbfs": -22.47,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 140591,
+      "sha256": "df8c86334ca9573b1439ed3bc30ac56b594f1b55f868c822119e9f098603ecf0"
+    },
+    "epbw06": {
+      "duration_s": 14.0,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.8,
+      "clipped_samples": 0,
+      "decoded_sample_count": 336431,
+      "sha256": "95d99e8cdc8b9057d66a6906e57adc60b56cd0d9de13b538b9e60fbc1955fc6e"
+    },
+    "epbw07": {
+      "duration_s": 3.12,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.77,
+      "clipped_samples": 0,
+      "decoded_sample_count": 74927,
+      "sha256": "8514397bf54699b8b156ed390f78005a952ce415c897048a26f0405e2b6083ba"
+    },
+    "epbw08": {
+      "duration_s": 2.8,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.44,
+      "clipped_samples": 0,
+      "decoded_sample_count": 67439,
+      "sha256": "d065413d082b632d8fcd99fa8388410cd279ffa215bd737006e725e17a0e3ba4"
+    },
+    "epbw09": {
+      "duration_s": 4.16,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.66,
+      "clipped_samples": 0,
+      "decoded_sample_count": 100271,
+      "sha256": "fa46ebd9447787e60d19847a9f8bfaf6576a63864dbad4655d3b8a11ff65dda2"
+    },
+    "epbw10": {
+      "duration_s": 3.76,
+      "rms_dbfs": -22.43,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 90479,
+      "sha256": "43ec2be6862b1536df03d89b40501e6ea5febdbcff4168f9e13b450cb3d71b35"
+    },
+    "epbw11": {
+      "duration_s": 5.6,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.0,
+      "clipped_samples": 0,
+      "decoded_sample_count": 134831,
+      "sha256": "8982b20d8727ae781f1482e7c02d084d54af2226796df2b335355644f30c8020"
+    },
+    "epbw12": {
+      "duration_s": 5.44,
+      "rms_dbfs": -20.68,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 130799,
+      "sha256": "16f152884bead055d494d4e60757e183fdc01ca64d8b6b7473f558090b46ec5d"
+    },
+    "epbw13": {
+      "duration_s": 12.96,
+      "rms_dbfs": -21.25,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 311087,
+      "sha256": "fc8a2f8a45d014887671bb16100d9631ad2319ee7610d6111f07de6f29076740"
+    },
+    "epbw14": {
+      "duration_s": 5.12,
+      "rms_dbfs": -21.31,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 123311,
+      "sha256": "ad0c4bebdbb718d29a953177e1d7de70bd2b77d6c14d52ba224c5dd0697abeb0"
+    },
+    "epbw15": {
+      "duration_s": 3.52,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.13,
+      "clipped_samples": 0,
+      "decoded_sample_count": 84719,
+      "sha256": "1e3417a9cc53a0cef393cb55b5c63a49dbd5a20e7bf02adc3ad30f4355d3a1a6"
+    },
+    "epbw16": {
+      "duration_s": 7.6,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -1.82,
+      "clipped_samples": 0,
+      "decoded_sample_count": 182639,
+      "sha256": "77124dcb27d7fde3c7c5ddfe6c7ceb423b62e7c501127721c0494c43243437fb"
+    },
+    "epbw17": {
+      "duration_s": 3.76,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.15,
+      "clipped_samples": 0,
+      "decoded_sample_count": 90479,
+      "sha256": "666e6149bc0057b45b210e638daa704b9584c6f8ea9af530e9164f4a6223581d"
+    },
+    "epbw18": {
+      "duration_s": 5.28,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.23,
+      "clipped_samples": 0,
+      "decoded_sample_count": 126767,
+      "sha256": "e6b2228e904f78837d7ddde7d09925a1e0ca02a2108c713f1ab59ee7ab5c230d"
+    },
+    "epbw19": {
+      "duration_s": 5.52,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.41,
+      "clipped_samples": 0,
+      "decoded_sample_count": 132527,
+      "sha256": "42a11abba6593e56ae99f621e6b0c2664fb78a67535f4af3ef6e8d9c2497d1b7"
+    },
+    "epbw20": {
+      "duration_s": 4.56,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.28,
+      "clipped_samples": 0,
+      "decoded_sample_count": 109487,
+      "sha256": "b7c0697236a6fa419966d7f088da260e96d7f5878aef0b8fd6c9af406a7d7560"
+    },
+    "epbw21": {
+      "duration_s": 7.44,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.26,
+      "clipped_samples": 0,
+      "decoded_sample_count": 178607,
+      "sha256": "7764c88e1a304d58be4d4b86000642af736b9b8a91a073eac18574ab811c18af"
+    },
+    "epbw22": {
+      "duration_s": 4.32,
+      "rms_dbfs": -22.76,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 103727,
+      "sha256": "b43116495f130fa233949b6f8815e8f197f7b2784a2e517f9d96ef30f051c8aa"
+    },
+    "epbw23": {
+      "duration_s": 10.16,
+      "rms_dbfs": -21.62,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 244271,
+      "sha256": "df613e1fd66ea45e46c8e4bde7771e4b0f14012ee362e8bc061ffbd095b9fba4"
+    },
+    "epbw24": {
+      "duration_s": 5.68,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.48,
+      "clipped_samples": 0,
+      "decoded_sample_count": 136559,
+      "sha256": "d3f0adb5b50f0d9d1a19df8b78e4a873b6e2f1b1c0e5168d22f9ad83e3f85faa"
+    },
+    "epbw25": {
+      "duration_s": 2.0,
+      "rms_dbfs": -20.55,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 48431,
+      "sha256": "bcae93595e1c5ca3b85e0f926eba2a7a8b0188b409e4ba87f7e9b9ca8a9da7ed"
+    },
+    "epbw26": {
+      "duration_s": 6.96,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.9,
+      "clipped_samples": 0,
+      "decoded_sample_count": 167087,
+      "sha256": "2b240b57707033079c34e64120f00f377ebf5471324c5242229d3089af5d431b"
+    },
+    "epbw27": {
+      "duration_s": 4.72,
+      "rms_dbfs": -19.97,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 113519,
+      "sha256": "55726271484cd663230177d4dcb8cdbde14c2d652d8218ad69763fe8c1c4c123"
+    },
+    "epbw28": {
+      "duration_s": 2.4,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.23,
+      "clipped_samples": 0,
+      "decoded_sample_count": 57647,
+      "sha256": "f5779a8aa75b6a695819250fdeae72c43ff6651f93786ebd1c2fa1f3174cf36c"
+    },
+    "epbc01": {
+      "duration_s": 6.56,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.11,
+      "clipped_samples": 0,
+      "decoded_sample_count": 157871,
+      "sha256": "a084ff22f9b125b31d34dfea6cbfbf1c1069d0e66eaf0f3aa5e067b735412e85"
+    },
+    "epbc02": {
+      "duration_s": 5.36,
+      "rms_dbfs": -20.68,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 129071,
+      "sha256": "efc96e2eca075bd8662077168147334b5af7bee1cef5fc2f80476493416c1499"
+    },
+    "epbc03": {
+      "duration_s": 10.56,
+      "rms_dbfs": -20.64,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 253487,
+      "sha256": "bddd303834da8faa5ad112aad55f42cb81f80e46a43e1fd1054fd4e49c044d32"
+    },
+    "epbc04": {
+      "duration_s": 7.04,
+      "rms_dbfs": -19.66,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 169391,
+      "sha256": "558c1a8ed53a9988641f71adcf6992cb3142699d0a88a641ee199b07aefe9a07"
+    },
+    "epbc05": {
+      "duration_s": 10.32,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.16,
+      "clipped_samples": 0,
+      "decoded_sample_count": 247727,
+      "sha256": "0bb06258e31db0857b396640291e6d179262f167b6ee329ca3e183255cca4d44"
+    },
+    "epbc06": {
+      "duration_s": 1.36,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 32879,
+      "sha256": "12f6739df68a16f5ba51a3d8d127dbcb04a7f19134d3cc5a1694472c93c1c6d9"
+    },
+    "epbc07": {
+      "duration_s": 10.56,
+      "rms_dbfs": -19.89,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 253487,
+      "sha256": "dd82f3b7965743d2d8ae5ef4f37d0ba59c7ac430aafb4f828f56e122beced89f"
+    },
+    "epbc08": {
+      "duration_s": 7.6,
+      "rms_dbfs": -20.19,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 182639,
+      "sha256": "0fd294988188011022734352a556cdd6dbdfa01e033f07bb80b3e2961b34e5f5"
+    },
+    "epbc09": {
+      "duration_s": 5.04,
+      "rms_dbfs": -20.95,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 121007,
+      "sha256": "250a604263c7ebce5cb9a33ee1269051f619d0b2e53d1035649fe5a098d567ec"
+    },
+    "epbc10": {
+      "duration_s": 4.32,
+      "rms_dbfs": -22.08,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 103727,
+      "sha256": "ce11d21c08f4c5bbe859962dfc34307e21ca3302687d0560d308053d1a9b732f"
+    },
+    "epbc11": {
+      "duration_s": 5.44,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -1.96,
+      "clipped_samples": 0,
+      "decoded_sample_count": 130799,
+      "sha256": "f8d2433e9e68deb88e337c8e4244651e3d636ff18cf32cdef4a79af2063380b3"
+    },
+    "epbc12": {
+      "duration_s": 3.76,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.07,
+      "clipped_samples": 0,
+      "decoded_sample_count": 90479,
+      "sha256": "f1b26d2cbdc371910f317db0d67b79b251799f8dc0a4e52dec9c7f8f4e0e2d77"
+    },
+    "epbc13": {
+      "duration_s": 13.28,
+      "rms_dbfs": -22.4,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 319151,
+      "sha256": "01c89453f7c3ddcb66fd21208c2f13c052e4cf1877f8a80db32cb79a2c2e6812"
+    },
+    "epbc14": {
+      "duration_s": 3.92,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.9,
+      "clipped_samples": 0,
+      "decoded_sample_count": 94511,
+      "sha256": "93b7f95aae21975b62a6fa58c9325fb692c2d5c1916cfb982fd71b9e3cd01b26"
+    },
+    "epbc15": {
+      "duration_s": 1.04,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.13,
+      "clipped_samples": 0,
+      "decoded_sample_count": 25391,
+      "sha256": "7f6810e24e64d4ebf21750d2116a7fd620f89b0315593015db2d2a46494cd97b"
+    },
+    "epbc16": {
+      "duration_s": 10.0,
+      "rms_dbfs": -20.96,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 240239,
+      "sha256": "3edcb89a7e42232b2d0aa720ce111d805c88028e68f3b0e1d678572b7aa2df39"
+    },
+    "epbc17": {
+      "duration_s": 10.8,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.86,
+      "clipped_samples": 0,
+      "decoded_sample_count": 259247,
+      "sha256": "6df440ea0d3cab4415d9db66753d7a429581c8b87b8dbb47c973a166af6067b7"
+    },
+    "epbc18": {
+      "duration_s": 7.12,
+      "rms_dbfs": -21.63,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 171119,
+      "sha256": "c2ef9ec9238547b9f9b244ad29c0f9365a52eecc5908b13e82516d387acb8daf"
+    },
+    "epbc19": {
+      "duration_s": 10.0,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -1.86,
+      "clipped_samples": 0,
+      "decoded_sample_count": 240239,
+      "sha256": "ccd590995dbf6062f74f86c95c1cc0555c4046e1c43f2cbf3ca838e55bad3e5e"
+    },
+    "epbc20": {
+      "duration_s": 1.2,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -6.48,
+      "clipped_samples": 0,
+      "decoded_sample_count": 28847,
+      "sha256": "9a4e507688cda9d057b448662b835b27deb998ff1ea9c2128f0348d5b738f05c"
+    },
+    "epbc21": {
+      "duration_s": 3.68,
+      "rms_dbfs": -21.0,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 88751,
+      "sha256": "a32deb0899915f81bbf5de4575c585310b11f0bb8b6054a196d96b52be8598fb"
+    },
+    "epbc22": {
+      "duration_s": 17.2,
+      "rms_dbfs": -20.92,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 413039,
+      "sha256": "d98942aabe7eb5995ca4cfcc0c340beffcef790da5b4f31da5dce3572d0718a3"
+    },
+    "epbc23": {
+      "duration_s": 4.8,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.73,
+      "clipped_samples": 0,
+      "decoded_sample_count": 115247,
+      "sha256": "1d2b1f870ac8e644e3d8f2d45b5beddb095dbeccaccc13b19764e847e70936d6"
+    },
+    "epbc24": {
+      "duration_s": 3.6,
+      "rms_dbfs": -21.69,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 86447,
+      "sha256": "e8012f9a18fce72802526640ae5c0d117dcc8278d0881fbd46ebc8ba257e1c1c"
+    },
+    "epbc25": {
+      "duration_s": 7.12,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.8,
+      "clipped_samples": 0,
+      "decoded_sample_count": 171119,
+      "sha256": "bd1e343d85b8218e1167e437d771a82a2669b4cad098333d40c51be0322c12a0"
+    },
+    "epbc26": {
+      "duration_s": 3.44,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.71,
+      "clipped_samples": 0,
+      "decoded_sample_count": 82991,
+      "sha256": "a3ab9f65ab01a74363223e7bd5e9e1b0d68ca1c5ac0e2dbe22b8378ffcb266b5"
+    },
+    "epbc27": {
+      "duration_s": 1.28,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.52,
+      "clipped_samples": 0,
+      "decoded_sample_count": 31151,
+      "sha256": "8e202f64045b2608af4f72893476640a93f91b5c668929d4d406a0795dfc2059"
+    },
+    "epbc28": {
+      "duration_s": 1.2,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -6.61,
+      "clipped_samples": 0,
+      "decoded_sample_count": 28847,
+      "sha256": "4b6f76f2450297c54ccccfe2bd6fb3732bb9474b8f7444f4e46935168522e0bb"
+    },
+    "epc_t1": {
+      "duration_s": 8.08,
+      "rms_dbfs": -23.56,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 194159,
+      "sha256": "13cccc7de910109bbec0b66a15c5f38a8353cb07286f650742b7d4e99fbe70b2"
+    },
+    "epc_t2": {
+      "duration_s": 7.92,
+      "rms_dbfs": -20.96,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 190127,
+      "sha256": "29ef7860aefc4561db0c7af3c64351110aa4810451d2b7bd4c5be359f14d97ba"
+    },
+    "epc_t3": {
+      "duration_s": 6.4,
+      "rms_dbfs": -23.02,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 153839,
+      "sha256": "d65766eeec7c6dfe67b6397e7fe0cc5632aaca72c113fc1a2e1451c69672d34e"
+    },
+    "epc_t4": {
+      "duration_s": 9.12,
+      "rms_dbfs": -22.18,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 218927,
+      "sha256": "2189124bc8a42e1d119019a5a74908e7bd29fcb06f257030bab2fb33cae40265"
+    },
+    "epc_t5": {
+      "duration_s": 8.4,
+      "rms_dbfs": -20.72,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 201647,
+      "sha256": "04db2c18143cac0a599ca3d32beb69828be91904f145f2d442d07c7e8c0eccd8"
+    },
+    "epc_t6": {
+      "duration_s": 7.44,
+      "rms_dbfs": -21.01,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 178607,
+      "sha256": "393eb0f70afd77ce81434ab24aa14f832d4153806112c65c5f66697ea8d93b07"
+    },
+    "epc_t7": {
+      "duration_s": 10.64,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.61,
+      "clipped_samples": 0,
+      "decoded_sample_count": 255791,
+      "sha256": "0a0a0a4d888fb82329940b9de7f2d00a8eb17b9f8cddea5f6f5e15faeab10e3f"
+    },
+    "epc_t8": {
+      "duration_s": 11.12,
+      "rms_dbfs": -21.72,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 267311,
+      "sha256": "010e69750b27e0dea1b5a1a981a48b1c2f25ad6f8871924c572bd5883d14302a"
+    },
+    "epc_t9": {
+      "duration_s": 9.92,
+      "rms_dbfs": -20.09,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 238511,
+      "sha256": "ec51664fcfbdc0205bf2b5d8094f606ea6e26eada4f9d49267b416420ceb6a2a"
+    },
+    "epc_t10": {
+      "duration_s": 4.0,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.34,
+      "clipped_samples": 0,
+      "decoded_sample_count": 96239,
+      "sha256": "6288cafec404c5a1b27a28cb99e1ebde7dedbe8e2e7d99a083698319c82caa41"
+    },
+    "epc_t11": {
+      "duration_s": 0.88,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.41,
+      "clipped_samples": 0,
+      "decoded_sample_count": 21359,
+      "sha256": "59452c0fbf446f7658002f918531a35a907084e12d34f541b591f7eb42a0cd91"
+    },
+    "epc_t12": {
+      "duration_s": 2.16,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.7,
+      "clipped_samples": 0,
+      "decoded_sample_count": 51887,
+      "sha256": "5a19ef6066c8dabdb4a05654211ad3e3b5ffd934ab061a866b386d36260e2791"
+    },
+    "epc_t13": {
+      "duration_s": 5.36,
+      "rms_dbfs": -20.97,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 129071,
+      "sha256": "2d7ca40b905da804db5f4e63ebb7431c6bd6a8b78c9be70e1700216590b90649"
+    },
+    "epc_t14": {
+      "duration_s": 6.4,
+      "rms_dbfs": -20.21,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 153839,
+      "sha256": "d760f14f25ccd3b8e35f5f2d04afa41e3e23631961fc1e9c1cfb343aba8c3d18"
+    },
+    "epc_t15": {
+      "duration_s": 2.16,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -1.98,
+      "clipped_samples": 0,
+      "decoded_sample_count": 51887,
+      "sha256": "32a2e74cea607e1b8bd80f1e49ff64f461ff8b08689e4a62a217c38f59d86d6d"
+    },
+    "epc_t16": {
+      "duration_s": 10.0,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -1.98,
+      "clipped_samples": 0,
+      "decoded_sample_count": 240239,
+      "sha256": "77899ee47fb718edf202b6834e10d5fad886aa9bf8de3ec3f29fa61b36643a83"
+    },
+    "epc_t17": {
+      "duration_s": 3.52,
+      "rms_dbfs": -20.2,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 84719,
+      "sha256": "74477116c79a0ddd835e38398c440500e91c2ab482d6c20a8ba69c7b0b08dd4b"
+    },
+    "epc_t18": {
+      "duration_s": 7.44,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.19,
+      "clipped_samples": 0,
+      "decoded_sample_count": 178607,
+      "sha256": "36e3a1461fbd5ebd23211447ea48216e870d017e2103ed8ebd376d95584eb6a0"
+    },
+    "epc_t19": {
+      "duration_s": 3.28,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.38,
+      "clipped_samples": 0,
+      "decoded_sample_count": 78959,
+      "sha256": "793650138126dba1a832e372a90580dbd0689712aef202add03cdc6c7f003b7a"
+    },
+    "epc_t20": {
+      "duration_s": 11.36,
+      "rms_dbfs": -21.21,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 273071,
+      "sha256": "b2e28a6084bb7b040b66ffcdc2996b5db756522746e975e912d3fb7001c99353"
+    },
+    "epc_t21": {
+      "duration_s": 5.52,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.81,
+      "clipped_samples": 0,
+      "decoded_sample_count": 132527,
+      "sha256": "9dcac28f44ec998e8361ff08d95f1b42b83524557917feaad381f08bcb9f49cf"
+    },
+    "epc_t22": {
+      "duration_s": 5.52,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.98,
+      "clipped_samples": 0,
+      "decoded_sample_count": 132527,
+      "sha256": "73250a861e8295a11e0a88dedb8fc76ceed0aec7ddde8d9aea5cce99e7eb7bb2"
+    },
+    "epc_t23": {
+      "duration_s": 6.96,
+      "rms_dbfs": -21.29,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 167087,
+      "sha256": "94dd792a4b57281f6d919e47b8de096378d1742bfb2335d2bf945dbdc7b80858"
+    },
+    "epc_t24": {
+      "duration_s": 6.16,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.98,
+      "clipped_samples": 0,
+      "decoded_sample_count": 148079,
+      "sha256": "a215a3ef7c80542c299674a241bf7c14715a4d464ed3300e85e88640a84af4fb"
+    },
+    "epc_t25": {
+      "duration_s": 5.28,
+      "rms_dbfs": -19.78,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 126767,
+      "sha256": "376036986e3a57d2f39aee054dbbb7c7abd565a8535b4347472591b20a98ceb8"
+    },
+    "epc_t26": {
+      "duration_s": 5.44,
+      "rms_dbfs": -21.88,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 130799,
+      "sha256": "5bd998c6788d6eb740021a7934435f9836c80b864d047735f5d0ef8374b4c49a"
+    },
+    "epc_t27": {
+      "duration_s": 11.92,
+      "rms_dbfs": -21.43,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 286319,
+      "sha256": "d72fb2fe54f29661862eb0833f8398fd4bd08a9644df8730d87c11e14ac94d26"
+    },
+    "epc_t28": {
+      "duration_s": 6.0,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.78,
+      "clipped_samples": 0,
+      "decoded_sample_count": 144047,
+      "sha256": "d950378c59969085c6577ed6c6dde39f95c1a2f3ce74f7845243ef522bf116eb"
+    },
+    "epc_t29": {
+      "duration_s": 1.52,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -7.44,
+      "clipped_samples": 0,
+      "decoded_sample_count": 36911,
+      "sha256": "8aa87ec36b9abaa5faa108cbddf09d72d1cb9a93fc7c458f5e97393b89e0b4f8"
+    },
+    "epc_t30": {
+      "duration_s": 11.04,
+      "rms_dbfs": -21.52,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 265007,
+      "sha256": "4007b838eab469584d1770bb39efd64054ba46de00026cf0b5e5eb328831cd94"
+    },
+    "epc_b1": {
+      "duration_s": 2.88,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.91,
+      "clipped_samples": 0,
+      "decoded_sample_count": 69167,
+      "sha256": "d4f1d2bd91c39955e5ce7e492f46d310de4983a0da1b8ef0a18cb99123049a9d"
+    },
+    "epc_b2": {
+      "duration_s": 8.72,
+      "rms_dbfs": -20.42,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 209711,
+      "sha256": "ca5a2b4333e31a2488ebfee96834394749fbb56d9d24e9d2ed64fd3a607b2a75"
+    },
+    "epc_b3": {
+      "duration_s": 6.8,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.05,
+      "clipped_samples": 0,
+      "decoded_sample_count": 163631,
+      "sha256": "059fc46bd830acb29ee2384a938478e236c0d9dda6e60b34cc75c83cfb011ecf"
+    },
+    "epc_b4": {
+      "duration_s": 3.92,
+      "rms_dbfs": -21.87,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 94511,
+      "sha256": "85d7e57aeaba315cf854632c614dbaded5f73cb5bee080cdb2d193bcae19e065"
+    },
+    "epc_b5": {
+      "duration_s": 12.24,
+      "rms_dbfs": -22.5,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 293807,
+      "sha256": "2d317ac312141495904ce104fbbb86d5172d11a2c2ea30b4b3c1fa3017f693ff"
+    },
+    "epc_b6": {
+      "duration_s": 13.12,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.05,
+      "clipped_samples": 0,
+      "decoded_sample_count": 315119,
+      "sha256": "c12d675562a6513fb076423dbb539c35fac3b5ba04ad2fb0f84a02dc0cd20133"
+    },
+    "epc_b7": {
+      "duration_s": 3.92,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.61,
+      "clipped_samples": 0,
+      "decoded_sample_count": 94511,
+      "sha256": "1280a19bc5ba932449d04dcb53330a69d0ebc3e21ed8593bbd9f5e3060803e6d"
+    },
+    "epc_b8": {
+      "duration_s": 2.48,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.66,
+      "clipped_samples": 0,
+      "decoded_sample_count": 59951,
+      "sha256": "c419191d2c40d9eb729f969e08038c9bbbc9f02ec4abd6d402096f003958e1fa"
+    },
+    "epc_b9": {
+      "duration_s": 5.68,
+      "rms_dbfs": -22.12,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 136559,
+      "sha256": "2f389da4ae3c78f0efaf65a61197dad81b0057c3a02c5d3d3404368da473acd7"
+    },
+    "epc_b10": {
+      "duration_s": 7.04,
+      "rms_dbfs": -19.78,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 169391,
+      "sha256": "cb8364fa6c79c4a21a60b4608cef5a63087fc0d533172fa56b6fd0feab09b92f"
+    },
+    "epc_b11": {
+      "duration_s": 3.76,
+      "rms_dbfs": -22.95,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 90479,
+      "sha256": "b462e50f07e2da27477ab7b94414438a8b866fc8acae53122958ef8c38f54417"
+    },
+    "epc_b12": {
+      "duration_s": 12.08,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.03,
+      "clipped_samples": 0,
+      "decoded_sample_count": 290351,
+      "sha256": "34c9c5cd11b05850e7112b557d0927a7e52feb5ffa827c9141b5ad55a08c4c39"
+    },
+    "epc_b13": {
+      "duration_s": 3.6,
+      "rms_dbfs": -19.59,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 86447,
+      "sha256": "ad7ceed2d58d9e9c449c608cf174a9bd5ec161cc5bc7f98b8f0e737f12c37872"
+    },
+    "epc_b14": {
+      "duration_s": 3.44,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.17,
+      "clipped_samples": 0,
+      "decoded_sample_count": 82991,
+      "sha256": "eef90be54520a6011d8f9c3cd062375a43e897eada82751c3a93358e26b69786"
+    },
+    "epc_b15": {
+      "duration_s": 9.2,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.8,
+      "clipped_samples": 0,
+      "decoded_sample_count": 221231,
+      "sha256": "a0ce37ed95a1e5e71f95c8fea8f09f1e230e4a3240679f861fb938c0f9cc59a4"
+    },
+    "epc_b16": {
+      "duration_s": 13.92,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.0,
+      "clipped_samples": 0,
+      "decoded_sample_count": 334127,
+      "sha256": "af7695a7cdfc1cc8a1eac76acc9fb1f93fe26eba462be204f81ea5c12775bde8"
+    },
+    "epc_b17": {
+      "duration_s": 4.16,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.12,
+      "clipped_samples": 0,
+      "decoded_sample_count": 100271,
+      "sha256": "ea1635c933f613033e8d77294acae7d26f7843f2b9cca9e85509964b9ae6566a"
+    },
+    "epc_b18": {
+      "duration_s": 10.48,
+      "rms_dbfs": -21.58,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 251759,
+      "sha256": "32673964368cb5f9a709d14c830bf5ca23d2559038103ea8ad55e29ba5aa5e0a"
+    },
+    "epc_b19": {
+      "duration_s": 3.6,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.73,
+      "clipped_samples": 0,
+      "decoded_sample_count": 86447,
+      "sha256": "2ea185d79f21b495486132253fcfe04df6e51697b06c8314f584f7cbe57bc77a"
+    },
+    "epc_b20": {
+      "duration_s": 5.92,
+      "rms_dbfs": -22.77,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 142319,
+      "sha256": "c9a8bdf0d3bfa560255a8dc591acbe9d505b94ea308a68efbf83478ef818ff8c"
+    },
+    "epc_b21": {
+      "duration_s": 6.96,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -1.94,
+      "clipped_samples": 0,
+      "decoded_sample_count": 167087,
+      "sha256": "d34ee5fab602df7b3a7e3601df82bb37aebfef8bdeb3eb7e9c90a7b39bef21a5"
+    },
+    "epc_b22": {
+      "duration_s": 9.76,
+      "rms_dbfs": -23.91,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 234479,
+      "sha256": "cf3db5b155fe3994f160613c1b74ef90bf48daa47b232230c7f06c67ab5423a5"
+    },
+    "epc_b23": {
+      "duration_s": 4.72,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.89,
+      "clipped_samples": 0,
+      "decoded_sample_count": 113519,
+      "sha256": "aac2246c37d76b891104d32b7f188989f97d397fe241b49ef75357862ac74d8c"
+    },
+    "epc_b24": {
+      "duration_s": 5.04,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.4,
+      "clipped_samples": 0,
+      "decoded_sample_count": 121007,
+      "sha256": "70af58e0206c3b1487e750adab15194750cee9bf31ee6b512b6bcb3a7c0b8937"
+    },
+    "epc_b25": {
+      "duration_s": 1.6,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.52,
+      "clipped_samples": 0,
+      "decoded_sample_count": 38639,
+      "sha256": "40ebdb5b24b930afc88e31937467f49116c494dc7c3a1c3b37bc59b2171a7286"
+    },
+    "epc_b26": {
+      "duration_s": 7.76,
+      "rms_dbfs": -20.71,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 186671,
+      "sha256": "5e760a3f8e759dad9c57fa1934c4ab98546b59543b8ed9521a3bb1bfd846f019"
+    },
+    "epc_b27": {
+      "duration_s": 2.16,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -1.83,
+      "clipped_samples": 0,
+      "decoded_sample_count": 51887,
+      "sha256": "e84c2e1c08eb79b166751b985e5cf69d24ce686a01092ea22d0f06898eef45c4"
+    },
+    "epc_b28": {
+      "duration_s": 4.8,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.29,
+      "clipped_samples": 0,
+      "decoded_sample_count": 115247,
+      "sha256": "7c01a4c55899ee253c2d1bcf98a12a6f023c7d5001f3f31078d0546c11995249"
+    },
+    "epc_h1": {
+      "duration_s": 7.52,
+      "rms_dbfs": -21.86,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 180911,
+      "sha256": "bf4f4dcb45e2b3b7eac12cb2cddec21e67eaf9eaafbe0e0ed245f28327a5bed2"
+    },
+    "epc_h2": {
+      "duration_s": 4.56,
+      "rms_dbfs": -23.62,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 109487,
+      "sha256": "e2918dd4e097befdbf6207f2f6a9d241a08cd0cd7dd405a1df8c124589a323d0"
+    },
+    "epc_h3": {
+      "duration_s": 3.52,
+      "rms_dbfs": -20.23,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 84719,
+      "sha256": "e4f1e282d039d957126f9d13ed5e2c694439b1109da5b0bfad0f53373385ad04"
+    },
+    "epc_h4": {
+      "duration_s": 9.2,
+      "rms_dbfs": -20.58,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 221231,
+      "sha256": "38dc6b16e4a18723ef943b068a344970ca6388056af99883a11aed5ce33ec258"
+    },
+    "epc_h5": {
+      "duration_s": 2.56,
+      "rms_dbfs": -22.79,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 61679,
+      "sha256": "35bd22fe3adcb3c0668b1b4272807c0982de46a38f6cbfd0247a8b94e9629062"
+    },
+    "epc_h6": {
+      "duration_s": 0.64,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.51,
+      "clipped_samples": 0,
+      "decoded_sample_count": 15599,
+      "sha256": "aef1e6ca01a866c4a0c7de52dc6c45ed148b5c9823513b4f95e153467ea56f6c"
+    },
+    "epc_h7": {
+      "duration_s": 2.32,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.25,
+      "clipped_samples": 0,
+      "decoded_sample_count": 55919,
+      "sha256": "0711a3866492f32ac3e22f5eef139582fe61eb57f9fab98225f3a98330fdfa4d"
+    },
+    "epc_h8": {
+      "duration_s": 4.96,
+      "rms_dbfs": -19.68,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 119279,
+      "sha256": "62472c4a97d82b1bf6861ea0b103abb873072cae842e96bb34b68cdc973100b8"
+    },
+    "epc_h9": {
+      "duration_s": 2.08,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.28,
+      "clipped_samples": 0,
+      "decoded_sample_count": 50159,
+      "sha256": "7e10f0be6999b3bcdea7de5e52abada357df8141835dc489c636000781eb633d"
+    },
+    "epc_h10": {
+      "duration_s": 1.92,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.45,
+      "clipped_samples": 0,
+      "decoded_sample_count": 46127,
+      "sha256": "b178120f83b288cf143520b3d79c5e8f23f4e849cea22630fc34dd34619b91d3"
+    },
+    "epc_h11": {
+      "duration_s": 7.04,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.53,
+      "clipped_samples": 0,
+      "decoded_sample_count": 169391,
+      "sha256": "77db0096794d390a26a0e91c985518a25b92a69d5b9ad67fe9e68d769ee8eb48"
+    },
+    "epc_h12": {
+      "duration_s": 10.64,
+      "rms_dbfs": -22.25,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 255791,
+      "sha256": "b834b03023fd157e78d89660052df511b59f1817f9cfa91a3e7c2a0f3932809d"
+    },
+    "epc_h13": {
+      "duration_s": 1.12,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.32,
+      "clipped_samples": 0,
+      "decoded_sample_count": 27119,
+      "sha256": "e0b6b9067414b939e501c1b760fe30ff5757c9d427f80c3ad9e4520dd12b0125"
+    },
+    "epc_h14": {
+      "duration_s": 0.8,
+      "rms_dbfs": -19.66,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 19631,
+      "sha256": "53728c05b46b6b976bba72368ac8208af13f76a44b3119fc85f6c76296eea899"
+    },
+    "epc_h15": {
+      "duration_s": 4.56,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.36,
+      "clipped_samples": 0,
+      "decoded_sample_count": 109487,
+      "sha256": "af48935279846d3ca1919ee92cda20efa94ab3902e7fba79930d84df808d316a"
+    },
+    "epc_h16": {
+      "duration_s": 3.28,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.21,
+      "clipped_samples": 0,
+      "decoded_sample_count": 78959,
+      "sha256": "70eb6b0665009182f63a15ea85eda55bdb60097c1634a904604249e1f0f8c357"
+    },
+    "epc_h17": {
+      "duration_s": 3.12,
+      "rms_dbfs": -21.44,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 74927,
+      "sha256": "4bfbda19ceac2b0c9a55c5af6ab00bbfeaec4a4ca7a4e79b92a50687937a3a1e"
+    },
+    "epc_h18": {
+      "duration_s": 1.92,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.79,
+      "clipped_samples": 0,
+      "decoded_sample_count": 46127,
+      "sha256": "5f0e6b8b2ad940527bd691269e204944154a85a5244d8f72e6e1e939487f6345"
+    },
+    "epc_h19": {
+      "duration_s": 1.12,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -6.69,
+      "clipped_samples": 0,
+      "decoded_sample_count": 27119,
+      "sha256": "c83e29db1340ac095a015429f924b0b14d6dcd20615df0899880af9df6763028"
+    },
+    "epc_h20": {
+      "duration_s": 5.12,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.17,
+      "clipped_samples": 0,
+      "decoded_sample_count": 123311,
+      "sha256": "94637ac0429a1f02f460495df91362f378dcb037b6ba645d6cac45e7bcad43ba"
+    },
+    "epc_r1": {
+      "duration_s": 3.52,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.8,
+      "clipped_samples": 0,
+      "decoded_sample_count": 84719,
+      "sha256": "c9cd77302122c9ef0a60c35799d87c773c83a860d7ea434f1248364ba8e61b26"
+    },
+    "epc_r2": {
+      "duration_s": 7.36,
+      "rms_dbfs": -20.3,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 176879,
+      "sha256": "db08248c21583473e1eef183305c3892140f3a66895eb375d1a3c59307e30318"
+    },
+    "epc_r3": {
+      "duration_s": 1.2,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.15,
+      "clipped_samples": 0,
+      "decoded_sample_count": 28847,
+      "sha256": "9992cd43e6cb92b33af26d7a09fbbba5f5ddaa3fb44984db5607039a6718830b"
+    },
+    "epc_r4": {
+      "duration_s": 13.04,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.16,
+      "clipped_samples": 0,
+      "decoded_sample_count": 313391,
+      "sha256": "7dee9296451226817c74e4c48a38b8ebad7c03d09a94b36c389cfe85f05cc75d"
+    },
+    "epc_r5": {
+      "duration_s": 7.12,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -1.98,
+      "clipped_samples": 0,
+      "decoded_sample_count": 171119,
+      "sha256": "34887ad6d182f4ca37f6d8a30187fccb7edf47fef838200294350f801d9d2223"
+    },
+    "epc_r6": {
+      "duration_s": 5.28,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.28,
+      "clipped_samples": 0,
+      "decoded_sample_count": 126767,
+      "sha256": "399fb1a6d4fafd05201f74a4a9535a9a20d9b2c66aaaaa852d62292174991a31"
+    },
+    "epc_r7": {
+      "duration_s": 0.96,
+      "rms_dbfs": -20.4,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 23087,
+      "sha256": "2dc86f96ab04581f56b44e4b7b5f0d6e8f96b1fdb34d0a2272d48b3da46c66c3"
+    },
+    "epc_r8": {
+      "duration_s": 9.12,
+      "rms_dbfs": -19.7,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 218927,
+      "sha256": "88f7324c90690ddebd59afbc8e807e9710828cc6c05081ad9894cb5a4ba58314"
+    },
+    "epc_r9": {
+      "duration_s": 3.36,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.55,
+      "clipped_samples": 0,
+      "decoded_sample_count": 80687,
+      "sha256": "518d861c7024b9dcb6b8f754497ecd3cc6d764da677c439763fd833f060cf1da"
+    },
+    "epc_r10": {
+      "duration_s": 4.56,
+      "rms_dbfs": -20.93,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 109487,
+      "sha256": "60c1454b6930ee89e74d5605fccc55cb6f97bc3cfbd174a8c9ad243e3d9959a8"
+    },
+    "epc_r11": {
+      "duration_s": 2.96,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.77,
+      "clipped_samples": 0,
+      "decoded_sample_count": 71471,
+      "sha256": "47ef6a99d838c572dc0af6999c998d054c89c1e7f2f78d9c37a56ff7081964c2"
+    },
+    "epc_r12": {
+      "duration_s": 6.24,
+      "rms_dbfs": -19.69,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 149807,
+      "sha256": "6f40b7480353eba2ea15ae4107283aa4925ce3c21f96dee545ec65328fc74fbe"
+    },
+    "epc_r13": {
+      "duration_s": 2.0,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -8.43,
+      "clipped_samples": 0,
+      "decoded_sample_count": 48431,
+      "sha256": "33c4948b975a186b1ede30987a5d928af2481d2fd429888d40651277a9cd38a7"
+    },
+    "epc_r14": {
+      "duration_s": 3.92,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.49,
+      "clipped_samples": 0,
+      "decoded_sample_count": 94511,
+      "sha256": "9510d46167c5a650cc78faae640fde2f8c0373934e1fdfc6dfadc51d7c52583b"
+    },
+    "epc_r15": {
+      "duration_s": 2.0,
+      "rms_dbfs": -21.59,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 48431,
+      "sha256": "7fdeceb88ab21617501aed1851694f05dd532d4b1559b49be054b5f09ad64a3b"
+    },
+    "epc_r16": {
+      "duration_s": 14.48,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -1.82,
+      "clipped_samples": 0,
+      "decoded_sample_count": 347951,
+      "sha256": "2c055a0959a22d7cd850ef116292de8b2c2c061cc17947da8698c7f67023f768"
+    },
+    "epc_r17": {
+      "duration_s": 3.12,
+      "rms_dbfs": -21.94,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 74927,
+      "sha256": "783d843c33b8c7ff7215fb2a8048c91d24ae7a9c971364ed0d32c2bf09cdb675"
+    },
+    "epc_r18": {
+      "duration_s": 4.56,
+      "rms_dbfs": -20.44,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 109487,
+      "sha256": "6e1e3addcc67707b38d9bfde932d86350e6d9073813a40d3064cfc094352ea32"
+    },
+    "epc_r19": {
+      "duration_s": 2.16,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.2,
+      "clipped_samples": 0,
+      "decoded_sample_count": 51887,
+      "sha256": "c895b1345d321201960337fa59c18baccb8fb1e71f869a45977a1d823b66739b"
+    },
+    "epc_r20": {
+      "duration_s": 1.44,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.36,
+      "clipped_samples": 0,
+      "decoded_sample_count": 34607,
+      "sha256": "1903a3d68f14c5d1ec93aaaed13b57a9f85cfdec7ed825bc8cc2bdcc6b5e890d"
+    },
+    "epc_b29": {
+      "duration_s": 9.44,
+      "rms_dbfs": -22.36,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 226991,
+      "sha256": "aa6852b897d9e5aa1d222c49cd361bd82beb6a86339536526b6faaa57050ed48"
+    },
+    "epc_t31": {
+      "duration_s": 10.4,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -1.93,
+      "clipped_samples": 0,
+      "decoded_sample_count": 250031,
+      "sha256": "8d66162f64035961b218eb8aec4bc82f0dfb38848f5a5dc328b0dbf544e7605b"
+    },
+    "epd01": {
+      "duration_s": 5.44,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -1.77,
+      "clipped_samples": 0,
+      "decoded_sample_count": 130799,
+      "sha256": "45d2864630949ab78520b5952391e1065c88c6ff44f04320e6fa887ef9af8b7f"
+    },
+    "epd02": {
+      "duration_s": 9.12,
+      "rms_dbfs": -19.59,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 218927,
+      "sha256": "8858eaf157425e4b1644035cf37a24c1486f0aba740bd3e86a814395174df6f1"
+    },
+    "epd03": {
+      "duration_s": 5.92,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.93,
+      "clipped_samples": 0,
+      "decoded_sample_count": 142319,
+      "sha256": "bc3916139da75ca68416e1fe779d09a712a0ec756ad9c47de0975572a18feebf"
+    },
+    "epd04": {
+      "duration_s": 13.28,
+      "rms_dbfs": -21.66,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 319151,
+      "sha256": "7611b156b7a9c4ece46a0f8afe5c8022c6cae913dc20e2cb979cf7c5f112b380"
+    },
+    "epd05": {
+      "duration_s": 8.24,
+      "rms_dbfs": -23.71,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 198191,
+      "sha256": "b57f445b39371c70cb0d46d2954f84baa87b3881c84be79c9fc6f3df5334fe5f"
+    },
+    "epd06": {
+      "duration_s": 8.24,
+      "rms_dbfs": -19.79,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 198191,
+      "sha256": "e503c108e69a7db122a4d709a1441778d7fb4e4bb394f92c2299604626178e22"
+    },
+    "epd07": {
+      "duration_s": 8.8,
+      "rms_dbfs": -22.57,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 211439,
+      "sha256": "d7e97494c82c93d2bdf070468493f6efa76e3d2ff42db1cef7040caa3576a9f9"
+    },
+    "epd08": {
+      "duration_s": 11.76,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -1.82,
+      "clipped_samples": 0,
+      "decoded_sample_count": 282287,
+      "sha256": "735d86949827f3cb39e6082657f1956d0f0e193654c388b5f14e86728eb16a4f"
+    },
+    "epd09": {
+      "duration_s": 5.04,
+      "rms_dbfs": -19.85,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 121007,
+      "sha256": "f742925b3bf125e344e7ce48967fface38185732bb78c8ce2f9054be9159388c"
+    },
+    "epd10": {
+      "duration_s": 4.56,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.57,
+      "clipped_samples": 0,
+      "decoded_sample_count": 109487,
+      "sha256": "7dc74e534382538af4adc39539c11a4f692c306072d9d3957ceac16dda93eaed"
+    },
+    "epd11": {
+      "duration_s": 9.28,
+      "rms_dbfs": -22.13,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 222959,
+      "sha256": "91a025685830b1cfad9bbdf5d1b447f61fa8759a038be4ff7cb82e7df6d56058"
+    },
+    "epd12": {
+      "duration_s": 7.76,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.22,
+      "clipped_samples": 0,
+      "decoded_sample_count": 186671,
+      "sha256": "0ec3018743e79a57307f189f4401fb05ecbfa0931bce22694d375d089fa02e6a"
+    },
+    "epd13": {
+      "duration_s": 9.04,
+      "rms_dbfs": -19.74,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 217199,
+      "sha256": "feb90bc06fa7b129130ba8bc602e05625cfcc7ac5e2f710ae202c39befabe4f9"
+    },
+    "epd14": {
+      "duration_s": 4.56,
+      "rms_dbfs": -20.59,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 109487,
+      "sha256": "23ab8015dc992cb2ed24b892ef106298019f284e21cdb6d21e60873072ff92e5"
+    },
+    "epd15": {
+      "duration_s": 7.92,
+      "rms_dbfs": -19.72,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 190127,
+      "sha256": "ad8b61369689122063478afb6dbcfa584d92fc1236649f5d30f4baa0d599f013"
+    },
+    "epd16": {
+      "duration_s": 10.0,
+      "rms_dbfs": -19.87,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 240239,
+      "sha256": "ee7af247d0b74b337e1bb89cb74cac0f155113aa8e8d60cddc4915ff78b19612"
+    },
+    "epd17": {
+      "duration_s": 9.12,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.73,
+      "clipped_samples": 0,
+      "decoded_sample_count": 218927,
+      "sha256": "5920d1bd6a1ad6b6168eb773659301458baf087117214eaf3382f821f253d99d"
+    },
+    "epd18": {
+      "duration_s": 4.24,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.19,
+      "clipped_samples": 0,
+      "decoded_sample_count": 101999,
+      "sha256": "0de961a39e77ac28ac8b793ca5a3e583570f0de837fce7e159727d10f206bf88"
+    },
+    "epd19": {
+      "duration_s": 2.8,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -5.53,
+      "clipped_samples": 0,
+      "decoded_sample_count": 67439,
+      "sha256": "6c45bf3d084ada046898f514279ed49f6d5fd0c649abca922c1ec48a7abbce23"
+    },
+    "epd20": {
+      "duration_s": 6.16,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.19,
+      "clipped_samples": 0,
+      "decoded_sample_count": 148079,
+      "sha256": "fc9eccad8e98c6ea89e5991bcb8b741f4eb87cbf22b00f2993b23b57e1b703c7"
+    },
+    "epd21": {
+      "duration_s": 13.68,
+      "rms_dbfs": -20.58,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 328367,
+      "sha256": "dac43036f06b11427123f917a668e85da9c3c51071e1db1d7f852ea57d6d8283"
+    },
+    "epd22": {
+      "duration_s": 8.16,
+      "rms_dbfs": -23.7,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 195887,
+      "sha256": "2182c940501f1e357ef9e8d29c846f24586ba1064423312a5f38e4f07a98e85e"
+    },
+    "epd23": {
+      "duration_s": 4.96,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -7.5,
+      "clipped_samples": 0,
+      "decoded_sample_count": 119279,
+      "sha256": "a733aa59801a4532c2b93fd99cf573f121eae58de51c1d980fbd79a2670e73cc"
+    },
+    "epd24": {
+      "duration_s": 5.04,
+      "rms_dbfs": -20.22,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 121007,
+      "sha256": "5f97544c04d8ea99df2d56668280eb5f77d8c9d0b520b0b41222c55a7d2cca1c"
+    },
+    "epd25": {
+      "duration_s": 7.6,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.81,
+      "clipped_samples": 0,
+      "decoded_sample_count": 182639,
+      "sha256": "f08e2fc155a160812a0be11ccd874d849a0624f2463cf5c565fcf58b43c1d973"
+    },
+    "epd26": {
+      "duration_s": 11.04,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.24,
+      "clipped_samples": 0,
+      "decoded_sample_count": 265007,
+      "sha256": "cbd6221c16d1d0f926cc4d328697e688649775146a619f64c952a6b39730f965"
+    },
+    "epd27": {
+      "duration_s": 9.76,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.73,
+      "clipped_samples": 0,
+      "decoded_sample_count": 234479,
+      "sha256": "a3163de69b380972233f2af037f3bfaae9e5dbac2b33e776785b900ec77b2fab"
+    },
+    "epd28": {
+      "duration_s": 4.96,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.21,
+      "clipped_samples": 0,
+      "decoded_sample_count": 119279,
+      "sha256": "23b633c3d081538151f045847b5b9c6605eaff22efaf582e03b608d116d92250"
+    },
+    "epd29": {
+      "duration_s": 8.88,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.8,
+      "clipped_samples": 0,
+      "decoded_sample_count": 213167,
+      "sha256": "762385ab46b7fcca303aec91b1aaf156e3822cc0d7b775d04a9eee2f10972b7d"
+    },
+    "epd30": {
+      "duration_s": 7.6,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.34,
+      "clipped_samples": 0,
+      "decoded_sample_count": 182639,
+      "sha256": "5853727043ba7e8ea363916326e26c462529572cc5cfb46761dd6def0b1b82fe"
+    },
+    "epd31": {
+      "duration_s": 8.48,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -4.74,
+      "clipped_samples": 0,
+      "decoded_sample_count": 203951,
+      "sha256": "9d67a275d06059da84721b1c62c4e9f20d3759a9dfc2c3778c1e0dbb6111d473"
+    },
+    "epd32": {
+      "duration_s": 5.6,
+      "rms_dbfs": -20.55,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 134831,
+      "sha256": "ce0182399c2d040f4607036911b28df7d7c6281afa0d1bd93f2f894896452d2e"
+    },
+    "epd33": {
+      "duration_s": 8.08,
+      "rms_dbfs": -23.61,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 194159,
+      "sha256": "943af9eb44f5c3c62be997e4145dcc373a12979d70df0551e71e383491e19c7e"
+    },
+    "epd34": {
+      "duration_s": 4.96,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.37,
+      "clipped_samples": 0,
+      "decoded_sample_count": 119279,
+      "sha256": "8457ca169881e0d91079d4d1649d9c8b632ad9dd7d7beba14d1e50e13ff8dcf2"
+    },
+    "epd35": {
+      "duration_s": 8.56,
+      "rms_dbfs": -21.12,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 205679,
+      "sha256": "43ad4cc4b39a9b85bbfa2dac6c662124cfda4ec69aee8f0e38835592f1b424a4"
+    },
+    "epd36": {
+      "duration_s": 6.0,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.02,
+      "clipped_samples": 0,
+      "decoded_sample_count": 144047,
+      "sha256": "39fe55b6755199446afeb3bbdd21a85d5a25f511997806e28129897116df2995"
+    },
+    "epd37": {
+      "duration_s": 3.12,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.38,
+      "clipped_samples": 0,
+      "decoded_sample_count": 74927,
+      "sha256": "7f9005fd395d34ece17b4722c017a77ea5f10b87ee123efb010db921e9699739"
+    },
+    "epd38": {
+      "duration_s": 5.04,
+      "rms_dbfs": -20.64,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 121007,
+      "sha256": "e17be7142ddb5d0d285bd745500db46ef48324e42bf2c2a86f8eccdd21d2efc3"
+    },
+    "epd39": {
+      "duration_s": 4.64,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -3.01,
+      "clipped_samples": 0,
+      "decoded_sample_count": 111791,
+      "sha256": "54f4d794ad27f0ac859d6dd99d073ca41fa67e1869cd9d561a7bd53993ed76ce"
+    },
+    "epd40": {
+      "duration_s": 6.4,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -6.67,
+      "clipped_samples": 0,
+      "decoded_sample_count": 153839,
+      "sha256": "603294fbd9c645e3f3d97fbafe70466e3e39c84d0a0c445dc08dc32ac71d12ef"
+    },
+    "epd41": {
+      "duration_s": 19.04,
+      "rms_dbfs": -22.41,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 457391,
+      "sha256": "73959c16945af5b3976d6f1f6a2e52e0a3be503cad57c42d637b4254c4e6118f"
+    },
+    "epd42": {
+      "duration_s": 5.84,
+      "rms_dbfs": -22.32,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 140591,
+      "sha256": "649c96c8d32f5bc702a4bb10ab29e3cd6651f04b625c3776acc337e44e185740"
+    },
+    "epd43": {
+      "duration_s": 4.88,
+      "rms_dbfs": -20.97,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 117551,
+      "sha256": "64a468540a67ac819ec9ccecb8a97ba97d5ed5e4602e68c0e40c8e2db00a1093"
+    },
+    "epd44": {
+      "duration_s": 2.24,
+      "rms_dbfs": -19.58,
+      "peak_dbfs": -2.43,
+      "clipped_samples": 0,
+      "decoded_sample_count": 54191,
+      "sha256": "afde07b5be62dd11ba891528e3ae5384659bc2d73ef3c7ff1abde8455083bc7b"
+    },
+    "epd45": {
+      "duration_s": 4.72,
+      "rms_dbfs": -20.26,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 113519,
+      "sha256": "98509ff8705fddf0d5030eb39b606ec7a76680318389b24b45c3e3888afaaf51"
+    },
+    "epd46": {
+      "duration_s": 4.88,
+      "rms_dbfs": -19.82,
+      "peak_dbfs": -1.72,
+      "clipped_samples": 0,
+      "decoded_sample_count": 117551,
+      "sha256": "e8e8d99dea82ee5114c960aaf4df560c122ae7ec05d4324f2f046d42d4bb9ebc"
+    }
+  },
+  "packs": {
+    "scene17.mp3": {
+      "bytes": 3801140,
+      "sha256": "60a0de5e73a73ae1be25de2f1ea0602765f12c7aaf5f1a0344bd972e5460853b",
+      "clip_count": 91
+    },
+    "scene18.mp3": {
+      "bytes": 3767600,
+      "sha256": "da837206a8949a31410cbefef2d4440a9a3922a6612915199ff90afe47aa698c",
+      "clip_count": 82
+    },
+    "scene19.mp3": {
+      "bytes": 4101128,
+      "sha256": "db246f1d2ac5afcf9fa69c7a9e1b3508c56639cf692a694d3727c87db02b461d",
+      "clip_count": 100
+    },
+    "scene20.mp3": {
+      "bytes": 2376800,
+      "sha256": "227698ee67068cce734bb884ff64a22c958261b3e09e4ad3191cd830507b626b",
+      "clip_count": 46
+    }
+  },
+  "lines": {
+    "epaf01": [
+      "tan",
+      "District Five sanitary checkpoint. Unregistered citizens, keep away from the upper gate."
+    ],
+    "epaf02": [
+      "ear",
+      "Lower gate it is. There used to be a stair here, before the last flood. Follow the overflow into the pump house."
+    ],
+    "epaf03": [
+      "pro",
+      "The city has a moat of sewage. Wonderful."
+    ],
+    "epaf04": [
+      "passer",
+      "Anyone out there? The floor is going. I can feel it under my feet."
+    ],
+    "epaf05": [
+      "ear",
+      "There's a maintenance console. Three handles: left, middle and right. The sound of water tells you which pipe needs attention."
+    ],
+    "epaf06": [
+      "ear",
+      "Hold the handle where you hear the rushing water. The pitch will fall as the pressure drains. Release when the little bell sounds."
+    ],
+    "epaf07": [
+      "pro",
+      "So the machine speaks, if you know how to listen."
+    ],
+    "epaf08": [
+      "passer",
+      "Oh thank the night. I can hear you moving the valves."
+    ],
+    "epaf09": [
+      "ear",
+      "Good. That was only the feeder. There are two more banks beneath it. Stay with each pipe until the pressure settles."
+    ],
+    "epaf10": [
+      "ear",
+      "Wrong pipe. Hear that metallic knock? Let go and listen for the louder stream."
+    ],
+    "epaf11": [
+      "ear",
+      "That little bell means stable. Don't hold a valve beyond what you need."
+    ],
+    "epaf12": [
+      "pro",
+      "These numbers stamped into the handles. They are worker numbers, aren't they?"
+    ],
+    "epaf13": [
+      "ear",
+      "They used to give the pump operators names. Then maintenance became a corporation."
+    ],
+    "epaf14": [
+      "ear",
+      "Shaun had a mark like that on his jacket. I keep hearing his voice."
+    ],
+    "epaf15": [
+      "ear",
+      "There was a man back there with a mark like that. I keep wondering what he would have said."
+    ],
+    "epaf16": [
+      "passer",
+      "Wait. Wait! My mate's under the next grating. They sealed it when the siren went."
+    ],
+    "epaf17": [
+      "ear",
+      "We can divert a tank to lift the grating, or vent it straight up and clear our escape. Nobody will know which you picked."
+    ],
+    "epaf18": [
+      "pro",
+      "Someone will know."
+    ],
+    "epaf19": [
+      "ear",
+      "Left to divert and help the worker. Right to vent and protect our route."
+    ],
+    "epaf20": [
+      "passer",
+      "I'll hold his hand. Just get it open. Please."
+    ],
+    "epaf21": [
+      "ear",
+      "You're giving them a chance. Two holding tanks first, then the final gate. Same valves, but the pressure is building faster."
+    ],
+    "epaf22": [
+      "ear",
+      "All right. We'll take the safe vent. You still need to get the main gate clear."
+    ],
+    "epaf23": [
+      "passer",
+      "He's breathing! Get your boots on the rung. I'll do the rest."
+    ],
+    "epaf24": [
+      "passer",
+      "You could have opened it. I heard you."
+    ],
+    "epaf25": [
+      "pro",
+      "I can hear the city through that wall. Footsteps. Hundreds of them."
+    ],
+    "epaf26": [
+      "ear",
+      "Keep the earpiece in. They can't see us, not if we keep moving."
+    ],
+    "epaf27": [
+      "ear",
+      "One last bank and the lock opens. Listen left, middle, right."
+    ],
+    "epaf28": [
+      "tan",
+      "Pressure anomaly detected. Workers are reminded that rescue is forbidden without authorisation."
+    ],
+    "epaf29": [
+      "ear",
+      "There's a transport interchange beyond here. Don't trust the sound of bells there. People do not ring them for your benefit."
+    ],
+    "epaf30": [
+      "pro",
+      "By the night."
+    ],
+    "epar01": [
+      "tan",
+      "Departures for District Nine, Three and Five. Passengers must stand clear of all moving stock."
+    ],
+    "epar02": [
+      "ear",
+      "Welcome to the interchange. The old trains still run. Nobody remembers what they carried before the banks bought them."
+    ],
+    "epar03": [
+      "pro",
+      "Hear those rails singing?"
+    ],
+    "epar04": [
+      "ear",
+      "Three lanes. A train starts with a faint rumble, then the rails squeal as it passes. Cross only when that sound has receded."
+    ],
+    "epar05": [
+      "ear",
+      "Left and right switch your listening lane. Forward holds you moving along it. The low knock is your next safe platform."
+    ],
+    "epar06": [
+      "ear",
+      "If you hear the sharp horn, stop. You can stand on a platform as long as you need."
+    ],
+    "epar07": [
+      "courier",
+      "Mind your toes! Deliveries for the Lantern quarter. Out the way."
+    ],
+    "epar08": [
+      "pro",
+      "Is that a child calling tickets?"
+    ],
+    "epar09": [
+      "seller",
+      "Tickets! Three breaths for a ticket. A memory for a return!"
+    ],
+    "epar10": [
+      "ear",
+      "The corporation makes you trade your labour for every mile. They don't ask about the age of the labour."
+    ],
+    "epar11": [
+      "ear",
+      "Good; safe island. There are more lanes. Advance when quiet, don't race the train."
+    ],
+    "epar12": [
+      "ear",
+      "Too close! Back on the platform. Let it pass and try again."
+    ],
+    "epar13": [
+      "tan",
+      "Stand clear. Unauthorised crossing will be recorded as voluntary departure from the Light."
+    ],
+    "epar14": [
+      "courier",
+      "Please! A woman at platform four needs this medicine. Mine was the last delivery out before curfew."
+    ],
+    "epar15": [
+      "ear",
+      "Your choice. Take the parcel across, or let the courier find another way. Left to take it, right to pass."
+    ],
+    "epar16": [
+      "courier",
+      "You won't regret it. Her little boy will be looking for the rattle on the tin."
+    ],
+    "epar17": [
+      "courier",
+      "No trouble. I will wait for a gap."
+    ],
+    "epar18": [
+      "ear",
+      "This part is different. Two platforms, two moving tram routes. Hear the horn rising on one? Change lane and keep to the other."
+    ],
+    "epar19": [
+      "ear",
+      "The drumming is your island, not the train. Keep moving once the line is clear."
+    ],
+    "epar20": [
+      "pro",
+      "How does anyone live like this?"
+    ],
+    "epar21": [
+      "ear",
+      "They learn. Or they get told it's punishment."
+    ],
+    "epar22": [
+      "passer",
+      "The medicine! Here. You saved a life tonight."
+    ],
+    "epar23": [
+      "passer",
+      "That delivery should be here by now. I hope the courier is all right."
+    ],
+    "epar24": [
+      "tan",
+      "A worker must not interrupt the scheduled flow of commerce, even to prevent another worker's death."
+    ],
+    "epar25": [
+      "ear",
+      "Last crossing. We need the stairs under the bell, not the rails going overhead."
+    ],
+    "epar26": [
+      "pro",
+      "The tracks sound cavernous here."
+    ],
+    "epar27": [
+      "ear",
+      "That's the old city underneath us. Some say the rail engineers could navigate the whole place just by the echoes."
+    ],
+    "epar28": [
+      "ear",
+      "The market is above this stair. When you hear the sellers, you are home free."
+    ],
+    "epar29": [
+      "pro",
+      "Fine. No more trains."
+    ],
+    "epar30": [
+      "ear",
+      "We have got to find Slater before they change the passwords."
+    ],
+    "epal01": [
+      "ear",
+      "Hold it. Lantern House is through that arch, but there's a listening post on this side. They are checking every worker's token."
+    ],
+    "epal02": [
+      "pro",
+      "So we are not walking up and asking nicely."
+    ],
+    "epal03": [
+      "ear",
+      "We need a safe call and a safe arch. Someone inside is passing messages to the resistance."
+    ],
+    "epal04": [
+      "w1",
+      "Repeat, night patrol. First signal is the key. Anyone offering a second signal report immediately."
+    ],
+    "epal05": [
+      "w2",
+      "Copy. The day patrol have got it backwards again."
+    ],
+    "epal06": [
+      "ear",
+      "There are three speakers. Turn left or right to select a listening channel. Hold Listen to isolate it. The signal is a three-note call, and you'll be asked to repeat its order."
+    ],
+    "epal07": [
+      "ear",
+      "Listen for low, middle and high bell notes. Then tap the matching three buttons in order. If you miss one, listen again."
+    ],
+    "epal08": [
+      "archivist",
+      "By the night. The courier from the south carries no light, only paper. Do not ask them for a name."
+    ],
+    "epal09": [
+      "w1",
+      "New orders: hold all unmarked workers at the east arch. Search their pockets and mouths."
+    ],
+    "epal10": [
+      "w2",
+      "Mouths? You do it. The last one bit me."
+    ],
+    "epal11": [
+      "archivist",
+      "If the west arch sounds twice, wait. If it sounds three times, approach. Keep off the road between the bells."
+    ],
+    "epal12": [
+      "ear",
+      "We have their rhythm. Now listen for the safe approach. The bell rings three times where our contact is waiting."
+    ],
+    "epal13": [
+      "ear",
+      "One warning. They will sweep the channels with interference. Pull your focus toward the signal until the harsh crackle disappears."
+    ],
+    "epal14": [
+      "archivist",
+      "Don't rush. They are not listening for truth. They are listening for fear."
+    ],
+    "epal15": [
+      "w1",
+      "Silence! Call and countersign!"
+    ],
+    "epal16": [
+      "ear",
+      "The resistance call is three notes. Use left for low, middle for middle, right for high."
+    ],
+    "epal17": [
+      "ear",
+      "That was not it. I can replay the transmission."
+    ],
+    "epal18": [
+      "w2",
+      "There. Heard it again. Probably the old wiring."
+    ],
+    "epal19": [
+      "archivist",
+      "Come through. Slow. There is someone else on the bench."
+    ],
+    "epal20": [
+      "passer",
+      "I am waiting for my daughter. They took her to the Lantern quarter because she did not know the prayers."
+    ],
+    "epal21": [
+      "pro",
+      "How long have you been waiting?"
+    ],
+    "epal22": [
+      "passer",
+      "I stopped counting when the bells began to sound the same."
+    ],
+    "epal23": [
+      "ear",
+      "Our contact has offered us a blank pass. We can use it ourselves, or give it to her and go through the harder service gate."
+    ],
+    "epal24": [
+      "ear",
+      "Left, give her the pass. Right, keep the pass. The service gate is still possible either way."
+    ],
+    "epal25": [
+      "passer",
+      "Thank you. Please, if you see a girl with a brass charm, tell her her mother did not leave."
+    ],
+    "epal26": [
+      "passer",
+      "I understand. I hope whoever you are looking for is still there."
+    ],
+    "epal27": [
+      "archivist",
+      "If the guard stops you, keep the last call ready. Wait until the boots have passed, then take the arch."
+    ],
+    "epal28": [
+      "ear",
+      "Hold still until the guard is fading away; move forward when his footsteps change into a soft echo."
+    ],
+    "epal29": [
+      "archivist",
+      "One more person through. It matters. Even when the city says it does not."
+    ],
+    "epal30": [
+      "ear",
+      "That is the church. Slater said Lantern House. Let's find out what they're hiding."
+    ],
+    "epal31": [
+      "pro",
+      "No more pretending this is just about the papers."
+    ],
+    "epbr01": [
+      "ear",
+      "Stop. There is a room behind the stairs. Hear that dry little scratching? Someone has been keeping accounts down here."
+    ],
+    "epbr02": [
+      "pro",
+      "I thought the Lantern House was a refuge. Why does it need an office?"
+    ],
+    "epbr03": [
+      "ear",
+      "Church and corporation. One issues a blessing, the other issues a receipt. The poor get both."
+    ],
+    "epbr04": [
+      "archivist",
+      "Department of transfer. State your given name, your household and the date on your ration card."
+    ],
+    "epbr05": [
+      "pro",
+      "A recording. No one came back to turn it off."
+    ],
+    "epbr06": [
+      "ear",
+      "Three departments. Find the clicking typewriter first. Listen as you move; these shelves make the echoes sound like doors."
+    ],
+    "epbr07": [
+      "archivist",
+      "Mara Venn. Household twelve. Retained by family. Mark one bell, one bell, then two bells."
+    ],
+    "epbr08": [
+      "pro",
+      "A person reduced to a sound and a stamp."
+    ],
+    "epbr09": [
+      "ear",
+      "That is the record for retained. Remember its little three-part signature. Now find the rattling chain to the east."
+    ],
+    "epbr10": [
+      "archivist",
+      "Ivo Tern. Household seventeen. Transferred to custodial care. Mark two bells, one bell, then one bell."
+    ],
+    "epbr11": [
+      "pro",
+      "Custodial care. What a lovely phrase to put over a locked door."
+    ],
+    "epbr12": [
+      "ear",
+      "The third should be a worn-out bell beside the dispatch desk. Try going back around the shelves."
+    ],
+    "epbr13": [
+      "archivist",
+      "Edda Sorn. Household nine. Status pending verification. Mark one bell, two bells, then one bell."
+    ],
+    "epbr14": [
+      "ear",
+      "Three signatures. Hear the one on the dispatch wax cylinder. Choose retained, transferred or pending. Keep your ears on the groups, not the pitch."
+    ],
+    "epbr15": [
+      "ear",
+      "No. Let me replay it. Count the spaces between the groups. No alarm if we make a mistake on a copy."
+    ],
+    "epbr16": [
+      "ear",
+      "Right. That determines the seal on this cylinder. But it is the original ledger we need."
+    ],
+    "epbr17": [
+      "tan",
+      "By order of the joint civic authority, all unauthorized copying of family records is forbidden."
+    ],
+    "epbr18": [
+      "pro",
+      "If we open the drawer, the alarm will reach the stairs. If we leave it, nobody has proof."
+    ],
+    "epbr19": [
+      "ear",
+      "We can take a rubbing of the names or leave the originals untouched. A rubbing will wake the old warning bell, so we will have to leave by the quieter passage."
+    ],
+    "epbr20": [
+      "pro",
+      "Take the rubbing. Names are all some families have left."
+    ],
+    "epbr21": [
+      "pro",
+      "Leave the pages. If they catch us, nobody gets told anything."
+    ],
+    "epbr22": [
+      "ear",
+      "The little clicking thing beside the exit is the alarm reset. Find it before we leave. Do not trail the loud bell; that leads back upstairs."
+    ],
+    "epbr23": [
+      "ear",
+      "This automatic audit is looking for the open drawer, not for us. Close the latch to cut the noise."
+    ],
+    "epbr24": [
+      "pro",
+      "I have the names. I wish I knew where to bring them."
+    ],
+    "epbr25": [
+      "ear",
+      "We know the words they used for the disappearances. That is a place to start."
+    ],
+    "epbr26": [
+      "pro",
+      "We need to keep going down."
+    ],
+    "epbw01": [
+      "ear",
+      "Water. Not a river; listen to the throb. This is something built to move water."
+    ],
+    "epbw02": [
+      "pro",
+      "Why would a crypt need pumps this big?"
+    ],
+    "epbw03": [
+      "ear",
+      "We are beneath Dusklight. Old systems kept the city alive long before they put their crosses on them."
+    ],
+    "epbw04": [
+      "ear",
+      "The sluice ahead is too deep to cross. Find the pump on the left. The repeating knock gets faster as you approach it."
+    ],
+    "epbw05": [
+      "pro",
+      "This thing is trying to work. It cannot get the water out."
+    ],
+    "epbw06": [
+      "ear",
+      "There are two pressure lines. When the pressure climbs, the pipe whistles. If we let it fall too far, there is a heavy knock. Hold the fill or drain control to bring it into the quiet band."
+    ],
+    "epbw07": [
+      "ear",
+      "Too high. Open the drain, not the fill."
+    ],
+    "epbw08": [
+      "ear",
+      "Too low. Let water into the line."
+    ],
+    "epbw09": [
+      "ear",
+      "There. The knocking stopped. The first gate has released."
+    ],
+    "epbw10": [
+      "pro",
+      "The smaller pipe feels hollow. It runs under the walkway."
+    ],
+    "epbw11": [
+      "ear",
+      "Follow the hollow tapping to the distribution bridge. It changes as we walk over the channels."
+    ],
+    "epbw12": [
+      "tan",
+      "Failure to maintain minimum head will result in redistribution of civic water allotment."
+    ],
+    "epbw13": [
+      "ear",
+      "Two branches. The east channel goes to the street cisterns. The west one goes further down. We need enough pressure in the lower branch, but the city will lose its supply if we shut the other one entirely."
+    ],
+    "epbw14": [
+      "pro",
+      "We can keep both alive. It will take longer."
+    ],
+    "epbw15": [
+      "pro",
+      "We cannot stay here. Send the pressure down."
+    ],
+    "epbw16": [
+      "ear",
+      "The side with the stronger surge is getting more water. Use the two branch valves. Balance them, then hold steady while the gate fills."
+    ],
+    "epbw17": [
+      "ear",
+      "The lower branch is losing water. Open its valve."
+    ],
+    "epbw18": [
+      "ear",
+      "Hear that thin rushing? The street channel is being starved. Open it a little more."
+    ],
+    "epbw19": [
+      "ear",
+      "Both channels are carrying water. The lower gate is opening slowly."
+    ],
+    "epbw20": [
+      "ear",
+      "Street branch shut. The lower gate is opening quickly."
+    ],
+    "epbw21": [
+      "ear",
+      "The floor is wet. Hear the falling water on the far side? That is the final drain. Follow it along the dry catwalk."
+    ],
+    "epbw22": [
+      "pro",
+      "The water smells wrong."
+    ],
+    "epbw23": [
+      "ear",
+      "The counterweight is stuck. Pull and release when the chain falls quiet. Listen for the latch to catch, then brace again."
+    ],
+    "epbw24": [
+      "ear",
+      "It is slipping. Release and let the counterweight settle. We have not lost the gate."
+    ],
+    "epbw25": [
+      "pro",
+      "There. It caught."
+    ],
+    "epbw26": [
+      "ear",
+      "You can hear the lower chamber now. The machinery up here was keeping that whole space drowned."
+    ],
+    "epbw27": [
+      "pro",
+      "Whatever they were hiding, it was not only under stone."
+    ],
+    "epbw28": [
+      "ear",
+      "The walkway is clear. Go through."
+    ],
+    "epbc01": [
+      "ear",
+      "A chapel. No congregation. Listen to how much of that room has disappeared behind the screens."
+    ],
+    "epbc02": [
+      "pro",
+      "The water and the machinery are gone. It is like being inside a breath."
+    ],
+    "epbc03": [
+      "ear",
+      "Do not trust the loudest sound in here. The altar is behind a stone wall; its echo will reach you through the side doors. We need to map the openings."
+    ],
+    "epbc04": [
+      "ear",
+      "The little drip marks the first opening. Walk to it. Notice how the reflection moves as you round the corner."
+    ],
+    "epbc05": [
+      "mum",
+      "A room need not be bright to be safe. A room needs a door that opens from the inside."
+    ],
+    "epbc06": [
+      "pro",
+      "Who was that meant for?"
+    ],
+    "epbc07": [
+      "ear",
+      "An old lesson cylinder. These rooms used to teach children to navigate by echo. Maybe before the church took over."
+    ],
+    "epbc08": [
+      "ear",
+      "Stand here and listen to these two calls. One echoes from the open side, the other dies behind a screen. Tell me which is clear."
+    ],
+    "epbc09": [
+      "ear",
+      "That was the screened one. Listen again; compare the tail and the two ears."
+    ],
+    "epbc10": [
+      "ear",
+      "Yes. An open path sounds nearer even when the source is further away."
+    ],
+    "epbc11": [
+      "ear",
+      "Find the chain on the far side. Pass through whichever opening makes the footsteps ring."
+    ],
+    "epbc12": [
+      "pro",
+      "There is a place to sit here. Worn wood under my fingers."
+    ],
+    "epbc13": [
+      "ear",
+      "Take a breath. We have spent all night listening for things trying to kill us. There must have been a time when sound meant something else."
+    ],
+    "epbc14": [
+      "pro",
+      "A voice through a wall meant somebody was home."
+    ],
+    "epbc15": [
+      "ear",
+      "Hold on to that."
+    ],
+    "epbc16": [
+      "archivist",
+      "Instruction record forty-five. The purpose of the exercise is to find a familiar voice without following a physical guide."
+    ],
+    "epbc17": [
+      "ear",
+      "The voice will ring from different recesses. Turn towards the source before you answer. Listen to its reflection, and press mark when it is in front of you."
+    ],
+    "epbc18": [
+      "ear",
+      "You are facing a reflection. Slowly turn until the voice is centred and clearer."
+    ],
+    "epbc19": [
+      "ear",
+      "We have the path. There is another lesson marked private. We can listen to a copy or shut it away and leave the room as we found it."
+    ],
+    "epbc20": [
+      "pro",
+      "Let me hear it."
+    ],
+    "epbc21": [
+      "pro",
+      "No. It belonged to someone. Leave it there."
+    ],
+    "epbc22": [
+      "archivist",
+      "Private record. In future sessions, no names are to be spoken. Each learner will be assigned a number. Water is to remain above the indicated line at all times."
+    ],
+    "epbc23": [
+      "pro",
+      "What kind of lesson needs water? What happened to the children?"
+    ],
+    "epbc24": [
+      "ear",
+      "I cannot answer that. Not yet."
+    ],
+    "epbc25": [
+      "ear",
+      "One last opening. Follow the single bell beyond the carved screen. This time hear the gap rather than the wall."
+    ],
+    "epbc26": [
+      "pro",
+      "Keep your voice where it is. I do not want to lose it."
+    ],
+    "epbc27": [
+      "ear",
+      "I am here."
+    ],
+    "epbc28": [
+      "ear",
+      "The door is open."
+    ],
+    "epc_t1": [
+      "pro",
+      "The whistle. Again. It travels through the pipes. I can't tell how far away he is."
+    ],
+    "epc_t2": [
+      "ear",
+      "Leave the vault. Look for a pump running on your right. I'm getting a maintenance map. It isn't a very honest map."
+    ],
+    "epc_t3": [
+      "pro",
+      "They wrote down everything we said. Everything we drank. Except what happened to us."
+    ],
+    "epc_t4": [
+      "ear",
+      "You can decide what that means when you're out of there. Right now, listen. That water goes somewhere."
+    ],
+    "epc_t5": [
+      "tan",
+      "Pressure crew. Please keep your boots clean. Remember, the products of the church are not for personal use."
+    ],
+    "epc_t6": [
+      "w1",
+      "Sweep from the manifold. Search the access shafts after. If anyone runs, follow the feet."
+    ],
+    "epc_t7": [
+      "ear",
+      "There are two sides to this passage. A guard is walking between them. Keep moving forward on the quieter side. The hatch is knocking at the far end."
+    ],
+    "epc_t8": [
+      "ear",
+      "Tap Crouch to switch to quiet footsteps. Left and right shift across the passage. Hold Forward to advance. You don't have to hold two buttons at once."
+    ],
+    "epc_t9": [
+      "ear",
+      "When the pump lets off steam, its noise covers your boots. Move quickly then. If the guard hears you, move away and crouch. Don't give him the same sound twice."
+    ],
+    "epc_t10": [
+      "pro",
+      "That pump has a pulse. Fine. I'll borrow it."
+    ],
+    "epc_t11": [
+      "w1",
+      "Who was that?"
+    ],
+    "epc_t12": [
+      "w1",
+      "Stop. Where are you?"
+    ],
+    "epc_t13": [
+      "ear",
+      "He's coming towards that sound. Change sides while he's searching. Stay quiet."
+    ],
+    "epc_t14": [
+      "ear",
+      "Back under the inlet. Catch your breath. We know where he is now. Try the other side."
+    ],
+    "epc_t15": [
+      "pro",
+      "The latch. Made it."
+    ],
+    "epc_t16": [
+      "tan",
+      "Water transfer complete. Manual isolation permitted only by authorized persons. Authorized persons must submit a request in triplicate."
+    ],
+    "epc_t17": [
+      "pro",
+      "I'll submit a request to get murdered in triplicate, shall I?"
+    ],
+    "epc_t18": [
+      "ear",
+      "That's probably a different form. Hold a moment. I can hear people on your circuit."
+    ],
+    "epc_t19": [
+      "w2",
+      "Drain branch clear. Moving to the west pipe."
+    ],
+    "epc_t20": [
+      "ear",
+      "The next passage is narrow, with running water on the left. Stay near it for cover. Another warden is sweeping between the banks. Listen to his boots, not the echoes."
+    ],
+    "epc_t21": [
+      "pro",
+      "There are names scratched into this rail. Not numbers. Names."
+    ],
+    "epc_t22": [
+      "ear",
+      "People don't stop being people just because someone changes the label on their door."
+    ],
+    "epc_t23": [
+      "pro",
+      "There's a capsule jammed under the drain cover. Something's inside."
+    ],
+    "epc_t24": [
+      "ear",
+      "You can take the capsule, or leave their little hiding place intact. Left to carry it. Right to leave it."
+    ],
+    "epc_t25": [
+      "pro",
+      "I'm taking it. Whoever put this here wanted it to leave the building."
+    ],
+    "epc_t26": [
+      "pro",
+      "I'll leave it. If someone's coming back for this, it ought to be here."
+    ],
+    "epc_t27": [
+      "ear",
+      "One more passage. The far hatch is almost silent. Its release bolt clicks twice. The guard here is quicker. Break away from his search before you advance."
+    ],
+    "epc_t28": [
+      "w1",
+      "The captain wants one person. Don't bring me a list of people who might be him."
+    ],
+    "epc_t29": [
+      "pro",
+      "He knew to come down here."
+    ],
+    "epc_t30": [
+      "ear",
+      "Up that iron stair. The roof relay is our next way out. Keep your radio low. The towers used to be the city's ears."
+    ],
+    "epc_b1": [
+      "pro",
+      "That's the first open air I've felt since we went in."
+    ],
+    "epc_b2": [
+      "ear",
+      "Don't get sentimental. You're standing on a listening tower built out of old train equipment. It wasn't exactly new before the world ended."
+    ],
+    "epc_b3": [
+      "tan",
+      "Dusklight municipal emergency channel. All households are instructed to listen for the authorized voice."
+    ],
+    "epc_b4": [
+      "pro",
+      "One voice. Everybody else quiet."
+    ],
+    "epc_b5": [
+      "ear",
+      "We need to tell the next relay to open a service door. Three switches are connected to three signal bells. I'm sending you their positions one at a time."
+    ],
+    "epc_b6": [
+      "ear",
+      "You will hear a reference signal and three possible replies. Left, middle, or right. Select the reply with the same number of knocks. No need to identify the pitch."
+    ],
+    "epc_b7": [
+      "pro",
+      "Short call. Short reply. Like a knock on a door."
+    ],
+    "epc_b8": [
+      "ear",
+      "That's the one. The relay woke up."
+    ],
+    "epc_b9": [
+      "ear",
+      "Wrong circuit. Nothing damaged. Listen again and choose the matching knocks."
+    ],
+    "epc_b10": [
+      "tan",
+      "Unauthorized speech detected. Please remain at your assigned listening position."
+    ],
+    "epc_b11": [
+      "ear",
+      "There's a recording coming through this one. A dead channel, I think."
+    ],
+    "epc_b12": [
+      "tape",
+      "Maintenance log. We took the east receiver down at dusk. People were calling from below. There will be no more calls logged after tonight."
+    ],
+    "epc_b13": [
+      "pro",
+      "They simply stopped listening."
+    ],
+    "epc_b14": [
+      "ear",
+      "We'll keep ours open. One more relay."
+    ],
+    "epc_b15": [
+      "ear",
+      "The service gate is unlocked. Now comes the bad bit. There are two open gantries through the wind. Follow the rope rubbing at the far end."
+    ],
+    "epc_b16": [
+      "ear",
+      "Hold Forward to step across. A sudden gust will push you off balance. Stop moving and hold the opposite side to straighten up. Your boot scraping tells you you're leaning."
+    ],
+    "epc_b17": [
+      "pro",
+      "When did you become an expert on rooftops?"
+    ],
+    "epc_b18": [
+      "ear",
+      "I am an expert on not being found. A roof is just somewhere somebody hasn't looked yet."
+    ],
+    "epc_b19": [
+      "ear",
+      "The wind's shifted. Stay on the rail. Then go."
+    ],
+    "epc_b20": [
+      "pro",
+      "It's all space under my feet. Don't think about that."
+    ],
+    "epc_b21": [
+      "ear",
+      "You're holding the safety cable. That was close. Straighten up, and try those last steps again."
+    ],
+    "epc_b22": [
+      "ear",
+      "Second gantry. This one's steel. The wind comes from the other side now. Use short steps. Let the rope take your weight when you stop."
+    ],
+    "epc_b23": [
+      "pro",
+      "There's a whole city down there. People who think the church knows what it's doing."
+    ],
+    "epc_b24": [
+      "ear",
+      "Some of them do. Some just want tomorrow to be less frightening than yesterday."
+    ],
+    "epc_b25": [
+      "pro",
+      "I can hear the service door."
+    ],
+    "epc_b26": [
+      "ear",
+      "Through it. A descending stair, right to the bell chamber. The captain's crossed over beneath you. He's coming up."
+    ],
+    "epc_b27": [
+      "pro",
+      "He's not going to stop."
+    ],
+    "epc_b28": [
+      "ear",
+      "Neither are you. Whatever Lara taught you, now might be a good time to remember it."
+    ],
+    "epc_h1": [
+      "cha",
+      "Come. The bells are still moving. The old passage is under their frame. They won't hear us between the strokes."
+    ],
+    "epc_h2": [
+      "pro",
+      "You make it sound as if we've done this before."
+    ],
+    "epc_h3": [
+      "cha",
+      "We did. Not here. Not exactly."
+    ],
+    "epc_h4": [
+      "cha",
+      "Three catches in the passage. I can hold the other end if you choose which catch to pull. Listen for my finger tapping, and press the same side."
+    ],
+    "epc_h5": [
+      "pro",
+      "You're going to have to trust me to get it right."
+    ],
+    "epc_h6": [
+      "cha",
+      "I do."
+    ],
+    "epc_h7": [
+      "cha",
+      "That's it. I've got the weight."
+    ],
+    "epc_h8": [
+      "cha",
+      "Other catch. Don't worry. Let it settle and listen again."
+    ],
+    "epc_h9": [
+      "pro",
+      "There are little shoes in this cupboard."
+    ],
+    "epc_h10": [
+      "cha",
+      "They never threw anything away."
+    ],
+    "epc_h11": [
+      "cha",
+      "Wait. The floor opens into water here. I can walk the edge. You follow the handrail."
+    ],
+    "epc_h12": [
+      "cha",
+      "Use Forward along the rail. When I tap to the left or right, follow that side. If I stop tapping, stop walking. There are breaks in the rail."
+    ],
+    "epc_h13": [
+      "pro",
+      "Don't let go."
+    ],
+    "epc_h14": [
+      "cha",
+      "Not yet."
+    ],
+    "epc_h15": [
+      "cha",
+      "The rail's broken there. Back one step. Follow the tap."
+    ],
+    "epc_h16": [
+      "pro",
+      "You said the old passage. Did you come to look for me?"
+    ],
+    "epc_h17": [
+      "cha",
+      "I came to find the person who knew the way."
+    ],
+    "epc_h18": [
+      "pro",
+      "That isn't an answer."
+    ],
+    "epc_h19": [
+      "cha",
+      "It is tonight."
+    ],
+    "epc_h20": [
+      "cha",
+      "This is the stair. Stay close enough that I can hear you breathe."
+    ],
+    "epc_r1": [
+      "pro",
+      "No. I can't. I have the tape."
+    ],
+    "epc_r2": [
+      "ear",
+      "I've got a pickup point outside the bell yard. Follow the dispatch motor. But you have to get yourself through the yard first."
+    ],
+    "epc_r3": [
+      "pro",
+      "He's still back there."
+    ],
+    "epc_r4": [
+      "ear",
+      "Delivery cranes move crates through the passage. Cross one lane at a time. The crossing buzzer sounds when the track is clear. Hold Forward through the opening. Stop at the clank of the barriers."
+    ],
+    "epc_r5": [
+      "ear",
+      "Don't hurry after the crane sound. Wait for the clear buzzer, then move. If you miss it, another opening will come."
+    ],
+    "epc_r6": [
+      "tan",
+      "Operational staff have right of way. All other personnel should keep their hands visible."
+    ],
+    "epc_r7": [
+      "pro",
+      "Good luck with that."
+    ],
+    "epc_r8": [
+      "ear",
+      "Crane coming through. Get back against the post. You're safe there. Wait for the next opening."
+    ],
+    "epc_r9": [
+      "ear",
+      "That's one lane. Two to go. You can hear the motor nearer now."
+    ],
+    "epc_r10": [
+      "w1",
+      "Check the loading platform. I'll keep the stair clear."
+    ],
+    "epc_r11": [
+      "pro",
+      "I think they've seen me."
+    ],
+    "epc_r12": [
+      "ear",
+      "Keep moving only when that track is clear. Getting there alive is more important than getting there first."
+    ],
+    "epc_r13": [
+      "pro",
+      "Did you know who he'd turn out to be?"
+    ],
+    "epc_r14": [
+      "ear",
+      "I knew what the job was. That's all I knew when this started."
+    ],
+    "epc_r15": [
+      "pro",
+      "That's not quite the same thing."
+    ],
+    "epc_r16": [
+      "ear",
+      "Last bit: the loading ramp forks. The dispatch motor is hidden underneath the awning. Follow where the engine is loudest and move forward, steering left and right. I'll get round to the other side."
+    ],
+    "epc_r17": [
+      "pro",
+      "There. An engine. Not the crane."
+    ],
+    "epc_r18": [
+      "ear",
+      "That's our way out. Keep going. I'm nearly with you."
+    ],
+    "epc_r19": [
+      "pro",
+      "Don't let this have been for nothing."
+    ],
+    "epc_r20": [
+      "ear",
+      "We're not finished yet."
+    ],
+    "epc_b29": [
+      "ear",
+      "That capsule you found fits the reader. Plug it in. We can hear what they cut from the records. One more signal for this recorder."
+    ],
+    "epc_t31": [
+      "ear",
+      "There are loose bolts underfoot. If you are cornered, Throw sends one at the opposite wall. He will search for that noise instead of your feet. You have one bolt in each passage."
+    ],
+    "epd01": [
+      "pro",
+      "The bell is gone. Even my footsteps sound different."
+    ],
+    "epd02": [
+      "ear",
+      "This is the examination ward. The archive led us here. There are records on the other side of it, but keep your voice down."
+    ],
+    "epd03": [
+      "mum",
+      "The quiet, little boy. Do you remember how the quiet sounded?"
+    ],
+    "epd04": [
+      "archivist",
+      "Listening examination register. The applicant must identify the source, then decide what occurred. The record is more important than the applicant."
+    ],
+    "epd05": [
+      "pro",
+      "They had people listening to recordings in here. The dates have been scratched out."
+    ],
+    "epd06": [
+      "sys",
+      "Follow the mechanical ticking through the first doorway. Hold Listen when the sound is directly ahead to examine the station."
+    ],
+    "epd07": [
+      "archivist",
+      "Examination one. Incident report: the gate shut, then the alarm sounded. The recording is attached."
+    ],
+    "epd08": [
+      "sys",
+      "Listen to the incident. Left if the gate shuts before the alarm. Right if the alarm sounds first. Middle replays it."
+    ],
+    "epd09": [
+      "pro",
+      "Someone has put the report in the wrong order. Or they wanted someone to believe it."
+    ],
+    "epd10": [
+      "ear",
+      "Keep going. Follow the sound of paper, not the voices coming through the wall."
+    ],
+    "epd11": [
+      "archivist",
+      "Examination two. One worker pulled the valve before the water rose. Compare the witness recording."
+    ],
+    "epd12": [
+      "sys",
+      "Left if the valve clanks before the water rises. Right if the water rises first. Middle replays it."
+    ],
+    "epd13": [
+      "mum",
+      "They asked you questions just like these. What happened first? What happened next?"
+    ],
+    "epd14": [
+      "pro",
+      "It was never the answer they wanted. It was knowing which answer they expected."
+    ],
+    "epd15": [
+      "sys",
+      "The next station is across the ward. Follow the distant pump. Listen through the opening, not through the wall."
+    ],
+    "epd16": [
+      "archivist",
+      "Examination three. The official account says the worker fled when the alarm sounded. The recording may establish when the footsteps began."
+    ],
+    "epd17": [
+      "sys",
+      "Left if the footsteps began before the alarm. Right if the alarm came first. Middle replays it."
+    ],
+    "epd18": [
+      "ear",
+      "That one sounds like a deliberate cover story. Don\u2019t lose the record."
+    ],
+    "epd19": [
+      "pro",
+      "The paper here is marked for destruction."
+    ],
+    "epd20": [
+      "sys",
+      "Follow the overhead creaking through the narrow passage. The next record is in a much larger room."
+    ],
+    "epd21": [
+      "archivist",
+      "Examination four. We have two accounts of a machinery failure. In one the valve came after the gate. In the other, the valve came before the gate."
+    ],
+    "epd22": [
+      "sys",
+      "Left if the valve clanked before the gate shut. Right if the gate shut before the valve. Middle replays it."
+    ],
+    "epd23": [
+      "mum",
+      "It is easier to believe a voice you know, even when the voice is lying."
+    ],
+    "epd24": [
+      "pro",
+      "Someone was careful to change these reports. But the sounds were still there."
+    ],
+    "epd25": [
+      "sys",
+      "The last station has a faint repeating signal beyond the partition. Follow its doorway and hold Listen."
+    ],
+    "epd26": [
+      "archivist",
+      "Examination five. A signal from the far side of the ward was heard immediately before a door slammed. Witnesses disagree which came first."
+    ],
+    "epd27": [
+      "sys",
+      "Left if the signal sounded before the door slammed. Right if the door slammed first. Middle replays it."
+    ],
+    "epd28": [
+      "ear",
+      "There is one more file. It is not about machinery. There are names on it."
+    ],
+    "epd29": [
+      "archivist",
+      "The list shall be made available to Security Force Nine. Families must remain in the district until further instruction."
+    ],
+    "epd30": [
+      "pro",
+      "If I keep the list, the people on it could be traced. If I destroy it, no one will know who was here."
+    ],
+    "epd31": [
+      "sys",
+      "Left, keep the record so the vanished can be accounted for. Right, destroy it so the names cannot be used against their families."
+    ],
+    "epd32": [
+      "pro",
+      "I will carry it. Not for the church. For the people written down here."
+    ],
+    "epd33": [
+      "pro",
+      "No more names for Force Nine to use. I have to leave the truth with the people who heard it."
+    ],
+    "epd34": [
+      "ear",
+      "Whatever you chose, keep moving. The real vault is ahead."
+    ],
+    "epd35": [
+      "ear",
+      "The people named in that ward deserve to know what happened. Whatever else you carry out tonight, keep the record safe."
+    ],
+    "epd36": [
+      "ear",
+      "You destroyed the names. Maybe that was the right call. We still know what we heard."
+    ],
+    "epd37": [
+      "sys",
+      "A correct account. The next recording is ready."
+    ],
+    "epd38": [
+      "sys",
+      "That does not fit what you heard. Listen once more."
+    ],
+    "epd39": [
+      "ear",
+      "There is a warden at the exit. You can slip through the maintenance hatch, or confront him."
+    ],
+    "epd40": [
+      "sys",
+      "Left, leave quietly through the hatch. Right, confront the warden."
+    ],
+    "epd41": [
+      "ear",
+      "If you fight, listen to his footsteps. Move to control distance. Hold Guard through a swing. Retreat or step away from electricity and chains. Strike when his armour rattles and you are close."
+    ],
+    "epd42": [
+      "pro",
+      "I do not want another fight. I will take the maintenance hatch."
+    ],
+    "epd43": [
+      "ear",
+      "Stay low and follow the clinking hatch. The passage bends to the right."
+    ],
+    "epd44": [
+      "w1",
+      "Intruder detected. Halt."
+    ],
+    "epd45": [
+      "ear",
+      "He is down. Get out now, before the others arrive."
+    ],
+    "epd46": [
+      "ear",
+      "You do not have to win every fight. Back away. Take the maintenance hatch."
+    ]
+  },
+  "index": {
+    "v_epaf01": [
+      16,
+      0,
+      52652
+    ],
+    "v_epaf02": [
+      16,
+      52652,
+      54332
+    ],
+    "v_epaf03": [
+      16,
+      106984,
+      25772
+    ],
+    "v_epaf04": [
+      16,
+      132756,
+      45428
+    ],
+    "v_epaf05": [
+      16,
+      178184,
+      58364
+    ],
+    "v_epaf06": [
+      16,
+      236548,
+      59372
+    ],
+    "v_epaf07": [
+      16,
+      295920,
+      28628
+    ],
+    "v_epaf08": [
+      16,
+      324548,
+      36524
+    ],
+    "v_epaf09": [
+      16,
+      361072,
+      52652
+    ],
+    "v_epaf10": [
+      16,
+      413724,
+      37532
+    ],
+    "v_epaf11": [
+      16,
+      451256,
+      33668
+    ],
+    "v_epaf12": [
+      16,
+      484924,
+      44924
+    ],
+    "v_epaf13": [
+      16,
+      529848,
+      45932
+    ],
+    "v_epaf14": [
+      16,
+      575780,
+      28628
+    ],
+    "v_epaf15": [
+      16,
+      604408,
+      37532
+    ],
+    "v_epaf16": [
+      16,
+      641940,
+      40892
+    ],
+    "v_epaf17": [
+      16,
+      682832,
+      55004
+    ],
+    "v_epaf18": [
+      16,
+      737836,
+      8468
+    ],
+    "v_epaf19": [
+      16,
+      746304,
+      35348
+    ],
+    "v_epaf20": [
+      16,
+      781652,
+      33164
+    ],
+    "v_epaf21": [
+      16,
+      814816,
+      57188
+    ],
+    "v_epaf22": [
+      16,
+      872004,
+      33668
+    ],
+    "v_epaf23": [
+      16,
+      905672,
+      33164
+    ],
+    "v_epaf24": [
+      16,
+      938836,
+      37532
+    ],
+    "v_epaf25": [
+      16,
+      976368,
+      34172
+    ],
+    "v_epaf26": [
+      16,
+      1010540,
+      38204
+    ],
+    "v_epaf27": [
+      16,
+      1048744,
+      37532
+    ],
+    "v_epaf28": [
+      16,
+      1086276,
+      45428
+    ],
+    "v_epaf29": [
+      16,
+      1131704,
+      80708
+    ],
+    "v_epaf30": [
+      16,
+      1212412,
+      6284
+    ],
+    "v_epar01": [
+      16,
+      1218696,
+      48788
+    ],
+    "v_epar02": [
+      16,
+      1267484,
+      63404
+    ],
+    "v_epar03": [
+      16,
+      1330888,
+      13004
+    ],
+    "v_epar04": [
+      16,
+      1343892,
+      71132
+    ],
+    "v_epar05": [
+      16,
+      1415024,
+      60548
+    ],
+    "v_epar06": [
+      16,
+      1475572,
+      33164
+    ],
+    "v_epar07": [
+      16,
+      1508736,
+      39212
+    ],
+    "v_epar08": [
+      16,
+      1547948,
+      21908
+    ],
+    "v_epar09": [
+      16,
+      1569856,
+      40388
+    ],
+    "v_epar10": [
+      16,
+      1610244,
+      42572
+    ],
+    "v_epar11": [
+      16,
+      1652816,
+      51644
+    ],
+    "v_epar12": [
+      16,
+      1704460,
+      24092
+    ],
+    "v_epar13": [
+      16,
+      1728552,
+      45932
+    ],
+    "v_epar14": [
+      16,
+      1774484,
+      42572
+    ],
+    "v_epar15": [
+      16,
+      1817056,
+      55004
+    ],
+    "v_epar16": [
+      16,
+      1872060,
+      33668
+    ],
+    "v_epar17": [
+      16,
+      1905728,
+      19724
+    ],
+    "v_epar18": [
+      16,
+      1925452,
+      61724
+    ],
+    "v_epar19": [
+      16,
+      1987176,
+      42572
+    ],
+    "v_epar20": [
+      16,
+      2029748,
+      22412
+    ],
+    "v_epar21": [
+      16,
+      2052160,
+      42572
+    ],
+    "v_epar22": [
+      16,
+      2094732,
+      34844
+    ],
+    "v_epar23": [
+      16,
+      2129576,
+      31988
+    ],
+    "v_epar24": [
+      16,
+      2161564,
+      45932
+    ],
+    "v_epar25": [
+      16,
+      2207496,
+      38708
+    ],
+    "v_epar26": [
+      16,
+      2246204,
+      17372
+    ],
+    "v_epar27": [
+      16,
+      2263576,
+      49964
+    ],
+    "v_epar28": [
+      16,
+      2313540,
+      42068
+    ],
+    "v_epar29": [
+      16,
+      2355608,
+      14012
+    ],
+    "v_epar30": [
+      16,
+      2369620,
+      25772
+    ],
+    "v_epal01": [
+      16,
+      2395392,
+      70124
+    ],
+    "v_epal02": [
+      16,
+      2465516,
+      25772
+    ],
+    "v_epal03": [
+      16,
+      2491288,
+      50972
+    ],
+    "v_epal04": [
+      16,
+      2542260,
+      61052
+    ],
+    "v_epal05": [
+      16,
+      2603312,
+      29804
+    ],
+    "v_epal06": [
+      16,
+      2633116,
+      80204
+    ],
+    "v_epal07": [
+      16,
+      2713320,
+      62732
+    ],
+    "v_epal08": [
+      16,
+      2776052,
+      48284
+    ],
+    "v_epal09": [
+      16,
+      2824336,
+      47108
+    ],
+    "v_epal10": [
+      16,
+      2871444,
+      31484
+    ],
+    "v_epal11": [
+      16,
+      2902928,
+      63908
+    ],
+    "v_epal12": [
+      16,
+      2966836,
+      55004
+    ],
+    "v_epal13": [
+      16,
+      3021840,
+      62732
+    ],
+    "v_epal14": [
+      16,
+      3084572,
+      42572
+    ],
+    "v_epal15": [
+      16,
+      3127144,
+      19052
+    ],
+    "v_epal16": [
+      16,
+      3146196,
+      44924
+    ],
+    "v_epal17": [
+      16,
+      3191120,
+      33668
+    ],
+    "v_epal18": [
+      16,
+      3224788,
+      33668
+    ],
+    "v_epal19": [
+      16,
+      3258456,
+      41564
+    ],
+    "v_epal20": [
+      16,
+      3300020,
+      48284
+    ],
+    "v_epal21": [
+      16,
+      3348304,
+      10148
+    ],
+    "v_epal22": [
+      16,
+      3358452,
+      22412
+    ],
+    "v_epal23": [
+      16,
+      3380864,
+      65084
+    ],
+    "v_epal24": [
+      16,
+      3445948,
+      50468
+    ],
+    "v_epal25": [
+      16,
+      3496416,
+      50468
+    ],
+    "v_epal26": [
+      16,
+      3546884,
+      31484
+    ],
+    "v_epal27": [
+      16,
+      3578368,
+      52148
+    ],
+    "v_epal28": [
+      16,
+      3630516,
+      44924
+    ],
+    "v_epal29": [
+      16,
+      3675440,
+      52652
+    ],
+    "v_epal30": [
+      16,
+      3728092,
+      41564
+    ],
+    "v_epal31": [
+      16,
+      3769656,
+      31484
+    ],
+    "v_epbr01": [
+      17,
+      0,
+      60548
+    ],
+    "v_epbr02": [
+      17,
+      60548,
+      60548
+    ],
+    "v_epbr03": [
+      17,
+      121096,
+      63404
+    ],
+    "v_epbr04": [
+      17,
+      184500,
+      45428
+    ],
+    "v_epbr05": [
+      17,
+      229928,
+      24764
+    ],
+    "v_epbr06": [
+      17,
+      254692,
+      63404
+    ],
+    "v_epbr07": [
+      17,
+      318096,
+      62732
+    ],
+    "v_epbr08": [
+      17,
+      380828,
+      29132
+    ],
+    "v_epbr09": [
+      17,
+      409960,
+      73484
+    ],
+    "v_epbr10": [
+      17,
+      483444,
+      85244
+    ],
+    "v_epbr11": [
+      17,
+      568688,
+      32492
+    ],
+    "v_epbr12": [
+      17,
+      601180,
+      45428
+    ],
+    "v_epbr13": [
+      17,
+      646608,
+      98684
+    ],
+    "v_epbr14": [
+      17,
+      745292,
+      75164
+    ],
+    "v_epbr15": [
+      17,
+      820456,
+      50468
+    ],
+    "v_epbr16": [
+      17,
+      870924,
+      43244
+    ],
+    "v_epbr17": [
+      17,
+      914168,
+      45932
+    ],
+    "v_epbr18": [
+      17,
+      960100,
+      56684
+    ],
+    "v_epbr19": [
+      17,
+      1016784,
+      90788
+    ],
+    "v_epbr20": [
+      17,
+      1107572,
+      24764
+    ],
+    "v_epbr21": [
+      17,
+      1132336,
+      27452
+    ],
+    "v_epbr22": [
+      17,
+      1159788,
+      77852
+    ],
+    "v_epbr23": [
+      17,
+      1237640,
+      49292
+    ],
+    "v_epbr24": [
+      17,
+      1286932,
+      28124
+    ],
+    "v_epbr25": [
+      17,
+      1315056,
+      37028
+    ],
+    "v_epbr26": [
+      17,
+      1352084,
+      23084
+    ],
+    "v_epbw01": [
+      17,
+      1375168,
+      48788
+    ],
+    "v_epbw02": [
+      17,
+      1423956,
+      14012
+    ],
+    "v_epbw03": [
+      17,
+      1437968,
+      42572
+    ],
+    "v_epbw04": [
+      17,
+      1480540,
+      54332
+    ],
+    "v_epbw05": [
+      17,
+      1534872,
+      41564
+    ],
+    "v_epbw06": [
+      17,
+      1576436,
+      98684
+    ],
+    "v_epbw07": [
+      17,
+      1675120,
+      22412
+    ],
+    "v_epbw08": [
+      17,
+      1697532,
+      20228
+    ],
+    "v_epbw09": [
+      17,
+      1717760,
+      29804
+    ],
+    "v_epbw10": [
+      17,
+      1747564,
+      26948
+    ],
+    "v_epbw11": [
+      17,
+      1774512,
+      39884
+    ],
+    "v_epbw12": [
+      17,
+      1814396,
+      38708
+    ],
+    "v_epbw13": [
+      17,
+      1853104,
+      91292
+    ],
+    "v_epbw14": [
+      17,
+      1944396,
+      36524
+    ],
+    "v_epbw15": [
+      17,
+      1980920,
+      25268
+    ],
+    "v_epbw16": [
+      17,
+      2006188,
+      53828
+    ],
+    "v_epbw17": [
+      17,
+      2060016,
+      26948
+    ],
+    "v_epbw18": [
+      17,
+      2086964,
+      37532
+    ],
+    "v_epbw19": [
+      17,
+      2124496,
+      39212
+    ],
+    "v_epbw20": [
+      17,
+      2163708,
+      32492
+    ],
+    "v_epbw21": [
+      17,
+      2196200,
+      52652
+    ],
+    "v_epbw22": [
+      17,
+      2248852,
+      30812
+    ],
+    "v_epbw23": [
+      17,
+      2279664,
+      71804
+    ],
+    "v_epbw24": [
+      17,
+      2351468,
+      40388
+    ],
+    "v_epbw25": [
+      17,
+      2391856,
+      14684
+    ],
+    "v_epbw26": [
+      17,
+      2406540,
+      49292
+    ],
+    "v_epbw27": [
+      17,
+      2455832,
+      33668
+    ],
+    "v_epbw28": [
+      17,
+      2489500,
+      17372
+    ],
+    "v_epbc01": [
+      17,
+      2506872,
+      46604
+    ],
+    "v_epbc02": [
+      17,
+      2553476,
+      38204
+    ],
+    "v_epbc03": [
+      17,
+      2591680,
+      74492
+    ],
+    "v_epbc04": [
+      17,
+      2666172,
+      49964
+    ],
+    "v_epbc05": [
+      17,
+      2716136,
+      72812
+    ],
+    "v_epbc06": [
+      17,
+      2788948,
+      10148
+    ],
+    "v_epbc07": [
+      17,
+      2799096,
+      74492
+    ],
+    "v_epbc08": [
+      17,
+      2873588,
+      53828
+    ],
+    "v_epbc09": [
+      17,
+      2927416,
+      35852
+    ],
+    "v_epbc10": [
+      17,
+      2963268,
+      30812
+    ],
+    "v_epbc11": [
+      17,
+      2994080,
+      38708
+    ],
+    "v_epbc12": [
+      17,
+      3032788,
+      26948
+    ],
+    "v_epbc13": [
+      17,
+      3059736,
+      93644
+    ],
+    "v_epbc14": [
+      17,
+      3153380,
+      28124
+    ],
+    "v_epbc15": [
+      17,
+      3181504,
+      7964
+    ],
+    "v_epbc16": [
+      17,
+      3189468,
+      70628
+    ],
+    "v_epbc17": [
+      17,
+      3260096,
+      76172
+    ],
+    "v_epbc18": [
+      17,
+      3336268,
+      50468
+    ],
+    "v_epbc19": [
+      17,
+      3386736,
+      70628
+    ],
+    "v_epbc20": [
+      17,
+      3457364,
+      8972
+    ],
+    "v_epbc21": [
+      17,
+      3466336,
+      26444
+    ],
+    "v_epbc22": [
+      17,
+      3492780,
+      121028
+    ],
+    "v_epbc23": [
+      17,
+      3613808,
+      34172
+    ],
+    "v_epbc24": [
+      17,
+      3647980,
+      25772
+    ],
+    "v_epbc25": [
+      17,
+      3673752,
+      50468
+    ],
+    "v_epbc26": [
+      17,
+      3724220,
+      24764
+    ],
+    "v_epbc27": [
+      17,
+      3748984,
+      9644
+    ],
+    "v_epbc28": [
+      17,
+      3758628,
+      8972
+    ],
+    "v_epc_t1": [
+      18,
+      0,
+      57188
+    ],
+    "v_epc_t2": [
+      18,
+      57188,
+      56012
+    ],
+    "v_epc_t3": [
+      18,
+      113200,
+      45428
+    ],
+    "v_epc_t4": [
+      18,
+      158628,
+      64412
+    ],
+    "v_epc_t5": [
+      18,
+      223040,
+      59372
+    ],
+    "v_epc_t6": [
+      18,
+      282412,
+      52652
+    ],
+    "v_epc_t7": [
+      18,
+      335064,
+      75164
+    ],
+    "v_epc_t8": [
+      18,
+      410228,
+      78524
+    ],
+    "v_epc_t9": [
+      18,
+      488752,
+      70124
+    ],
+    "v_epc_t10": [
+      18,
+      558876,
+      28628
+    ],
+    "v_epc_t11": [
+      18,
+      587504,
+      6788
+    ],
+    "v_epc_t12": [
+      18,
+      594292,
+      15692
+    ],
+    "v_epc_t13": [
+      18,
+      609984,
+      38204
+    ],
+    "v_epc_t14": [
+      18,
+      648188,
+      45428
+    ],
+    "v_epc_t15": [
+      18,
+      693616,
+      15692
+    ],
+    "v_epc_t16": [
+      18,
+      709308,
+      70628
+    ],
+    "v_epc_t17": [
+      18,
+      779936,
+      25268
+    ],
+    "v_epc_t18": [
+      18,
+      805204,
+      52652
+    ],
+    "v_epc_t19": [
+      18,
+      857856,
+      23588
+    ],
+    "v_epc_t20": [
+      18,
+      881444,
+      80204
+    ],
+    "v_epc_t21": [
+      18,
+      961648,
+      39212
+    ],
+    "v_epc_t22": [
+      18,
+      1000860,
+      39212
+    ],
+    "v_epc_t23": [
+      18,
+      1040072,
+      49292
+    ],
+    "v_epc_t24": [
+      18,
+      1089364,
+      43748
+    ],
+    "v_epc_t25": [
+      18,
+      1133112,
+      37532
+    ],
+    "v_epc_t26": [
+      18,
+      1170644,
+      38708
+    ],
+    "v_epc_t27": [
+      18,
+      1209352,
+      84068
+    ],
+    "v_epc_t28": [
+      18,
+      1293420,
+      42572
+    ],
+    "v_epc_t29": [
+      18,
+      1335992,
+      11324
+    ],
+    "v_epc_t30": [
+      18,
+      1347316,
+      77852
+    ],
+    "v_epc_b1": [
+      18,
+      1425168,
+      20732
+    ],
+    "v_epc_b2": [
+      18,
+      1445900,
+      61724
+    ],
+    "v_epc_b3": [
+      18,
+      1507624,
+      48284
+    ],
+    "v_epc_b4": [
+      18,
+      1555908,
+      28124
+    ],
+    "v_epc_b5": [
+      18,
+      1584032,
+      86252
+    ],
+    "v_epc_b6": [
+      18,
+      1670284,
+      92468
+    ],
+    "v_epc_b7": [
+      18,
+      1762752,
+      28124
+    ],
+    "v_epc_b8": [
+      18,
+      1790876,
+      18044
+    ],
+    "v_epc_b9": [
+      18,
+      1808920,
+      40388
+    ],
+    "v_epc_b10": [
+      18,
+      1849308,
+      49964
+    ],
+    "v_epc_b11": [
+      18,
+      1899272,
+      26948
+    ],
+    "v_epc_b12": [
+      18,
+      1926220,
+      85244
+    ],
+    "v_epc_b13": [
+      18,
+      2011464,
+      25772
+    ],
+    "v_epc_b14": [
+      18,
+      2037236,
+      24764
+    ],
+    "v_epc_b15": [
+      18,
+      2062000,
+      65084
+    ],
+    "v_epc_b16": [
+      18,
+      2127084,
+      98012
+    ],
+    "v_epc_b17": [
+      18,
+      2225096,
+      29804
+    ],
+    "v_epc_b18": [
+      18,
+      2254900,
+      73988
+    ],
+    "v_epc_b19": [
+      18,
+      2328888,
+      25772
+    ],
+    "v_epc_b20": [
+      18,
+      2354660,
+      42068
+    ],
+    "v_epc_b21": [
+      18,
+      2396728,
+      49292
+    ],
+    "v_epc_b22": [
+      18,
+      2446020,
+      68948
+    ],
+    "v_epc_b23": [
+      18,
+      2514968,
+      33668
+    ],
+    "v_epc_b24": [
+      18,
+      2548636,
+      35852
+    ],
+    "v_epc_b25": [
+      18,
+      2584488,
+      11828
+    ],
+    "v_epc_b26": [
+      18,
+      2596316,
+      55004
+    ],
+    "v_epc_b27": [
+      18,
+      2651320,
+      15692
+    ],
+    "v_epc_b28": [
+      18,
+      2667012,
+      34172
+    ],
+    "v_epc_h1": [
+      18,
+      2701184,
+      53324
+    ],
+    "v_epc_h2": [
+      18,
+      2754508,
+      32492
+    ],
+    "v_epc_h3": [
+      18,
+      2787000,
+      25268
+    ],
+    "v_epc_h4": [
+      18,
+      2812268,
+      65084
+    ],
+    "v_epc_h5": [
+      18,
+      2877352,
+      18548
+    ],
+    "v_epc_h6": [
+      18,
+      2895900,
+      5108
+    ],
+    "v_epc_h7": [
+      18,
+      2901008,
+      16868
+    ],
+    "v_epc_h8": [
+      18,
+      2917876,
+      35348
+    ],
+    "v_epc_h9": [
+      18,
+      2953224,
+      15188
+    ],
+    "v_epc_h10": [
+      18,
+      2968412,
+      14012
+    ],
+    "v_epc_h11": [
+      18,
+      2982424,
+      49964
+    ],
+    "v_epc_h12": [
+      18,
+      3032388,
+      75164
+    ],
+    "v_epc_h13": [
+      18,
+      3107552,
+      8468
+    ],
+    "v_epc_h14": [
+      18,
+      3116020,
+      6284
+    ],
+    "v_epc_h15": [
+      18,
+      3122304,
+      32492
+    ],
+    "v_epc_h16": [
+      18,
+      3154796,
+      23588
+    ],
+    "v_epc_h17": [
+      18,
+      3178384,
+      22412
+    ],
+    "v_epc_h18": [
+      18,
+      3200796,
+      14012
+    ],
+    "v_epc_h19": [
+      18,
+      3214808,
+      8468
+    ],
+    "v_epc_h20": [
+      18,
+      3223276,
+      36524
+    ],
+    "v_epc_r1": [
+      18,
+      3259800,
+      25268
+    ],
+    "v_epc_r2": [
+      18,
+      3285068,
+      52148
+    ],
+    "v_epc_r3": [
+      18,
+      3337216,
+      8972
+    ],
+    "v_epc_r4": [
+      18,
+      3346188,
+      91964
+    ],
+    "v_epc_r5": [
+      18,
+      3438152,
+      50468
+    ],
+    "v_epc_r6": [
+      18,
+      3488620,
+      37532
+    ],
+    "v_epc_r7": [
+      18,
+      3526152,
+      7292
+    ],
+    "v_epc_r8": [
+      18,
+      3533444,
+      64412
+    ],
+    "v_epc_r9": [
+      18,
+      3597856,
+      24092
+    ],
+    "v_epc_r10": [
+      18,
+      3621948,
+      32492
+    ],
+    "v_epc_r11": [
+      18,
+      3654440,
+      21404
+    ],
+    "v_epc_r12": [
+      18,
+      3675844,
+      44252
+    ],
+    "v_epc_r13": [
+      18,
+      3720096,
+      14684
+    ],
+    "v_epc_r14": [
+      18,
+      3734780,
+      28124
+    ],
+    "v_epc_r15": [
+      18,
+      3762904,
+      14684
+    ],
+    "v_epc_r16": [
+      18,
+      3777588,
+      102044
+    ],
+    "v_epc_r17": [
+      18,
+      3879632,
+      22412
+    ],
+    "v_epc_r18": [
+      18,
+      3902044,
+      32492
+    ],
+    "v_epc_r19": [
+      18,
+      3934536,
+      15692
+    ],
+    "v_epc_r20": [
+      18,
+      3950228,
+      10652
+    ],
+    "v_epc_b29": [
+      18,
+      3960880,
+      66764
+    ],
+    "v_epc_t31": [
+      18,
+      4027644,
+      73484
+    ],
+    "v_epd01": [
+      19,
+      0,
+      38708
+    ],
+    "v_epd02": [
+      19,
+      38708,
+      64412
+    ],
+    "v_epd03": [
+      19,
+      103120,
+      42068
+    ],
+    "v_epd04": [
+      19,
+      145188,
+      93644
+    ],
+    "v_epd05": [
+      19,
+      238832,
+      58364
+    ],
+    "v_epd06": [
+      19,
+      297196,
+      58364
+    ],
+    "v_epd07": [
+      19,
+      355560,
+      62228
+    ],
+    "v_epd08": [
+      19,
+      417788,
+      82892
+    ],
+    "v_epd09": [
+      19,
+      500680,
+      35852
+    ],
+    "v_epd10": [
+      19,
+      536532,
+      32492
+    ],
+    "v_epd11": [
+      19,
+      569024,
+      65588
+    ],
+    "v_epd12": [
+      19,
+      634612,
+      55004
+    ],
+    "v_epd13": [
+      19,
+      689616,
+      63908
+    ],
+    "v_epd14": [
+      19,
+      753524,
+      32492
+    ],
+    "v_epd15": [
+      19,
+      786016,
+      56012
+    ],
+    "v_epd16": [
+      19,
+      842028,
+      70628
+    ],
+    "v_epd17": [
+      19,
+      912656,
+      64412
+    ],
+    "v_epd18": [
+      19,
+      977068,
+      30308
+    ],
+    "v_epd19": [
+      19,
+      1007376,
+      20228
+    ],
+    "v_epd20": [
+      19,
+      1027604,
+      43748
+    ],
+    "v_epd21": [
+      19,
+      1071352,
+      96332
+    ],
+    "v_epd22": [
+      19,
+      1167684,
+      57692
+    ],
+    "v_epd23": [
+      19,
+      1225376,
+      35348
+    ],
+    "v_epd24": [
+      19,
+      1260724,
+      35852
+    ],
+    "v_epd25": [
+      19,
+      1296576,
+      53828
+    ],
+    "v_epd26": [
+      19,
+      1350404,
+      77852
+    ],
+    "v_epd27": [
+      19,
+      1428256,
+      68948
+    ],
+    "v_epd28": [
+      19,
+      1497204,
+      35348
+    ],
+    "v_epd29": [
+      19,
+      1532552,
+      62732
+    ],
+    "v_epd30": [
+      19,
+      1595284,
+      53828
+    ],
+    "v_epd31": [
+      19,
+      1649112,
+      60044
+    ],
+    "v_epd32": [
+      19,
+      1709156,
+      39884
+    ],
+    "v_epd33": [
+      19,
+      1749040,
+      57188
+    ],
+    "v_epd34": [
+      19,
+      1806228,
+      35348
+    ],
+    "v_epd35": [
+      19,
+      1841576,
+      60548
+    ],
+    "v_epd36": [
+      19,
+      1902124,
+      42572
+    ],
+    "v_epd37": [
+      19,
+      1944696,
+      22412
+    ],
+    "v_epd38": [
+      19,
+      1967108,
+      35852
+    ],
+    "v_epd39": [
+      19,
+      2002960,
+      33164
+    ],
+    "v_epd40": [
+      19,
+      2036124,
+      45428
+    ],
+    "v_epd41": [
+      19,
+      2081552,
+      133964
+    ],
+    "v_epd42": [
+      19,
+      2215516,
+      41564
+    ],
+    "v_epd43": [
+      19,
+      2257080,
+      34844
+    ],
+    "v_epd44": [
+      19,
+      2291924,
+      16364
+    ],
+    "v_epd45": [
+      19,
+      2308288,
+      33668
+    ],
+    "v_epd46": [
+      19,
+      2341956,
+      34844
+    ]
+  }
+}

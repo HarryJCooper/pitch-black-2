@@ -1,0 +1,206 @@
+[
+  {
+    "id": "nm_market_arrival",
+    "speaker": "ear",
+    "text": "District Five. Slater knows where Force Nine took the pumping-station evidence. Hear that arcade tune? That's him. No rush, not yet.",
+    "direction": "Quiet urgency, then relief; listen to the square between the first and second statements. Intimate radio, not a tutorial."
+  },
+  {
+    "id": "nm_market_notice",
+    "speaker": "tan",
+    "text": "Citizens. The public silence inspection has been postponed. Please make yourselves audible so we can tell who's being quiet.",
+    "direction": "Cheerful official PA absurdity, unhurried bureaucratic cadence."
+  },
+  {
+    "id": "nm_market_notice2",
+    "speaker": "tan",
+    "text": "Missing workers are to report to the Department of Missing Workers. Attendance is compulsory.",
+    "direction": "Formal, bright authoritarian announcement; no awareness of irony."
+  },
+  {
+    "id": "nm_market_passer",
+    "speaker": "passer",
+    "text": "They say the Department misplaced the list of missing people.",
+    "direction": "Low aside, lightly amused, look over shoulder."
+  },
+  {
+    "id": "nm_market_passer_reply",
+    "speaker": "passer",
+    "text": "Well, at least the list has joined them.",
+    "direction": "Dry quick reply, quietly funny, then stop abruptly."
+  },
+  {
+    "id": "nm_post_prompt",
+    "speaker": "ear",
+    "text": "That wire's still live. There is a receiver behind the shutter. Try its switch.",
+    "direction": "Intrigued whisper, short imperative after a pause."
+  },
+  {
+    "id": "nm_post_tune",
+    "speaker": "sys",
+    "text": "Turn towards the receiver and hold Listen. Let the message finish. Release Listen, then press Interact if you want to leave.",
+    "direction": "Clear measured accessible instruction, no dramatic affect."
+  },
+  {
+    "id": "nm_post_transmission",
+    "speaker": "w1",
+    "text": "Control to Lantern House. Transfer complete. Keep the service stair clear until sixth bell. Repeat, service stair clear.",
+    "direction": "Clipped muttered radio dispatch, compressed, matter-of-fact, no theatrical menace."
+  },
+  {
+    "id": "nm_post_ack",
+    "speaker": "ear",
+    "text": "Lantern House. Service stair. That's a useful scrap, isn't it? Keep it in mind.",
+    "direction": "Recognition in the first words; quietly energized, not exposition."
+  },
+  {
+    "id": "nm_memorial",
+    "speaker": "archivist",
+    "text": "One bell for each missing worker. They took the names from the wall, so we listen for the sound instead.",
+    "direction": "Quiet dignity, almost conversational; weight on names."
+  },
+  {
+    "id": "nm_memorial_saved",
+    "speaker": "archivist",
+    "text": "Shaun's bell is quiet tonight. Whatever happened down there, someone brought him out.",
+    "direction": "Gentle, grateful, no melodrama."
+  },
+  {
+    "id": "nm_memorial_left",
+    "speaker": "archivist",
+    "text": "They rang Shaun's bell again this morning. Nobody knows if he'll come back. We ring it until somebody does.",
+    "direction": "Measured grief; restrained, final sentence a quiet act of defiance."
+  },
+  {
+    "id": "nm_market_door",
+    "speaker": "bnc",
+    "text": "Private arcade. Rules of the house. The Ministry's not invited, and neither are you without a password.",
+    "direction": "Close, brusque and amused, suspicious under the joke."
+  },
+  {
+    "id": "nm_market_password",
+    "speaker": "bnc",
+    "text": "Ears. Right. Mind you don't let your voice carry past the counter.",
+    "direction": "Guarded relief; warning delivered sotto voce."
+  },
+  {
+    "id": "nm_arcade_arrival",
+    "speaker": "ear",
+    "text": "Listen. We're inside. That's the cabinet in Slater's back room. Find him when you're ready; the Ministry can't hear over all this racket.",
+    "direction": "A breath of relief, bemused warmth, not hurried. Radio intimacy."
+  },
+  {
+    "id": "nm_arcade_radio",
+    "speaker": "w2",
+    "text": "Lantern House receiving. Every crate accounted for. Every worker accounted for. End of transmission.",
+    "direction": "Clipped official radio voice, unnervingly blank and certain."
+  },
+  {
+    "id": "nm_arcade_radio_known",
+    "speaker": "pro",
+    "text": "Same transfer. They said the service stair was clear. So they're using the church to hide it.",
+    "direction": "Quiet connecting-the-dots, thoughtful."
+  },
+  {
+    "id": "nm_arcade_radio_unknown",
+    "speaker": "ear",
+    "text": "Did you catch that? The church is receiving crates. And they talk about workers as if they're cargo.",
+    "direction": "Concerned, quietly connecting evidence, not a spoiler."
+  },
+  {
+    "id": "nm_arcade_hello",
+    "speaker": "sla",
+    "text": "And now, an audience! Excellent. Haven't had a real game since Tuesday. Come closer, sunshine.",
+    "direction": "Showman, quick bright projection then warm close invitation."
+  },
+  {
+    "id": "nm_arcade_suspicion",
+    "speaker": "sla",
+    "text": "You want to talk about the pumping station in the middle of my shop? Are you trying to get me arrested?",
+    "direction": "The performance drops; abrupt private whisper, genuine fear."
+  },
+  {
+    "id": "nm_arcade_cover",
+    "speaker": "sla",
+    "text": "We'll play. They hear a racket, I keep my business. You keep the ball coming, I'll tell you what I know.",
+    "direction": "Quieter conspiratorial explanation, grows playful on last phrase."
+  },
+  {
+    "id": "nm_arcade_mid",
+    "speaker": "sla",
+    "text": "Steady now. People in uniform took boxes from the station. Keep playing. Don't look over your shoulder.",
+    "direction": "First playful, then a narrow whisper with a fearful edge; keep concise."
+  },
+  {
+    "id": "nm_arcade_won",
+    "speaker": "sla",
+    "text": "That's my reputation gone. Right, come in close. They moved the evidence to the church vault.",
+    "direction": "Mock indignation gives way to private serious admission."
+  },
+  {
+    "id": "nm_arcade_lost",
+    "speaker": "sla",
+    "text": "Well, there's no one policing the scoreboard. You gave us enough noise. They moved the evidence to the church vault.",
+    "direction": "Affectionately teasing, then low confidential and reassuring."
+  },
+  {
+    "id": "nm_arcade_vault",
+    "speaker": "sla",
+    "text": "The Lantern House, far end of the nave. The bells mask your steps. If they stop, freeze. Their ears are better than mine.",
+    "direction": "Practical whispered urgency, clear timing instructions on short sentences."
+  },
+  {
+    "id": "nm_church_entry",
+    "speaker": "ear",
+    "text": "Twenty steps and the city's gone. Listen to the space. The great bell comes from the gate; it's safe on this side. Explore if you need to.",
+    "direction": "Awe, almost breathless; then practical quiet reassurance."
+  },
+  {
+    "id": "nm_church_cache_known",
+    "speaker": "ear",
+    "text": "The service stair from the radio. Under the bottom step, someone's left a little pouch of stones. Take one.",
+    "direction": "A pleased whisper; tactile recognition not theatrical."
+  },
+  {
+    "id": "nm_church_cache_unknown",
+    "speaker": "ear",
+    "text": "There's a pouch under that stair. Stones. Somebody's been leaving help for whoever comes next.",
+    "direction": "Whisper, discovery, hopeful."
+  },
+  {
+    "id": "nm_church_chapel",
+    "speaker": "pre",
+    "text": "They make us report the names we hear. I used to ring for weddings. Now I ring for the missing. I can keep the nave bell going a little longer for you.",
+    "direction": "A hesitant private confession, a small act of courage toward the end."
+  },
+  {
+    "id": "nm_church_chapel_ack",
+    "speaker": "pro",
+    "text": "Thank you. I won't waste it.",
+    "direction": "Very quiet sincere response; determined."
+  },
+  {
+    "id": "nm_church_threshold",
+    "speaker": "ear",
+    "text": "This is the gate. The church has ears. When the bell sounds, walk. When it fades, stop. Let their boots pass. The vault's straight through.",
+    "direction": "Focused whisper, pronounced stop/start, short unequal beats."
+  },
+  {
+    "id": "nm_church_cache_payoff",
+    "speaker": "ear",
+    "text": "One more stone from that stair. Use it only if you're caught between bells.",
+    "direction": "Short private reminder, actionable and calm."
+  },
+  {
+    "id": "nm_church_exit",
+    "speaker": "pro",
+    "text": "Cold air. Stairs. The evidence is below us. No going back now.",
+    "direction": "Small relief, then resolve; feel the cold and depth."
+  },
+  {
+    "id": "nm_arcade_docket",
+    "speaker": "sla",
+    "text": "Lantern House receiving stamp. There it is. The docket backs it up. Keep that safe.",
+    "direction": "Private, close. He rustles the docket first, then reads the stamp, briefly relieved; a serious understated warning at the end."
+  }
+]

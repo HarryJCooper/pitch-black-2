@@ -1,0 +1,30 @@
+--- a/Shared/GameView.swift
++++ b/Shared/GameView.swift
+@@ -41,6 +41,7 @@
+         v.isInspectable = true
+         #endif
+         context.coordinator.watchHeadphones(v)
++        context.coordinator.watchMemoryPressure(v)
+         v.load(URLRequest(url: BundleFiles.home))
+         return v
+     }
+@@ -48,6 +49,19 @@
+     func updateUIView(_ v: WKWebView, context: Context) {}
+ 
+     final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
++        private var memoryWarning: NSObjectProtocol?
++        func watchMemoryPressure(_ view: WKWebView) {
++            // Episode Two only: other products share this native shell.
++            guard Bundle.main.bundleIdentifier == "com.purplejam.pitchblack.episode2" else { return }
++            if let memoryWarning { NotificationCenter.default.removeObserver(memoryWarning) }
++            memoryWarning = NotificationCenter.default.addObserver(forName: UIApplication.didReceiveMemoryWarningNotification,
++                object: nil, queue: .main) { [weak view] _ in
++                view?.evaluateJavaScript("typeof PB !== 'undefined' && PB.trimIdleCompressed?.()")
++            }
++        }
++        deinit {
++            if let memoryWarning { NotificationCenter.default.removeObserver(memoryWarning) }
++        }
+         /// Pauses the game when headphones are unplugged or a Bluetooth pair drops out.
+         func watchHeadphones(_ v: WKWebView) {
+             NotificationCenter.default.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak v] n in

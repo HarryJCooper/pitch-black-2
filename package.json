@@ -1,0 +1,12 @@
+{
+  "name": "pitch-black-episode-2",
+  "version": "1.4.1",
+  "private": true,
+  "scripts": {
+    "start": "node pass8/serve.cjs 8771",
+    "replay": "pass8/replay.sh check"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}

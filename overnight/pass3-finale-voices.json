@@ -1,0 +1,9 @@
+[
+  {"id":"n3f_train_choice","speaker":"lar","text":"Want to try the bits you missed? Left to practise them again. Right to move on.","direction":"Warm, direct and unhurried, no judgment or nagging; clearly distinguish the two choices, a tiny pause between them."},
+  {"id":"n3f_train_ready","speaker":"pro","text":"I didn't freeze that time.","direction":"Small surprised relief, quietly proud after actually mastering every drill; not a boast or speech."},
+  {"id":"n3f_cap_guard","speaker":"ear","text":"He's testing your guard. Block the rush, strike when he rattles.","direction":"Concise practical radio warning, clear urgent consonants and distinct two actions; no drawn-out gaps."},
+  {"id":"n3f_cap_charge","speaker":"ear","text":"Electricity. He's rushing straight at you. Get out of his path, then strike.","direction":"Sudden recognition followed by controlled clear tactical instruction, urgent and connected, no filler or long pauses."},
+  {"id":"n3f_hand_action","speaker":"pro","text":"He could have let go, Finn. He didn't.","direction":"Quiet but firm, remembering the actual weight they shared; defending a choice rather than proving a person good. No grand declaration."},
+  {"id":"n3f_hand_reply","speaker":"cha","text":"Neither did you.","direction":"Brief close quiet response, a small almost grateful admission, entirely conversational. A genuine moment of warmth, no sinister emphasis."},
+  {"id":"n3f_run_radio","speaker":"finn","text":"Had to cut the transmitter. They were listening.","direction":"Breathless after getting the motor away, dry matter-of-fact reassurance; no theatrical suspicion or extra words, physical Finn beside player."}
+]

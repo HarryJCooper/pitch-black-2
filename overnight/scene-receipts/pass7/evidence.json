@@ -1,0 +1,20 @@
+{
+  "range": {
+    "notes": 84,
+    "packs": 18,
+    "baselineBytes": 428830761,
+    "rangedBytes": 14512662,
+    "avoidedPercent": 96.62,
+    "fallback200": true,
+    "malformed206Rejected": true
+  },
+  "mixer": {
+    "seconds": 60,
+    "frames": 3600,
+    "baselineCalls": 18010,
+    "optimizedCalls": 1352,
+    "avoidedPercent": 92.49,
+    "maxComparedDifference": 3.637978807091713e-12,
+    "synthetic": true
+  }
+}

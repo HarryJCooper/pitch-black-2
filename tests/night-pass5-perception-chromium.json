@@ -1,0 +1,732 @@
+{
+  "kind": "chromium",
+  "previousMaster": "80",
+  "before": {
+    "h": 0,
+    "m": {
+      "updates": 1,
+      "deferred": 0,
+      "created": 1
+    },
+    "mix": {
+      "voiceFocus": 0,
+      "scoreVoiceGain": 1,
+      "scoreSceneGain": 0.5,
+      "playerMusic": 1,
+      "worldSpeechGain": 0.910042941570282,
+      "ambientWetGain": 0.9100572466850281,
+      "clarity": 1,
+      "renderTrimDb": -2.5
+    }
+  },
+  "samples": [
+    {
+      "h": 0,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -1.5707963267948966,
+        "d": 2
+      },
+      "metric": {
+        "updates": 2,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.022847946571562992,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -1.5936442733664595,
+        "d": 2
+      },
+      "metric": {
+        "updates": 2,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.03807991095260443,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -1.608876237747501,
+        "d": 2
+      },
+      "metric": {
+        "updates": 2,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.06346651825433902,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -1.6266468628587158,
+        "d": 2
+      },
+      "metric": {
+        "updates": 3,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.08631446482590201,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -1.6571107916207986,
+        "d": 2
+      },
+      "metric": {
+        "updates": 3,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.11043174176254995,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -1.67234275600184,
+        "d": 2
+      },
+      "metric": {
+        "updates": 3,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.1345490186991996,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -1.705345345494096,
+        "d": 2
+      },
+      "metric": {
+        "updates": 4,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.1573969652707609,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -1.7205773098751376,
+        "d": 2
+      },
+      "metric": {
+        "updates": 4,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.1827835725724972,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -1.753579899367394,
+        "d": 2
+      },
+      "metric": {
+        "updates": 4,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.20563151914406017,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -1.7688118637484354,
+        "d": 2
+      },
+      "metric": {
+        "updates": 4,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.2284794657156215,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -1.799275792510518,
+        "d": 2
+      },
+      "metric": {
+        "updates": 5,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.25386607301735775,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -1.817046417621733,
+        "d": 2
+      },
+      "metric": {
+        "updates": 5,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.27671401958891906,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -1.8475103463838156,
+        "d": 2
+      },
+      "metric": {
+        "updates": 5,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.3008312965255687,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -1.862742310764857,
+        "d": 2
+      },
+      "metric": {
+        "updates": 5,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.32494857346221667,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -1.8957449002571134,
+        "d": 2
+      },
+      "metric": {
+        "updates": 6,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.34779652003377964,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -1.9109768646381546,
+        "d": 2
+      },
+      "metric": {
+        "updates": 6,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.3630284844148211,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -1.926208829019196,
+        "d": 2
+      },
+      "metric": {
+        "updates": 6,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.3884150917165557,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -1.9592114185114522,
+        "d": 2
+      },
+      "metric": {
+        "updates": 6,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.41126303828811867,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -1.9744433828924937,
+        "d": 2
+      },
+      "metric": {
+        "updates": 7,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.4366496455898549,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -2.0074459723847515,
+        "d": 2
+      },
+      "metric": {
+        "updates": 7,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.4594975921614163,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -2.022677936765793,
+        "d": 2
+      },
+      "metric": {
+        "updates": 7,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.48234553873297925,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -2.0531418655278757,
+        "d": 2
+      },
+      "metric": {
+        "updates": 8,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.5077321460347138,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -2.0709124906390906,
+        "d": 2
+      },
+      "metric": {
+        "updates": 8,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.5235987755982988,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -2.0943951023931953,
+        "d": 2
+      },
+      "metric": {
+        "updates": 8,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.5235987755982988,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -2.0943951023931953,
+        "d": 2
+      },
+      "metric": {
+        "updates": 8,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.5235987755982988,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -2.0943951023931953,
+        "d": 2
+      },
+      "metric": {
+        "updates": 8,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.5235987755982988,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -2.0943951023931953,
+        "d": 2
+      },
+      "metric": {
+        "updates": 8,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    },
+    {
+      "h": 0.5235987755982988,
+      "source": {
+        "x": -2,
+        "z": 0,
+        "a": -2.0943951023931953,
+        "d": 2
+      },
+      "metric": {
+        "updates": 8,
+        "deferred": 0,
+        "created": 2
+      },
+      "mix": {
+        "voiceFocus": 0,
+        "scoreVoiceGain": 1,
+        "scoreSceneGain": 0.5,
+        "playerMusic": 1,
+        "worldSpeechGain": 0.910042941570282,
+        "ambientWetGain": 0.9100572466850281,
+        "clarity": 1,
+        "renderTrimDb": -2.5
+      }
+    }
+  ],
+  "after": {
+    "h": 0.5235987755982988,
+    "m": {
+      "updates": 9,
+      "deferred": 0,
+      "created": 3
+    },
+    "mix": {
+      "voiceFocus": 0,
+      "scoreVoiceGain": 1,
+      "scoreSceneGain": 0.5,
+      "playerMusic": 1,
+      "worldSpeechGain": 0.910042941570282,
+      "ambientWetGain": 0.9100572466850281,
+      "clarity": 1,
+      "renderTrimDb": -2.5
+    }
+  },
+  "rooms": {
+    "a": {
+      "length": 86400,
+      "hash": 3360029246
+    },
+    "b": {
+      "length": 19200,
+      "hash": 925742726
+    },
+    "c": {
+      "length": 86400,
+      "hash": 3360029246
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "requestFailures": [],
+  "meaning": "World-fixed source and virtual turn, no subjective localisation proof"
+}

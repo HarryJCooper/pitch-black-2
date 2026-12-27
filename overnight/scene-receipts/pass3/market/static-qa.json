@@ -1,0 +1,104 @@
+{
+  "scope": "byte-identical outside scenes 2–4",
+  "head": "fdcf15022bb3190cb491b03596b3a51537588d8e",
+  "old": [
+    {
+      "name": "District Five",
+      "preloads": 115,
+      "pending": [],
+      "voices": [],
+      "newFoley": [],
+      "literalReferences": 85
+    },
+    {
+      "name": "Slater's arcade",
+      "preloads": 76,
+      "pending": [],
+      "voices": [],
+      "newFoley": [],
+      "literalReferences": 51
+    },
+    {
+      "name": "The Lantern House",
+      "preloads": 71,
+      "pending": [],
+      "voices": [],
+      "newFoley": [],
+      "literalReferences": 49
+    }
+  ],
+  "staged": [
+    {
+      "name": "District Five",
+      "preloads": 119,
+      "pending": [
+        "v_n3m_archive_shutter",
+        "v_n3m_works_key",
+        "ns3_shutter_slide",
+        "ns3_brass_key"
+      ],
+      "voices": [
+        "n3m_archive_shutter",
+        "n3m_works_key"
+      ],
+      "newFoley": [
+        "ns3_shutter_slide",
+        "ns3_brass_key"
+      ],
+      "literalReferences": 94
+    },
+    {
+      "name": "Slater's arcade",
+      "preloads": 77,
+      "pending": [
+        "v_n3m_arcade_latch"
+      ],
+      "voices": [
+        "n3m_arcade_latch"
+      ],
+      "newFoley": [],
+      "literalReferences": 53
+    },
+    {
+      "name": "The Lantern House",
+      "preloads": 80,
+      "pending": [
+        "v_n3m_church_passage",
+        "v_n3m_church_latch_key",
+        "v_n3m_church_latch_radio",
+        "v_n3m_church_latch_blind",
+        "v_n3m_church_latch_success",
+        "v_n3m_church_latch_exit",
+        "ns3_brass_key",
+        "ns3_shutter_slide"
+      ],
+      "voices": [
+        "n3m_church_passage",
+        "n3m_church_latch_key",
+        "n3m_church_latch_radio",
+        "n3m_church_latch_blind",
+        "n3m_church_latch_success",
+        "n3m_church_latch_exit"
+      ],
+      "newFoley": [
+        "ns3_shutter_slide",
+        "ns3_brass_key"
+      ],
+      "literalReferences": 59
+    }
+  ],
+  "pending": [
+    "ns3_shutter_slide",
+    "ns3_brass_key",
+    "v_n3m_archive_shutter",
+    "v_n3m_works_key",
+    "v_n3m_arcade_latch",
+    "v_n3m_church_passage",
+    "v_n3m_church_latch_key",
+    "v_n3m_church_latch_radio",
+    "v_n3m_church_latch_blind",
+    "v_n3m_church_latch_success",
+    "v_n3m_church_latch_exit"
+  ],
+  "notes": "New Foley and dialogue may be pending central real audio pack. Literal reference and index coverage, dynamic new cue checks by manifest; no browser."
+}

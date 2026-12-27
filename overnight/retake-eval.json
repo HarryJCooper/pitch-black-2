@@ -1,0 +1,1922 @@
+[
+  {
+    "id": "nc_p_shared",
+    "oldRecognized": "You kept both water branches supplied. The street cisterns are still running. here the current is low but your footsteps are easier to hear.",
+    "newRecognized": "You kept both water branches supplied. The street cisterns are still running. Down here, the current is low, but your footsteps are easier to hear.",
+    "expected": "You kept both water branches supplied. The street cisterns are still running. Down here the current is low, but your footsteps are easier to hear.",
+    "old": {
+      "score": 99.916,
+      "wer": 0.04,
+      "wpm": 48.33577249963077,
+      "duration": 31.032916666666665,
+      "peak": 0.819976806640625,
+      "rms": 0.05278177186846733,
+      "gaps": [
+        [
+          0.82,
+          1.0
+        ],
+        [
+          4.66,
+          0.42
+        ],
+        [
+          5.66,
+          0.5
+        ],
+        [
+          8.54,
+          15.42
+        ],
+        [
+          26.62,
+          1.14
+        ]
+      ],
+      "maxGap": 15.42,
+      "quietSeconds": 18.48
+    },
+    "new": {
+      "score": 1.0,
+      "wer": 0.0,
+      "wpm": 152.64780335570754,
+      "duration": 9.826541666666667,
+      "peak": 0.819976806640625,
+      "rms": 0.09088470041751862,
+      "gaps": [
+        [
+          4.6,
+          0.72
+        ]
+      ],
+      "maxGap": 0.72,
+      "quietSeconds": 0.72
+    },
+    "selected": "retake",
+    "extraDirection": "Natural connected conversational warning, no silence mid-sentence, target 7-9 seconds."
+  },
+  {
+    "id": "no_now",
+    "oldRecognized": "The whole tight!",
+    "newRecognized": "Hold tight.",
+    "expected": "Hold tight!",
+    "old": {
+      "score": 45.0,
+      "wer": 1.0,
+      "wpm": 153.19963827863182,
+      "duration": 0.7832916666666667,
+      "peak": 0.50439453125,
+      "rms": 0.10499665141105652,
+      "gaps": [],
+      "maxGap": 0,
+      "quietSeconds": 0
+    },
+    "new": {
+      "score": 0.0,
+      "wer": 0.0,
+      "wpm": 136.36363636363637,
+      "duration": 0.88,
+      "peak": 0.53802490234375,
+      "rms": 0.10499675571918488,
+      "gaps": [],
+      "maxGap": 0,
+      "quietSeconds": 0
+    },
+    "selected": "retake",
+    "extraDirection": "Single crisp urgent command, just two words; articulate Hold tight, not a shout or any surrounding words."
+  },
+  {
+    "id": "na_f13",
+    "oldRecognized": "freight docket, four nine sealed papers, destination scratched off. But they marked the collection point with a stamp.",
+    "newRecognized": "Freight docket. Force nine. Sealed papers. Destination scratched off. But they marked the collection point with a stamp.",
+    "expected": "Freight docket. Force Nine. Sealed papers. Destination scratched off. But they marked the collection point with a stamp.",
+    "old": {
+      "score": 57.827,
+      "wer": 0.1111111111111111,
+      "wpm": 55.32786885245901,
+      "duration": 19.52,
+      "peak": 0.819976806640625,
+      "rms": 0.052234549075365067,
+      "gaps": [
+        [
+          1.42,
+          0.94
+        ],
+        [
+          5.48,
+          0.94
+        ],
+        [
+          9.34,
+          6.46
+        ]
+      ],
+      "maxGap": 6.46,
+      "quietSeconds": 8.34
+    },
+    "new": {
+      "score": 1.748,
+      "wer": 0.0,
+      "wpm": 97.89148094855032,
+      "duration": 11.032625,
+      "peak": 0.819976806640625,
+      "rms": 0.09417187422513962,
+      "gaps": [
+        [
+          0.78,
+          0.76
+        ],
+        [
+          2.36,
+          0.84
+        ],
+        [
+          4.38,
+          0.84
+        ],
+        [
+          6.84,
+          0.84
+        ],
+        [
+          9.46,
+          0.62
+        ]
+      ],
+      "maxGap": 0.84,
+      "quietSeconds": 3.9
+    },
+    "selected": "retake",
+    "extraDirection": "Quietly reads a real docket under pressure, not spaced fragments. Coherent connected phrases; target around seven seconds, no dead air. Pronounce Force Nine clearly."
+  },
+  {
+    "id": "no_queen",
+    "oldRecognized": "Queen! Behind us! Get ready!",
+    "newRecognized": "Queen, behind us, get ready!",
+    "expected": "Queen. Behind us! Get ready!",
+    "old": {
+      "score": 38.544,
+      "wer": 0.0,
+      "wpm": 41.666666666666664,
+      "duration": 7.2,
+      "peak": 0.819976806640625,
+      "rms": 0.07325316965579987,
+      "gaps": [
+        [
+          0.6,
+          3.46
+        ],
+        [
+          5.06,
+          1.38
+        ]
+      ],
+      "maxGap": 3.46,
+      "quietSeconds": 4.84
+    },
+    "new": {
+      "score": 0.41,
+      "wer": 0.0,
+      "wpm": 114.60405889375248,
+      "duration": 2.6177083333333333,
+      "peak": 0.61163330078125,
+      "rms": 0.10499681532382965,
+      "gaps": [],
+      "maxGap": 0,
+      "quietSeconds": 0
+    },
+    "selected": "retake",
+    "extraDirection": "One rapid urgent breath, no gap longer than 0.12 seconds; whole line in 1.5 to 2.3 seconds. Sharp recognition then command."
+  },
+  {
+    "id": "nb_r04",
+    "oldRecognized": "Maravan. Retained. Household confirmed. Retained name on record. One bell. One bell. Two. Bells.",
+    "newRecognized": "Maravan. Retained. Household confirmed. Retained name on record. One Bell. One Bell. Two Bells.",
+    "expected": "Mara Venn. Retained. Household confirmed; retain name on record. One bell, one bell, two bells.",
+    "old": {
+      "score": 17.274,
+      "wer": 0.26666666666666666,
+      "wpm": 64.65517241379311,
+      "duration": 13.92,
+      "peak": 0.819976806640625,
+      "rms": 0.0966825857758522,
+      "gaps": [
+        [
+          0.74,
+          1.06
+        ],
+        [
+          2.5,
+          0.6
+        ],
+        [
+          4.66,
+          0.64
+        ],
+        [
+          7.16,
+          1.04
+        ],
+        [
+          9.02,
+          0.7
+        ],
+        [
+          10.62,
+          0.74
+        ],
+        [
+          12.02,
+          1.08
+        ]
+      ],
+      "maxGap": 1.08,
+      "quietSeconds": 5.86
+    },
+    "new": {
+      "score": 44.764,
+      "wer": 0.2,
+      "wpm": 57.66212132537453,
+      "duration": 15.608166666666667,
+      "peak": 0.819976806640625,
+      "rms": 0.058291029185056686,
+      "gaps": [
+        [
+          0.9,
+          1.94
+        ],
+        [
+          3.52,
+          1.34
+        ],
+        [
+          6.32,
+          1.08
+        ],
+        [
+          9.14,
+          3.08
+        ],
+        [
+          13.0,
+          0.34
+        ],
+        [
+          14.1,
+          0.48
+        ]
+      ],
+      "maxGap": 3.08,
+      "quietSeconds": 8.26
+    },
+    "selected": "original",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "no_dodge",
+    "oldRecognized": "That's scraping. Mega peeds. Here at left, lean right. Here at right, lean left.",
+    "newRecognized": "That scraping megapedes. Here it left, lean right. Here it right, lean left.",
+    "expected": "That scraping? Megapedes. Hear it left, lean right. Hear it right, lean left.",
+    "old": {
+      "score": 18.969,
+      "wer": 0.35714285714285715,
+      "wpm": 90.75603014396715,
+      "duration": 9.255583333333334,
+      "peak": 0.819976806640625,
+      "rms": 0.06210280954837799,
+      "gaps": [
+        [
+          0.86,
+          0.68
+        ],
+        [
+          2.68,
+          0.54
+        ],
+        [
+          4.14,
+          0.38
+        ],
+        [
+          5.82,
+          0.76
+        ],
+        [
+          8.14,
+          0.38
+        ]
+      ],
+      "maxGap": 0.76,
+      "quietSeconds": 2.74
+    },
+    "new": {
+      "score": 9.396,
+      "wer": 0.14285714285714285,
+      "wpm": 101.18246973560058,
+      "duration": 8.301833333333333,
+      "peak": 0.819976806640625,
+      "rms": 0.09696677327156067,
+      "gaps": [
+        [
+          0.94,
+          0.46
+        ],
+        [
+          2.26,
+          0.76
+        ],
+        [
+          3.74,
+          0.36
+        ],
+        [
+          4.96,
+          0.92
+        ],
+        [
+          6.62,
+          0.44
+        ]
+      ],
+      "maxGap": 0.92,
+      "quietSeconds": 2.94
+    },
+    "selected": "retake",
+    "extraDirection": "Brisk precise orientation instruction, smoothly linked like a friend warning while driving, emphasize left/right contrast. 130-170 words/minute."
+  },
+  {
+    "id": "nm_arcade_arrival",
+    "oldRecognized": "Listen, we're inside. That's the cabinet in Slater's back room. Find him when you're ready. The ministry can't hear over all this racket.",
+    "newRecognized": "Listen, we're inside. That's the cabinet in Slater's back room. Find him when you're ready. The ministry can't hear over all this racket.",
+    "expected": "Listen. We're inside. That's the cabinet in Slater's back room. Find him when you're ready; the Ministry can't hear over all this racket.",
+    "old": {
+      "score": 9.352,
+      "wer": 0.0,
+      "wpm": 84.97536945812809,
+      "duration": 16.24,
+      "peak": 0.819976806640625,
+      "rms": 0.059285737574100494,
+      "gaps": [
+        [
+          1.94,
+          0.3
+        ],
+        [
+          2.52,
+          2.18
+        ],
+        [
+          5.3,
+          0.44
+        ],
+        [
+          6.48,
+          1.42
+        ],
+        [
+          9.66,
+          1.38
+        ],
+        [
+          12.12,
+          1.62
+        ]
+      ],
+      "maxGap": 2.18,
+      "quietSeconds": 7.34
+    },
+    "new": {
+      "score": 0.5,
+      "wer": 0.0,
+      "wpm": 161.86417484458696,
+      "duration": 8.525666666666666,
+      "peak": 0.819976806640625,
+      "rms": 0.07823246717453003,
+      "gaps": [
+        [
+          0.5,
+          0.36
+        ],
+        [
+          1.6,
+          0.6
+        ],
+        [
+          4.2,
+          0.62
+        ],
+        [
+          5.68,
+          0.48
+        ]
+      ],
+      "maxGap": 0.62,
+      "quietSeconds": 2.06
+    },
+    "selected": "retake",
+    "extraDirection": "Quietly guide a friend casually; natural conversational phrasing, no pauses between ordinary phrases."
+  },
+  {
+    "id": "nb_r06",
+    "oldRecognized": "Edisonne pending verification. No household verified. No personal record will be issued. One bell. Two bells. One bell.",
+    "newRecognized": "Edison. Pending verification. No household verified. No personal record will be issued. One bell. Two bells. One bell.",
+    "expected": "Edda Sorn. Pending verification. No household verified. No personal record will be issued. One bell, two bells, one bell.",
+    "old": {
+      "score": 10.572,
+      "wer": 0.10526315789473684,
+      "wpm": 76.64058757783809,
+      "duration": 14.874625,
+      "peak": 0.819976806640625,
+      "rms": 0.06866670399904251,
+      "gaps": [
+        [
+          0.98,
+          0.9
+        ],
+        [
+          3.22,
+          1.36
+        ],
+        [
+          6.28,
+          1.16
+        ],
+        [
+          9.74,
+          1.08
+        ],
+        [
+          11.54,
+          0.88
+        ],
+        [
+          13.16,
+          0.98
+        ]
+      ],
+      "maxGap": 1.36,
+      "quietSeconds": 6.36
+    },
+    "new": {
+      "score": 5.979,
+      "wer": 0.10526315789473684,
+      "wpm": 87.96296296296295,
+      "duration": 12.96,
+      "peak": 0.819976806640625,
+      "rms": 0.07343527674674988,
+      "gaps": [
+        [
+          0.94,
+          0.6
+        ],
+        [
+          3.08,
+          0.54
+        ],
+        [
+          5.6,
+          0.52
+        ],
+        [
+          8.38,
+          0.6
+        ],
+        [
+          9.82,
+          0.6
+        ],
+        [
+          11.48,
+          0.46
+        ]
+      ],
+      "maxGap": 0.6,
+      "quietSeconds": 3.32
+    },
+    "selected": "retake",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nb_r05",
+    "oldRecognized": "Evo Turn, transferred, recipient, custodial service, name not required after handover. Two bells, one bell, one bell.",
+    "newRecognized": "Evo Turn, Transferred, Recipient, Custodial Service, name not required after handover. Two bells, one bell, one bell.",
+    "expected": "Ivo Tern. Transferred. Recipient: custodial service. Name not required after handover. Two bells, one bell, one bell.",
+    "old": {
+      "score": 10.08,
+      "wer": 0.11764705882352941,
+      "wpm": 74.48132338220664,
+      "duration": 13.694708333333333,
+      "peak": 0.819976806640625,
+      "rms": 0.07829923182725906,
+      "gaps": [
+        [
+          1.0,
+          0.46
+        ],
+        [
+          2.22,
+          0.64
+        ],
+        [
+          3.66,
+          0.6
+        ],
+        [
+          5.64,
+          0.74
+        ],
+        [
+          8.88,
+          1.12
+        ],
+        [
+          10.86,
+          0.54
+        ],
+        [
+          12.24,
+          0.48
+        ]
+      ],
+      "maxGap": 1.12,
+      "quietSeconds": 4.58
+    },
+    "new": {
+      "score": 29.564,
+      "wer": 0.11764705882352941,
+      "wpm": 63.287703106216306,
+      "duration": 16.116875,
+      "peak": 0.819976806640625,
+      "rms": 0.06709413975477219,
+      "gaps": [
+        [
+          1.36,
+          0.58
+        ],
+        [
+          2.94,
+          0.72
+        ],
+        [
+          4.48,
+          0.72
+        ],
+        [
+          6.84,
+          0.82
+        ],
+        [
+          10.48,
+          0.86
+        ],
+        [
+          12.38,
+          0.52
+        ],
+        [
+          14.04,
+          0.74
+        ]
+      ],
+      "maxGap": 0.86,
+      "quietSeconds": 4.96
+    },
+    "selected": "original",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nu_k_recognize",
+    "oldRecognized": "How is Mother's Song? How is it in a look?",
+    "newRecognized": "That was Mother's Song. Why is it in a lock?",
+    "expected": "That was Mother's song. Why is it in a lock?",
+    "old": {
+      "score": 19.65,
+      "wer": 0.4,
+      "wpm": 170.45454545454544,
+      "duration": 3.52,
+      "peak": 0.476287841796875,
+      "rms": 0.10499677062034607,
+      "gaps": [
+        [
+          1.18,
+          1.18
+        ]
+      ],
+      "maxGap": 1.18,
+      "quietSeconds": 1.18
+    },
+    "new": {
+      "score": 2.05,
+      "wer": 0.0,
+      "wpm": 157.7511694400929,
+      "duration": 3.8034583333333334,
+      "peak": 0.819976806640625,
+      "rms": 0.08511736243963242,
+      "gaps": [
+        [
+          1.24,
+          1.26
+        ]
+      ],
+      "maxGap": 1.26,
+      "quietSeconds": 1.26
+    },
+    "selected": "retake",
+    "extraDirection": "Confused realization immediately, articulate the whole exact question, not uncertain mumbling."
+  },
+  {
+    "id": "no_sound",
+    "oldRecognized": "Listen, it stopped.",
+    "newRecognized": "Listen, it's stopped.",
+    "expected": "Listen. It’s stopped.",
+    "old": {
+      "score": 19.68,
+      "wer": 0.3333333333333333,
+      "wpm": 77.58620689655173,
+      "duration": 2.32,
+      "peak": 0.819976806640625,
+      "rms": 0.08908649533987045,
+      "gaps": [
+        [
+          0.58,
+          0.96
+        ]
+      ],
+      "maxGap": 0.96,
+      "quietSeconds": 0.96
+    },
+    "new": {
+      "score": 2.4,
+      "wer": 0.0,
+      "wpm": 90.0,
+      "duration": 2.0,
+      "peak": 0.819976806640625,
+      "rms": 0.09895607084035873,
+      "gaps": [
+        [
+          0.46,
+          0.76
+        ]
+      ],
+      "maxGap": 0.76,
+      "quietSeconds": 0.76
+    },
+    "selected": "retake",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "na_r08",
+    "oldRecognized": "The medicine, that's it. Thank you. Here, a lantern quarter token. If the gate asks where you've been, tell them you helped us.",
+    "newRecognized": "The medicine... That's it. Thank you.",
+    "expected": "The medicine. That's it. Thank you. Here, a Lantern quarter token. If the gate asks where you've been, tell them you helped us.",
+    "old": {
+      "score": 14.02,
+      "wer": 0.0,
+      "wpm": 79.7073546399692,
+      "duration": 17.313333333333333,
+      "peak": 0.819976806640625,
+      "rms": 0.07619459927082062,
+      "gaps": [
+        [
+          0.7,
+          0.94
+        ],
+        [
+          2.32,
+          1.86
+        ],
+        [
+          4.7,
+          3.04
+        ],
+        [
+          8.18,
+          0.68
+        ],
+        [
+          10.74,
+          1.76
+        ],
+        [
+          14.84,
+          0.5
+        ]
+      ],
+      "maxGap": 3.04,
+      "quietSeconds": 8.78
+    },
+    "new": {
+      "score": 129.402,
+      "wer": 0.7391304347826086,
+      "wpm": 33.69140625,
+      "duration": 40.96,
+      "peak": 0.819976806640625,
+      "rms": 0.04064083844423294,
+      "gaps": [
+        [
+          0.86,
+          1.38
+        ],
+        [
+          2.68,
+          0.6
+        ],
+        [
+          3.74,
+          1.14
+        ],
+        [
+          5.12,
+          0.62
+        ],
+        [
+          6.26,
+          14.82
+        ],
+        [
+          21.1,
+          0.46
+        ],
+        [
+          23.96,
+          8.64
+        ],
+        [
+          32.62,
+          2.2
+        ],
+        [
+          34.84,
+          0.34
+        ]
+      ],
+      "maxGap": 14.82,
+      "quietSeconds": 30.2
+    },
+    "selected": "original",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "no_left_pro",
+    "oldRecognized": "Now, we don't.",
+    "newRecognized": "No. We don't.",
+    "expected": "No. We don’t.",
+    "old": {
+      "score": 16.925,
+      "wer": 0.3333333333333333,
+      "wpm": 84.45417578980295,
+      "duration": 2.1313333333333335,
+      "peak": 0.740234375,
+      "rms": 0.10499680787324905,
+      "gaps": [
+        [
+          0.68,
+          0.56
+        ]
+      ],
+      "maxGap": 0.56,
+      "quietSeconds": 0.56
+    },
+    "new": {
+      "score": 3.08,
+      "wer": 0.0,
+      "wpm": 93.75,
+      "duration": 1.92,
+      "peak": 0.819976806640625,
+      "rms": 0.08040519058704376,
+      "gaps": [
+        [
+          0.38,
+          0.96
+        ]
+      ],
+      "maxGap": 0.96,
+      "quietSeconds": 0.96
+    },
+    "selected": "retake",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nu_v_instruction",
+    "oldRecognized": "Three pins. Turn towards the ticking. When it's dead center, press. Then find the next one.",
+    "newRecognized": "Three pins. Turn towards the ticking. When it's dead center. Press. Then find the next one.",
+    "expected": "Three pins. Turn towards the ticking. When it's dead centre, press. Then find the next one.",
+    "old": {
+      "score": 13.687,
+      "wer": 0.0625,
+      "wpm": 96.79370840895342,
+      "duration": 9.918,
+      "peak": 0.819976806640625,
+      "rms": 0.05335596948862076,
+      "gaps": [
+        [
+          0.72,
+          0.9
+        ],
+        [
+          2.58,
+          1.62
+        ],
+        [
+          5.16,
+          0.4
+        ],
+        [
+          6.0,
+          2.44
+        ]
+      ],
+      "maxGap": 2.44,
+      "quietSeconds": 5.36
+    },
+    "new": {
+      "score": 5.895,
+      "wer": 0.0625,
+      "wpm": 109.54162724467625,
+      "duration": 8.763791666666666,
+      "peak": 0.819976806640625,
+      "rms": 0.08324287086725235,
+      "gaps": [
+        [
+          1.02,
+          0.72
+        ],
+        [
+          3.02,
+          0.78
+        ],
+        [
+          4.86,
+          0.6
+        ],
+        [
+          6.0,
+          1.06
+        ]
+      ],
+      "maxGap": 1.06,
+      "quietSeconds": 3.16
+    },
+    "selected": "retake",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nb_c02",
+    "oldRecognized": "We knew here the little bell. Stop. Turn towards the voice. You must be able to find the door yourself.",
+    "newRecognized": "When you hear the little bell, stop. Turn towards the voice. You must be able to find the door yourself.",
+    "expected": "When you hear the little bell, stop. Turn towards the voice. You must be able to find the door yourself.",
+    "old": {
+      "score": 13.082,
+      "wer": 0.15,
+      "wpm": 87.40515933232172,
+      "duration": 13.729166666666666,
+      "peak": 0.819976806640625,
+      "rms": 0.09298528730869293,
+      "gaps": [
+        [
+          3.0,
+          0.94
+        ],
+        [
+          4.44,
+          1.4
+        ],
+        [
+          8.24,
+          0.94
+        ],
+        [
+          12.12,
+          0.6
+        ]
+      ],
+      "maxGap": 1.4,
+      "quietSeconds": 3.88
+    },
+    "new": {
+      "score": 3.7,
+      "wer": 0.0,
+      "wpm": 119.26206596683022,
+      "duration": 10.061875,
+      "peak": 0.66461181640625,
+      "rms": 0.10499676316976547,
+      "gaps": [
+        [
+          2.02,
+          0.7
+        ],
+        [
+          3.14,
+          1.14
+        ],
+        [
+          6.1,
+          1.26
+        ]
+      ],
+      "maxGap": 1.26,
+      "quietSeconds": 3.0999999999999996
+    },
+    "selected": "retake",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nf_run_listen",
+    "oldRecognized": "Listen.",
+    "newRecognized": "Listen.",
+    "expected": "Listen.",
+    "old": {
+      "score": 9.17,
+      "wer": 0.0,
+      "wpm": 16.304347826086957,
+      "duration": 3.68,
+      "peak": 0.819976806640625,
+      "rms": 0.05433126538991928,
+      "gaps": [
+        [
+          0.42,
+          0.38
+        ],
+        [
+          1.22,
+          0.36
+        ],
+        [
+          2.0,
+          1.1
+        ]
+      ],
+      "maxGap": 1.1,
+      "quietSeconds": 1.84
+    },
+    "new": {
+      "score": 0.0,
+      "wer": 0.0,
+      "wpm": 93.75,
+      "duration": 0.64,
+      "peak": 0.4454345703125,
+      "rms": 0.10499667376279831,
+      "gaps": [],
+      "maxGap": 0,
+      "quietSeconds": 0
+    },
+    "selected": "retake",
+    "extraDirection": "One word in a single quiet breath, then stop; no trailing breath or other voiced sound."
+  },
+  {
+    "id": "nf_cap_cost",
+    "oldRecognized": "Hm. You have no idea what those names cost.",
+    "newRecognized": "You have no idea what those names cost.",
+    "expected": "You have no idea what those names cost.",
+    "old": {
+      "score": 11.875,
+      "wer": 0.125,
+      "wpm": 94.99620674868886,
+      "duration": 5.052833333333333,
+      "peak": 0.735260009765625,
+      "rms": 0.10499678552150726,
+      "gaps": [
+        [
+          0.82,
+          1.7
+        ]
+      ],
+      "maxGap": 1.7,
+      "quietSeconds": 1.7
+    },
+    "new": {
+      "score": 0.0,
+      "wer": 0.0,
+      "wpm": 151.05423266547783,
+      "duration": 3.1776666666666666,
+      "peak": 0.76190185546875,
+      "rms": 0.10499680787324905,
+      "gaps": [],
+      "maxGap": 0,
+      "quietSeconds": 0
+    },
+    "selected": "retake",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nc_b_safe",
+    "oldRecognized": "I'm across. Find yourself another hiding place. Please.",
+    "newRecognized": "I'm across. Find yourself another hiding place. Please.",
+    "expected": "I'm across. Find yourself another hiding place. Please.",
+    "old": {
+      "score": 1.83,
+      "wer": 0.0,
+      "wpm": 116.69958972800485,
+      "duration": 4.113125,
+      "peak": 0.819976806640625,
+      "rms": 0.09198585152626038,
+      "gaps": [
+        [
+          0.66,
+          0.68
+        ]
+      ],
+      "maxGap": 0.68,
+      "quietSeconds": 0.68
+    },
+    "new": {
+      "score": 4.889,
+      "wer": 0.0,
+      "wpm": 101.6949152542373,
+      "duration": 4.72,
+      "peak": 0.819976806640625,
+      "rms": 0.0701550766825676,
+      "gaps": [
+        [
+          1.0,
+          0.62
+        ],
+        [
+          3.48,
+          0.62
+        ]
+      ],
+      "maxGap": 0.62,
+      "quietSeconds": 1.24
+    },
+    "selected": "original",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "no_mother",
+    "oldRecognized": "Shh. Listen. There you are.",
+    "newRecognized": "Sshh. Listen.",
+    "expected": "Shh. Listen. There you are.",
+    "old": {
+      "score": 8.194,
+      "wer": 0.0,
+      "wpm": 55.36928235257928,
+      "duration": 5.418166666666667,
+      "peak": 0.819976806640625,
+      "rms": 0.08865722268819809,
+      "gaps": [
+        [
+          0.62,
+          1.28
+        ],
+        [
+          2.4,
+          2.06
+        ]
+      ],
+      "maxGap": 2.06,
+      "quietSeconds": 3.34
+    },
+    "new": {
+      "score": 128.323,
+      "wer": 0.8,
+      "wpm": 7.812500000000001,
+      "duration": 38.4,
+      "peak": 0.819976806640625,
+      "rms": 0.02404199354350567,
+      "gaps": [
+        [
+          0.7,
+          4.16
+        ],
+        [
+          5.42,
+          5.9
+        ],
+        [
+          12.16,
+          14.22
+        ],
+        [
+          29.52,
+          5.94
+        ],
+        [
+          35.48,
+          0.62
+        ]
+      ],
+      "maxGap": 14.22,
+      "quietSeconds": 30.84
+    },
+    "selected": "original",
+    "extraDirection": "Uncanny close, one short pause after Listen, no other long silence."
+  },
+  {
+    "id": "nf_rec_no",
+    "oldRecognized": "Not now. Please.",
+    "newRecognized": "Not now. Please.",
+    "expected": "Not now. Please.",
+    "old": {
+      "score": 11.14,
+      "wer": 0.0,
+      "wpm": 47.872340425531924,
+      "duration": 3.76,
+      "peak": 0.819976806640625,
+      "rms": 0.09018775820732117,
+      "gaps": [
+        [
+          0.46,
+          1.1
+        ],
+        [
+          2.14,
+          1.02
+        ]
+      ],
+      "maxGap": 1.1,
+      "quietSeconds": 2.12
+    },
+    "new": {
+      "score": 9.7,
+      "wer": 0.0,
+      "wpm": 64.28571428571428,
+      "duration": 2.8,
+      "peak": 0.819976806640625,
+      "rms": 0.08492524921894073,
+      "gaps": [
+        [
+          0.62,
+          1.58
+        ]
+      ],
+      "maxGap": 1.58,
+      "quietSeconds": 1.58
+    },
+    "selected": "retake",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nf_cap_locked",
+    "oldRecognized": "Ah, I heard him too.",
+    "newRecognized": "I heard him too.",
+    "expected": "I heard him too.",
+    "old": {
+      "score": 11.25,
+      "wer": 0.25,
+      "wpm": 111.1111111111111,
+      "duration": 2.16,
+      "peak": 0.57720947265625,
+      "rms": 0.10499683767557144,
+      "gaps": [],
+      "maxGap": 0,
+      "quietSeconds": 0
+    },
+    "new": {
+      "score": 0.0,
+      "wer": 0.0,
+      "wpm": 187.5,
+      "duration": 1.28,
+      "peak": 0.567535400390625,
+      "rms": 0.10499688982963562,
+      "gaps": [],
+      "maxGap": 0,
+      "quietSeconds": 0
+    },
+    "selected": "retake",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nf_run_finn",
+    "oldRecognized": "Huh. We'll find another way.",
+    "newRecognized": "We'll find another way.",
+    "expected": "We'll find another way.",
+    "old": {
+      "score": 11.25,
+      "wer": 0.25,
+      "wpm": 103.44827586206897,
+      "duration": 2.32,
+      "peak": 0.73431396484375,
+      "rms": 0.10499679297208786,
+      "gaps": [
+        [
+          0.54,
+          0.54
+        ]
+      ],
+      "maxGap": 0.54,
+      "quietSeconds": 0.54
+    },
+    "new": {
+      "score": 0.0,
+      "wer": 0.0,
+      "wpm": 173.70849543110467,
+      "duration": 1.381625,
+      "peak": 0.628387451171875,
+      "rms": 0.10499679297208786,
+      "gaps": [],
+      "maxGap": 0,
+      "quietSeconds": 0
+    },
+    "selected": "retake",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "na_l09",
+    "oldRecognized": "She's through. Look at that. One name missing from their cue. Go before the next patrol.",
+    "newRecognized": "She's through. Look at that. One name missing from their cue. Go before the next patrol.",
+    "expected": "She's through. Look at that. One name missing from their queue. Go, before the next patrol.",
+    "old": {
+      "score": 10.163,
+      "wer": 0.0625,
+      "wpm": 80.0,
+      "duration": 12.0,
+      "peak": 0.819976806640625,
+      "rms": 0.08283340185880661,
+      "gaps": [
+        [
+          1.24,
+          1.46
+        ],
+        [
+          3.72,
+          1.16
+        ],
+        [
+          7.58,
+          1.5
+        ],
+        [
+          9.62,
+          0.68
+        ]
+      ],
+      "maxGap": 1.5,
+      "quietSeconds": 4.8
+    },
+    "new": {
+      "score": 3.413,
+      "wer": 0.0625,
+      "wpm": 138.21484489822853,
+      "duration": 6.945708333333333,
+      "peak": 0.819976806640625,
+      "rms": 0.0674872174859047,
+      "gaps": [
+        [
+          0.86,
+          0.54
+        ],
+        [
+          1.98,
+          0.52
+        ],
+        [
+          4.42,
+          0.64
+        ],
+        [
+          5.34,
+          0.32
+        ]
+      ],
+      "maxGap": 0.64,
+      "quietSeconds": 2.02
+    },
+    "selected": "retake",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nu_k_radio",
+    "oldRecognized": "I'm back here with the log plays then, copy it. Left, middle, right. I'll stay quiet.",
+    "newRecognized": "I'm back! Here what the lock plays then? Copy it. Left. Middle. Right. I'll stay quiet.",
+    "expected": "I'm back. Hear what the lock plays, then copy it. Left, middle, right. I'll stay quiet.",
+    "old": {
+      "score": 10.238,
+      "wer": 0.1875,
+      "wpm": 101.36963398698562,
+      "duration": 9.470291666666666,
+      "peak": 0.819976806640625,
+      "rms": 0.09520811587572098,
+      "gaps": [
+        [
+          3.34,
+          0.88
+        ],
+        [
+          5.94,
+          0.34
+        ],
+        [
+          7.08,
+          0.88
+        ]
+      ],
+      "maxGap": 0.88,
+      "quietSeconds": 2.1
+    },
+    "new": {
+      "score": 5.701,
+      "wer": 0.0625,
+      "wpm": 93.02325581395348,
+      "duration": 10.32,
+      "peak": 0.819976806640625,
+      "rms": 0.08406410366296768,
+      "gaps": [
+        [
+          0.74,
+          0.98
+        ],
+        [
+          3.8,
+          0.48
+        ],
+        [
+          4.8,
+          0.8
+        ],
+        [
+          6.02,
+          0.74
+        ],
+        [
+          7.12,
+          1.0
+        ],
+        [
+          8.46,
+          0.96
+        ]
+      ],
+      "maxGap": 1.0,
+      "quietSeconds": 4.96
+    },
+    "selected": "retake",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "na_r07",
+    "oldRecognized": "If you carry it, there's one extra crossing. If not, the courier can try the other way. Take the tin or leave it with him.",
+    "newRecognized": "If you carry it, there's one extra crossing. If not, the courier can try the other way. Take the tin or leave it with him.",
+    "expected": "If you carry it, there's one extra crossing. If not, the courier can try the other way. Take the tin, or leave it with him.",
+    "old": {
+      "score": 7.1,
+      "wer": 0.0,
+      "wpm": 108.38150289017342,
+      "duration": 13.84,
+      "peak": 0.819976806640625,
+      "rms": 0.08346414566040039,
+      "gaps": [
+        [
+          2.3,
+          0.64
+        ],
+        [
+          5.16,
+          1.42
+        ],
+        [
+          7.24,
+          0.34
+        ],
+        [
+          8.42,
+          1.94
+        ],
+        [
+          11.02,
+          0.98
+        ]
+      ],
+      "maxGap": 1.94,
+      "quietSeconds": 5.32
+    },
+    "new": {
+      "score": 0.8,
+      "wer": 0.0,
+      "wpm": 160.8385047380343,
+      "duration": 9.326125,
+      "peak": 0.819976806640625,
+      "rms": 0.09961774945259094,
+      "gaps": [
+        [
+          0.94,
+          0.54
+        ],
+        [
+          3.38,
+          0.52
+        ],
+        [
+          4.3,
+          0.52
+        ],
+        [
+          6.36,
+          0.68
+        ],
+        [
+          7.64,
+          0.62
+        ]
+      ],
+      "maxGap": 0.68,
+      "quietSeconds": 2.88
+    },
+    "selected": "retake",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nu_c_tradeoff_pro",
+    "oldRecognized": "And if I lock it, there is nothing down here. But that water.",
+    "newRecognized": "And if I lock it, there is nothing down here but that water.",
+    "expected": "And if I lock it? There is nothing down here but that water.",
+    "old": {
+      "score": 6.5,
+      "wer": 0.0,
+      "wpm": 115.10012850388279,
+      "duration": 6.776708333333334,
+      "peak": 0.5987548828125,
+      "rms": 0.10499677062034607,
+      "gaps": [
+        [
+          0.86,
+          1.82
+        ],
+        [
+          4.04,
+          1.78
+        ]
+      ],
+      "maxGap": 1.82,
+      "quietSeconds": 3.6
+    },
+    "new": {
+      "score": 2.0,
+      "wer": 0.0,
+      "wpm": 179.39626257786296,
+      "duration": 4.347916666666666,
+      "peak": 0.653350830078125,
+      "rms": 0.10499674081802368,
+      "gaps": [
+        [
+          1.0,
+          0.92
+        ]
+      ],
+      "maxGap": 0.92,
+      "quietSeconds": 0.92
+    },
+    "selected": "retake",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "no_question",
+    "oldRecognized": "then we find Slater before they make those papers disappear.",
+    "newRecognized": "then we find Slater before they make those papers disappear.",
+    "expected": "Then we find Slater. Before they make those papers disappear.",
+    "old": {
+      "score": 6.4,
+      "wer": 0.0,
+      "wpm": 115.38461538461537,
+      "duration": 5.2,
+      "peak": 0.819976806640625,
+      "rms": 0.10126594454050064,
+      "gaps": [
+        [
+          1.24,
+          1.8
+        ]
+      ],
+      "maxGap": 1.8,
+      "quietSeconds": 1.8
+    },
+    "new": {
+      "score": 0.0,
+      "wer": 0.0,
+      "wpm": 170.45454545454544,
+      "duration": 3.52,
+      "peak": 0.759246826171875,
+      "rms": 0.10499681532382965,
+      "gaps": [
+        [
+          1.12,
+          0.36
+        ]
+      ],
+      "maxGap": 0.36,
+      "quietSeconds": 0.36
+    },
+    "selected": "retake",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nu_c_tradeoff",
+    "oldRecognized": "If you leave it open, he could follow. He might hurt someone else. Lock it, and you can walk away.",
+    "newRecognized": "If you leave it open, he could follow. He might hurt someone else.",
+    "expected": "If you leave it open, he could follow. He might hurt someone else. Lock it and you can walk away.",
+    "old": {
+      "score": 6.929,
+      "wer": 0.0,
+      "wpm": 88.1637151209955,
+      "duration": 13.611041666666667,
+      "peak": 0.819976806640625,
+      "rms": 0.09260421991348267,
+      "gaps": [
+        [
+          1.62,
+          0.32
+        ],
+        [
+          3.54,
+          1.74
+        ],
+        [
+          8.32,
+          1.64
+        ],
+        [
+          10.62,
+          0.78
+        ]
+      ],
+      "maxGap": 1.74,
+      "quietSeconds": 4.4799999999999995
+    },
+    "new": {
+      "score": 94.231,
+      "wer": 0.35,
+      "wpm": 48.844356102491744,
+      "duration": 24.567833333333333,
+      "peak": 0.819976806640625,
+      "rms": 0.04834074527025223,
+      "gaps": [
+        [
+          1.24,
+          0.78
+        ],
+        [
+          2.92,
+          6.98
+        ],
+        [
+          11.44,
+          11.5
+        ],
+        [
+          22.96,
+          0.58
+        ]
+      ],
+      "maxGap": 11.5,
+      "quietSeconds": 19.84
+    },
+    "selected": "original",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "no_quiet",
+    "oldRecognized": "Ah, that is not good news.",
+    "newRecognized": "That is not good news.",
+    "expected": "That is not good news.",
+    "old": {
+      "score": 9.435,
+      "wer": 0.2,
+      "wpm": 79.7872340425532,
+      "duration": 3.76,
+      "peak": 0.642486572265625,
+      "rms": 0.10499686002731323,
+      "gaps": [
+        [
+          2.16,
+          0.36
+        ]
+      ],
+      "maxGap": 0.36,
+      "quietSeconds": 0.36
+    },
+    "new": {
+      "score": 0.0,
+      "wer": 0.0,
+      "wpm": 133.92857142857142,
+      "duration": 2.24,
+      "peak": 0.519622802734375,
+      "rms": 0.10499680042266846,
+      "gaps": [],
+      "maxGap": 0,
+      "quietSeconds": 0
+    },
+    "selected": "retake",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nb_w08",
+    "oldRecognized": "The street pipe stopped and won't pretend that doesn't matter.",
+    "newRecognized": "The street pipe stopped. I won't pretend that doesn't matter.",
+    "expected": "The street pipe's stopped. I won't pretend that doesn't matter.",
+    "old": {
+      "score": 9.0,
+      "wer": 0.2,
+      "wpm": 163.63822316162683,
+      "duration": 3.666625,
+      "peak": 0.819976806640625,
+      "rms": 0.10350709408521652,
+      "gaps": [],
+      "maxGap": 0,
+      "quietSeconds": 0
+    },
+    "new": {
+      "score": 5.4,
+      "wer": 0.1,
+      "wpm": 171.28175849272054,
+      "duration": 3.503,
+      "peak": 0.819976806640625,
+      "rms": 0.09020428359508514,
+      "gaps": [
+        [
+          1.06,
+          0.7
+        ]
+      ],
+      "maxGap": 0.7,
+      "quietSeconds": 0.7
+    },
+    "selected": "retake",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nb_r03",
+    "oldRecognized": "Three deaths. Each clerk has a different bell code. Follow the ticking one first. You might learn where the papers went.",
+    "newRecognized": "Three desks. Each clerk has a different bell code. Follow the ticking one first. You might learn where the papers went.",
+    "expected": "Three desks. Each clerk has a different bell code. Follow the ticking one first. You might learn where the papers went.",
+    "old": {
+      "score": 2.143,
+      "wer": 0.047619047619047616,
+      "wpm": 183.13953488372093,
+      "duration": 6.88,
+      "peak": 0.783294677734375,
+      "rms": 0.10499682277441025,
+      "gaps": [
+        [
+          0.9,
+          0.3
+        ],
+        [
+          5.02,
+          0.3
+        ]
+      ],
+      "maxGap": 0.3,
+      "quietSeconds": 0.6
+    },
+    "new": {
+      "score": 1.65,
+      "wer": 0.0,
+      "wpm": 131.25,
+      "duration": 9.6,
+      "peak": 0.819976806640625,
+      "rms": 0.10483822971582413,
+      "gaps": [
+        [
+          1.34,
+          0.46
+        ],
+        [
+          3.82,
+          0.66
+        ],
+        [
+          6.36,
+          1.18
+        ]
+      ],
+      "maxGap": 1.18,
+      "quietSeconds": 2.3
+    },
+    "selected": "original",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nc_p_valve",
+    "oldRecognized": "Pressure fault! Shut the service, loose. Nobody comes through until the gauge settles.",
+    "newRecognized": "Pressure fault, shut the service loose. Nobody comes through until the gauge settles.",
+    "expected": "Pressure fault. Shut the service sluice. Nobody comes through until the gauge settles.",
+    "old": {
+      "score": 4.162,
+      "wer": 0.07692307692307693,
+      "wpm": 110.42358534528016,
+      "duration": 7.0637083333333335,
+      "peak": 0.71282958984375,
+      "rms": 0.10499680787324905,
+      "gaps": [
+        [
+          1.06,
+          0.66
+        ],
+        [
+          3.16,
+          0.66
+        ]
+      ],
+      "maxGap": 0.66,
+      "quietSeconds": 1.32
+    },
+    "new": {
+      "score": 3.762,
+      "wer": 0.07692307692307693,
+      "wpm": 143.5461732522563,
+      "duration": 5.433791666666667,
+      "peak": 0.760040283203125,
+      "rms": 0.10499678552150726,
+      "gaps": [
+        [
+          2.56,
+          0.58
+        ]
+      ],
+      "maxGap": 0.58,
+      "quietSeconds": 0.58
+    },
+    "selected": "original",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "no_docs",
+    "oldRecognized": "Force 9 took the pumping station papers to dustglight. Slater knows where they went.",
+    "newRecognized": "Force Nine took the pumping station papers to dust-clite. Slater knows where they went.",
+    "expected": "Force Nine took the pumping station papers to Dusklight. Slater knows where they went.",
+    "old": {
+      "score": 0.3,
+      "wer": 0.0,
+      "wpm": 170.81310199756433,
+      "duration": 5.268916666666667,
+      "peak": 0.761138916015625,
+      "rms": 0.10499680787324905,
+      "gaps": [
+        [
+          2.94,
+          0.58
+        ]
+      ],
+      "maxGap": 0.58,
+      "quietSeconds": 0.58
+    },
+    "new": {
+      "score": 6.7,
+      "wer": 0.13333333333333333,
+      "wpm": 159.1101616883356,
+      "duration": 5.656458333333333,
+      "peak": 0.72540283203125,
+      "rms": 0.10499678552150726,
+      "gaps": [
+        [
+          2.98,
+          0.66
+        ]
+      ],
+      "maxGap": 0.66,
+      "quietSeconds": 0.66
+    },
+    "selected": "original",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  },
+  {
+    "id": "nf_run_reason",
+    "oldRecognized": "I need to know what they did.",
+    "newRecognized": "I need to know what they did.",
+    "expected": "I need to know what they did.",
+    "old": {
+      "score": 2.688,
+      "wer": 0.0,
+      "wpm": 281.8003913894325,
+      "duration": 1.4904166666666667,
+      "peak": 0.710113525390625,
+      "rms": 0.10499678552150726,
+      "gaps": [],
+      "maxGap": 0,
+      "quietSeconds": 0
+    },
+    "new": {
+      "score": 0.0,
+      "wer": 0.0,
+      "wpm": 201.92307692307693,
+      "duration": 2.08,
+      "peak": 0.4931640625,
+      "rms": 0.10499677062034607,
+      "gaps": [],
+      "maxGap": 0,
+      "quietSeconds": 0
+    },
+    "selected": "retake",
+    "extraDirection": "Quiet firm decision, not rushing, conversational target 2.5–3 seconds."
+  },
+  {
+    "id": "nf_hand_trust",
+    "oldRecognized": "If I let go.",
+    "newRecognized": "If I let go.",
+    "expected": "If I let go?",
+    "old": {
+      "score": 1.579,
+      "wer": 0.0,
+      "wpm": 255.12689905656197,
+      "duration": 0.9407083333333334,
+      "peak": 0.56890869140625,
+      "rms": 0.1049967035651207,
+      "gaps": [],
+      "maxGap": 0,
+      "quietSeconds": 0
+    },
+    "new": {
+      "score": 0.0,
+      "wer": 0.0,
+      "wpm": 203.92989909718534,
+      "duration": 1.176875,
+      "peak": 0.598052978515625,
+      "rms": 0.10499681532382965,
+      "gaps": [],
+      "maxGap": 0,
+      "quietSeconds": 0
+    },
+    "selected": "retake",
+    "extraDirection": "Soft vulnerable question, let it land, about 1.3–2 seconds."
+  },
+  {
+    "id": "no_saved",
+    "oldRecognized": "I can still feel his hand.",
+    "newRecognized": "I can still feel his hand.",
+    "expected": "I can still feel his hand.",
+    "old": {
+      "score": 3.013,
+      "wer": 0.0,
+      "wpm": 56.962025316455694,
+      "duration": 6.32,
+      "peak": 0.686065673828125,
+      "rms": 0.10499678552150726,
+      "gaps": [],
+      "maxGap": 0,
+      "quietSeconds": 0
+    },
+    "new": {
+      "score": 0.0,
+      "wer": 0.0,
+      "wpm": 195.65217391304347,
+      "duration": 1.84,
+      "peak": 0.5311279296875,
+      "rms": 0.10499674826860428,
+      "gaps": [],
+      "maxGap": 0,
+      "quietSeconds": 0
+    },
+    "selected": "retake",
+    "extraDirection": "A small natural remembering statement in two to three seconds, not drawn out."
+  },
+  {
+    "id": "nc_b_delivery",
+    "oldRecognized": "That parcel you carry to cross the tracks, reach the depot. They've left me the old relay return. We can use it to open the break without tripping the first alarm.",
+    "newRecognized": "That parcel you carried across the tracks reached the depot. They've left me the old relay return. We can use it to open the break without tripping the first alarm.",
+    "expected": "That parcel you carried across the tracks reached the depot. They've left me the old relay return. We can use it to open the brake without tripping the first alarm.",
+    "old": {
+      "score": 8.05,
+      "wer": 0.16666666666666666,
+      "wpm": 153.8598521948179,
+      "duration": 11.698958333333334,
+      "peak": 0.819976806640625,
+      "rms": 0.06590926647186279,
+      "gaps": [
+        [
+          2.38,
+          0.62
+        ],
+        [
+          4.1,
+          0.96
+        ],
+        [
+          7.5,
+          0.6
+        ]
+      ],
+      "maxGap": 0.96,
+      "quietSeconds": 2.1799999999999997
+    },
+    "new": {
+      "score": 6.35,
+      "wer": 0.03333333333333333,
+      "wpm": 121.60142318702694,
+      "duration": 14.802458333333334,
+      "peak": 0.819976806640625,
+      "rms": 0.07296924293041229,
+      "gaps": [
+        [
+          4.34,
+          1.82
+        ],
+        [
+          7.02,
+          0.8
+        ],
+        [
+          9.28,
+          1.26
+        ],
+        [
+          12.8,
+          1.04
+        ]
+      ],
+      "maxGap": 1.82,
+      "quietSeconds": 4.92
+    },
+    "selected": "retake",
+    "extraDirection": "Use natural, connected conversational timing, no idle pause longer than half a second except a decisive emotional beat. Clearly articulate every word, no filler or extra syllables. Maintain the same character voice, no exaggerated drama."
+  }
+]

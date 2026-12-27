@@ -1,0 +1,382 @@
+{
+  "route": "explore",
+  "temporaryVoiceAliases": true,
+  "results": [
+    {
+      "id": "epb-register",
+      "entered": true,
+      "interacted": true,
+      "frames": 2138,
+      "modes": [
+        "none",
+        "skip",
+        "walk",
+        "epb-classify",
+        "choice"
+      ],
+      "reached": [
+        "Retained registry",
+        "Custodial ledger",
+        "Pending dispatch",
+        "Audit latch",
+        "Lower stair"
+      ],
+      "evidence": [
+        "An unopened appeal",
+        "names copied"
+      ],
+      "errors": 0,
+      "last": {
+        "scene": "epb-register",
+        "mode": "none",
+        "task": "complete",
+        "target": "Lower stair",
+        "stage": 5,
+        "errors": 0,
+        "me": {
+          "x": 1.9927729581301477,
+          "z": -14.56341817387746,
+          "h": -1.7779999999999454
+        },
+        "nav": null,
+        "optional": {
+          "id": "register-copy",
+          "name": "Duplicate desk",
+          "found": true,
+          "near": false
+        },
+        "optionalNav": null
+      },
+      "landmarks": [
+        {
+          "id": "arrival-Register of the Lost",
+          "title": "Entrance",
+          "x": 0,
+          "z": 1.44,
+          "found": true
+        },
+        {
+          "id": "register-copy",
+          "title": "Duplicate desk",
+          "x": -10.08,
+          "z": 8.64,
+          "found": true
+        },
+        {
+          "id": "route-Retained registry",
+          "title": "Retained registry",
+          "x": -20.88,
+          "z": -6.4799999999999995,
+          "found": true
+        },
+        {
+          "id": "route-Custodial ledger",
+          "title": "Custodial ledger",
+          "x": 22.32,
+          "z": -7.92,
+          "found": true
+        },
+        {
+          "id": "route-Pending dispatch",
+          "title": "Pending dispatch",
+          "x": -12.24,
+          "z": -26.64,
+          "found": true
+        },
+        {
+          "id": "route-Audit latch",
+          "title": "Audit latch",
+          "x": 7.92,
+          "z": -15.12,
+          "found": true
+        },
+        {
+          "id": "route-Lower stair",
+          "title": "Lower stair",
+          "x": 0.72,
+          "z": -14.399999999999999,
+          "found": true
+        }
+      ],
+      "replayIssued": true,
+      "replayCompleted": true,
+      "seconds": 94,
+      "storage": {
+        "epic.registerRubbing": true,
+        "at": 14,
+        "marketRoute": null,
+        "discoveries": [
+          {
+            "id": "register-copy",
+            "title": "An unopened appeal",
+            "line": "nb_rx1"
+          }
+        ],
+        "far": 14,
+        "freed": null,
+        "epic.registerDuplicate": true,
+        "migrated": 1,
+        "marketService": false,
+        "marketAid": false,
+        "arcadeBroadcast": false,
+        "visited": [
+          0,
+          14
+        ]
+      }
+    },
+    {
+      "id": "epb-works",
+      "entered": true,
+      "interacted": true,
+      "frames": 1966,
+      "modes": [
+        "none",
+        "skip",
+        "walk",
+        "epb-pressure",
+        "choice",
+        "epb-balance",
+        "epb-latch"
+      ],
+      "reached": [
+        "Intake pump",
+        "Distribution bridge",
+        "Drain catwalk",
+        "Lower walkway"
+      ],
+      "evidence": [
+        "The maintenance bypass",
+        "street supply preserved"
+      ],
+      "errors": 0,
+      "last": {
+        "scene": "epb-works",
+        "mode": "none",
+        "task": "complete",
+        "target": "Lower walkway",
+        "stage": 4,
+        "errors": 0,
+        "me": {
+          "x": 16.521911016173505,
+          "z": -15.663769419818895,
+          "h": -3.1196666666665545
+        },
+        "nav": null,
+        "optional": {
+          "id": "works-bypass",
+          "name": "Maintenance bypass",
+          "found": true,
+          "near": false
+        },
+        "optionalNav": null
+      },
+      "landmarks": [
+        {
+          "id": "arrival-The Drowned Works",
+          "title": "Entrance",
+          "x": 0,
+          "z": 1.44,
+          "found": true
+        },
+        {
+          "id": "works-bypass",
+          "title": "Maintenance bypass",
+          "x": -9.36,
+          "z": 9.36,
+          "found": true
+        },
+        {
+          "id": "route-Intake pump",
+          "title": "Intake pump",
+          "x": -18.72,
+          "z": -10.08,
+          "found": true
+        },
+        {
+          "id": "route-Distribution bridge",
+          "title": "Distribution bridge",
+          "x": 4.32,
+          "z": -15.84,
+          "found": true
+        },
+        {
+          "id": "route-Drain catwalk",
+          "title": "Drain catwalk",
+          "x": 28.799999999999997,
+          "z": -29.52,
+          "found": true
+        },
+        {
+          "id": "route-Lower walkway",
+          "title": "Lower walkway",
+          "x": 16.56,
+          "z": -14.399999999999999,
+          "found": true
+        }
+      ],
+      "replayIssued": false,
+      "replayCompleted": false,
+      "seconds": 89,
+      "storage": {
+        "epic.registerRubbing": true,
+        "epic.worksBypass": true,
+        "epic.waterAllocation": "shared",
+        "at": 15,
+        "marketRoute": null,
+        "discoveries": [
+          {
+            "id": "register-copy",
+            "title": "An unopened appeal",
+            "line": "nb_rx1"
+          },
+          {
+            "id": "works-bypass",
+            "title": "The maintenance bypass",
+            "line": "nb_wx1"
+          }
+        ],
+        "far": 15,
+        "freed": null,
+        "epic.registerDuplicate": true,
+        "migrated": 1,
+        "marketService": false,
+        "marketAid": false,
+        "arcadeBroadcast": false,
+        "visited": [
+          0,
+          14,
+          5,
+          15
+        ]
+      }
+    },
+    {
+      "id": "epb-chapel",
+      "entered": true,
+      "interacted": true,
+      "frames": 1922,
+      "modes": [
+        "none",
+        "skip",
+        "walk",
+        "epb-echo",
+        "epb-bearing",
+        "choice"
+      ],
+      "reached": [
+        "First opening",
+        "Ringing steps",
+        "Carved screen opening"
+      ],
+      "evidence": [
+        "A door from the outside",
+        "private lesson heard"
+      ],
+      "errors": 0,
+      "last": {
+        "scene": "epb-chapel",
+        "mode": "none",
+        "task": "complete",
+        "target": "Carved screen opening",
+        "stage": 3,
+        "errors": 0,
+        "me": {
+          "x": 21.0548011524855,
+          "z": -26.05186307339571,
+          "h": 7.8533066666665245
+        },
+        "nav": null,
+        "optional": {
+          "id": "chapel-practice",
+          "name": "Practice room",
+          "found": true,
+          "near": false
+        },
+        "optionalNav": null
+      },
+      "landmarks": [
+        {
+          "id": "arrival-The Listening Chapel",
+          "title": "Entrance",
+          "x": 0,
+          "z": 1.44,
+          "found": true
+        },
+        {
+          "id": "chapel-practice",
+          "title": "Practice room",
+          "x": 12.959999999999999,
+          "z": 10.799999999999999,
+          "found": true
+        },
+        {
+          "id": "route-First opening",
+          "title": "First opening",
+          "x": -20.88,
+          "z": -5.04,
+          "found": true
+        },
+        {
+          "id": "route-Ringing steps",
+          "title": "Ringing steps",
+          "x": -5.76,
+          "z": -17.28,
+          "found": true
+        },
+        {
+          "id": "route-Carved screen opening",
+          "title": "Carved screen opening",
+          "x": 22.32,
+          "z": -25.919999999999998,
+          "found": true
+        }
+      ],
+      "replayIssued": true,
+      "replayCompleted": true,
+      "seconds": 91,
+      "storage": {
+        "epic.waterAllocation": "shared",
+        "far": 16,
+        "epic.chapelLessonClue": true,
+        "arcadeBroadcast": false,
+        "epic.worksBypass": true,
+        "epic.chapelPrivate": true,
+        "at": 16,
+        "marketRoute": null,
+        "discoveries": [
+          {
+            "id": "register-copy",
+            "title": "An unopened appeal",
+            "line": "nb_rx1"
+          },
+          {
+            "id": "works-bypass",
+            "title": "The maintenance bypass",
+            "line": "nb_wx1"
+          },
+          {
+            "id": "chapel-practice",
+            "title": "A door from the outside",
+            "line": "nb_cx1"
+          }
+        ],
+        "epic.registerDuplicate": true,
+        "freed": null,
+        "migrated": 1,
+        "marketService": false,
+        "marketAid": false,
+        "visited": [
+          0,
+          14,
+          5,
+          15,
+          16
+        ],
+        "epic.registerRubbing": true
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

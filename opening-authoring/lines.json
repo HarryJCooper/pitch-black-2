@@ -1,0 +1,62 @@
+[
+  [
+    "op_title",
+    "sys",
+    "Pitch Black. Episode Two. The Light Will Know.",
+    "Quiet, grave title reveal; deliberate weight on Pitch Black, a short breath before the final subtitle. Not a list; build to the final phrase."
+  ],
+  [
+    "op_choice",
+    "sys",
+    "Shaun was trapped at the station. Did you save him? Left, yes. Right, no.",
+    "Quiet, serious, then a brisk clear choice. A short breath before the question; do not pause between each word."
+  ],
+  [
+    "op_wake",
+    "finn",
+    "Oi. Wake up! Hold on!",
+    "Start close and low, then genuinely urgent as the engine lurches. Not a shout throughout; quickly accelerate into the warning."
+  ],
+  [
+    "op_mission",
+    "finn",
+    "Force Nine stole our documents. Slater knows more. District Five.",
+    "Urgent, direct mission briefing over a moving engine. Flow through the sentences, not separate statements."
+  ],
+  [
+    "op_hear",
+    "finn",
+    "Megapedes! Lean away. Left sound, lean right. Right sound, lean left.",
+    "A sudden urgent recognition followed by fast but crystal clear instructions. Natural rhythm, no added sounds or words."
+  ],
+  [
+    "op_now",
+    "finn",
+    "Now!",
+    "Sudden short urgent warning, single word, no other vocalisation."
+  ],
+  [
+    "op_quiet",
+    "finn",
+    "Quiet. Something's moving back there.",
+    "Lower the voice abruptly, tense and fearful, almost under the breath. Natural rather than cartoonish."
+  ],
+  [
+    "op_queen",
+    "finn",
+    "Behind us! That's the queen! Keep leaning!",
+    "Panicked onset and rapid, clearly articulated final instruction. Tight and urgent, not exaggerated."
+  ],
+  [
+    "op_gate",
+    "finn",
+    "City gates! That's your stop. Slater's in District Five.",
+    "Breathless relief after a close escape, slow the very last phrase and make it purposeful."
+  ],
+  [
+    "op_radio",
+    "finn",
+    "Take the earpiece. I'll talk you through it. Keep that Zoom close.",
+    "Close, quietly reassuring, lightly breathless. Natural continuity of Finn's voice."
+  ]
+]

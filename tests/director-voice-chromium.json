@@ -1,0 +1,802 @@
+{
+  "count": 93,
+  "total": 935,
+  "needs": [
+    {
+      "i": 0,
+      "name": "In the dark",
+      "missing": [],
+      "newVoices": []
+    },
+    {
+      "i": 1,
+      "name": "The ride",
+      "missing": [],
+      "newVoices": []
+    },
+    {
+      "i": 2,
+      "name": "District Five",
+      "missing": [],
+      "newVoices": [
+        "v_dm_market_objective",
+        "v_dm_market_switch",
+        "v_dm_market_switchline",
+        "v_dm_market_memorial",
+        "v_dm_market_ledger",
+        "v_dm_market_ledger_lost",
+        "v_dr_market_gate"
+      ]
+    },
+    {
+      "i": 3,
+      "name": "Slater's arcade",
+      "missing": [],
+      "newVoices": [
+        "v_dm_arcade_entry",
+        "v_dm_arcade_radio",
+        "v_dm_arcade_radio_reply",
+        "v_dm_arcade_machine",
+        "v_dm_arcade_machine_reply",
+        "v_dm_arcade_stakes",
+        "v_dm_arcade_point",
+        "v_dr_arcade_gate"
+      ]
+    },
+    {
+      "i": 4,
+      "name": "The Lantern House",
+      "missing": [],
+      "newVoices": [
+        "v_dm_church_entry",
+        "v_dm_church_stair",
+        "v_dm_church_stair_unknown",
+        "v_dm_church_cache",
+        "v_dm_church_chapel",
+        "v_dm_church_chapel_reply",
+        "v_dm_church_threshold",
+        "v_dr_lantern_gate"
+      ]
+    },
+    {
+      "i": 5,
+      "name": "The crypt",
+      "missing": [],
+      "newVoices": [
+        "v_dr_crypt_gate",
+        "v_du_crypt_route",
+        "v_du_crypt_rags",
+        "v_du_crypt_names",
+        "v_du_crypt_bottle"
+      ]
+    },
+    {
+      "i": 6,
+      "name": "The tune lock",
+      "missing": [],
+      "newVoices": [
+        "v_du_tune_radio",
+        "v_du_tune_pattern"
+      ]
+    },
+    {
+      "i": 7,
+      "name": "The vault",
+      "missing": [],
+      "newVoices": [
+        "v_dr_vault_gate",
+        "v_du_vault_route",
+        "v_du_vault_registry",
+        "v_du_vault_note",
+        "v_du_vault_wedge"
+      ]
+    },
+    {
+      "i": 8,
+      "name": "Lara's lesson",
+      "missing": [],
+      "newVoices": [
+        "v_df_lara_arrive",
+        "v_df_lara_ready",
+        "v_df_lara_release"
+      ]
+    },
+    {
+      "i": 9,
+      "name": "The captain",
+      "missing": [],
+      "newVoices": [
+        "v_df_captain_approach",
+        "v_df_captain_pause"
+      ]
+    },
+    {
+      "i": 10,
+      "name": "Little brother",
+      "missing": [],
+      "newVoices": [
+        "v_df_charlie_breath",
+        "v_df_tape_near",
+        "v_df_finn_cut",
+        "v_df_hand_beat",
+        "v_df_run_beat"
+      ]
+    },
+    {
+      "i": 11,
+      "name": "The Floodline",
+      "missing": [],
+      "newVoices": [
+        "v_da_f_gallery",
+        "v_da_f_chart1",
+        "v_da_f_chart2",
+        "v_da_f_names",
+        "v_da_f_names2",
+        "v_da_near",
+        "v_dr_flood_gate"
+      ]
+    },
+    {
+      "i": 12,
+      "name": "The last train",
+      "missing": [],
+      "newVoices": [
+        "v_da_r_gallery",
+        "v_da_r_map1",
+        "v_da_r_map2",
+        "v_da_r_whistle1",
+        "v_da_r_whistle2",
+        "v_da_near",
+        "v_dr_rail_gate"
+      ]
+    },
+    {
+      "i": 13,
+      "name": "The listening post",
+      "missing": [],
+      "newVoices": [
+        "v_da_l_bait",
+        "v_da_l_quiet",
+        "v_da_l_daughter",
+        "v_da_l_release"
+      ]
+    },
+    {
+      "i": 14,
+      "name": "Register of the Lost",
+      "missing": [],
+      "newVoices": [
+        "v_db_r01",
+        "v_db_r02",
+        "v_db_r03",
+        "v_db_rx",
+        "v_db_rx2",
+        "v_db_rx3",
+        "v_db_near"
+      ]
+    },
+    {
+      "i": 15,
+      "name": "The Drowned Works",
+      "missing": [],
+      "newVoices": [
+        "v_db_w01",
+        "v_db_w02",
+        "v_db_wx",
+        "v_db_wx2",
+        "v_db_wx3",
+        "v_db_near"
+      ]
+    },
+    {
+      "i": 16,
+      "name": "The Listening Chapel",
+      "missing": [],
+      "newVoices": [
+        "v_db_c01",
+        "v_db_c02",
+        "v_db_c03",
+        "v_db_cx",
+        "v_db_cx2",
+        "v_db_cx3",
+        "v_db_near",
+        "v_db_c04"
+      ]
+    },
+    {
+      "i": 17,
+      "name": "Pressure Tunnels",
+      "missing": [],
+      "newVoices": [
+        "v_dc_tunnel_hint",
+        "v_dc_tunnel_tools",
+        "v_dc_tunnel_note"
+      ]
+    },
+    {
+      "i": 18,
+      "name": "Broken Signal Tower",
+      "missing": [],
+      "newVoices": [
+        "v_dc_tower_hint",
+        "v_dc_tower_clamp",
+        "v_dc_tower_testimony",
+        "v_dc_tower_reply"
+      ]
+    },
+    {
+      "i": 19,
+      "name": "The Examination Ward",
+      "missing": [],
+      "newVoices": [
+        "v_dc_ward_hint",
+        "v_dc_ward_testimony",
+        "v_dc_ward_testimony_pro",
+        "v_dc_ward_service",
+        "v_dc_ward_names"
+      ]
+    }
+  ],
+  "fail": [],
+  "out": [
+    {
+      "n": "v_da_f_names2",
+      "frames": 230400,
+      "sr": 48000,
+      "duration": 4.8
+    },
+    {
+      "n": "v_da_f_chart1",
+      "frames": 311364,
+      "sr": 48000,
+      "duration": 6.48675
+    },
+    {
+      "n": "v_da_f_chart2",
+      "frames": 355416,
+      "sr": 48000,
+      "duration": 7.4045
+    },
+    {
+      "n": "v_da_f_names",
+      "frames": 453120,
+      "sr": 48000,
+      "duration": 9.44
+    },
+    {
+      "n": "v_da_r_gallery",
+      "frames": 367388,
+      "sr": 48000,
+      "duration": 7.6539166666666665
+    },
+    {
+      "n": "v_da_f_gallery",
+      "frames": 454720,
+      "sr": 48000,
+      "duration": 9.473333333333333
+    },
+    {
+      "n": "v_da_l_quiet",
+      "frames": 251316,
+      "sr": 48000,
+      "duration": 5.23575
+    },
+    {
+      "n": "v_da_r_whistle2",
+      "frames": 134400,
+      "sr": 48000,
+      "duration": 2.8
+    },
+    {
+      "n": "v_da_r_map1",
+      "frames": 330240,
+      "sr": 48000,
+      "duration": 6.88
+    },
+    {
+      "n": "v_da_l_bait",
+      "frames": 205070,
+      "sr": 48000,
+      "duration": 4.272291666666667
+    },
+    {
+      "n": "v_da_r_whistle1",
+      "frames": 417006,
+      "sr": 48000,
+      "duration": 8.687625
+    },
+    {
+      "n": "v_da_r_map2",
+      "frames": 476160,
+      "sr": 48000,
+      "duration": 9.92
+    },
+    {
+      "n": "v_da_near",
+      "frames": 193272,
+      "sr": 48000,
+      "duration": 4.0265
+    },
+    {
+      "n": "v_da_l_release",
+      "frames": 178568,
+      "sr": 48000,
+      "duration": 3.7201666666666666
+    },
+    {
+      "n": "v_da_l_daughter",
+      "frames": 352928,
+      "sr": 48000,
+      "duration": 7.352666666666667
+    },
+    {
+      "n": "v_db_r01",
+      "frames": 291200,
+      "sr": 48000,
+      "duration": 6.066666666666666
+    },
+    {
+      "n": "v_db_rx",
+      "frames": 299520,
+      "sr": 48000,
+      "duration": 6.24
+    },
+    {
+      "n": "v_db_rx3",
+      "frames": 311040,
+      "sr": 48000,
+      "duration": 6.48
+    },
+    {
+      "n": "v_db_r02",
+      "frames": 339140,
+      "sr": 48000,
+      "duration": 7.065416666666667
+    },
+    {
+      "n": "v_db_r03",
+      "frames": 393796,
+      "sr": 48000,
+      "duration": 8.204083333333333
+    },
+    {
+      "n": "v_db_rx2",
+      "frames": 454828,
+      "sr": 48000,
+      "duration": 9.475583333333333
+    },
+    {
+      "n": "v_db_c01",
+      "frames": 200478,
+      "sr": 48000,
+      "duration": 4.176625
+    },
+    {
+      "n": "v_db_w02",
+      "frames": 320692,
+      "sr": 48000,
+      "duration": 6.6810833333333335
+    },
+    {
+      "n": "v_db_wx",
+      "frames": 325978,
+      "sr": 48000,
+      "duration": 6.7912083333333335
+    },
+    {
+      "n": "v_db_w01",
+      "frames": 409896,
+      "sr": 48000,
+      "duration": 8.5395
+    },
+    {
+      "n": "v_db_wx3",
+      "frames": 348398,
+      "sr": 48000,
+      "duration": 7.258291666666667
+    },
+    {
+      "n": "v_db_wx2",
+      "frames": 526824,
+      "sr": 48000,
+      "duration": 10.9755
+    },
+    {
+      "n": "v_db_near",
+      "frames": 204318,
+      "sr": 48000,
+      "duration": 4.256625
+    },
+    {
+      "n": "v_db_c02",
+      "frames": 261316,
+      "sr": 48000,
+      "duration": 5.444083333333333
+    },
+    {
+      "n": "v_db_cx",
+      "frames": 288998,
+      "sr": 48000,
+      "duration": 6.020791666666667
+    },
+    {
+      "n": "v_db_c03",
+      "frames": 533760,
+      "sr": 48000,
+      "duration": 11.12
+    },
+    {
+      "n": "v_db_cx3",
+      "frames": 564480,
+      "sr": 48000,
+      "duration": 11.76
+    },
+    {
+      "n": "v_db_cx2",
+      "frames": 593198,
+      "sr": 48000,
+      "duration": 12.358291666666666
+    },
+    {
+      "n": "v_db_c04",
+      "frames": 127386,
+      "sr": 48000,
+      "duration": 2.653875
+    },
+    {
+      "n": "v_dc_ward_testimony_pro",
+      "frames": 301986,
+      "sr": 48000,
+      "duration": 6.291375
+    },
+    {
+      "n": "v_dc_tunnel_hint",
+      "frames": 301440,
+      "sr": 48000,
+      "duration": 6.28
+    },
+    {
+      "n": "v_dc_ward_hint",
+      "frames": 301646,
+      "sr": 48000,
+      "duration": 6.284291666666666
+    },
+    {
+      "n": "v_dc_ward_service",
+      "frames": 395520,
+      "sr": 48000,
+      "duration": 8.24
+    },
+    {
+      "n": "v_dc_ward_names",
+      "frames": 295680,
+      "sr": 48000,
+      "duration": 6.16
+    },
+    {
+      "n": "v_dc_ward_testimony",
+      "frames": 790300,
+      "sr": 48000,
+      "duration": 16.464583333333334
+    },
+    {
+      "n": "v_dc_tower_reply",
+      "frames": 167216,
+      "sr": 48000,
+      "duration": 3.4836666666666667
+    },
+    {
+      "n": "v_dc_tower_hint",
+      "frames": 312960,
+      "sr": 48000,
+      "duration": 6.52
+    },
+    {
+      "n": "v_dc_tunnel_tools",
+      "frames": 314068,
+      "sr": 48000,
+      "duration": 6.543083333333334
+    },
+    {
+      "n": "v_dc_tower_clamp",
+      "frames": 307756,
+      "sr": 48000,
+      "duration": 6.411583333333334
+    },
+    {
+      "n": "v_dc_tunnel_note",
+      "frames": 603044,
+      "sr": 48000,
+      "duration": 12.563416666666667
+    },
+    {
+      "n": "v_dc_tower_testimony",
+      "frames": 637364,
+      "sr": 48000,
+      "duration": 13.278416666666667
+    },
+    {
+      "n": "v_df_captain_approach",
+      "frames": 120060,
+      "sr": 48000,
+      "duration": 2.50125
+    },
+    {
+      "n": "v_df_charlie_breath",
+      "frames": 135704,
+      "sr": 48000,
+      "duration": 2.827166666666667
+    },
+    {
+      "n": "v_df_captain_pause",
+      "frames": 164448,
+      "sr": 48000,
+      "duration": 3.426
+    },
+    {
+      "n": "v_df_lara_arrive",
+      "frames": 307200,
+      "sr": 48000,
+      "duration": 6.4
+    },
+    {
+      "n": "v_df_lara_release",
+      "frames": 288000,
+      "sr": 48000,
+      "duration": 6
+    },
+    {
+      "n": "v_df_lara_ready",
+      "frames": 230400,
+      "sr": 48000,
+      "duration": 4.8
+    },
+    {
+      "n": "v_df_finn_cut",
+      "frames": 105020,
+      "sr": 48000,
+      "duration": 2.1879166666666667
+    },
+    {
+      "n": "v_df_tape_near",
+      "frames": 107838,
+      "sr": 48000,
+      "duration": 2.246625
+    },
+    {
+      "n": "v_df_run_beat",
+      "frames": 107384,
+      "sr": 48000,
+      "duration": 2.2371666666666665
+    },
+    {
+      "n": "v_df_hand_beat",
+      "frames": 130560,
+      "sr": 48000,
+      "duration": 2.72
+    },
+    {
+      "n": "v_dm_market_switch",
+      "frames": 266280,
+      "sr": 48000,
+      "duration": 5.5475
+    },
+    {
+      "n": "v_dm_market_objective",
+      "frames": 393066,
+      "sr": 48000,
+      "duration": 8.188875
+    },
+    {
+      "n": "v_dm_market_ledger",
+      "frames": 478960,
+      "sr": 48000,
+      "duration": 9.978333333333333
+    },
+    {
+      "n": "v_dm_market_memorial",
+      "frames": 541440,
+      "sr": 48000,
+      "duration": 11.28
+    },
+    {
+      "n": "v_dm_market_switchline",
+      "frames": 567940,
+      "sr": 48000,
+      "duration": 11.832083333333333
+    },
+    {
+      "n": "v_dm_market_ledger_lost",
+      "frames": 559512,
+      "sr": 48000,
+      "duration": 11.6565
+    },
+    {
+      "n": "v_dm_arcade_radio_reply",
+      "frames": 107520,
+      "sr": 48000,
+      "duration": 2.24
+    },
+    {
+      "n": "v_dm_arcade_machine_reply",
+      "frames": 198984,
+      "sr": 48000,
+      "duration": 4.1455
+    },
+    {
+      "n": "v_dm_arcade_entry",
+      "frames": 334080,
+      "sr": 48000,
+      "duration": 6.96
+    },
+    {
+      "n": "v_dm_arcade_machine",
+      "frames": 377814,
+      "sr": 48000,
+      "duration": 7.871125
+    },
+    {
+      "n": "v_dm_arcade_radio",
+      "frames": 422400,
+      "sr": 48000,
+      "duration": 8.8
+    },
+    {
+      "n": "v_dm_arcade_stakes",
+      "frames": 501736,
+      "sr": 48000,
+      "duration": 10.452833333333333
+    },
+    {
+      "n": "v_dm_church_cache",
+      "frames": 170298,
+      "sr": 48000,
+      "duration": 3.547875
+    },
+    {
+      "n": "v_dm_arcade_point",
+      "frames": 154442,
+      "sr": 48000,
+      "duration": 3.2175416666666665
+    },
+    {
+      "n": "v_dm_church_stair_unknown",
+      "frames": 347264,
+      "sr": 48000,
+      "duration": 7.234666666666667
+    },
+    {
+      "n": "v_dm_church_entry",
+      "frames": 437706,
+      "sr": 48000,
+      "duration": 9.118875
+    },
+    {
+      "n": "v_dm_church_stair",
+      "frames": 426240,
+      "sr": 48000,
+      "duration": 8.88
+    },
+    {
+      "n": "v_dm_church_chapel",
+      "frames": 577114,
+      "sr": 48000,
+      "duration": 12.023208333333333
+    },
+    {
+      "n": "v_dm_church_chapel_reply",
+      "frames": 293822,
+      "sr": 48000,
+      "duration": 6.121291666666667
+    },
+    {
+      "n": "v_dm_church_threshold",
+      "frames": 453120,
+      "sr": 48000,
+      "duration": 9.44
+    },
+    {
+      "n": "v_dr_flood_gate",
+      "frames": 103360,
+      "sr": 48000,
+      "duration": 2.1533333333333333
+    },
+    {
+      "n": "v_dr_vault_gate",
+      "frames": 123410,
+      "sr": 48000,
+      "duration": 2.5710416666666664
+    },
+    {
+      "n": "v_dr_market_gate",
+      "frames": 153810,
+      "sr": 48000,
+      "duration": 3.204375
+    },
+    {
+      "n": "v_dr_lantern_gate",
+      "frames": 137344,
+      "sr": 48000,
+      "duration": 2.8613333333333335
+    },
+    {
+      "n": "v_dr_crypt_gate",
+      "frames": 218880,
+      "sr": 48000,
+      "duration": 4.56
+    },
+    {
+      "n": "v_dr_arcade_gate",
+      "frames": 255556,
+      "sr": 48000,
+      "duration": 5.324083333333333
+    },
+    {
+      "n": "v_dr_rail_gate",
+      "frames": 163350,
+      "sr": 48000,
+      "duration": 3.403125
+    },
+    {
+      "n": "v_du_tune_pattern",
+      "frames": 222720,
+      "sr": 48000,
+      "duration": 4.64
+    },
+    {
+      "n": "v_du_crypt_rags",
+      "frames": 323118,
+      "sr": 48000,
+      "duration": 6.731625
+    },
+    {
+      "n": "v_du_tune_radio",
+      "frames": 410880,
+      "sr": 48000,
+      "duration": 8.56
+    },
+    {
+      "n": "v_du_crypt_bottle",
+      "frames": 353896,
+      "sr": 48000,
+      "duration": 7.372833333333333
+    },
+    {
+      "n": "v_du_crypt_names",
+      "frames": 566992,
+      "sr": 48000,
+      "duration": 11.812333333333333
+    },
+    {
+      "n": "v_du_crypt_route",
+      "frames": 388024,
+      "sr": 48000,
+      "duration": 8.083833333333333
+    },
+    {
+      "n": "v_du_vault_registry",
+      "frames": 308750,
+      "sr": 48000,
+      "duration": 6.432291666666667
+    },
+    {
+      "n": "v_du_vault_route",
+      "frames": 367434,
+      "sr": 48000,
+      "duration": 7.654875
+    },
+    {
+      "n": "v_du_vault_wedge",
+      "frames": 361758,
+      "sr": 48000,
+      "duration": 7.536625
+    },
+    {
+      "n": "v_du_vault_note",
+      "frames": 652218,
+      "sr": 48000,
+      "duration": 13.587875
+    }
+  ],
+  "errors": []
+}

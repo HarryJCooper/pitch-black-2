@@ -1,0 +1,554 @@
+[
+  {
+    "id": "ep_waterpump",
+    "duration": 15.28,
+    "declaredLoop": 15,
+    "rms": -26.4,
+    "first100ms": -25.4,
+    "last100ms": -24.7,
+    "envP10": -29.0,
+    "envP90": -24.5,
+    "centroidHz": 283,
+    "peakDb": -12.2,
+    "variants": [
+      "ep_waterpump_var1",
+      "ep_waterpump_var2"
+    ]
+  },
+  {
+    "id": "ep_factory",
+    "duration": 16.3,
+    "declaredLoop": 16,
+    "rms": -29.4,
+    "first100ms": -29.8,
+    "last100ms": -30.2,
+    "envP10": -32.2,
+    "envP90": -27.8,
+    "centroidHz": 246,
+    "peakDb": -15.7,
+    "variants": []
+  },
+  {
+    "id": "ep_rope",
+    "duration": 2.4,
+    "declaredLoop": null,
+    "rms": -23.4,
+    "first100ms": -34.0,
+    "last100ms": -58.4,
+    "envP10": -34.6,
+    "envP90": -20.7,
+    "centroidHz": 1489,
+    "peakDb": -3.7,
+    "variants": []
+  },
+  {
+    "id": "ep_wind_tower",
+    "duration": 16.3,
+    "declaredLoop": 16,
+    "rms": -30.4,
+    "first100ms": -38.8,
+    "last100ms": -39.7,
+    "envP10": -39.4,
+    "envP90": -26.7,
+    "centroidHz": 394,
+    "peakDb": -13.5,
+    "variants": []
+  },
+  {
+    "id": "ep_rail_amb",
+    "duration": 16.3,
+    "declaredLoop": 16,
+    "rms": -30.5,
+    "first100ms": -32.8,
+    "last100ms": -32.8,
+    "envP10": -32.9,
+    "envP90": -28.7,
+    "centroidHz": 142,
+    "peakDb": -16.2,
+    "variants": [
+      "ep_rail_amb_var1",
+      "ep_rail_amb_var2"
+    ]
+  },
+  {
+    "id": "ep_bell_air",
+    "duration": 3.21,
+    "declaredLoop": null,
+    "rms": -22.5,
+    "first100ms": -13.3,
+    "last100ms": -59.7,
+    "envP10": -54.5,
+    "envP90": -17.4,
+    "centroidHz": 655,
+    "peakDb": -3.3,
+    "variants": []
+  },
+  {
+    "id": "ep_platform_creak",
+    "duration": 3.01,
+    "declaredLoop": null,
+    "rms": -22.4,
+    "first100ms": -22.2,
+    "last100ms": -45.5,
+    "envP10": -41.7,
+    "envP90": -17.4,
+    "centroidHz": 546,
+    "peakDb": -5.0,
+    "variants": [
+      "ep_platform_creak_var1",
+      "ep_platform_creak_var2"
+    ]
+  },
+  {
+    "id": "ep_hatch",
+    "duration": 2.61,
+    "declaredLoop": null,
+    "rms": -22.8,
+    "first100ms": -23.5,
+    "last100ms": -55.7,
+    "envP10": -48.0,
+    "envP90": -18.8,
+    "centroidHz": 1040,
+    "peakDb": -3.0,
+    "variants": [
+      "ep_hatch_var1",
+      "ep_hatch_var2"
+    ]
+  },
+  {
+    "id": "ep_clockwork",
+    "duration": 12.3,
+    "declaredLoop": 12,
+    "rms": -33.1,
+    "first100ms": -41.1,
+    "last100ms": -28.8,
+    "envP10": -41.6,
+    "envP90": -27.0,
+    "centroidHz": 2805,
+    "peakDb": -3.3,
+    "variants": []
+  },
+  {
+    "id": "ep_archive_paper",
+    "duration": 2.4,
+    "declaredLoop": null,
+    "rms": -24.9,
+    "first100ms": -19.0,
+    "last100ms": -64.6,
+    "envP10": -44.8,
+    "envP90": -21.2,
+    "centroidHz": 3241,
+    "peakDb": -2.7,
+    "variants": [
+      "ep_archive_paper_var1",
+      "ep_archive_paper_var2"
+    ]
+  },
+  {
+    "id": "ep_comms_static",
+    "duration": 3.11,
+    "declaredLoop": null,
+    "rms": -25.7,
+    "first100ms": -20.4,
+    "last100ms": -59.9,
+    "envP10": -56.4,
+    "envP90": -20.2,
+    "centroidHz": 1795,
+    "peakDb": -3.7,
+    "variants": []
+  },
+  {
+    "id": "ns6_hatch_locator",
+    "duration": 3.4,
+    "declaredLoop": null,
+    "rms": -26.0,
+    "first100ms": -26.2,
+    "last100ms": -26.7,
+    "envP10": -26.7,
+    "envP90": -25.2,
+    "centroidHz": 1753,
+    "peakDb": -12.6,
+    "variants": []
+  },
+  {
+    "id": "lw_vault",
+    "duration": 10.29,
+    "declaredLoop": 10,
+    "rms": -32.5,
+    "first100ms": -35.1,
+    "last100ms": -32.7,
+    "envP10": -35.1,
+    "envP90": -30.8,
+    "centroidHz": 135,
+    "peakDb": -18.6,
+    "variants": []
+  },
+  {
+    "id": "lw_crypt",
+    "duration": 12.3,
+    "declaredLoop": 12,
+    "rms": -28.5,
+    "first100ms": -28.2,
+    "last100ms": -29.1,
+    "envP10": -30.7,
+    "envP90": -26.9,
+    "centroidHz": 303,
+    "peakDb": -13.6,
+    "variants": []
+  },
+  {
+    "id": "lw_drip",
+    "duration": 0.84,
+    "declaredLoop": null,
+    "rms": -24.5,
+    "first100ms": -15.9,
+    "last100ms": -240.0,
+    "envP10": -147.7,
+    "envP90": -22.8,
+    "centroidHz": 1934,
+    "peakDb": -3.5,
+    "variants": []
+  },
+  {
+    "id": "ep_water_rise",
+    "duration": 5.51,
+    "declaredLoop": null,
+    "rms": -21.4,
+    "first100ms": -63.3,
+    "last100ms": -19.1,
+    "envP10": -39.9,
+    "envP90": -17.8,
+    "centroidHz": 1029,
+    "peakDb": -4.0,
+    "variants": [
+      "ep_water_rise_var1",
+      "ep_water_rise_var2"
+    ]
+  },
+  {
+    "id": "ep_train_pass",
+    "duration": 7.52,
+    "declaredLoop": null,
+    "rms": -22.5,
+    "first100ms": -66.0,
+    "last100ms": -78.6,
+    "envP10": -62.5,
+    "envP90": -17.1,
+    "centroidHz": 297,
+    "peakDb": -5.1,
+    "variants": [
+      "ep_train_pass_var1",
+      "ep_train_pass_var2"
+    ]
+  },
+  {
+    "id": "boot0",
+    "duration": 0.52,
+    "declaredLoop": null,
+    "rms": -23.1,
+    "first100ms": -16.0,
+    "last100ms": -240.0,
+    "envP10": -240.0,
+    "envP90": -25.7,
+    "centroidHz": 144,
+    "peakDb": -2.1,
+    "variants": [
+      "boot0_var1",
+      "boot0_var2",
+      "boot0_var3"
+    ]
+  },
+  {
+    "id": "boot1",
+    "duration": 0.52,
+    "declaredLoop": null,
+    "rms": -22.0,
+    "first100ms": -15.5,
+    "last100ms": -240.0,
+    "envP10": -240.0,
+    "envP90": -19.3,
+    "centroidHz": 159,
+    "peakDb": -3.1,
+    "variants": [
+      "boot0_var1",
+      "boot0_var2",
+      "boot0_var3"
+    ]
+  },
+  {
+    "id": "boot2",
+    "duration": 0.52,
+    "declaredLoop": null,
+    "rms": -22.9,
+    "first100ms": -15.9,
+    "last100ms": -240.0,
+    "envP10": -240.0,
+    "envP90": -22.7,
+    "centroidHz": 166,
+    "peakDb": -5.1,
+    "variants": [
+      "boot0_var1",
+      "boot0_var2",
+      "boot0_var3"
+    ]
+  },
+  {
+    "id": "boot3",
+    "duration": 0.52,
+    "declaredLoop": null,
+    "rms": -22.6,
+    "first100ms": -15.7,
+    "last100ms": -240.0,
+    "envP10": -240.0,
+    "envP90": -21.6,
+    "centroidHz": 249,
+    "peakDb": -3.4,
+    "variants": [
+      "boot0_var1",
+      "boot0_var2",
+      "boot0_var3"
+    ]
+  },
+  {
+    "id": "boot4",
+    "duration": 0.52,
+    "declaredLoop": null,
+    "rms": -22.6,
+    "first100ms": -15.6,
+    "last100ms": -240.0,
+    "envP10": -240.0,
+    "envP90": -22.5,
+    "centroidHz": 250,
+    "peakDb": -1.9,
+    "variants": [
+      "boot0_var1",
+      "boot0_var2",
+      "boot0_var3"
+    ]
+  },
+  {
+    "id": "step0",
+    "duration": 0.13,
+    "declaredLoop": null,
+    "rms": -22.4,
+    "first100ms": -21.2,
+    "last100ms": -41.0,
+    "envP10": -46.8,
+    "envP90": -24.0,
+    "centroidHz": 16,
+    "peakDb": -1.3,
+    "variants": [
+      "step0_var1",
+      "step0_var2",
+      "step0_var3"
+    ]
+  },
+  {
+    "id": "step1",
+    "duration": 0.13,
+    "declaredLoop": null,
+    "rms": -23.6,
+    "first100ms": -22.4,
+    "last100ms": -40.3,
+    "envP10": -45.5,
+    "envP90": -24.9,
+    "centroidHz": 63,
+    "peakDb": -1.4,
+    "variants": [
+      "step0_var1",
+      "step0_var2",
+      "step0_var3"
+    ]
+  },
+  {
+    "id": "chain",
+    "duration": 1.86,
+    "declaredLoop": null,
+    "rms": -24.9,
+    "first100ms": -27.0,
+    "last100ms": -33.3,
+    "envP10": -28.1,
+    "envP90": -23.3,
+    "centroidHz": 2733,
+    "peakDb": -9.7,
+    "variants": []
+  },
+  {
+    "id": "tick",
+    "duration": 0.18,
+    "declaredLoop": null,
+    "rms": -18.5,
+    "first100ms": -15.9,
+    "last100ms": -32.4,
+    "envP10": -32.8,
+    "envP90": -17.7,
+    "centroidHz": 1853,
+    "peakDb": -1.9,
+    "variants": []
+  },
+  {
+    "id": "ep_cross_signal",
+    "duration": 1.31,
+    "declaredLoop": null,
+    "rms": -23.4,
+    "first100ms": -19.1,
+    "last100ms": -65.4,
+    "envP10": -63.7,
+    "envP90": -19.3,
+    "centroidHz": 1127,
+    "peakDb": -3.8,
+    "variants": [
+      "ep_cross_signal_var1",
+      "ep_cross_signal_var2"
+    ]
+  },
+  {
+    "id": "ns3_flag_snap",
+    "duration": 0.54,
+    "declaredLoop": null,
+    "rms": -19.2,
+    "first100ms": -14.9,
+    "last100ms": -27.1,
+    "envP10": -35.1,
+    "envP90": -16.5,
+    "centroidHz": 4733,
+    "peakDb": -3.2,
+    "variants": []
+  },
+  {
+    "id": "ns4_chain_tension",
+    "duration": 2.6,
+    "declaredLoop": null,
+    "rms": -23.0,
+    "first100ms": -22.7,
+    "last100ms": -23.3,
+    "envP10": -23.4,
+    "envP90": -22.5,
+    "centroidHz": 3586,
+    "peakDb": -10.7,
+    "variants": []
+  },
+  {
+    "id": "ns4_pressure_high",
+    "duration": 2.6,
+    "declaredLoop": null,
+    "rms": -23.1,
+    "first100ms": -22.6,
+    "last100ms": -23.4,
+    "envP10": -25.0,
+    "envP90": -21.6,
+    "centroidHz": 4365,
+    "peakDb": -9.1,
+    "variants": []
+  },
+  {
+    "id": "ns4_train_roll",
+    "duration": 2.6,
+    "declaredLoop": null,
+    "rms": -22.0,
+    "first100ms": -22.0,
+    "last100ms": -22.2,
+    "envP10": -22.6,
+    "envP90": -21.4,
+    "centroidHz": 1224,
+    "peakDb": -8.7,
+    "variants": []
+  },
+  {
+    "id": "ns5_water_steady",
+    "duration": 3.1,
+    "declaredLoop": null,
+    "rms": -24.0,
+    "first100ms": -23.5,
+    "last100ms": -24.4,
+    "envP10": -24.9,
+    "envP90": -23.4,
+    "centroidHz": 2060,
+    "peakDb": -10.9,
+    "variants": []
+  },
+  {
+    "id": "ns6_radio_carrier",
+    "duration": 3.0,
+    "declaredLoop": null,
+    "rms": -26.0,
+    "first100ms": -25.7,
+    "last100ms": -26.4,
+    "envP10": -26.8,
+    "envP90": -25.4,
+    "centroidHz": 1561,
+    "peakDb": -13.2,
+    "variants": []
+  },
+  {
+    "id": "tapehiss",
+    "duration": 6.01,
+    "declaredLoop": null,
+    "rms": -41.1,
+    "first100ms": -41.8,
+    "last100ms": -41.8,
+    "envP10": -41.3,
+    "envP90": -40.8,
+    "centroidHz": 4906,
+    "peakDb": -28.0,
+    "variants": []
+  },
+  {
+    "id": "quad",
+    "duration": 2.51,
+    "declaredLoop": 2,
+    "rms": -16.6,
+    "first100ms": -18.2,
+    "last100ms": -18.7,
+    "envP10": -18.6,
+    "envP90": -14.7,
+    "centroidHz": 261,
+    "peakDb": -5.3,
+    "variants": []
+  },
+  {
+    "id": "ns3_brace_grip",
+    "duration": 0.76,
+    "declaredLoop": null,
+    "rms": -24.0,
+    "first100ms": -24.9,
+    "last100ms": -30.3,
+    "envP10": -27.3,
+    "envP90": -22.2,
+    "centroidHz": 496,
+    "peakDb": -10.7,
+    "variants": []
+  },
+  {
+    "id": "clunk",
+    "duration": 0.21,
+    "declaredLoop": null,
+    "rms": -21.7,
+    "first100ms": -18.6,
+    "last100ms": -39.2,
+    "envP10": -49.3,
+    "envP90": -22.6,
+    "centroidHz": 316,
+    "peakDb": -1.4,
+    "variants": [
+      "clunk_var1",
+      "clunk_var2"
+    ]
+  },
+  {
+    "id": "ep_valve_clunk",
+    "duration": 1.62,
+    "declaredLoop": null,
+    "rms": -19.9,
+    "first100ms": -19.4,
+    "last100ms": -45.6,
+    "envP10": -41.9,
+    "envP90": -16.2,
+    "centroidHz": 457,
+    "peakDb": -2.8,
+    "variants": [
+      "ep_valve_clunk_var1",
+      "ep_valve_clunk_var2"
+    ]
+  }
+]
