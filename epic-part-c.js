@@ -81,7 +81,10 @@ PB.epicParts.push(({PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,t
    let y=0,x=0,quiet=false,impact=null,ready=0,blocked=-1,saidThrow=false,clink=false,done=false;
    S.aid=id('t8');mode('epc-hunt',['Move left','Forward','Move right','Back','Crouch','Try throw','Hear hatch']);
    const directions=barkc('t8');
-   let remind=PB.now()+(directions?.dur||11)+.55;
+   // Leave space for the player to walk, crouch and hear the traction
+   // change. The first impact ought to speak for itself before Finn does.
+   let remind=PB.now()+(directions?.dur||5)+1.65,heardImpact=false;
+   const throwLine=()=>heardImpact?'nr_pipes_done':id('t31');
    const help=tactical(world,dt=>{if(impact)impact.at+=dt;remind+=dt;ready+=dt;blocked+=dt;});
    const off=tick((dt,t)=>{
      if(help.frozen(dt))return;
@@ -93,17 +96,23 @@ PB.epicParts.push(({PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,t
      gait(distance,quiet,y>len-2.6?'metal':'stone',dt,t);
      if((f||l)&&distance<.001&&t>blocked){blocked=t+1.3;me_('bump',.19);}
      if(take('I'))fx('hatch_rap',{mode:'poi',x:0,z:-len,g:1.04,ref:11,wet:.23});
-     if(!clink&&y>len*.62){clink=true;me_('bolt_take',.62);}
+     if(!clink&&y>len*.62){
+       clink=true;
+       if(!world.triedThrow){me_('bolt_take',.62);remind=Math.max(remind,t+.51);}
+     }
      if(take('A')&&t>=ready){
        ready=t+1.42;releaseBolt(x);world.triedThrow=true;
        impact={at:t+.31,x:x>=0?-2.64:2.64,y:Math.min(y+1.12,len)};
      }
-     if(impact&&t>=impact.at){hitPlate(impact.x,impact.y);impact=null;}
-     // If the listener pauses at the loose bolts, explain them here.
-     // Never interrupt this line when the listener reaches the hatch.
-     if(!saidThrow&&t>=remind&&PB.focus<.2&&y<len-2.75){
-       const line=barkc('t31');
-       if(line?.dur>0){saidThrow=true;S.aid=id('t31');}
+     if(impact&&t>=impact.at){
+       hitPlate(impact.x,impact.y);impact=null;heardImpact=true;
+       remind=Math.max(remind,t+.68);
+     }
+     // A practised throw is evidence, even if the listener takes it
+     // before a prompt. An untouched tool still needs a usable verb.
+     if(!saidThrow&&!impact&&t>=remind&&PB.focus<.2&&(heardImpact||clink||distance<.001)&&y<len-2.75){
+       const key=throwLine(),line=bark(key);
+       if(line?.dur>0){saidThrow=true;S.aid=key;}
      }
      Object.assign(world,{x,y,crouch:quiet,bolt:t>=ready});
      if(y>=len-.05&&!impact)done=true;
@@ -113,7 +122,7 @@ PB.epicParts.push(({PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,t
    }finally{off();help.close();hatch.stop(.16);tools.stop(.2);mode('none');}
    fx('bolt_take',{fix:true,x:-.45,y:-.5,z:-.37,g:.86,wet:.08});
    await wait(Math.max(.28,(PB.focusEnd||0)-PB.now()+.12));
-   if(!saidThrow)await say(id('t31'),null,{gap:.14});
+   if(!saidThrow)await say(throwLine(),null,{gap:.14});
    pulse('ep_hatch',0,-len,.76,.24);await wait(.51);
    return quiet;
  }
@@ -379,7 +388,7 @@ PB.epicParts.push(({PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,t
    await say(line,null,{gap:.59});
    journal('pressure-name','The name on the rail',line);
  }
- const huntSounds=['pipe_script','pipe_worn','v_nr_rail_letters','v_nr_drawer_throat',
+ const huntSounds=['pipe_script','pipe_worn','v_nr_rail_letters','v_nr_drawer_throat','v_nr_pipes_done',
    'hatch_rap','ns6_hatch_locator','bolt_take','bolt_toss','bolt_strike0','bolt_strike1',
    'toolbox','pipe_steam','pipe_close','coat_down','coat_up','warden_keys0','warden_keys1','warden_keys2','warden_turn','catch_breath'];
  const tunnels={id:'pressure-tunnels',after:7,name:'Pressure Tunnels',need:()=>[...need('t',[...common,...huntSounds,'queue_brass0','radio_open','radio_cut','ep_comms_static','ns5_water_steady','ep_waterpump','ep_valve_clunk','ep_factory','lw_drip','lw_crypt','tapehiss']),...V(/^dc_tunnel_/,/^nc_p_/,/^n3c_pressure_/,'n3c_ward_post')],async go(){
@@ -865,7 +874,7 @@ PB.epicParts.push(({PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,t
  }
  // The other side of the plate is held by Charlie. He can take
  // weight in stages, so a one-finger player can release to recover.
- async function catches(){
+ async function catches(knockGap){
    const world=state('hand-brace',{index:1,len:1,y:0,lean:0,windSide:-1,windOn:true,slips:0,weight:0,charlieLoad:0,knocks:0,ready:false});
    S.area='The counterweight';put(0,0);PB.setRoom(.7,.23,2600,.018);
    const c={fix:true,x:-.78,z:-.56,g:1.12,wet:.085};
@@ -884,7 +893,7 @@ PB.epicParts.push(({PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,t
      if(weight===1){
        if(t>=next&&world.knocks<2){
          pulse('pass_tap0',-.86,-.58,world.knocks?.88:1,.11,-.29);
-         world.knocks++;next=t+.286;
+         world.knocks++;next=t+(knockGap||.286);
          if(world.knocks===2){world.ready=true;readyAt=t;S.aid='nf_hand_release';}
        }
        if(world.knocks===2){
@@ -920,7 +929,7 @@ PB.epicParts.push(({PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,t
    store.set('epic.charlieSharedLoad',true);S.aid=null;
    await wait(.369);
  }
- async function handRail(){
+ async function handRail(recognised){
    const sections=[{side:-1,len:9},{side:1,len:12}];
    for(let i=0;i<sections.length;i++){
      const {side,len}=sections[i],w=state('handrail',{section:i+1,side,len,x:0,y:0,ready:false,recoveries:0,stops:0,invited:false});
@@ -999,8 +1008,8 @@ PB.epicParts.push(({PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,t
      }else{
        // He has just held the way open. Let his answer or lack of
        // one sit beside that fact. No running commentary on his motives.
-       await say('nf_hand_ask',null,{gap:.76});
-       await say(id('h17'),c,{gap:.194});
+       await say(recognised?'nr_knock_hand':'nf_hand_ask',null,{gap:recognised?.61:.76});
+       await say(recognised?'nr_knock_hall':id('h17'),c,{gap:recognised?.68:.194});
      }
    }
  }
@@ -1118,12 +1127,12 @@ PB.epicParts.push(({PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,t
    });
    try{await until(()=>done);off();mode('none');if(!recognised)await sayc('r17');const tail=Math.max(0,(PB.focusEnd||0)-PB.now());if(tail>.1)await wait(tail);}finally{off();help.close();silenceLocal([quad,awning,crane,opening]);mode('none');}
  }
- async function finalEscape(hand){
+ async function finalEscape(hand,knockGap=0){
     PB.map=null;S.surveyLandmarks=[];store.set('epic.charlieSharedLoad',false);store.set('epic.finnYardHold',false);
     PB.silence?.(.24);await wait(.275);put(0,0);S.aid=null;mode('none');
     if(hand){
       PB.setRoom(2,.52,3500,.09);
-      await underBells();await catches();
+      await underBells();await catches(knockGap);
       const charPos={fix:true,x:-.63,z:-.89,g:1.15,wet:.115};
       // There's room for a second pair in this cupboard. He knows
       // exactly what the player has touched before he says anything.
@@ -1135,7 +1144,7 @@ PB.epicParts.push(({PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,t
       const water=play('ns5_water_steady',{x:.85,z:-4,y:-2,loop:true,g:.21,ref:6,wet:.39});
       await say('nf_hand_scrape',charPos,{gap:.096});
       await say('nf_hand_rail',charPos,{gap:.15});water.stop(.25);
-      await handRail();
+      await handRail(!!knockGap);
       const sigh=fx('last_steady',{fix:true,x:-.73,z:-.58,g:.39,mode:'poi',wet:.115});
       await wait(.978);await sayc('h20',charPos);sigh.stop(.23);
     }else{
@@ -1148,11 +1157,18 @@ PB.epicParts.push(({PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,t
       await wait(.48);await say(id('r3'),null,{gap:.31});
       await say('nf_run_cross',null,{gap:.072});lift.stop(.125);
       await yardLane(0,vehicle);
-      // The warden's order keeps the stair physically occupied.
+      // The same guard approaches from the stairs. If Charlie sent him
+      // back up, follow his boots as he goes. The hoists keep their cycle.
       for(const i of [0,1,2]){
-        fx('boot'+i,{x:-5-.64*i,z:-12-.58*i,g:.51,y:-1.21,ref:6.3,wet:.183});await wait(.318);
+        fx('boot'+i,{x:-6.28+.64*i,z:-13.16+.58*i,g:.51,y:-1.21,ref:6.3,wet:.183});await wait(.318);
       }
-      await sayc('r10',near(-5,-8.5,1.46));
+      if(knockGap){
+        await say('nr_stairs_order',near(-5,-8.5,1.46),{gap:.143});
+        for(const [i,n] of [4,3,1,0,2].entries()){
+          fx('boot'+n,{x:-5-.74*i,z:-9-.68*i,g:.77-i*.073,y:-1.13+.24*i,rate:1.05+.03*(i%2),ref:7.7,wet:.26});
+          await wait([.294,.34,.27,.317,.39][i]);
+        }
+      }else await sayc('r10',near(-5,-8.5,1.46));
       await yardLane(1,vehicle);
       await say(id('r13'),null,{gap:.297});
       await say(id('r14'),null,{gap:.45});
@@ -1172,5 +1188,5 @@ PB.epicParts.push(({PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,t
    'ep_valve_clunk','ep_bell_air','ep_rail_amb','ns5_water_steady','ep_comms_static','ns_rope_tension'];
  return {chapters:[tunnels,tower],finalEscape,finalEscapeNeed:()=>[
    ...V(...['h2','h3','h9','h10','h13','h14','h17','h20','r3','r10','r13','r14','r15','r17'].map(id)),
-   ...common,...escapeSounds]};
+   ...common,...escapeSounds,'v_nr_stairs_order']};
 });

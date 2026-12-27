@@ -562,7 +562,7 @@ class Src {
     // location, occlusion, distance and room; exempt only script/hint from
     // the extra artificial spotlight. Physical testimony still requires aim.
     const addressed = this.voiceLane==='script'||this.voiceLane==='hint';
-    if (this.mode === 'poi' && !this.ownFoot && (this.secret || (!addressed&&this.voiceRole!=='ear'))) {
+    if (this.mode === 'poi' && !this.ownFoot && !this.footResidue && (this.secret || (!addressed&&this.voiceRole!=='ear'))) {
       const beam = Math.exp(-Math.pow(p.a / .32, 2)); this.beam = beam;
       const z = PB.zoom; g *= (1 - z) + z * (.12 + 3.2 * beam); if (this.secret) g *= z * beam;
     }

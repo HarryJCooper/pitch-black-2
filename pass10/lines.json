@@ -1,0 +1,17 @@
+{
+ "nr_door_phone":["ear","Agent, the alarm's gone. Get the tape and get out. Who's that with you?"],
+ "nr_door_directions":["mum","Left, take your brother's hand. Right, take the tape, and run."],
+ "nr_door_twice":["mum","Left, take your brother's hand. Right, take the tape, and run. Or knock twice."],
+ "nr_knock_answer":["cha","I used to sit outside your door."],
+ "nr_knock_door":["cha","If you ever come back, knock. I'll know it's you."],
+ "nr_knock_hand":["pro","You knew me from a knock."],
+ "nr_knock_hall":["cha","You always knocked like that when you wanted to come in."],
+ "nr_stairs_order":["w1","Someone's knocking upstairs. Stay here. I'll go and look."],
+ "nr_pipes_done":["ear","That carries. He'll go to a sound like that. There's one loose bolt in each passage."],
+ "nr_watch_listen":["w1","Something moved. Listen."],
+ "nr_watch_there":["w2","There. Did you hear that?"],
+ "nr_watch_reset":["w2","Nothing there. Carry on."],
+ "nr_watch_grab":["w1","Got you. Stand still."],
+ "nr_watch_post":["w1","Did you leave the service gate open?"],
+ "nr_watch_turn":["w2","It was your turn to check it."]
+}

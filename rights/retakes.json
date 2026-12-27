@@ -6953,6 +6953,246 @@
       ],
       "level": -20.036,
       "trim": 1.06
+    },
+    "v_nr_door_phone": {
+      "speaker": "ear",
+      "text": "Agent, the alarm's gone. Get the tape and get out. Who's that with you?",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 1604,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8431,
+        110808
+      ],
+      "level": -19.734,
+      "trim": 0.726
+    },
+    "v_nr_door_directions": {
+      "speaker": "mum",
+      "text": "Left, take your brother's hand. Right, take the tape, and run.",
+      "ref": "v_e7",
+      "refText": "All you've got in this world are choices. Left, take your brother's hand. Right, take the tape, and run.",
+      "refHash": "a1de9de45e39dfe83bdd069d1b8c37c00ecbefe847445736c07e777130dd2487",
+      "seed": 1702,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        3589,
+        157440
+      ],
+      "level": -20.962,
+      "trim": 0.802
+    },
+    "v_nr_door_twice": {
+      "speaker": "mum",
+      "text": "Left, take your brother's hand. Right, take the tape, and run. Or knock twice.",
+      "ref": "v_e7",
+      "refText": "All you've got in this world are choices. Left, take your brother's hand. Right, take the tape, and run.",
+      "refHash": "a1de9de45e39dfe83bdd069d1b8c37c00ecbefe847445736c07e777130dd2487",
+      "seed": 1799,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        10408,
+        201600
+      ],
+      "level": -22.785,
+      "trim": 0.929
+    },
+    "v_nr_knock_answer": {
+      "speaker": "cha",
+      "text": "I used to sit outside your door.",
+      "ref": "v_h1",
+      "refText": "Quietly, now. Like when we snuck past Mother.",
+      "refHash": "20ce6b4dfd355c65125aec504b3503c261f3737d80ea0bd8f1d005a1c1535c11",
+      "seed": 1892,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        18144,
+        59520
+      ],
+      "level": -22.544,
+      "trim": 0.911
+    },
+    "v_nr_knock_door": {
+      "speaker": "cha",
+      "text": "If you ever come back, knock. I'll know it's you.",
+      "ref": "v_h1",
+      "refText": "Quietly, now. Like when we snuck past Mother.",
+      "refHash": "20ce6b4dfd355c65125aec504b3503c261f3737d80ea0bd8f1d005a1c1535c11",
+      "seed": 1992,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12567,
+        80640
+      ],
+      "level": -24.364,
+      "trim": 1.055
+    },
+    "v_nr_knock_hand": {
+      "speaker": "pro",
+      "text": "You knew me from a knock.",
+      "ref": "v_a3",
+      "refText": "I need what Force Nine took from the pumping station.",
+      "refHash": "f110b5515dde82b3a21b52e85b5733ddf668941a3abbffd3d5236b7f4e2adccf",
+      "seed": 2088,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        7283,
+        46080
+      ],
+      "level": -21.269,
+      "trim": 0.822
+    },
+    "v_nr_knock_hall": {
+      "speaker": "cha",
+      "text": "You always knocked like that when you wanted to come in.",
+      "ref": "v_h1",
+      "refText": "Quietly, now. Like when we snuck past Mother.",
+      "refHash": "20ce6b4dfd355c65125aec504b3503c261f3737d80ea0bd8f1d005a1c1535c11",
+      "seed": 2187,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12706,
+        83823
+      ],
+      "level": -24.161,
+      "trim": 1.038
+    },
+    "v_nr_stairs_order": {
+      "speaker": "w1",
+      "text": "Someone's knocking upstairs. Stay here. I'll go and look.",
+      "ref": "v_l3",
+      "refText": "Do you ever wonder what the light looks like?",
+      "refHash": "7b70c811f42b16f614a7c6fe6926e413aa35f8e9c6b3055df15859eee5655836",
+      "seed": 2283,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        6025,
+        109172
+      ],
+      "level": -21.451,
+      "trim": 0.834
+    },
+    "v_nr_pipes_done": {
+      "speaker": "ear",
+      "text": "That carries. He'll go to a sound like that. There's one loose bolt in each passage.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 2376,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        2861,
+        124800
+      ],
+      "level": -22.765,
+      "trim": 0.927
+    },
+    "v_nr_watch_listen": {
+      "speaker": "w1",
+      "text": "Something moved. Listen.",
+      "ref": "v_l3",
+      "refText": "Do you ever wonder what the light looks like?",
+      "refHash": "7b70c811f42b16f614a7c6fe6926e413aa35f8e9c6b3055df15859eee5655836",
+      "seed": 2475,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        5702,
+        53760
+      ],
+      "level": -24.751,
+      "trim": 1.088
+    },
+    "v_nr_watch_there": {
+      "speaker": "w2",
+      "text": "There. Did you hear that?",
+      "ref": "v_lh2",
+      "refText": "Who's there? Is that you, Kevin?",
+      "refHash": "aa9f2af3d0afd4a2190451e661eaefd52f7ef42a169d6d28843e8a220d39df89",
+      "seed": 2573,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        5432,
+        42241
+      ],
+      "level": -20.417,
+      "trim": 0.768
+    },
+    "v_nr_watch_reset": {
+      "speaker": "w2",
+      "text": "Nothing there. Carry on.",
+      "ref": "v_lh2",
+      "refText": "Who's there? Is that you, Kevin?",
+      "refHash": "aa9f2af3d0afd4a2190451e661eaefd52f7ef42a169d6d28843e8a220d39df89",
+      "seed": 2667,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12027,
+        53760
+      ],
+      "level": -22.742,
+      "trim": 0.926
+    },
+    "v_nr_watch_grab": {
+      "speaker": "w1",
+      "text": "Got you. Stand still.",
+      "ref": "v_l3",
+      "refText": "Do you ever wonder what the light looks like?",
+      "refHash": "7b70c811f42b16f614a7c6fe6926e413aa35f8e9c6b3055df15859eee5655836",
+      "seed": 2764,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        6127,
+        59520
+      ],
+      "level": -22.038,
+      "trim": 0.875
+    },
+    "v_nr_watch_post": {
+      "speaker": "w1",
+      "text": "Did you leave the service gate open?",
+      "ref": "v_l3",
+      "refText": "Do you ever wonder what the light looks like?",
+      "refHash": "7b70c811f42b16f614a7c6fe6926e413aa35f8e9c6b3055df15859eee5655836",
+      "seed": 2862,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        138,
+        57600
+      ],
+      "level": -18.651,
+      "trim": 0.668
+    },
+    "v_nr_watch_turn": {
+      "speaker": "w2",
+      "text": "It was your turn to check it.",
+      "ref": "v_lh2",
+      "refText": "Who's there? Is that you, Kevin?",
+      "refHash": "aa9f2af3d0afd4a2190451e661eaefd52f7ef42a169d6d28843e8a220d39df89",
+      "seed": 2960,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        2396,
+        34096
+      ],
+      "level": -22.68,
+      "trim": 0.921
     }
   }
 }

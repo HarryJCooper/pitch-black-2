@@ -1,3 +1,27 @@
+# Version 1.6.0 (27 December 2026)
+
+Finishes four ideas that were started after 1.5.1.
+
+- **A knock Charlie recognises.** The practice room in the Listening Chapel, which is optional, asks you to knock twice. The game saves only the gap between your knocks (185 to 840 ms). At the final door you can press Space, or "Knock twice", and Charlie answers in your rhythm. It never makes the choice for you. If he has answered, a few lines change on both endings, he knocks your rhythm again at the counterweight, and he draws a guard away in the bell yard. Without the lesson, the choice is the same as before.
+- **Voices that move with the guards.** In the Lantern House each call stays with the guard who made it as he walks. Six new warden lines take turns with the old ones.
+- **Wet shoes.** Each foot carries water onto a dry floor and dries on its own. Carpet and grit dry it at once.
+- **Footsteps.** Steps follow the distance you actually cover, so sliding along a wall shortens them and a dead end is silent. "Your footsteps" now goes down to 0, with a note about what you lose.
+- **The ward.** Mother's bag and her hand on your knee can be heard, and after she questions what you heard you can check the last recording again.
+- **Tunnels.** If you have already thrown a bolt, Finn answers that instead of explaining how to throw one.
+
+The 15 new lines use the game's own synthetic cast. `pass10/` has everything that made them: `voices.py`, `listen.py` and `choose.py` for speech, `admitting.py` and `soles.py` for sounds, then `pack.py`.
+
+## Checked
+- All 20 chapters played automatically on two routes, one with our own 3D sound. No errors, falls or missing sounds.
+- `tests/knock.cjs` (both endings; fast, slow, old-save and no-knock journeys), `tests/chapel.cjs`, `tests/nave.cjs`, `tests/ward.cjs` and `tests/shoes.cjs` all pass. Start `node pass8/serve.cjs 8765` first.
+- A transcriber heard every word of the 15 new lines correctly.
+- On the test iPhone, 1.6.0 (24): all 1,963 sounds load, and the 3D sound stress and chapter loading tests pass.
+
+## Not done
+- **Fuller stone, wood, metal and patrol steps.** `pass10/steps.py` re-cuts them so the heel is heard before the sole. It needs 14 CC0 recordings from Freesound that are not in this repository; the numbers are in the script, and most are in `rights/field-recordings.json`.
+- Nobody has listened to this version. Levels and timing were measured.
+- Bluetooth switching has not been tested on a real iPhone.
+
 # Version 1.5.1 (27 December 2026)
 
 Built on 1.4.1, with every earlier sound and script line kept by name. 1,934 sounds, up from 1,320.

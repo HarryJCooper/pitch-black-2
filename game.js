@@ -44,8 +44,9 @@ function mode(m, labels) {
   clearInput(); S.mode = m; $('repeat').disabled = m === 'none' || m === 'skip'; $('survey').hidden=m!=='walk'||!Array.isArray(S.surveyLandmarks)||S.surveyLandmarks.length===0;
   const pad = $('pad'); const focusedPad = pad.contains(document.activeElement); pad.className = 'm-' + m + (m==='walk'&&(S.scene===2||S.scene>=11||!!S.world?.part)?' market-walk':'');
   // Revisit only recordings already encountered in this journey.
-  const recall=m==='choice'&&S.choiceKind==='brothers'?S.world.memories:[];
-  const defs=recall.length?[...MODES[m],...recall.map(row=>[row.key,row.label])]:MODES[m];
+  const brothers=m==='choice'&&S.choiceKind==='brothers';
+  const defs=brothers?[...MODES[m],...S.world.memories.map(row=>[row.key,row.label])]:MODES[m];
+  if(brothers&&S.world.knockGap)defs.push(['Z','Knock twice']);
   pad.replaceChildren(...defs.filter(([k])=>k!=='I'||S.scene===2||S.scene>=11||!!S.world?.part||m!=='walk').map(([k, t], i) => { const b = document.createElement('button'); b.id = 'k' + k; b.className = 'k' + k; b.type = 'button'; b.textContent=b.dataset.label=labels?.[i]??t;describeKey(b,k);bind(b,k); return b; }));
   if(focusedPad) $('game').focus();
 }
@@ -175,6 +176,7 @@ addEventListener('keyup', e => { const id = e.code || e.key, k = downKeys.get(id
 addEventListener('blur', clearInput);
 function keyFor(e) {
   if(S.mode==='choice'&&S.choiceKind==='brothers'&&/^([qe])$/i.test(e.key))return e.key.toUpperCase();
+  if(S.mode==='choice'&&S.choiceKind==='brothers'&&S.world?.knockGap&&(e.key===' '||e.key==='Enter'))return 'Z';
   const custom=EPIC_KEYS[S.mode];
   if(custom){
     const key=e.key===' '||(e.key==='Enter'&&!custom.Enter)?'space':e.key;
@@ -195,9 +197,55 @@ async function choose(a, b) {
   mode('choice', [a, b]);const p=await chosen();
   play('ok', { mode: 'self', g: .4 }); mode('none'); await wait(.35); return p.k;
 }
-async function chosen(memories=[]){
+// At the practice door two taps brought a key, on the other side.
+// Here a person can choose to answer them. Schedule both pairs on
+// the audio clock so their spacing survives a slow frame or a pause.
+function doorReply(world,c){
+  const gap=world.knockGap;
+  let reply=null;
+  function stop(){
+    if(!reply)return;
+    for(const s of reply.taps)if(!s.dead){
+      if(s.positionAt>now())s.cut();else s.stop(.04);
+    }
+    reply.voice?.stop(.055);reply=null;
+    $('kZ')?.classList.remove('hint');
+    if(asked)caption(asked);
+  }
+  function start(t){
+    if(reply){stop();return;}
+    for(const v of activeSpeech())if(v.voiceLane==='hint')v.stop(.055);
+    const at=t+.045,answer=at+gap+.66;
+    const near={fix:true,x:.18,z:-.54,mode:'poi',wet:.16};
+    const far={...c,x:-.73,y:-.5,mode:'poi',wet:.11};
+    reply={answer,speak:answer+gap+.56,taps:[
+      fx('chapel_tap0',{...near,at,g:.74}),
+      fx('chapel_tap1',{...near,at:at+gap,g:.70}),
+      fx('pass_tap0',{...far,at:answer,g:.87,rate:.96}),
+      fx('pass_tap0',{...far,at:answer+gap,g:.73,rate:1.02})
+    ]};
+    $('kZ')?.classList.add('hint');
+    if(S.caps){caption('');$('cap').textContent='You knock twice.';}
+  }
+  function update(t){
+    if(!reply)return;
+    if(t>=reply.answer&&!reply.returned){
+      reply.returned=true;
+      if(S.caps){caption('');$('cap').textContent='Two knocks from your left.';}
+    }
+    if(t>=reply.speak&&!reply.voice)reply.voice=bark('nr_knock_answer',{...c,priority:'critical'});
+    const v=reply.voice;
+    if(v&&v.dur>0&&!v.stopping&&t>=v.voiceEnd-.06&&!world.answered){
+      world.answered=true;
+      PB.caseNotes?.remember('nr_knock_answer',S.scene,'Charlie');
+    }
+    if(v&&(v.dead||v.stopping||t>=v.voiceEnd+.24))stop();
+  }
+  return {start,stop,update};
+}
+async function chosen(memories=[],knock=null){
   const question=lastPrompt,from=lastSaidPos,prior=S.replayAction;
-  let beat=now()+.7,again=now()+(question==='e7'?42:13);
+  let beat=now()+.7,again=now()+(S.choiceKind==='brothers'?42:13);
   let playback=null,recall=null;
   const stopMemory=()=>{
     playback?.stop(.08);playback=null;
@@ -206,20 +254,24 @@ async function chosen(memories=[]){
   // The last puzzle may have left an instruction in aid. While a decision
   // is open, Repeat belongs to the person who actually asked the question.
   const ask=()=>{
-    stopMemory();
+    knock?.stop();stopMemory();
     const voice=question?bark(question,from||undefined):null;
     again=now()+(voice?.dur||0)+24;
   };
   S.replayAction=ask;
   try{
     const p=await until(()=>{
-      const t=now(),answer=take('LR');
+      const t=now();knock?.update(t);
+      const answer=take('LR');
       if(answer)return answer;
       if(playback&&(playback.dead||playback.stopping))stopMemory();
-      const selected=memories.length&&take('QE');
-      if(selected){
+      const selected=take(knock?'QEZ':'QE');
+      if(selected?.k==='Z'){
+        stopMemory();knock.start(t);again=t+42;beat=t+4;
+      }else if(selected){
         const row=memories.find(v=>v.key===selected.k);
         if(row){
+          knock?.stop();
           const stop=recall===row;
           stopMemory();
           if(!stop){
@@ -236,13 +288,13 @@ async function chosen(memories=[]){
     });
     for(const v of activeSpeech())if(v.voiceLane==='hint')v.stop(.08);
     return p;
-  }finally{stopMemory();if(S.replayAction===ask)S.replayAction=prior;}
+  }finally{knock?.stop();stopMemory();if(S.replayAction===ask)S.replayAction=prior;}
 }
 
 // ------------------------------------------------------------------ voices
 const WHO = { sys: '', finn: 'Finn', ear: 'Finn', lar: 'Lara', pro: 'You', sla: 'Slater', cha: 'Charlie', mask: 'Captain', mum: 'Mother', tape: 'Tape', tan: 'Tannoy', w1: 'Warden', w2: 'Warden', bnc: 'Doorman', la: 'Lad', lb: 'Other lad', v1: 'Candle seller', v2: 'Mirror seller', v3: 'Snack seller', pre: 'Preacher', bel: 'Bell ringer', seller:'Seller',courier:'Courier',passer:'Passer-by',archivist:'Archivist' };
 // The words, rather than an early label, identify the man on the floor.
-const speakerName=id=>id==='e1'||id==='e2'?'Captain':WHO[L[id]?.[0]];
+const speakerName=id=>id===PB.lineTake('e1')||id===PB.lineTake('e2')||id==='e1'||id==='e2'?'Captain':WHO[L[id]?.[0]];
 function caption(id) { const l = L[id], c = $('cap'); c.replaceChildren(); delete c.dataset.id; if (!l || !S.caps) return; const w = speakerName(id); if (w) { const b = document.createElement('b'); b.textContent = w; c.append(b, ' '); } c.append(l[1]); c.dataset.id = id; }
 const uncap = id => { if ($('cap').dataset.id === id) caption(asked || ''); };
 // where each voice sits if the scene does not say
@@ -301,7 +353,7 @@ async function say(id,pos,{gap=null,skip=true,answer=null}={}){
     if(answer&&!offered&&t>=Math.min(end,s.startedAt+answer.after)){
       mode('choice',answer.labels);offered=true;
     }
-    return t>=end||((show||spar)&&take(['skip']))||(offered&&presses.some(p=>p.k==='L'||p.k==='R'));
+    return t>=end||((show||spar)&&take(['skip']))||(offered&&presses.some(p=>(S.choiceKind==='brothers'?'LRQEZ':'LR').includes(p.k)));
   });
   if(show&&S.mode==='skip')mode('none');
   if(now()<end-gap)s.stop(.05);syncSpeechFocus();uncap(voiced);PB.caseNotes?.record(id,voiced,S.scene,S.practice);
@@ -775,6 +827,35 @@ function nextFoot(stem){
   }
   return set.last=set.bag.pop();
 }
+const waterOnSole=new Map();
+const soleSounds=['film','grate'].flatMap(kind=>{
+  const stem='sole_'+kind;
+  return STEP_SETS[stem]=Array.from({length:6},(_,i)=>stem+i);
+});
+// Water belongs to the foot which touched it. A single step into a
+// puddle wets only one tread. Absorbent ground dries it at once. Track
+// contact and game time, independent of reverb, the sky and the menu.
+function wetSole(side,surface,turn,source){
+  const t=source.startedAt;
+  if(surface==='wet'){
+    waterOnSole.set(side,{at:t,amount:turn?.69:1});
+    return;
+  }
+  const sole=waterOnSole.get(side);
+  if(!sole)return;
+  if(surface==='soft'||surface==='wrapped'||surface==='grit'||t-sole.at>=16){
+    waterOnSole.delete(side);return;
+  }
+  const strength=sole.amount*Math.exp(-(t-sole.at)/9);
+  sole.amount*=turn?.37:.49;
+  if(sole.amount<.17)waterOnSole.delete(side);
+  if(strength<.145||!source.g)return;
+  fx(nextFoot(surface==='metal'?'sole_grate':'sole_film'),{
+    fix:true,mode:'poi',footResidue:true,invariant:true,
+    x:source.x,y:source.y,z:source.z,ref:source.ref,wet:source.wet*.65,
+    at:t+(turn?.023:.047),g:source.g*strength*(turn?.36:.70),rate:source.rate
+  });
+}
 function footstep(side,{surface='stone',g=1,wet=.2,rate=1,turn=false,run=false,sample=null}={}){
   const stem='st_'+surface+(turn?'_turn':run?'_run':'');
   const test=sample!==null;
@@ -782,11 +863,13 @@ function footstep(side,{surface='stone',g=1,wet=.2,rate=1,turn=false,run=false,s
   if(!test)S.steps=(S.steps||0)+1;
   // Heel and toe already occupy the same take. A single source follows
   // the listener and sits below them, separate from the directional lens.
-  const reach=turn?.11:run?.39:.26;
+  const reach=(turn?.11:run?.39:.26)*(test?1:rnd(.9,1.09));
   const weight=g*levels.footsteps*1.19*(1-.32*PB.focus)*(test?1:rnd(.947,1.046));
-  return fx(n,{fix:true,mode:'poi',ownFoot:true,invariant:true,
-    x:side*(turn?.205:.145),y:-1.43,z:-reach,ref:3.4,wet:Math.min(.49,wet*.89),
+  const s=fx(n,{fix:true,mode:'poi',ownFoot:true,invariant:true,
+    x:side*(turn?.205:.145)*(test?1:rnd(.90,1.08)),y:-1.43,z:-reach,ref:3.4,wet:Math.min(.49,wet*.89),
     g:weight,rate:clamp(rate,.958,1.045)*(test?1:rnd(.984,1.017))});
+  if(!test&&!s.dead)wetSole(side,surface,turn,s);
+  return s;
 }
 PB.footsteps={perform:footstep,sets:STEP_SETS};
 /* A few steps the story takes for you, so moving on is heard rather than announced.
@@ -800,7 +883,7 @@ async function strides(n,{surface='stone',every=.50,g=.95,wet=.2,beside=null}={}
 }
 function navigateMap(map,{free=()=>true,speed=3,stepGain=.48,onStep,onZone=()=>{},wall=()=>{}}={}) {
   let foot=1, bump=0, was=null, pendingZone=null, zoneAt=0, zoom=false;
-  let pivot=0,nextPivot=.22,travel=0,nextPlant=.055,lastPlant=-Infinity,walking=false;
+  let pivot=0,nextPivot=.22,travel=0,nextPlant=.055,lastPlant=-Infinity,walking=false,lastMove=-Infinity;
   const loud=Math.sqrt(stepGain/.48);
   function plant(t,floor,level,turn=false){
     lastPlant=t;foot=-foot;
@@ -824,7 +907,9 @@ function navigateMap(map,{free=()=>true,speed=3,stepGain=.48,onStep,onZone=()=>{
       }
     }else {pivot=0;nextPivot=.22;}
     if(!held.F||z){
-      if(walking&&!turn&&!z&&travel>nextPlant*.69&&t-lastPlant>.31)plant(t,here,.65);
+      // Settle a long last stride on release. Pushing into a wall and
+      // letting go later must never produce another contact.
+      if(walking&&!turn&&!z&&travel>nextPlant*.76&&t-lastPlant>.264&&t-lastMove<.127)plant(t,here,.63);
       travel=0;walking=false;nextPlant=.055;return;
     }
     const x=me.x,z0=me.z;
@@ -847,13 +932,21 @@ function navigateMap(map,{free=()=>true,speed=3,stepGain=.48,onStep,onZone=()=>{
     // cadence in proportion to the remaining distance. No feet at a dead end.
     if(moved){
       const distance=Math.hypot(me.x-x,me.z-z0);
+      if(t-lastMove>.25){travel=0;nextPlant=.055;walking=false;}
+      lastMove=t;
       travel+=distance;
       if(travel>=nextPlant && t-lastPlant>=.285){
         const floor=map.zone(me.x,me.z);
-        plant(t,floor,walking?1:.91);
-        const interval=floor?.stepInterval??clamp(.487/Math.sqrt(floor?.rate??1),.407,.58);
-        travel=Math.min(.06,travel-nextPlant);
-        nextPlant=speed*interval*(foot<0?1.018:.982)*rnd(.958,1.04);
+        const launch=!walking;
+        // Faster movement shortens the time on each foot. Start with
+        // one shorter step. Slow along an obstruction by measuring only
+        // the distance actually covered. The controls retain their speed.
+        const interval=floor?.stepInterval??clamp(.64/Math.sqrt(speed*(floor?.rate??1)),.33,.52);
+        const share=clamp(distance/(speed*Math.max(dt,.001)),0,1);
+        const level=(launch?.89:1)*(.73+.27*share)*clamp(Math.sqrt(interval/.47),.85,1.04);
+        plant(t,floor,level);
+        travel=Math.min(.075,travel-nextPlant);
+        nextPlant=speed*interval*(launch?.87:1)*(foot<0?1.016:.984)*rnd(.972,1.032);
         walking=true;
       }
     }
@@ -1665,6 +1758,7 @@ SC.push({ name: "Slater's arcade", need: () => [...V('nr_hand_back','nr_missing_
 // ------------------------------------------------------------------ 4. the lantern house
 const BOOTS = ['boot0', 'boot1', 'boot2', 'boot3', 'boot4'];
 SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_screen_latch',
+  ...V(/^nr_watch_/),
   'warden_turn','warden_keys0','warden_keys1','warden_keys2','pebble_pouch','bolt_toss','catch_breath',...V('l3','l4','lc','lcr','lh1','lh2','lh3',/^nm_church_/,/^n3m_church_/,/^h[lrbf]$/,'dr_lantern_gate','lw_churchIntro','lw_churchBonus','lw_churchEmpty','da_near'), ...BOOTS, 'lw_church','lw_creak','lw_throw','step0', 'step1', 'step2', 'step3', 'step4', 'nave', 'bell0', 'bell1', 'bell2', 'heart', 'baton', 'creak', 'doorc', 'chain', 'good', 'woosh','bump','zin','zout','ok','coins','lw_vault','wind','no','breath','clunk','ns3_brass_key','ns3_shutter_slide'], async go() {
   // The church door opens into a safe, echoing vestibule. Branches are
   // walkable and return to the processional gate; no optional pickup is required.
@@ -1824,6 +1918,19 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
     ringing:false,distracted:false,guards:[],throwCount:0,heardCount:0});
   const distance=w=>Math.hypot(w.z-me.z,w.x-me.x);
   const near=()=>W.reduce((a,b)=>distance(a)<distance(b)?a:b);
+  // The middle beat is the second warden's. Never swap the two voices
+  // just because the player overtook one of them. A reply, a warning
+  // and a scuff should all come from the same moving body.
+  function guardCall(w,line,opts){
+    const voice=bark(line,{x:w.x,z:w.z,...opts});
+    if(!voice.dead&&voice.dur)w.voice=voice;
+    return voice;
+  }
+  function watchPair(){
+    const first=distance(W[0])<=distance(W[2])?W[0]:W[2];
+    const pair=world.serviceUsed?['nr_watch_post','nr_watch_turn']:['l3','l4'];
+    return [[first,pair[0]],[W[1],pair[1]]];
+  }
   const done=()=>me.z<=END;
   const waitNave=(seconds,early=()=>false)=>{
     const end=time+seconds;
@@ -1852,6 +1959,10 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
       w.x+=w.v*dt;
       if(Math.abs(w.x)>w.r){w.v*=-1;w.x=Math.sign(w.x)*w.r;}
     }
+    if(w.voice){
+      if(w.voice.dead||w.voice.stopping)w.voice=null;
+      else{w.voice.x=w.x;w.voice.z=w.z;}
+    }
     const travel=Math.hypot(w.x-px,w.z-pz);
     w.step-=travel;
     // A guard at rest makes no footsteps. Stagger the three gaits by
@@ -1872,7 +1983,8 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
     warned=true;warnT=time;suspectUntil=time+4.3*soft();world.heardCount++;
     const w=alertGuard=near();w.target={x:me.x,z:me.z};w.until=suspectUntil;w.state='suspicious';
     chatVoice?.stop(.067);turn(w,1.04);me_('catch_breath',.35);
-    alarm=bark(w.id===1?'lh2':'lh1',{x:w.x,z:w.z,g:1.92,ref:8,wet:.23,priority:'critical'});
+    const line=w.id===1?(world.heardCount%2?'lh2':'nr_watch_there'):(world.heardCount%2?'lh1':'nr_watch_listen');
+    alarm=guardCall(w,line,{g:1.92,ref:8,wet:.23,priority:'critical'});
     // A latched press is released for the warning. The player can
     // deliberately risk another step, stop or spend a stone.
     if(latched.has('F'))clearInput();
@@ -1898,7 +2010,7 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
           // Let the stone land before the guard breaks off. Give the
           // response its own time before the next bell.
           cutOff=false;
-          const voice=bark('lh2',{x:w.x,z:w.z,g:1.59,ref:7.2,wet:.25});
+          const voice=guardCall(w,w.id===1?'lh2':'lh1',{g:1.59,ref:7.2,wet:.25});
           replyUntil=time+voice.dur+.14;
         }
       }
@@ -2006,10 +2118,9 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
         // pillar. A thrown pebble or an alert cuts their conversation.
         if(i===1&&!chat&&quiet()){
           chat=true;await waitNave(.59,()=>!quiet());
-          const pair=W.slice().sort((a,b)=>distance(a)-distance(b));
-          for(const [k,id] of ['l3','l4'].entries()){
+          for(const [w,id] of watchPair()){
             if(caught||done()||!quiet())break;
-            const w=pair[k];chatVoice=bark(id,{x:w.x,z:w.z,wet:.23,g:1.56,ref:7.3});
+            chatVoice=guardCall(w,id,{wet:.23,g:1.56,ref:7.3});
             await waitNave(chatVoice.dur+.09,()=>!quiet()||chatVoice.stopping);
           }
         }else if(short&&!joked){joked=true;fx('chain',{...BELL,y:2.6,g:.18,ref:5,wet:.45});}
@@ -2019,7 +2130,7 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
         if(warned&&!caught&&!done()){
           await waitNave(Math.max(.2,suspectUntil-time),()=>!warned||!!stone);
           if(!caught&&!stone&&time>=distraction&&alertGuard&&!done()){
-            const q=bark('lh3',{x:alertGuard.x,z:alertGuard.z,g:1.69,ref:8,wet:.22});
+            const q=guardCall(alertGuard,alertGuard.id===1?'nr_watch_reset':'lh3',{g:1.69,ref:8,wet:.22});
             chatVoice=q;await waitNave(q.dur+.14,()=>!!stone||q.stopping);
           }
         }
@@ -2027,7 +2138,8 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
       if(caught){
         busy=true;S.falls++;mode('none');alarm?.stop(.08);chatVoice?.stop(.08);
         for(const src of PB.srcs)if(/^bell[012]$/.test(src.n))src.stop(.08);
-        const w=near();await say('lc',{x:w.x*.3,z:me.z-2,g:1.42},{skip:false});
+        const w=alertGuard||near();
+        await say(w.id===1?'lc':'nr_watch_grab',{x:w.x,z:w.z,g:1.54,ref:8,wet:.23},{skip:false});
         fx('baton',{x:me.x,z:me.z-1,g:.91});fx('bump',{x:me.x,z:me.z-.5,g:1});me_('woosh',.31);await wait(.75);
         me.z=check;section=Math.max(0,sections.findLastIndex(v=>me.z<=v.z));
         me.x=sections[section].x;BELL=sections[section].bell;PB.setRoom(...sections[section].room);
@@ -3526,7 +3638,8 @@ async function blankSide(vehicle){
   await wait(.63);S.world=null;
 }
 const intimate=['last_breath','last_steady','last_shift','last_reach','last_grasp','last_release',
-  'last_alarm','last_glass','last_water','last_offer','last_play','last_spool','last_stop','last_case'];
+  'last_alarm','last_glass','last_water','last_offer','last_play','last_spool','last_stop','last_case',
+  'chapel_tap0','chapel_tap1','pass_tap0',...V(/^nr_knock_/,'nr_door_phone','nr_door_directions','nr_door_twice')];
 SC.push({name:'Little brother',need:()=>[...V(/^e[1-57]$/,'h1','h2','h5',/^n[1-7]$/,'z1',/^c[1-6]$/,'x0','x2','x4','t2',/^nf_rec_/,/^nf_finn_/,/^nf_charlie_/,/^nf_choose_/,/^nf_hand_/,/^nf_run_/,/^n3f_hand_/,'n3f_run_radio',/^nr_proof_/),...intimate,'radio_open','tapeon','tapehiss','mdark','vault','quad_idle','wind','captain_whistle','mbox','heart','bell2','cab','bar','ok'],async go(){
   PB.setRoom(1.8,.4,2800,.03);put(0,0);
   let room=play('vault',{mode:'bed',loop:true,g:.15});
@@ -3550,7 +3663,11 @@ SC.push({name:'Little brother',need:()=>[...V(/^e[1-57]$/,'h1','h2','h5',/^n[1-7
   // so there is actual quiet when the player thinks about the answer.
   const alarm=play('last_alarm',{x:-8,z:10,y:5,g:.78,ref:8,wet:.46,mode:'poi'});
   await wait(.45);
-  await say('e5',null,{gap:.01});await say('nf_finn_motor',null,{gap:.02});
+  if(close){
+    fx('radio_open',{fix:true,x:.49,z:-.12,wet:.018,g:.28});await wait(.162);
+    await say('nr_door_phone',null,{gap:.21});
+  }else await say('e5',null,{gap:.07});
+  await say('nf_finn_motor',null,{gap:.02});
   await say('nf_charlie_stair',c,{gap:.05});
   fx('last_case',{fix:true,x:.51,z:-.42,y:-.52,g:.65,wet:.06,mode:'poi'});await wait(.304);
   await say('nf_choose_tape',null,{gap:.025});
@@ -3561,10 +3678,19 @@ SC.push({name:'Little brother',need:()=>[...V(/^e[1-57]$/,'h1','h2','h5',/^n[1-7
   const notes=PB.caseNotes?.state().notes||[];
   const memories=[{key:'Q',line:'t2',label:'Recall the vault'},{key:'E',line:'x2',label:'Recall tape two'}]
     .filter(m=>notes.some(v=>v.logical===m.line&&v.line===m.line&&v.text===L[m.line][1]));
-  S.world={phase:'decision',memories};S.choiceKind='brothers';S.aid='e7';
-  await say('e7',{fix:true,x:.14,z:.65,g:1.35,wet:.07},{skip:false,gap:.16});
-  mode('choice',["Take Charlie's hand",'Take the tape and run']);
-  const p=await chosen(memories);mode('none');S.aid=S.choiceKind=S.world=null;caption('');
+  // A journey from before the interval was saved can still carry the
+  // lesson. Give it a natural pair. Never infer it from a chapter number.
+  const savedGap=store.get('epic.chapelKnockMs',null);
+  const knockGap=store.get('epic.chapelLessonClue',false)===true
+    ?(Number.isInteger(savedGap)&&savedGap>=185&&savedGap<=840?savedGap/1000:.32):0;
+  const decision=S.world={phase:'decision',memories,knockGap,answered:false};
+  S.choiceKind='brothers';S.aid=knockGap?'nr_door_twice':'nr_door_directions';
+  const labels=["Take Charlie's hand",'Take the tape and run'];
+  // Mother's words, where she has always stood for this choice.
+  await say(S.aid,{fix:true,x:.14,z:.65,g:1.35,wet:.07},{skip:false,gap:.08,answer:{after:.03,labels}});
+  const p=await chosen(memories,knockGap?doorReply(decision,c):null);
+  const recognised=decision.answered?knockGap:0;
+  mode('none');S.aid=S.choiceKind=S.world=null;caption('');
   const hand=S.hand=p.k==='L';
   if(hand){
     fx('last_grasp',{fix:true,x:-.48,z:-.37,y:-.74,g:.78,mode:'poi',wet:.04});await wait(.28);
@@ -3575,12 +3701,12 @@ SC.push({name:'Little brother',need:()=>[...V(/^e[1-57]$/,'h1','h2','h5',/^n[1-7
     fx('last_case',{fix:true,x:.38,z:-.36,g:.56,mode:'poi'});
     await wait(.19);
     await say('nf_run_reason',null,{gap:.12});
-    await say('n1',{x:0,z:2.2,g:1.62,ref:5,wet:.56},{gap:.24});
+    await say(recognised?'nr_knock_door':'n1',{x:0,z:2.2,g:1.62,ref:5,wet:.56},{gap:.24});
   }
   // The decision immediately leads into the interactive consequence. No
   // recap of previous choices delays the escape while the alarm is active.
   if(epicFinalEscape){
-    alarm.stop(.22);room.stop(.25);await epicFinalEscape(hand);
+    alarm.stop(.22);room.stop(.25);await epicFinalEscape(hand,recognised);
     ticks.clear();silence(.25);await wait(.30);put(0,0);PB.map=null;
   }else {alarm.stop(.5);room.stop(.4);await wait(.4);}
   // Ward evidence stays in the story, but let the branch consequence arrive
@@ -3734,6 +3860,7 @@ const chapterFeet={
 };
 for(const [i,stems] of Object.entries(chapterFeet)){
   const names=stems.flatMap(s=>STEP_SETS['st_'+s]);
+  if(stems.includes('wet'))names.push(...soleSounds);
   if(stems.length)names.push('heart','cloth');
   const prior=SC[i].need;
   SC[i].need=()=>[...new Set([...prior(),...names])];
@@ -3766,7 +3893,7 @@ async function run(from,practice=false,action='advance') {
       PB.map=null;
       const step=seq?(replay?'replay-next':'advance'):practice?'practice':action;
       Object.assign(S,store.enter(i,step));
-      me.x=me.z=me.h=0;PB.tone(20000,.05);
+      me.x=me.z=me.h=0;waterOnSole.clear();PB.tone(20000,.05);
       mode('none');caption('');PB.musicVol(.5,.1);PB.duck(1,.1);PB.zoomOn=false;PB.zoom=0;
       const names=PB.chapterSounds(i);
       const slow=setTimeout(()=>{if(g===generation)$('cap').textContent='Loading '+SC[i].name.toLowerCase();},500);

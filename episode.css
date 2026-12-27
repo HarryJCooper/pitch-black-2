@@ -316,5 +316,6 @@ select{max-width:100%}
 #pad.m-epD-record .kQ,#pad.m-epD-record .kE{grid-column:span 3;color:var(--dim)}
 #pad.m-epD-record .kM{color:var(--ember)}
 #pad.m-choice .kQ,#pad.m-choice .kE{color:var(--dim);font-size:clamp(16px,4.1vw,19px)}
-#pad.m-choice .kQ:last-child,#pad.m-choice .kE:nth-child(3){grid-column:1/-1}
+#pad.m-choice .kQ:last-child,#pad.m-choice .kE:nth-child(3),#pad.m-choice .kQ:has(+.kZ),#pad.m-choice .kZ{grid-column:1/-1}
 #pad.m-choice button.hint{color:var(--ember)}
+.mix .foot-note{margin:-2px 0 8px;font-size:14px;line-height:1.4;color:var(--dim)}

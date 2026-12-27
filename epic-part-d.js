@@ -3,6 +3,10 @@ PB.epicParts ||= [];
 PB.epicParts.push(api=>{
  const {PB,S,store,proximityHint,mode,held,take,registerMode,clearInput,releaseLatch,say,bark,caption,play,fx,me_,strides,put,tick,wait,until,rel,acousticMap,navigateMap,routeCue,choose,chosen,V,arena,FIGHTFX}=api;
  const line=n=>'epd'+String(n).padStart(2,'0');
+ const {listenHere}=api;
+ // A child in an adult chair, her bag where his feet couldn't reach
+ // the floor. Let the same cuff pass his knee in either memory.
+ const knee={fix:true,x:-.23,y:-.67,z:-.33,mode:'poi',ref:2.2,wet:.032};
  const talk=(n,o,opts)=>say(line(n),o,opts);
  const dc=(id,o)=>say(id,o),p3=(id,o)=>say('n3c_ward_'+id,o),nc=(id,o)=>say('nc_w_'+id,o),journal=(id,title,line)=>{const j=store.get('discoveries',[]);if(!j.some(x=>x.id===id))store.set('discoveries',[...j,{id,title,line}]);};
  const effects=['st_stone_turn0','paper_fare0','ward_clock','ward_rewind','ward_tab','ward_gate','ward_destroy','ward_keep','ns3_correction_stamp','doorc','ep_clockwork','ep_archive_paper','ep_waterpump','ep_platform_creak','ep_comms_static','ep_hatch','ep_alarm_distant','ep_valve_clunk','ep_water_rise','ep_shutter','ep_bell_air','lw_vault','bump','zin','zout','ok','good','no','boot0','boot1','boot2','boot3','boot4','tapehiss','tapeon','cloth'];
@@ -89,8 +93,15 @@ PB.epicParts.push(api=>{
     const hintTail=Math.max(0,(PB.focusEnd||0)-PB.now());if(hintTail>.10)await wait(hintTail);
     if(v.exam!==undefined){
       S.world.stage=v.exam;await record(order[v.exam],v.exam);
-      if(v.exam===1){await talk(13,{fix:true,x:.2,z:.9,g:1.1,wet:.07});await talk(14);}
-      if(v.exam===3){await talk(24);}
+      if(v.exam===1){
+        await talk(13,{fix:true,x:-.51,z:.25,g:1.04,wet:.05},{gap:.15});
+        fx('ward_knee',{...knee,g:.88});
+        await wait(.83);await talk(14);
+      }
+      if(v.exam===3){
+        fx('paper_fare1',{fix:true,x:-.24,z:-.57,y:-.41,g:.46,mode:'poi',wet:.044});
+        await wait(.43);await talk(24);
+      }
       store.set(v.flag,true);S.world.optionalExams.push(v.exam+1);
       // The optional record is retained as a real discovery with the
       // player's interpretation, not merely an unconsulted boolean.
@@ -247,6 +258,20 @@ PB.epicParts.push(api=>{
     fx('ns3_correction_stamp',{fix:true,x:.45,z:-.5,mode:'poi',g:.87,wet:.05});
     await wait(.56);
     if(i===0)await nc('stamp',{fix:true,x:.35,z:-.65,g:1.08,wet:.025});
+    if(i===4){
+      // The door actually shut FIRST. Mother asks about the opposite
+      // order after the answer has already been accepted. Give the
+      // listener the recording again if they reach for it. Reuse the
+      // exact deck, clock and positioning. No second answer or stamp.
+      await talk(23,{fix:true,x:-.42,z:.27,g:1.05,wet:.025},{gap:.11});
+      w.phase='check-memory';
+      w.checkedMemory=await listenHere('Check the recording',2.42,{detail:true});
+      if(w.checkedMemory){
+        await perform({rewind:true});
+        await wait(.55);
+      }
+      w.phase='verified';
+    }
   }
   // Three essential examinations: teach, expose, identify. The other
   // two old exams remain available by physically visiting their sound sources,
@@ -255,7 +280,11 @@ PB.epicParts.push(api=>{
     ambience.fade([.08,.06,.14,.05,.015][i],.65);
     await hearStation(SFX[i],i);
     if(i===0){
-      await talk(3,{fix:true,x:-.55,z:.38,g:1.05,ref:4,wet:.035});
+      fx('ward_bag',{...knee,x:-.53,z:-.59,y:-1.07,g:.85});
+      await wait(.59);
+      await talk(3,{fix:true,x:-.55,z:.38,g:1.05,ref:4,wet:.035},{gap:.12});
+      fx('ward_knee',{...knee,g:.59,rate:.93});
+      await wait(.77);
       await nc('candidate',{fix:true,x:.15,z:-.7,g:1.15,wet:.025});
       if(store.get('epic.chapelPrivate',false))await nc('memory');
     }
@@ -263,7 +292,6 @@ PB.epicParts.push(api=>{
     if(i===0){await nc('false_one');await wait(.37);await nc('dates');}
     if(i===2){await nc('false_two');await talk(19);}
   }
-  await talk(23,{fix:true,x:-.25,z:.55,g:1.05,wet:.025});
   stopMove();S.surveyLandmarks=[];sideLeaks();sides.forEach(v=>{v.src.stop(.15);v.leak.stop(.15);});
   PB.map=null;S.goal=S.nav=null;S.world.phase='names';
   await nc('list');fx('ep_archive_paper',{fix:true,x:.2,z:-.55,g:.55,wet:.03});await wait(.89);
@@ -320,7 +348,7 @@ PB.epicParts.push(api=>{
  await wait(.36);await talk(34);
  S.world.phase='complete';ambience.stop(.15);await wait(.4);
  }
- const need=()=>[...effects,...FIGHTFX,'ep_cross_signal',...V(
+ const need=()=>[...effects,...FIGHTFX,'ep_cross_signal','ward_bag','ward_knee','paper_fare1',...V(
    'dc_ward_testimony','dc_ward_testimony_pro','dc_ward_service','dc_ward_names',
    ...['entry','tick','memory','candidate','gate','alarm','water','machinery','dates','worker','door','list','trace_risk',
      'pump','stamp','wrong','here','false_one','false_two','rubbing','keep','destroy','trace','norecord'].map(id=>'nc_w_'+id),

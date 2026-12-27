@@ -637,6 +637,13 @@ PB.epicParts.push(api => {
     try{
       while(w.knocks<2){
         await until(()=>take('I'));
+        // A remembered interval, not a timing puzzle. Keep long pauses
+        // playable as a deliberate slow pair. No wall-clock time or input
+        // history is stored. A held key continues to make only one knock.
+        if(w.knocks===1){
+          w.knockGap=clamp(Math.round((PB.now()-w.knocksAt)*1000),185,840);
+          store.set('epic.chapelKnockMs',w.knockGap);
+        }
         fx('chapel_tap'+w.knocks,{fix:true,x:.18,z:-.54,mode:'poi',g:.71,wet:.16});
         w.knocks++;w.knocksAt=PB.now();
         if(w.knocks===1)await wait(.152);
@@ -773,6 +780,7 @@ PB.epicParts.push(api => {
     ],[[-27,-6,-23,-18],[-2,18,-24,-18],[19,32,-25,-20],[25,30,3,11]]);
     const w=makeWorld('The Listening Chapel',map,[0,2,0],[.95,.29,3100,.021]);
     store.set('epic.chapelLessonClue',false);store.set('epic.chapelPrivate',null);
+    store.set('epic.chapelKnockMs',null);
     const chapelAir=worldCue('lw_church',-28,-34,{mode:'world',g:.22,ref:11,wet:.64});
     const bell=worldCue('ep_bell_air',31,-37,{mode:'world',g:.19,ref:9,wet:.55});
     const diverted=store.get('epic.waterAllocation','shared')==='lower';

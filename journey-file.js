@@ -20,6 +20,7 @@
     ['saved',bool],['freed',enumOf(null,true,false)],['marketAid',bool],['marketService',bool],
     ['marketRoute',enumOf(null,'seller','courier','fountain')],['arcadeBroadcast',bool],['slaterLead',bool],
     ['epic.waterAllocation',enumOf(null,'shared','lower')],['epic.chapelPrivate',enumOf(null,true,false)],
+    ['epic.chapelKnockMs',v=>v===null||Number.isInteger(v)&&v>=185&&v<=840],
     ['epic.wardRecord',enumOf('keep','destroy')],['epic.wardExit',enumOf('fight','stealth','flee')],
     ['epic.capsule',enumOf('left','carried')],['epic.escapeRoute',enumOf('hand','run')],
     ['caseNotes',v=>list(v,120,x=>exact(x,['logical','line','scene','text'])&&line(x.logical)&&line(x.line)&&

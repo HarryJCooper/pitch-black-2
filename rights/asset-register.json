@@ -40085,5 +40085,861 @@
     "encoded_sha256": "6faf52d3d26e4e356a7b99e68eb8c9e12ebb7a1c8a3bb9f0dfbb3a756a51f3a4",
     "processedPCM_SHA256": "3bb0afe4303e86d8fc99fa67e2901541a6efdde4565aea7841689641ab019560",
     "class": "locally generated original Qwen dialogue"
+  },
+  "ward_bag": {
+    "class": "Original environmental effect, Sound, edited and mixed",
+    "source": [
+      {
+        "id": "studio-grip",
+        "sha256": "76519887f013b6aeedae3df6198f0332b707ca05d536a55b85fbf239edc20eed",
+        "provider": "Sound",
+        "start_seconds": 3.74,
+        "end_seconds": 4.368,
+        "channel": "mono",
+        "via": "pass_pull0"
+      },
+      {
+        "id": "studio-grip",
+        "sha256": "76519887f013b6aeedae3df6198f0332b707ca05d536a55b85fbf239edc20eed",
+        "provider": "Sound",
+        "start_seconds": 6.09,
+        "end_seconds": 7.922,
+        "channel": "mono",
+        "via": "last_release"
+      },
+      {
+        "id": 150444,
+        "license": "CC0-1.0",
+        "sha256": "41e281b364b4eff64b1166f1d2d54e2470d8f84e701fb8bcbbd048f2d05d8ad6",
+        "start_seconds": 4.274,
+        "via": "st_soft4"
+      },
+      {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 10.584,
+        "via": "st_soft4"
+      },
+      {
+        "id": "studio-locket",
+        "sha256": "29c77eb6c074616fb3ee412f5eceab7e19a0f28a25c49029bbe523b907e8dd74",
+        "provider": "Sound",
+        "start_seconds": 0.422,
+        "end_seconds": 0.952,
+        "channel": "mono",
+        "via": "queue_brass0"
+      },
+      {
+        "id": "studio-grip",
+        "sha256": "76519887f013b6aeedae3df6198f0332b707ca05d536a55b85fbf239edc20eed",
+        "provider": "Sound",
+        "start_seconds": 3.762,
+        "end_seconds": 4.192,
+        "channel": "mono",
+        "via": "queue_brass0"
+      }
+    ],
+    "made_by": "pass10/admitting.py",
+    "manifest": "rights/original-effects.json",
+    "description": "A bag sliding off a seat to the padded floor, strap against a catch.",
+    "duration": 1.041,
+    "replaces_unverified": true,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 49968,
+    "encoded_sha256": "d5d463ce64a52c86260e160ebd9db7ca9d7ed7e5141abbf566fe6511c760dcdb",
+    "processedPCM_SHA256": "bdc0d6684f0da03ab28f3691aea10fa97c088c8940eba7d9ea5e2eee91ba15e6",
+    "source_pack": 148
+  },
+  "ward_knee": {
+    "class": "Original environmental effect, Sound, edited and mixed",
+    "source": [
+      {
+        "id": "studio-grip",
+        "sha256": "76519887f013b6aeedae3df6198f0332b707ca05d536a55b85fbf239edc20eed",
+        "provider": "Sound",
+        "start_seconds": 1.054,
+        "end_seconds": 2.136,
+        "channel": "mono",
+        "via": "last_reach"
+      },
+      {
+        "id": "studio-grip",
+        "sha256": "76519887f013b6aeedae3df6198f0332b707ca05d536a55b85fbf239edc20eed",
+        "provider": "Sound",
+        "start_seconds": 6.09,
+        "end_seconds": 7.922,
+        "channel": "mono",
+        "via": "last_release"
+      }
+    ],
+    "made_by": "pass10/admitting.py",
+    "manifest": "rights/original-effects.json",
+    "description": "A fold of cloth tightening, then coming loose.",
+    "duration": 0.667,
+    "replaces_unverified": true,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 32016,
+    "encoded_sha256": "c930225961e260136a1613943341d4ba153c91ae7ba84a39bc136dd32868e308",
+    "processedPCM_SHA256": "09e982eede7b87c6ba27f56f2a36aa9f1f7a49e266af303cc628d1fe079d5d6a",
+    "source_pack": 148
+  },
+  "v_nr_door_phone": {
+    "made_by": "pass10/voices.py",
+    "rate": 24000,
+    "channels": 1,
+    "frames": 102377,
+    "speaker": "ear",
+    "text": "Agent, the alarm's gone. Get the tape and get out. Who's that with you?",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "68e750cc862fa9eb71c014052c557f6e8f57439d6456536f056df09bdef81c01",
+    "processedPCM_SHA256": "6c588d60dac9c9afe741098f65043f993a509681ea51f35ef372e202b91324a4",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 47
+  },
+  "v_nr_door_directions": {
+    "made_by": "pass10/voices.py",
+    "rate": 24000,
+    "channels": 1,
+    "frames": 153851,
+    "speaker": "mum",
+    "text": "Left, take your brother's hand. Right, take the tape, and run.",
+    "reference_clip": "v_e7",
+    "reference_sha256": "a1de9de45e39dfe83bdd069d1b8c37c00ecbefe847445736c07e777130dd2487",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "6bcddb768584533418af82cd13179e3cdc1000a89a88b9725cc1b9df3d731647",
+    "processedPCM_SHA256": "7a302303c869a5a06eac299f8cace78ae6a95cb0f848a0cab1a22df4548a20fc",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 47
+  },
+  "v_nr_door_twice": {
+    "made_by": "pass10/voices.py",
+    "rate": 24000,
+    "channels": 1,
+    "frames": 191192,
+    "speaker": "mum",
+    "text": "Left, take your brother's hand. Right, take the tape, and run. Or knock twice.",
+    "reference_clip": "v_e7",
+    "reference_sha256": "a1de9de45e39dfe83bdd069d1b8c37c00ecbefe847445736c07e777130dd2487",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "e0edbdd1a8c6aaecc374f699155c5c97813d124d2c54a530872aba4e348f0ad6",
+    "processedPCM_SHA256": "8939b37fec03a947f6a1227a18cf0577a4f066df2cb65ec8bb2a639644147d5e",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 47
+  },
+  "v_nr_knock_answer": {
+    "made_by": "pass10/voices.py",
+    "rate": 24000,
+    "channels": 1,
+    "frames": 41376,
+    "speaker": "cha",
+    "text": "I used to sit outside your door.",
+    "reference_clip": "v_h1",
+    "reference_sha256": "20ce6b4dfd355c65125aec504b3503c261f3737d80ea0bd8f1d005a1c1535c11",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "e05d5e4993fb97bf90e98d94619d3823d7f0a48fcb80ed8422655cb486e8fa2d",
+    "processedPCM_SHA256": "d96b679d95ea9a5a20ea9d3bbc20c8e55d614ebc987c2e7a34e967b245307601",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 47
+  },
+  "v_nr_knock_door": {
+    "made_by": "pass10/voices.py",
+    "rate": 24000,
+    "channels": 1,
+    "frames": 68073,
+    "speaker": "cha",
+    "text": "If you ever come back, knock. I'll know it's you.",
+    "reference_clip": "v_h1",
+    "reference_sha256": "20ce6b4dfd355c65125aec504b3503c261f3737d80ea0bd8f1d005a1c1535c11",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "1468fd565ee124b3e67273f1ab92ed6012e6f88aede2c7db5568d924ed72bd60",
+    "processedPCM_SHA256": "5d0383784ff8f77b48628f201055679734ce29616dfd3c0239f453cfc081e8cd",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 47
+  },
+  "v_nr_knock_hand": {
+    "made_by": "pass10/voices.py",
+    "rate": 24000,
+    "channels": 1,
+    "frames": 38797,
+    "speaker": "pro",
+    "text": "You knew me from a knock.",
+    "reference_clip": "v_a3",
+    "reference_sha256": "f110b5515dde82b3a21b52e85b5733ddf668941a3abbffd3d5236b7f4e2adccf",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "5f7c293ecebe544b5c56a22986afd1ac62fc5ffe5decadfeb185ba6dba95d47f",
+    "processedPCM_SHA256": "411181335b8bc6d6a5210c3e1e5e5039b9b7c4545a8bcefa6a1033c3ed0c8071",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 47
+  },
+  "v_nr_knock_hall": {
+    "made_by": "pass10/voices.py",
+    "rate": 24000,
+    "channels": 1,
+    "frames": 71117,
+    "speaker": "cha",
+    "text": "You always knocked like that when you wanted to come in.",
+    "reference_clip": "v_h1",
+    "reference_sha256": "20ce6b4dfd355c65125aec504b3503c261f3737d80ea0bd8f1d005a1c1535c11",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "4c8de5afddbb7232e4d809d0f9794dc250adfe3e298180eab37cfc429009ad75",
+    "processedPCM_SHA256": "3349c5d8b923cadaf74b181f2c73f545316dadbd39fe6a7bb8e6cadbb2905958",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 47
+  },
+  "v_nr_stairs_order": {
+    "made_by": "pass10/voices.py",
+    "rate": 24000,
+    "channels": 1,
+    "frames": 103147,
+    "speaker": "w1",
+    "text": "Someone's knocking upstairs. Stay here. I'll go and look.",
+    "reference_clip": "v_l3",
+    "reference_sha256": "7b70c811f42b16f614a7c6fe6926e413aa35f8e9c6b3055df15859eee5655836",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "b60c36ca22abaf59077fa10b9acfc53cb3960778e3e30d7bba097602d64b1718",
+    "processedPCM_SHA256": "9133486d517c0233784a0acaa53921a117ef81f1751248d6f39c0a6dfe76c184",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 47
+  },
+  "v_nr_pipes_done": {
+    "made_by": "pass10/voices.py",
+    "rate": 24000,
+    "channels": 1,
+    "frames": 121939,
+    "speaker": "ear",
+    "text": "That carries. He'll go to a sound like that. There's one loose bolt in each passage.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "bfc76948e0bf76dd03d40e77054c7203c2fdcbbf14d779eabc470c30177cf329",
+    "processedPCM_SHA256": "7199f057f9af63728d23c92aef8c30df04c991325cc87635363eabb488fa5f62",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 117
+  },
+  "v_nr_watch_listen": {
+    "made_by": "pass10/voices.py",
+    "rate": 24000,
+    "channels": 1,
+    "frames": 48058,
+    "speaker": "w1",
+    "text": "Something moved. Listen.",
+    "reference_clip": "v_l3",
+    "reference_sha256": "7b70c811f42b16f614a7c6fe6926e413aa35f8e9c6b3055df15859eee5655836",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "37e1e0e89882f7e4f9007e19f2c81c12b9fb71bb3560e4b25d5bdc7edb02b7fb",
+    "processedPCM_SHA256": "9ec5472e1f4ea9b193495fec0c27c594d715c57d5c2824833eb0911b0ec8e9d9",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 149
+  },
+  "v_nr_watch_there": {
+    "made_by": "pass10/voices.py",
+    "rate": 24000,
+    "channels": 1,
+    "frames": 36809,
+    "speaker": "w2",
+    "text": "There. Did you hear that?",
+    "reference_clip": "v_lh2",
+    "reference_sha256": "aa9f2af3d0afd4a2190451e661eaefd52f7ef42a169d6d28843e8a220d39df89",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "95b1495a172a31c4867dfa7aaefd7ef6d0e2e51f7cc810ef0de27894b5966b41",
+    "processedPCM_SHA256": "38874937236654713ab3a28c38f556296754210601b31d5e26141aec8b8230b9",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 149
+  },
+  "v_nr_watch_reset": {
+    "made_by": "pass10/voices.py",
+    "rate": 24000,
+    "channels": 1,
+    "frames": 41733,
+    "speaker": "w2",
+    "text": "Nothing there. Carry on.",
+    "reference_clip": "v_lh2",
+    "reference_sha256": "aa9f2af3d0afd4a2190451e661eaefd52f7ef42a169d6d28843e8a220d39df89",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "d79f47443a0167fd8eac899af3de39de5bc16a1cf60391bfba32a00dbfeed688",
+    "processedPCM_SHA256": "a544584c19175e22c6ad1abae46896f1bb50dd918fd5c1fe48287e457cb1029a",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 149
+  },
+  "v_nr_watch_grab": {
+    "made_by": "pass10/voices.py",
+    "rate": 24000,
+    "channels": 1,
+    "frames": 53393,
+    "speaker": "w1",
+    "text": "Got you. Stand still.",
+    "reference_clip": "v_l3",
+    "reference_sha256": "7b70c811f42b16f614a7c6fe6926e413aa35f8e9c6b3055df15859eee5655836",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "880b616c5ed483b6c089d3c26f0f29bed420ba8f7d7aadaa26702f63a5293085",
+    "processedPCM_SHA256": "3de6ac232cef28b9f7e8f87ffe58300b7ab3d0095ae41db3f76a86a80e5baec8",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 149
+  },
+  "v_nr_watch_post": {
+    "made_by": "pass10/voices.py",
+    "rate": 24000,
+    "channels": 1,
+    "frames": 57462,
+    "speaker": "w1",
+    "text": "Did you leave the service gate open?",
+    "reference_clip": "v_l3",
+    "reference_sha256": "7b70c811f42b16f614a7c6fe6926e413aa35f8e9c6b3055df15859eee5655836",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "77ebc7bbd3bdc2d0d9af6cb5ebeb8471d7579cfacbf273fa829331aaaed5dc03",
+    "processedPCM_SHA256": "d09940bbd7bc4c42e34e1cb155aaa84d209ca1be6c0ae21efa55de7ff905b70c",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 149
+  },
+  "v_nr_watch_turn": {
+    "made_by": "pass10/voices.py",
+    "rate": 24000,
+    "channels": 1,
+    "frames": 31700,
+    "speaker": "w2",
+    "text": "It was your turn to check it.",
+    "reference_clip": "v_lh2",
+    "reference_sha256": "aa9f2af3d0afd4a2190451e661eaefd52f7ef42a169d6d28843e8a220d39df89",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "009cd1302eb0a89a1e9d50f0ed4bf0a0fa1c1a2ff286e98bad3ee23e279f9400",
+    "processedPCM_SHA256": "39717866206a26d85888c70280269903a44924eadb3b779a078fe479c04b61ba",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 149
+  },
+  "sole_film0": {
+    "class": "CC0 recorded Foley, edited and mixed",
+    "source": [
+      {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 7.089,
+        "end_seconds": 7.415,
+        "channel": "mono",
+        "via": "st_wet0"
+      },
+      {
+        "id": 376809,
+        "license": "CC0-1.0",
+        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
+        "start_seconds": 6.143,
+        "end_seconds": 6.459,
+        "channel": "mono",
+        "via": "st_wet0"
+      },
+      {
+        "id": 480617,
+        "license": "CC0-1.0",
+        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
+        "start_seconds": 1.886,
+        "end_seconds": 2.182,
+        "channel": "mono",
+        "via": "st_wet0"
+      }
+    ],
+    "made_by": "pass10/soles.py",
+    "manifest": "rights/field-recordings.json",
+    "description": "Thin film of water leaving a sole on dry ground.",
+    "duration": 0.229,
+    "replaces_unverified": true,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 10992,
+    "encoded_sha256": "e4b6b14611dc06dbb15d6582d9652033b9b996be1ba53fd83129b938eeb48ebc",
+    "processedPCM_SHA256": "6d0dabf78cd58210b5837576cfb7a1858b5fa691a54e4abbf39624bb10927ecd",
+    "source_pack": 150
+  },
+  "sole_film1": {
+    "class": "CC0 recorded Foley, edited and mixed",
+    "source": [
+      {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 7.629,
+        "end_seconds": 7.955,
+        "channel": "mono",
+        "via": "st_wet1"
+      },
+      {
+        "id": 376809,
+        "license": "CC0-1.0",
+        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
+        "start_seconds": 7.423,
+        "end_seconds": 7.739,
+        "channel": "mono",
+        "via": "st_wet1"
+      },
+      {
+        "id": 480617,
+        "license": "CC0-1.0",
+        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
+        "start_seconds": 2.616,
+        "end_seconds": 2.912,
+        "channel": "mono",
+        "via": "st_wet1"
+      }
+    ],
+    "made_by": "pass10/soles.py",
+    "manifest": "rights/field-recordings.json",
+    "description": "Thin film of water leaving a sole on dry ground.",
+    "duration": 0.229,
+    "replaces_unverified": true,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 10992,
+    "encoded_sha256": "ae8d66c4ceb1753ddbdf2ea6857b827198c3a2d85770eaf83e022ac0434e0461",
+    "processedPCM_SHA256": "cb1a47fc63ff8f724e6b884939097206085e51b2ef628740cc7a20f6bff7ff8c",
+    "source_pack": 150
+  },
+  "sole_film2": {
+    "class": "CC0 recorded Foley, edited and mixed",
+    "source": [
+      {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 8.139,
+        "end_seconds": 8.465,
+        "channel": "mono",
+        "via": "st_wet2"
+      },
+      {
+        "id": 376809,
+        "license": "CC0-1.0",
+        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
+        "start_seconds": 8.643,
+        "end_seconds": 8.959,
+        "channel": "mono",
+        "via": "st_wet2"
+      },
+      {
+        "id": 480617,
+        "license": "CC0-1.0",
+        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
+        "start_seconds": 3.316,
+        "end_seconds": 3.612,
+        "channel": "mono",
+        "via": "st_wet2"
+      }
+    ],
+    "made_by": "pass10/soles.py",
+    "manifest": "rights/field-recordings.json",
+    "description": "Thin film of water leaving a sole on dry ground.",
+    "duration": 0.229,
+    "replaces_unverified": true,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 10992,
+    "encoded_sha256": "27f27167c5f79c270dc978f47c58a1d93bc05db8c9a90085821f9526a978c3fc",
+    "processedPCM_SHA256": "b23d8d6c13410c312d3392496c4bf2785fe1a87401b7c21d0a98f381d3270554",
+    "source_pack": 150
+  },
+  "sole_film3": {
+    "class": "CC0 recorded Foley, edited and mixed",
+    "source": [
+      {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 8.609,
+        "end_seconds": 8.935,
+        "channel": "mono",
+        "via": "st_wet3"
+      },
+      {
+        "id": 376809,
+        "license": "CC0-1.0",
+        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
+        "start_seconds": 9.302999999999999,
+        "end_seconds": 9.619,
+        "channel": "mono",
+        "via": "st_wet3"
+      },
+      {
+        "id": 480617,
+        "license": "CC0-1.0",
+        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
+        "start_seconds": 4.3260000000000005,
+        "end_seconds": 4.622,
+        "channel": "mono",
+        "via": "st_wet3"
+      }
+    ],
+    "made_by": "pass10/soles.py",
+    "manifest": "rights/field-recordings.json",
+    "description": "Thin film of water leaving a sole on dry ground.",
+    "duration": 0.229,
+    "replaces_unverified": true,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 10992,
+    "encoded_sha256": "c53007473f83bf83c254815fa0fce608ff6485e359e06f78bdab5bd0e24c22b4",
+    "processedPCM_SHA256": "4060a033ded06a04547402eb706a03696de4f19ac4eafe943322a41caf7c6266",
+    "source_pack": 150
+  },
+  "sole_film4": {
+    "class": "CC0 recorded Foley, edited and mixed",
+    "source": [
+      {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 9.139,
+        "end_seconds": 9.465,
+        "channel": "mono",
+        "via": "st_wet4"
+      },
+      {
+        "id": 376809,
+        "license": "CC0-1.0",
+        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
+        "start_seconds": 10.143,
+        "end_seconds": 10.459,
+        "channel": "mono",
+        "via": "st_wet4"
+      },
+      {
+        "id": 480617,
+        "license": "CC0-1.0",
+        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
+        "start_seconds": 5.056000000000001,
+        "end_seconds": 5.352,
+        "channel": "mono",
+        "via": "st_wet4"
+      }
+    ],
+    "made_by": "pass10/soles.py",
+    "manifest": "rights/field-recordings.json",
+    "description": "Thin film of water leaving a sole on dry ground.",
+    "duration": 0.229,
+    "replaces_unverified": true,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 10992,
+    "encoded_sha256": "da935f0676c23d49964077ae1668491d002a18fa8349ad8b8ed1f1482d523516",
+    "processedPCM_SHA256": "c776f848e3cd2f2d4792eff5126f80841a29682058102821b06fd4ada4f4cefa",
+    "source_pack": 150
+  },
+  "sole_film5": {
+    "class": "CC0 recorded Foley, edited and mixed",
+    "source": [
+      {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 10.059,
+        "end_seconds": 10.385,
+        "channel": "mono",
+        "via": "st_wet5"
+      },
+      {
+        "id": 376809,
+        "license": "CC0-1.0",
+        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
+        "start_seconds": 12.023,
+        "end_seconds": 12.339,
+        "channel": "mono",
+        "via": "st_wet5"
+      },
+      {
+        "id": 480617,
+        "license": "CC0-1.0",
+        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
+        "start_seconds": 7.176,
+        "end_seconds": 7.472,
+        "channel": "mono",
+        "via": "st_wet5"
+      }
+    ],
+    "made_by": "pass10/soles.py",
+    "manifest": "rights/field-recordings.json",
+    "description": "Thin film of water leaving a sole on dry ground.",
+    "duration": 0.229,
+    "replaces_unverified": true,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 10992,
+    "encoded_sha256": "453557dd04c0789602e384f4920182f28c47fed376b20e2608c0e8b60dd0973d",
+    "processedPCM_SHA256": "21830516adc312d5eb264a2f6150e108fad4bff4835afa3c26eb472d9846f233",
+    "source_pack": 150
+  },
+  "sole_grate0": {
+    "class": "CC0 recorded Foley, edited and mixed",
+    "source": [
+      {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 9.139,
+        "end_seconds": 9.465,
+        "channel": "mono",
+        "via": "st_wet4"
+      },
+      {
+        "id": 376809,
+        "license": "CC0-1.0",
+        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
+        "start_seconds": 10.143,
+        "end_seconds": 10.459,
+        "channel": "mono",
+        "via": "st_wet4"
+      },
+      {
+        "id": 480617,
+        "license": "CC0-1.0",
+        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
+        "start_seconds": 5.056000000000001,
+        "end_seconds": 5.352,
+        "channel": "mono",
+        "via": "st_wet4"
+      }
+    ],
+    "made_by": "pass10/soles.py",
+    "manifest": "rights/field-recordings.json",
+    "description": "Wet sole releasing against an iron walkway.",
+    "duration": 0.257,
+    "replaces_unverified": true,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 12336,
+    "encoded_sha256": "80085e8d844bad40d77d3b8057bd2adb4bc6f6415fbf6db8bd57eba26905812b",
+    "processedPCM_SHA256": "5c1ddfb3835ec4ea429285a1b662605c840523a6176d1f62180f8c8a6292d0cd",
+    "source_pack": 150
+  },
+  "sole_grate1": {
+    "class": "CC0 recorded Foley, edited and mixed",
+    "source": [
+      {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 10.059,
+        "end_seconds": 10.385,
+        "channel": "mono",
+        "via": "st_wet5"
+      },
+      {
+        "id": 376809,
+        "license": "CC0-1.0",
+        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
+        "start_seconds": 12.023,
+        "end_seconds": 12.339,
+        "channel": "mono",
+        "via": "st_wet5"
+      },
+      {
+        "id": 480617,
+        "license": "CC0-1.0",
+        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
+        "start_seconds": 7.176,
+        "end_seconds": 7.472,
+        "channel": "mono",
+        "via": "st_wet5"
+      }
+    ],
+    "made_by": "pass10/soles.py",
+    "manifest": "rights/field-recordings.json",
+    "description": "Wet sole releasing against an iron walkway.",
+    "duration": 0.257,
+    "replaces_unverified": true,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 12336,
+    "encoded_sha256": "1730160d382e91be9addab10244acbc07d862baccf74c0dd2573e76d1b0aa13f",
+    "processedPCM_SHA256": "e64baaed62c68445d2ed94fd3640fc385589af1aedfc3962de8d5ee5da14ef71",
+    "source_pack": 150
+  },
+  "sole_grate2": {
+    "class": "CC0 recorded Foley, edited and mixed",
+    "source": [
+      {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 10.559,
+        "end_seconds": 10.885,
+        "channel": "mono",
+        "via": "st_wet6"
+      },
+      {
+        "id": 376809,
+        "license": "CC0-1.0",
+        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
+        "start_seconds": 13.023,
+        "end_seconds": 13.339,
+        "channel": "mono",
+        "via": "st_wet6"
+      },
+      {
+        "id": 480617,
+        "license": "CC0-1.0",
+        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
+        "start_seconds": 10.096,
+        "end_seconds": 10.392,
+        "channel": "mono",
+        "via": "st_wet6"
+      }
+    ],
+    "made_by": "pass10/soles.py",
+    "manifest": "rights/field-recordings.json",
+    "description": "Wet sole releasing against an iron walkway.",
+    "duration": 0.257,
+    "replaces_unverified": true,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 12336,
+    "encoded_sha256": "ccfaed176b0d1c083f0e2ca5c263a9f8e623f4d382a489c67d4ae664add4703b",
+    "processedPCM_SHA256": "66f16ca95738456fd99289830b24472785af710aa9c48e32a43e210ffc0624bb",
+    "source_pack": 150
+  },
+  "sole_grate3": {
+    "class": "CC0 recorded Foley, edited and mixed",
+    "source": [
+      {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 11.049,
+        "end_seconds": 11.375,
+        "channel": "mono",
+        "via": "st_wet7"
+      },
+      {
+        "id": 376809,
+        "license": "CC0-1.0",
+        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
+        "start_seconds": 14.103,
+        "end_seconds": 14.419,
+        "channel": "mono",
+        "via": "st_wet7"
+      },
+      {
+        "id": 480617,
+        "license": "CC0-1.0",
+        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
+        "start_seconds": 12.036,
+        "end_seconds": 12.332,
+        "channel": "mono",
+        "via": "st_wet7"
+      }
+    ],
+    "made_by": "pass10/soles.py",
+    "manifest": "rights/field-recordings.json",
+    "description": "Wet sole releasing against an iron walkway.",
+    "duration": 0.257,
+    "replaces_unverified": true,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 12336,
+    "encoded_sha256": "3472b5b01259d7d9b4a9a5ac4bac72a101490e5641e9b50b41abf4fdb64f5d0e",
+    "processedPCM_SHA256": "d5942750dd92b818ad976591aedad1bb9a4bddfbffff1eb23142211c2f15710c",
+    "source_pack": 150
+  },
+  "sole_grate4": {
+    "class": "CC0 recorded Foley, edited and mixed",
+    "source": [
+      {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 11.549,
+        "end_seconds": 11.875,
+        "channel": "mono",
+        "via": "st_wet8"
+      },
+      {
+        "id": 376809,
+        "license": "CC0-1.0",
+        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
+        "start_seconds": 14.963,
+        "end_seconds": 15.279,
+        "channel": "mono",
+        "via": "st_wet8"
+      },
+      {
+        "id": 480617,
+        "license": "CC0-1.0",
+        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
+        "start_seconds": 13.436,
+        "end_seconds": 13.732,
+        "channel": "mono",
+        "via": "st_wet8"
+      }
+    ],
+    "made_by": "pass10/soles.py",
+    "manifest": "rights/field-recordings.json",
+    "description": "Wet sole releasing against an iron walkway.",
+    "duration": 0.257,
+    "replaces_unverified": true,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 12336,
+    "encoded_sha256": "102c959436b8bf5de52aea853141e0ce2dbe01fbb1e71ef4085982192c03dc46",
+    "processedPCM_SHA256": "488645b2258a768d8b01cedbccc2298d30b81a8c6f20d664732bc2bed34d88e2",
+    "source_pack": 150
+  },
+  "sole_grate5": {
+    "class": "CC0 recorded Foley, edited and mixed",
+    "source": [
+      {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 12.069,
+        "end_seconds": 12.395,
+        "channel": "mono",
+        "via": "st_wet9"
+      },
+      {
+        "id": 376809,
+        "license": "CC0-1.0",
+        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
+        "start_seconds": 17.913,
+        "end_seconds": 18.229,
+        "channel": "mono",
+        "via": "st_wet9"
+      },
+      {
+        "id": 480617,
+        "license": "CC0-1.0",
+        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
+        "start_seconds": 14.166,
+        "end_seconds": 14.462,
+        "channel": "mono",
+        "via": "st_wet9"
+      }
+    ],
+    "made_by": "pass10/soles.py",
+    "manifest": "rights/field-recordings.json",
+    "description": "Wet sole releasing against an iron walkway.",
+    "duration": 0.257,
+    "replaces_unverified": true,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 12336,
+    "encoded_sha256": "f4a13a97a1eb44097b72493888bfb5e18b8fc261d3abe965deb64807f03c5de9",
+    "processedPCM_SHA256": "f565205f21ee6f10d99dc41cdb7a217733b74e8323349f966ab05cb186a03fa8",
+    "source_pack": 150
   }
 }

@@ -1,6 +1,6 @@
 # Pitch Black 2
 
-An audio-first adventure of about an hour: 20 chapters, played by ear with headphones. The game is plain JavaScript; the iPhone app is a thin wrapper around it. The newest version is 1.5.1. Tags mark each version.
+An audio-first adventure of about an hour: 20 chapters, played by ear with headphones. The game is plain JavaScript; the iPhone app is a thin wrapper around it. The newest version is 1.6.0. Tags mark each version.
 
 ## Play it
 ```sh
@@ -17,15 +17,14 @@ Open http://127.0.0.1:8771/. Do not open `index.html` directly: sounds load over
 | `rights/` | Where every sound came from, and the release check |
 | `ios/` | The iPhone project |
 | `pass8/`, `tests/`, `overnight/` | Tools, playthrough tests, build script and research |
-| `CHANGES.md` | What changed in 1.5.1, and what was checked |
-| `unfinished/` | Ideas started after 1.5.1, not in the game |
+| `CHANGES.md` | What changed in each version, and what was checked |
+| `pass10/` | The scripts behind the newest voices and sounds |
 | `CREDITS.md` | Credits and licences |
 
 ## The notes
 | Read | For |
 |---|---|
 | [CHANGES.md](CHANGES.md) | Newest version |
-| [unfinished/README.md](unfinished/README.md) | What to pick up next |
 | [pass8/README.md](pass8/README.md) | Version 1.4.1 in detail, and the tools |
 | [PITCH_BLACK_EPISODE_2_HANDOVER.md](PITCH_BLACK_EPISODE_2_HANDOVER.md) | Creative brief, state on 26 December, evidence, outstanding work |
 | [overnight/research/](overnight/research/) | Research on 3D sound, hearing, speech, exploration, story and pacing |
@@ -48,7 +47,7 @@ Every new sound needs an entry in `rights/asset-register.json`. Keep the saved-p
 ## Put it on an iPhone
 Needs a Mac with Xcode and an Apple developer team.
 ```sh
-PB_TEAM=<your team ID> PB_DEVICE=<your iPhone's identifier> overnight/build-install.sh 1.5.2 24 install
+PB_TEAM=<your team ID> PB_DEVICE=<your iPhone's identifier> overnight/build-install.sh 1.6.1 25 install
 ```
 Use a new build number every time. `build` instead of `install` stops after signing. `xcrun devicectl list devices` shows the identifier.
 
