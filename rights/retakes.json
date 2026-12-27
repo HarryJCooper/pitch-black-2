@@ -6970,37 +6970,22 @@
       "level": -19.734,
       "trim": 0.726
     },
-    "v_nr_door_directions": {
-      "speaker": "mum",
-      "text": "Left, take your brother's hand. Right, take the tape, and run.",
-      "ref": "v_e7",
-      "refText": "All you've got in this world are choices. Left, take your brother's hand. Right, take the tape, and run.",
-      "refHash": "a1de9de45e39dfe83bdd069d1b8c37c00ecbefe847445736c07e777130dd2487",
-      "seed": 1702,
-      "temperature": 0.7,
-      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
-      "keep": [
-        3589,
-        157440
-      ],
-      "level": -20.962,
-      "trim": 0.802
-    },
     "v_nr_door_twice": {
       "speaker": "mum",
-      "text": "Left, take your brother's hand. Right, take the tape, and run. Or knock twice.",
+      "text": "All you've got in this world are choices. Left, take your brother's hand. Right, take the tape, and run. Or knock twice.",
       "ref": "v_e7",
       "refText": "All you've got in this world are choices. Left, take your brother's hand. Right, take the tape, and run.",
       "refHash": "a1de9de45e39dfe83bdd069d1b8c37c00ecbefe847445736c07e777130dd2487",
       "seed": 1799,
       "temperature": 0.7,
+      "before": "v_e7",
       "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
       "keep": [
         10408,
         201600
       ],
-      "level": -22.785,
-      "trim": 0.929
+      "level": -25.178,
+      "trim": 1.127
     },
     "v_nr_knock_answer": {
       "speaker": "cha",

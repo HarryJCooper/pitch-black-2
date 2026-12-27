@@ -1559,5 +1559,25 @@
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "url": "https://www.npmjs.com/package/game-sound-effects/v/0.2.6",
     "sha256": "2478597cba5604a61407eec4f0db0487dee2ecfc7ae50e8aedc70c7dfc601673"
+  },
+  "613723": {
+    "title": "Quiet footsteps indoors rubber shoes",
+    "creator": "dynamique",
+    "id": 613723,
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://freesound.org/people/dynamique/sounds/613723/",
+    "preview_url": "https://cdn.freesound.org/previews/613/613723_456862-hq.ogg",
+    "sha256": "3631e56627a1a223388ce1c1200238761c774f6bdb90aaa25cefa1118febe6fd"
+  },
+  "253735": {
+    "title": "Wet Metal Footsteps",
+    "creator": "Kodack",
+    "id": 253735,
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://freesound.org/people/Kodack/sounds/253735/",
+    "preview_url": "https://cdn.freesound.org/previews/253/253735_2276808-hq.ogg",
+    "sha256": "1a0ca4f7e8053713a4e7836beeaa8acb3982ffa2dfbb6bc1087af4421f53aeb4"
   }
 }

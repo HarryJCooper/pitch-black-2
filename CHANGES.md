@@ -1,3 +1,17 @@
+# Version 1.6.1 (27 December 2026)
+
+- **Fuller footsteps.** Your steps on stone, wood, carpet, grit and metal, and the guards' boots, are re-cut from CC0 recordings so the heel is heard before the sole. The wet-shoe sounds are re-cut too. `pass10/steps.py` makes them; the recordings and their Freesound pages are in `rights/field-recordings.json`.
+- **Mother's line at the final choice.** Her original recording, "All you've got in this world are choices", is back. If you learned the knock, "Or knock twice" follows it.
+
+## Checked
+- All 20 chapters played automatically on two routes, one with our own 3D sound. No errors, falls or missing sounds.
+- `tests/knock.cjs` (both endings, with and without the knock), `tests/nave.cjs`, `tests/ward.cjs` and `tests/shoes.cjs` pass.
+- In the 1 to 4 kHz band, where words sit, the typical step is within 4 dB of the old one on every hard floor. Carpet is about 3 dB louder there but still far below speech. Patrol boots are about 3 dB quieter.
+
+## Not done
+- Nobody has listened to this version. Levels and timing were measured.
+- Bluetooth switching has not been tested on a real iPhone.
+
 # Version 1.6.0 (27 December 2026)
 
 Finishes four ideas that were started after 1.5.1.
@@ -18,7 +32,6 @@ The 15 new lines use the game's own synthetic cast. `pass10/` has everything tha
 - On the test iPhone, 1.6.0 (24): all 1,963 sounds load, and the 3D sound stress and chapter loading tests pass.
 
 ## Not done
-- **Fuller stone, wood, metal and patrol steps.** `pass10/steps.py` re-cuts them so the heel is heard before the sole. It needs 14 CC0 recordings from Freesound that are not in this repository; the numbers are in the script, and most are in `rights/field-recordings.json`.
 - Nobody has listened to this version. Levels and timing were measured.
 - Bluetooth switching has not been tested on a real iPhone.
 

@@ -6,7 +6,7 @@ phone(10,async({page,assert,wait,touch,mode,heard,state})=>{
   await mode('choice');
   const names=async()=>(await heard()).map(s=>s.name),count=async n=>(await names()).filter(x=>x===n).length;
   assert.equal(await page.locator('#kZ').count(),knock?1:0);
-  assert.equal(await count(knock?'v_nr_door_twice':'v_nr_door_directions'),1);
+  assert.equal(await count(knock?'v_nr_door_twice':'v_e7'),1);
   if(knock){
     // Repeat gives way cleanly, then the whole exchange, then Mother's words are still there.
     await touch('Z');await wait(()=>PB.state.world?.answered);

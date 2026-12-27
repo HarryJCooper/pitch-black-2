@@ -1,6 +1,6 @@
 # Pitch Black 2
 
-An audio-first adventure of about an hour: 20 chapters, played by ear with headphones. The game is plain JavaScript; the iPhone app is a thin wrapper around it. The newest version is 1.6.0. Tags mark each version.
+An audio-first adventure of about an hour: 20 chapters, played by ear with headphones. The game is plain JavaScript; the iPhone app is a thin wrapper around it. The newest version is 1.6.1. Tags mark each version.
 
 ## Play it
 ```sh
@@ -47,7 +47,7 @@ Every new sound needs an entry in `rights/asset-register.json`. Keep the saved-p
 ## Put it on an iPhone
 Needs a Mac with Xcode and an Apple developer team.
 ```sh
-PB_TEAM=<your team ID> PB_DEVICE=<your iPhone's identifier> overnight/build-install.sh 1.6.1 25 install
+PB_TEAM=<your team ID> PB_DEVICE=<your iPhone's identifier> overnight/build-install.sh 1.6.2 26 install
 ```
 Use a new build number every time. `build` instead of `install` stops after signing. `xcrun devicectl list devices` shows the identifier.
 

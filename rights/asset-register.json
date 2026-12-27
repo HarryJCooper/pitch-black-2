@@ -1113,26 +1113,30 @@
         "id": 545543,
         "license": "CC0-1.0",
         "sha256": "959f9f62d170b4c00eeefdc49d823647455e34b06f3890981cccd4681dd2253a",
-        "start_seconds": 2.203
+        "start_seconds": 0.379,
+        "end_seconds": 0.739,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 1.744
+        "start_seconds": 7.517,
+        "end_seconds": 7.882,
+        "channel": "mono"
       }
     ],
-    "source_pack": 3,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Other, walk, take 1",
-    "duration": 0.411,
-    "replaces_unverified": false,
+    "description": "A second walker in lighter shoes, heel and sole on a hard floor.",
+    "duration": 0.3629791666666667,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19728,
-    "encoded_sha256": "215fe76d1344d1930892c5592b9d125f6b7b0472437f4f2698d2c1069966ada7",
-    "processedPCM_SHA256": "a4ba36275f1fcc34dad9fedfe23c2e8abeb3fcddd7ff6783fe53047e302fb020"
+    "frames": 17423,
+    "encoded_sha256": "358c3949a189b70bf34db79df1021485f067d0ae643ff2dc92b43f603d2f7019",
+    "processedPCM_SHA256": "ed92da1feff63b1f07deef28c4faa445b4f071fe122bed407d0086ce4d3ffb46",
+    "source_pack": 51
   },
   "step1": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -1141,26 +1145,30 @@
         "id": 545543,
         "license": "CC0-1.0",
         "sha256": "959f9f62d170b4c00eeefdc49d823647455e34b06f3890981cccd4681dd2253a",
-        "start_seconds": 3.473
+        "start_seconds": 0.96,
+        "end_seconds": 1.32,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 2.338
+        "start_seconds": 8.136,
+        "end_seconds": 8.501,
+        "channel": "mono"
       }
     ],
-    "source_pack": 3,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Other, walk, take 2",
-    "duration": 0.411,
-    "replaces_unverified": false,
+    "description": "A second walker in lighter shoes, heel and sole on a hard floor.",
+    "duration": 0.3629791666666667,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19728,
-    "encoded_sha256": "759185205e2ad25989094ac581f3a21b9c881226e00388fa214137d432ecc74f",
-    "processedPCM_SHA256": "6b198211f676321f2ce1c0cee37dc6a69b05255ab9275a1a33ed602e57313663"
+    "frames": 17423,
+    "encoded_sha256": "76cb5e4ff9168851abcd523c0c4358367e41d1d59bd1453b345e08ecd36d3170",
+    "processedPCM_SHA256": "a0ac39b06660c26689cd558266575903ee33ea3acdb9da413294e83190c19f49",
+    "source_pack": 51
   },
   "step2": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -1169,26 +1177,30 @@
         "id": 545543,
         "license": "CC0-1.0",
         "sha256": "959f9f62d170b4c00eeefdc49d823647455e34b06f3890981cccd4681dd2253a",
-        "start_seconds": 4.707
+        "start_seconds": 1.519,
+        "end_seconds": 1.879,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 3.025
+        "start_seconds": 9.403,
+        "end_seconds": 9.768,
+        "channel": "mono"
       }
     ],
-    "source_pack": 3,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Other, walk, take 3",
-    "duration": 0.411,
-    "replaces_unverified": false,
+    "description": "A second walker in lighter shoes, heel and sole on a hard floor.",
+    "duration": 0.3629791666666667,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19728,
-    "encoded_sha256": "34d740caec77cd255cdde639c1677048936b2151fe3a6b835bcf9c911c7e583d",
-    "processedPCM_SHA256": "cb9541078819fabd6fbbbc63f2c407952c3aa6992d60926466d1217658dbe6db"
+    "frames": 17423,
+    "encoded_sha256": "ceefe92f5824b853a33a52a827f546d418ab3b0d0c79e13e6a888171ddc12c54",
+    "processedPCM_SHA256": "2948b184552b38f3b1b7c4c93d86acf894aa36e01d405e622d5cb1f7e2459372",
+    "source_pack": 51
   },
   "step3": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -1197,26 +1209,30 @@
         "id": 545543,
         "license": "CC0-1.0",
         "sha256": "959f9f62d170b4c00eeefdc49d823647455e34b06f3890981cccd4681dd2253a",
-        "start_seconds": 5.954
+        "start_seconds": 2.102,
+        "end_seconds": 2.462,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 4.379
+        "start_seconds": 10.026,
+        "end_seconds": 10.391,
+        "channel": "mono"
       }
     ],
-    "source_pack": 3,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Other, walk, take 4",
-    "duration": 0.411,
-    "replaces_unverified": false,
+    "description": "A second walker in lighter shoes, heel and sole on a hard floor.",
+    "duration": 0.3629791666666667,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19728,
-    "encoded_sha256": "97d81af8a7a546b2e38b05c7f0e8931243fd7a4ae52dc07deb3712efeb92a342",
-    "processedPCM_SHA256": "b6e1476a0fb936b9e5113f2f37c53fbaa576f48502df3e8bb3b4538befd4dee1"
+    "frames": 17423,
+    "encoded_sha256": "010f9d56b0844f8591793f7a93aef22f3828f23db057b8bfb16f13d45be40708",
+    "processedPCM_SHA256": "baf5e65e2dfea20c031e3a2f368855d6d73ebeb6372e390fbae14ae328633d9a",
+    "source_pack": 51
   },
   "step4": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -1225,26 +1241,30 @@
         "id": 545543,
         "license": "CC0-1.0",
         "sha256": "959f9f62d170b4c00eeefdc49d823647455e34b06f3890981cccd4681dd2253a",
-        "start_seconds": 9.03
+        "start_seconds": 2.814,
+        "end_seconds": 3.174,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 5.014
+        "start_seconds": 10.636,
+        "end_seconds": 11.001,
+        "channel": "mono"
       }
     ],
-    "source_pack": 3,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Other, walk, take 5",
-    "duration": 0.411,
-    "replaces_unverified": false,
+    "description": "A second walker in lighter shoes, heel and sole on a hard floor.",
+    "duration": 0.3629791666666667,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19728,
-    "encoded_sha256": "0affb01c9dd6f2b2cee280c5a817004f553f6a0eeeff8b1cac6e66b381e0d731",
-    "processedPCM_SHA256": "dac34adbb757483c1018a354f6f5ff6788b30a2a5f88538b1ab5432412c7bd32"
+    "frames": 17423,
+    "encoded_sha256": "fc8c2543a8628e62a43fa68a81936b9290c00ea3ec902266194d24c94121fd5b",
+    "processedPCM_SHA256": "96d2fba2cd1c9c672255827809fc36ba47264af3d83a744e6df75632fd028fbf",
+    "source_pack": 51
   },
   "bell0": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -18570,141 +18590,161 @@
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 170506,
-        "license": "CC0-1.0",
-        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 1.744
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 8.147
+        "start_seconds": 7.076,
+        "end_seconds": 7.446,
+        "channel": "mono"
+      },
+      {
+        "id": 170506,
+        "license": "CC0-1.0",
+        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
+        "start_seconds": 0.99,
+        "end_seconds": 1.36,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Stone, walk, take 1",
-    "duration": 0.405,
+    "description": "Walking on stone, complete recorded shoe contact.",
+    "duration": 0.379,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "35a238898c107fb91564661f15e757c308d5efeee39c31740c1494a4af301686",
-    "processedPCM_SHA256": "5aedacaf927d47bada60c22bdf2b620461c39ac145a1b9ed37507d614b4d6d08"
+    "frames": 18192,
+    "encoded_sha256": "ae528af98b0cda33a11f495472380fbb281e2c2103001bf0042212a57c7a6cdc",
+    "processedPCM_SHA256": "dde923b60ce733c50017ec569dd1f6864b5dab05a18c984c12593a2b7daa0820",
+    "source_pack": 131
   },
   "st_stone1": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 170506,
-        "license": "CC0-1.0",
-        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 2.338
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 8.657
+        "start_seconds": 7.635,
+        "end_seconds": 8.013,
+        "channel": "mono"
+      },
+      {
+        "id": 170506,
+        "license": "CC0-1.0",
+        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
+        "start_seconds": 1.648,
+        "end_seconds": 2.026,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Stone, walk, take 2",
-    "duration": 0.405,
+    "description": "Walking on stone, complete recorded shoe contact.",
+    "duration": 0.379,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "52fc80b040e02348d9276f6ddcc1a00c60909aa9f38110c2e5eced72679ab408",
-    "processedPCM_SHA256": "3323a3a07263c2645d09fc8275215ec4a499cafb5e8b5fb6fe08f213686a761d"
+    "frames": 18192,
+    "encoded_sha256": "096295aaa1873177634b99f6cf9a2ee534f959086701f43a6d16b770d9053804",
+    "processedPCM_SHA256": "34d9956c71fefb00503fc63d92eb47aaed0ec96f6975fb7d07ba252a272231a4",
+    "source_pack": 131
   },
   "st_stone2": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 170506,
-        "license": "CC0-1.0",
-        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 3.025
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 9.138
+        "start_seconds": 8.141,
+        "end_seconds": 8.523,
+        "channel": "mono"
+      },
+      {
+        "id": 170506,
+        "license": "CC0-1.0",
+        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
+        "start_seconds": 2.328,
+        "end_seconds": 2.71,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Stone, walk, take 3",
-    "duration": 0.405,
+    "description": "Walking on stone, complete recorded shoe contact.",
+    "duration": 0.37897916666666664,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "73de0a3ae970ccb67c9da9f4b54ddf2363193ffcd375798698c21df4863b19e6",
-    "processedPCM_SHA256": "4fc70cdd1f502fa2fde1a6a550198498c8f07545a686e5739e50d25fa29757dc"
+    "frames": 18191,
+    "encoded_sha256": "1e26938c37c13b518dadc9e6031a893a0bfd5fc522920c3c7036769031c5051b",
+    "processedPCM_SHA256": "b006a32d0ea308c71aa42a7554c2f807566949391860c92bb269f4660fbfb0f3",
+    "source_pack": 131
   },
   "st_stone3": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 170506,
-        "license": "CC0-1.0",
-        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 4.379
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 10.099
+        "start_seconds": 8.651,
+        "end_seconds": 9.018,
+        "channel": "mono"
+      },
+      {
+        "id": 170506,
+        "license": "CC0-1.0",
+        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
+        "start_seconds": 2.949,
+        "end_seconds": 3.317,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Stone, walk, take 4",
-    "duration": 0.405,
+    "description": "Walking on stone, complete recorded shoe contact.",
+    "duration": 0.379,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "e2899f5525029432fa6acf8ce56d93803156d4a890a69a750aeecf33b76cb7a0",
-    "processedPCM_SHA256": "d0d9bf3df5d4e49032d4beffcccbffa5933af88463ccf6df4b64e470cd7d3784"
+    "frames": 18192,
+    "encoded_sha256": "0523d9f26a1e95b4f6b348606d44bb1dfe67fd8f9c53311c491cb5d753c9baa9",
+    "processedPCM_SHA256": "0b70556c162b47479517a5ee6133a66da6a4d00bbc39b750c06192965459af09",
+    "source_pack": 131
   },
   "st_stone4": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 170506,
-        "license": "CC0-1.0",
-        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 5.014
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 10.584
+        "start_seconds": 9.122,
+        "end_seconds": 9.506,
+        "channel": "mono"
+      },
+      {
+        "id": 170506,
+        "license": "CC0-1.0",
+        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
+        "start_seconds": 4.286,
+        "end_seconds": 4.67,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Stone, walk, take 5",
-    "duration": 0.405,
+    "description": "Walking on stone, complete recorded shoe contact.",
+    "duration": 0.379,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "0761869bd9f07d5325188e10715d4b93fbf67b5855922229b4a7edd32c1849d1",
-    "processedPCM_SHA256": "f19cdbc14e394b315b9d76ea26fe659c2d2efde7d50e48f99f3d1a09a78ccbe1"
+    "frames": 18192,
+    "encoded_sha256": "5f96715e89b9ee6e2b2d57f501ad246757c2b5e49362f4a144a5156c33c7f5e1",
+    "processedPCM_SHA256": "53bdc0f46864548993d8c5b6e5c1904ee0d2740fc66859b775315a8491603493",
+    "source_pack": 36
   },
   "st_stone_turn0": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -19025,32 +19065,30 @@
         "id": 749711,
         "license": "CC0-1.0",
         "sha256": "10130e816b6cb53ad0764cc9faadf7a5ca619053f69a08cb9e2c624ef0ebf35d",
-        "start_seconds": 2.146
-      },
-      {
-        "id": 749712,
-        "license": "CC0-1.0",
-        "sha256": "1d15f2a325b2e39bf2bbc6062fd34668f16b3e5e0c946c25a9f90be7d137098c",
-        "start_seconds": 3.376
+        "start_seconds": 2.139,
+        "end_seconds": 2.509,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 1.744
+        "start_seconds": 4.932,
+        "end_seconds": 5.302,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Metal, walk, take 1",
-    "duration": 0.412,
+    "description": "Walking on metal, complete recorded shoe contact.",
+    "duration": 0.381,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19776,
-    "encoded_sha256": "82952158ea35765670d7675ac26082fc586fedf93514505aad8ff191df5b5a97",
-    "processedPCM_SHA256": "775919b1c37493ccaaa2dd5a74ca5064d8898ece1ff3d3fca26c59e73df14213"
+    "frames": 18288,
+    "encoded_sha256": "f056f27fae261300e6954b351a853ad3d7c9f85bcc82dc795805292afeb8dbfe",
+    "processedPCM_SHA256": "fa989ae9d6a32888d76d21b268d65a9ef5e864ee74c10bb36c6cb1a032ae4105",
+    "source_pack": 135
   },
   "st_metal1": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -19059,32 +19097,30 @@
         "id": 749711,
         "license": "CC0-1.0",
         "sha256": "10130e816b6cb53ad0764cc9faadf7a5ca619053f69a08cb9e2c624ef0ebf35d",
-        "start_seconds": 2.713
-      },
-      {
-        "id": 749712,
-        "license": "CC0-1.0",
-        "sha256": "1d15f2a325b2e39bf2bbc6062fd34668f16b3e5e0c946c25a9f90be7d137098c",
-        "start_seconds": 3.964
+        "start_seconds": 2.707,
+        "end_seconds": 3.085,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 2.338
+        "start_seconds": 5.573,
+        "end_seconds": 5.951,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Metal, walk, take 2",
-    "duration": 0.412,
+    "description": "Walking on metal, complete recorded shoe contact.",
+    "duration": 0.381,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19776,
-    "encoded_sha256": "1c752aea31c05c4c5925fb471c1d72f2dddf2a5707ad5e1d88399aa4b5bc20f8",
-    "processedPCM_SHA256": "70fa3a5402bd998f178cc06fe54b8b73bacc84437260aba812751441687075ca"
+    "frames": 18288,
+    "encoded_sha256": "cdf6fd1df1ee136604cbd68bf4bdfc89291c7ba0e4ab1f8ce74529e72756476c",
+    "processedPCM_SHA256": "de2030a1ff155df77996fd4ce81b79a3dc19721f8f45411425a439fcf33baa11",
+    "source_pack": 135
   },
   "st_metal2": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -19093,32 +19129,30 @@
         "id": 749711,
         "license": "CC0-1.0",
         "sha256": "10130e816b6cb53ad0764cc9faadf7a5ca619053f69a08cb9e2c624ef0ebf35d",
-        "start_seconds": 3.274
-      },
-      {
-        "id": 749712,
-        "license": "CC0-1.0",
-        "sha256": "1d15f2a325b2e39bf2bbc6062fd34668f16b3e5e0c946c25a9f90be7d137098c",
-        "start_seconds": 4.644
+        "start_seconds": 3.269,
+        "end_seconds": 3.651,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 3.025
+        "start_seconds": 6.234,
+        "end_seconds": 6.616,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Metal, walk, take 3",
-    "duration": 0.412,
+    "description": "Walking on metal, complete recorded shoe contact.",
+    "duration": 0.38097916666666665,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19776,
-    "encoded_sha256": "abae7e15a1f6bfdb8fb4be8b3a75b156c74b0a0500bc4da81a0110ec97f9b6dd",
-    "processedPCM_SHA256": "02c02fc8ac773c55bc80d21fd3bf129d2e11838a4724545ea9db587234349df7"
+    "frames": 18287,
+    "encoded_sha256": "b67048a4a45205530b17ae1fd8ab4032c0c4c47120444875144fb85f519bc0ec",
+    "processedPCM_SHA256": "93250b5123efe7dd1b0a9e259454a0e90947075d5209aa9f0b12f1618cd0e9c1",
+    "source_pack": 135
   },
   "st_metal3": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -19127,32 +19161,30 @@
         "id": 749711,
         "license": "CC0-1.0",
         "sha256": "10130e816b6cb53ad0764cc9faadf7a5ca619053f69a08cb9e2c624ef0ebf35d",
-        "start_seconds": 3.953
-      },
-      {
-        "id": 749712,
-        "license": "CC0-1.0",
-        "sha256": "1d15f2a325b2e39bf2bbc6062fd34668f16b3e5e0c946c25a9f90be7d137098c",
-        "start_seconds": 5.234
+        "start_seconds": 3.941,
+        "end_seconds": 4.309,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 4.379
+        "start_seconds": 7.517,
+        "end_seconds": 7.885,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Metal, walk, take 4",
-    "duration": 0.412,
+    "description": "Walking on metal, complete recorded shoe contact.",
+    "duration": 0.381,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19776,
-    "encoded_sha256": "318a11b68fb1f2d30ca38dc05e87ddbdc1564da7fad35dc3c4e74cc4b4bb9ff9",
-    "processedPCM_SHA256": "6da294f636dd3222beee498a1a35f0303e2026254078aed56e3de37f511df232"
+    "frames": 18288,
+    "encoded_sha256": "256036343386cd0142e559c8d804d55f388d8a26de4a0e136646b8bc44fe4389",
+    "processedPCM_SHA256": "663030d290d28580fa8ad5b569c860ca46171930ab1aaeb552d2d2a184a67bf2",
+    "source_pack": 135
   },
   "st_metal4": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -19161,32 +19193,30 @@
         "id": 749711,
         "license": "CC0-1.0",
         "sha256": "10130e816b6cb53ad0764cc9faadf7a5ca619053f69a08cb9e2c624ef0ebf35d",
-        "start_seconds": 5.865
-      },
-      {
-        "id": 749712,
-        "license": "CC0-1.0",
-        "sha256": "1d15f2a325b2e39bf2bbc6062fd34668f16b3e5e0c946c25a9f90be7d137098c",
-        "start_seconds": 5.879
+        "start_seconds": 5.226,
+        "end_seconds": 5.61,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 5.014
+        "start_seconds": 8.136,
+        "end_seconds": 8.52,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Metal, walk, take 5",
-    "duration": 0.412,
+    "description": "Walking on metal, complete recorded shoe contact.",
+    "duration": 0.381,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19776,
-    "encoded_sha256": "6720e0eca05003074f2863fe334d2d456918b248a926bab5559e22a2a8c195c3",
-    "processedPCM_SHA256": "3e6baa7d30f84c1172d96929e5b0d5afca9b38966a3a2f496d9ad2090af804e2"
+    "frames": 18288,
+    "encoded_sha256": "4d3d9f2f04f087dc96caddc7b8d5d70829ae0a8231177eb1c8a1ab9e97e44f1f",
+    "processedPCM_SHA256": "f0e0d8282898303141cb12fa133c3f8beebb9bf83a5819b815dece9a5a6d0d09",
+    "source_pack": 70
   },
   "st_metal_turn0": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -19248,171 +19278,161 @@
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 582202,
-        "license": "CC0-1.0",
-        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
-        "start_seconds": 2.227
-      },
-      {
-        "id": 451142,
-        "license": "CC0-1.0",
-        "sha256": "977272bd965d39cfbd4b3ea6040515356cb985aef797ccb3de405baacc44f846",
-        "start_seconds": 2.775
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 8.147
+        "start_seconds": 7.076,
+        "end_seconds": 7.446,
+        "channel": "mono"
+      },
+      {
+        "id": 582202,
+        "license": "CC0-1.0",
+        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
+        "start_seconds": 1.575,
+        "end_seconds": 1.945,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Wood, walk, take 1",
-    "duration": 0.405,
+    "description": "Walking on wood, complete recorded shoe contact.",
+    "duration": 0.385,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "22f0a626359f3aeca2e6ceaeb711e0b13365c233ab29e77c52344d9d8d5dc2f0",
-    "processedPCM_SHA256": "7318d7eca078a21ab501d478fcbad4db7e13db2da1d1bee26539e60bea411990"
+    "frames": 18480,
+    "encoded_sha256": "337ab4a1200c30cc94375fa934e111622e8e38e5004ded0a048e4da03dc189d5",
+    "processedPCM_SHA256": "667afb0de769aea4a550b44d098b5fd6dd7b89e3e06987eefc20683d9a8071eb",
+    "source_pack": 136
   },
   "st_wood1": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 582202,
-        "license": "CC0-1.0",
-        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
-        "start_seconds": 2.684
-      },
-      {
-        "id": 451142,
-        "license": "CC0-1.0",
-        "sha256": "977272bd965d39cfbd4b3ea6040515356cb985aef797ccb3de405baacc44f846",
-        "start_seconds": 3.449
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 8.657
+        "start_seconds": 7.635,
+        "end_seconds": 8.013,
+        "channel": "mono"
+      },
+      {
+        "id": 582202,
+        "license": "CC0-1.0",
+        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
+        "start_seconds": 2.681,
+        "end_seconds": 3.059,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Wood, walk, take 2",
-    "duration": 0.405,
+    "description": "Walking on wood, complete recorded shoe contact.",
+    "duration": 0.385,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "c6437d83f77462738809aca10c9bf40440f3b02f5df5897dbf3233d81abb6ba9",
-    "processedPCM_SHA256": "b73385edb1cf1e3dc08820b90f8429ecadafa1f76418a72910a14b66a8783249"
+    "frames": 18480,
+    "encoded_sha256": "cf13c9d20d0ba385674829c42ff57a86443bb753530c832fadca355e4bfc5219",
+    "processedPCM_SHA256": "0a0ef72c6d0a4a7b1ebc5dac4cf9d69223efe795efe7eb9f34a8eb2b52df4e7c",
+    "source_pack": 136
   },
   "st_wood2": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 582202,
-        "license": "CC0-1.0",
-        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
-        "start_seconds": 3.195
-      },
-      {
-        "id": 451142,
-        "license": "CC0-1.0",
-        "sha256": "977272bd965d39cfbd4b3ea6040515356cb985aef797ccb3de405baacc44f846",
-        "start_seconds": 4.376
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 9.138
+        "start_seconds": 8.141,
+        "end_seconds": 8.523,
+        "channel": "mono"
+      },
+      {
+        "id": 582202,
+        "license": "CC0-1.0",
+        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
+        "start_seconds": 3.191,
+        "end_seconds": 3.573,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Wood, walk, take 3",
-    "duration": 0.405,
+    "description": "Walking on wood, complete recorded shoe contact.",
+    "duration": 0.38497916666666665,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "6600e8e476478e5946a4e774107c6b5a62d5631b12ce844c3bf2f15d64a0dbf5",
-    "processedPCM_SHA256": "959c227d3e4768ca65815921ddd0151fa9780deadd36328d02e5f23a52377ece"
+    "frames": 18479,
+    "encoded_sha256": "38e93761545cbac185d7cdc276e7a5b1b14ca683c503e5809ddbf9fd14f105f0",
+    "processedPCM_SHA256": "ce7d34b3556926e50d9475e036ca12c2a44a790ab43efa410b95501ff9d975ff",
+    "source_pack": 136
   },
   "st_wood3": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 582202,
-        "license": "CC0-1.0",
-        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
-        "start_seconds": 3.807
-      },
-      {
-        "id": 451142,
-        "license": "CC0-1.0",
-        "sha256": "977272bd965d39cfbd4b3ea6040515356cb985aef797ccb3de405baacc44f846",
-        "start_seconds": 5.138
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 10.099
+        "start_seconds": 8.651,
+        "end_seconds": 9.018,
+        "channel": "mono"
+      },
+      {
+        "id": 582202,
+        "license": "CC0-1.0",
+        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
+        "start_seconds": 3.733,
+        "end_seconds": 4.101,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Wood, walk, take 4",
-    "duration": 0.405,
+    "description": "Walking on wood, complete recorded shoe contact.",
+    "duration": 0.385,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "7b1820198416ceb71e5e7877801b205040666fe297bf17e5249fb8c7a70c1401",
-    "processedPCM_SHA256": "0edcf3939dc4aec94c97e29352d440c0c59f348b745c7df15331d1aeb31afdeb"
+    "frames": 18480,
+    "encoded_sha256": "d2c3d4b845a15a57bcff64e601a94a25b461630792ceaf89ef7c9b4c034c3d9b",
+    "processedPCM_SHA256": "ece2e6a21db15565ce6762c0058d18cdd6622ad84a0c50c354b85ce5f17cc237",
+    "source_pack": 136
   },
   "st_wood4": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 582202,
-        "license": "CC0-1.0",
-        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
-        "start_seconds": 4.83
-      },
-      {
-        "id": 451142,
-        "license": "CC0-1.0",
-        "sha256": "977272bd965d39cfbd4b3ea6040515356cb985aef797ccb3de405baacc44f846",
-        "start_seconds": 6.212
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 10.584
+        "start_seconds": 9.122,
+        "end_seconds": 9.506,
+        "channel": "mono"
+      },
+      {
+        "id": 582202,
+        "license": "CC0-1.0",
+        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
+        "start_seconds": 4.27,
+        "end_seconds": 4.654,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Wood, walk, take 5",
-    "duration": 0.405,
+    "description": "Walking on wood, complete recorded shoe contact.",
+    "duration": 0.385,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "61d7c6e01496598fa62e4aa1b04ae474702cb33036f77dcd49a3f7fd5e1ce9b1",
-    "processedPCM_SHA256": "aff6bfc58b01387b593847a9b99dc6c9c3088777d8ed17940f4949e1ca7cbcfc"
+    "frames": 18480,
+    "encoded_sha256": "bfaead29397c35bcb58d695941c427dc777a7cd568261cad15f3878f9715dd8d",
+    "processedPCM_SHA256": "d22184a0af768033a6c2677220ed8590ae2c0e99ea72040da48c4e7dbfc09a41",
+    "source_pack": 137
   },
   "st_wood_turn0": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -19474,141 +19494,201 @@
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 7.076,
+        "end_seconds": 7.446,
+        "channel": "mono"
+      },
+      {
         "id": 546827,
         "license": "CC0-1.0",
         "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 0.68
+        "start_seconds": 0.674,
+        "end_seconds": 1.044,
+        "channel": "mono"
       },
       {
         "id": 530589,
         "license": "CC0-1.0",
         "sha256": "92dcccbdbd15bb2c3548479fe554ebcc69755750f12247d96b54628d9e689c3d",
-        "start_seconds": 0.001
+        "start_seconds": 1.015,
+        "end_seconds": 1.268,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Grit, walk, take 1",
-    "duration": 0.415,
+    "description": "Walking on grit, complete recorded shoe contact.",
+    "duration": 0.378,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19920,
-    "encoded_sha256": "80fab8663d618642853c58fd4572625131fa9757f79a2ee872d77c3ff7d7a33a",
-    "processedPCM_SHA256": "ecd40e077e74064ce63da15b90bd0bcf431dfc2e786c80fa1a69ad36a4c9697a"
+    "frames": 18144,
+    "encoded_sha256": "c68126bed0e361a96ea52744e8022a872d1222430a6c937138169aa6628101fc",
+    "processedPCM_SHA256": "33401f72cc6eae86bd67d90fa16e0468ad0bdbadbe4a398142297ea5adbc9a78",
+    "source_pack": 138
   },
   "st_grit1": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 7.635,
+        "end_seconds": 8.013,
+        "channel": "mono"
+      },
+      {
         "id": 546827,
         "license": "CC0-1.0",
         "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 1.629
+        "start_seconds": 1.623,
+        "end_seconds": 2.001,
+        "channel": "mono"
       },
       {
         "id": 530589,
         "license": "CC0-1.0",
         "sha256": "92dcccbdbd15bb2c3548479fe554ebcc69755750f12247d96b54628d9e689c3d",
-        "start_seconds": 1.016
+        "start_seconds": 2.131,
+        "end_seconds": 2.389,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Grit, walk, take 2",
-    "duration": 0.415,
+    "description": "Walking on grit, complete recorded shoe contact.",
+    "duration": 0.378,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19920,
-    "encoded_sha256": "52d66bddef031abe2feda2aa2731f3bc159bbdf2ee77379e375d7b8bab5947fb",
-    "processedPCM_SHA256": "508d3112f1da07835276ee19c06a686642ed67914a97c54d78121230d9c25058"
+    "frames": 18144,
+    "encoded_sha256": "39ae9d3e8dabb9eb8b744375bdbcd5cdacf798544b1d5641950c00d34ca64404",
+    "processedPCM_SHA256": "695c206e24f34d9d14b64c70462f9493152fe7ff6357ca74735590d3178992ce",
+    "source_pack": 138
   },
   "st_grit2": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 8.141,
+        "end_seconds": 8.523,
+        "channel": "mono"
+      },
+      {
         "id": 546827,
         "license": "CC0-1.0",
         "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 2.606
+        "start_seconds": 2.6,
+        "end_seconds": 2.982,
+        "channel": "mono"
       },
       {
         "id": 530589,
         "license": "CC0-1.0",
         "sha256": "92dcccbdbd15bb2c3548479fe554ebcc69755750f12247d96b54628d9e689c3d",
-        "start_seconds": 2.133
+        "start_seconds": 3.313,
+        "end_seconds": 3.574,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Grit, walk, take 3",
-    "duration": 0.415,
+    "description": "Walking on grit, complete recorded shoe contact.",
+    "duration": 0.37797916666666664,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19920,
-    "encoded_sha256": "2d7bb7f3356763f707da792541b85ca485a60d47d1cd67fc3a4888a6186397f4",
-    "processedPCM_SHA256": "5c61fa6232592d8e06963346437fec22e3a52c9708119600e529c8602eefbc12"
+    "frames": 18143,
+    "encoded_sha256": "dbb2a6462335d0b444eae88209b551b5e48ddad736a64e2d61648424701ec0ed",
+    "processedPCM_SHA256": "67434f4568942933292d07d1f4457635b10ea883687a3f5216cb9d5286ce4caa",
+    "source_pack": 138
   },
   "st_grit3": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 8.651,
+        "end_seconds": 9.018,
+        "channel": "mono"
+      },
+      {
         "id": 546827,
         "license": "CC0-1.0",
         "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 3.559
+        "start_seconds": 3.553,
+        "end_seconds": 3.921,
+        "channel": "mono"
       },
       {
         "id": 530589,
         "license": "CC0-1.0",
         "sha256": "92dcccbdbd15bb2c3548479fe554ebcc69755750f12247d96b54628d9e689c3d",
-        "start_seconds": 3.319
+        "start_seconds": 4.231,
+        "end_seconds": 4.482,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Grit, walk, take 4",
-    "duration": 0.415,
+    "description": "Walking on grit, complete recorded shoe contact.",
+    "duration": 0.378,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19920,
-    "encoded_sha256": "e9aaa69956e3ea217344d05e79d56aaf0d2e4f7dcb40885b128f289d0462ce10",
-    "processedPCM_SHA256": "944d09bb8347bcc529a88f3a2df57a5b2eefdb006ca87c563bd136614f39d398"
+    "frames": 18144,
+    "encoded_sha256": "3e919fd75742929ff184d1ce2f739e3681033bb85d918160b702fb73ace61a66",
+    "processedPCM_SHA256": "5d9de9318fb36a8483754185ef5bf01e800250e61fbadf2745027cb593b63bbd",
+    "source_pack": 138
   },
   "st_grit4": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 9.122,
+        "end_seconds": 9.506,
+        "channel": "mono"
+      },
+      {
         "id": 546827,
         "license": "CC0-1.0",
         "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 4.579
+        "start_seconds": 4.575,
+        "end_seconds": 4.959,
+        "channel": "mono"
       },
       {
         "id": 530589,
         "license": "CC0-1.0",
         "sha256": "92dcccbdbd15bb2c3548479fe554ebcc69755750f12247d96b54628d9e689c3d",
-        "start_seconds": 4.237
+        "start_seconds": 6.339,
+        "end_seconds": 6.601,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Grit, walk, take 5",
-    "duration": 0.415,
+    "description": "Walking on grit, complete recorded shoe contact.",
+    "duration": 0.378,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19920,
-    "encoded_sha256": "1fbca0a978c81422ef8d93fbd32b4149b031f7d4d7ce24c97d8046c24cf1ef67",
-    "processedPCM_SHA256": "56b4ca6d91e6a8b7d51225f5fa663d88d81ff44a17c3a8441541bbef5b4e1f5a"
+    "frames": 18144,
+    "encoded_sha256": "90ca6cd7cbe36d687ac437e6f47a616e0e90ad32625374172653cf5a285e18c6",
+    "processedPCM_SHA256": "128a225270f53d69527525f0346e524fd73445a3d44ebaa158ca9553c553b1ec",
+    "source_pack": 139
   },
   "st_grit_turn0": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -19673,26 +19753,30 @@
         "id": 150444,
         "license": "CC0-1.0",
         "sha256": "41e281b364b4eff64b1166f1d2d54e2470d8f84e701fb8bcbbd048f2d05d8ad6",
-        "start_seconds": 0.302
+        "start_seconds": 0.299,
+        "end_seconds": 0.669,
+        "channel": "mono"
       },
       {
-        "id": 683659,
+        "id": 613723,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 8.147
+        "sha256": "3631e56627a1a223388ce1c1200238761c774f6bdb90aaa25cefa1118febe6fd",
+        "start_seconds": 0.879,
+        "end_seconds": 1.249,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Soft, walk, take 1",
-    "duration": 0.405,
+    "description": "Walking on soft, complete recorded shoe contact.",
+    "duration": 0.416,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "9e65dcbe6df05bbe70149fb12867345656efde9c3a6e699627cf661052af51ef",
-    "processedPCM_SHA256": "bf2552bcc2ab79cbd9a5f937bc013ef88d4b086fed171081d642badb78e8ad7a"
+    "frames": 19968,
+    "encoded_sha256": "63198225ff2f4e5424d53f13a132cbbb3f7c83377ed44cb589a2781a777fc5ed",
+    "processedPCM_SHA256": "eed7f09e64581c325afa369a4ad9d8f2b2ab79ee0bbe653c8dd95f547efe36e7",
+    "source_pack": 140
   },
   "st_soft1": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -19701,26 +19785,30 @@
         "id": 150444,
         "license": "CC0-1.0",
         "sha256": "41e281b364b4eff64b1166f1d2d54e2470d8f84e701fb8bcbbd048f2d05d8ad6",
-        "start_seconds": 1.079
+        "start_seconds": 1.077,
+        "end_seconds": 1.455,
+        "channel": "mono"
       },
       {
-        "id": 683659,
+        "id": 613723,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 8.657
+        "sha256": "3631e56627a1a223388ce1c1200238761c774f6bdb90aaa25cefa1118febe6fd",
+        "start_seconds": 2.146,
+        "end_seconds": 2.524,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Soft, walk, take 2",
-    "duration": 0.405,
+    "description": "Walking on soft, complete recorded shoe contact.",
+    "duration": 0.416,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "e1383530d57ef71f8102a9b18907f85e705640c4a0f40bbbac1618c3276d6503",
-    "processedPCM_SHA256": "c8b3f900eae34864bac5de81aa758359d22dd869778f6a17d451bd42d61ef083"
+    "frames": 19968,
+    "encoded_sha256": "b4f193a14dffc0c18e07af6f4e7e646a376c8c6eae793a052021ebdaf1d0c80f",
+    "processedPCM_SHA256": "74f8a53fe477e6c1f0b44e16b3cc27d320408547c50272d315c82d54baccd106",
+    "source_pack": 140
   },
   "st_soft2": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -19729,26 +19817,30 @@
         "id": 150444,
         "license": "CC0-1.0",
         "sha256": "41e281b364b4eff64b1166f1d2d54e2470d8f84e701fb8bcbbd048f2d05d8ad6",
-        "start_seconds": 1.863
+        "start_seconds": 1.858,
+        "end_seconds": 2.24,
+        "channel": "mono"
       },
       {
-        "id": 683659,
+        "id": 613723,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 9.138
+        "sha256": "3631e56627a1a223388ce1c1200238761c774f6bdb90aaa25cefa1118febe6fd",
+        "start_seconds": 2.93,
+        "end_seconds": 3.312,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Soft, walk, take 3",
-    "duration": 0.405,
+    "description": "Walking on soft, complete recorded shoe contact.",
+    "duration": 0.4159791666666667,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "d3ab1c0524b20c3da47dba503cd29a1d78f31528db23a0d31a76eab812d229d4",
-    "processedPCM_SHA256": "43c2deea01befdd9cbf92d07c221417bc985e00f60e30f8a819851615f54d18d"
+    "frames": 19967,
+    "encoded_sha256": "c48acb2f75d11c232489329943b1cae3bed924c7c39d8ff868d45504994c5b91",
+    "processedPCM_SHA256": "1fc37a8256f0e170611ff52d5bf332acdc02707fd9006dea9215944194223863",
+    "source_pack": 140
   },
   "st_soft3": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -19757,26 +19849,30 @@
         "id": 150444,
         "license": "CC0-1.0",
         "sha256": "41e281b364b4eff64b1166f1d2d54e2470d8f84e701fb8bcbbd048f2d05d8ad6",
-        "start_seconds": 2.645
+        "start_seconds": 2.641,
+        "end_seconds": 3.009,
+        "channel": "mono"
       },
       {
-        "id": 683659,
+        "id": 613723,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 10.099
+        "sha256": "3631e56627a1a223388ce1c1200238761c774f6bdb90aaa25cefa1118febe6fd",
+        "start_seconds": 3.903,
+        "end_seconds": 4.271,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Soft, walk, take 4",
-    "duration": 0.405,
+    "description": "Walking on soft, complete recorded shoe contact.",
+    "duration": 0.416,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "3c0adc133a0d7312d7edc55ce8976045a832444c495880da82e772c255c44e2e",
-    "processedPCM_SHA256": "a1a04c786931fe91b18a298266e50378332c88e10b8efebbc8524eafe5b8041f"
+    "frames": 19968,
+    "encoded_sha256": "8ce8bdf6f555af406538aee36581a34ae1a559aa1978f40a5f8a0c11c46cb889",
+    "processedPCM_SHA256": "66842069763c1a999ee1a137a391c2a4ebc84179a3539a6ba0c9458109964fea",
+    "source_pack": 140
   },
   "st_soft4": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -19785,26 +19881,30 @@
         "id": 150444,
         "license": "CC0-1.0",
         "sha256": "41e281b364b4eff64b1166f1d2d54e2470d8f84e701fb8bcbbd048f2d05d8ad6",
-        "start_seconds": 4.274
+        "start_seconds": 3.463,
+        "end_seconds": 3.847,
+        "channel": "mono"
       },
       {
-        "id": 683659,
+        "id": 613723,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 10.584
+        "sha256": "3631e56627a1a223388ce1c1200238761c774f6bdb90aaa25cefa1118febe6fd",
+        "start_seconds": 4.673,
+        "end_seconds": 5.057,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Soft, walk, take 5",
-    "duration": 0.405,
+    "description": "Walking on soft, complete recorded shoe contact.",
+    "duration": 0.416,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "0326893d9a504bfab4baf06c2be2102bdaf1c69d5b271da8b9ac301d651d1a26",
-    "processedPCM_SHA256": "8d6e92dc308cd74499facf87049ba8558827260a078f26c73351969a6a4ee0e2"
+    "frames": 19968,
+    "encoded_sha256": "fb8f88db3ad04c098a895022950f76860062f4a819c50731807eb5ce451f6f0e",
+    "processedPCM_SHA256": "bf63d8f2849021a57481a31375b6dbf2ebe7b8d48f57b7333df3c26326817ba6",
+    "source_pack": 141
   },
   "st_soft_turn0": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -19869,32 +19969,38 @@
         "id": 554380,
         "license": "CC0-1.0",
         "sha256": "babb848f8ae0c3d24aebc4179190c7e7f4e94f21b03073e6a06c6713836aaafc",
-        "start_seconds": 0.543
+        "start_seconds": 0.536,
+        "end_seconds": 0.879,
+        "channel": "mono"
       },
       {
         "id": 485421,
         "license": "CC0-1.0",
         "sha256": "f220aea0edc33f08b76edda5aae2d31a8e5ee8e048ac9311d2035088e1fc8447",
-        "start_seconds": 0.844
+        "start_seconds": 0.841,
+        "end_seconds": 1.176,
+        "channel": "mono"
       },
       {
-        "id": 546827,
+        "id": 683659,
         "license": "CC0-1.0",
-        "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 74.676
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 10.589,
+        "end_seconds": 10.953,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Patrol, walk, take 1",
-    "duration": 0.44,
+    "description": "Patrol boot, hard heel into the tread and a trailing sole edge.",
+    "duration": 0.40897916666666667,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 21120,
-    "encoded_sha256": "7fc7289bc126220b5125666c351e16c70c621852887762b228364785ec5843bf",
-    "processedPCM_SHA256": "c7efcddb77725f529a480492a21002a950c7dd47389468578f81ee98422e9be2"
+    "frames": 19631,
+    "encoded_sha256": "662b1ba3a5518d78df7cf2bea7f83a16782330584399f2eb8c948b463df67d8f",
+    "processedPCM_SHA256": "7e0a0c0fed3dbe3a589b9e65bd3e266dffa7151ab10c5cc589655d11d7bb5a3e",
+    "source_pack": 142
   },
   "boot1": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -19903,32 +20009,38 @@
         "id": 554380,
         "license": "CC0-1.0",
         "sha256": "babb848f8ae0c3d24aebc4179190c7e7f4e94f21b03073e6a06c6713836aaafc",
-        "start_seconds": 1.209
+        "start_seconds": 1.222,
+        "end_seconds": 1.573,
+        "channel": "mono"
       },
       {
         "id": 485421,
         "license": "CC0-1.0",
         "sha256": "f220aea0edc33f08b76edda5aae2d31a8e5ee8e048ac9311d2035088e1fc8447",
-        "start_seconds": 1.706
+        "start_seconds": 2.506,
+        "end_seconds": 2.849,
+        "channel": "mono"
       },
       {
-        "id": 546827,
+        "id": 683659,
         "license": "CC0-1.0",
-        "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 75.162
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 11.09,
+        "end_seconds": 11.463,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Patrol, walk, take 2",
-    "duration": 0.44,
+    "description": "Patrol boot, hard heel into the tread and a trailing sole edge.",
+    "duration": 0.4149791666666667,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 21120,
-    "encoded_sha256": "fc2b1dfd08f85a226836d2acc84ff61ac902e03956aaafa98cf3a2f6c5563d03",
-    "processedPCM_SHA256": "ce617b1dd572e08f0ba8d7cb26302f6dabf7959fc481ff116813d1b4a42f633d"
+    "frames": 19919,
+    "encoded_sha256": "14d5a36ca6a90e62ad653b884ba0819bc256708533e33b9a436a342ca465b476",
+    "processedPCM_SHA256": "ff41751739d5499dfd65433f2c537434a446235eadb8bfa076139cd30c7d4b68",
+    "source_pack": 142
   },
   "boot2": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -19937,32 +20049,38 @@
         "id": 554380,
         "license": "CC0-1.0",
         "sha256": "babb848f8ae0c3d24aebc4179190c7e7f4e94f21b03073e6a06c6713836aaafc",
-        "start_seconds": 2.199
+        "start_seconds": 2.191,
+        "end_seconds": 2.526,
+        "channel": "mono"
       },
       {
         "id": 485421,
         "license": "CC0-1.0",
         "sha256": "f220aea0edc33f08b76edda5aae2d31a8e5ee8e048ac9311d2035088e1fc8447",
-        "start_seconds": 3.352
+        "start_seconds": 3.255,
+        "end_seconds": 3.582,
+        "channel": "mono"
       },
       {
-        "id": 546827,
+        "id": 683659,
         "license": "CC0-1.0",
-        "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 75.625
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 11.541,
+        "end_seconds": 11.896,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Patrol, walk, take 3",
-    "duration": 0.44,
+    "description": "Patrol boot, hard heel into the tread and a trailing sole edge.",
+    "duration": 0.4209791666666667,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 21120,
-    "encoded_sha256": "f80cbcb308101af936d6352bd95e5481809c5140556b65354246c309a76aa774",
-    "processedPCM_SHA256": "34cd2f7aedda323b47064e577d7f9f5c78b71386a5d8ce8f9bfe1ec46c202602"
+    "frames": 20207,
+    "encoded_sha256": "35527880db65104b465963590d7d85b782390f7725a0a82c7f75fbd50b42ddea",
+    "processedPCM_SHA256": "c4d0819350e8596c6a4844550a4a69c039534e3c94251bb1786ac2dd86b75ac1",
+    "source_pack": 142
   },
   "boot3": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -19971,32 +20089,38 @@
         "id": 554380,
         "license": "CC0-1.0",
         "sha256": "babb848f8ae0c3d24aebc4179190c7e7f4e94f21b03073e6a06c6713836aaafc",
-        "start_seconds": 4.275
+        "start_seconds": 2.655,
+        "end_seconds": 3.004,
+        "channel": "mono"
       },
       {
         "id": 485421,
         "license": "CC0-1.0",
         "sha256": "f220aea0edc33f08b76edda5aae2d31a8e5ee8e048ac9311d2035088e1fc8447",
-        "start_seconds": 4.932
+        "start_seconds": 4.056,
+        "end_seconds": 4.397,
+        "channel": "mono"
       },
       {
-        "id": 546827,
+        "id": 683659,
         "license": "CC0-1.0",
-        "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 76.092
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 12.107,
+        "end_seconds": 12.477,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Patrol, walk, take 4",
-    "duration": 0.44,
+    "description": "Patrol boot, hard heel into the tread and a trailing sole edge.",
+    "duration": 0.4269791666666667,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 21120,
-    "encoded_sha256": "a4b923b4c3df42738cd10cb5d55c070bdda93b01d7301e1ac83e3977e6314d42",
-    "processedPCM_SHA256": "9eaae9cecdecc8995c6602c134b9fab14560221e131478d17ac87f71c307f8c9"
+    "frames": 20495,
+    "encoded_sha256": "ced38b88da33b26f0bb8677c68677f0123340f3e72aad8b06f66fa4df6607a41",
+    "processedPCM_SHA256": "f955979f6c99ecf3e73076c79347f72233897bcbb120cb2c7a38948777cdfd7b",
+    "source_pack": 142
   },
   "boot4": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -20005,32 +20129,38 @@
         "id": 554380,
         "license": "CC0-1.0",
         "sha256": "babb848f8ae0c3d24aebc4179190c7e7f4e94f21b03073e6a06c6713836aaafc",
-        "start_seconds": 5.29
+        "start_seconds": 5.201,
+        "end_seconds": 5.54,
+        "channel": "mono"
       },
       {
         "id": 485421,
         "license": "CC0-1.0",
         "sha256": "f220aea0edc33f08b76edda5aae2d31a8e5ee8e048ac9311d2035088e1fc8447",
-        "start_seconds": 7.194
+        "start_seconds": 5.661,
+        "end_seconds": 5.993,
+        "channel": "mono"
       },
       {
-        "id": 546827,
+        "id": 683659,
         "license": "CC0-1.0",
-        "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 76.58
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 12.565,
+        "end_seconds": 12.925,
+        "channel": "mono"
       }
     ],
-    "source_pack": 51,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Patrol, walk, take 5",
-    "duration": 0.44,
+    "description": "Patrol boot, hard heel into the tread and a trailing sole edge.",
+    "duration": 0.40897916666666667,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 21120,
-    "encoded_sha256": "31599bb50e2af28a9b5dcd9110bbbbbc263571e06fc453168e34fbc6d642b96c",
-    "processedPCM_SHA256": "e8079d3c947010e2a1f1990e6daffef60eaf48bfbffeb538827be3a990f52352"
+    "frames": 19631,
+    "encoded_sha256": "10b73de1b05905a10849d422d80312f106f02e33aa9dce5513eeab9166189609",
+    "processedPCM_SHA256": "562b86770963ef5fd44b6ee790f0eb837071e450d69a7ca6618af4dc99779838",
+    "source_pack": 142
   },
   "bump": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -21708,141 +21838,161 @@
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 170506,
-        "license": "CC0-1.0",
-        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 6.238
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 11.091
+        "start_seconds": 9.511,
+        "end_seconds": 9.882,
+        "channel": "mono"
+      },
+      {
+        "id": 170506,
+        "license": "CC0-1.0",
+        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
+        "start_seconds": 4.932,
+        "end_seconds": 5.303,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Stone, walk, take 6",
-    "duration": 0.405,
-    "replaces_unverified": false,
+    "description": "Walking on stone, complete recorded shoe contact.",
+    "duration": 0.379,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "d5089b05932f1c93aaa7054c4f18bcc6cfe0c2e1998a59ce6c5f03150e2c2fc9",
-    "processedPCM_SHA256": "8685a148a6f79986d81c2c1cb7bd8d299d4b967334f18823e1368a603a030380"
+    "frames": 18192,
+    "encoded_sha256": "580e1adef395bac444aae398b1b1b041286bce39b4d649586d5575fe3edb63bc",
+    "processedPCM_SHA256": "36e1e9f1e0588fb1bd77fab4e7088f3b941e0a3cd673fbd36d713c078a777287",
+    "source_pack": 36
   },
   "st_stone6": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 170506,
-        "license": "CC0-1.0",
-        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 7.52
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 11.588
+        "start_seconds": 10.097,
+        "end_seconds": 10.477,
+        "channel": "mono"
+      },
+      {
+        "id": 170506,
+        "license": "CC0-1.0",
+        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
+        "start_seconds": 5.573,
+        "end_seconds": 5.953,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Stone, walk, take 7",
-    "duration": 0.405,
-    "replaces_unverified": false,
+    "description": "Walking on stone, complete recorded shoe contact.",
+    "duration": 0.379,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "b78912d6c1f79cc904892b7c9642f408e05d090ed76bc587fe35d137f91702be",
-    "processedPCM_SHA256": "bd18619a2684847534b920cc2127bd8db42cb79520670d6dd1e2b238663e7f5c"
+    "frames": 18192,
+    "encoded_sha256": "da8c22487ad59613a77115283a92963cf6ce5175da24dddd761f09a3deb8322f",
+    "processedPCM_SHA256": "830f208179347ddc63f5d168f0e1d472c433bbcd278707a66e004e77853dce70",
+    "source_pack": 36
   },
   "st_stone7": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 170506,
-        "license": "CC0-1.0",
-        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 8.182
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 12.108
+        "start_seconds": 10.589,
+        "end_seconds": 10.964,
+        "channel": "mono"
+      },
+      {
+        "id": 170506,
+        "license": "CC0-1.0",
+        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
+        "start_seconds": 6.234,
+        "end_seconds": 6.609,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Stone, walk, take 8",
-    "duration": 0.405,
-    "replaces_unverified": false,
+    "description": "Walking on stone, complete recorded shoe contact.",
+    "duration": 0.37897916666666664,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "6617d8fe66e11b81cb3fbb51219d785545f90363991ba3ff6dcde17b9466602c",
-    "processedPCM_SHA256": "767a5aa62ea39bac7b6b2cde71d3d82293bbe09e35131265e51389c12a2b6169"
+    "frames": 18191,
+    "encoded_sha256": "7014f690c7771671e9fbea491b4d39c06390d86ce853847f5e4f30b6ca68d92a",
+    "processedPCM_SHA256": "4ef3deb4b7e95d832526f05875b2ad3ff76da774588f159d6393112bdc32b5af",
+    "source_pack": 36
   },
   "st_stone8": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 170506,
-        "license": "CC0-1.0",
-        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 9.418
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 12.566
+        "start_seconds": 11.09,
+        "end_seconds": 11.462,
+        "channel": "mono"
+      },
+      {
+        "id": 170506,
+        "license": "CC0-1.0",
+        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
+        "start_seconds": 7.517,
+        "end_seconds": 7.889,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Stone, walk, take 9",
-    "duration": 0.405,
-    "replaces_unverified": false,
+    "description": "Walking on stone, complete recorded shoe contact.",
+    "duration": 0.379,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "954d598d2defbc916c2ead3d8bc5bb78bf79c529679c71eff563e06d759511fd",
-    "processedPCM_SHA256": "8a40bec7285b1f453ada7aa47c6039e845e78572b3cd0e3533151263f74312f7"
+    "frames": 18192,
+    "encoded_sha256": "bcd78d71a4072b550a4dc69c09fa1594e12ca0d97d8c00c863f13efc91747a1d",
+    "processedPCM_SHA256": "5a68b26c444768e51715ba5834a350209550ff33f62db25f181a70c0b2349fa7",
+    "source_pack": 36
   },
   "st_stone9": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 170506,
-        "license": "CC0-1.0",
-        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 10.028
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 13.028
+        "start_seconds": 11.541,
+        "end_seconds": 11.922,
+        "channel": "mono"
+      },
+      {
+        "id": 170506,
+        "license": "CC0-1.0",
+        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
+        "start_seconds": 8.136,
+        "end_seconds": 8.517,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Stone, walk, take 10",
-    "duration": 0.405,
-    "replaces_unverified": false,
+    "description": "Walking on stone, complete recorded shoe contact.",
+    "duration": 0.379,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "788fac80bd97cc00f2f9ff22b867a470a345ddc7a87c687cb6e0884b08093ca8",
-    "processedPCM_SHA256": "ad73f0fbb5d451798f788d9b2753d3d89a7659435ff727ad55ee55eb84ad51d7"
+    "frames": 18192,
+    "encoded_sha256": "0cf1067c1fc7901da15514a1890a4561c3123135e67e64f3f5b69e5347be0fcc",
+    "processedPCM_SHA256": "b7941197bd91721b6e1e6dd9916ce08532402520927c4fbb316339e7c47c6f1c",
+    "source_pack": 36
   },
   "st_stone_turn2": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -21904,113 +22054,129 @@
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 170506,
-        "license": "CC0-1.0",
-        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 10.713
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 13.513
+        "start_seconds": 12.107,
+        "end_seconds": 12.459,
+        "channel": "mono"
+      },
+      {
+        "id": 170506,
+        "license": "CC0-1.0",
+        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
+        "start_seconds": 9.403,
+        "end_seconds": 9.755,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Stone, run, take 1",
-    "duration": 0.315,
-    "replaces_unverified": false,
+    "description": "Running on stone, complete recorded shoe contact.",
+    "duration": 0.33297916666666666,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15120,
-    "encoded_sha256": "8b6c39b5dfc02b796afb221ce7c45f4de53581f5c0b7c0defc7d86eccecf2f34",
-    "processedPCM_SHA256": "bb7e9a90b6c289ae8b49e28c1c2d03a1cf5bc08ece22231370d32df4f35c7144"
+    "frames": 15983,
+    "encoded_sha256": "776f9d283b3d9a8ee16d41cb112ddb834e413d7a3576e5b82c4b1c382cc11f64",
+    "processedPCM_SHA256": "4da4cd9e3d8d042e672142e3a0b7784b7727363073814c808f0c31aead00a3cd",
+    "source_pack": 74
   },
   "st_stone_run1": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 170506,
-        "license": "CC0-1.0",
-        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 11.309
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 13.934
+        "start_seconds": 12.565,
+        "end_seconds": 12.925,
+        "channel": "mono"
+      },
+      {
+        "id": 170506,
+        "license": "CC0-1.0",
+        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
+        "start_seconds": 10.026,
+        "end_seconds": 10.386,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Stone, run, take 2",
-    "duration": 0.315,
-    "replaces_unverified": false,
+    "description": "Running on stone, complete recorded shoe contact.",
+    "duration": 0.33297916666666666,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15120,
-    "encoded_sha256": "525062884640ac954e824aa8fffbc8355183fcee9a41d40425850d904541e87c",
-    "processedPCM_SHA256": "0321973bb8cb7d19f885f11a2655d6a03c62726351ee9cc297acd977d4e77be4"
+    "frames": 15983,
+    "encoded_sha256": "853cbbe6747fc47d2d870ca7f76ec5695c2d7a89fa6a207a746d080a01d5ef86",
+    "processedPCM_SHA256": "37a4acb56a61dcd3dd78e94aed317fa44df70bb6d465ce7a3a05d5718f670279",
+    "source_pack": 74
   },
   "st_stone_run2": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 170506,
-        "license": "CC0-1.0",
-        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 11.988
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 14.357
+        "start_seconds": 13.005,
+        "end_seconds": 13.369,
+        "channel": "mono"
+      },
+      {
+        "id": 170506,
+        "license": "CC0-1.0",
+        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
+        "start_seconds": 10.636,
+        "end_seconds": 11.0,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Stone, run, take 3",
-    "duration": 0.315,
-    "replaces_unverified": false,
+    "description": "Running on stone, complete recorded shoe contact.",
+    "duration": 0.33297916666666666,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15120,
-    "encoded_sha256": "d74912c76188845a872035f4e45c4b1dacaf21029426491b0a29a3e472977f75",
-    "processedPCM_SHA256": "f2862af04a12ce3558dd335bf40adc2a384ed506a424551b876db65a639342ba"
+    "frames": 15983,
+    "encoded_sha256": "6967ba4094ff83f7e44eec96c847a233bfb75309568a96cd123c341973fb7fbc",
+    "processedPCM_SHA256": "2c11ac515895148591f74b6d9fbd103aeb70f70a6d439e0ecf2f74e05ebec520",
+    "source_pack": 74
   },
   "st_stone_run3": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 170506,
-        "license": "CC0-1.0",
-        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 12.666
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 14.808
+        "start_seconds": 13.506,
+        "end_seconds": 13.856,
+        "channel": "mono"
+      },
+      {
+        "id": 170506,
+        "license": "CC0-1.0",
+        "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
+        "start_seconds": 11.307,
+        "end_seconds": 11.657,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Stone, run, take 4",
-    "duration": 0.315,
-    "replaces_unverified": false,
+    "description": "Running on stone, complete recorded shoe contact.",
+    "duration": 0.33297916666666666,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15120,
-    "encoded_sha256": "d0417fcf9ff50d7143fdd52057344cd2fa1bd458712b0de12800d73f43560228",
-    "processedPCM_SHA256": "8f6e168de88a26593ba2ef114b64f7e9b59d91c56b6e4d06ad262f8699f95be1"
+    "frames": 15983,
+    "encoded_sha256": "8d21b9f2d1c9150361bbe28ab6c210a2ac3201a0b7b7fee019a9dea752140ec7",
+    "processedPCM_SHA256": "69b1bc86ff5ee1bfb19dd1e5d17b7e8f94adbef21585c53f601da5c40f32baf5",
+    "source_pack": 74
   },
   "st_metal5": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -22019,32 +22185,30 @@
         "id": 749711,
         "license": "CC0-1.0",
         "sha256": "10130e816b6cb53ad0764cc9faadf7a5ca619053f69a08cb9e2c624ef0ebf35d",
-        "start_seconds": 6.545
-      },
-      {
-        "id": 749712,
-        "license": "CC0-1.0",
-        "sha256": "1d15f2a325b2e39bf2bbc6062fd34668f16b3e5e0c946c25a9f90be7d137098c",
-        "start_seconds": 6.514
+        "start_seconds": 5.861,
+        "end_seconds": 6.232,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 6.238
+        "start_seconds": 9.403,
+        "end_seconds": 9.774,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Metal, walk, take 6",
-    "duration": 0.412,
-    "replaces_unverified": false,
+    "description": "Walking on metal, complete recorded shoe contact.",
+    "duration": 0.381,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19776,
-    "encoded_sha256": "25cc95b5bef7238af692663bde38616c93e3f5492c0c863d1e697bb8e3632126",
-    "processedPCM_SHA256": "41d87bd96062e9101325b61c2be36c5ade4dbb9a19c68d6be7cc14a3e4b34b5e"
+    "frames": 18288,
+    "encoded_sha256": "60c113592ab6a5b5d27e60c39108ae1baf2aafde62be76ae530e0bf0ab056f32",
+    "processedPCM_SHA256": "1d734632b155e91c1476be53f7d4196f791c6fe3af58a0199f53230f39730f50",
+    "source_pack": 70
   },
   "st_metal6": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -22053,32 +22217,30 @@
         "id": 749711,
         "license": "CC0-1.0",
         "sha256": "10130e816b6cb53ad0764cc9faadf7a5ca619053f69a08cb9e2c624ef0ebf35d",
-        "start_seconds": 7.229
-      },
-      {
-        "id": 749712,
-        "license": "CC0-1.0",
-        "sha256": "1d15f2a325b2e39bf2bbc6062fd34668f16b3e5e0c946c25a9f90be7d137098c",
-        "start_seconds": 7.174
+        "start_seconds": 6.541,
+        "end_seconds": 6.921,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 7.52
+        "start_seconds": 10.026,
+        "end_seconds": 10.406,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Metal, walk, take 7",
-    "duration": 0.412,
-    "replaces_unverified": false,
+    "description": "Walking on metal, complete recorded shoe contact.",
+    "duration": 0.381,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19776,
-    "encoded_sha256": "c922599e36d7aff01877959e134e3a88b2377f1174813c05ad0f9ed8d2ffb90a",
-    "processedPCM_SHA256": "38fbe96275f4bb573f0f6fbb557a924fab5a887315107ffa9c5367ec0fc0e705"
+    "frames": 18288,
+    "encoded_sha256": "d0b6a289fc3ea4211857d38ba6203a384e3fbd4cdb38a4a26ae9013b81d11a03",
+    "processedPCM_SHA256": "35348dbf46534af403fdb892e67c0caebfec2b2982c5ef68d764e5a5885af442",
+    "source_pack": 70
   },
   "st_metal7": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -22087,32 +22249,30 @@
         "id": 749711,
         "license": "CC0-1.0",
         "sha256": "10130e816b6cb53ad0764cc9faadf7a5ca619053f69a08cb9e2c624ef0ebf35d",
-        "start_seconds": 7.942
-      },
-      {
-        "id": 749712,
-        "license": "CC0-1.0",
-        "sha256": "1d15f2a325b2e39bf2bbc6062fd34668f16b3e5e0c946c25a9f90be7d137098c",
-        "start_seconds": 7.798
+        "start_seconds": 7.245,
+        "end_seconds": 7.62,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 8.182
+        "start_seconds": 10.636,
+        "end_seconds": 11.011,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Metal, walk, take 8",
-    "duration": 0.412,
-    "replaces_unverified": false,
+    "description": "Walking on metal, complete recorded shoe contact.",
+    "duration": 0.38097916666666665,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19776,
-    "encoded_sha256": "06550f88d992a1cf82d738018d6453fd679d284b1fe9c0269ecbbe290bfec141",
-    "processedPCM_SHA256": "53f8c2a6463f1c192b75a942f8f12a4d03bdfd462a8eeeb97c1d8da737a32b39"
+    "frames": 18287,
+    "encoded_sha256": "6266a2e0cdeeef5970b1f8149199052036629a893ee4161dc57dcd3f38412492",
+    "processedPCM_SHA256": "76d8a6ec8734a0d2b85e4c796b0a68472e794fbb797182ba74b71f1690723a8c",
+    "source_pack": 70
   },
   "st_metal8": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -22121,32 +22281,30 @@
         "id": 749711,
         "license": "CC0-1.0",
         "sha256": "10130e816b6cb53ad0764cc9faadf7a5ca619053f69a08cb9e2c624ef0ebf35d",
-        "start_seconds": 8.581
-      },
-      {
-        "id": 749712,
-        "license": "CC0-1.0",
-        "sha256": "1d15f2a325b2e39bf2bbc6062fd34668f16b3e5e0c946c25a9f90be7d137098c",
-        "start_seconds": 8.394
+        "start_seconds": 8.577,
+        "end_seconds": 8.949,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 9.418
+        "start_seconds": 11.307,
+        "end_seconds": 11.679,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Metal, walk, take 9",
-    "duration": 0.412,
-    "replaces_unverified": false,
+    "description": "Walking on metal, complete recorded shoe contact.",
+    "duration": 0.381,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19776,
-    "encoded_sha256": "a36cf44862c792d4fb5d5c55d9417d79c312bcaa3f49e5dfee9952969536eb20",
-    "processedPCM_SHA256": "0cac62dabe17d707136bf13a04ae66c08f94b0fe38f69727af10c87f35c1d4af"
+    "frames": 18288,
+    "encoded_sha256": "e945ce778e715dfd78c5d323e813ec9a590e6606406b9f79f9ae4bef4c94440d",
+    "processedPCM_SHA256": "72e2e7b767ee87dd83b11e6dcc792a35f9b806031f82075a3c4baffa460736b2",
+    "source_pack": 70
   },
   "st_metal9": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -22155,32 +22313,30 @@
         "id": 749711,
         "license": "CC0-1.0",
         "sha256": "10130e816b6cb53ad0764cc9faadf7a5ca619053f69a08cb9e2c624ef0ebf35d",
-        "start_seconds": 9.924
-      },
-      {
-        "id": 749712,
-        "license": "CC0-1.0",
-        "sha256": "1d15f2a325b2e39bf2bbc6062fd34668f16b3e5e0c946c25a9f90be7d137098c",
-        "start_seconds": 9.044
+        "start_seconds": 9.92,
+        "end_seconds": 10.301,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 10.028
+        "start_seconds": 11.973,
+        "end_seconds": 12.354,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Metal, walk, take 10",
-    "duration": 0.412,
-    "replaces_unverified": false,
+    "description": "Walking on metal, complete recorded shoe contact.",
+    "duration": 0.381,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19776,
-    "encoded_sha256": "4b178a2787239c28cd160336742f5f0382752b20f0a51cf46349b2792c3bce96",
-    "processedPCM_SHA256": "691241ad76cb6623083409752d29143c23e1d32d718e577f05d344b3fa8856e0"
+    "frames": 18288,
+    "encoded_sha256": "745891bfbfb8ad6364e3b62e49a030853342b45c76946123fe3460b1eabaf052",
+    "processedPCM_SHA256": "e0604294222149aad0c1453988be96a8190f636d1a3db4f359de3b5f4ef6fd6f",
+    "source_pack": 70
   },
   "st_metal_turn2": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -22245,32 +22401,30 @@
         "id": 749711,
         "license": "CC0-1.0",
         "sha256": "10130e816b6cb53ad0764cc9faadf7a5ca619053f69a08cb9e2c624ef0ebf35d",
-        "start_seconds": 10.615
-      },
-      {
-        "id": 749712,
-        "license": "CC0-1.0",
-        "sha256": "1d15f2a325b2e39bf2bbc6062fd34668f16b3e5e0c946c25a9f90be7d137098c",
-        "start_seconds": 9.704
+        "start_seconds": 10.607,
+        "end_seconds": 10.959,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 10.713
+        "start_seconds": 13.301,
+        "end_seconds": 13.653,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Metal, run, take 1",
-    "duration": 0.322,
-    "replaces_unverified": false,
+    "description": "Running on metal, complete recorded shoe contact.",
+    "duration": 0.33497916666666666,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15456,
-    "encoded_sha256": "815c3968750e56fb2f12334b6f7c221e98f6dc1674c3a1916718c1dbf5f5c5d4",
-    "processedPCM_SHA256": "a1c5e842afe1c772ef4dbbf55c67efb72c555c51b547d57f5e72882d1a16df0b"
+    "frames": 16079,
+    "encoded_sha256": "475525238b5507ea6395a20b97fefe8457883f35c94352a54cb2e53a00341b4c",
+    "processedPCM_SHA256": "69305d4d55dc3da823ab06861cf956d97ecc2946796d22eff2552287b7ca23fd",
+    "source_pack": 23
   },
   "st_metal_run1": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -22279,32 +22433,30 @@
         "id": 749711,
         "license": "CC0-1.0",
         "sha256": "10130e816b6cb53ad0764cc9faadf7a5ca619053f69a08cb9e2c624ef0ebf35d",
-        "start_seconds": 12.637
-      },
-      {
-        "id": 749712,
-        "license": "CC0-1.0",
-        "sha256": "1d15f2a325b2e39bf2bbc6062fd34668f16b3e5e0c946c25a9f90be7d137098c",
-        "start_seconds": 10.494
+        "start_seconds": 11.337,
+        "end_seconds": 11.697,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 11.309
+        "start_seconds": 13.951,
+        "end_seconds": 14.311,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Metal, run, take 2",
-    "duration": 0.322,
-    "replaces_unverified": false,
+    "description": "Running on metal, complete recorded shoe contact.",
+    "duration": 0.33497916666666666,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15456,
-    "encoded_sha256": "0b70e91645dd3863c643b348859329f841b0449d3a01295e59f9f1b3ce0184c7",
-    "processedPCM_SHA256": "d18cf8d6e056ad0988401caa8938eb04ed597d9070099640363bf47ba4a8eeaa"
+    "frames": 16079,
+    "encoded_sha256": "1cdcd581822c9f9b629c44b650c7850dc0cac156f7ff9db5325f4c6dcf277962",
+    "processedPCM_SHA256": "9030410831ee82a1d5b4e04cdb6991bea7755293d3159128a36b70726f3470c1",
+    "source_pack": 23
   },
   "st_metal_run2": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -22313,32 +22465,30 @@
         "id": 749711,
         "license": "CC0-1.0",
         "sha256": "10130e816b6cb53ad0764cc9faadf7a5ca619053f69a08cb9e2c624ef0ebf35d",
-        "start_seconds": 13.381
-      },
-      {
-        "id": 749712,
-        "license": "CC0-1.0",
-        "sha256": "1d15f2a325b2e39bf2bbc6062fd34668f16b3e5e0c946c25a9f90be7d137098c",
-        "start_seconds": 12.974
+        "start_seconds": 12.632,
+        "end_seconds": 12.996,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 11.988
+        "start_seconds": 14.61,
+        "end_seconds": 14.974,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Metal, run, take 3",
-    "duration": 0.322,
-    "replaces_unverified": false,
+    "description": "Running on metal, complete recorded shoe contact.",
+    "duration": 0.33497916666666666,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15456,
-    "encoded_sha256": "ea46018db9bc4e35ba98796a170acb8aa4c58bdf061f36330aba025c0a88bf48",
-    "processedPCM_SHA256": "0d79489a44831cde03f95bd4b99c1ad007dfc575ef61638de1c7dfaf40db463a"
+    "frames": 16079,
+    "encoded_sha256": "8e6263df6a4b767ccbc748e49455bac76d98a0df432afd928f37ee2fe20588e1",
+    "processedPCM_SHA256": "63762066e5859f88a6bfa11a99f21d275aad4448d8c35e0bd2af71ab5975e884",
+    "source_pack": 23
   },
   "st_metal_run3": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -22347,202 +22497,190 @@
         "id": 749711,
         "license": "CC0-1.0",
         "sha256": "10130e816b6cb53ad0764cc9faadf7a5ca619053f69a08cb9e2c624ef0ebf35d",
-        "start_seconds": 14.031
-      },
-      {
-        "id": 749712,
-        "license": "CC0-1.0",
-        "sha256": "1d15f2a325b2e39bf2bbc6062fd34668f16b3e5e0c946c25a9f90be7d137098c",
-        "start_seconds": 13.834
+        "start_seconds": 14.027,
+        "end_seconds": 14.377,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 12.666
+        "start_seconds": 15.945,
+        "end_seconds": 16.295,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Metal, run, take 4",
-    "duration": 0.322,
-    "replaces_unverified": false,
+    "description": "Running on metal, complete recorded shoe contact.",
+    "duration": 0.33497916666666666,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15456,
-    "encoded_sha256": "9c9c4d5911f7be9af5f53056e9bc4eb0f8777cb69c0797c3aaec4aa117a08a69",
-    "processedPCM_SHA256": "ab5fa9a8cded9df75e022ee7d1250a0ecd1c99777e328ba5fa18d9118f7d1902"
+    "frames": 16079,
+    "encoded_sha256": "e15be9dbee0053254df1f6608544ce0e9478de7ad8f3f1819b398d42c7c0e62a",
+    "processedPCM_SHA256": "5a6c2338478718271f58a19545da6d1deca0990996738752dce329e0bdd764c3",
+    "source_pack": 23
   },
   "st_wood5": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 582202,
-        "license": "CC0-1.0",
-        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
-        "start_seconds": 5.335
-      },
-      {
-        "id": 451142,
-        "license": "CC0-1.0",
-        "sha256": "977272bd965d39cfbd4b3ea6040515356cb985aef797ccb3de405baacc44f846",
-        "start_seconds": 10.988
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 11.091
+        "start_seconds": 9.511,
+        "end_seconds": 9.882,
+        "channel": "mono"
+      },
+      {
+        "id": 582202,
+        "license": "CC0-1.0",
+        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
+        "start_seconds": 5.331,
+        "end_seconds": 5.702,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Wood, walk, take 6",
-    "duration": 0.405,
-    "replaces_unverified": false,
+    "description": "Walking on wood, complete recorded shoe contact.",
+    "duration": 0.385,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "090ec5496d1df61507097b78798e765545e1234a6e0c22dcd2fb75f0e421e0b1",
-    "processedPCM_SHA256": "2676b024da69ebf63601b58af895e83967b41ece013d73538242f8e0ec50f46a"
+    "frames": 18480,
+    "encoded_sha256": "6c94eeb9f28140fe8cbf3b022a2ff7792660cdcdcf21e0d55739c8f64ca13874",
+    "processedPCM_SHA256": "6644c7663676bfcae0ee1c9978be23384ba94a14d8c7845eb3474644ba687a4f",
+    "source_pack": 137
   },
   "st_wood6": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 582202,
-        "license": "CC0-1.0",
-        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
-        "start_seconds": 5.968
-      },
-      {
-        "id": 451142,
-        "license": "CC0-1.0",
-        "sha256": "977272bd965d39cfbd4b3ea6040515356cb985aef797ccb3de405baacc44f846",
-        "start_seconds": 8.498
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 11.588
+        "start_seconds": 10.097,
+        "end_seconds": 10.477,
+        "channel": "mono"
+      },
+      {
+        "id": 582202,
+        "license": "CC0-1.0",
+        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
+        "start_seconds": 5.942,
+        "end_seconds": 6.322,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Wood, walk, take 7",
-    "duration": 0.405,
-    "replaces_unverified": false,
+    "description": "Walking on wood, complete recorded shoe contact.",
+    "duration": 0.385,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "fb66894c95e38306dba802586468355dc744bcbe7678cec03681ff54dbda59f2",
-    "processedPCM_SHA256": "a220c82d7343342cc143c34903e0e53ec934eb877cbfdfb955d4291267fbe1b1"
+    "frames": 18480,
+    "encoded_sha256": "911a8af18617d74caf9899901de55f0c79a660a011ffba7c8d4d445d1920ad52",
+    "processedPCM_SHA256": "7053a7060201cf3f8d8b33fd37054146b233d2891a75c61a00b4b91821308fc6",
+    "source_pack": 137
   },
   "st_wood7": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 582202,
-        "license": "CC0-1.0",
-        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
-        "start_seconds": 6.478
-      },
-      {
-        "id": 451142,
-        "license": "CC0-1.0",
-        "sha256": "977272bd965d39cfbd4b3ea6040515356cb985aef797ccb3de405baacc44f846",
-        "start_seconds": 9.338
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 12.108
+        "start_seconds": 10.589,
+        "end_seconds": 10.964,
+        "channel": "mono"
+      },
+      {
+        "id": 582202,
+        "license": "CC0-1.0",
+        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
+        "start_seconds": 6.461,
+        "end_seconds": 6.836,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Wood, walk, take 8",
-    "duration": 0.405,
-    "replaces_unverified": false,
+    "description": "Walking on wood, complete recorded shoe contact.",
+    "duration": 0.38497916666666665,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "c6fb9adc90d7438cd0a7dd743f828746f50ed0ec34f2776599171ec822d2bc20",
-    "processedPCM_SHA256": "c1fd57488b6abbf0923ace344d65ec3c7d03f5f1aa82d8892d01722e8005dae1"
+    "frames": 18479,
+    "encoded_sha256": "d1a5eb307bee29b0b4d6cb45662487ccd4762e12603567eecffe42e55af9a601",
+    "processedPCM_SHA256": "b627b8143560fd0e52f71713753c0dd45c8394978514d636d07aa3fd5f9dbd89",
+    "source_pack": 137
   },
   "st_wood8": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 582202,
-        "license": "CC0-1.0",
-        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
-        "start_seconds": 7.028
-      },
-      {
-        "id": 451142,
-        "license": "CC0-1.0",
-        "sha256": "977272bd965d39cfbd4b3ea6040515356cb985aef797ccb3de405baacc44f846",
-        "start_seconds": 9.986
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 12.566
+        "start_seconds": 11.09,
+        "end_seconds": 11.462,
+        "channel": "mono"
+      },
+      {
+        "id": 582202,
+        "license": "CC0-1.0",
+        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
+        "start_seconds": 7.017,
+        "end_seconds": 7.389,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Wood, walk, take 9",
-    "duration": 0.405,
-    "replaces_unverified": false,
+    "description": "Walking on wood, complete recorded shoe contact.",
+    "duration": 0.385,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "73d1c591ff9b327dba873563790577606167d4105d618987c3eacac218dcc302",
-    "processedPCM_SHA256": "ba7526e01a42f36c571cd21ca5d43f287612cf8ada2e17832bde0f23a19b9fac"
+    "frames": 18480,
+    "encoded_sha256": "fbb5e2ff911656932b948337b96968ac175f6766dc690aff7df98e5b3a489cf1",
+    "processedPCM_SHA256": "7a2c168adcba191fb88e4f1818282a6e0e5df7c85d7a407ec5ab3b892ac7c43e",
+    "source_pack": 137
   },
   "st_wood9": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 582202,
-        "license": "CC0-1.0",
-        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
-        "start_seconds": 7.579
-      },
-      {
-        "id": 451142,
-        "license": "CC0-1.0",
-        "sha256": "977272bd965d39cfbd4b3ea6040515356cb985aef797ccb3de405baacc44f846",
-        "start_seconds": 10.988
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 13.028
+        "start_seconds": 11.541,
+        "end_seconds": 11.922,
+        "channel": "mono"
+      },
+      {
+        "id": 582202,
+        "license": "CC0-1.0",
+        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
+        "start_seconds": 8.104,
+        "end_seconds": 8.485,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Wood, walk, take 10",
-    "duration": 0.405,
-    "replaces_unverified": false,
+    "description": "Walking on wood, complete recorded shoe contact.",
+    "duration": 0.385,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "7be21eaa3d4f6a984409a514fd786602341beb7a9b70a06e6a06987c4d2b0e84",
-    "processedPCM_SHA256": "bf8a544f8f4a7823bc3570544c2942503e01905e5161d155191e3b04317a20df"
+    "frames": 18480,
+    "encoded_sha256": "2fe86d0ee822b41f9e41d79c5342112c9bc8d210f6481750c572472542fbbe88",
+    "processedPCM_SHA256": "7f92087187529547be5cbf39a20780c3e5b43d98627597fac69b1b17fbdcdb75",
+    "source_pack": 137
   },
   "st_wood_turn2": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -22604,137 +22742,129 @@
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 582202,
-        "license": "CC0-1.0",
-        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
-        "start_seconds": 8.109
-      },
-      {
-        "id": 451142,
-        "license": "CC0-1.0",
-        "sha256": "977272bd965d39cfbd4b3ea6040515356cb985aef797ccb3de405baacc44f846",
-        "start_seconds": 11.417
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 13.513
+        "start_seconds": 12.107,
+        "end_seconds": 12.459,
+        "channel": "mono"
+      },
+      {
+        "id": 582202,
+        "license": "CC0-1.0",
+        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
+        "start_seconds": 8.581,
+        "end_seconds": 8.933,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Wood, run, take 1",
-    "duration": 0.315,
-    "replaces_unverified": false,
+    "description": "Running on wood, complete recorded shoe contact.",
+    "duration": 0.33897916666666666,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15120,
-    "encoded_sha256": "add3a178fb856fb973c8df0f5292640cda7589d4931f0b393b1c5f834eb4b43c",
-    "processedPCM_SHA256": "0b031e302f442d45ef98f639d10ab4abc8f6e67420f5e8c8b3da36108f75dff0"
+    "frames": 16271,
+    "encoded_sha256": "01e5a82f3cca34b4cbd0c4fb615bd85cabd335f6c2af5d1996b0fb8d3754e6a8",
+    "processedPCM_SHA256": "dec7751d164b01e0466bea67f392030f4bf7b14ac0f781173e58a991eec6168c",
+    "source_pack": 23
   },
   "st_wood_run1": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 582202,
-        "license": "CC0-1.0",
-        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
-        "start_seconds": 8.643
-      },
-      {
-        "id": 451142,
-        "license": "CC0-1.0",
-        "sha256": "977272bd965d39cfbd4b3ea6040515356cb985aef797ccb3de405baacc44f846",
-        "start_seconds": 5.138
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 13.934
+        "start_seconds": 12.565,
+        "end_seconds": 12.925,
+        "channel": "mono"
+      },
+      {
+        "id": 582202,
+        "license": "CC0-1.0",
+        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
+        "start_seconds": 9.109,
+        "end_seconds": 9.469,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Wood, run, take 2",
-    "duration": 0.315,
-    "replaces_unverified": false,
+    "description": "Running on wood, complete recorded shoe contact.",
+    "duration": 0.33897916666666666,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15120,
-    "encoded_sha256": "c1d9aa7fcca30d69b178eb71a2b3eac6e2216a7451ff225a624c8cecb24b9f5c",
-    "processedPCM_SHA256": "a395289ee740d2f487302b19ba2b3041fc52b9dda75a5e13f140e0bbd21c965e"
+    "frames": 16271,
+    "encoded_sha256": "308edcdb52c1e9017a2b81529d03e0217740e8b9c0f482ae334819a88fca62a7",
+    "processedPCM_SHA256": "412943160c2537e2b2428087bbedab3309d616de2b5b829b68fe3c5dbb852959",
+    "source_pack": 23
   },
   "st_wood_run2": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 582202,
-        "license": "CC0-1.0",
-        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
-        "start_seconds": 9.113
-      },
-      {
-        "id": 451142,
-        "license": "CC0-1.0",
-        "sha256": "977272bd965d39cfbd4b3ea6040515356cb985aef797ccb3de405baacc44f846",
-        "start_seconds": 2.775
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 14.357
+        "start_seconds": 13.005,
+        "end_seconds": 13.369,
+        "channel": "mono"
+      },
+      {
+        "id": 582202,
+        "license": "CC0-1.0",
+        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
+        "start_seconds": 10.205,
+        "end_seconds": 10.569,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Wood, run, take 3",
-    "duration": 0.315,
-    "replaces_unverified": false,
+    "description": "Running on wood, complete recorded shoe contact.",
+    "duration": 0.33897916666666666,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15120,
-    "encoded_sha256": "dc2ac0e31c64624b7dbecdc32fc637c82b9389305263016f7286e68ccb4a3c1c",
-    "processedPCM_SHA256": "43e8a2ef7de186c2f07d28383e901674bde9eb056e9369ce63abefa63d0e2165"
+    "frames": 16271,
+    "encoded_sha256": "a7bc5c2a0feef2370e7e9d41dee131d97b5f27685027a68e0c85b5920d81d8d0",
+    "processedPCM_SHA256": "a74ed80e5824fc356e2011252005eac89a1e4678a1f4f0e4f732c5b758424151",
+    "source_pack": 23
   },
   "st_wood_run3": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 582202,
-        "license": "CC0-1.0",
-        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
-        "start_seconds": 9.72
-      },
-      {
-        "id": 451142,
-        "license": "CC0-1.0",
-        "sha256": "977272bd965d39cfbd4b3ea6040515356cb985aef797ccb3de405baacc44f846",
-        "start_seconds": 3.449
-      },
-      {
         "id": 683659,
         "license": "CC0-1.0",
         "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 14.808
+        "start_seconds": 13.506,
+        "end_seconds": 13.856,
+        "channel": "mono"
+      },
+      {
+        "id": 582202,
+        "license": "CC0-1.0",
+        "sha256": "b80f5a364fdbf4786be1fbe1f40f1b524b16f666960233db344f0737e3e13681",
+        "start_seconds": 10.671,
+        "end_seconds": 11.021,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Wood, run, take 4",
-    "duration": 0.315,
-    "replaces_unverified": false,
+    "description": "Running on wood, complete recorded shoe contact.",
+    "duration": 0.33897916666666666,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15120,
-    "encoded_sha256": "5b0b7519b374e4a8b8c34f99d06bb9df59ff4ca320c7156baceb939b02bc9b36",
-    "processedPCM_SHA256": "3a9d8a827e431e6293472e74e26c555ee263a79d510cb9ba004cf1e4eec32764"
+    "frames": 16271,
+    "encoded_sha256": "444d3340077d63d28da52065df8fa2c33b4fb5f1a2384e9ab1df451cb868bc59",
+    "processedPCM_SHA256": "6fe49a9cbcd87209fc6adc6b0b4375800bf7885dc6c886c9cbc0ebee814e4876",
+    "source_pack": 23
   },
   "st_wet5": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -23156,141 +23286,201 @@
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 9.511,
+        "end_seconds": 9.882,
+        "channel": "mono"
+      },
+      {
         "id": 546827,
         "license": "CC0-1.0",
         "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 5.512
+        "start_seconds": 5.509,
+        "end_seconds": 5.88,
+        "channel": "mono"
       },
       {
         "id": 530589,
         "license": "CC0-1.0",
         "sha256": "92dcccbdbd15bb2c3548479fe554ebcc69755750f12247d96b54628d9e689c3d",
-        "start_seconds": 0.001
+        "start_seconds": 7.353,
+        "end_seconds": 7.606,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Grit, walk, take 6",
-    "duration": 0.415,
-    "replaces_unverified": false,
+    "description": "Walking on grit, complete recorded shoe contact.",
+    "duration": 0.378,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19920,
-    "encoded_sha256": "d222cf7b1fc92ef98e52f30cf1da1b16d2eea8846d684689c694dc7aaa906da4",
-    "processedPCM_SHA256": "1b5e41b0bb8ae96b8064a407dbc1c9107c5e050e474ea439d2cc18a060207ce1"
+    "frames": 18144,
+    "encoded_sha256": "d65e59831a6a13999f87f6d3a628762e820c7b26428f27f98374b531ba58a730",
+    "processedPCM_SHA256": "46680063baffb712f37589497272df1f687b629e990c76aff45431976690874b",
+    "source_pack": 139
   },
   "st_grit6": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 10.097,
+        "end_seconds": 10.477,
+        "channel": "mono"
+      },
+      {
         "id": 546827,
         "license": "CC0-1.0",
         "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 7.525
+        "start_seconds": 7.521,
+        "end_seconds": 7.901,
+        "channel": "mono"
       },
       {
         "id": 530589,
         "license": "CC0-1.0",
         "sha256": "92dcccbdbd15bb2c3548479fe554ebcc69755750f12247d96b54628d9e689c3d",
-        "start_seconds": 1.016
+        "start_seconds": 8.383,
+        "end_seconds": 8.642,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Grit, walk, take 7",
-    "duration": 0.415,
-    "replaces_unverified": false,
+    "description": "Walking on grit, complete recorded shoe contact.",
+    "duration": 0.378,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19920,
-    "encoded_sha256": "de8354b783a9fbdab318734dbc97d6252386e54bfaa9ce52d56b03deb7d5dfcd",
-    "processedPCM_SHA256": "339a97dc39da7a809d623b3e128e6089f7c6ebd52b757276fe4c32a969c98cb4"
+    "frames": 18144,
+    "encoded_sha256": "7acb3484d4cc7e18ed214d844abf12d2b32477826113c07382f8e98b40e0d1be",
+    "processedPCM_SHA256": "ed5c67f9050dfd7c880c8ba40ce1cc40e2a8f2f1e0005aaa0d35829b4fe9bd43",
+    "source_pack": 139
   },
   "st_grit7": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 10.589,
+        "end_seconds": 10.964,
+        "channel": "mono"
+      },
+      {
         "id": 546827,
         "license": "CC0-1.0",
         "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 9.531
+        "start_seconds": 8.491,
+        "end_seconds": 8.866,
+        "channel": "mono"
       },
       {
         "id": 530589,
         "license": "CC0-1.0",
         "sha256": "92dcccbdbd15bb2c3548479fe554ebcc69755750f12247d96b54628d9e689c3d",
-        "start_seconds": 2.133
+        "start_seconds": 9.397,
+        "end_seconds": 9.653,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Grit, walk, take 8",
-    "duration": 0.415,
-    "replaces_unverified": false,
+    "description": "Walking on grit, complete recorded shoe contact.",
+    "duration": 0.37797916666666664,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19920,
-    "encoded_sha256": "eb3dc121b2fc425c1c17a467f571a31f7e03f0f259548b87a3f916c372677397",
-    "processedPCM_SHA256": "7cb91fa8f5dfbf5c507ef2a5d71611a57a5aab64f389d9754bb516f606c4b1dc"
+    "frames": 18143,
+    "encoded_sha256": "f87f91f89bdfd12755a30b79464c49cf7a0227f66271e664fbe36143c67bc249",
+    "processedPCM_SHA256": "6d98b017b6b87c84f97ee7d674df887187f7d0e8969978e6a8800eb6360340d1",
+    "source_pack": 139
   },
   "st_grit8": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 11.09,
+        "end_seconds": 11.462,
+        "channel": "mono"
+      },
+      {
         "id": 546827,
         "license": "CC0-1.0",
         "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 10.506
+        "start_seconds": 9.527,
+        "end_seconds": 9.899,
+        "channel": "mono"
       },
       {
         "id": 530589,
         "license": "CC0-1.0",
         "sha256": "92dcccbdbd15bb2c3548479fe554ebcc69755750f12247d96b54628d9e689c3d",
-        "start_seconds": 3.319
+        "start_seconds": 10.376,
+        "end_seconds": 10.63,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Grit, walk, take 9",
-    "duration": 0.415,
-    "replaces_unverified": false,
+    "description": "Walking on grit, complete recorded shoe contact.",
+    "duration": 0.378,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19920,
-    "encoded_sha256": "1438e122cbb39a959af1b7179fabfe1b8c899955fb30332763aa1e3f73701b87",
-    "processedPCM_SHA256": "e77516e68e4ad89d72d97fbd0b422b8eb3e4cd0a5e7a525979046083a57bd6ac"
+    "frames": 18144,
+    "encoded_sha256": "a35f3255c4e7f5f5ae16bfcdb28de30358140d580ecbb41b91778359cecba736",
+    "processedPCM_SHA256": "a7cc711c0939677704438c96b48f0093ed1c7cbbc68dbc51d0153fc595e0ed61",
+    "source_pack": 139
   },
   "st_grit9": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 11.541,
+        "end_seconds": 11.922,
+        "channel": "mono"
+      },
+      {
         "id": 546827,
         "license": "CC0-1.0",
         "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 11.485
+        "start_seconds": 10.503,
+        "end_seconds": 10.884,
+        "channel": "mono"
       },
       {
         "id": 530589,
         "license": "CC0-1.0",
         "sha256": "92dcccbdbd15bb2c3548479fe554ebcc69755750f12247d96b54628d9e689c3d",
-        "start_seconds": 4.237
+        "start_seconds": 1.015,
+        "end_seconds": 1.275,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Grit, walk, take 10",
-    "duration": 0.415,
-    "replaces_unverified": false,
+    "description": "Walking on grit, complete recorded shoe contact.",
+    "duration": 0.378,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19920,
-    "encoded_sha256": "a5af2edc09379a33964267f41258930f49dba35eead0a7882c8d5f71de32fb44",
-    "processedPCM_SHA256": "eac3c80bfa4a2861c2f5ecfb8864434276d44074c95239ddd6134ac388fbecf5"
+    "frames": 18144,
+    "encoded_sha256": "8b27ca892d44a5595e92ca0eff233848c9f4535ad29b3c5a2211060db4788128",
+    "processedPCM_SHA256": "48e21f54210f8da24087ff93813c67e2556fba7e7bac3fcb989f1c7a64106619",
+    "source_pack": 139
   },
   "st_grit_turn2": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -23352,113 +23542,161 @@
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 12.107,
+        "end_seconds": 12.459,
+        "channel": "mono"
+      },
+      {
         "id": 546827,
         "license": "CC0-1.0",
         "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 74.676
+        "start_seconds": 11.481,
+        "end_seconds": 11.833,
+        "channel": "mono"
       },
       {
         "id": 530589,
         "license": "CC0-1.0",
         "sha256": "92dcccbdbd15bb2c3548479fe554ebcc69755750f12247d96b54628d9e689c3d",
-        "start_seconds": 6.342
+        "start_seconds": 2.131,
+        "end_seconds": 2.405,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Grit, run, take 1",
-    "duration": 0.325,
-    "replaces_unverified": false,
+    "description": "Running on grit, complete recorded shoe contact.",
+    "duration": 0.33197916666666666,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15600,
-    "encoded_sha256": "bab7613679eee655dc81218be3d45ad2991fb91e6d53b661986578fd4286c6c5",
-    "processedPCM_SHA256": "38bfb2fb0f5ebf0911577571a3be0dff19927d644dd5422749aba38782c8038b"
+    "frames": 15935,
+    "encoded_sha256": "59d371dda30ff2f627c8bb1c4d966981ba1665e8e37c06b3976ebf300e962acb",
+    "processedPCM_SHA256": "eec55cf8c8e9e8f86aa8a8bef953849c3e1b3c50aae88cc07af9188b7fe302f3",
+    "source_pack": 33
   },
   "st_grit_run1": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 12.565,
+        "end_seconds": 12.925,
+        "channel": "mono"
+      },
+      {
         "id": 546827,
         "license": "CC0-1.0",
         "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 75.162
+        "start_seconds": 12.477,
+        "end_seconds": 12.837,
+        "channel": "mono"
       },
       {
         "id": 530589,
         "license": "CC0-1.0",
         "sha256": "92dcccbdbd15bb2c3548479fe554ebcc69755750f12247d96b54628d9e689c3d",
-        "start_seconds": 7.35
+        "start_seconds": 3.313,
+        "end_seconds": 3.593,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Grit, run, take 2",
-    "duration": 0.325,
-    "replaces_unverified": false,
+    "description": "Running on grit, complete recorded shoe contact.",
+    "duration": 0.33197916666666666,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15600,
-    "encoded_sha256": "8b76f1e209ffe343bc343dd3618fb515f4e36a5acde342104d0f93fd48abc7e1",
-    "processedPCM_SHA256": "be23b7cca81a5112dd7ab84be46e3ff2f2d4962d50eca4f1cf201fb5fa6a6d9d"
+    "frames": 15935,
+    "encoded_sha256": "cc7d6d0e696445018a6428041448e36481c6aa5b3fc4b95fdcb71f1fb66370e6",
+    "processedPCM_SHA256": "bff069689efd09eab2908103108cf9aa857c4830cf897ce8bc7a4eb00dd7bfa0",
+    "source_pack": 33
   },
   "st_grit_run2": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 13.005,
+        "end_seconds": 13.369,
+        "channel": "mono"
+      },
+      {
         "id": 546827,
         "license": "CC0-1.0",
         "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 75.625
+        "start_seconds": 13.429,
+        "end_seconds": 13.793,
+        "channel": "mono"
       },
       {
         "id": 530589,
         "license": "CC0-1.0",
         "sha256": "92dcccbdbd15bb2c3548479fe554ebcc69755750f12247d96b54628d9e689c3d",
-        "start_seconds": 8.428
+        "start_seconds": 4.231,
+        "end_seconds": 4.514,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Grit, run, take 3",
-    "duration": 0.325,
-    "replaces_unverified": false,
+    "description": "Running on grit, complete recorded shoe contact.",
+    "duration": 0.33197916666666666,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15600,
-    "encoded_sha256": "13ec6b3a2d07bffb1348f427cc6304f1da4ea00274be0e41f2e70c200085c6a9",
-    "processedPCM_SHA256": "42ef8a0f35f605458fc65e693699ac5d11ba6fd21e3069f7e9bf0d55fd6694d9"
+    "frames": 15935,
+    "encoded_sha256": "34de39b0f55648e5dd46155abf52ee98707a3a4fb2f6c60a9a649a81946fba5f",
+    "processedPCM_SHA256": "07f850b406b4cc4bf3656b88210b774a14d33439f2305d2d878640ff29c6990b",
+    "source_pack": 33
   },
   "st_grit_run3": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
+        "id": 683659,
+        "license": "CC0-1.0",
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 13.506,
+        "end_seconds": 13.856,
+        "channel": "mono"
+      },
+      {
         "id": 546827,
         "license": "CC0-1.0",
         "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 76.092
+        "start_seconds": 14.479,
+        "end_seconds": 14.829,
+        "channel": "mono"
       },
       {
         "id": 530589,
         "license": "CC0-1.0",
         "sha256": "92dcccbdbd15bb2c3548479fe554ebcc69755750f12247d96b54628d9e689c3d",
-        "start_seconds": 9.402
+        "start_seconds": 6.339,
+        "end_seconds": 6.611,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Grit, run, take 4",
-    "duration": 0.325,
-    "replaces_unverified": false,
+    "description": "Running on grit, complete recorded shoe contact.",
+    "duration": 0.33197916666666666,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15600,
-    "encoded_sha256": "74e428c2938903d6793afa7ef73c4b6a055b2845882041f46abd3fe909c9018d",
-    "processedPCM_SHA256": "a1bd623382509ae164ea15d541f094ccb3f095a6314876ad3708cb20cd5fa0f7"
+    "frames": 15935,
+    "encoded_sha256": "b385cb2aa14be0bbef9313ccdaa74640e30e1ce742202815cab6a3bb24d1e948",
+    "processedPCM_SHA256": "30bed0ce8a57e453c2ab2347e2296897a797b3951e35439698c274c2db52f9ab",
+    "source_pack": 33
   },
   "st_soft5": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -23467,26 +23705,30 @@
         "id": 150444,
         "license": "CC0-1.0",
         "sha256": "41e281b364b4eff64b1166f1d2d54e2470d8f84e701fb8bcbbd048f2d05d8ad6",
-        "start_seconds": 5.03
+        "start_seconds": 4.27,
+        "end_seconds": 4.641,
+        "channel": "mono"
       },
       {
-        "id": 683659,
+        "id": 613723,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 11.091
+        "sha256": "3631e56627a1a223388ce1c1200238761c774f6bdb90aaa25cefa1118febe6fd",
+        "start_seconds": 6.481,
+        "end_seconds": 6.852,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Soft, walk, take 6",
-    "duration": 0.405,
-    "replaces_unverified": false,
+    "description": "Walking on soft, complete recorded shoe contact.",
+    "duration": 0.416,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "640d388db741a519c5a108359d55dce6aca3252284a98ddfaeced0b4013c0970",
-    "processedPCM_SHA256": "704ec89cb8949aac5fc5e3f702893ca8f5a8a397cf7c765d1747078fcf11b1a1"
+    "frames": 19968,
+    "encoded_sha256": "39fb66d0db584a9947e46619b2810a988d94df41777278854c49186e9ac8c5ba",
+    "processedPCM_SHA256": "873b6924d0fbb6a66f568a6b9bd0a464d2d4e8d465777931c2755df6619ab3b4",
+    "source_pack": 141
   },
   "st_soft6": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -23495,26 +23737,30 @@
         "id": 150444,
         "license": "CC0-1.0",
         "sha256": "41e281b364b4eff64b1166f1d2d54e2470d8f84e701fb8bcbbd048f2d05d8ad6",
-        "start_seconds": 5.835
+        "start_seconds": 5.026,
+        "end_seconds": 5.406,
+        "channel": "mono"
       },
       {
-        "id": 683659,
+        "id": 613723,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 11.588
+        "sha256": "3631e56627a1a223388ce1c1200238761c774f6bdb90aaa25cefa1118febe6fd",
+        "start_seconds": 7.461,
+        "end_seconds": 7.841,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Soft, walk, take 7",
-    "duration": 0.405,
-    "replaces_unverified": false,
+    "description": "Walking on soft, complete recorded shoe contact.",
+    "duration": 0.416,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "499f30131e9a8d362ffc37b7227f170077c4315bdd2ce84e9ffed5ee972dae46",
-    "processedPCM_SHA256": "8aa8735147110e9724e25b00707549c2a859faacb4f9556b23a86d064063b93d"
+    "frames": 19968,
+    "encoded_sha256": "c33691296a9263e21ef4a9522d080284a2eaef59d6a87ae3e32050a17adbbf7d",
+    "processedPCM_SHA256": "48b394d2e0ef693b181383e3ce2cfb329b4d20d9c7084735e819d7c1606ff108",
+    "source_pack": 141
   },
   "st_soft7": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -23523,26 +23769,30 @@
         "id": 150444,
         "license": "CC0-1.0",
         "sha256": "41e281b364b4eff64b1166f1d2d54e2470d8f84e701fb8bcbbd048f2d05d8ad6",
-        "start_seconds": 6.678
+        "start_seconds": 5.83,
+        "end_seconds": 6.205,
+        "channel": "mono"
       },
       {
-        "id": 683659,
+        "id": 613723,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 12.108
+        "sha256": "3631e56627a1a223388ce1c1200238761c774f6bdb90aaa25cefa1118febe6fd",
+        "start_seconds": 8.468,
+        "end_seconds": 8.843,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Soft, walk, take 8",
-    "duration": 0.405,
-    "replaces_unverified": false,
+    "description": "Walking on soft, complete recorded shoe contact.",
+    "duration": 0.4159791666666667,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "8ecdda61d9a2f46740e4f5dc538c768eb6e200ebacb906a8d0762f1452ab2c1d",
-    "processedPCM_SHA256": "5edda146bf4f6fdd7b34ce14c15c856162c87ba6a1b95d151b3d7ca00f847338"
+    "frames": 19967,
+    "encoded_sha256": "29c1257f0e6c72a06760c786663e2d66c94f12143b30e3a073c81e7357464a11",
+    "processedPCM_SHA256": "248c6febcb3b1dc36c0b0c0aeabbc6e77b6d0d56ab7093c71e8c7ed880926d4e",
+    "source_pack": 141
   },
   "st_soft8": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -23551,26 +23801,30 @@
         "id": 150444,
         "license": "CC0-1.0",
         "sha256": "41e281b364b4eff64b1166f1d2d54e2470d8f84e701fb8bcbbd048f2d05d8ad6",
-        "start_seconds": 7.491
+        "start_seconds": 6.673,
+        "end_seconds": 7.045,
+        "channel": "mono"
       },
       {
-        "id": 683659,
+        "id": 613723,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 12.566
+        "sha256": "3631e56627a1a223388ce1c1200238761c774f6bdb90aaa25cefa1118febe6fd",
+        "start_seconds": 9.459,
+        "end_seconds": 9.831,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Soft, walk, take 9",
-    "duration": 0.405,
-    "replaces_unverified": false,
+    "description": "Walking on soft, complete recorded shoe contact.",
+    "duration": 0.416,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "ee96d99db025130f6b6038080ed0cf74695a8303b6b226e4cc94189b5392464a",
-    "processedPCM_SHA256": "fa22d231ce12fd01fd3c6fe6bed447743785c52658f89cfe2d51416e76cf60a1"
+    "frames": 19968,
+    "encoded_sha256": "60b1762dc191f992e041396293cfb849bf733901eefba8203a48c8268f468a44",
+    "processedPCM_SHA256": "5262be860ad375316d8ca1d929a5a27965a3631c4afe9c065909d4578d51d3e4",
+    "source_pack": 141
   },
   "st_soft9": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -23579,26 +23833,30 @@
         "id": 150444,
         "license": "CC0-1.0",
         "sha256": "41e281b364b4eff64b1166f1d2d54e2470d8f84e701fb8bcbbd048f2d05d8ad6",
-        "start_seconds": 8.319
+        "start_seconds": 7.488,
+        "end_seconds": 7.869,
+        "channel": "mono"
       },
       {
-        "id": 683659,
+        "id": 613723,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 13.028
+        "sha256": "3631e56627a1a223388ce1c1200238761c774f6bdb90aaa25cefa1118febe6fd",
+        "start_seconds": 10.38,
+        "end_seconds": 10.761,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Soft, walk, take 10",
-    "duration": 0.405,
-    "replaces_unverified": false,
+    "description": "Walking on soft, complete recorded shoe contact.",
+    "duration": 0.416,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19440,
-    "encoded_sha256": "61656db835f52b32835f071388d323273f2861ea6238a2f74ea60bcf2b051cd9",
-    "processedPCM_SHA256": "5ee66fb5205201ddeaa03d0f109db8f873c17a1dcfecfd98b667aed96ac45fad"
+    "frames": 19968,
+    "encoded_sha256": "19b9bb31c96f4de320140462ef411a48388c28fe5b1ca24b5a0d5b6fe3b501a7",
+    "processedPCM_SHA256": "326565c958b1021f15ce0295741109fb1124d5cddcbcbd9112f6df9a1ec88e66",
+    "source_pack": 141
   },
   "st_soft_turn2": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -23663,26 +23921,30 @@
         "id": 150444,
         "license": "CC0-1.0",
         "sha256": "41e281b364b4eff64b1166f1d2d54e2470d8f84e701fb8bcbbd048f2d05d8ad6",
-        "start_seconds": 10.742
+        "start_seconds": 8.316,
+        "end_seconds": 8.668,
+        "channel": "mono"
       },
       {
-        "id": 683659,
+        "id": 613723,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 13.513
+        "sha256": "3631e56627a1a223388ce1c1200238761c774f6bdb90aaa25cefa1118febe6fd",
+        "start_seconds": 11.349,
+        "end_seconds": 11.701,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Soft, run, take 1",
-    "duration": 0.315,
-    "replaces_unverified": false,
+    "description": "Running on soft, complete recorded shoe contact.",
+    "duration": 0.3699791666666667,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15120,
-    "encoded_sha256": "6fc26db9e84756c7f1e04c5fa8dbabbdc853f7d6d78d9b5f9deabfbc07b73dee",
-    "processedPCM_SHA256": "8a74d288496c28650b51c3b5ec4e72ac5b182a7260a1d1cd84cbdfbe6f656039"
+    "frames": 17759,
+    "encoded_sha256": "eb16f4d9e4c2ee74350da02221a40c66d4e2d5a2c36eeea707daa07d9a0ddc2a",
+    "processedPCM_SHA256": "3beb87475372e842f75d462068f608846c9679f417344ab28d8dd69703c16566",
+    "source_pack": 62
   },
   "st_soft_run1": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -23691,26 +23953,30 @@
         "id": 150444,
         "license": "CC0-1.0",
         "sha256": "41e281b364b4eff64b1166f1d2d54e2470d8f84e701fb8bcbbd048f2d05d8ad6",
-        "start_seconds": 11.608
+        "start_seconds": 9.173,
+        "end_seconds": 9.533,
+        "channel": "mono"
       },
       {
-        "id": 683659,
+        "id": 613723,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 13.934
+        "sha256": "3631e56627a1a223388ce1c1200238761c774f6bdb90aaa25cefa1118febe6fd",
+        "start_seconds": 12.241,
+        "end_seconds": 12.601,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Soft, run, take 2",
-    "duration": 0.315,
-    "replaces_unverified": false,
+    "description": "Running on soft, complete recorded shoe contact.",
+    "duration": 0.3699791666666667,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15120,
-    "encoded_sha256": "c1f498a23ff446e823560ed9b4a001c18f008471b0b968f78b13bc9e5fbe1e23",
-    "processedPCM_SHA256": "3ab44cfa06b4c336cc135661659d4d9a3bb1523577b9c87035c63aa918389f29"
+    "frames": 17759,
+    "encoded_sha256": "78e3f9ac0c1714c37cdd482857e90380787cdf0d56cba288a9bd66242be1d65a",
+    "processedPCM_SHA256": "50cf9240d2dad3c3f2027344f0006b3306386a723f16f503c42f521593163776",
+    "source_pack": 62
   },
   "st_soft_run2": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -23719,26 +23985,30 @@
         "id": 150444,
         "license": "CC0-1.0",
         "sha256": "41e281b364b4eff64b1166f1d2d54e2470d8f84e701fb8bcbbd048f2d05d8ad6",
-        "start_seconds": 12.394
+        "start_seconds": 10.006,
+        "end_seconds": 10.37,
+        "channel": "mono"
       },
       {
-        "id": 683659,
+        "id": 613723,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 14.357
+        "sha256": "3631e56627a1a223388ce1c1200238761c774f6bdb90aaa25cefa1118febe6fd",
+        "start_seconds": 13.099,
+        "end_seconds": 13.463,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Soft, run, take 3",
-    "duration": 0.315,
-    "replaces_unverified": false,
+    "description": "Running on soft, complete recorded shoe contact.",
+    "duration": 0.3699791666666667,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15120,
-    "encoded_sha256": "79c6770a70585235fc4cc248dc01494cd1b6371ad25c559dd4c82078033eb177",
-    "processedPCM_SHA256": "16b06b7df307ef7ee9f2f3a69981f3e2deb7116f1bc495c431b2988703da2423"
+    "frames": 17759,
+    "encoded_sha256": "313e03eea5e6b016cb888640ad0960987f0cc5a764b455c9628a3a0fd6501b77",
+    "processedPCM_SHA256": "ace87fc4d8b29f965baeccf946a67fb81b735c1445f10e1b1f1a2a0869852a7b",
+    "source_pack": 62
   },
   "st_soft_run3": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -23747,26 +24017,30 @@
         "id": 150444,
         "license": "CC0-1.0",
         "sha256": "41e281b364b4eff64b1166f1d2d54e2470d8f84e701fb8bcbbd048f2d05d8ad6",
-        "start_seconds": 13.262
+        "start_seconds": 10.738,
+        "end_seconds": 11.088,
+        "channel": "mono"
       },
       {
-        "id": 683659,
+        "id": 613723,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 14.808
+        "sha256": "3631e56627a1a223388ce1c1200238761c774f6bdb90aaa25cefa1118febe6fd",
+        "start_seconds": 14.94,
+        "end_seconds": 15.29,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Soft, run, take 4",
-    "duration": 0.315,
-    "replaces_unverified": false,
+    "description": "Running on soft, complete recorded shoe contact.",
+    "duration": 0.3699791666666667,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 15120,
-    "encoded_sha256": "b2a5af777b2be4380f315c0c62bde9fb16b32dc3488ea2bfdc4bdb8195c459f2",
-    "processedPCM_SHA256": "1258adc187a38a5073d25515a342898403ed03b95c94f77c91f0b789f8e77d6f"
+    "frames": 17759,
+    "encoded_sha256": "93d646324e596337ede41a4896d17fe2377ad072ea95fcab4a9f7a12cbc412d0",
+    "processedPCM_SHA256": "f2dc4680a4d4f29cd7522ded9a6ea52a80bb9b70e8b288dbd2714892d234d9fc",
+    "source_pack": 62
   },
   "boot5": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -23775,32 +24049,38 @@
         "id": 554380,
         "license": "CC0-1.0",
         "sha256": "babb848f8ae0c3d24aebc4179190c7e7f4e94f21b03073e6a06c6713836aaafc",
-        "start_seconds": 6.071
+        "start_seconds": 6.068,
+        "end_seconds": 6.411,
+        "channel": "mono"
       },
       {
         "id": 485421,
         "license": "CC0-1.0",
         "sha256": "f220aea0edc33f08b76edda5aae2d31a8e5ee8e048ac9311d2035088e1fc8447",
-        "start_seconds": 8.0
+        "start_seconds": 7.912,
+        "end_seconds": 8.247,
+        "channel": "mono"
       },
       {
-        "id": 546827,
+        "id": 683659,
         "license": "CC0-1.0",
-        "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 77.014
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 13.005,
+        "end_seconds": 13.369,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Patrol, walk, take 6",
-    "duration": 0.44,
-    "replaces_unverified": false,
+    "description": "Patrol boot, hard heel into the tread and a trailing sole edge.",
+    "duration": 0.4149791666666667,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 21120,
-    "encoded_sha256": "7ca21cfa9c69553f7c10ea68f1bd77f21a6b29a97f35a2b505676b9bf2595d1f",
-    "processedPCM_SHA256": "29064635c4de32d3c96b40b2af51522813f9f6b7b89a31a696ef3717635209b3"
+    "frames": 19919,
+    "encoded_sha256": "a01644f90695359d3d3d8e14a7934bc3ed0c036221a91a8dedb97e36f3b43b66",
+    "processedPCM_SHA256": "6521d582de00396d94677cc28772342d7f0c0384c95517cfafbf852642d8ae4d",
+    "source_pack": 142
   },
   "boot6": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -23809,32 +24089,38 @@
         "id": 554380,
         "license": "CC0-1.0",
         "sha256": "babb848f8ae0c3d24aebc4179190c7e7f4e94f21b03073e6a06c6713836aaafc",
-        "start_seconds": 8.343
+        "start_seconds": 6.851,
+        "end_seconds": 7.202,
+        "channel": "mono"
       },
       {
         "id": 485421,
         "license": "CC0-1.0",
         "sha256": "f220aea0edc33f08b76edda5aae2d31a8e5ee8e048ac9311d2035088e1fc8447",
-        "start_seconds": 9.491
+        "start_seconds": 9.42,
+        "end_seconds": 9.763,
+        "channel": "mono"
       },
       {
-        "id": 546827,
+        "id": 683659,
         "license": "CC0-1.0",
-        "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 77.465
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 13.506,
+        "end_seconds": 13.879,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Patrol, walk, take 7",
-    "duration": 0.44,
-    "replaces_unverified": false,
+    "description": "Patrol boot, hard heel into the tread and a trailing sole edge.",
+    "duration": 0.4209791666666667,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 21120,
-    "encoded_sha256": "4d30bdabcadaaf9bc1a0851240dd28c444ec66b3b3a59af8881f1157928602db",
-    "processedPCM_SHA256": "e9c044ee2d84d6cec9a54334a7c86f74eeb21bbd191ac9d4c3ec59d7b48ed0e0"
+    "frames": 20207,
+    "encoded_sha256": "b5a18205dffe556bca5f5bfa0e634f48fbd12fdd101a026e8680ba2ec2ff938f",
+    "processedPCM_SHA256": "f88bc4065f9f1264f9d9ecf8386b9688a104a21072acaeec3f83180bb5e58855",
+    "source_pack": 142
   },
   "boot7": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -23843,32 +24129,38 @@
         "id": 554380,
         "license": "CC0-1.0",
         "sha256": "babb848f8ae0c3d24aebc4179190c7e7f4e94f21b03073e6a06c6713836aaafc",
-        "start_seconds": 9.824
+        "start_seconds": 9.085,
+        "end_seconds": 9.42,
+        "channel": "mono"
       },
       {
         "id": 485421,
         "license": "CC0-1.0",
         "sha256": "f220aea0edc33f08b76edda5aae2d31a8e5ee8e048ac9311d2035088e1fc8447",
-        "start_seconds": 10.269
+        "start_seconds": 11.792,
+        "end_seconds": 12.119,
+        "channel": "mono"
       },
       {
-        "id": 546827,
+        "id": 683659,
         "license": "CC0-1.0",
-        "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 77.895
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 13.938,
+        "end_seconds": 14.293,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Patrol, walk, take 8",
-    "duration": 0.44,
-    "replaces_unverified": false,
+    "description": "Patrol boot, hard heel into the tread and a trailing sole edge.",
+    "duration": 0.4269791666666667,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 21120,
-    "encoded_sha256": "fa99efddc9c068a4d56ec13d3dd2ee6e975e82ba0d175ea5fb8d27ae6802070c",
-    "processedPCM_SHA256": "611af8d973729ef0e46c1187ee55ee797886aeeb51fd1a177393149497064507"
+    "frames": 20495,
+    "encoded_sha256": "9116407e9974258f5c22adab2f2edcf771b13ed7a5280d5e2e50f4f7598bd579",
+    "processedPCM_SHA256": "ff196ae733c302e01150211c029d879e5bca4f0009caca5722d3f8c2c08559cb",
+    "source_pack": 142
   },
   "boot8": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -23877,32 +24169,38 @@
         "id": 554380,
         "license": "CC0-1.0",
         "sha256": "babb848f8ae0c3d24aebc4179190c7e7f4e94f21b03073e6a06c6713836aaafc",
-        "start_seconds": 10.623
+        "start_seconds": 10.555,
+        "end_seconds": 10.904,
+        "channel": "mono"
       },
       {
         "id": 485421,
         "license": "CC0-1.0",
         "sha256": "f220aea0edc33f08b76edda5aae2d31a8e5ee8e048ac9311d2035088e1fc8447",
-        "start_seconds": 12.597
+        "start_seconds": 12.497,
+        "end_seconds": 12.838,
+        "channel": "mono"
       },
       {
-        "id": 546827,
+        "id": 683659,
         "license": "CC0-1.0",
-        "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 78.367
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 14.353,
+        "end_seconds": 14.723,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Patrol, walk, take 9",
-    "duration": 0.44,
-    "replaces_unverified": false,
+    "description": "Patrol boot, hard heel into the tread and a trailing sole edge.",
+    "duration": 0.40897916666666667,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 21120,
-    "encoded_sha256": "42a05ed0f769e9ad88c1ad360fd83d46f4f6b64935f4627487755a4cdda722b5",
-    "processedPCM_SHA256": "d7490f90e278cad4a1b06ccd3e6deacba69b1bc26444597f50be0eefdcc09608"
+    "frames": 19631,
+    "encoded_sha256": "acf6a685b856b7a994a081d3c87fbfe52e4456550075f6137d38bd77f03295fd",
+    "processedPCM_SHA256": "28f5460d4b98e588d51e8934f15c07492f738c30dcd934f79735082846120266",
+    "source_pack": 142
   },
   "boot9": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -23911,32 +24209,38 @@
         "id": 554380,
         "license": "CC0-1.0",
         "sha256": "babb848f8ae0c3d24aebc4179190c7e7f4e94f21b03073e6a06c6713836aaafc",
-        "start_seconds": 11.241
+        "start_seconds": 11.234,
+        "end_seconds": 11.573,
+        "channel": "mono"
       },
       {
         "id": 485421,
         "license": "CC0-1.0",
         "sha256": "f220aea0edc33f08b76edda5aae2d31a8e5ee8e048ac9311d2035088e1fc8447",
-        "start_seconds": 14.981
+        "start_seconds": 13.266,
+        "end_seconds": 13.598,
+        "channel": "mono"
       },
       {
-        "id": 546827,
+        "id": 683659,
         "license": "CC0-1.0",
-        "sha256": "fb39b2b3a99bcb55ab4587bc4e702f72f2127a61b342e4a3b3c47f74e8e1bf14",
-        "start_seconds": 78.835
+        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
+        "start_seconds": 14.835,
+        "end_seconds": 15.195,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Patrol, walk, take 10",
-    "duration": 0.44,
-    "replaces_unverified": false,
+    "description": "Patrol boot, hard heel into the tread and a trailing sole edge.",
+    "duration": 0.4149791666666667,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 21120,
-    "encoded_sha256": "2a3b160eecfa2e48d9536f0445a5402d0a8fd83d9bb3f87acf3ca19bb05163ea",
-    "processedPCM_SHA256": "b874d0a94d7198c6e6fd384cce6272ab33ec7cfbeca80fda08d3152b5dd1845a"
+    "frames": 19919,
+    "encoded_sha256": "8df3fb969b59c0e9b7dfc13c1778cbcc4eefd484e49c7b30b28438b53b44408e",
+    "processedPCM_SHA256": "6308a0bd13781da1ff977b37ecab53e75196016faaf0375256bd78a22106d0c7",
+    "source_pack": 142
   },
   "step0_var1": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -23945,26 +24249,30 @@
         "id": 545543,
         "license": "CC0-1.0",
         "sha256": "959f9f62d170b4c00eeefdc49d823647455e34b06f3890981cccd4681dd2253a",
-        "start_seconds": 6.562
+        "start_seconds": 3.476,
+        "end_seconds": 3.836,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 6.238
+        "start_seconds": 11.307,
+        "end_seconds": 11.672,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Other, walk, take 6",
-    "duration": 0.411,
-    "replaces_unverified": false,
+    "description": "A second walker in lighter shoes, heel and sole on a hard floor.",
+    "duration": 0.3629791666666667,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19728,
-    "encoded_sha256": "11243791c5069d0ecd5679d35aeb5d38d8aad94a99695c18f09125d2cf5a14f2",
-    "processedPCM_SHA256": "14610d00dc57a164d32a34edac8dc19122d140b4c0bc7b7ad309404402d0bd9a"
+    "frames": 17423,
+    "encoded_sha256": "04539a2caa48a94108742c0dffb76650492697daae112d85eff5f3b928802a6a",
+    "processedPCM_SHA256": "573e2110cc2f037f8dacb8cb9009b4b8c8557a68ea982348563a6b3457b67e5d",
+    "source_pack": 51
   },
   "step0_var2": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -23973,26 +24281,30 @@
         "id": 545543,
         "license": "CC0-1.0",
         "sha256": "959f9f62d170b4c00eeefdc49d823647455e34b06f3890981cccd4681dd2253a",
-        "start_seconds": 7.179
+        "start_seconds": 4.086,
+        "end_seconds": 4.446,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 7.52
+        "start_seconds": 11.973,
+        "end_seconds": 12.338,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Other, walk, take 7",
-    "duration": 0.411,
-    "replaces_unverified": false,
+    "description": "A second walker in lighter shoes, heel and sole on a hard floor.",
+    "duration": 0.3629791666666667,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19728,
-    "encoded_sha256": "7985222cdc86f26b2cf4089bafe6268e927a4f437b8c5b6ad3467c183e425933",
-    "processedPCM_SHA256": "65660f5ec3428f4744dfb0a2d63b95961118c99115864ea07e6be632dad10354"
+    "frames": 17423,
+    "encoded_sha256": "c4c5d18204588590d1e2e36e09ed92d5a3994d573cf77c1c26422e584a6c5ce4",
+    "processedPCM_SHA256": "186f9c66ed458a389e564112a8739bad4a4da0073d9840310a55686da3b9b7ec",
+    "source_pack": 51
   },
   "step0_var3": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -24001,26 +24313,30 @@
         "id": 545543,
         "license": "CC0-1.0",
         "sha256": "959f9f62d170b4c00eeefdc49d823647455e34b06f3890981cccd4681dd2253a",
-        "start_seconds": 12.267
+        "start_seconds": 4.701,
+        "end_seconds": 5.061,
+        "channel": "mono"
       },
       {
         "id": 170506,
         "license": "CC0-1.0",
         "sha256": "e55ffa3376f0c97e165b8345e2316cbf66422c4172d998c2d55326361cf2ae3f",
-        "start_seconds": 8.182
+        "start_seconds": 13.301,
+        "end_seconds": 13.666,
+        "channel": "mono"
       }
     ],
-    "source_pack": 52,
-    "made_by": "pass9/foley.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
-    "description": "Other, walk, take 8",
-    "duration": 0.411,
-    "replaces_unverified": false,
+    "description": "A second walker in lighter shoes, heel and sole on a hard floor.",
+    "duration": 0.3629791666666667,
+    "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 19728,
-    "encoded_sha256": "e6d21a78c156488dc88030c3d8261b867c529889902304a7b5fe368cb51f5bb7",
-    "processedPCM_SHA256": "74bdffbdb130cae8114dc111715804960ec4c6d1a0a251373c416781614742cb"
+    "frames": 17423,
+    "encoded_sha256": "5c3bd2689504a08d6c11f8308c7f6cd4980e5ce6e398cf78d767085c9201df2e",
+    "processedPCM_SHA256": "17986678e64c1ab58e35964d5d81d729a968dce8bfbfbee9e966498fb6f5fdca",
+    "source_pack": 51
   },
   "quad_coast": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -40202,35 +40518,19 @@
     "class": "locally generated original Qwen dialogue",
     "source_pack": 47
   },
-  "v_nr_door_directions": {
-    "made_by": "pass10/voices.py",
-    "rate": 24000,
-    "channels": 1,
-    "frames": 153851,
-    "speaker": "mum",
-    "text": "Left, take your brother's hand. Right, take the tape, and run.",
-    "reference_clip": "v_e7",
-    "reference_sha256": "a1de9de45e39dfe83bdd069d1b8c37c00ecbefe847445736c07e777130dd2487",
-    "manifest": "rights/retakes.json",
-    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-    "encoded_sha256": "6bcddb768584533418af82cd13179e3cdc1000a89a88b9725cc1b9df3d731647",
-    "processedPCM_SHA256": "7a302303c869a5a06eac299f8cace78ae6a95cb0f848a0cab1a22df4548a20fc",
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 47
-  },
   "v_nr_door_twice": {
     "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 191192,
+    "frames": 356803,
     "speaker": "mum",
-    "text": "Left, take your brother's hand. Right, take the tape, and run. Or knock twice.",
+    "text": "All you've got in this world are choices. Left, take your brother's hand. Right, take the tape, and run. Or knock twice.",
     "reference_clip": "v_e7",
     "reference_sha256": "a1de9de45e39dfe83bdd069d1b8c37c00ecbefe847445736c07e777130dd2487",
     "manifest": "rights/retakes.json",
     "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-    "encoded_sha256": "e0edbdd1a8c6aaecc374f699155c5c97813d124d2c54a530872aba4e348f0ad6",
-    "processedPCM_SHA256": "8939b37fec03a947f6a1227a18cf0577a4f066df2cb65ec8bb2a639644147d5e",
+    "encoded_sha256": "014be4bdae21049a6e759f006fc272ea35c2ebfa4454e1c3d82712f4ea4faf17",
+    "processedPCM_SHA256": "41b4c01366e69906714c8ee4dde52b2d32b3f58e087636d57fe6a99abed2be22",
     "class": "locally generated original Qwen dialogue",
     "source_pack": 47
   },
@@ -40430,516 +40730,288 @@
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 683659,
+        "id": 338106,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 7.089,
-        "end_seconds": 7.415,
-        "channel": "mono",
-        "via": "st_wet0"
-      },
-      {
-        "id": 376809,
-        "license": "CC0-1.0",
-        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
-        "start_seconds": 6.143,
-        "end_seconds": 6.459,
-        "channel": "mono",
-        "via": "st_wet0"
-      },
-      {
-        "id": 480617,
-        "license": "CC0-1.0",
-        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
-        "start_seconds": 1.886,
-        "end_seconds": 2.182,
-        "channel": "mono",
-        "via": "st_wet0"
+        "sha256": "2fe6a155022b7d24d02705389fc7b0c91f7c956fd0309541261fefa1f39718ee",
+        "start_seconds": 0.951,
+        "end_seconds": 1.154,
+        "channel": "mono"
       }
     ],
-    "made_by": "pass10/soles.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
     "description": "Thin film of water leaving a sole on dry ground.",
-    "duration": 0.229,
+    "duration": 0.19897916666666668,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 10992,
-    "encoded_sha256": "e4b6b14611dc06dbb15d6582d9652033b9b996be1ba53fd83129b938eeb48ebc",
-    "processedPCM_SHA256": "6d0dabf78cd58210b5837576cfb7a1858b5fa691a54e4abbf39624bb10927ecd",
+    "frames": 9551,
+    "encoded_sha256": "070fefaa522812941e45c0ed756b6d636d77db1a80605807564ea4eccc51ee87",
+    "processedPCM_SHA256": "8764fcecebeb537067122fd5c290e3a2160155d8349347017769a61f4108bf15",
     "source_pack": 150
   },
   "sole_film1": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 683659,
+        "id": 338106,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 7.629,
-        "end_seconds": 7.955,
-        "channel": "mono",
-        "via": "st_wet1"
-      },
-      {
-        "id": 376809,
-        "license": "CC0-1.0",
-        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
-        "start_seconds": 7.423,
-        "end_seconds": 7.739,
-        "channel": "mono",
-        "via": "st_wet1"
-      },
-      {
-        "id": 480617,
-        "license": "CC0-1.0",
-        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
-        "start_seconds": 2.616,
-        "end_seconds": 2.912,
-        "channel": "mono",
-        "via": "st_wet1"
+        "sha256": "2fe6a155022b7d24d02705389fc7b0c91f7c956fd0309541261fefa1f39718ee",
+        "start_seconds": 1.644,
+        "end_seconds": 1.847,
+        "channel": "mono"
       }
     ],
-    "made_by": "pass10/soles.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
     "description": "Thin film of water leaving a sole on dry ground.",
-    "duration": 0.229,
+    "duration": 0.19897916666666668,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 10992,
-    "encoded_sha256": "ae8d66c4ceb1753ddbdf2ea6857b827198c3a2d85770eaf83e022ac0434e0461",
-    "processedPCM_SHA256": "cb1a47fc63ff8f724e6b884939097206085e51b2ef628740cc7a20f6bff7ff8c",
+    "frames": 9551,
+    "encoded_sha256": "09a0c7d3442bbe4f7c2868d10f724e9e22fc5ff25fc5f85700203e7be5de1933",
+    "processedPCM_SHA256": "b197c816e8f308d2129d7366eaf8d08eabfa7492911a2b3e09bfc9d489e868b0",
     "source_pack": 150
   },
   "sole_film2": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 683659,
+        "id": 338106,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 8.139,
-        "end_seconds": 8.465,
-        "channel": "mono",
-        "via": "st_wet2"
-      },
-      {
-        "id": 376809,
-        "license": "CC0-1.0",
-        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
-        "start_seconds": 8.643,
-        "end_seconds": 8.959,
-        "channel": "mono",
-        "via": "st_wet2"
-      },
-      {
-        "id": 480617,
-        "license": "CC0-1.0",
-        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
-        "start_seconds": 3.316,
-        "end_seconds": 3.612,
-        "channel": "mono",
-        "via": "st_wet2"
+        "sha256": "2fe6a155022b7d24d02705389fc7b0c91f7c956fd0309541261fefa1f39718ee",
+        "start_seconds": 3.279,
+        "end_seconds": 3.482,
+        "channel": "mono"
       }
     ],
-    "made_by": "pass10/soles.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
     "description": "Thin film of water leaving a sole on dry ground.",
-    "duration": 0.229,
+    "duration": 0.19897916666666668,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 10992,
-    "encoded_sha256": "27f27167c5f79c270dc978f47c58a1d93bc05db8c9a90085821f9526a978c3fc",
-    "processedPCM_SHA256": "b23d8d6c13410c312d3392496c4bf2785fe1a87401b7c21d0a98f381d3270554",
+    "frames": 9551,
+    "encoded_sha256": "355e8a0632d81764bc978b97b79d6b96845f4285f1d0d9b21f25511acc36e29c",
+    "processedPCM_SHA256": "0761fcc285df0839ffa106763dbade546d153e73f7552fe501570e517ec2eab0",
     "source_pack": 150
   },
   "sole_film3": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 683659,
+        "id": 338106,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 8.609,
-        "end_seconds": 8.935,
-        "channel": "mono",
-        "via": "st_wet3"
-      },
-      {
-        "id": 376809,
-        "license": "CC0-1.0",
-        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
-        "start_seconds": 9.302999999999999,
-        "end_seconds": 9.619,
-        "channel": "mono",
-        "via": "st_wet3"
-      },
-      {
-        "id": 480617,
-        "license": "CC0-1.0",
-        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
-        "start_seconds": 4.3260000000000005,
-        "end_seconds": 4.622,
-        "channel": "mono",
-        "via": "st_wet3"
+        "sha256": "2fe6a155022b7d24d02705389fc7b0c91f7c956fd0309541261fefa1f39718ee",
+        "start_seconds": 3.926,
+        "end_seconds": 4.129,
+        "channel": "mono"
       }
     ],
-    "made_by": "pass10/soles.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
     "description": "Thin film of water leaving a sole on dry ground.",
-    "duration": 0.229,
+    "duration": 0.19897916666666668,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 10992,
-    "encoded_sha256": "c53007473f83bf83c254815fa0fce608ff6485e359e06f78bdab5bd0e24c22b4",
-    "processedPCM_SHA256": "4060a033ded06a04547402eb706a03696de4f19ac4eafe943322a41caf7c6266",
+    "frames": 9551,
+    "encoded_sha256": "2083cfd40811f88926eae14caf1addeb1bed03556f0bc73b9c2cb37aee46b522",
+    "processedPCM_SHA256": "0e7aaff067a574bead839a7959b6b7cf7ee6a3354be23dec86ffe70f33c84b8a",
     "source_pack": 150
   },
   "sole_film4": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 683659,
+        "id": 338106,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 9.139,
-        "end_seconds": 9.465,
-        "channel": "mono",
-        "via": "st_wet4"
-      },
-      {
-        "id": 376809,
-        "license": "CC0-1.0",
-        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
-        "start_seconds": 10.143,
-        "end_seconds": 10.459,
-        "channel": "mono",
-        "via": "st_wet4"
-      },
-      {
-        "id": 480617,
-        "license": "CC0-1.0",
-        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
-        "start_seconds": 5.056000000000001,
-        "end_seconds": 5.352,
-        "channel": "mono",
-        "via": "st_wet4"
+        "sha256": "2fe6a155022b7d24d02705389fc7b0c91f7c956fd0309541261fefa1f39718ee",
+        "start_seconds": 4.913,
+        "end_seconds": 5.116,
+        "channel": "mono"
       }
     ],
-    "made_by": "pass10/soles.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
     "description": "Thin film of water leaving a sole on dry ground.",
-    "duration": 0.229,
+    "duration": 0.19897916666666668,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 10992,
-    "encoded_sha256": "da935f0676c23d49964077ae1668491d002a18fa8349ad8b8ed1f1482d523516",
-    "processedPCM_SHA256": "c776f848e3cd2f2d4792eff5126f80841a29682058102821b06fd4ada4f4cefa",
+    "frames": 9551,
+    "encoded_sha256": "44e5c00391bb5b50de49e95a869bdd6217a98e2dc1b40ba2475b4a73bcd009fa",
+    "processedPCM_SHA256": "f2a6260fda837dfa5060d4ae3c1422b187775a1fc504bb015bb8d477ca2d1313",
     "source_pack": 150
   },
   "sole_film5": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 683659,
+        "id": 338106,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 10.059,
-        "end_seconds": 10.385,
-        "channel": "mono",
-        "via": "st_wet5"
-      },
-      {
-        "id": 376809,
-        "license": "CC0-1.0",
-        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
-        "start_seconds": 12.023,
-        "end_seconds": 12.339,
-        "channel": "mono",
-        "via": "st_wet5"
-      },
-      {
-        "id": 480617,
-        "license": "CC0-1.0",
-        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
-        "start_seconds": 7.176,
-        "end_seconds": 7.472,
-        "channel": "mono",
-        "via": "st_wet5"
+        "sha256": "2fe6a155022b7d24d02705389fc7b0c91f7c956fd0309541261fefa1f39718ee",
+        "start_seconds": 11.511,
+        "end_seconds": 11.714,
+        "channel": "mono"
       }
     ],
-    "made_by": "pass10/soles.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
     "description": "Thin film of water leaving a sole on dry ground.",
-    "duration": 0.229,
+    "duration": 0.19897916666666668,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 10992,
-    "encoded_sha256": "453557dd04c0789602e384f4920182f28c47fed376b20e2608c0e8b60dd0973d",
-    "processedPCM_SHA256": "21830516adc312d5eb264a2f6150e108fad4bff4835afa3c26eb472d9846f233",
+    "frames": 9551,
+    "encoded_sha256": "f1fa45940a9002826097a195cb4b0bc0ea81cb9f35131e1a6303ebbb530fba7a",
+    "processedPCM_SHA256": "6f75c4b75304ad98abae788765af9347d04d706bce0a39c786c6fd88ae5557b7",
     "source_pack": 150
   },
   "sole_grate0": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 683659,
+        "id": 253735,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 9.139,
-        "end_seconds": 9.465,
-        "channel": "mono",
-        "via": "st_wet4"
-      },
-      {
-        "id": 376809,
-        "license": "CC0-1.0",
-        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
-        "start_seconds": 10.143,
-        "end_seconds": 10.459,
-        "channel": "mono",
-        "via": "st_wet4"
-      },
-      {
-        "id": 480617,
-        "license": "CC0-1.0",
-        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
-        "start_seconds": 5.056000000000001,
-        "end_seconds": 5.352,
-        "channel": "mono",
-        "via": "st_wet4"
+        "sha256": "1a0ca4f7e8053713a4e7836beeaa8acb3982ffa2dfbb6bc1087af4421f53aeb4",
+        "start_seconds": 1.875,
+        "end_seconds": 2.1,
+        "channel": "mono"
       }
     ],
-    "made_by": "pass10/soles.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
     "description": "Wet sole releasing against an iron walkway.",
-    "duration": 0.257,
+    "duration": 0.22697916666666668,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 12336,
-    "encoded_sha256": "80085e8d844bad40d77d3b8057bd2adb4bc6f6415fbf6db8bd57eba26905812b",
-    "processedPCM_SHA256": "5c1ddfb3835ec4ea429285a1b662605c840523a6176d1f62180f8c8a6292d0cd",
+    "frames": 10895,
+    "encoded_sha256": "0bf18cbd0825b4ba329f7f257e40b8e8a330a667b50664b04f3208fcd3f80e9f",
+    "processedPCM_SHA256": "c0492cee0251c8f0ef9b5391f0b027c16e34672254fbd8458c84765bfa2e98a4",
     "source_pack": 150
   },
   "sole_grate1": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 683659,
+        "id": 253735,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 10.059,
-        "end_seconds": 10.385,
-        "channel": "mono",
-        "via": "st_wet5"
-      },
-      {
-        "id": 376809,
-        "license": "CC0-1.0",
-        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
-        "start_seconds": 12.023,
-        "end_seconds": 12.339,
-        "channel": "mono",
-        "via": "st_wet5"
-      },
-      {
-        "id": 480617,
-        "license": "CC0-1.0",
-        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
-        "start_seconds": 7.176,
-        "end_seconds": 7.472,
-        "channel": "mono",
-        "via": "st_wet5"
+        "sha256": "1a0ca4f7e8053713a4e7836beeaa8acb3982ffa2dfbb6bc1087af4421f53aeb4",
+        "start_seconds": 3.905,
+        "end_seconds": 4.13,
+        "channel": "mono"
       }
     ],
-    "made_by": "pass10/soles.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
     "description": "Wet sole releasing against an iron walkway.",
-    "duration": 0.257,
+    "duration": 0.22697916666666668,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 12336,
-    "encoded_sha256": "1730160d382e91be9addab10244acbc07d862baccf74c0dd2573e76d1b0aa13f",
-    "processedPCM_SHA256": "e64baaed62c68445d2ed94fd3640fc385589af1aedfc3962de8d5ee5da14ef71",
+    "frames": 10895,
+    "encoded_sha256": "a11cc70d10575413b5848a609646baf97ce214b96837d15fbf495f9e138f5a4f",
+    "processedPCM_SHA256": "1a2b187794f89df197d639763bc9a6e3ee6bf4676f974c588f135104f8fcc0b6",
     "source_pack": 150
   },
   "sole_grate2": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 683659,
+        "id": 253735,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 10.559,
-        "end_seconds": 10.885,
-        "channel": "mono",
-        "via": "st_wet6"
-      },
-      {
-        "id": 376809,
-        "license": "CC0-1.0",
-        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
-        "start_seconds": 13.023,
-        "end_seconds": 13.339,
-        "channel": "mono",
-        "via": "st_wet6"
-      },
-      {
-        "id": 480617,
-        "license": "CC0-1.0",
-        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
-        "start_seconds": 10.096,
-        "end_seconds": 10.392,
-        "channel": "mono",
-        "via": "st_wet6"
+        "sha256": "1a0ca4f7e8053713a4e7836beeaa8acb3982ffa2dfbb6bc1087af4421f53aeb4",
+        "start_seconds": 5.985,
+        "end_seconds": 6.21,
+        "channel": "mono"
       }
     ],
-    "made_by": "pass10/soles.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
     "description": "Wet sole releasing against an iron walkway.",
-    "duration": 0.257,
+    "duration": 0.22697916666666668,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 12336,
-    "encoded_sha256": "ccfaed176b0d1c083f0e2ca5c263a9f8e623f4d382a489c67d4ae664add4703b",
-    "processedPCM_SHA256": "66f16ca95738456fd99289830b24472785af710aa9c48e32a43e210ffc0624bb",
+    "frames": 10895,
+    "encoded_sha256": "1e7f426ed3c9ebe39e50ffe28ac6fd244dc6158aac20d0b007e66f02db249f1b",
+    "processedPCM_SHA256": "1345c455a574433686477a88758071ddb9107dcef919893e37d7d6cb6f07d791",
     "source_pack": 150
   },
   "sole_grate3": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 683659,
+        "id": 253735,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 11.049,
-        "end_seconds": 11.375,
-        "channel": "mono",
-        "via": "st_wet7"
-      },
-      {
-        "id": 376809,
-        "license": "CC0-1.0",
-        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
-        "start_seconds": 14.103,
-        "end_seconds": 14.419,
-        "channel": "mono",
-        "via": "st_wet7"
-      },
-      {
-        "id": 480617,
-        "license": "CC0-1.0",
-        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
-        "start_seconds": 12.036,
-        "end_seconds": 12.332,
-        "channel": "mono",
-        "via": "st_wet7"
+        "sha256": "1a0ca4f7e8053713a4e7836beeaa8acb3982ffa2dfbb6bc1087af4421f53aeb4",
+        "start_seconds": 8.185,
+        "end_seconds": 8.41,
+        "channel": "mono"
       }
     ],
-    "made_by": "pass10/soles.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
     "description": "Wet sole releasing against an iron walkway.",
-    "duration": 0.257,
+    "duration": 0.22697916666666668,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 12336,
-    "encoded_sha256": "3472b5b01259d7d9b4a9a5ac4bac72a101490e5641e9b50b41abf4fdb64f5d0e",
-    "processedPCM_SHA256": "d5942750dd92b818ad976591aedad1bb9a4bddfbffff1eb23142211c2f15710c",
+    "frames": 10895,
+    "encoded_sha256": "1da71dbac0a071da1d1e0590034c789de882ae8022ea5dca040601d4bf621a6d",
+    "processedPCM_SHA256": "6ac9fc3e8f787a6bc6554a51f34dd4663388a802f15fdf899486a0ebab882dd7",
     "source_pack": 150
   },
   "sole_grate4": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 683659,
+        "id": 253735,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 11.549,
-        "end_seconds": 11.875,
-        "channel": "mono",
-        "via": "st_wet8"
-      },
-      {
-        "id": 376809,
-        "license": "CC0-1.0",
-        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
-        "start_seconds": 14.963,
-        "end_seconds": 15.279,
-        "channel": "mono",
-        "via": "st_wet8"
-      },
-      {
-        "id": 480617,
-        "license": "CC0-1.0",
-        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
-        "start_seconds": 13.436,
-        "end_seconds": 13.732,
-        "channel": "mono",
-        "via": "st_wet8"
+        "sha256": "1a0ca4f7e8053713a4e7836beeaa8acb3982ffa2dfbb6bc1087af4421f53aeb4",
+        "start_seconds": 10.185,
+        "end_seconds": 10.41,
+        "channel": "mono"
       }
     ],
-    "made_by": "pass10/soles.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
     "description": "Wet sole releasing against an iron walkway.",
-    "duration": 0.257,
+    "duration": 0.22697916666666668,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 12336,
-    "encoded_sha256": "102c959436b8bf5de52aea853141e0ce2dbe01fbb1e71ef4085982192c03dc46",
-    "processedPCM_SHA256": "488645b2258a768d8b01cedbccc2298d30b81a8c6f20d664732bc2bed34d88e2",
+    "frames": 10895,
+    "encoded_sha256": "c07b5ada8801fb55254b7a34bbe024ab267e6ffe7d59811efdc4157ce00ac65c",
+    "processedPCM_SHA256": "76768ee213b33ca2895c3688625e8e53a59474f3b44f0a7e2ebeb92349ab3d27",
     "source_pack": 150
   },
   "sole_grate5": {
     "class": "CC0 recorded Foley, edited and mixed",
     "source": [
       {
-        "id": 683659,
+        "id": 253735,
         "license": "CC0-1.0",
-        "sha256": "f0da7e9529023654c6df9ddb9e73be900d75c634fc1fda190e4cae62741590c8",
-        "start_seconds": 12.069,
-        "end_seconds": 12.395,
-        "channel": "mono",
-        "via": "st_wet9"
-      },
-      {
-        "id": 376809,
-        "license": "CC0-1.0",
-        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
-        "start_seconds": 17.913,
-        "end_seconds": 18.229,
-        "channel": "mono",
-        "via": "st_wet9"
-      },
-      {
-        "id": 480617,
-        "license": "CC0-1.0",
-        "sha256": "2ece954bd60b5342da9abe1b0e6b2a4379417b30a3f0b1293bfd4c6e4b00b77e",
-        "start_seconds": 14.166,
-        "end_seconds": 14.462,
-        "channel": "mono",
-        "via": "st_wet9"
+        "sha256": "1a0ca4f7e8053713a4e7836beeaa8acb3982ffa2dfbb6bc1087af4421f53aeb4",
+        "start_seconds": 12.685,
+        "end_seconds": 12.91,
+        "channel": "mono"
       }
     ],
-    "made_by": "pass10/soles.py",
+    "made_by": "pass10/steps.py",
     "manifest": "rights/field-recordings.json",
     "description": "Wet sole releasing against an iron walkway.",
-    "duration": 0.257,
+    "duration": 0.22697916666666668,
     "replaces_unverified": true,
     "rate": 48000,
     "channels": 1,
-    "frames": 12336,
-    "encoded_sha256": "f4a13a97a1eb44097b72493888bfb5e18b8fc261d3abe965deb64807f03c5de9",
-    "processedPCM_SHA256": "f565205f21ee6f10d99dc41cdb7a217733b74e8323349f966ab05cb186a03fa8",
+    "frames": 10895,
+    "encoded_sha256": "34b71755bff8301d79be327a68c7096026f0f8388041728a8429d5ca69187755",
+    "processedPCM_SHA256": "f5bdc7f2141397c2a47b2d65b912adb8c1271fc0258bc22b1a2310ce91f58425",
     "source_pack": 150
   }
 }

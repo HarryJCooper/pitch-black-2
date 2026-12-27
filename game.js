@@ -3639,7 +3639,7 @@ async function blankSide(vehicle){
 }
 const intimate=['last_breath','last_steady','last_shift','last_reach','last_grasp','last_release',
   'last_alarm','last_glass','last_water','last_offer','last_play','last_spool','last_stop','last_case',
-  'chapel_tap0','chapel_tap1','pass_tap0',...V(/^nr_knock_/,'nr_door_phone','nr_door_directions','nr_door_twice')];
+  'chapel_tap0','chapel_tap1','pass_tap0',...V(/^nr_knock_/,'nr_door_phone','nr_door_twice')];
 SC.push({name:'Little brother',need:()=>[...V(/^e[1-57]$/,'h1','h2','h5',/^n[1-7]$/,'z1',/^c[1-6]$/,'x0','x2','x4','t2',/^nf_rec_/,/^nf_finn_/,/^nf_charlie_/,/^nf_choose_/,/^nf_hand_/,/^nf_run_/,/^n3f_hand_/,'n3f_run_radio',/^nr_proof_/),...intimate,'radio_open','tapeon','tapehiss','mdark','vault','quad_idle','wind','captain_whistle','mbox','heart','bell2','cab','bar','ok'],async go(){
   PB.setRoom(1.8,.4,2800,.03);put(0,0);
   let room=play('vault',{mode:'bed',loop:true,g:.15});
@@ -3684,7 +3684,7 @@ SC.push({name:'Little brother',need:()=>[...V(/^e[1-57]$/,'h1','h2','h5',/^n[1-7
   const knockGap=store.get('epic.chapelLessonClue',false)===true
     ?(Number.isInteger(savedGap)&&savedGap>=185&&savedGap<=840?savedGap/1000:.32):0;
   const decision=S.world={phase:'decision',memories,knockGap,answered:false};
-  S.choiceKind='brothers';S.aid=knockGap?'nr_door_twice':'nr_door_directions';
+  S.choiceKind='brothers';S.aid=knockGap?'nr_door_twice':'e7';
   const labels=["Take Charlie's hand",'Take the tape and run'];
   // Mother's words, where she has always stood for this choice.
   await say(S.aid,{fix:true,x:.14,z:.65,g:1.35,wet:.07},{skip:false,gap:.08,answer:{after:.03,labels}});

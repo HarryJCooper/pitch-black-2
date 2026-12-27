@@ -4,10 +4,25 @@ from pathlib import Path
 import numpy as np
 from scipy.io.wavfile import read,write
 O=Path(__file__).resolve().parents[1]/'output/voices';T=json.loads((O/'takes.json').read_text())
-PICK=dict(nr_door_phone=4,nr_door_directions=5,nr_door_twice=5,nr_knock_answer=1,nr_knock_door=4,nr_knock_hand=3,nr_knock_hall=5,nr_stairs_order=4,nr_pipes_done=0,nr_watch_listen=2,nr_watch_there=3,nr_watch_reset=0,nr_watch_grab=0,nr_watch_post=1,nr_watch_turn=2)
+PICK=dict(nr_door_phone=4,nr_door_twice=5,nr_knock_answer=1,nr_knock_door=4,nr_knock_hand=3,nr_knock_hall=5,nr_stairs_order=4,nr_pipes_done=0,nr_watch_listen=2,nr_watch_there=3,nr_watch_reset=0,nr_watch_grab=0,nr_watch_post=1,nr_watch_turn=2)
 out={}
 for k,n in PICK.items():
     r,a=read(O/f'{k}-{n}.wav');x=a/32768;e=np.sqrt(np.convolve(x*x,np.ones(240)/240,'same'));on=np.where(e>max(e)*.02)[0]
     i,j=max(0,on[0]-int(.035*r)),min(len(x),on[-1]+int(.12*r));y=x[i:j].copy();f=int(.006*r);y[:f]*=np.linspace(0,1,f);g=int(.05*r);y[-g:]*=np.linspace(1,0,g)
     write(O/f'{k}.wav',r,np.rint(y*32767).astype('<i2'));out[k]={**T[f'{k}-{n}'],'keep':[int(i),int(j)]};print(k,n,round(len(y)/r,2))
+# Mother's own first take of the choice (v_e7), then only the last three words of the new one.
+r,a=read(O/'nr_door_twice.wav');x=a/32768;e=np.sqrt(np.convolve(x*x,np.ones(480)/480,'same'));quiet=e<max(e)*.03
+runs=[];i=0
+while i<len(x):
+    j=i
+    while j<len(x) and quiet[j]:j+=1
+    if j-i>.12*r and i>.5*len(x) and j<len(x)-.4*r:runs.append((i,j))
+    i=max(j,i+1)
+cut=runs[-1];tail=x[cut[1]-int(.03*r):];_,m=read(O/'ref-mum.wav');m=m/32768
+while abs(m[-1])<.01:m=m[:-1]
+loud=lambda y:np.sqrt(np.mean(y[np.abs(y)>.02]**2))
+tail=tail*loud(m)/loud(tail);tail[:int(.01*r)]*=np.linspace(0,1,int(.01*r))
+y=np.concatenate([m,np.zeros(int(.62*r)),tail]);y*=min(1,.95/max(abs(y)));write(O/'nr_door_twice.wav',r,np.rint(y*32767).astype('<i2'))
+out['nr_door_twice']['text']=json.loads((O.parents[1]/'pass10/lines.json').read_text())['nr_door_twice'][1];out['nr_door_twice']['before']='v_e7'
+print('Mother',round(len(m)/r,2),'s then',round(len(tail)/r,2),'s; pauses',[(round(a/r,2),round(b/r,2)) for a,b in runs])
 (O/'chosen.json').write_text(json.dumps(out,indent=1)+'\n')

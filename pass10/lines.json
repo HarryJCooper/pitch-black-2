@@ -1,7 +1,6 @@
 {
  "nr_door_phone":["ear","Agent, the alarm's gone. Get the tape and get out. Who's that with you?"],
- "nr_door_directions":["mum","Left, take your brother's hand. Right, take the tape, and run."],
- "nr_door_twice":["mum","Left, take your brother's hand. Right, take the tape, and run. Or knock twice."],
+ "nr_door_twice":["mum","All you've got in this world are choices. Left, take your brother's hand. Right, take the tape, and run. Or knock twice."],
  "nr_knock_answer":["cha","I used to sit outside your door."],
  "nr_knock_door":["cha","If you ever come back, knock. I'll know it's you."],
  "nr_knock_hand":["pro","You knew me from a knock."],

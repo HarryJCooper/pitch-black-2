@@ -116,14 +116,15 @@ for i in range(8):
            'A second walker in lighter shoes, heel and sole on a hard floor.')
 
 # The short hiss as water is pressed out of a tread. Keep it separate
-# from the impact. A damp sole landing on dry stone still sounds like stone.
+# from the impact, and even: a sharp crackle in here reads as a second footstep.
+# A damp sole landing on dry stone still sounds like stone.
 for i,mark in enumerate([960,1653,3288,3935,4922,11520]):
     x=contact(338106,[mark],0,970,9170,1.02,.199)
-    finish('sole_film'+str(i),x,-32.65+variation[i],
+    finish('sole_film'+str(i),.12*np.tanh(x/.12),-32.65+variation[i],
            'Thin film of water leaving a sole on dry ground.')
 for i,mark in enumerate([1884,3914,5994,8194,10194,12694]):
     x=contact(253735,[mark],0,714,11200,.99,.227)
-    finish('sole_grate'+str(i),x,-32.95+variation[i],
+    finish('sole_grate'+str(i),.12*np.tanh(x/.12),-32.95+variation[i],
            'Wet sole releasing against an iron walkway.')
 
 for tag in ['st_stone','st_grit','st_metal','st_soft','st_wood','boot']:
