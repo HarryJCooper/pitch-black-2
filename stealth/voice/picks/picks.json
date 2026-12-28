@@ -90,9 +90,33 @@
  "d1_b": {
   "speaker": "dunn",
   "text": "Hello? Anyone alive? Say no if you're not.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 2.43,
+  "similar": 0.986
+ },
+ "d1_c": {
+  "speaker": "dunn",
+  "text": "Listen for breathing, she says. All I can hear is me.",
   "take": 0,
   "engine": "voxcpm",
-  "seconds": 3.53,
+  "seconds": 2.97,
+  "similar": 0.985
+ },
+ "d1_d": {
+  "speaker": "dunn",
+  "text": "Right. Shovel. Dig, Dunn. It's always dig, Dunn.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 3.19,
+  "similar": 0.989
+ },
+ "d1_e": {
+  "speaker": "dunn",
+  "text": "Oh. Sorry, sir. Didn't hear you there. Nobody ever does.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 3.15,
   "similar": 0.987
  },
  "f2_in": {
@@ -143,6 +167,38 @@
   "seconds": 5.93,
   "similar": 0.992
  },
+ "d3_b": {
+  "speaker": "dunn",
+  "text": "The Listener? I stood next to him once. He told me what I'd had for breakfast.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 4.41,
+  "similar": 0.991
+ },
+ "d3_c": {
+  "speaker": "dunn",
+  "text": "I heard he can hear one start.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 1.63,
+  "similar": 0.981
+ },
+ "d3_run": {
+  "speaker": "dunn",
+  "text": "Who left that running? Was that me? I bet that was me.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 3.47,
+  "similar": 0.987
+ },
+ "d3_off": {
+  "speaker": "dunn",
+  "text": "There. Off. Lovely and quiet. I hate it.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 3.48,
+  "similar": 0.987
+ },
  "f4_in": {
   "speaker": "finn",
   "text": "Lantern House. The bell covers you. The quiet doesn't. I'll lose you in there. Too much stone.",
@@ -150,6 +206,30 @@
   "engine": "voxcpm",
   "seconds": 5.93,
   "similar": 0.991
+ },
+ "d4_a": {
+  "speaker": "dunn",
+  "text": "Big, isn't it? You can hear how big it is. Hello. Hello. Hello.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 3.41,
+  "similar": 0.987
+ },
+ "d4_b": {
+  "speaker": "dunn",
+  "text": "Oh, I made it do it again.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 1.24,
+  "similar": 0.972
+ },
+ "d5_post": {
+  "speaker": "dunn",
+  "text": "Guard the door, Dunn. Don't move, Dunn. Don't touch the round room, Dunn. It carries.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 3.77,
+  "similar": 0.99
  },
  "f5_in": {
   "speaker": "finn",
@@ -166,6 +246,22 @@
   "engine": "voxcpm",
   "seconds": 5.35,
   "similar": 0.99
+ },
+ "d5_a": {
+  "speaker": "dunn",
+  "text": "Who's that? You're right behind me.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 1.72,
+  "similar": 0.985
+ },
+ "d5_b": {
+  "speaker": "dunn",
+  "text": "I'm turning round. I'm turning round now.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 2.51,
+  "similar": 0.98
  },
  "f6_in": {
   "speaker": "finn",
