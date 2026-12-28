@@ -53,4 +53,4 @@ Nothing here ships with the games. All of it may be used commercially, code and 
 | Whisper base.en through faster-whisper | whether words come through | MIT |
 | WeSpeaker ECAPA, trained on VoxCeleb | telling voices apart | Apache 2.0 code, CC BY 4.0 weights |
 
-The rest is ours. We found nothing ready made for telling a game's places apart or for pacing.
+The rest is ours. The one ready-made echo meter we tried, blind-rt60 (MIT), called a room with no echo at all 1.9 seconds and a 5-second hall 2.7 to 3.4, because it takes the scrape of a footstep for echo. Ours said under 0.7 and 4.2 to 4.8. A short search found nothing ready made for telling a game's places apart or for pacing.
