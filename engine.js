@@ -251,14 +251,32 @@ function endless(ctx){
   }
   return b;
 }
-/* How a room lets go of each pitch. Five bands, split at SPLIT; the middle one keeps the time the chapter asked for.
-   Bass hangs on a little longer. Treble goes sooner: sooner still where `dark` says the walls are soft, and never later than
-   the air allows (ISO 9613-1, 15 degrees, 60% damp). */
-const SPLIT=[350,1400,4000,8000], CENTRE=[200,800,2400,5600,11000], AIR=[.0008,.0035,.013,.052,.17],
-  THROWN=[1.05,1,.85,.7,.5];                           // a mouth or a boot sends its treble forwards, so less of it reaches the room
-function fades(secs,dark){                              // extra loss for each band, in nepers a second
-  const own=6.91/Math.max(.12,secs*.62);                // what the shared envelope already does
-  return CENTRE.map((f,i)=>i===0?own*(1/1.22-1):i===1?0:own*Math.min(3,.12*(i-1)+Math.pow(f/Math.max(2200,dark*1.5),1.2)*.55)+6.91*343*AIR[i]/60);
+/* How long a room holds each pitch, from how long it holds 1 kHz. The fits are to 37 measured rooms (realism/measured.json):
+   treble goes sooner the longer the room rings, because the air takes it. `dark` then says how soft the walls are. */
+const HELD=[[63,.88,.02,1.3],[250,.84,.03,1.3],[500,.92,.02,1.1],[1000,1,0,1],[2000,.765,.203,1],[4000,.654,.437,.88],[8000,.733,.964,.75],[16000,.925,2.294,.6]];   // the last number: never longer than this share of 1 kHz
+function holds(mid,dark){
+  const soft=clamp(3300/dark,.8,2.2),rate=HELD.map(([f,k,c,most])=>[Math.log(f),Math.log(Math.max(k/mid+c,1/(mid*most))*(f>1000?1+(soft-1)*Math.min(1,Math.log2(f/1000)/2):1))]);
+  return f=>{const x=Math.log(Math.max(63,f));let i=1;while(i<rate.length-1&&x>rate[i][0])i++;const [p,u]=rate[i-1],[q,v]=rate[i];return Math.exp(-(u+(v-u)*clamp((x-p)/(q-p),0,1)));};
+}
+/* The late sound: noise made a fortieth of a second at a time, each pitch fading at its own rate. The ears agree in the bass and not above it. */
+const WN=1024,WC=Array.from({length:WN/2},(_,i)=>Math.cos(2*Math.PI*i/WN)),WS=Array.from({length:WN/2},(_,i)=>Math.sin(2*Math.PI*i/WN)),WW=Array.from({length:WN},(_,i)=>Math.sin(Math.PI*(i+.5)/WN));
+function toWave(re,im){
+  for(let i=1,j=0;i<WN;i++){let b=WN>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t;}}
+  for(let m=2;m<=WN;m<<=1){const h=m>>1,q=WN/m;for(let i=0;i<WN;i+=m)for(let j=0;j<h;j++){const c=WC[j*q],s=WS[j*q],a=i+j,b=a+h,x=re[b]*c-im[b]*s,y=re[b]*s+im[b]*c;re[b]=re[a]-x;im[b]=im[a]-y;re[a]+=x;im[a]+=y;}}
+}
+function late(L,R,sr,mid,dark,loud,random){
+  const n=L.length,half=WN/2,last=holds(mid,dark),g=new Float64Array(half),keep=new Float64Array(half),same=new Float64Array(half),re=new Float64Array(WN),im=new Float64Array(WN);let all=0;
+  for(let k=1;k<half;k++){const f=k*sr/WN;
+    // a one-pole wall, and a mouth or a boot sends its treble forwards, so less of it reaches the room
+    g[k]=f<30?0:1/Math.sqrt(1+(f/dark)**2)/Math.sqrt(1+(f/7000)**2);all+=g[k]*g[k];
+    keep[k]=Math.exp(-6.91*half/sr/last(f));same[k]=clamp(1.15-f/550,0,.95);}
+  const scale=loud/Math.sqrt(all*2),bell=()=>(random()+random()+random()+random()-2)*1.732;
+  for(let at=-half;at<n;at+=half){
+    re.fill(0);im.fill(0);
+    for(let k=1;k<half;k++){const a=g[k]*scale;g[k]*=keep[k];if(a<1e-8)continue;
+      const p=bell()*a,q=bell()*a,s=same[k],d=Math.sqrt(1-s*s),u=s*p+d*bell()*a,v=s*q+d*bell()*a;re[k]=p-v;im[k]=q+u;re[WN-k]=p+v;im[WN-k]=u-q;}
+    toWave(re,im);for(let i=Math.max(0,-at);i<WN&&at+i<n;i++){L[at+i]+=re[i]*WW[i];R[at+i]+=im[i]*WW[i];}
+  }
 }
 const blunt=(sr,dark)=>Math.round(clamp(sr/Math.min(dark,5000)*.9,9,46));
 function impulse(ctx,secs,wet,dark,size,kind){
@@ -273,19 +291,8 @@ function impulse(ctx,secs,wet,dark,size,kind){
   let rs=2166136261;for(const c of [sr,secs,dark,size].join('|'))rs=Math.imul(rs^c.charCodeAt(0),16777619)>>>0;
   const roomRandom=()=>{rs=(Math.imul(1664525,rs)+1013904223)>>>0;return rs/4294967296};
   // Walls and air take the treble first, so each pitch dies at its own rate. A single rate for all of them is heard as hiss.
-  const fall=fades(secs,dark), bands=fall.length, cut=SPLIT.map(f=>1-Math.exp(-2*Math.PI*f/sr)), keep=fall.map(k=>Math.exp(-k/sr));
-  for(const D of [L,R]){
-    const g=THROWN.slice(), p=new Float64Array(bands), q=new Float64Array(bands); let v=0,c=1,s1=0,s2=0;
-    for(let i=0;i<n;i++){
-      const e=Math.pow(1-i/n,2)*Math.exp(-4.6*i/n)*Math.min(1,i/(size*sr*2));
-      v=v*a+(1-a)*(roomRandom()*2-1); let rest=v, y=0;
-      for(let k=0;k<bands-1;k++){p[k]+=(rest-p[k])*cut[k];q[k]+=(p[k]-q[k])*cut[k];y+=q[k]*g[k];rest-=q[k];g[k]*=keep[k];}
-      y+=rest*g[bands-1]; g[bands-1]*=keep[bands-1];
-      // the further a sound has come the more of its top the air has kept, so the whole tail closes down as it goes
-      if(!(i&255))c=1-Math.exp(-2*Math.PI*Math.min(18000,3600/Math.sqrt(i/sr+.02))/sr);
-      s1+=(y-s1)*c; s2+=(s1-s2)*c; D[i]=s2*e;
-    }
-  }
+  late(L,R,sr,Math.max(.13,secs*.9),dark,.577*Math.sqrt((1-a)/(1+a)),roomRandom);
+  for(let i=0;i<n;i++){const e=Math.min(1,i/(size*sr*2))*Math.min(1,(n-i)/(.25*n));L[i]*=e;R[i]*=e;}
   for (let k = 0; k < 7; k++) {
     const t = size * (1 + k * .8 + roomRandom() * .5), side = k % 2 ? 1 : -1, itd = .0005 * side, g = .5 * Math.pow(.72, k);
     const i = Math.floor(t * sr), j = Math.floor((t + itd) * sr), w = blunt(sr, dark), one = g * 1.4 / Math.sqrt(w);
