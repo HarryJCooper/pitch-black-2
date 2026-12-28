@@ -828,7 +828,7 @@ PB.epicParts.push(({PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,t
  }
  async function underBells(){
    const len=19.4,w=state('bell-frame',{y:0,len,following:false,steps:0,companionSteps:0});
-   S.area='Under the bells';put(0,0);mode('epc-passage');
+   S.area='Under the bells';put(0,0);PB.acoustics?.enter('bells-passage');mode('epc-passage');
    const steps=passageSteps();
    let partner=.75,nextFoot=.32,side=-1,after=PB.now()+.61,ring=null,previous=-1;
    const charPos={fix:true,x:-.71,z:-1.09,g:1.16,wet:.14};
@@ -876,7 +876,7 @@ PB.epicParts.push(({PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,t
  // weight in stages, so a one-finger player can release to recover.
  async function catches(knockGap){
    const world=state('hand-brace',{index:1,len:1,y:0,lean:0,windSide:-1,windOn:true,slips:0,weight:0,charlieLoad:0,knocks:0,ready:false});
-   S.area='The counterweight';put(0,0);PB.setRoom(.7,.23,2600,.018);
+   S.area='The counterweight';put(0,0);PB.acoustics?.enter('bells-weight');PB.setRoom(.7,.23,2600,.018);
    const c={fix:true,x:-.78,z:-.56,g:1.12,wet:.085};
    fx('pass_pull0',{...c,g:.72,mode:'poi'});await wait(.19);
    await say('nf_hand_load',c,{gap:.065});
@@ -933,7 +933,7 @@ PB.epicParts.push(({PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,t
    const sections=[{side:-1,len:9},{side:1,len:12}];
    for(let i=0;i<sections.length;i++){
      const {side,len}=sections[i],w=state('handrail',{section:i+1,side,len,x:0,y:0,ready:false,recoveries:0,stops:0,invited:false});
-     S.area=i?'Far rail':'Near rail';put(0,0);
+     S.area=i?'Far rail':'Near rail';put(0,0);PB.acoustics?.enter('bells-rail',{far:!!i,len});
      PB.setRoom(...(i===0?[1.35,.38,2700,.045]:[2.6,.57,1850,.07]));
      const water=play('ns5_water_steady',{loop:true,x:i===0?.8:-1.2,z:-len*.58,y:i===0?-1.8:-3.0,g:i===0?.24:.31,ref:5,wet:i===0?.28:.40});
      const gapStart=len*(i===0?.41:.57),gapEnd=gapStart+(i===0?1.25:1.75);
@@ -1146,7 +1146,7 @@ PB.epicParts.push(({PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,t
       await say('nf_hand_rail',charPos,{gap:.15});water.stop(.25);
       await handRail(!!knockGap);
       const sigh=fx('last_steady',{fix:true,x:-.73,z:-.58,g:.39,mode:'poi',wet:.115});
-      await wait(.978);await sayc('h20',charPos);sigh.stop(.23);
+      await wait(.978);await sayc('h20',charPos);sigh.stop(.23);PB.acoustics?.leave();
     }else{
       S.area='The bell yard';state('escape-run');PB.setRoom(.7,.17,5500,.035);
       const yard=play('ep_rail_amb',{loop:true,mode:'bed',g:.19,rate:.95});

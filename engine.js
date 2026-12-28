@@ -276,6 +276,11 @@ const exaggerate=(secs,wet,dark,size)=>[
   clamp(apart(size,.026,1.3),.004,.13)];
 function setRoom(secs, wet, dark = 4000, size = .02, kind) {
   roomSpec=exaggerate(secs,wet,dark,size);if(kind)roomSpec.push(kind);
+  // Inside the acoustic world the rooms themselves reverberate.
+  if(!PB.acoustics?.active)buildRoom();
+}
+function buildRoom(){
+  const wet=roomSpec[1];
   const b=impulse(ctx,...roomSpec);
   // Crossfade between spaces to preserve the preceding tail through an archway.
   const old=room, oldG=roomG, t=ctx.currentTime;
@@ -290,6 +295,15 @@ function setRoom(secs, wet, dark = 4000, size = .02, kind) {
   }
 
 }
+
+// Hand the shared reverb over to the acoustic world, or take it back.
+PB.classicRoom=on=>{
+  if(on){if(!room&&roomSpec&&ctx&&ctx.state!=='closed')buildRoom();return;}
+  if(!room)return;
+  const old=room,oldG=roomG,inlet=roomIn;room=roomG=null;
+  oldG.gain.setTargetAtTime(0,ctx.currentTime,.18);
+  setTimeout(()=>{try{inlet.disconnect(old);old.disconnect();oldG.disconnect();}catch(e){}},1100);
+};
 
 // ---- loading: everything downloads once, and is decoded only while a scene needs it
 // Keep a bounded compressed cache. The offline app reads whole FLAC packs,
@@ -451,6 +465,8 @@ function standardPanner(device){
   pan.panningModel='HRTF';pan.distanceModel='linear';pan.rolloffFactor=0;
   return pan;
 }
+PB.standardPanner=standardPanner;
+Object.defineProperty(PB,'mixer',{get:()=>mixer});
 PB.replaceFailedPanners=device=>{
   if(device!==ctx||device.state==='closed')return;
   // Preserve each playing or held buffer and its filter. Replace just the
@@ -522,6 +538,7 @@ class Src {
       input.connect(this.lp); this.lp.connect(this.vol); this.vol.connect(this.pan.input||this.pan); this.pan.connect(this.mode === 'poi' ? poi : world); this.tail(1,graph);
       this.place(true,ctx);
     }
+    PB.acoustics?.join(this,ctx);
   }
   // Integrate changes in engine and creature pitch on the game clock.
   // Constant-rate speech stays sample-aligned, including clips with offsets.
@@ -570,6 +587,7 @@ class Src {
   }
   dispose(){
     if(this.dead)return;
+    PB.acoustics?.end(this);
     this.dead=true;srcs.delete(this);
     if(this.routeFrom){
       this.routeFrom.routeTaps?.delete(this);
@@ -589,12 +607,15 @@ class Src {
   place(snap,device=ctx) {
     if(this.disposeAt!==undefined&&now()>=this.disposeAt){this.dispose();return;}
     if (!this.pan || this.dead || this.stopping) return;
-    const p = this.fix ? { r: this.x, f: -this.z, d: Math.hypot(this.x, this.z), a: Math.atan2(this.x, -this.z) } : rel(this.x, this.z);
-    const d = Math.hypot(p.d, this.y); this.d = d; this.a = p.a;
+    // In the acoustic world a sound arrives round corners and through walls,
+    // from where it really seems to come from, instead of straight at you.
+    const heard=PB.acoustics?.hear(this);
+    const p = heard || (this.fix ? { r: this.x, f: -this.z, d: Math.hypot(this.x, this.z), a: Math.atan2(this.x, -this.z) } : rel(this.x, this.z));
+    const y = heard ? heard.y : this.y, d = Math.hypot(heard ? heard.len : p.d, y); this.d = d; this.a = p.a;
     let far=this.ref / (this.ref + Math.max(0, d - 1));
     // A line meant for the player still sounds far away (dull, with more room), but never drops below hearing.
     if(this.voiceLane==='script')far=Math.max(far,.46);
-    let g = this.g * this.trim * (this.routeGain??1) * far, f = 20000 / (1 + d * .035);
+    let g = this.g * this.trim * (heard ? 1 : this.routeGain??1) * far, f = 20000 / (1 + d * .035);
     // Over still water at night: falls away at half the usual rate, and keeps its edges.
     if(this.far){far=Math.sqrt(far);f=Math.max(f,9500);}
     const back = clamp((Math.abs(p.a) - 1.5) / 1.4, 0, 1);          // behind you: duller and a touch quieter
@@ -604,7 +625,8 @@ class Src {
     let occ=this.occ||0;
     // Sound through a solid wall is softer and darker, but is not silenced.
     // Doorway cues opt out; fixed-to-head controls and voices are unaffected.
-    if(PB.map&&!this.fix&&!this.skipMap){if(snap||!this.mapAt||now()>this.mapAt){this.mapAt=now()+.18;this.wallOcc=PB.map.sight(me,this)?0:.72;}occ=Math.max(occ,this.wallOcc||0,this.mapOcc||0);}
+    if(heard){occ=0;g*=heard.g;f=Math.min(f,heard.cut);}
+    else if(PB.map&&!this.fix&&!this.skipMap){if(snap||!this.mapAt||now()>this.mapAt){this.mapAt=now()+.18;this.wallOcc=PB.map.sight(me,this)?0:.72;}occ=Math.max(occ,this.wallOcc||0,this.mapOcc||0);}
     // More than life here too: a wall takes nearly all the treble, so round a corner
     // is unmistakable. Words and warnings keep enough to be understood.
     if(occ){const plain=this.voiceLane==='script'||this.voiceLane==='hint'||this.priority==='critical';
@@ -629,7 +651,7 @@ class Src {
       this.params.set(ap,v);
       if(snap)ap.value=v;else ap.setTargetAtTime(v,t,tc);
     };
-    const X = p.r * k, Y = this.y * k, Z = -p.f * k;
+    const X = p.r * k, Y = y * k, Z = -p.f * k;
     if (this.pan.positionX) { set(this.pan.positionX, X); set(this.pan.positionY, Y); set(this.pan.positionZ, Z || -.001); }
     else if(snap||!this.lastPos||Math.hypot(X-this.lastPos[0],Y-this.lastPos[1],Z-this.lastPos[2])>.003){
       // Measured FIR crossfade may briefly defer. Commit the coordinate
@@ -645,6 +667,7 @@ class Src {
     // is shared, so only its world-channel inputs receive the same intended
     // attenuation. Speech and navigational/gameplay cue depth survives
     // turning environment volume down; zoom leaves a small natural tail.
+    if(PB.acoustics?.send(this,device))return;
     const directVoice=this.voiceLane==='script'||this.voiceLane==='hint'||this.voiceLane==='direct';
     set(this.send.gain,this.wet*clamp(.35+d/12,.35,2.2)*(directVoice&&this.voiceRole!=='tan'?1-.42*levels.clarity:1));
   }
@@ -656,6 +679,7 @@ class Src {
       else this.s.stop(t+duration*1.6+.02);
     }catch(e){if(this.routeFrom)this.dispose();}
     for(const tap of [...(this.routeTaps||[])])tap.stop(duration);
+    PB.acoustics?.quiet(this,duration);
     this.g=0;if(this.voiceRole)PB.onVoiceStop?.(this);
   }
   // Immediate cut is reserved for interrupted title audio. Shared doorway
@@ -665,6 +689,7 @@ class Src {
     try{this.vol.gain.cancelScheduledValues(t);this.vol.gain.setValueAtTime(0,t);}catch(e){}
     if(this.routeFrom){this.dispose();return;}
     for(const tap of [...(this.routeTaps||[])])tap.cut();
+    PB.acoustics?.quiet(this,.003);
     try{this.s.stop(t);}catch(e){}
   }
   fade(g, s = .5) { this.g = g; if (!this.pan && this.vol) this.vol.gain.setTargetAtTime(g, ctx.currentTime, s / 3); }
@@ -745,7 +770,7 @@ async function reconnectAudio(current){
       graph[name].frequency.value=previous[name].frequency.value;
     }
     let space=null,returnGain=null;
-    if(roomSpec){
+    if(roomSpec&&!PB.acoustics?.active){
       space=next.createConvolver();space.buffer=impulse(next,...roomSpec);
       returnGain=next.createGain();returnGain.gain.value=roomSpec[1];
       graph.roomIn.connect(space);space.connect(returnGain);returnGain.connect(graph.master);
@@ -757,6 +782,7 @@ async function reconnectAudio(current){
     commitSources(replacements);
     useMixer(graph);
     PBHRTF.deviceChanged?.(next);
+    PB.acoustics?.rebuild();
     room=space;roomG=returnGain;retiringRoom=null;spatialReady=null;
     clockSeen=-1;clockStill=0;
     closeDevice(previous.ctx);
@@ -808,7 +834,7 @@ function frame() {
   busTarget(musicSpeech.gain,1-(.47+.24*levels.clarity)*PB.focus,PB.focus>0.25?.045:.12);
   // AudioParams smooth between updates. Keep game/input ticks at display rate;
   // 30Hz spatial updates avoid redundant HRTF convolution churn on A15.
-  if(t-lastSpatial>=.029){lastSpatial=t;for(const s of srcs)s.place();}
+  if(t-lastSpatial>=.029){lastSpatial=t;PB.acoustics?.frame({ambience:levels.ambience,focus:worldFocus*world.gain.value,clarity:levels.clarity});for(const s of srcs)s.place();}
   for (const w of [...waits]) {
     if (w.r !== run) { waits.delete(w); w.ok(); continue; }
     const hit = w.fn ? w.fn() : false;
@@ -816,7 +842,7 @@ function frame() {
   }
 }
 requestAnimationFrame(frame);
-function cancel(immediate=false) { run++; pinned=new Set();pruneRaw(); variationState.clear(); for (const w of [...waits]) { waits.delete(w); w.ok(); } ticks.clear(); if(immediate){for(const s of [...srcs])s.cut();}else silence(.1); PB.zoomOn = false; PB.focusEnd = 0; PB.focus = 0; PB.map=null; }
+function cancel(immediate=false) { run++; pinned=new Set();pruneRaw(); variationState.clear(); for (const w of [...waits]) { waits.delete(w); w.ok(); } ticks.clear(); if(immediate){for(const s of [...srcs])s.cut();}else silence(.1); PB.zoomOn = false; PB.focusEnd = 0; PB.focus = 0; PB.map=null; PB.acoustics?.leave(); }
 
 Object.assign(PB, { start, resumeAudio, reconnectAudio, freezeGame, thawGame, isFrozen, prepareSpeech, busy: () => waits.size > 0, setRoom, setLevels, need, fetchAll, play, silence, wait, until, cancel, Stop, me, rel, clamp, rnd, pick, ticks, srcs, now,
   mixSnapshot:()=>({voiceFocus:PB.focus,scoreVoiceGain:musicSpeech?.gain?.value??1,scoreSceneGain:music?.gain?.value??.5,playerMusic:levels.music,worldSpeechGain:worldG?.gain?.value??1,ambientWetGain:ambientRoomGain?.gain?.value??1,clarity:levels.clarity,renderTrimDb:-2.5}),
