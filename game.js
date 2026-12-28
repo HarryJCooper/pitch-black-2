@@ -309,9 +309,9 @@ const speakerName=id=>id===PB.lineTake('e1')||id===PB.lineTake('e2')||id==='e1'|
 function caption(id) { const l = L[id], c = $('cap'); c.replaceChildren(); delete c.dataset.id; if (!l || !S.caps) return; const w = speakerName(id); if (w) { const b = document.createElement('b'); b.textContent = w; c.append(b, ' '); } c.append(l[1]); c.dataset.id = id; }
 const uncap = id => { if ($('cap').dataset.id === id) caption(asked || ''); };
 // where each voice sits if the scene does not say
-const HOME = { sys: { mode: 'self', g: .9, wet: 0 }, pro: { mode: 'self', g: .85, wet: .025 }, ear: { fix: true, x: .5, z: -.12, g: 1.35, ref: 3, wet: .02 }, finn: { fix: true, x: .15, z: -1.1, g: 1.1, ref: 3, wet: .1 }, tan: { x: 6, z: -14, y: 6, g: 2.2, ref: 5, wet: .7 } };
+const HOME = { sys: { mode: 'self', g: .9, wet: 0 }, pro: { mode: 'self', g: .85, wet: .025 }, ear: { fix: true, x: 0, z: -.5, g: 1.35, ref: 3, wet: .02 }, finn: { fix: true, x: 0, z: -1.1, g: 1.1, ref: 3, wet: .1 }, tan: { x: 6, z: -14, y: 6, g: 2.2, ref: 5, wet: .7 } };
 // Anyone the scene forgot to place stands next to you. Without this they spoke from inside your own head.
-const BESIDE={fix:true,x:.55,z:-1.1,g:1.15,ref:3,wet:.11};
+const BESIDE={fix:true,x:0,z:-1.1,g:1.15,ref:3,wet:.11};
 /* One line of dialogue. Resolves when it ends, or as soon as the player skips it. */
 function narrativeBeat(l) {
   // Meaning, not a random timer: sharp calls and closely exchanged questions
@@ -874,10 +874,10 @@ function footstep(side,{surface='stone',g=1,wet=.2,rate=1,turn=false,run=false,s
   if(!test)S.steps=(S.steps||0)+1;
   // Heel and toe already occupy the same take. A single source follows
   // the listener and sits below them, separate from the directional lens.
-  const reach=(turn?.11:run?.39:.26)*(test?1:rnd(.9,1.09));
+  const reach=(turn?.05:run?.16:.10)*(test?1:rnd(.9,1.09));
   const weight=g*levels.footsteps*1.19*(1-.32*PB.focus)*(test?1:rnd(.947,1.046));
   const s=fx(n,{fix:true,mode:'poi',ownFoot:true,invariant:true,
-    x:side*(turn?.205:.145)*(test?1:rnd(.90,1.08)),y:-1.43,z:-reach,ref:3.4,wet:Math.min(.49,wet*.89),
+    x:side*(turn?.055:.04)*(test?1:rnd(.90,1.08)),y:-1.5,z:-reach,ref:3.4,wet:Math.min(.49,wet*.89),
     g:weight,rate:clamp(rate,.958,1.045)*(test?1:rnd(.984,1.017))});
   if(!test&&!s.dead)wetSole(side,surface,turn,s);
   return s;
