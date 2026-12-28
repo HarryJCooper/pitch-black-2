@@ -152,7 +152,8 @@ S.push({title:'The wash house',make(){
     if(k.level&&(g.t>k.until||hyp(D.x+18.6,D.z+24.5)<1.6)){k.level=0;g.fx('works_tooth0',{x:k.x,z:k.z,room:'boiler',g:1.2,ref:6});if(hyp(D.x+18.6,D.z+24.5)<4)g.bark(D,'d3_off');}
     // It is only as loud as the doors let it be. Open one, and they hear it.
     if(k.level&&(L.call=(L.call||0)-dt)<0){L.call=1.2;for(const id of ['dunn','gate']){const q=g.G[id];if(q.state!=='search')g.w.noise(k.x,k.z,45,'decoy');}}
-    L.sw=(L.sw??1)-dt;const m=g.w.me;if(L.sw<0){L.sw=rnd(2.5,5);if(!g.now)g.fx(pick(['pail_fill','pail_rattle','slap0','slap3']),{x:3.6+rnd(-.6,.6),z:-14.2,room:'wash',y:-.6,g:.75,ref:4,wet:1});}
+    L.sw=(L.sw??1)-dt;const m=g.w.me;if(L.sw<0){// She scrubs in fours, then wrings it out. Nowhere else has that, so it says where you are from any of the rooms.
+      const n=L.scrub=((L.scrub??-1)+1)%6;L.sw=n<4?.52:1.1;if(n<4)g.fx(n%2?'slap0':'slap3',{x:3.6,z:-14.2,room:'wash',y:-.6,g:g.now?.5:1.05,ref:6,wet:1,rate:n%2?1.15:.95});else if(n===4)g.fx('pail_fill',{x:3.8,z:-14.2,room:'wash',y:-.6,g:g.now?.4:.8,ref:5,wet:1});}
     if(m.room==='sheets'&&L.brush!==undefined&&m.still===0){L.brush-=dt;if(L.brush<0){L.brush=rnd(1.2,2.2);g.fx('cloth',{fix:true,x:pick([-.5,.5]),z:-.2,g:.35,wet:.05});}}else L.brush??=.8;};
   L.onAlert=()=>{};
   L.script=async g=>{
@@ -188,8 +189,8 @@ S.push({title:'The lake',make(){
   L.script=async g=>{
     const m=g.w.me,D=g.G.dunn,E=g.G.examiner;for(const id of ['bank','boat','post'])g.G[id].bark=k=>k==='no'?'b_fish':undefined;
     await g.until(()=>m.room==='lake'||g.t>9);await g.wait(.8);await g.finn('f_lake_in',{urgent:true});await g.wait(.7);
-    const far={ref:46,g:1.5,wet:.2};await g.talk([['lk_d1',D,far],['lk_e1',E,far],['lk_d2',D,far],['lk_e2',E,{...far,gap:1.1}],['lk_d3',D,far]]);
-    D.off=E.off=true;await g.wait(.8);g.finn('f_lake_two',{within:30});
+    const far={ref:46,g:1.5,wet:.2};await g.talk([['lk_d1',D,far],['lk_e1',E,{...far,gap:3.6}],['lk_d2',D,far],['lk_e2',E,{...far,gap:1.1}],['lk_d3',D,far]]);
+    D.off=E.off=true;await g.wait(3);g.finn('f_lake_two',{within:30});
     (async()=>{await g.until(()=>L.ups>0);await g.wait(1);g.finn('f_lake_under',{within:14});})().catch(()=>{});
     await g.until(()=>m.room==='steps');await g.wait(.4);await g.finn('f_lake_out',{urgent:true});await g.wait(.8);g.done();
   };
@@ -328,7 +329,7 @@ S.push({title:'The Listener',make(){
     await g.until(()=>m.room==='stacks');g.finn('f6_breath',{within:25});
     (async()=>{await g.wait(9);await g.until(()=>C.state==='patrol'&&!g.now&&hyp(C.x-m.x,C.z-m.z)<16);await g.talk([['c6_a',C]]);await g.wait(16);await g.until(()=>C.state==='patrol'&&!g.now);await g.talk([['c6_b',C]]);})().catch(()=>{});
     await g.until(()=>g.items[0].gone);C.off=true;const d=g.w.doors[1];if(d.open)g.shut(d,false,'you');L.breath=false;
-    await g.wait(1);await g.finn('f6_tape',{urgent:true});await g.wait(.6);g.own('tapeon',.8);const h=g.fx('tapehiss',{flat:true,bus:'direct',g:1.2,wet:0,loop:true});await g.wait(1.2);
+    await g.wait(1);await g.finn('f6_tape',{urgent:true});await g.wait(.6);g.own('tapeon',.8);const h=g.fx('tapehiss',{flat:true,bus:'direct',g:.55,wet:0,loop:true});await g.wait(1.2);
     const s=g.now=g.speak('e6_tape',{x:m.x,z:m.z-1,room:m.room,g:.95,ref:4});await g.until(()=>g.t>=s.end+.6);g.now=null;h.stop(.05);g.own('last_stop',.7);await g.wait(1.6);
     await g.finn('f6_after',{urgent:true});await g.wait(1.6);g.done();
   };
@@ -377,6 +378,8 @@ S.push({title:'Make some noise',make(){
     checks:[[0,3.5,0],[5,-15.6,0,m=>m.room==='engine'],[-5,-32.4,0,m=>m.room==='loft']]};
   L.tick=(g,dt)=>{
     const D=g.G.dunn;
+    // The shaft along the roof never stops: one slow iron tooth after another, whatever else is running.
+    if((L.shaft=(L.shaft??.5)-dt)<0){L.shaft=.95;L.cog=!L.cog;const R=g.w.me.room;if(R!=='out')g.fx(L.cog?'works_tooth1':'works_tooth2',{x:0,z:clamp(g.w.me.z-2,-45,-1),room:R==='cell'?'press':R,y:3.6,g:g.now?.22:.5,ref:5,rate:.62});}
     for(const id of ['press','engine','wheel']){const k=g.masks[id];if(!k.level)continue;
       if(hyp(D.x-k.x,D.z-k.z)<1.7&&D.state!=='alert'){k.fix=(k.fix||0)+dt;if(k.fix>4.5){k.level=0;k.fix=0;}}
       if(g.t>k.until)k.level=0;
