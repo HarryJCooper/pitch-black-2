@@ -2,7 +2,7 @@
 
 Harry's own remarks after listening go above everything here.
 
-1. **Big rooms a little too dark, tanks too bright.** The sound tools thread, on 2.7: halls that ring 1 to 3 seconds are 15 to 25 dB under real ones at 8 kHz after 0.3 s. Hush's tank starts 5 to 8 dB over the brightest real room, episode 2's cistern 10 to 12.
+1. **Told apart from real rooms.** A small model can tell our rooms from real ones 86 to 90 times in 100 (50 is guessing; real sets against each other are about 70). What gives ours away: too smooth late on, too much between 30 and 60 ms, too little between 3 and 8 ms, always fading in a straight line, and all alike. Real talkers walking about lose 2 to 3 dB more of their own rise and fall at 2 kHz than ours do.
 2. **Room sound with a direction.** The tail is even all round. In a corridor it should be stronger along it.
 3. **Doorways, further.** doors.py is 3.3 dB off on average. The worst is a door leaf standing open between you and the talker (hallway from two): real rooms are 9 dB quieter in the bass there. Two things in a row are added up, not solved together, and a step of 5 dB is left where one thing takes over from another.
 4. **Score more of what isn't scored.** Corridors with turns, a talker turned away, and rooms next door through a closed door. Same rule: a licence that allows commercial use.

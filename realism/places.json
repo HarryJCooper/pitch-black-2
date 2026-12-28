@@ -1,0 +1,149 @@
+{
+ "about": "How long 500 Hz to 16 kHz last, in seconds, in 18 more real places (the median of every position recorded). Credits: /README.md. Sets: OpenAIR (University of York), Aachen Cathedral chapel, House of Commons project, ECIRS classroom, FLAIR, Ilmenau conference room, all CC BY 4.0.",
+ "places": {
+  "aachen_chapel": [
+   4.73,
+   4.38,
+   3.48,
+   2.24,
+   1.08,
+   0.61
+  ],
+  "holywell_music_room": [
+   1.38,
+   1.39,
+   1.39,
+   1.2,
+   0.91,
+   0.52
+  ],
+  "house_of_commons": [
+   1.18,
+   1.35,
+   1.33,
+   1.0,
+   0.63,
+   0.34
+  ],
+  "oxford_convocation_house": [
+   2.12,
+   2.39,
+   2.34,
+   1.8,
+   1.19,
+   0.57
+  ],
+  "oxford_divinity_school": [
+   2.65,
+   2.63,
+   2.54,
+   1.79,
+   1.12,
+   0.49
+  ],
+  "flair_room": [
+   0.29,
+   0.27,
+   0.28,
+   0.29,
+   0.25,
+   0.2
+  ],
+  "ilmenau_conference": [
+   0.43,
+   0.57,
+   0.71,
+   0.68,
+   0.62,
+   0.39
+  ],
+  "central_hall_university_york": [
+   1.05,
+   1.1,
+   1.01,
+   0.85,
+   0.6,
+   0.41
+  ],
+  "hamilton_mausoleum": [
+   11.92,
+   9.01,
+   5.85,
+   3.3,
+   1.42,
+   0.62
+  ],
+  "lady_chapel_st_albans_cathedral": [
+   2.46,
+   2.23,
+   2.06,
+   1.59,
+   0.94,
+   0.42
+  ],
+  "r1_nuclear_reactor_hall": [
+   5.18,
+   4.71,
+   3.49,
+   2.34,
+   1.18,
+   0.62
+  ],
+  "sports_centre_university_york": [
+   6.53,
+   5.96,
+   4.82,
+   3.93,
+   2.02,
+   0.95
+  ],
+  "spring_lane_building_university_york": [
+   1.29,
+   0.92,
+   0.93,
+   0.89,
+   0.65,
+   0.32
+  ],
+  "stairway_university_york": [
+   1.14,
+   1.02,
+   0.88,
+   0.86,
+   0.69,
+   0.39
+  ],
+  "terrys_typing_room": [
+   2.86,
+   2.67,
+   2.06,
+   1.37,
+   0.7,
+   0.45
+  ],
+  "tyndall_bruce_monument": [
+   1.61,
+   1.3,
+   1.1,
+   0.75,
+   0.38,
+   0.23
+  ],
+  "york_minster": [
+   8.1,
+   7.75,
+   5.74,
+   3.26,
+   1.32,
+   0.69
+  ],
+  "ecirs": [
+   0.76,
+   0.76,
+   0.81,
+   0.87,
+   0.72,
+   null
+  ]
+ }
+}

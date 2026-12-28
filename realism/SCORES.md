@@ -8,6 +8,7 @@ From 2.3 on there are two more columns, both found after Harry heard a strange s
 
 | version | date | score | decay | direct | ears | thickness | clarity | treble | thin | air | repeat | walk | what changed |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2.9 | 28 Dec 2026 | 0.67 | 0.72 | 1.33 | 0.36 | 0.64 | 1.54 | 1.00 | 0.06 | 0.22 | 0.00 | 0.81 | on a longer ruler, see below, where 2.8 is 0.82. Treble lasts as long as it does in 55 real places; a tank starts as dull as a real mausoleum |
 | 2.8 | 28 Dec 2026 | 0.79 | 0.72 | 1.33 | 0.36 | 0.64 | 1.54 | 2.45 | 0.06 | 0.03 | 0.00 | 0.81 | doors.py: 3.2 dB out of sight (2.5: 4.2), 2.6 dB in sight (2.5: 2.6, 2.7: 3.3). 2.7 took the bass lost in an open doorway off everything, so people in plain sight through one were too quiet. Moving sounds are heard where they are, not half a metre behind at 15 metres a second |
 | 2.7 | 28 Dec 2026 | 0.79 | 0.72 | 1.33 | 0.36 | 0.64 | 1.54 | 2.45 | 0.06 | 0.03 | 0.00 | 0.81 | sound bends round corners, pillars, shelves and doorways as wave theory says. corners.py: typical miss 0.9 dB, was 4.2. doors.py, seven measured walks from room to room: 3.3 dB, was 4.2, and no longer always too loud. Plaster walls stop as much as real ones. Replaces 2.6, which could crash where no way round was found |
 | 2.5 | 28 Dec 2026 | 0.79 | 0.72 | 1.33 | 0.36 | 0.64 | 1.55 | 2.45 | 0.06 | 0.03 | 0.00 | 0.81 | a voice sends each wall what a real talker sends that way. Turned away it loses 15 dB of treble before pushing while the room still answers brightly. Nothing changes without `facing`, and no scored recording has a turned source yet, so the score is the same by construction |
@@ -27,3 +28,5 @@ The first table, before those columns:
 corners.py and doors.py are separate from the score above, because the rooms it was built on have no corners or doorways in them.
 
 The walks in sight were set aside until 2.8. They showed up the fault in 2.7, which was then fixed by its cause, not by turning a number until they fitted. Still, they have been looked at once, so new recordings should take over as the unseen test.
+
+From 2.9 the treble column is judged against 55 places instead of 37 (places.json holds the 18 new ones). The first 37 had hardly anything that rings over 3 seconds, so the old curve was a guess there. On the new ruler 2.8 scores 0.82 with 2.70 for treble; on the old one 2.9 scores 0.79, the same as 2.8. The engine's own curve was fitted to the same 55, so treble is not an unseen test. The sound tools thread keeps places back for that.
