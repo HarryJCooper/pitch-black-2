@@ -1,0 +1,254 @@
+{
+ "finn-0": {
+  "speaker": "finn",
+  "text": "Keep your head down and your feet slow. They can't see you any more than you can see them. All they've got is ears, same as you.",
+  "seed": 700,
+  "engine": "voxcpm",
+  "seconds": 5.76,
+  "compute": 36.85,
+  "rate": 48000
+ },
+ "finn-1": {
+  "speaker": "finn",
+  "text": "Keep your head down and your feet slow. They can't see you any more than you can see them. All they've got is ears, same as you.",
+  "seed": 701,
+  "engine": "voxcpm",
+  "seconds": 6.88,
+  "compute": 8.0,
+  "rate": 48000
+ },
+ "finn-2": {
+  "speaker": "finn",
+  "text": "Keep your head down and your feet slow. They can't see you any more than you can see them. All they've got is ears, same as you.",
+  "seed": 702,
+  "engine": "voxcpm",
+  "seconds": 6.88,
+  "compute": 8.36,
+  "rate": 48000
+ },
+ "finn-3": {
+  "speaker": "finn",
+  "text": "Keep your head down and your feet slow. They can't see you any more than you can see them. All they've got is ears, same as you.",
+  "seed": 703,
+  "engine": "voxcpm",
+  "seconds": 6.88,
+  "compute": 9.1,
+  "rate": 48000
+ },
+ "dunn-0": {
+  "speaker": "dunn",
+  "text": "I said to them, I'm no good with the dark. They said it's all dark, Dunn. I said yes, but some of it's darker, isn't it.",
+  "seed": 700,
+  "engine": "voxcpm",
+  "seconds": 6.56,
+  "compute": 3.77,
+  "rate": 48000
+ },
+ "dunn-1": {
+  "speaker": "dunn",
+  "text": "I said to them, I'm no good with the dark. They said it's all dark, Dunn. I said yes, but some of it's darker, isn't it.",
+  "seed": 701,
+  "engine": "voxcpm",
+  "seconds": 7.2,
+  "compute": 3.7,
+  "rate": 48000
+ },
+ "dunn-2": {
+  "speaker": "dunn",
+  "text": "I said to them, I'm no good with the dark. They said it's all dark, Dunn. I said yes, but some of it's darker, isn't it.",
+  "seed": 702,
+  "engine": "voxcpm",
+  "seconds": 6.72,
+  "compute": 3.72,
+  "rate": 48000
+ },
+ "dunn-3": {
+  "speaker": "dunn",
+  "text": "I said to them, I'm no good with the dark. They said it's all dark, Dunn. I said yes, but some of it's darker, isn't it.",
+  "seed": 703,
+  "engine": "voxcpm",
+  "seconds": 9.92,
+  "compute": 7.47,
+  "rate": 48000
+ },
+ "charlie-0": {
+  "speaker": "charlie",
+  "text": "I don't need them to talk. I can hear the shape of them. The quiet ones are the easiest. They leave a hole in the room.",
+  "seed": 700,
+  "engine": "voxcpm",
+  "seconds": 7.2,
+  "compute": 5.4,
+  "rate": 48000
+ },
+ "charlie-1": {
+  "speaker": "charlie",
+  "text": "I don't need them to talk. I can hear the shape of them. The quiet ones are the easiest. They leave a hole in the room.",
+  "seed": 701,
+  "engine": "voxcpm",
+  "seconds": 16.64,
+  "compute": 8.99,
+  "rate": 48000
+ },
+ "charlie-2": {
+  "speaker": "charlie",
+  "text": "I don't need them to talk. I can hear the shape of them. The quiet ones are the easiest. They leave a hole in the room.",
+  "seed": 702,
+  "engine": "voxcpm",
+  "seconds": 8.32,
+  "compute": 4.17,
+  "rate": 48000
+ },
+ "charlie-3": {
+  "speaker": "charlie",
+  "text": "I don't need them to talk. I can hear the shape of them. The quiet ones are the easiest. They leave a hole in the room.",
+  "seed": 703,
+  "engine": "voxcpm",
+  "seconds": 8.8,
+  "compute": 7.66,
+  "rate": 48000
+ },
+ "examiner-0": {
+  "speaker": "examiner",
+  "text": "I do not repeat myself. You will play the recording again from the beginning, and you will write down everything he says.",
+  "seed": 700,
+  "engine": "voxcpm",
+  "seconds": 8.32,
+  "compute": 8.03,
+  "rate": 48000
+ },
+ "examiner-1": {
+  "speaker": "examiner",
+  "text": "I do not repeat myself. You will play the recording again from the beginning, and you will write down everything he says.",
+  "seed": 701,
+  "engine": "voxcpm",
+  "seconds": 8.16,
+  "compute": 4.06,
+  "rate": 48000
+ },
+ "examiner-2": {
+  "speaker": "examiner",
+  "text": "I do not repeat myself. You will play the recording again from the beginning, and you will write down everything he says.",
+  "seed": 702,
+  "engine": "voxcpm",
+  "seconds": 8.32,
+  "compute": 4.16,
+  "rate": 48000
+ },
+ "examiner-3": {
+  "speaker": "examiner",
+  "text": "I do not repeat myself. You will play the recording again from the beginning, and you will write down everything he says.",
+  "seed": 703,
+  "engine": "voxcpm",
+  "seconds": 7.68,
+  "compute": 3.83,
+  "rate": 48000
+ },
+ "washer-0": {
+  "speaker": "washer",
+  "text": "Mind yourself, son, that floor's soaking. I've had three of them go flying this morning and not one of them said sorry.",
+  "seed": 700,
+  "engine": "voxcpm",
+  "seconds": 6.56,
+  "compute": 3.31,
+  "rate": 48000
+ },
+ "washer-1": {
+  "speaker": "washer",
+  "text": "Mind yourself, son, that floor's soaking. I've had three of them go flying this morning and not one of them said sorry.",
+  "seed": 701,
+  "engine": "voxcpm",
+  "seconds": 7.84,
+  "compute": 4.24,
+  "rate": 48000
+ },
+ "washer-2": {
+  "speaker": "washer",
+  "text": "Mind yourself, son, that floor's soaking. I've had three of them go flying this morning and not one of them said sorry.",
+  "seed": 702,
+  "engine": "voxcpm",
+  "seconds": 7.36,
+  "compute": 7.29,
+  "rate": 48000
+ },
+ "washer-3": {
+  "speaker": "washer",
+  "text": "Mind yourself, son, that floor's soaking. I've had three of them go flying this morning and not one of them said sorry.",
+  "seed": 703,
+  "engine": "voxcpm",
+  "seconds": 8.16,
+  "compute": 32.74,
+  "rate": 48000
+ },
+ "ringer-0": {
+  "speaker": "ringer",
+  "text": "I've been ringing these bells since before you were born. My hands are gone, but the bells don't mind.",
+  "seed": 700,
+  "engine": "voxcpm",
+  "seconds": 8.96,
+  "compute": 40.24,
+  "rate": 48000
+ },
+ "ringer-1": {
+  "speaker": "ringer",
+  "text": "I've been ringing these bells since before you were born. My hands are gone, but the bells don't mind.",
+  "seed": 701,
+  "engine": "voxcpm",
+  "seconds": 6.56,
+  "compute": 15.95,
+  "rate": 48000
+ },
+ "ringer-2": {
+  "speaker": "ringer",
+  "text": "I've been ringing these bells since before you were born. My hands are gone, but the bells don't mind.",
+  "seed": 702,
+  "engine": "voxcpm",
+  "seconds": 7.04,
+  "compute": 13.05,
+  "rate": 48000
+ },
+ "ringer-3": {
+  "speaker": "ringer",
+  "text": "I've been ringing these bells since before you were born. My hands are gone, but the bells don't mind.",
+  "seed": 703,
+  "engine": "voxcpm",
+  "seconds": 8.64,
+  "compute": 17.33,
+  "rate": 48000
+ },
+ "brute-0": {
+  "speaker": "brute",
+  "text": "Nobody comes through this gate. Not tonight. Not ever. You hear me?",
+  "seed": 700,
+  "engine": "voxcpm",
+  "seconds": 5.12,
+  "compute": 11.74,
+  "rate": 48000
+ },
+ "brute-1": {
+  "speaker": "brute",
+  "text": "Nobody comes through this gate. Not tonight. Not ever. You hear me?",
+  "seed": 701,
+  "engine": "voxcpm",
+  "seconds": 5.28,
+  "compute": 6.06,
+  "rate": 48000
+ },
+ "brute-2": {
+  "speaker": "brute",
+  "text": "Nobody comes through this gate. Not tonight. Not ever. You hear me?",
+  "seed": 702,
+  "engine": "voxcpm",
+  "seconds": 7.84,
+  "compute": 9.43,
+  "rate": 48000
+ },
+ "brute-3": {
+  "speaker": "brute",
+  "text": "Nobody comes through this gate. Not tonight. Not ever. You hear me?",
+  "seed": 703,
+  "engine": "voxcpm",
+  "seconds": 7.2,
+  "compute": 6.97,
+  "rate": 48000
+ }
+}
