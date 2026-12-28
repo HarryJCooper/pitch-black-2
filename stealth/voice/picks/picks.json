@@ -258,10 +258,18 @@
  "d5_b": {
   "speaker": "dunn",
   "text": "I'm turning round. I'm turning round now.",
-  "take": 0,
+  "take": 2,
   "engine": "voxcpm",
-  "seconds": 2.51,
-  "similar": 0.98
+  "seconds": 1.82,
+  "similar": 0.971
+ },
+ "d5_c": {
+  "speaker": "dunn",
+  "text": "Nobody. There's nobody. That's worse.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 1.84,
+  "similar": 0.978
  },
  "f6_in": {
   "speaker": "finn",
@@ -303,6 +311,30 @@
   "seconds": 6.23,
   "similar": 0.993
  },
+ "d7_a": {
+  "speaker": "dunn",
+  "text": "Who turned that on?",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 0.99,
+  "similar": 0.973
+ },
+ "d7_b": {
+  "speaker": "dunn",
+  "text": "I can't hear a thing with that going. Off. Off. How do you turn it off?",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 4.92,
+  "similar": 0.987
+ },
+ "d7_c": {
+  "speaker": "dunn",
+  "text": "And now that one. They're doing it on purpose. The machines are doing it on purpose.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 4.23,
+  "similar": 0.991
+ },
  "f8_in": {
   "speaker": "finn",
   "text": "They've stopped the bells. They've stopped everything. I can hear your boots from here.",
@@ -318,6 +350,14 @@
   "engine": "voxcpm",
   "seconds": 5.62,
   "similar": 0.992
+ },
+ "d8_loft": {
+  "speaker": "dunn",
+  "text": "Rats. Oh, good. In the loft. Oh, good.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 2.75,
+  "similar": 0.985
  },
  "f8_both": {
   "speaker": "finn",
@@ -407,6 +447,70 @@
   "seconds": 2.04,
   "similar": 0.987
  },
+ "d_huh1": {
+  "speaker": "dunn",
+  "text": "Hello?",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 0.47,
+  "similar": 0.937
+ },
+ "d_huh2": {
+  "speaker": "dunn",
+  "text": "What was that?",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 0.75,
+  "similar": 0.969
+ },
+ "d_huh3": {
+  "speaker": "dunn",
+  "text": "I heard that. I definitely heard that.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 2.02,
+  "similar": 0.985
+ },
+ "d_near": {
+  "speaker": "dunn",
+  "text": "There's someone here, isn't there. Don't say yes.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 2.25,
+  "similar": 0.987
+ },
+ "d_no1": {
+  "speaker": "dunn",
+  "text": "Nothing. It's always nothing.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 1.65,
+  "similar": 0.979
+ },
+ "d_no2": {
+  "speaker": "dunn",
+  "text": "Just the pipes, Dunn. Just the pipes.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 2.12,
+  "similar": 0.987
+ },
+ "d_got": {
+  "speaker": "dunn",
+  "text": "Got you! Oh, I've got you. I've actually got you.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 3.25,
+  "similar": 0.982
+ },
+ "d_stone": {
+  "speaker": "dunn",
+  "text": "What's that over there?",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 1.11,
+  "similar": 0.979
+ },
  "f0_dull": {
   "speaker": "finn",
   "text": "You sound muffled to me. There's something solid between us. Step sideways till I'm clear.",
@@ -478,6 +582,22 @@
   "engine": "voxcpm",
   "seconds": 6.07,
   "similar": 0.993
+ },
+ "lk_d1": {
+  "speaker": "dunn",
+  "text": "They've put the Listener in the quiet room, ma'am. He asked for it.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 3.06,
+  "similar": 0.991
+ },
+ "lk_d2": {
+  "speaker": "dunn",
+  "text": "And the record, ma'am?",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 1.03,
+  "similar": 0.973
  },
  "f_lake_under": {
   "speaker": "finn",
