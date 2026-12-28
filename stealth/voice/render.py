@@ -39,15 +39,17 @@ if what=='audition':
             print(who,n,sr,round(len(a)/sr,2),round(t,1),flush=True)
 else:
     D=OUT/'takes';D.mkdir(parents=True,exist_ok=True);log=OUT/'takes.json';T=json.loads(log.read_text()) if log.exists() else {}
-    for i,(key,(who,text)) in enumerate(LINES.items()):
-        ask=[w for w in want if w not in CAST];sp=[w for w in want if w in CAST]
+    ask=[w for w in want if w not in CAST];sp=[w for w in want if w in CAST]
+    order=sorted(enumerate(LINES.items()),key=lambda x:sp.index(x[1][1][0]) if x[1][1][0] in sp else 99)  # characters in the order asked
+    for i,(key,(who,text)) in order:
         if ask and key not in ask or sp and who not in sp or not ask and T.get(f'{key}-3',{}).get('text')==text and T[f'{key}-3']['engine']==engine:continue
-        give_way()
         for n in range(4):
-            seed=2900+97*i+n+(400 if ask else 0);mx.random.seed(seed)
+            seed=2900+97*i+n+(400 if ask else 0);t=T.get(f'{key}-{n}',{})
+            if not ask and (t.get('text'),t.get('engine'))==(text,engine):continue
+            give_way();mx.random.seed(seed)
             ref=str(OUT/f'ref-{who}.wav');said=CAST[who]['ref']
             # VoxCPM2 holds a voice best with the reference both as the speaker and as the speech it carries on from.
             more=dict(prompt_audio=ref,prompt_text=said+' ') if engine=='voxcpm' else {}
             sr,a=speak(text=text,ref_audio=ref,ref_text=said,**more,lang_code='english',temperature=[.62,.68,.73,.78][n],max_tokens=300)
-            write(D/f'{key}-{n}.wav',sr,a);T[f'{key}-{n}']=dict(line=key,speaker=who,text=text,seed=seed,engine=engine,model=Path(model).name,seconds=round(len(a)/sr,2),rate=sr)
-        print(key,[T[f'{key}-{n}']['seconds'] for n in range(4)],flush=True);log.write_text(json.dumps(T,indent=1,ensure_ascii=False)+'\n')
+            write(D/f'{key}-{n}.wav',sr,a);T[f'{key}-{n}']=dict(line=key,speaker=who,text=text,seed=seed,engine=engine,model=Path(model).name,seconds=round(len(a)/sr,2),rate=sr);log.write_text(json.dumps(T,indent=1,ensure_ascii=False)+'\n')
+        print(time.strftime('%T'),who,key,[T[f'{key}-{n}']['seconds'] for n in range(4)],flush=True)

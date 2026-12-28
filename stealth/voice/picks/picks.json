@@ -1,0 +1,146 @@
+{
+ "f_call": {
+  "speaker": "finn",
+  "text": "Come on. Pick up. Somebody pick up.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 2.51,
+  "similar": 0.988
+ },
+ "f_call2": {
+  "speaker": "finn",
+  "text": "It's Finn. If you can hear this, come towards my voice.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 4.05,
+  "similar": 0.992
+ },
+ "f_found": {
+  "speaker": "finn",
+  "text": "There you are. Don't talk. Don't ever talk. The station's come down, and they've got the record. They'll be back for anyone still breathing.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 8.44,
+  "similar": 0.992
+ },
+ "f_click": {
+  "speaker": "finn",
+  "text": "Click your tongue. Walls answer. Gaps don't.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 3.12,
+  "similar": 0.99
+ },
+ "f_wind": {
+  "speaker": "finn",
+  "text": "There's a draught down there. Find it. That's your way out.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 3.43,
+  "similar": 0.989
+ },
+ "f_stones": {
+  "speaker": "finn",
+  "text": "Stones. Good. Keep those.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 2.18,
+  "similar": 0.988
+ },
+ "f_still": {
+  "speaker": "finn",
+  "text": "Wardens. Stand still. Don't move a foot.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 2.81,
+  "similar": 0.987
+ },
+ "f_dig": {
+  "speaker": "finn",
+  "text": "He's digging. That's loud. Loud is good. Go.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 3.43,
+  "similar": 0.99
+ },
+ "f_stairs": {
+  "speaker": "finn",
+  "text": "Hang on. There's someone else on those stairs. He's not moving. He's just listening.",
+  "take": 3,
+  "engine": "voxcpm",
+  "seconds": 4.8,
+  "similar": 0.991
+ },
+ "f_out1": {
+  "speaker": "finn",
+  "text": "You're out. He heard you, you know. He must have. And he didn't say a word.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 5.45,
+  "similar": 0.991
+ },
+ "f2_in": {
+  "speaker": "finn",
+  "text": "That's the overflow. The pump breathes. When it's loud, nobody can hear you. When it stops, you stop.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 6.2,
+  "similar": 0.991
+ },
+ "f2_rag": {
+  "speaker": "finn",
+  "text": "Is that cloth? Tie it round your boots.",
+  "take": 3,
+  "engine": "voxcpm",
+  "seconds": 2.63,
+  "similar": 0.989
+ },
+ "f2_edge": {
+  "speaker": "finn",
+  "text": "Water's loud. Keep to the edges.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 2.02,
+  "similar": 0.99
+ },
+ "f2_out": {
+  "speaker": "finn",
+  "text": "Lovely. Up the ladder. That's the wash house, and there's tea on, so they'll all be there.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 5.59,
+  "similar": 0.991
+ },
+ "f3_door": {
+  "speaker": "finn",
+  "text": "Shut a door, and you shut their ears.",
+  "take": 3,
+  "engine": "voxcpm",
+  "seconds": 2.56,
+  "similar": 0.99
+ },
+ "f3_stone": {
+  "speaker": "finn",
+  "text": "Throw a stone. Tiles ring. Cloth doesn't. They'll go to the sound, so you go the other way.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 5.93,
+  "similar": 0.992
+ },
+ "f4_in": {
+  "speaker": "finn",
+  "text": "Lantern House. The bell covers you. The quiet doesn't. I'll lose you in there. Too much stone.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 5.93,
+  "similar": 0.991
+ },
+ "f5_in": {
+  "speaker": "finn",
+  "text": "I've got you back. Just. That room's round. A whisper goes along the wall and lands on the far side.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 6.72,
+  "similar": 0.99
+ }
+}
