@@ -528,6 +528,12 @@ class Src {
       const hp=this.voiceHP=ctx.createBiquadFilter();hp.type='highpass';hp.Q.value=.55;
       hp.frequency.value=this.radio?194:role==='tan'?180:role==='ear'?105:75;s.connect(hp);input=hp;
     }
+    // A murmur from right behind you loses the part of speech that carries words.
+    // Give back what the back of the head takes.
+    else if(!origin&&this.clear){
+      const lift=this.voiceHP=ctx.createBiquadFilter();lift.type='highshelf';
+      lift.frequency.value=1500;lift.gain.value=this.clear;s.connect(lift);input=lift;
+    }
     this.input=input;
     if (this.mode === 'self') { this.vol.gain.value = this.g*this.trim; input.connect(this.vol); this.vol.connect(self); this.tail(.5,graph); }
     else if (this.mode === 'bed') { this.vol.gain.value = this.g; input.connect(this.vol); this.vol.connect(world); this.tail(.5,graph); }

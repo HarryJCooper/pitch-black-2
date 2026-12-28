@@ -2308,7 +2308,7 @@ SC.push({ name: 'The crypt', need: () => [...V('u4b','u4c','u6','u7','u8b','u10'
   const water=play('lw_crypt',{x:-1.6,z:-2.8,y:-1.15,loop:true,g:.34,ref:2.7,wet:.28});
   const world=S.world={part:'crypt-gallery',area:'Water gallery',phase:'arrival',near:null,discoveries:[],wrapped:false,bottle:false,bottleSpent:false,names:false,sluiceOpened:false,sluicePulls:0,sluiceLast:null,shortcutUsed:false,steps:0,leg:0,turn:0,huskOutcome:null};
   let wrapped=false,bottle=false,decoyPending=false;store.set('epic.crypt.names',false);store.set('epic.crypt.drainOpened',false);store.set('epic.crypt.shortcutUsed',false);
-  const mum={fix:true,x:-.32,z:.36,g:1.48,ref:2.4,wet:.035,mode:'poi'},K=soft();
+  const mum={fix:true,clear:9,x:-.14,z:.40,g:1.48,ref:2.4,wet:.035,mode:'poi'},K=soft();
   let nd=now()+.48,depth=0;const pools=[[-1.4,-2],[1.8,-6],[-1.2,-3],[2.5,-5]];
   tick((dt,t)=>{
     if(t<nd||world.phase==='search'||PB.focus>.17||['choice','escape-care','complete'].includes(world.phase))return;
@@ -2568,7 +2568,7 @@ SC.push({ name: 'The crypt', need: () => [...V('u4b','u4c','u6','u7','u8b','u10'
   const warning=play('captain_whistle',{fix:true,x:0,y:5,z:4,g:1.1,ref:4,wet:.79});await wait(.787);warning.stop(.085);h.g=.16;atHusk('cistern_alert',1.28);await wait(.24);await say('u7', { fix: true, x: .8, z: 4, g: 2 }, { skip: false });
 
   // the run: he is behind, and the way out is wherever the draught comes from
-  const near_={...mum,x:-.32,z:-.28,g:1.85},mus=play('mride',{mode:'music',loop:true,g:.035,sync:true});S.aid='nu_c_run';
+  const near_={...mum,clear:3,x:-.14,z:-.32,g:1.85},mus=play('mride',{mode:'music',loop:true,g:.035,sync:true});S.aid='nu_c_run';
   let gap=11,turn=0,leg=0,sway=0,slapT=0,tries=0,dr=null,hold=0,wrongUntil=0;
   let runHelp=false,runner=null,left=true;
   const LEG=[18,9,15,8,12],sides=[pick([-1,1])];
