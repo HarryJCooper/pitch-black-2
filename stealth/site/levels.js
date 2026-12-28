@@ -16,7 +16,7 @@ const stone=(id,x,z,n=1)=>({id,x,z,auto:true,stones:n,r:1.2,use(g){g.w.stones+=n
 S.push({title:'Under the rubble',make(){
   /* Every way on has the same tapping behind it. The pipes carry it everywhere; only the rock differs. */
   const TAPS={fork:[{x:9.2,z:-8.5,room:'crawl'},{x:-6.6,z:-8.5,room:'deadA'}],
-    three:[{x:-2,z:-19.6,room:'slabs'},{x:14.4,z:-19.6,room:'deadB'},{x:8,z:-28,room:'coats'}],gallery:[{x:-37.6,z:-21,room:'climb',g:4.5},{x:-29,z:-6.8,room:'deadC',g:4.5}]};
+    three:[{x:-2,z:-19.6,room:'slabs'},{x:14.4,z:-19.6,room:'deadB'},{x:8,z:-28,room:'coats'}],gallery:[{x:-37.6,z:-21,room:'climb',g:4.5},{x:-29,z:-6.8,room:'deadC',g:2.6}]};
   const L={stones:0,start:[0,1.2,0],hint:'f0_wall',
     rooms:{pocket:room(box(-4,4,-4.4,2),'rubble','grit'),fork:room(box(-5,5,-13,-4.4),'hall','stone'),deadA:room(box(-11,-5,-12,-5.5),'rubble','grit'),crawl:room(box(5,11,-13,-5.5),'pipe','metal','metal'),
       three:room(box(3,13,-24,-13),'tunnel','wet'),deadB:room(box(13,18,-23,-16),'rubble','grit'),coats:room(box(4.5,11.5,-30,-24),'cloth','soft','cloth'),
@@ -31,13 +31,13 @@ S.push({title:'Under the rubble',make(){
     items:[{id:'earpiece',x:0,z:-3.2,auto:true,r:1,use(g){g.own('radio_open',.6,{wet:0});}},stone('coat',9.8,-28.4,2)],
     guards:[{id:'warden',who:'brute',x:-3,z:-24,off:true,keys:0,pitch:.86,weight:1.1,route:[{x:-1.4,z:-23.6},{x:-10,z:-23.6}],wait:[1,2]},{id:'second',who:'brute',x:-28.4,z:-27,off:true,keys:2,pitch:.98,ears:.8,route:[{x:-28.4,z:-27.4},{x:-28.4,z:-11.4}],wait:[2,3.4]}],
     checks:[[0,1.2,0],[0,-5.4,0,m=>m.room==='fork'],[8,-14.2,0,m=>m.room==='three'],[2,-18.2,-PI/2,m=>m.room==='slabs'],[-20.6,-18.6,-PI/2,m=>m.room==='gallery']]};
-  L.sounds.push(...theme('settle',.55,5,L.rooms,{skip:['deadA','deadB','deadC'],per:{coats:.8}}));
+  L.sounds.push(...theme('settle',.42,5,L.rooms,{skip:['deadA','deadB','deadC'],per:{coats:.8}}));
   L.tick=(g,dt)=>{
     L.low=(L.low??1)+clamp((g.t<(L.hushT||0)||g.now?.45:1)-(L.low??1),-dt*5,dt*.8);for(const s of L.sounds)if(s.src)s.src.level=L.low; // the wreck drops back while the pipes are tapped
     const m=g.w.me,set=g.items[0].gone&&TAPS[m.room==='crawl'?'three':m.room==='coats'||m.room==='deadB'?'three':m.room];
     if(set&&!g.now&&(L.tapT=(L.tapT??.5)-dt)<0){ // one opening, then the next, so they can be told apart
       const a=set[L.turn=((L.turn??-1)+1)%set.length];L.tapT=1.75;L.hushT=g.t+1.2;
-      for(let k=0;k<3;k++)g.fx('bolt_strike0',{...a,y:.3,g:a.g||(a.room.startsWith('dead')?14:1.9),ref:7,wet:.8,rate:1.25,delay:k*.24});
+      for(let k=0;k<3;k++)g.fx('bolt_strike0',{...a,y:.3,g:a.g||(a.room.startsWith('dead')?8.5:2.1),ref:7,wet:.8,rate:1.25,delay:k*.24});
       g.note('tap',{room:a.room});
     }
     // Standing at rock, pushing. Say it again only for somebody who really is stuck.
@@ -380,14 +380,14 @@ S.push({title:'The tank',make(){
 
 // ------------------------------------------------------------ 11. make your own cover
 S.push({title:'Make some noise',make(){
-  const mk=(id,x,z,loop,room,g=1.5)=>({id,x,z,room,ref:13,loop,g,hearRef:8,level:0});
+  const mk=(id,x,z,loop,room,g=.75)=>({id,x,z,room,ref:13,loop,g,hearRef:8,level:0});
   const start=(id)=>(g,it)=>{const k=g.masks[id];if(k.level)return;k.level=1;k.until=g.t+24;g.own('ns3_wheel_ratchet',.9);g.w.noise(k.x,k.z,45,'decoy');g.note('machine',{id});L.queue.push(id);};
   const L={least:1,way:{x:6,z:-53,room:'out'},start:[0,3.5,0],hint:'h_machine',queue:[],
     rooms:{cell:room(box(-2,2,1,5),'chapel','stone','metal'),press:room(box(-8,8,-14,1),'works','stone','metal'),engine:room(box(-8,8,-31,-14),'boiler','metal','metal'),loft:room(box(-8,8,-46,-31),'stair','wood','wood'),out:room(box(4,8,-54,-46),'marble','stone')},
     doors:[{a:'cell',b:'press',x:0,z:1,dir:'ns',w:1,high:.8},{a:'press',b:'engine',x:5,z:-14,dir:'ns',w:1.7},{a:'engine',b:'loft',x:-5,z:-31,dir:'ns',w:1.7},{a:'loft',b:'out',x:6,z:-46,dir:'ns',w:1.7}],
     props:[{...box(-2.2,2.4,-9,-6.4),mat:'metal',occ:.5},{...box(-3,3,-25,-20.5),mat:'metal',occ:.5},{...box(-1.5,2,-40,-36.5),mat:'wood',occ:.5}],
     patches:[{...box(-8,-6,-31,-14),floor:'soft'},{...box(-8,-3.6,-34,-29.6),floor:'soft'},{...box(2,8,-37,-33),floor:'glass'}],
-    masks:[mk('press',-6.4,-10.5,'ep_factory','press'),mk('engine',6.4,-27,'ns_pump_cavitation','engine'),mk('wheel',-6.6,-42,'grind','loft',1.1)],
+    masks:[mk('press',-6.4,-10.5,'ep_factory','press'),mk('engine',6.4,-27,'ns_pump_cavitation','engine'),mk('wheel',-6.6,-42,'grind','loft',.55)],
     sounds:[{n:'ep_alarm_distant',x:0,z:-13,y:4,g:.45,ref:6,room:'press'},{n:'ep_alarm_distant',x:0,z:-45,y:3,g:.4,ref:6,room:'loft'},{n:'pipe_steam',x:7.5,z:-17,y:.4,g:.4,ref:2.5},{n:'roller_0',x:-7,z:-3,y:0,g:.5,ref:4},{n:'ns4_chain_tension',x:7,z:-39,y:2,g:.5,ref:4},{n:'draft',x:6,z:-53,y:1,g:0.15,ref:7}],
     items:[{id:'press',x:-6.4,z:-10.5,touch:'works_tooth0',use:start('press')},{id:'engine',x:6.4,z:-27,touch:'works_tooth1',use:start('engine')},{id:'wheel',x:-6.6,z:-42,touch:'works_tooth2',use:start('wheel')},stone('bolt',7,-4,2),stone('nut',-7.2,-28.6,1)],
     guards:[{id:'dunn',who:'dunn',x:0,z:-17.5,keys:1,pitch:1.06,route:[{x:5,z:-16.5},{x:-4.5,z:-18}],wait:[1,2]},{id:'gate1',who:'brute',x:2.4,z:-12.4,keys:0,pitch:.86,weight:1.15},{id:'gate2',who:'brute',x:1,z:-34.6,keys:2,pitch:.94,ears:.95,route:[{x:0,z:-34.4},{x:6.6,z:-41}],wait:[2,4]},{id:'gate3',who:'brute',x:4.6,z:-44.4,keys:0,pitch:.8,weight:1.2}],
