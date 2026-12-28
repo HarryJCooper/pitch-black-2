@@ -10,6 +10,11 @@ const label=k=>nowBut(k)?.dataset.label||nowBut(k)?.textContent||'';
 const halves='Touch the left or right half of the screen.';
 const MOVE4={L:'L',R:'R',F:'F',B:'B'},WALK={L:'L',R:'R',F:'F'};
 const again=' Flick down with two fingers to hear it again.';
+const thirds='The screen has three parts. Tap the left, the middle or the right.';
+const go='Hold a finger anywhere to walk. Lift it to stop.';
+const move='Slide a finger to move. Up is forward, down is back, left and right step sideways.';
+/* Finn has recorded every sentence below, in pass10/lines.json as rd_ lines. A changed
+   sentence is spoken by the device until it is recorded: tests/voices.cjs lists those. */
 /* zones: keys from left to right across the screen. hold: they last while touched.
    stick: slide from wherever the finger lands. still: keep the finger still.
    say: the lesson, spoken once with the game held, and again from Pause. */
@@ -19,24 +24,24 @@ const TOUCH={
   ride:{zones:'LR',say:'Touch the left or right half of the screen to lean that way.'},
   pong:{zones:'LR',say:'Touch the left or right half of the screen to hit the ball on that side.'},
   feet:{zones:'LR',say:'The left half of the screen is your left foot. The right half is your right foot. Tap them in turn to walk. Tap one side twice to step that way.'},
-  bells:{zones:'LMR',late:true,say:'The screen has three parts. Tap the left, the middle or the right.'+again},
+  bells:{zones:'LMR',late:true,say:thirds+again},
   walk:{stick:WALK,still:'Z',stillTurns:true,tap:'I',survey:true,
-    say:'Put a finger anywhere. Slide it up to walk. Slide it left or right to turn. Keep it still to listen closely. Tap to interact. Lift your finger to stop.'},
+    say:'Put a finger anywhere. Slide it up to walk. Slide it left or right to turn. Keep it still to listen closely. Tap to interact. Lift your finger to stop. Tap with two fingers to pause.'},
   nave:{stick:{F:'F'},still:'F',stillMs:170,flick:{left:'L',right:'R'},
-    say:'Hold a finger anywhere to walk. Lift it to stop. Flick left or right to throw a stone that way.'},
-  dial:{stick:{L:'L',R:'R'},tap:'A',say:'Slide a finger left or right, and hold it there, to turn the dial. Tap to press it in.'},
-  'vault-ring':{stick:{L:'L',R:'R'},tap:'A',flick:{up:'I'},say:'Slide a finger left or right, and hold it there, to turn the ring. Tap to fit the stop. Flick up to leave.'},
-  spar:{stick:MOVE4,tap:'skip',fight:true,say:'Put a finger anywhere and slide it. Up moves closer. Down backs away. Left and right step sideways.'},
+    say:go+' Flick left or right to throw a stone that way.'},
+  dial:{stick:{L:'L',R:'R'},tap:'A',say:'Slide a finger left or right, and hold it there, to turn it. Tap to press it in.'},
+  'vault-ring':{stick:{L:'L',R:'R'},tap:'A',flick:{up:'I'},say:'Slide a finger left or right, and hold it there, to turn it. Tap to fit the stop. Flick up to leave.'},
+  spar:{stick:MOVE4,tap:'skip',fight:true,say:move},
   arena:{stick:MOVE4,still:'G',stillMs:150,tap:'A',fight:true,
-    say:'Slide a finger to move. Up is closer, down is back, left and right step sideways. Keep a finger still to guard. Tap to strike. A second finger can guard or strike while the first one moves.'},
-  'crypt-sluice':{zones:'LR',late:true,flick:{up:'I'},say:'Tap the left half for the left handle, and the right half for the right handle. Flick up to leave the pump.'},
+    say:move+' Keep a finger still to guard. Tap to strike. A second finger can guard or strike while the first one moves.'},
+  'crypt-sluice':{zones:'LR',late:true,flick:{up:'I'},say:'Tap the left half for the left handle, and the right half for the right handle. Flick up to leave.'},
   'epA-docket':{tap:'I',say:'Tap anywhere to examine the docket.'},
   'epA-valve':{zones:'LMR',hold:true,say:'The three valves are the left, middle and right of the screen. Hold one, and lift when you hear the bell.'},
-  'epA-rail':{stick:{F:'F'},still:'F',stillMs:170,flick:{left:'L',right:'R'},say:'Hold a finger anywhere to cross. Lift it to stop. Flick left or right to change lanes.'},
-  'epA-footway':{stick:{F:'F'},still:'F',stillMs:120,say:'Hold a finger anywhere to cross. Lift it to stop.'},
+  'epA-rail':{stick:{F:'F'},still:'F',stillMs:170,flick:{left:'L',right:'R'},say:go+' Flick left or right to change lanes.'},
+  'epA-footway':{stick:{F:'F'},still:'F',stillMs:120,say:go},
   'epA-tune':{still:'Z',flick:{left:'L',right:'R'},say:'Flick left or right to tune. Keep a finger still to listen and lock the channel.'},
-  'epA-bells':{zones:'LMR',late:true,say:'Tap the left of the screen for the low note, the middle for the middle note, and the right for the high note.'+again},
-  'epA-arch':{stick:{F:'F'},still:'F',stillMs:120,say:'Hold a finger anywhere to move. Lift it to stop.'},
+  'epA-bells':{zones:'LMR',late:true,say:thirds+again},
+  'epA-arch':{stick:{F:'F'},still:'F',stillMs:120,say:go},
   'epb-classify':{menu:true},
   'epb-compare':{menu:true},
   'epb-pressure':{zones:'LR',hold:true,say:'Hold the left half of the screen to fill. Hold the right half to drain.'},
@@ -46,13 +51,13 @@ const TOUCH={
   'epb-echo':{zones:'LR',late:true,again:'Z',say:'Tap the left half if the left one is clear. Tap the right half if the right one is clear.'+again},
   'epb-bearing':{stick:{L:'L',R:'R'},still:'Z',stillTurns:true,tap:'A',say:'Slide a finger left or right to turn. Keep it still to listen closely. Tap to mark the direction.'},
   'epc-hunt':{stick:MOVE4,wait:150,tap:'I',flick:{down:'Z',up:'A'},
-    say:'Hold and slide a finger to move. Up is forward, down is back. Flick down quickly to crouch or stand. Flick up quickly to throw a bolt. Tap to inspect a recess.'},
+    say:move+' Flick down quickly to crouch or stand. Flick up quickly to throw a bolt. Tap to look in a recess.'},
   'epc-signal':{zones:'LMR',late:true,again:'Z',flick:{left:'Q',right:'E'},
-    say:'Tap the left, the middle or the right of the screen to answer. Flick left to hear the call, and right to hear the replies.'+again},
+    say:thirds+' Flick left to hear the call, and right to hear the replies.'+again},
   'epc-span':{stick:WALK,say:'Slide a finger up to go forward. Slide it left or right to lean and keep your balance.'},
-  'epc-catch':{zones:'LMR',late:true,again:'Z',say:'The three catches are the left, middle and right of the screen. Tap one.'+again},
-  'epc-rail':{stick:MOVE4,say:'Slide a finger up to go forward along the rail. Left, right and down move those ways.'},
-  'epc-passage':{stick:{F:'F'},still:'F',stillMs:120,say:'Hold a finger anywhere to walk together. Lift it to stop.'},
+  'epc-catch':{zones:'LMR',late:true,again:'Z',say:thirds+again},
+  'epc-rail':{stick:MOVE4,say:move},
+  'epc-passage':{stick:{F:'F'},still:'F',stillMs:120,say:go},
   'epc-cross':{stick:{F:'F',B:'B'},say:'Slide a finger up to go forward, or down to go back. Lift it to stop.'},
   'epD-record':{menu:true},
   choice:{pick:true}
@@ -62,6 +67,24 @@ const MENU_SAY='Flick left or right to hear each choice. Double tap to choose th
 const PICK_SAY='There is one choice on each half of the screen. Touch a half to hear it. Double tap to choose the one you just heard.';
 
 const QUIET_SAY='Someone is listening for you. Lift your finger to stand still. Slide it to walk, as before. Tap to throw a stone the way you are facing.';
+
+const NOTHING='Nothing to do here but listen. Tap to skip a line.';
+
+// ------------------------------------------------------------------ the voice while you play
+// From Play until the title page, Finn reads the controls, choices and pause page.
+// Any other line of the game can be read back whole, by whoever first said it.
+EF.voices={
+  on:()=>S.scene>=0&&!game.hidden&&PB.input.level('master')>0,
+  lines(){
+    const rows=Object.entries(PB.lines).filter(([id])=>PB.index['v_'+id]).map(([id,l])=>[id,l[1],id.startsWith('rd_')]);
+    return rows.sort((a,b)=>b[2]-a[2]);
+  },
+  load:id=>PB.localVoice(PB.ctx,'v_'+id,new AbortController().signal),
+  level:id=>PB.input.level('master')*.8*(PB.voiceTrim?.[id]??1),
+  ctx:()=>PB.ctx,out:()=>PB.end,frozen:()=>PB.isFrozen(),
+  // The world sinks under it, as it does for anyone who speaks.
+  starting(seconds){if(!PB.isFrozen())PB.prepareSpeech(seconds);}
+};
 
 let taught=new Set();
 try{taught=new Set(JSON.parse(localStorage.getItem('eyesfree.taught')||'[]'));}catch{}
@@ -98,10 +121,12 @@ async function endLesson(){
   // Pause, a phone call or another scene may have taken over meanwhile.
   if(active()&&!document.hidden){PB.thawGame();EF.pickUpFingers(true);}
 }
+// VoiceOver hands over for the whole game, unless this player wants its buttons.
+const handover=()=>EF.playing(S.scene>=0&&!game.hidden&&!EF.buttons&&(EF.spoken||!paused()));
 IN.onPause=on=>{
   if(on){lesson=null;EF.hush();EF.dropFingers();}
-  EF.playing(!on&&S.scene>=0);
-  if(on&&EF.touched)EF.page.open(byGesture);else if(!on)EF.page.leave();
+  handover();
+  if(on&&EF.touched)EF.page.open(byGesture||EF.direct);else if(!on)EF.page.leave();
   byGesture=false;
   if(!on)setTimeout(()=>teach(),60);
 };
@@ -109,10 +134,12 @@ IN.onHome=()=>{lesson=null;EF.playing(false);EF.page.leave();if(EF.touched&&seen
 let byGesture=false,seenTitle=false,played='';
 
 IN.onMode=m=>{
+  handover();
   EF.dropFingers();mode=m;selected=null;
   game.dataset.touch=!gestures()?'buttons':m==='none'?'none':isMenu()||TOUCH[m]?.pick||TOUCH[m]?.zones?'zones':'free';
   $('touch-say').textContent=saying();
   if(m==='none'||m==='skip')return;
+  if(EF.touched&&gestures()&&(TOUCH[m]?.menu||TOUCH[m]?.pick))for(const o of options())EF.warm(o.dataset.label);
   teach();
   // After a short interruption the same finger goes on doing the same thing.
   if(m===played&&!lesson)EF.pickUpFingers(true);
@@ -210,13 +237,32 @@ EF.surface(game,{
 const home=$('home');
 EF.pages({
   root:()=>S.scene<0&&!home.hidden?home:paused()&&!$('menu').hidden?$('menu'):null,
-  title:r=>r===home?'Pitch Black, episode two. The Light Will Know.':r.id==='menu'?'Paused. '+$('pause-chapter').textContent+'.':r.querySelector('h2')?.textContent+' '+[...r.querySelectorAll('p')].map(p=>p.textContent).join(' '),
+  title:r=>r===home?'Pitch Black, episode two. The Light Will Know.':r.id==='menu'?['Paused.',$('pause-chapter').textContent+'.',...['stall','error'].filter(k=>!$(k).hidden).map(k=>$(k).textContent)].join(' '):r.querySelector('h2')?.textContent+' '+[...r.querySelectorAll('p')].map(p=>p.textContent).join(' '),
   // The cover first. Everything below it opens from its own link.
   skip:(el,depth)=>{
     if(el===home&&!depth){const cover=home.querySelector('.cover');return [...home.querySelectorAll('button,a,input,select,details')].filter(n=>!cover.contains(n));}
-    return [...el.querySelectorAll('footer a,header a,#hrtf-stop:disabled')];
+    const print=!$('menu').contains(el)?[]:[...el.querySelectorAll('p,.case-entry button,#case-current button')].filter(n=>n.matches('button')||n.id!=='foot-note-2'&&!EF.recorded(n.textContent));
+    return [...el.querySelectorAll('footer a,header a,#hrtf-stop:disabled'),...print];
   },
   link:a=>({'#settings':home.querySelector('.settings-all')||home.querySelector('.in')}[a.getAttribute('href')]),
+  // What each stop on the pause page is called there. Small print that has no
+  // recording can be read from the title page.
+  spoken(el){
+    if(el.closest('.case-entry,#case-current')&&el.matches('p'))return el.textContent;
+    if(el.matches('details'))return ({'output-panel':'Sound cut out?','dialogue-panel':'Recent dialogue','case-panel':'Case notes'})[el.id]
+      ||(el.matches('.pause-controls')?'Controls and captions':el.matches('.pause-mix')?'Sound mix':el.querySelector('summary').textContent);
+    const name=this.name(el);if(!name)return el.id==='foot-note-2'?'At zero you also stop hearing the floor change under you. Guards still hear you.':'';
+    if(el.matches('input[type=checkbox]'))return name+', '+(el.checked?'on':'off');
+    return el.matches('input[type=range]')?name+', '+EF.outOfTen(el):name;
+  },
+  name(el){
+    if(el.matches('[data-streamer]'))return 'Streamer mode. Light on the screen, for people watching.';
+    return ({clarity:'Quieter surroundings while people speak',bearing:'Spoken directions when you survey',
+      caps:'Captions',linger:'Hear extra details without asking',toggleHolds:'Tap once to start, and again to stop',
+      spoken:'Speak menus and explain new controls',buttons:'On-screen buttons instead of gestures',
+      master:'Master volume',ambience:'Surroundings',music:'Music',footsteps:'Your footsteps',guide:'The sound that leads you'})[el.dataset.level||el.dataset.option||el.dataset.eyes]
+      ||(el.matches('[data-awake]')?'Keep the screen awake':'');
+  },
   close(r){if(r.id!=='menu')return false;IN.resume();return true;},
   both(){if(paused())IN.resume();},
   quiet:s=>/^(said|discovery-said|case-note-status|ends|ready|cal-status)$/.test(s.id),
@@ -224,11 +270,11 @@ EF.pages({
   scroller:()=>paused()?$('menu'):document.scrollingElement,
   keys:e=>S.scene<0&&$('cal-panel').hidden
 });
-$('how').onclick=()=>{const t=saying()||'Nothing to do here but listen. Tap to skip a line.';$('how-said').textContent=t;EF.say(t);};
+$('how').onclick=()=>{const t=saying()||NOTHING;$('how-said').textContent=t;EF.say(t);};
 for(const b of document.querySelectorAll('[data-eyes]')){
   const k=b.dataset.eyes;b.checked=EF[k];
   b.onchange=()=>{
-    EF.set(k,b.checked);if(k==='buttons'&&!b.checked)assisted=false;
+    EF.set(k,b.checked);handover();if(k==='buttons'&&!b.checked)assisted=false;
     for(const o of document.querySelectorAll('[data-eyes='+k+']'))o.checked=b.checked;
     if(S.scene>=0){const m=mode;game.dataset.touch=!gestures()?'buttons':game.dataset.touch;if(gestures()&&game.dataset.touch==='buttons')game.dataset.touch='free';}
   };
@@ -240,5 +286,5 @@ EF.onVoiceOver=on=>{if(!on&&EF.inApp&&!seenTitle&&S.scene<0){seenTitle=true;EF.t
 addEventListener('pointerup',()=>{seenTitle=true;},{once:true});
 addEventListener('pagehide',()=>EF.hush());
 document.addEventListener('visibilitychange',()=>{if(document.hidden)EF.hush();});
-window.EFtest={controls:()=>mode,taught,lesson:()=>lesson};
+window.EFtest={fixed:[MENU_SAY,PICK_SAY,QUIET_SAY,NOTHING],controls:()=>mode,taught,lesson:()=>lesson};
 }

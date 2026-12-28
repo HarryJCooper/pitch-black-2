@@ -159,6 +159,7 @@ PB.input={
     const id=Symbol(k);press(k,true,id);press(k,false,id);
   },
   toggleHolds(on){toggleHolds=on;updateControls();},
+  level:k=>levels[k],
   pause:on=>pause(on),resume:()=>resumeGame(),repeat:()=>repeat(),survey:()=>survey()
 };
 const KEYS = { ArrowDown:'B', s:'B', ArrowLeft: 'L', a: 'L', ArrowRight: 'R', d: 'R', ArrowUp: 'F', w: 'F', e:'I' };

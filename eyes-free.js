@@ -13,33 +13,147 @@ EF.buttons=pref('buttons',false);   // use the on-screen buttons instead of gest
 EF.voiceOver=false;                 // the iPhone app says so. A web page cannot know
 EF.touched=false;                   // the last thing used was a finger, not a key or a mouse
 EF.inApp=inApp;
+EF.direct=false;                    // the iPhone app is handing every touch straight to the game
 
 // ------------------------------------------------------------------ the voice
 let talk=null,serial=0;
 const finish=(job,done)=>{if(talk!==job)return;talk=null;clearTimeout(job.timer);job.end(done);};
 function hush(){
   const job=talk;if(!job)return;
-  if(native)native.postMessage({stop:true});else globalThis.speechSynthesis?.cancel();
+  if(job.clip)job.clip.stop();
+  else if(native)native.postMessage({stop:true});else globalThis.speechSynthesis?.cancel();
   finish(job,false);
+}
+/* Once a game has started its own cast does the talking. EF.voices is
+   {on(), lines(), load(id), level(id), ctx(), out(), frozen()} from the game.
+   Words with no recording are left to the device, because silence is worse. */
+EF.voices=null;
+const spokenWords=t=>String(t).toLowerCase().replace(/[’‘]/g,"'").replace(/&/g,' and ').replace(/[^a-z0-9' ]+/g,' ').trim().split(/\s+/).filter(Boolean);
+let phrases=null;
+function phraseBook(){
+  if(phrases)return phrases;
+  phrases={whole:new Map(),parts:new Map()};
+  // [id, words, may be joined to others]. The first of two equal lines wins.
+  for(const [id,text,joins] of EF.voices.lines()){
+    const w=spokenWords(text),k=w.join(' ');if(!k)continue;
+    if(!phrases.whole.has(k))phrases.whole.set(k,id);
+    if(joins){const a=phrases.parts.get(w[0])||[];if(!a.some(v=>v.k===k))a.push({k,w,id});phrases.parts.set(w[0],a);}
+  }
+  for(const a of phrases.parts.values())a.sort((x,y)=>y.w.length-x.w.length);
+  return phrases;
+}
+// The recordings that say exactly these words, in order, or null.
+EF.recorded=text=>{
+  if(!EF.voices)return null;
+  const w=spokenWords(text),book=phraseBook();if(!w.length)return null;
+  const one=book.whole.get(w.join(' '));if(one)return [one];
+  const dead=new Set();
+  const from=at=>{
+    if(at===w.length)return [];
+    if(dead.has(at))return null;
+    for(const p of book.parts.get(w[at])||[]){
+      if(!p.w.every((x,i)=>w[at+i]===x))continue;
+      const rest=from(at+p.w.length);if(rest)return [p.id,...rest];
+    }
+    dead.add(at);return null;
+  };
+  return from(0);
+};
+const clips=new Map();
+function clip(id){
+  let p=clips.get(id);
+  if(p)clips.delete(id);else{p=Promise.resolve(EF.voices.load(id)).catch(()=>null);p.then(b=>{if(!b&&clips.get(id)===p)clips.delete(id);});}
+  clips.set(id,p);
+  while(clips.size>40)clips.delete(clips.keys().next().value);
+  return p;
+}
+// Have a recording ready before it is wanted.
+EF.warm=text=>{if(EF.voices?.on())for(const id of EF.recorded(text)||[])clip(id);};
+const GAP=.09;
+function wav(rows,hz){
+  const n=rows.reduce((t,r)=>t+r.length,0),v=new DataView(new ArrayBuffer(44+n*2));
+  const tag=(o,t)=>{for(let i=0;i<4;i++)v.setUint8(o+i,t.charCodeAt(i));};
+  tag(0,'RIFF');v.setUint32(4,36+n*2,true);tag(8,'WAVE');tag(12,'fmt ');v.setUint32(16,16,true);
+  v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,hz,true);v.setUint32(28,hz*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);
+  tag(36,'data');v.setUint32(40,n*2,true);
+  let o=44;for(const r of rows)for(const x of r){v.setInt16(o,Math.max(-1,Math.min(1,x))*32767,true);o+=2;}
+  return new Blob([v.buffer],{type:'audio/wav'});
+}
+/* Resolves true once everything was said, false if it could not be. The game may
+   be held still meanwhile, so this never touches its clock. */
+function perform(ids){
+  let off=false,end,undo=()=>{};
+  const done=new Promise(r=>end=r);
+  const stop=()=>{if(off)return;off=true;undo();end(false);};
+  (async()=>{
+    const V=EF.voices,rows=await Promise.all(ids.map(clip));
+    if(off)return;
+    if(rows.some(b=>!b))return stop();
+    // Some browsers can only hold a game by stopping its whole audio clock.
+    if(V.frozen()){await new Promise(r=>setTimeout(r,50));if(off)return;}
+    const c=V.ctx(),total=rows.reduce((t,b)=>t+b.duration,0)+GAP*(rows.length-1);
+    const over=()=>{if(off)return;off=true;undo();end(true);};
+    let timer;
+    if(c?.state==='running'){
+      const made=[];let t=c.currentTime+.01;
+      rows.forEach((b,i)=>{
+        const s=c.createBufferSource(),g=c.createGain();
+        s.buffer=b;g.gain.value=V.level(ids[i]);s.connect(g).connect(V.out()||c.destination);
+        s.start(t);t+=b.duration+GAP;made.push([s,g]);
+      });
+      made.at(-1)[0].onended=over;
+      undo=()=>{
+        clearTimeout(timer);
+        for(const [s,g] of made){
+          s.onended=null;
+          g.gain.setTargetAtTime(0,c.currentTime,.012);try{s.stop(c.currentTime+.06);}catch{}
+          setTimeout(()=>g.disconnect(),120);
+        }
+      };
+    }else{
+      const hz=rows[0].sampleRate,list=[];
+      rows.forEach((b,i)=>{const k=V.level(ids[i]);list.push(b.getChannelData(0).map(x=>x*k));if(i<rows.length-1)list.push(new Float32Array(Math.round(GAP*hz)));});
+      const url=URL.createObjectURL(wav(list,hz)),a=new Audio(url);
+      a.onended=over;a.onerror=stop;
+      undo=()=>{clearTimeout(timer);a.onended=a.onerror=null;a.pause();URL.revokeObjectURL(url);};
+      a.play().catch(stop);
+    }
+    // An interrupted device may never say that it finished.
+    timer=setTimeout(over,total*1000+1500);
+    V.starting?.(total);
+  })().catch(stop);
+  return {done,stop};
 }
 // Resolves true when the words were finished, false when they were cut off.
 function say(text){
   hush();
   text=String(text||'').replace(/[·→↑←↓]/g,',').replace(/\s+/g,' ').replace(/ ,/g,',').replace(/([.?!,])(\s*[.,])+/g,'$1').trim();
   if(!text)return Promise.resolve(true);
-  EF.said=text;
+  EF.said=text;EF.saidBy='device';
+  const ids=EF.voices?.on()?EF.recorded(text):null;
   return new Promise(end=>{
     const job=talk={id:++serial,end,text};
-    // Some devices have no voice, or never report that it ended.
-    job.timer=setTimeout(()=>finish(job,true),1800+text.length*95);
-    if(native){native.postMessage({say:text,id:job.id});return;}
-    const synth=globalThis.speechSynthesis;
-    if(!synth)return;
-    const u=new SpeechSynthesisUtterance(text);
-    u.lang='en-GB';u.rate=1.08;
-    u.onend=()=>finish(job,true);u.onerror=()=>finish(job,false);
-    job.u=u;synth.speak(u);
+    if(!ids)return device(job);
+    EF.saidBy='game';
+    job.clip=perform(ids);
+    job.clip.done.then(ok=>{
+      if(talk!==job)return;
+      if(ok)return finish(job,true);
+      job.clip=null;EF.saidBy='device';device(job);
+    });
   });
+}
+function device(job){
+  const text=job.text;
+  // Some devices have no voice, or never report that it ended.
+  job.timer=setTimeout(()=>finish(job,true),1800+text.length*95);
+  if(native){native.postMessage({say:text,id:job.id});return;}
+  const synth=globalThis.speechSynthesis;
+  if(!synth)return;
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-GB';u.rate=1.08;
+  u.onend=()=>finish(job,true);u.onerror=()=>finish(job,false);
+  job.u=u;synth.speak(u);
 }
 EF.nativeSpoken=id=>{if(talk?.id===id)finish(talk,true);};
 EF.say=say;EF.hush=hush;EF.talking=()=>!!talk;
@@ -217,6 +331,9 @@ const named=el=>{
   return [...el.children].some(c=>c.tagName==='SPAN')?[...el.childNodes].map(n=>n.nodeType===3?n.textContent.trim():n.tagName==='svg'?'':words(n)).filter(Boolean).join('. '):words(el);
 };
 const range=el=>{const lo=+el.min||0,hi=+el.max||100;return el.getAttribute('aria-valuetext')||Math.round(+el.value)+(hi<=150&&lo>=0?' percent':'');};
+const TENTHS=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];
+const outOfTen=el=>{const lo=+el.min||0,hi=+el.max||100;return TENTHS[Math.round((+el.value-lo)/(hi-lo)*10)]+' out of ten';};
+EF.outOfTen=outOfTen;
 function describe(el){
   const off=el.disabled?', unavailable':'';
   if(el.matches('details'))return named(el.querySelector('summary'))+', section';
@@ -234,6 +351,10 @@ EF.pages=cfg=>{
   let stack=[],i=-1,adjusting=null,engaged=false,page=null,changed=0;
   const root=()=>{const d=[...document.querySelectorAll('dialog[open]')].pop();return d||cfg.root();};
   const box=()=>stack.at(-1)?.el||root();
+  // In a game a page is read in the words its cast has recorded.
+  const playing=()=>!!EF.voices?.on();
+  const tell=el=>playing()&&cfg.spoken?.(el)||describe(el);
+  const level=el=>playing()?outOfTen(el):range(el);
   function items(el){
     const r=el.matches('details')?[...el.children].filter(c=>c.tagName!=='SUMMARY'):[el],out=[];
     const walk=n=>{
@@ -257,7 +378,8 @@ EF.pages=cfg=>{
     document.querySelectorAll('.ef-at').forEach(n=>n.classList.remove('ef-at'));
     (el.matches('details')?el.querySelector('summary'):el).classList.add('ef-at');
     (el.matches('details')?el.querySelector('summary'):el).scrollIntoView?.({block:'nearest'});
-    return say((extra?extra+' ':'')+describe(el)+'. '+(i+1)+' of '+list.length+'.');
+    if(playing()){const n=list.length;EF.warm(tell(list[(i+1)%n]));EF.warm(tell(list[(i+n-1)%n]));}
+    return say((extra?extra+' ':'')+tell(el)+'.'+(playing()?'':' '+(i+1)+' of '+list.length+'.'));
   };
   function reset(){stack=[];i=-1;adjusting=null;}
   function engage(on){engaged=on;document.documentElement.classList.toggle('ef-on',on);if(!on)document.querySelectorAll('.ef-at').forEach(n=>n.classList.remove('ef-at'));}
@@ -284,25 +406,25 @@ EF.pages=cfg=>{
     },240);
   }
   function announce(short){
-    const r=root();if(!r||!EF.spoken||EF.voiceOver)return;
+    const r=root();if(!r||!EF.spoken||EF.voiceOver&&!EF.direct)return;
     page=r;if(i<0)i=0;
     const first=items(box())[i];
-    say((cfg.title(r)||'')+' '+(short?'':'Flick left or right to browse, and double tap to choose. Flick up to go back. ')+(first?describe(first)+'.':''));
+    say((cfg.title(r)||'')+' '+(short?'':'Flick left or right to browse, and double tap to choose. Flick up to go back. ')+(first?tell(first)+'.':''));
   }
   function change(d){
     const el=adjusting;
-    if(el.matches('select')){el.selectedIndex=(el.selectedIndex+d+el.length)%el.length;el.dispatchEvent(new Event('change',{bubbles:true}));return say(el.selectedOptions[0].textContent);}
+    if(el.matches('select')){el.selectedIndex=(el.selectedIndex+d+el.length)%el.length;el.dispatchEvent(new Event('change',{bubbles:true}));return say(playing()&&cfg.option?.(el)||el.selectedOptions[0].textContent);}
     const step=Math.max(+el.step||1,((+el.max||100)-(+el.min||0))/10);
     el.value=+el.value+d*step;
     el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));
-    say(range(el));
+    say(level(el));
   }
   function choose(){
     if(adjusting){adjusting=null;return read('Set.');}
     const el=items(box())[Math.max(0,i)];if(!el)return read();
     if(el.disabled)return read();
-    if(el.matches('details')){const was=el.open;el.open=true;return enter(el,!was,named(el.querySelector('summary')));}
-    if(el.matches('input[type=range],select')){adjusting=el;return say(named(el)+'. Flick left or right to change it, and double tap when it is right. '+(el.matches('select')?el.selectedOptions[0]?.textContent:range(el)));}
+    if(el.matches('details')){const was=el.open;el.open=true;return enter(el,!was,playing()&&cfg.spoken?.(el)||named(el.querySelector('summary')));}
+    if(el.matches('input[type=range],select')){adjusting=el;return say((playing()&&cfg.name?.(el)||named(el))+'. Flick left or right to change it, and double tap when it is right. '+(el.matches('select')?playing()&&cfg.option?.(el)||el.selectedOptions[0]?.textContent:level(el)));}
     if(el.matches('a[href^="#"]')){
       const to=cfg.link?.(el)||document.querySelector(el.getAttribute('href'));
       if(to){const d=to.closest('details');if(d===to){const was=d.open;d.open=true;return enter(d,!was,named(el));}return enter(to,false,named(el));}
@@ -310,7 +432,7 @@ EF.pages=cfg=>{
     if(el.matches('p,dd,li'))return read();
     if(el.matches('input:not([type=checkbox]):not([type=radio])')){el.focus();return say('Type now.');}
     hush();el.click();
-    if(el.matches('input'))return void say(describe(el));
+    if(el.matches('input'))return void say(tell(el));
     settle(el,cfg.noisy?.(el)?0:1);
   }
   const step=d=>{
@@ -319,7 +441,7 @@ EF.pages=cfg=>{
     i=i<0?(d>0?0:n-1):(i+d+n)%n;read();
   };
   let f=null,last=null,once=false;
-  const live=()=>EF.spoken&&!EF.voiceOver&&!!root();
+  const live=()=>EF.spoken&&(!EF.voiceOver||EF.direct)&&!!root();
   addEventListener('pointerdown',e=>{
     if(e.pointerType==='mouse'){EF.touched=false;return;}
     if(!live()){f=null;return;}
@@ -397,9 +519,11 @@ EF.pages=cfg=>{
 };
 
 // ------------------------------------------------------------------ the iPhone app
-// While playing, the app hands touches straight to the game even with
-// VoiceOver on. On a page, VoiceOver reads the page as usual.
-EF.playing=on=>{try{native?.postMessage({playing:!!on});}catch{}};
+// Once a game has started, the app hands touches straight to it even with VoiceOver
+// on, so VoiceOver stays quiet and the game speaks for itself, pause page included.
+// On the title page VoiceOver reads as usual.
+let handed=false;
+EF.playing=on=>{on=!!on;if(on===handed)return;handed=on;EF.direct=on&&inApp;try{native?.postMessage({playing:!!on});}catch{}};
 EF.nativeState=s=>{EF.voiceOver=!!s.voiceOver;EF.onVoiceOver?.(EF.voiceOver);};
 // Wait for every script: the game's greeting is set up in the file after this one,
 // and an answer that came sooner would leave the title silent.

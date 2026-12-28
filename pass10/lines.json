@@ -374,5 +374,697 @@
  "nu_v_recognised": [
   "pro",
   "No. No, I know that tune."
+ ],
+ "rd_again": [
+  "ear",
+  "Flick down with two fingers to hear it again."
+ ],
+ "rd_thirds": [
+  "ear",
+  "The screen has three parts. Tap the left, the middle or the right."
+ ],
+ "rd_go": [
+  "ear",
+  "Hold a finger anywhere to walk. Lift it to stop."
+ ],
+ "rd_move": [
+  "ear",
+  "Slide a finger to move. Up is forward, down is back, left and right step sideways."
+ ],
+ "rd_walk": [
+  "ear",
+  "Put a finger anywhere. Slide it up to walk. Slide it left or right to turn. Keep it still to listen closely. Tap to interact. Lift your finger to stop."
+ ],
+ "rd_two_pause": [
+  "ear",
+  "Tap with two fingers to pause."
+ ],
+ "rd_quiet": [
+  "ear",
+  "Someone is listening for you. Lift your finger to stand still. Slide it to walk, as before. Tap to throw a stone the way you are facing."
+ ],
+ "rd_stone": [
+  "ear",
+  "Flick left or right to throw a stone that way."
+ ],
+ "rd_lanes": [
+  "ear",
+  "Flick left or right to change lanes."
+ ],
+ "rd_turn_it": [
+  "ear",
+  "Slide a finger left or right, and hold it there, to turn it."
+ ],
+ "rd_press_in": [
+  "ear",
+  "Tap to press it in."
+ ],
+ "rd_fit": [
+  "ear",
+  "Tap to fit the stop."
+ ],
+ "rd_leave": [
+  "ear",
+  "Flick up to leave."
+ ],
+ "rd_listen": [
+  "ear",
+  "Tap anywhere to listen closer."
+ ],
+ "rd_pong": [
+  "ear",
+  "Touch the left or right half of the screen to hit the ball on that side."
+ ],
+ "rd_feet": [
+  "ear",
+  "The left half of the screen is your left foot. The right half is your right foot. Tap them in turn to walk. Tap one side twice to step that way."
+ ],
+ "rd_fight": [
+  "ear",
+  "Keep a finger still to guard. Tap to strike. A second finger can guard or strike while the first one moves."
+ ],
+ "rd_handles": [
+  "ear",
+  "Tap the left half for the left handle, and the right half for the right handle."
+ ],
+ "rd_docket": [
+  "ear",
+  "Tap anywhere to examine the docket."
+ ],
+ "rd_valve": [
+  "ear",
+  "The three valves are the left, middle and right of the screen. Hold one, and lift when you hear the bell."
+ ],
+ "rd_tune": [
+  "ear",
+  "Flick left or right to tune. Keep a finger still to listen and lock the channel."
+ ],
+ "rd_pressure": [
+  "ear",
+  "Hold the left half of the screen to fill. Hold the right half to drain."
+ ],
+ "rd_balance": [
+  "ear",
+  "Hold the left half of the screen for the street valve. Hold the right half for the lower valve."
+ ],
+ "rd_latch": [
+  "ear",
+  "Hold a finger anywhere to pull the counterweight. Lift it to let go."
+ ],
+ "rd_knock": [
+  "ear",
+  "Tap anywhere to knock."
+ ],
+ "rd_hunt": [
+  "ear",
+  "Flick down quickly to crouch or stand. Flick up quickly to throw a bolt. Tap to look in a recess."
+ ],
+ "rd_signal": [
+  "ear",
+  "Flick left to hear the call, and right to hear the replies."
+ ],
+ "rd_span": [
+  "ear",
+  "Slide a finger up to go forward. Slide it left or right to lean and keep your balance."
+ ],
+ "rd_cross": [
+  "ear",
+  "Slide a finger up to go forward, or down to go back. Lift it to stop."
+ ],
+ "rd_menu": [
+  "ear",
+  "Flick left or right to hear each choice. Double tap to choose the one you just heard."
+ ],
+ "rd_pick": [
+  "ear",
+  "There is one choice on each half of the screen. Touch a half to hear it. Double tap to choose the one you just heard."
+ ],
+ "rd_nothing": [
+  "ear",
+  "Nothing to do here but listen. Tap to skip a line."
+ ],
+ "rd_c_seller": [
+  "ear",
+  "Help the seller."
+ ],
+ "rd_c_explore": [
+  "ear",
+  "Keep exploring."
+ ],
+ "rd_c_follow": [
+  "ear",
+  "Keep following."
+ ],
+ "rd_c_fountain": [
+  "ear",
+  "Go to fountain."
+ ],
+ "rd_c_password": [
+  "ear",
+  "Use seller's password."
+ ],
+ "rd_c_route": [
+  "ear",
+  "Investigate another route."
+ ],
+ "rd_c_talk": [
+  "ear",
+  "Fountain conversation."
+ ],
+ "rd_c_courier": [
+  "ear",
+  "Follow courier."
+ ],
+ "rd_c_ears": [
+  "ear",
+  "The night has ears."
+ ],
+ "rd_c_knees": [
+  "ear",
+  "The night has knees."
+ ],
+ "rd_c_lift": [
+  "ear",
+  "Lift latch."
+ ],
+ "rd_c_gate": [
+  "ear",
+  "Return to gate."
+ ],
+ "rd_c_unlock": [
+  "ear",
+  "Leave it unlocked."
+ ],
+ "rd_c_lock": [
+  "ear",
+  "Lock him in."
+ ],
+ "rd_c_train": [
+  "ear",
+  "Train with Lara."
+ ],
+ "rd_c_tofight": [
+  "ear",
+  "Go to the fight."
+ ],
+ "rd_c_practise": [
+  "ear",
+  "Practise missed skills."
+ ],
+ "rd_c_moveon": [
+  "ear",
+  "Move on."
+ ],
+ "rd_c_hand": [
+  "ear",
+  "Take Charlie's hand."
+ ],
+ "rd_c_tape": [
+  "ear",
+  "Take the tape and run."
+ ],
+ "rd_c_recall_vault": [
+  "ear",
+  "Recall the vault."
+ ],
+ "rd_c_recall_two": [
+  "ear",
+  "Recall tape two."
+ ],
+ "rd_c_twice": [
+  "ear",
+  "Knock twice."
+ ],
+ "rd_c_divert": [
+  "ear",
+  "Divert to lift the grating."
+ ],
+ "rd_c_vent": [
+  "ear",
+  "Vent to clear the escape."
+ ],
+ "rd_c_medicine": [
+  "ear",
+  "Carry the medicine."
+ ],
+ "rd_c_leavecourier": [
+  "ear",
+  "Leave it with the courier."
+ ],
+ "rd_c_footway": [
+  "ear",
+  "Take the narrow footway."
+ ],
+ "rd_c_platform": [
+  "ear",
+  "Use the public platform."
+ ],
+ "rd_c_givepass": [
+  "ear",
+  "Give her the pass."
+ ],
+ "rd_c_keeppass": [
+  "ear",
+  "Keep the pass."
+ ],
+ "rd_c_retained": [
+  "ear",
+  "Retained."
+ ],
+ "rd_c_transferred": [
+  "ear",
+  "Transferred."
+ ],
+ "rd_c_pending": [
+  "ear",
+  "Pending."
+ ],
+ "rd_c_pattern": [
+  "ear",
+  "Replay pattern."
+ ],
+ "rd_c_desks": [
+  "ear",
+  "Compare desks."
+ ],
+ "rd_c_mara": [
+  "ear",
+  "Mara Venn."
+ ],
+ "rd_c_ivo": [
+  "ear",
+  "Ivo Tern."
+ ],
+ "rd_c_edda": [
+  "ear",
+  "Edda Sorn."
+ ],
+ "rd_c_seal": [
+  "ear",
+  "Back to seal."
+ ],
+ "rd_c_copynames": [
+  "ear",
+  "Copy the original names as well."
+ ],
+ "rd_c_keepcopy": [
+  "ear",
+  "Keep only the copied appeal."
+ ],
+ "rd_c_rubbing": [
+  "ear",
+  "Take a rubbing of names."
+ ],
+ "rd_c_records": [
+  "ear",
+  "Leave records untouched."
+ ],
+ "rd_c_supply": [
+  "ear",
+  "Keep both branches supplied."
+ ],
+ "rd_c_below": [
+  "ear",
+  "Send all water below."
+ ],
+ "rd_c_capsule": [
+  "ear",
+  "Carry the hidden capsule."
+ ],
+ "rd_c_inplace": [
+  "ear",
+  "Leave it in place."
+ ],
+ "rd_c_post": [
+  "ear",
+  "Post anonymous timing corrections."
+ ],
+ "rd_c_plate": [
+  "ear",
+  "Leave the plate untouched."
+ ],
+ "rd_c_keepnames": [
+  "ear",
+  "Keep the names."
+ ],
+ "rd_c_destroy": [
+  "ear",
+  "Destroy the record."
+ ],
+ "rd_c_slip": [
+  "ear",
+  "Slip through the hatch."
+ ],
+ "rd_c_confront": [
+  "ear",
+  "Confront the warden."
+ ],
+ "rd_c_pull": [
+  "ear",
+  "Pull him out."
+ ],
+ "rd_c_leavehim": [
+  "ear",
+  "Leave him."
+ ],
+ "rd_c_evidence": [
+  "ear",
+  "Replay evidence."
+ ],
+ "rd_c_gate_alarm": [
+  "ear",
+  "Gate, then alarm."
+ ],
+ "rd_c_alarm_gate": [
+  "ear",
+  "Alarm, then gate."
+ ],
+ "rd_c_valve_water": [
+  "ear",
+  "Valve, then water."
+ ],
+ "rd_c_water_valve": [
+  "ear",
+  "Water, then valve."
+ ],
+ "rd_c_footsteps_alarm": [
+  "ear",
+  "Footsteps, then alarm."
+ ],
+ "rd_c_alarm_footsteps": [
+  "ear",
+  "Alarm, then footsteps."
+ ],
+ "rd_c_valve_gate": [
+  "ear",
+  "Valve, then gate."
+ ],
+ "rd_c_gate_valve": [
+  "ear",
+  "Gate, then valve."
+ ],
+ "rd_c_signal_door": [
+  "ear",
+  "Signal, then door."
+ ],
+ "rd_c_door_signal": [
+  "ear",
+  "Door, then signal."
+ ],
+ "rd_c_hear_gate": [
+  "ear",
+  "Hear gate."
+ ],
+ "rd_c_hear_alarm": [
+  "ear",
+  "Hear alarm."
+ ],
+ "rd_c_hear_valve": [
+  "ear",
+  "Hear valve."
+ ],
+ "rd_c_hear_water": [
+  "ear",
+  "Hear water."
+ ],
+ "rd_c_hear_footsteps": [
+  "ear",
+  "Hear footsteps."
+ ],
+ "rd_c_hear_signal": [
+  "ear",
+  "Hear signal."
+ ],
+ "rd_c_hear_door": [
+  "ear",
+  "Hear door."
+ ],
+ "rd_p_paused": [
+  "ear",
+  "Paused."
+ ],
+ "rd_p_back": [
+  "ear",
+  "Back."
+ ],
+ "rd_p_top": [
+  "ear",
+  "This is the top."
+ ],
+ "rd_p_set": [
+  "ear",
+  "Set."
+ ],
+ "rd_p_resume": [
+  "ear",
+  "Resume."
+ ],
+ "rd_p_what": [
+  "ear",
+  "What do I do here?"
+ ],
+ "rd_p_restart": [
+  "ear",
+  "Restart this scene."
+ ],
+ "rd_p_quit": [
+  "ear",
+  "Quit to title."
+ ],
+ "rd_p_cut": [
+  "ear",
+  "Sound cut out?"
+ ],
+ "rd_p_reconnect": [
+  "ear",
+  "Reconnect and check sound."
+ ],
+ "rd_p_dialogue": [
+  "ear",
+  "Recent dialogue."
+ ],
+ "rd_p_notes": [
+  "ear",
+  "Case notes."
+ ],
+ "rd_p_nonotes": [
+  "ear",
+  "Important information will appear here as you discover it."
+ ],
+ "rd_p_streamer": [
+  "ear",
+  "Streamer mode. Light on the screen, for people watching."
+ ],
+ "rd_p_controls": [
+  "ear",
+  "Controls and captions."
+ ],
+ "rd_p_captions": [
+  "ear",
+  "Captions."
+ ],
+ "rd_p_linger": [
+  "ear",
+  "Hear extra details without asking."
+ ],
+ "rd_p_speak": [
+  "ear",
+  "Speak menus and explain new controls."
+ ],
+ "rd_p_buttons": [
+  "ear",
+  "On-screen buttons instead of gestures."
+ ],
+ "rd_p_taphold": [
+  "ear",
+  "Tap once to start, and again to stop."
+ ],
+ "rd_p_awake": [
+  "ear",
+  "Keep the screen awake."
+ ],
+ "rd_p_mix": [
+  "ear",
+  "Sound mix."
+ ],
+ "rd_p_master": [
+  "ear",
+  "Master volume."
+ ],
+ "rd_p_around": [
+  "ear",
+  "Surroundings."
+ ],
+ "rd_p_music": [
+  "ear",
+  "Music."
+ ],
+ "rd_p_steps": [
+  "ear",
+  "Your footsteps."
+ ],
+ "rd_p_lead": [
+  "ear",
+  "The sound that leads you."
+ ],
+ "rd_p_clarity": [
+  "ear",
+  "Quieter surroundings while people speak."
+ ],
+ "rd_p_bearing": [
+  "ear",
+  "Spoken directions when you survey."
+ ],
+ "rd_p_zero": [
+  "ear",
+  "At zero you also stop hearing the floor change under you. Guards still hear you."
+ ],
+ "rd_p_on": [
+  "ear",
+  "On."
+ ],
+ "rd_p_off": [
+  "ear",
+  "Off."
+ ],
+ "rd_p_slider": [
+  "ear",
+  "Flick left or right to change it, and double tap when it is right."
+ ],
+ "rd_p_stall": [
+  "ear",
+  "The sound was interrupted. Choose Resume when you are ready."
+ ],
+ "rd_p_error": [
+  "ear",
+  "A sound did not load. Choose Restart this scene."
+ ],
+ "rd_p_of0": [
+  "ear",
+  "Zero out of ten."
+ ],
+ "rd_p_of1": [
+  "ear",
+  "One out of ten."
+ ],
+ "rd_p_of2": [
+  "ear",
+  "Two out of ten."
+ ],
+ "rd_p_of3": [
+  "ear",
+  "Three out of ten."
+ ],
+ "rd_p_of4": [
+  "ear",
+  "Four out of ten."
+ ],
+ "rd_p_of5": [
+  "ear",
+  "Five out of ten."
+ ],
+ "rd_p_of6": [
+  "ear",
+  "Six out of ten."
+ ],
+ "rd_p_of7": [
+  "ear",
+  "Seven out of ten."
+ ],
+ "rd_p_of8": [
+  "ear",
+  "Eight out of ten."
+ ],
+ "rd_p_of9": [
+  "ear",
+  "Nine out of ten."
+ ],
+ "rd_p_of10": [
+  "ear",
+  "Ten out of ten."
+ ],
+ "rd_n00": [
+  "ear",
+  "The lesson."
+ ],
+ "rd_n01": [
+  "ear",
+  "After the fall."
+ ],
+ "rd_n02": [
+  "ear",
+  "The Floodline."
+ ],
+ "rd_n03": [
+  "ear",
+  "Across the water."
+ ],
+ "rd_n04": [
+  "ear",
+  "The last train."
+ ],
+ "rd_n05": [
+  "ear",
+  "District Five."
+ ],
+ "rd_n06": [
+  "ear",
+  "Slater's arcade."
+ ],
+ "rd_n07": [
+  "ear",
+  "The listening post."
+ ],
+ "rd_n08": [
+  "ear",
+  "The Lantern House."
+ ],
+ "rd_n09": [
+  "ear",
+  "Register of the Lost."
+ ],
+ "rd_n10": [
+  "ear",
+  "The crypt."
+ ],
+ "rd_n11": [
+  "ear",
+  "The Drowned Works."
+ ],
+ "rd_n12": [
+  "ear",
+  "The tune lock."
+ ],
+ "rd_n13": [
+  "ear",
+  "The tank."
+ ],
+ "rd_n14": [
+  "ear",
+  "The Examination Ward."
+ ],
+ "rd_n15": [
+  "ear",
+  "The vault."
+ ],
+ "rd_n16": [
+  "ear",
+  "Pressure Tunnels."
+ ],
+ "rd_n17": [
+  "ear",
+  "Broken Signal Tower."
+ ],
+ "rd_n18": [
+  "ear",
+  "Lara's lesson."
+ ],
+ "rd_n19": [
+  "ear",
+  "The captain."
+ ],
+ "rd_n20": [
+  "ear",
+  "Little brother."
  ]
 }
