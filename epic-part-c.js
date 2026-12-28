@@ -3,7 +3,7 @@
    No changes to the canonical final choice or epilogue. */
 'use strict';
 PB.epicParts ||= [];
-PB.epicParts.push(({LISTENER,quietCrossing,PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,take,registerMode,clearInput,say,bark,play,fx,footstep,strides,me_,put,tick,wait,until,choose,clamp,rnd,pick,soft,pace,V,rel,acousticMap,navigateMap,routeCue,setConfirmGoal,confirmArrival})=>{
+PB.epicParts.push(({LISTENER,walkTo,quietCrossing,PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,take,registerMode,clearInput,say,bark,play,fx,footstep,strides,me_,put,tick,wait,until,choose,clamp,rnd,pick,soft,pace,V,rel,acousticMap,navigateMap,routeCue,setConfirmGoal,confirmArrival})=>{
  const dc=(id,pos)=>say(id,pos),nc=(id,pos)=>say('nc_'+id,pos),ncb=(id,pos)=>bark('nc_'+id,pos),journal=(id,title,line)=>{const j=store.get('discoveries',[]);if(!j.some(x=>x.id===id))store.set('discoveries',[...j,{id,title,line}]);};
  const id=k=>'epc_'+k, sayc=(k,pos)=>say(id(k),pos), barkc=(k,pos)=>bark(id(k),pos);
  const boot=['boot0','boot1','boot2','boot3','boot4'];
@@ -430,6 +430,10 @@ PB.epicParts.push(({LISTENER,quietCrossing,PB,S,store,listenHere,releaseLatch,pr
    }
    await strides(3,{wet:.16});await wait(.35);await sayc('t27');
    amb.fade(.010,.55);PB.setRoom(.32,.06,2900,.014);await wait(.6);await nc('p_still',{g:1.4});await wait(1.05);await hunt(2);
+   // Nobody says where the stair is. A chain swings on it, in the draught from the roof.
+   S.world.part='a';
+   await walkTo({rects:[[-2,2,-13,2],[-12,2,-17,-12],[-12,-8,-29,-16]],zones:[{name:'Under the street',test:(x,z)=>z>-12.5,surface:'wet',stepWet:.3,room:[.9,.3,2600,.02]},{name:'Pump gallery',test:x=>x>-7.8,surface:'stone',stepWet:.4,room:[2.2,.45,2400,.05]},{name:'Iron stair',test:()=>true,surface:'metal',stepWet:.4,room:[1.6,.42,4800,.07]}],
+     start:{x:0,z:.8},goal:{x:-10,z:-27.4},sound:'chain',soundGain:1.2,every:3.6});
    await say(id('t29'));await sayc('t30');store.set('epic.tunnelsComplete',true);amb.stop(.55);
  }};
  // The relay deck is a free-roam breather, not another forced corridor.
@@ -1136,7 +1140,7 @@ PB.epicParts.push(({LISTENER,quietCrossing,PB,S,store,listenHere,releaseLatch,pr
       await quietCrossing({
         rects:[[-4,4,-10,2],[-3,1,-20,-9],[-3,10,-26,-19],[6,10,-38,-25]],
         zones:[{name:'The vault',test:(x,z)=>z>-9.5,surface:'stone',stepWet:.6,room:[1.8,.4,2800,.03]},{name:'Records corridor',test:(x,z)=>z>-25.5,surface:'stone',stepWet:.4,room:[1.1,.38,3400,.018]},{name:'Bell stair',test:()=>true,surface:'metal',stepWet:.4,room:[2,.52,3500,.09]}],
-        start:{x:0,z:.8},goal:{x:8,z:-36.2},sound:'pass_tap0',soundGain:1.6,every:3.4,
+        start:{x:0,z:-6.5},goal:{x:8,z:-36.2},sound:'pass_tap0',soundGain:1.6,every:3.4,
         posts:[{x:-1,z:-21},{x:8,z:-21},{x:8,z:-29},{x:8,z:-21}],cover:{sound:'last_alarm',low:'ep_waterpump',x:-1,z:-24,on:[5.2,6.8],off:[3,4.4],g:1.7},
         inside:(x,z)=>z<-11&&z>-32,back:{x:0,z:-7,h:0},hint:null});
       PB.setRoom(2,.52,3500,.09);
@@ -1149,6 +1153,12 @@ PB.epicParts.push(({LISTENER,quietCrossing,PB,S,store,listenHere,releaseLatch,pr
       pulse('pass_shoe0',.81,-.69,.65,.119,-.41);await wait(.264);
       pulse('pass_shoe1',.99,-.65,.55,.125,-.44);await wait(.35);
       await say(id('h9'),null,{gap:.536});await say(id('h10'),charPos,{gap:.21});
+      // Out from under the frame, bent low, after his knocking. The water gets nearer.
+      PB.acoustics?.leave();S.world.part='a';
+      const under=play('ns5_water_steady',{x:3.4,z:-21,y:-2,loop:true,g:.5,ref:4,wet:.39});
+      await walkTo({rects:[[-1.6,1.6,-8,1.5],[-1.6,5,-11.5,-7],[2,5,-19,-10.5]],zones:[{name:'Under the frame',test:(x,z)=>z>-7.5,surface:'wood',stepWet:.12,room:[.42,.14,2300,.01]},{name:'Water stair',test:()=>true,surface:'stone',stepWet:.4,room:[1.35,.38,2700,.045]}],
+        start:{x:0,z:.6},goal:{x:3.5,z:-17.6},sound:'pass_tap0',soundGain:1.4,every:3.2,speed:2.3});
+      under.stop(.3);PB.setRoom(1.35,.38,2700,.045);
       const water=play('ns5_water_steady',{x:.85,z:-4,y:-2,loop:true,g:.21,ref:6,wet:.39});
       await say('nf_hand_scrape',charPos,{gap:.096});
       await say('nf_hand_rail',charPos,{gap:.15});water.stop(.25);

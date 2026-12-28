@@ -1,4 +1,11 @@
-# Next version
+# The version after 1.11.0
+
+- **Lara's lesson:** she walks off into the dark and you stay close enough to hear her breathe. It ends with a bout where nobody says what is coming.
+- **Little brother:** find Charlie at the vault door by his knock, and follow it out from under the bell frame to the water.
+- **Pressure Tunnels:** find the iron stair by the chain swinging on it.
+- Two more lines cut and two more directions wait. The test player now follows Lara instead of standing still.
+
+# 1.11.0
 
 **More to do between the talking**
 - Six new stretches with nobody speaking. A causeway after **Across the water**, where the men on the far bank can hear you too. The walk out of **Slater's**, with his last warning called after you. A bone store after **The crypt**: one more of them stands between you and the ticking of the vault. If you left the last one's door unlocked he hears you less well, and less again if you opened the sluice. The archive after **The vault**, past the man who whistles. The landing at the end of the **Ward**. The way out with Charlie, who goes ahead and knocks.

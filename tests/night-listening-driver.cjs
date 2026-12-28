@@ -82,6 +82,7 @@ const run=await page.evaluate(({skip,choice,route,help,archive,stopScene,throwTe
  const partHandled=!!(epicDriver&&mode!=='skip'&&mode!=='none'&&epicDriver({G,held,src,fresh,t,tap,set,release,PB,opts:{epicFight,epicRight,epicExplore,lateExplore}}));
  if(!partHandled){
  if(mode==='choice' && t>=lastChoice && t-last>1){let c=scene===10?choice:'L';if(scene===2&&G.choiceKind==='route')c=route==='courier'?'R':'L';if(scene===2&&G.choiceKind==='courier-switch')c=abandon?'R':'L';if(scene===2&&G.choiceKind==='use-clue')c=route==='seller'?'L':'R';if(scene===2&&G.choiceKind==='seller')c=help?'L':'R';tap(c);last=t;}
+ if(mode==='spar'&&w?.footwork){const q=w.footwork,dx=q.x-q.playerX,dz=q.z-q.playerZ,far=Math.hypot(dx,dz)>1.3;set('R',far&&dx>.35);set('L',far&&dx<-.35);set('B',far&&dz>.35);set('F',far&&dz<-.35);}
  if(mode==='ride')for(const s of fresh)if(s.n==='mega')tap(s.x<0?'R':'L');
  if(mode==='walk'&&G.goal){
    let goal=G.goal.listen?G.goal:(G.nav||G.goal);

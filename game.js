@@ -357,12 +357,12 @@ const CUT=new Set(`n3a_f_relief nr_flood_wall nr_flood_lung nr_shift_train na_r0
  nr_stall_cart nr_door_shaun mb2s na_l04 nr_finn_guard nr_mum_bells epal21 nr_mum_wait na_l_out na_l_bench nr_works_two epbw28 nb_w04
  nc_w_dates epd19 epd23 nr_drawer_down nr_steam_hear epc_t15 epc_t25 nc_p_still epc_b8 epc_b14 epc_b25 epc_b4 nc_b_noise nb_r_desk
  s2 s3 nu_v_safe nu_c_after_creep nu_c_tradeoff_pro nc_w_stamp nf_learn_breathe epc_b3 epc_t29 epd30
-  nf_rec_tape nf_rec_ask nf_choose_tape nf_hand_trust nf_lara_cold nf_lara_no`.split(/\s+/));
+  nf_rec_tape nf_rec_ask nf_choose_tape nf_hand_trust nf_lara_cold nf_lara_no nf_lara_whatif nf_lara_stop`.split(/\s+/));
 /* Directions a listener may not need. They wait. If the same thing is still being done after a
    while they are spoken once, and Repeat gives them at any time. */
 const LATER=new Set(`nr_flood_hiss nr_flood_again na_f15 na_f_chart_use na_r_island nm_mid_seller_return mb5 nr_lamp_stop nb_r_chain epbr12 nb_r11
  epbw04 epbw11 nr_works_drain nc_w_pump epd25 nr_shaft_low epc_t20 nc_b_door
- nu_v_route nu_c_route nu_c_free_move lw_churchIntro nr_steam_bolt nc_b_deck nc_b_spans n3f_cap_guard`.split(/\s+/));
+ nu_v_route nu_c_route nu_c_free_move lw_churchIntro nr_steam_bolt nc_b_deck nc_b_spans n3f_cap_guard nr_steam_hatch nc_p_entry`.split(/\s+/));
 let pending=null;
 const dropped=id=>{const t=PB.lineTake(id);return CUT.has(id)||CUT.has(t)?'cut':LATER.has(id)||LATER.has(t)?'later':'';};
 setInterval(()=>{
@@ -3638,6 +3638,36 @@ SC.push({name:"Lara's lesson",need:()=>[...V('q0','qs',/^nf_lara_/,/^nf_learn_/,
       reached=mat.A.travel>=1.6;
     }finally{mat.stop();}
   }
+  // No words. She walks off into the dark, stops, and walks again. Stay within an arm of her: you'll know, because
+  // that close you can hear her breathe.
+  async function keepUp(){
+    const mat=footwork(true),A=mat.A;S.aid='cf7';let spot={x:-3,z:-2.6},rest=0,close=0,active=0,last=now(),breath=0;
+    try{
+      mat.move(()=>{
+        const t=now();
+        if(Math.hypot(spot.x-A.x,spot.z-A.z)<.2){
+          if(!rest)rest=t+rnd(1.1,2);
+          else if(t>rest){rest=0;let k=0;do{spot={x:rnd(-4.6,4.6),z:rnd(-3.8,3.8)};}while(++k<20&&(Math.hypot(spot.x-A.x,spot.z-A.z)<3||Math.hypot(spot.x-me.x,spot.z-me.z)<1.6));}
+        }
+        return {...spot,speed:1.5};
+      });
+      await until(()=>{
+        const t=now(),dt=Math.min(.1,t-last);last=t;take('skip');
+        if(activeSpeech().length)return false;
+        active+=dt;
+        if(Math.hypot(A.x-me.x,A.z-me.z)<1.9){close+=dt;if(t>breath){breath=t+1.9;fx('breath',{x:A.x,z:A.z,g:.62,ref:2.4,wet:.05,mode:'poi'});}}
+        S.world.close=close;return close>=9||active>=32;
+      });
+    }finally{mat.stop();}
+    if(close>=9){fx('guard_lift',{...lar,g:.7,mode:'poi'});await wait(.5);praised=true;await say('nf_lara_good',lar,{gap:.12});}
+  }
+  // The last of the lesson is a bout: anything, in any order, and nobody says what is coming.
+  async function bout(){
+    S.aid='nf_learn_open';S.world.combat=null;fx('duel_draw',{...lar,g:.8,mode:'poi'});await wait(.6);mode('arena');
+    const A=arena({training:true,hp:20,foe:999});
+    try{await until(()=>!A.helping&&((A.attempts>=5&&A.state==='reset')||A.activeTime>=34));}finally{A.stop();mode('none');}
+    await wait(.5);
+  }
   async function drill({line,kind,test}){
     S.aid=line;S.world.combat=null;
     // Relate the new word to a sound before the first live trial.
@@ -3663,6 +3693,7 @@ SC.push({name:"Lara's lesson",need:()=>[...V('q0','qs',/^nf_lara_/,/^nf_learn_/,
     }
   }
   await movement();
+  await keepUp();
   for(const d of drills)await drill(d);
   // No mastery announcement for a player who hasn't actually met the goals.
   // Offer one untimed, voluntary remedial round that repeats ONLY missed
@@ -3676,6 +3707,7 @@ SC.push({name:"Lara's lesson",need:()=>[...V('q0','qs',/^nf_lara_/,/^nf_learn_/,
       for(const d of drills)if(!passed.has(d.line))await drill(d);
     }
   }
+  await bout();
   S.aid=null;
   const mastered=reached&&passed.size===drills.length;
   if(mastered){
@@ -3896,6 +3928,11 @@ SC.push({name:'Little brother',need:()=>[...BOOTS,...V(/^e[1-57]$/,'h1','h2','h5
   fx('last_case',{fix:true,x:.51,z:-.42,y:-.52,g:.65,wet:.06,mode:'poi'});await wait(.304);
   await say('nf_choose_tape',null,{gap:.025});
   await say('nf_charlie_leave',c,{gap:.57});
+  // He gets up and goes to the vault door. Find him by his knock, with the alarm behind you.
+  S.world={phase:'to-the-door',part:'a'};
+  await walkTo({rects:[[-4.5,4.5,-10.5,2.5]],zones:[{name:'The vault',test:()=>true,surface:'stone',stepWet:.6,room:[1.8,.4,2800,.03]}],
+    start:{x:0,z:0},goal:{x:3.2,z:-9.4},sound:'pass_tap0',soundGain:1.5,every:2.9,radius:1.7,speed:2.5});
+  S.world=null;PB.setRoom(1.8,.4,2800,.03);
   room.fade(.025,.28);
   // Left and right always mean the same two actions. An earlier
   // recording can be recalled or silenced without accepting either.
@@ -4084,11 +4121,11 @@ const chapterFeet={
   4:[...stroll('stone','wet'),'wood'],
   5:[...stroll('metal','stone'),...allGaits('grit','soft','wet','wrapped')],
   6:[],7:stroll('metal','wood','stone'),
-  8:['stone','stone_run'],9:['stone','stone_run'],10:[...stroll('stone'),'metal','wet'],
+  8:['stone','stone_run'],9:['stone','stone_run'],10:[...stroll('stone','metal','wood'),'wet'],
   11:stroll('metal','wet'),12:[...stroll('stone','grit'),'metal'],
   13:stroll('stone','wood','soft'),14:stroll('stone','wood','soft'),
   15:stroll('metal','wet'),16:stroll('stone','wood'),
-  17:['metal','stone','wet'],18:stroll('metal','wood','stone'),
+  17:stroll('metal','stone','wet'),18:stroll('metal','wood','stone'),
   19:[...stroll('metal','stone','soft','wood'),'stone_run'],
   'epE-yard':stroll('stone','metal','wood','grit'),'epE-water':stroll('grit','wood'),'epE-tank':stroll('metal','wet')
 };
