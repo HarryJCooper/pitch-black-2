@@ -1,13 +1,13 @@
 """Voices for the stealth version: design each character once, then speak every line as them.
 
   python stealth/voice/render.py audition ENGINE DESIGN_MODEL       design takes of each character's reference line
-  python stealth/voice/render.py lines ENGINE CLONE_MODEL [key ...]  four takes of every line, from the chosen reference
+  python stealth/voice/render.py lines ENGINE CLONE_MODEL [key or character ...]  four takes of every line, from the chosen reference
 
 ENGINE is qwen (Qwen3-TTS 1.7B, Apache 2.0) or voxcpm (VoxCPM2, Apache 2.0), both through mlx-audio.
 Auditions go to output/stealth-voice/audition/ENGINE. The chosen reference for each character is
 output/stealth-voice/ref-NAME.wav. Takes go to output/stealth-voice/takes. Finished lines are skipped.
 """
-import inspect,json,sys,time
+import inspect,json,os,re,subprocess,sys,time
 from pathlib import Path
 import numpy as np,mlx.core as mx
 from scipy.io.wavfile import read,write
@@ -15,7 +15,11 @@ from mlx_audio.tts.utils import load_model
 R=Path(__file__).resolve().parents[2];OUT=R/'output/stealth-voice';V=Path(__file__).parent
 CAST=json.loads((V/'cast.json').read_text());LINES=json.loads((V/'lines.json').read_text())
 what,engine,model=sys.argv[1:4];want=sys.argv[4:]
-m=load_model(model)
+def give_way():
+    # One voice model at a time on this Mac. Leaves with code 75 when RENDER_BUSY matches a running command; run again to carry on.
+    b=os.environ.get('RENDER_BUSY')
+    if b and re.search(b,subprocess.run(['ps','axo','command'],capture_output=True,text=True).stdout,re.M):print('giving way to another render',flush=True);sys.exit(75)
+give_way();m=load_model(model)
 def speak(**k):
     # Engines take slightly different arguments: pass only those this one knows.
     p=inspect.signature(m.generate).parameters
@@ -24,10 +28,11 @@ def speak(**k):
     a=np.concatenate([np.asarray(x.audio,dtype=np.float32).reshape(-1) for x in r]);assert np.isfinite(a).all() and abs(a).max()>.003
     return sr,np.rint(a/abs(a).max()*.8*32767).astype('<i2')
 if what=='audition':
-    D=OUT/'audition'/engine;D.mkdir(parents=True,exist_ok=True);log=D/'takes.json';A={}
+    D=OUT/'audition'/engine;D.mkdir(parents=True,exist_ok=True);log=D/'takes.json';A=json.loads(log.read_text()) if log.exists() else {}
     for who,c in CAST.items():
         for n in range(4):
-            mx.random.seed(700+n)
+            if f'{who}-{n}' in A:continue
+            give_way();mx.random.seed(700+n)
             k=dict(text=c['ref'],instruct=c['voice'],lang_code='english',temperature=.7+.05*n) if engine=='qwen' else dict(text=f"({c['voice']}){c['ref']}")
             t=time.time();sr,a=speak(**k);t=time.time()-t;write(D/f'{who}-{n}.wav',sr,a)
             A[f'{who}-{n}']=dict(speaker=who,text=c['ref'],seed=700+n,engine=engine,seconds=round(len(a)/sr,2),compute=round(t,2),rate=sr);log.write_text(json.dumps(A,indent=1)+'\n')
@@ -35,9 +40,11 @@ if what=='audition':
 else:
     D=OUT/'takes';D.mkdir(parents=True,exist_ok=True);log=OUT/'takes.json';T=json.loads(log.read_text()) if log.exists() else {}
     for i,(key,(who,text)) in enumerate(LINES.items()):
-        if want and key not in want or not want and f'{key}-3' in T:continue
+        ask=[w for w in want if w not in CAST];sp=[w for w in want if w in CAST]
+        if ask and key not in ask or sp and who not in sp or not ask and T.get(f'{key}-3',{}).get('text')==text and T[f'{key}-3']['engine']==engine:continue
+        give_way()
         for n in range(4):
-            seed=2900+97*i+n+(400 if want else 0);mx.random.seed(seed)
+            seed=2900+97*i+n+(400 if ask else 0);mx.random.seed(seed)
             ref=str(OUT/f'ref-{who}.wav');said=CAST[who]['ref']
             # VoxCPM2 holds a voice best with the reference both as the speaker and as the speech it carries on from.
             more=dict(prompt_audio=ref,prompt_text=said+' ') if engine=='voxcpm' else {}
