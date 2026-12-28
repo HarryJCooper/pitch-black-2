@@ -16,7 +16,7 @@ const stone=(id,x,z,n=1)=>({id,x,z,auto:true,stones:n,r:1.2,use(g){g.w.stones+=n
 S.push({title:'Under the rubble',make(){
   /* Every way on has the same tapping behind it. The pipes carry it everywhere; only the rock differs. */
   const TAPS={fork:[{x:9.2,z:-8.5,room:'crawl'},{x:-6.6,z:-8.5,room:'deadA'}],
-    three:[{x:-2,z:-19.6,room:'slabs'},{x:14.4,z:-19.6,room:'deadB'},{x:8,z:-28,room:'coats'}],gallery:[{x:-38.6,z:-21,room:'climb'},{x:-29,z:-6.8,room:'deadC'}]};
+    three:[{x:-2,z:-19.6,room:'slabs'},{x:14.4,z:-19.6,room:'deadB'},{x:8,z:-28,room:'coats'}],gallery:[{x:-37.6,z:-21,room:'climb',g:4.5},{x:-29,z:-6.8,room:'deadC',g:4.5}]};
   const L={stones:0,start:[0,1.2,0],hint:'f0_wall',
     rooms:{pocket:room(box(-4,4,-4.4,2),'rubble','grit'),fork:room(box(-5,5,-13,-4.4),'hall','stone'),deadA:room(box(-11,-5,-12,-5.5),'rubble','grit'),crawl:room(box(5,11,-13,-5.5),'pipe','metal','metal'),
       three:room(box(3,13,-24,-13),'tunnel','wet'),deadB:room(box(13,18,-23,-16),'rubble','grit'),coats:room(box(4.5,11.5,-30,-24),'cloth','soft','cloth'),
@@ -25,7 +25,7 @@ S.push({title:'Under the rubble',make(){
     doors:[{a:'pocket',b:'fork',x:0,z:-4.4,dir:'ns',w:1.8},{a:'fork',b:'crawl',x:5,z:-8.5,dir:'ew',w:1.8},{a:'fork',b:'deadA',x:-5,z:-8.5,dir:'ew',w:1.8,kind:'door',open:false,locked:true,mat:'rubble'},
       {a:'crawl',b:'three',x:8,z:-13,dir:'ns',w:1.8},{a:'three',b:'slabs',x:3,z:-18.2,dir:'ew',w:1.8},{a:'three',b:'deadB',x:13,z:-19.6,dir:'ew',w:1.8,kind:'door',open:false,locked:true,mat:'rubble'},{a:'three',b:'coats',x:8,z:-24,dir:'ns',w:1.8,kind:'curtain',open:true},
       {a:'slabs',b:'out',x:-13,z:-18.2,dir:'ew',w:1.8},{a:'out',b:'gallery',x:-19,z:-18.6,dir:'ew',w:1.8},{a:'gallery',b:'deadC',x:-29,z:-8,dir:'ns',w:1.8,kind:'door',open:false,locked:true,mat:'rubble'},{a:'gallery',b:'climb',x:-37,z:-21,dir:'ew',w:1.8}],
-    props:[{...box(-1.7,1.7,-1.5,-.9),mat:'stone'},{...box(-11,.6,-20.9,-20.2),mat:'stone'},{...box(-25.6,-24,-25.4,-13.6),mat:'stone'},{...box(-33,-31.4,-26,-15),mat:'stone'}],
+    props:[{...box(-1.7,1.7,-1.5,-.9),mat:'stone'},{...box(-11,.6,-20.9,-20.2),mat:'stone'},{...box(-25.6,-24,-17.2,-12.6),mat:'stone'},{...box(-25.6,-24,-27.6,-21.4),mat:'stone'},{...box(-33,-31.4,-18,-12.6),mat:'stone'},{...box(-33,-31.4,-28,-22.6),mat:'stone'}],
     patches:[{...box(-37,-19,-11,-8),floor:'mud'}],
     sounds:[{n:'ns_pipe_drip',x:-3.4,z:-11.8,y:-1,g:.3,ref:2},{n:'ns5_water_steady',x:11,z:-22.6,y:-1,g:.4,ref:2.5},{n:'draft',x:-18,z:-18,y:1,g:0.15,ref:6}],
     items:[{id:'earpiece',x:0,z:-3.2,auto:true,r:1,use(g){g.own('radio_open',.6,{wet:0});}},stone('coat',9.8,-28.4,2)],
@@ -37,7 +37,7 @@ S.push({title:'Under the rubble',make(){
     const m=g.w.me,set=g.items[0].gone&&TAPS[m.room==='crawl'?'three':m.room==='coats'||m.room==='deadB'?'three':m.room];
     if(set&&!g.now&&(L.tapT=(L.tapT??.5)-dt)<0){ // one opening, then the next, so they can be told apart
       const a=set[L.turn=((L.turn??-1)+1)%set.length];L.tapT=1.75;L.hushT=g.t+1.2;
-      for(let k=0;k<3;k++)g.fx('bolt_strike0',{...a,y:.3,g:a.room.startsWith('dead')?14:1.9,ref:7,wet:.8,rate:1.25,delay:k*.24});
+      for(let k=0;k<3;k++)g.fx('bolt_strike0',{...a,y:.3,g:a.g||(a.room.startsWith('dead')?14:1.9),ref:7,wet:.8,rate:1.25,delay:k*.24});
       g.note('tap',{room:a.room});
     }
     // Standing at rock, pushing. Say it again only for somebody who really is stuck.
@@ -124,7 +124,7 @@ S.push({title:'The fallen hall',make(){
 S.push({title:'The overflow',make(){
   const pump=cycle(4.6,4.4,{id:'pump',x:0,z:-27,room:'basin',ref:16,loop:'ep_waterpump',g:2.1,y:-1,hearRef:9,wet:1});
   // The second machine keeps other time: short breaths, long rests.
-  const fan=cycle(3.4,5.2,{id:'fan',x:-6,z:-60,room:'turbine',ref:15,loop:'ns_pump_cavitation',g:1.9,y:-.4,hearRef:9,wet:1});
+  const fan=cycle(3.4,5.2,{id:'fan',x:-6,z:-60,room:'turbine',ref:15,loop:'ns_pump_cavitation',g:.45,y:-.4,hearRef:9,wet:1});
   const L={least:0,way:{x:0,z:-75.6,room:'shaft'},start:[0,0,0],hint:'h_cover',
     rooms:{landing:room(box(-2,2,-4,2),'stair','stone'),drain:room(box(-2,2,-17,-4),'tunnel','wet'),basin:room(box(-9.5,9.5,-36,-17),'cistern','wet'),nook:room(box(9.5,14,-29,-24),'cloth','soft','cloth'),pipe:room(box(-7.4,-4.6,-49,-36),'pipe','metal','metal'),stub:room(box(4.6,7.4,-40,-36),'pipe','metal','metal'),turbine:room(box(-15,3,-70,-49),'works','grit','metal'),shaft:room(box(-2.5,2.5,-77,-70),'stair','stone')},
     doors:[{a:'landing',b:'drain',x:0,z:-4,dir:'ns',w:1.8},{a:'drain',b:'basin',x:0,z:-17,dir:'ns',w:2.4},{a:'basin',b:'nook',x:9.5,z:-26.5,dir:'ew',w:1.6},{a:'basin',b:'pipe',x:-6,z:-36,dir:'ns',w:1.7},{a:'pipe',b:'turbine',x:-6,z:-49,dir:'ns',w:1.7},{a:'turbine',b:'shaft',x:0,z:-70,dir:'ns',w:1.8},{a:'basin',b:'stub',x:6,z:-36,dir:'ns',w:1.7}],
@@ -136,7 +136,7 @@ S.push({title:'The overflow',make(){
     items:[{id:'cloth',x:12,z:-26.5,auto:true,r:1.3,use(g){g.w.boots=.6;g.own('wick_tie',.7);g.finn('f2_rag',{urgent:true});}},stone('silt',-8.4,-20.5,2)],
     guards:[{id:'keeper',who:'brute',x:5.2,z:-24,keys:0,pitch:.86,weight:1.15,route:[{x:5.2,z:-22},{x:5.2,z:-32.5},{x:-5,z:-32.5},{x:-5,z:-22}],wait:[1.2,2.4]},{id:'oiler',who:'brute',x:0,z:-54,keys:2,pitch:.98,ears:.9,route:[{x:0,z:-53.4},{x:0,z:-66},{x:-12.4,z:-66},{x:-12.4,z:-53.4}],wait:[1.2,2.6]}],
     checks:[[0,0,0],[0,-15.4,0,m=>m.z<-14.5],[-6,-37.4,0,m=>m.room==='pipe'],[-6,-47.6,0,m=>m.room==='pipe'&&m.z<-47]]};
-  L.tick=(g)=>{if(fan.on!==L.wasF){L.wasF=fan.on;g.fx(fan.on?'intake_low0':'ep_valve_clunk',{x:-6,z:-57,room:'turbine',y:0,g:1.2,ref:9,wet:1,rate:1.35});}
+  L.tick=(g)=>{if(fan.on!==L.wasF){L.wasF=fan.on;g.fx(fan.on?'intake_low0':'ep_valve_clunk',{x:-6,z:-57,room:'turbine',y:0,g:.4,ref:6,wet:.8,rate:1.35});}
     const on=pump.on;if(on!==L.was){L.was=on;g.fx(on?'intake_low0':'ep_valve_clunk',{x:0,z:-26,room:'basin',y:0,g:1.3,ref:10,wet:1});}
     if(g.w.me.room==='basin'&&g.w.floorAt(g.w.me.x,g.w.me.z)==='mud'&&!L.mud){L.mud=1;}};
   L.script=async g=>{
@@ -163,7 +163,7 @@ S.push({title:'The wash house',make(){
     checks:[[0,1,0],[-10,-13,-PI/2,m=>m.room==='sheets'],[-13,-20,PI/2,m=>m.room==='passage'&&m.x<-6]]};
   // The drums are bolted to the walls, so every room has them, dull in the sheets and loud by the boiler.
   L.sounds.push(...theme('washdrum',.8,5,L.rooms,{per:{wash:.85,sheets:.9,yard:.7}}));
-  L.tick=(g,dt)=>{const k=g.masks.mangle,D=g.G.dunn;L.low=(L.low??1)+clamp((g.now?.4:1)-(L.low??1),-dt*4,dt*1.2);for(const s of L.sounds)if(s.src)s.src.level=L.low;
+  L.tick=(g,dt)=>{const k=g.masks.mangle,D=g.G.dunn;L.low=(L.low??1)+clamp((g.now?.16:1)-(L.low??1),-dt*8,dt*1.2);for(const s of L.sounds)if(s.src)s.src.level=L.low;
     if(k.level&&(g.t>k.until||hyp(D.x+18.6,D.z+24.5)<1.6)){k.level=0;g.fx('works_tooth0',{x:k.x,z:k.z,room:'boiler',g:1.2,ref:6});if(hyp(D.x+18.6,D.z+24.5)<4)g.bark(D,'d3_off');}
     // It is only as loud as the doors let it be. Open one, and they hear it.
     if(k.level&&(L.call=(L.call||0)-dt)<0){L.call=1.2;for(const id of ['dunn','gate']){const q=g.G[id];if(q.state!=='search')g.w.noise(k.x,k.z,45,'decoy');}}
