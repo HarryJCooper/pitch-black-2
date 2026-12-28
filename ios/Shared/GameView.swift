@@ -28,7 +28,9 @@ struct GameView: UIViewRepresentable {
         c.userContentController.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         c.userContentController.add(context.coordinator, name: "log")
         c.userContentController.add(context.coordinator, name: "playing")
-        let v = WKWebView(frame: .zero, configuration: c)
+        let v = GameWebView(frame: .zero, configuration: c)
+        let eyesFree = EyesFree(view: v)
+        v.configuration.userContentController.add(eyesFree, name: "voice")
         v.isOpaque = false
         v.backgroundColor = .black
         v.scrollView.backgroundColor = .black

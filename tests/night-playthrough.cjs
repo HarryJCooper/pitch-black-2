@@ -18,6 +18,7 @@ if(recordPath){
 
 page.on('pageerror',e=>errs.push(String(e)));page.on('console',m=>{if(m.type()==='error'&&!m.location().url.includes('fonts.googleapis.com')&&!m.location().url.includes('fonts.gstatic.com'))errs.push(m.text());if(m.type()==='warning')warns.push(m.text())});
 await page.addInitScript({path:require('path').resolve('tests/epic-cue-audit.js')});
+if(process.env.HANDS==='touch')await page.addInitScript({path:require('path').resolve('tests/touch-hands.js')});
 for(const k of ['a','b','c','d'])await page.addInitScript({path:require('path').resolve('tests/epic-'+k+'-driver.js')});
 await page.route('https://fonts.googleapis.com/**',r=>r.abort());await page.goto(url);await page.waitForFunction(()=>document.getElementById('ready').textContent==='Sound ready',{},{timeout:60000});if(process.env.PROFILE){await page.locator('#hrtf-profile').selectOption(process.env.PROFILE);await page.waitForFunction(id=>PBHRTF.selected===id&&!document.querySelector('#hrtf-profile').disabled,process.env.PROFILE,{timeout:60000})};await page.getByRole('button',{name:'Play',exact:true}).click();await page.waitForFunction(()=>PB.ctx?.state==='running'&&PB.state.scene>=0,{},{timeout:20000});
 if(process.env.START)await page.evaluate(i=>PB.go(i),+process.env.START);
@@ -25,7 +26,7 @@ const run=await page.evaluate(({skip,choice,route,help,archive,stopScene,throwTe
  const G=PB.state, held=PB.held, seen=new WeakSet(), key={L:'ArrowLeft',R:'ArrowRight',F:'ArrowUp',B:'ArrowDown',G:'g',Z:' ',A:' ',M:' ',I:'e',skip:' '};
  let mode='', scene=-2,last=0, side='L', targets=[], ringUntil=0, lastChoice=0,pongHit=false, action=null, move=[], cryptTurn=0, lastTick,prevSource=null, played=[], seenModes=[], start=performance.now(), prevFalls=0, prevSig='', modeStart=0,lastPong=0;
  const history=[],inputs={},worldHistory=[],voiceEvents=[],overlapHits=[];const railRolling={samples:0,misses:[],byLane:[0,0,0]},tapeInteractions=[],semanticOverlap={protected:0,conflicts:[]};let lastOverlap='',criticalSamples=0,overlapSamples=0;let worldSig='',courierMissAt=0,helpDone=false,archiveDone=false,lastThrow=0,abandonAt=0,abandoned=false;let combatCue=null,combatCueUntil=0,arenaStartAid='',arenaMovement=0;
- function event(k,on){const m=G.mode;let physical=key[k];if((m==='epc-signal'||m==='epc-catch')&&k==='M')physical='ArrowUp';if(m==='epc-hunt'&&k==='A')physical='t';if(m==='epb-classify'&&k==='Z')physical='r';if(m==='epb-bearing'&&k==='Z')physical='ArrowUp';window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{key:physical,bubbles:true,cancelable:true}));}
+ function event(k,on){if(window.touchHands)return window.touchHands(k,on);const m=G.mode;let physical=key[k];if((m==='epc-signal'||m==='epc-catch')&&k==='M')physical='ArrowUp';if(m==='epc-hunt'&&k==='A')physical='t';if(m==='epb-classify'&&k==='Z')physical='r';if(m==='epb-bearing'&&k==='Z')physical='ArrowUp';window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{key:physical,bubbles:true,cancelable:true}));}
  function tap(k){event(k,true); event(k,false);inputs[G.scene+':'+k]=(inputs[G.scene+':'+k]||0)+1;}
  function set(k,on){if(!!held[k]!==on) event(k,on);}
  function release(){for(const k of ['L','R','F','B','G','Z','A','M','I','skip']) if(held[k]) event(k,false);}

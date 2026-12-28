@@ -319,3 +319,22 @@ select{max-width:100%}
 #pad.m-choice .kQ:last-child,#pad.m-choice .kE:nth-child(3),#pad.m-choice .kQ:has(+.kZ),#pad.m-choice .kZ{grid-column:1/-1}
 #pad.m-choice button.hint{color:var(--ember)}
 .mix .foot-note{margin:-2px 0 8px;font-size:14px;line-height:1.4;color:var(--dim)}
+
+/* Playing by touch. The whole screen is the control, so what is drawn is a reminder, not a target. */
+#touch-say{display:none}
+@media(pointer:coarse){
+  #game{touch-action:none}
+  #game[data-touch=zones]:not(.paused){grid-template-rows:auto minmax(64px,auto) minmax(0,1fr)}
+  #game[data-touch=zones] #pad{height:100%}
+  #game[data-touch=free] #pad{opacity:0;grid-area:3/1}
+  #game[data-touch=free] #touch-say{display:block;grid-area:3/1;align-self:center;justify-self:center;max-width:24em;padding:0 20px;text-align:center;color:var(--dim);font-size:18px;line-height:1.5}
+  .ef-on #home,.ef-on #menu,.ef-on dialog{touch-action:none!important}
+  #home{touch-action:pan-y}
+}
+.ef-at{outline:3px solid var(--ember)!important;outline-offset:2px}
+#how-said{margin:4px 0 14px;color:#e4d4cc}
+/* Right is always on the right. */
+#pad.m-epc-catch,#pad.m-epc-rail{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#pad.m-epc-catch .kZ,#pad.m-epc-rail .kB{grid-column:1/-1}
+#pad.m-epb-echo{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#pad.m-epb-echo .kZ{grid-column:1/-1}

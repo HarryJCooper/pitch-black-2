@@ -1,3 +1,24 @@
+# Version 1.7.0 (28 December 2026)
+
+Playable on a phone without looking. Before this, about half the screen did nothing during play, there were around 35 different button layouts, Right sat on the left in two of them, the title was silent, and VoiceOver could not hold a button.
+
+- **The whole screen is the control.** Put a finger down anywhere. Slide up to walk, left or right to turn or sidestep, keep still to listen or guard, tap to interact or strike, flick to throw or change lane. Where a scene asks for two or three answers, the screen is split into halves or thirds, left to right. `touch.js` lists every scene's controls in one place.
+- **Every control is explained aloud the first time**, with the world held still. "What do I do here?" in Pause says it again, and the settings can explain everything again.
+- **Choices speak before they act.** Touch one to hear it, double tap to choose it.
+- **Spoken menus.** On the title, settings and pause pages, flick left or right to browse, double tap to choose, flick up to go back. Two fingers tapped together pause, and again to carry on. Two fingers flicked down repeat the last instruction. Arrow keys read the title page too.
+- **VoiceOver.** In the iPhone app, touches go straight to the game during play even with VoiceOver on. Safari does not allow that, so the page suggests turning it off there. If a screen reader presses a button anyway, the first press starts walking or turning and the next one stops it.
+- On-screen buttons are still there: turn on "Use on-screen buttons instead of gestures". Right is now on the right everywhere.
+- `eyes-free.js` (speech, gestures, spoken menus) is also in Audio Pong 2, so change both. The small click when a slide takes hold is made in code, not a recording.
+- `pass8/serve.cjs` now sends the stylesheet with the right type. Browsers had been ignoring it when the game was run that way.
+
+## Checked
+- All 20 chapters played from start to finish with synthetic fingers and nothing else: `HANDS=touch` in front of `tests/night-playthrough.cjs`, which loads `tests/touch-hands.js`. No errors or missing sounds.
+- Real browser touches at iPhone size: title, settings, a choice, the first walk, pausing, resuming and repeating.
+- Keys, the on-screen buttons setting and screen reader presses. `knock.cjs`, `chapel.cjs`, `nave.cjs`, `ward.cjs`, `shoes.cjs` and `rights/check_release.py` pass.
+
+## Not done
+- Nobody has tried it on a real iPhone or with VoiceOver itself, and no blind player has tried it. Ask three to five before relying on it.
+
 # Version 1.6.1 (27 December 2026)
 
 - **Fuller footsteps.** Your steps on stone, wood, carpet, grit and metal, and the guards' boots, are re-cut from CC0 recordings so the heel is heard before the sole. The wet-shoe sounds are re-cut too. `pass10/steps.py` makes them; the recordings and their Freesound pages are in `rights/field-recordings.json`.

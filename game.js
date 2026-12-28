@@ -49,6 +49,7 @@ function mode(m, labels) {
   if(brothers&&S.world.knockGap)defs.push(['Z','Knock twice']);
   pad.replaceChildren(...defs.filter(([k])=>k!=='I'||S.scene===2||S.scene>=11||!!S.world?.part||m!=='walk').map(([k, t], i) => { const b = document.createElement('button'); b.id = 'k' + k; b.className = 'k' + k; b.type = 'button'; b.textContent=b.dataset.label=labels?.[i]??t;describeKey(b,k);bind(b,k); return b; }));
   if(focusedPad) $('game').focus();
+  PB.input.onMode?.(m);
 }
 // Momentary actions (choose, throw, strike) always act once. Sustained
 // controls can optionally latch on touch or assistive activation. A real
@@ -150,6 +151,16 @@ function bind(b,k){
     setTimeout(()=>{if(id===epoch)press(k,false,source);},duration);
   });
 }
+// What touch.js needs. A finger anywhere becomes the same presses as a button.
+PB.input={
+  press:(k,on,source)=>press(k,on,source),
+  assist(k){
+    if(sustained(k)){latch(k);return;}
+    const id=Symbol(k);press(k,true,id);press(k,false,id);
+  },
+  toggleHolds(on){toggleHolds=on;updateControls();},
+  pause:on=>pause(on),resume:()=>resumeGame(),repeat:()=>repeat(),survey:()=>survey()
+};
 const KEYS = { ArrowDown:'B', s:'B', ArrowLeft: 'L', a: 'L', ArrowRight: 'R', d: 'R', ArrowUp: 'F', w: 'F', e:'I' };
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
@@ -3980,6 +3991,7 @@ function pause(on) {
     ($('error').hidden?$('resume'):$('again')).focus();
   }
   else if(was){if(lastFocus?.isConnected&&lastFocus!==$('pause')&&$('game').contains(lastFocus))lastFocus.focus({preventScroll:true});else $('game').focus({preventScroll:true});}
+  if(on!==was)PB.input.onPause?.(on);
 }
 function home() {
   screenAwake(false);
@@ -4008,6 +4020,7 @@ function home() {
   }));
   const got = store.get('tapes', []), best = store.get('rings', 0);
   $('ends').textContent = [ends.length && ends.length + ' of 2 endings', got.length && got.length + ' of 3 hidden tapes',store.get('stories',[]).length&&store.get('stories',[]).length+' street discoveries', (store.get('discoveries',[])||[]).length&&((store.get('discoveries',[])||[]).length+' optional discoveries'), best > 1 && best + ' perfect blocks in a row'].filter(Boolean).join(', ');
+  PB.input.onHome?.();
   if(S.finished)$('begin').focus();
   const storedDiscoveries=store.get('discoveries',[]);const journal=(Array.isArray(storedDiscoveries)?storedDiscoveries:[]).filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&typeof x.line==='string'&&L[x.line]&&PB.index['v_'+x.line]);
   $('discoveries').hidden=!journal.length;
