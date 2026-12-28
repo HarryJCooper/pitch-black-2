@@ -24,3 +24,5 @@ What the score can't say:
 ## Processor cost
 
 The 88 second walk (small room, passage, church, yard; two talkers, steps, fire, wind) takes as long to render as with the old engine: 33 seconds on one server core, so a bit over a third of a core live. Each room is worked out when a place loads: about 20 to 60 ms on the same core. Not measured on an iPhone.
+
+Two more checks: `python realism/corners.py` holds corners, pillars and doorways against exact answers from wave theory, and `python realism/doors.py -v` against seven measured walks from one real room into the next.

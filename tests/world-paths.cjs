@@ -17,6 +17,10 @@ for(const [p,q] of [[[1.5,2],[-6,-6]],[[-4,-6],[-4,-13]],[[9,-3],[-6,-20]],[[-6,
 /* nothing jumps as you walk past the doorway */
 let prev=null,worst=0,far=0;for(let x=-1.8;x<=1.8;x+=.03){const r=s.route(s.from(P(x,2)),P(-5,-2));if(prev){worst=Math.max(worst,Math.abs(r.loss[2]-prev.loss[2]));far=Math.max(far,Math.abs(Math.atan2(r.x-x,-(r.z-2))-prev.a))}prev={loss:r.loss,a:Math.atan2(r.x-x,-(r.z-2))}}
 console.log('walking past a doorway, every 3 cm: largest change',worst.toFixed(1),'dB at 4 kHz,',(far*57.3).toFixed(1),'degrees');assert(worst<3&&far*57.3<8);
+/* there is always a way through when places are joined, a finite one, and it is about as good the other way */
+{let x=7,n=0,worse=0;const rnd=()=>(x=x*16807%2147483647)/2147483647,spot=()=>{for(;;){const p=P(-10+rnd()*22,-30+rnd()*60);if(s.clear(p.x,p.z,.25))return p}};
+ for(let i=0;i<4000;i++){const a=spot(),b=spot(),r=s.route(s.from(a),b),q=s.route(s.from(b),a);assert(r&&q&&r.loss.every(Number.isFinite),'no way from '+[a.x,a.z,b.x,b.z,r&&r.loss].join());if(Math.abs(r.loss[1]-q.loss[1])>3)n++;worse=Math.max(worse,Math.abs(r.loss[1]-q.loss[1]))}
+ console.log('4000 pairs, all joined up. More than 3 dB apart one way and the other:',n,'worst',worse.toFixed(1));assert(n<200)}
 /* push */
 for(const p of [0,1,2]){s.set(p);const t=s.from(P(1.5,2));const r=s.route(t,P(-6,-1.5));console.log('push',p,'corner',r.loss.map(v=>v.toFixed(0)).join(' '),'nave',s.byId.nave.T[1].toFixed(1)+'s','cell',s.byId.cell.T[1].toFixed(2)+'s')}
 {const treble=[0,1,2].map(p=>{s.set(p);s.door('c',0);const l=s.route(s.from(P(9.5,-4)),P(2,-4)).loss;return l[2]-l[0]});console.log('treble lost through a shut door, beyond the bass',treble.map(v=>v.toFixed(0)).join(' '));assert(treble[0]<treble[1]&&treble[1]<treble[2])}

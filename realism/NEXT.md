@@ -2,8 +2,8 @@
 
 Harry's own remarks after listening go above everything here.
 
-3. **Corners, further.** Corners, pillars and doorways are now within about 1 dB of exact wave theory (corners.py). Left: two things in a row are added up, not solved together, and what rooms throw into an opening is an estimate that needs a measured doorway to check.
-4. **Score what isn't scored.** Find measured doorways, corridors with turns, and next-door rooms with a licence that allows commercial use, and add them to score.py.
+3. **Doorways, further.** doors.py is 3.3 dB off on average. The worst is a door leaf standing open between you and the talker (hallway from two): real rooms are 9 dB quieter in the bass there. Two things in a row are added up, not solved together, and a step of 5 dB is left where one thing takes over from another.
+4. **Score more of what isn't scored.** Corridors with turns, a talker turned away, and rooms next door through a closed door. Same rule: a licence that allows commercial use.
 5. **Outdoors.** Yards and streets have almost no sound of their own. Add echoes from far walls and the ground, and compare with measured courtyards and forests.
 6. **Long tunnels.** Sound along a tunnel does not spread evenly. The tail should change with distance as measured corridors do.
 7. **Clear enough up close.** The chapel at 2.6 m is still about two steps less clear than the recording.

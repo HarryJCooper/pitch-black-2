@@ -8,7 +8,7 @@ From 2.3 on there are two more columns, both found after Harry heard a strange s
 
 | version | date | score | decay | direct | ears | thickness | clarity | treble | thin | air | repeat | walk | what changed |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2.6 | 28 Dec 2026 | 0.79 | 0.72 | 1.33 | 0.36 | 0.64 | 1.55 | 2.45 | 0.06 | 0.03 | 0.00 | 0.81 | sound bending round things comes from wave theory. corners.py: typical miss 1.0 dB against exact answers, was 4.2, nearly all of it letting too much round. No scored recording has a corner in it, so the score is unchanged by construction |
+| 2.7 | 28 Dec 2026 | 0.79 | 0.72 | 1.33 | 0.36 | 0.64 | 1.54 | 2.45 | 0.06 | 0.03 | 0.00 | 0.81 | sound bends round corners, pillars, shelves and doorways as wave theory says. corners.py: typical miss 0.9 dB, was 4.2. doors.py, seven measured walks from room to room: 3.3 dB, was 4.2, and no longer always too loud. Plaster walls stop as much as real ones. Replaces 2.6, which could crash where no way round was found |
 | 2.5 | 28 Dec 2026 | 0.79 | 0.72 | 1.33 | 0.36 | 0.64 | 1.55 | 2.45 | 0.06 | 0.03 | 0.00 | 0.81 | a voice sends each wall what a real talker sends that way. Turned away it loses 15 dB of treble before pushing while the room still answers brightly. Nothing changes without `facing`, and no scored recording has a turned source yet, so the score is the same by construction |
 | 2.4 | 28 Dec 2026 | 0.79 | 0.72 | 1.33 | 0.36 | 0.64 | 1.55 | 2.45 | 0.06 | 0.03 | 0.00 | 0.81 | first echoes wall by wall: each side, ceiling and floor gives back its own bass, middle and treble, less what it scatters; none from an open doorway or from behind a pillar; a broad pillar or counter sends back its own. The rooms scored are plain boxes, so most of this does not show in the score |
 | 2.3 | 28 Dec 2026 | 0.81 | 0.72 | 1.34 | 0.36 | 0.66 | 1.39 | 2.44 | 0.05 | 0.04 | 0.00 | 1.05 | no repeat between hard walls unless a place asks; first echoes glide as you walk instead of stepping; none from a wall that is between you and the sound; the tank no longer repeats itself |
@@ -22,3 +22,5 @@ The first table, before those columns:
 | 2.1 | 28 Dec 2026 | 1.02 | 0.65 | 1.46 | 0.36 | 0.70 | 1.52 | 2.68 | 0.74 | 0.05 | level and gap by distance, corners in three bands, openings by size, less treble sent into rooms, flutter dulls as it goes |
 | 2.0 | 28 Dec 2026 | 1.68 | 3.26 | 2.89 | 0.46 | 0.67 | 1.92 | 3.11 | 0.83 | 0.28 | decay in nine octaves with air absorption, starts shaped by the room, ears that differ in the treble, thicker tank |
 | 1.x | 28 Dec 2026 | 2.85 | 3.65 | 3.60 | 2.81 | 1.03 | 2.90 | 6.06 | 0.29 | 2.46 | three bands of filtered noise |
+
+corners.py and doors.py are separate from the score above, because the rooms it was built on have no corners or doorways in them.
