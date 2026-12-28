@@ -5,12 +5,14 @@ ROOMS_FOLDER holds wavs of real rooms answering a click, one per file. All numbe
 first sound, so a dull or bright click does not matter.
   ring    seconds for middle tones (500 Hz to 1 kHz) to fall by 60 dB
   highs   how long 4 and 8 kHz ring, as a share of that
-  over    how many dB more 4 to 8 kHz there is in the echo, after .1, .3 and .6 s, than in the real rooms nearest in ring
+  over    how many dB more 4 to 8 kHz there is in the echo, after .1, .3 and .6 s, than in the five real spaces nearest in ring
+  past    how many dB brighter it is than the brightest of those rooms. This, not 'over', says that a place is wrong
   most    the longest 8 kHz can ring in air alone, about 1.7 s at 20 degrees and half humidity. Nothing real is above it"""
-import sys,json
+import sys,json,re,warnings
 from pathlib import Path
 import numpy as np,soundfile as sf
 from scipy.signal import butter,sosfiltfilt
+warnings.filterwarnings('ignore','(All-NaN|Mean of empty)')
 SR=48000;B=[125,250,500,1000,2000,4000,8000];AIR=[60/(343*a) for a in(.00045,.0013,.0027,.0047,.0099,.0297,.105)]   # dB a metre, ISO 9613-1
 def band(x,f):return sosfiltfilt(butter(4,[f/2**.5,f*2**.5],'band',fs=SR,output='sos'),x,axis=0)
 def look(x):
@@ -34,10 +36,18 @@ def real(folder):
         x,sr=sf.read(f);assert sr==SR,f
         R.append(dict(look(x),name=f.stem))
     return [r for r in R if np.isfinite(r['ring'])]
-def against(r,R,k=6):
-    """The real rooms nearest in ring, by ratio."""
-    q=sorted(R,key=lambda o:abs(np.log(o['ring']/r['ring'])))[:k];h=np.nanmedian([o['highs'] for o in q],0);t=np.nanmedian([o['tilt'] for o in q],0);far=abs(np.log(q[k//2]['ring']/r['ring']))>np.log(1.6)
-    return dict(highs=h,over=r['tilt']-t,near=[o['name'] for o in q],far=far)
+def space(name):
+    """Recordings of one room count once, and so do one building's corridors and stairs, or they outvote every hall."""
+    if any(w in name for w in('corridor','hallway','stairway')):return name.split('_')[0]+' passages'
+    return re.sub(r'_(\d+m?|near|far|[ab])$','',name)
+def spaces(R):
+    G={}
+    for r in R:G.setdefault(space(r['name']),[]).append(r)
+    return [dict(name=n,ring=float(np.exp(np.mean([np.log(o['ring']) for o in g]))),highs=np.nanmean([o['highs'] for o in g],0),tilt=np.nanmean([o['tilt'] for o in g],0)) for n,g in G.items()]
+def against(r,R,k=5):
+    """The real spaces nearest in ring, by ratio. past: dB beyond the brightest of them, 0 when inside what they do."""
+    q=sorted(spaces(R),key=lambda o:abs(np.log(o['ring']/r['ring'])))[:k];past=np.maximum(r['tilt']-np.nanmax([o['tilt'] for o in q],0),0);h=np.nanmedian([o['highs'] for o in q],0);t=np.nanmedian([o['tilt'] for o in q],0);far=abs(np.log(q[k//2]['ring']/r['ring']))>np.log(1.6)
+    return dict(highs=h,over=r['tilt']-t,past=past,near=[o['name'] for o in q],far=far)
 def places(o):
     """A busy computer drops moments of the recording, so each click is looked for from just after the last one."""
     x=np.fromfile(o+'.f32',np.float32).reshape(-1,2).astype(float);a=abs(x).max(1);R=json.loads(Path(o+'.json').read_text());last=-SR
@@ -56,7 +66,7 @@ def test(folder):
     for name in('chapel_aachen_9m','ears_theatre_far'):
         x,_=sf.read(Path(folder)/(name+'.wav'));x=x if x.ndim==2 else x[:,None];i=int(np.argmax((x**2).sum(1)>.1*(x**2).sum(1).max()))+int(.012*SR);y=x.copy();y[i:]+=band(x,8000)[i:]+band(x,4000)[i:];d=(look(y)['tilt']-look(x)['tilt'])[0];ok=abs(d-6).max()<1.5;bad+=not ok;print('ok ' if ok else 'BAD',name,'4 and 8 kHz turned up 6 dB, measured',d.round(1))
     # each real room against the others: how far a true room strays, so what counts as strange
-    S=np.array([against(r,[o for o in R if o is not r and o['name'].rsplit('_',1)[0]!=r['name'].rsplit('_',1)[0]] )['over'] for r in R]);H=np.array([r['highs'] for r in R])
+    S=np.array([against(r,[o for o in R if o is not r and space(o['name'])!=space(r['name'])] )['over'] for r in R]);H=np.array([r['highs'] for r in R])
     print('real rooms against each other, dB over at 4 and 8 kHz: 10th, 50th, 90th percentile');[print('  after',t,'s',np.nanpercentile(S[:,i],[10,50,90],axis=0).T.round(1).tolist()) for i,t in enumerate((.1,.3,.6))]
     print('share of the ring kept at 4 and 8 kHz, 10th to 90th',np.nanpercentile(H,[10,50,90],axis=0).T.round(2).tolist());return bad
 if __name__=='__main__':
@@ -68,7 +78,7 @@ if __name__=='__main__':
         rows=[]
         for n,r in places(o):
             if r is None or not np.isfinite(r['ring']):print(f'{n[:26]:26} no echo to measure');continue
-            c=against(r,R);rows.append(dict(name=n,click=r['click'],late=r['late'],ring=r['ring'],T=r['T'].tolist(),highs=r['highs'].tolist(),over=c['over'].tolist(),amount=r['amount'],real=c['highs'].tolist(),impossible=bool(r['T'][6]>AIR[6]*1.1)))
-            print(f"{n[:26]:26}{r['ring']:5.2f} "+' '.join(f'{v:5.2f}' for v in r['T'])+f" | {r['highs'][0]:.2f} {r['highs'][1]:.2f} ({c['highs'][0]:.2f} {c['highs'][1]:.2f}) | "+'  '.join(f'{u:+4.0f} {v:+4.0f}' for u,v in c['over'])+('  beyond what air allows' if rows[-1]['impossible'] else '')+(' (no real room near)' if c['far'] else ''))
+            c=against(r,R);rows.append(dict(name=n,click=r['click'],late=r['late'],ring=r['ring'],T=r['T'].tolist(),highs=r['highs'].tolist(),over=c['over'].tolist(),past=c['past'].tolist(),near=c['near'],amount=r['amount'],real=c['highs'].tolist(),impossible=bool(r['T'][6]>AIR[6]*1.1)))
+            print(f"{n[:26]:26}{r['ring']:5.2f} "+' '.join(f'{v:5.2f}' for v in r['T'])+f" | {r['highs'][0]:.2f} {r['highs'][1]:.2f} ({c['highs'][0]:.2f} {c['highs'][1]:.2f}) | "+'  '.join(f'{u:+4.0f} {v:+4.0f}' for u,v in c['over'])+f" | past the brightest {np.nanmax(np.nan_to_num(c['past'][:,1])):.0f}"+('  beyond what air allows' if rows[-1]['impossible'] else '')+(' (no real room near)' if c['far'] else ''))
         q=np.array([r['over'] for r in rows]);h=np.array([r['highs'] for r in rows]);print(f"{len(rows)} places. Typical: highs {np.nanmedian(h,0).round(2)}, dB over {np.nanmedian(q,0).round(0).tolist()}. Beyond air: {sum(r['impossible'] for r in rows)}");out[Path(o).name]=rows
     Path(a[1]+'.bright.json').write_text(json.dumps(out))
