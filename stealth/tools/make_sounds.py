@@ -73,3 +73,24 @@ n=sr*15;t=np.arange(n)/sr;y=band(n,55,150)*.8+band(n,210,330,8)*.45+band(n,500,1
 for a in np.sort(r.uniform(0,15,34)):
     d=r.uniform(.12,.3);m=int(d*sr);u=np.arange(m)/sr;f=r.uniform(95,190);put(y,np.sin(2*np.pi*(f*u+f*.9*u*u/d))*np.sin(np.pi*u/d)**1.5*r.uniform(.9,2.6),a*sr)
 write(O/'weir.wav',sr,(y/abs(y).max()*.55*32767).astype('<i2'))
+# A stone in the air: a small flutter of wind, no tail.
+n=sr*2;t=np.arange(n)/sr;y=band(n,900,3400,3)*(.5+.5*np.sin(2*np.pi*23*t+1.1*np.sin(2*np.pi*3*t)))**1.4+band(n,300,700,3)*.3
+write(O/'whirr.wav',sr,(y/abs(y).max()*.5*32767).astype('<i2'))
+# A man whistling on his round, not thinking about it: a slow tune in a minor key, a bit flat, with breath in it. Ends where it began.
+beat=.46;tune=[(9,2),(12,1),(11,1),(9,2),(4,2),(5,1),(7,1),(9,3),(None,2),(9,2),(12,1),(14,1),(16,2),(12,2),(11,1),(9,1),(8,3),(None,2),(4,1),(8,1),(9,2),(11,2),(12,1),(11,1),(9,2),(8,2),(9,4),(None,4)]
+n=int(sum(b for _,b in tune)*beat*sr);pitch=np.zeros(n);loud=np.zeros(n);a=0;last=9
+for k,b in tune:
+    m=int(b*beat*sr);m=min(m,n-a);u=np.arange(m)/sr
+    if k is None:pitch[a:a+m]=last
+    else:
+        pitch[a:a+m]=k+(last-k)*np.exp(-u/.035)+.16*np.sin(2*np.pi*5.4*u)*np.minimum(1,np.maximum(0,u-.25)/.3)-.12*np.exp(-u/.09)
+        loud[a:a+m]=np.minimum(1,u/.045)*np.minimum(1,np.maximum(0,(m/sr-.04-u))/.07)*(.8+.2*np.cos(np.pi*u/(m/sr)));last=k
+    a+=m
+f=523.25*2**(pitch/12)*(1+.003*np.cumsum(r.standard_normal(n))/np.sqrt(n));ph=2*np.pi*np.cumsum(f)/sr;air=band(n,900,5000,3)
+y=loud*(np.sin(ph)+.07*np.sin(2*ph)+.02*np.sin(3*ph))*(1+.05*band(n,2,14))+loud*air*np.sin(ph)*.05+loud**.5*air*.018
+write(O/'whistle.wav',sr,(y/abs(y).max()*.6*32767).astype('<i2'))
+# An oil lamp on a long chain: a soft hiss, a low flame note, loose glass ticking.
+n=sr*13;t=np.arange(n)/sr;y=band(n,1500,5200,2)*.16+band(n,180,420,4)*.4*(1+.4*np.sin(2*np.pi*4*t/13))+.18*np.sin(2*np.pi*620*t)*(1+.4*np.sin(2*np.pi*9*t/13))
+for a in np.sort(r.uniform(0,13,26)):
+    m=int(.08*sr);u=np.arange(m)/sr;f=r.uniform(3100,4300);put(y,(np.sin(2*np.pi*f*u)+.5*np.sin(2*np.pi*f*1.52*u))*np.exp(-u/.014)*r.uniform(.3,1.1),a*sr)
+write(O/'censer.wav',sr,(y/abs(y).max()*.5*32767).astype('<i2'))

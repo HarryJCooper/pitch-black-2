@@ -76,7 +76,7 @@ S.push({title:'The fallen hall',make(){
     patches:[{...box(-9,-4.6,-34,-29),floor:'glass'},{...box(-16,-10.6,-37,-34),floor:'glass'}],
     sounds:[{n:'ns_pipe_drip',x:4.5,z:-3,y:-1,g:.35,ref:2},{n:'pipe_steam',x:-6.4,z:-4,y:.4,g:.42,ref:2.2},{n:'draft',x:-13.6,z:-50,y:1,g:0.17,ref:7},{n:'ward_clock',x:3.4,z:-41,y:.6,g:.6,ref:4},{n:'gust',x:-13.6,z:-52,y:2,g:.16,ref:5},{n:'chapel_drops',x:-11,z:-13,y:-1,g:.6,ref:2.6},{n:'ward_clock',x:11.4,z:-5,y:.6,g:.7,ref:3}],
     items:[stone('tin',10.6,-7.6,2),stone('gravel',-11.4,-10.4,2)],
-    guards:[{id:'dunn',who:'dunn',x:.6,z:-27,off:true,keys:1,pitch:1.06,speed:1.15,grace:1},{id:'listener',who:'charlie',x:1.5,z:-23.4,off:true,silent:true,mute:true,deaf:true},{id:'night',who:'brute',off:true,x:-6.8,z:-36,keys:0,pitch:.86,weight:1.1,ears:.9,route:[{x:-6.8,z:-31},{x:-6.8,z:-41.6},{x:-1.4,z:-41.6},{x:-6.8,z:-41.6}],wait:[1.6,3]}],
+    guards:[{id:'dunn',who:'dunn',x:.6,z:-27,off:true,keys:1,pitch:1.06,speed:1.15,grace:1},{id:'listener',who:'charlie',x:1.5,z:-23.4,off:true,silent:true,mute:true,deaf:true},{id:'night',who:'brute',tune:'whistle',off:true,x:-6.8,z:-36,keys:0,pitch:.86,weight:1.1,ears:.9,route:[{x:-6.8,z:-31},{x:-6.8,z:-41.6},{x:-1.4,z:-41.6},{x:-6.8,z:-41.6}],wait:[1.6,3]}],
     masks:[{id:'dig',x:-.6,z:2.6,ref:9}],
     checks:[[0,2.6,0]]};
   L.tick=(g,dt)=>{
@@ -94,7 +94,7 @@ S.push({title:'The fallen hall',make(){
     const t0=g.t;await g.until(()=>g.t-t0>16&&(m.z<-13.5||g.items.every(x=>x.gone))||g.t-t0>75,120);
     if(m.z>-11)g.finn('f_wind',{within:5});
     await g.until(()=>m.z<-11&&Math.abs(m.x)<6.5&&m.room==='hall'||g.t-t0>110);
-    L.wardens=true;D.off=false;D.startOff=false;D.state='script';D.brain=()=>{if(D.state!=='script')return false;D.travel(1/30,D.vel??1.15);return true;};
+    L.wardens=true;D.off=false;D.startOff=false;D.state='script';D.brain=dt=>{if(D.state!=='script')return false;D.travel(dt,D.vel??1.15);return true;};
     D.vel=1.15;D.way=w.route(D,{x:.4,z:-18.5});
     const talk=g.talk([['d1_a',D]]);await g.finn('f_still',{urgent:true});await talk;await g.until(()=>!D.way.length,9);
     // Straight towards you, and past.
@@ -135,13 +135,21 @@ S.push({title:'The overflow',make(){
     masks:[pump,fan],
     sounds:[{n:'weir',x:-8.6,z:-20,y:-.4,g:.75,ref:5},{n:'weir',x:2,z:-68,y:-.6,g:.5,ref:5},{n:'lw_crypt',x:0,z:-22,y:-1,g:.35,ref:4},{n:'ns_pipe_drip',x:-6,z:-44,y:1,g:.7,ref:4},{n:'draft',x:0,z:-76,y:2,g:0.15,ref:7},{n:'chapel_drops',x:12.5,z:-27,y:-.6,g:.4,ref:2.5}],
     items:[{id:'cloth',x:12,z:-26.5,auto:true,r:1.3,use(g){g.w.boots=.6;g.own('coat_down',.7,{rate:1.25});g.finn('f2_rag',{urgent:true});}},stone('silt',-8.4,-20.5,2)],
-    guards:[{id:'keeper',who:'brute',x:5.2,z:-24,keys:0,pitch:.86,weight:1.15,route:[{x:5.2,z:-22},{x:5.2,z:-32.5},{x:-5,z:-32.5},{x:-5,z:-22}],wait:[1.2,2.4]},{id:'oiler',who:'brute',x:0,z:-54,keys:2,pitch:.98,ears:.9,route:[{x:0,z:-53.4},{x:0,z:-66},{x:-12.4,z:-66},{x:-12.4,z:-53.4}],wait:[1.2,2.6]}],
+    guards:[{id:'runner',who:'brute',x:0,z:-21,off:true,deaf:true,mute:true,silent:false,keys:1,pitch:1.14,weight:1.9,stride:.95},{id:'keeper',who:'brute',x:5.2,z:-24,keys:0,pitch:.86,weight:1.15,route:[{x:5.2,z:-22},{x:5.2,z:-32.5},{x:-5,z:-32.5},{x:-5,z:-22}],wait:[1.2,2.4]},{id:'oiler',who:'brute',x:0,z:-54,keys:2,pitch:.98,ears:.9,route:[{x:0,z:-53.4},{x:0,z:-66},{x:-12.4,z:-66},{x:-12.4,z:-53.4}],wait:[1.2,2.6]}],
     checks:[[0,0,0],[0,-15.4,0,m=>m.z<-14.5],[-6,-37.4,0,m=>m.room==='pipe'],[-6,-47.6,0,m=>m.room==='pipe'&&m.z<-47]]};
   L.tick=(g)=>{if(fan.on!==L.wasF){L.wasF=fan.on;g.fx(fan.on?'intake_low0':'ep_valve_clunk',{x:-6,z:-57,room:'turbine',y:0,g:.4,ref:6,wet:.8,rate:1.35});}
     const on=pump.on;if(on!==L.was){L.was=on;g.fx(on?'intake_low0':'ep_valve_clunk',{x:0,z:-26,room:'basin',y:0,g:1.3,ref:10,wet:1});}
     if(g.w.me.room==='basin'&&g.w.floorAt(g.w.me.x,g.w.me.z)==='mud'&&!L.mud){L.mud=1;}};
   L.script=async g=>{
-    const m=g.w.me;await g.wait(2.2);await g.finn('f2_in',{urgent:true});
+    const m=g.w.me,R=g.G.runner;await g.wait(2.2);await g.finn('f2_in',{urgent:true});
+    // Someone comes up the drain at a run, right past you, and never knows. It is that dark.
+    await g.until(()=>m.room!=='landing'&&m.z<-6.5);
+    if(m.room==='drain'&&m.z>-13){
+      R.off=false;R.x=0;R.z=-21;R.room='basin';R.brain=dt=>{R.travel(dt,3.3);return true;};const side=m.x>0?-1:1;
+      R.way=[{x:0,z:-17.5},{x:clamp(m.x+side*.95,-1.6,1.6),z:m.z-1},{x:clamp(m.x+side*.95,-1.6,1.6),z:m.z+1},{x:0,z:-4},{x:0,z:1}];
+      const puff=g.fx('breath',{follow:R,y:0,g:1,ref:2.5,wet:.6,rate:1.7,loop:true,travel:1});
+      g.until(()=>!R.way.length,12).then(()=>{puff.stop(.3);R.off=true;g.fx('lesson_door',{x:0,z:1.6,room:'landing',g:1,ref:5,wet:.8});},()=>puff.stop(.1));
+    }
     await g.until(()=>m.room==='basin');const t=g.t;
     (async()=>{await g.until(()=>g.t-t>26||g.falls&&g.failsHere>0);g.finn('f2_edge',{within:14});})().catch(()=>{});
     (async()=>{await g.until(()=>m.room==='basin'&&m.z<-29.5);g.nudge('f2_pipes',12,()=>m.room==='basin');})().catch(()=>{});
@@ -194,7 +202,7 @@ S.push({title:'The lake',make(){
     patches:[{...box(-16,16,-3.4,0),floor:'mud'},{...box(-16,16,-6,-3.4),floor:'wet'},{...box(-16,-9,-3.4,0),floor:'grit'},{...box(1,9,-46,-38.6),floor:'mud'},{...box(3,7,-44.4,-40.2),floor:'grit'}],
     masks:[],sounds:[{n:'wire',x:7,z:-1,y:3,g:.55,ref:8},{n:'ns_wind_shear',x:-12,z:-60,y:3,g:.2,ref:9,rate:.7},{n:'chain',x:17,z:-74,y:-.6,g:.3,ref:6,loop:true}],
     items:[],
-    guards:[{id:'bank',who:'brute',x:-6,z:-1.6,keys:0,pitch:.86,weight:1.1,route:[{x:-11,z:-1.6},{x:11,z:-1.6}],wait:[1.5,3]},{id:'boat',who:'brute',x:8,z:-21,pitch:.94,boat:true,speed:.9,stride:1.5,route:[{x:-9,z:-21},{x:12,z:-21}],wait:[2,4]},{id:'boat2',who:'brute',x:-6,z:-57,pitch:.86,boat:true,speed:.8,stride:1.5,route:[{x:12,z:-57},{x:-10,z:-57}],wait:[2,4]},{id:'post',who:'brute',x:14.6,z:-69.4,keys:2,pitch:1},
+    guards:[{id:'bank',who:'brute',x:-6,z:-1.6,keys:0,pitch:.86,weight:1.1,route:[{x:-11,z:-1.6},{x:11,z:-1.6}],wait:[1.5,3]},{id:'boat',who:'brute',x:8,z:-21,pitch:.94,boat:true,speed:.9,stride:1.5,route:[{x:-9,z:-21},{x:12,z:-21}],wait:[2,4]},{id:'boat2',who:'brute',tune:'whistle',x:-6,z:-57,pitch:.86,boat:true,speed:.8,stride:1.5,route:[{x:12,z:-57},{x:-10,z:-57}],wait:[2,4]},{id:'post',who:'brute',x:14.6,z:-69.4,keys:2,pitch:1},
       {id:'dunn',who:'dunn',x:-7,z:-196,deaf:true,mute:true},{id:'examiner',who:'examiner',x:-4,z:-195,deaf:true,mute:true}],
     checks:[[0,2.4,0],[4,-28,0,m=>m.room==='lake'&&m.z<-28],[5,-41,0,m=>m.room==='lake'&&m.z<-40.5&&m.x>1&&m.x<9],[17.6,-74,PI/2,m=>m.room==='gate']]};
   L.tick=(g,dt)=>{const m=g.w.me;
@@ -220,12 +228,15 @@ S.push({title:'The Lantern House',make(){
     doors:[{a:'porch',b:'nave',x:0,z:-6,dir:'ns',w:2,kind:'door',open:false},{a:'nave',b:'chapel',x:11,z:-18.5,dir:'ew',w:1.6,kind:'curtain'},{a:'nave',b:'gallery',x:0,z:-44,dir:'ns',w:1.8}],
     props:pews,patches:[{...box(-11,-9.2,-30,-8),floor:'soft'},{...box(6,11,-41,-34),floor:'glass'}],
     masks:[{id:'bell',x:0,z:-26,ref:60}],
-    sounds:[{n:'nave',x:0,z:-26,y:6,g:.10,ref:14},{n:'draft',x:0,z:-52,y:1,g:0.13,ref:7},{n:'fire',x:14.6,z:-17,y:-.5,g:.35,ref:2}],
+    sounds:[{n:'nave',x:0,z:-26,y:6,g:.10,ref:14},{n:'draft',x:0,z:-52,y:1,g:0.13,ref:7},{n:'fire',x:14.6,z:-17,y:-.5,g:.35,ref:2},{n:'censer',x:0,z:-42.6,y:1.4,g:1.5,ref:5,wet:.35,travel:1,swing:3.4}],
     items:[stone('wax',14.5,-20.4,2)],
     guards:[{id:'south',who:'brute',x:-5,z:-11,keys:0,pitch:.86,weight:1.15,route:[{x:-8,z:-11},{x:8,z:-11}],wait:[.6,1.6]},{id:'dunn',who:'dunn',x:4,z:-23,keys:1,pitch:1.06,route:[{x:8.6,z:-23},{x:-8.4,z:-23}],wait:[1,2]},{id:'north',who:'brute',x:-3,z:-35,keys:2,pitch:.94,route:[{x:-8,z:-35},{x:5,z:-35},{x:0,z:-41.5}],wait:[.8,1.8]},{id:'ringer',who:'ringer',x:14.5,z:-18.5,mute:true,deaf:true,silent:true}],
     checks:[[0,-4.6,0],[0,-17,0,m=>m.z<-16.5&&m.room==='nave'],[0,-29,0,m=>m.z<-28.6],[0,-40,0,m=>m.z<-39.5]]};
   const peals=[4,5,3,5,2,4,6];
   L.tick=(g,dt)=>{const b=g.masks.bell;
+    // A lamp somebody has set swinging, on a long chain over the way out. You hear it go by, and where it hangs.
+    const l=L.sounds.find(s=>s.swing),q=g.t*2*PI/5.2;if(l.src)l.src.x=Math.sin(q)*l.swing;
+    if((L.side??1)*Math.cos(q)<0&&(L.side=-(L.side??1)))g.fx('creak',{x:Math.sin(q)*l.swing,z:l.z,room:'nave',y:3,g:.3,ref:4,wet:.5,rate:L.side>0?1.5:1.35});
     L.next=(L.next??3)-dt;b.level=Math.max(0,b.level-dt*(L.left>0?.55:1.5));
     if(L.next<0){
       if(!(L.left>0)){L.n=(L.n??-1)+1;L.left=L.long?12:peals[L.n%7];L.long=false;L.total=L.left;}
@@ -270,7 +281,7 @@ S.push({title:'The whispering dome',make(){
       D.state='script';D.phase=0;D.timer=0;g.fx('click',{x:B.x,z:B.z,room:'dome',g:1.4,ref:9,wet:1.3,delay:.18});
       (async()=>{await g.wait(.55);g.bark(D,'d5_a');g.event({type:'turn',guard:D});await g.wait(g.length('d5_a')+.3);D.way=g.w.route(D,{x:B.x+1,z:B.z});D.vel=1.5;await g.until(()=>!D.way.length,8);g.bark(D,'d5_b');await g.wait(g.length('d5_b')+.4);
         D.way=g.w.route(D,{x:10.5,z:-17});await g.until(()=>!D.way.length,8);await g.wait(5);if(!g.busy){g.bark(D,'d5_c');await g.wait(2.6);D.state='return';D.way=g.w.route(D,D.home);}})().catch(()=>{});};
-    D.brain=()=>{if(D.state!=='script')return false;D.travel(1/30,D.vel||1.4);return true;};
+    D.brain=dt=>{if(D.state!=='script')return false;D.travel(dt,D.vel||1.4);return true;};
     const keep=D.hear.bind(D);D.hear=n=>{if(D.state==='script'&&D.w.t){if(n.s>1.7&&hyp(n.x-D.x,n.z-D.z)<9&&n.kind!=='click'){D.state='alert';D.timer=0;D.grace=.8;D.want=n;D.say('huh');}return;}if(n.kind==='click'&&near())return;keep(n);};
     await g.until(()=>m.room==='end'&&m.z<-57);await g.wait(.8);g.done();
   };
@@ -391,7 +402,7 @@ S.push({title:'Make some noise',make(){
     masks:[mk('press',-6.4,-10.5,'ep_factory','press'),mk('engine',6.4,-27,'ns_pump_cavitation','engine'),mk('wheel',-6.6,-42,'grind','loft',.55)],
     sounds:[{n:'ep_alarm_distant',x:0,z:-13,y:4,g:.45,ref:6,room:'press'},{n:'ep_alarm_distant',x:0,z:-45,y:3,g:.4,ref:6,room:'loft'},{n:'pipe_steam',x:7.5,z:-17,y:.4,g:.4,ref:2.5},{n:'roller_0',x:-7,z:-3,y:0,g:.5,ref:4},{n:'ns4_chain_tension',x:7,z:-39,y:2,g:.5,ref:4},{n:'draft',x:6,z:-53,y:1,g:0.15,ref:7}],
     items:[{id:'press',x:-6.4,z:-10.5,touch:'works_tooth0',use:start('press')},{id:'engine',x:6.4,z:-27,touch:'works_tooth1',use:start('engine')},{id:'wheel',x:-6.6,z:-42,touch:'works_tooth2',use:start('wheel')},stone('bolt',7,-4,2),stone('nut',-7.2,-28.6,1)],
-    guards:[{id:'dunn',who:'dunn',x:0,z:-17.5,keys:1,pitch:1.06,route:[{x:5,z:-16.5},{x:-4.5,z:-18}],wait:[1,2]},{id:'gate1',who:'brute',x:2.4,z:-12.4,keys:0,pitch:.86,weight:1.15},{id:'gate2',who:'brute',x:1,z:-34.6,keys:2,pitch:.94,ears:.95,route:[{x:0,z:-34.4},{x:6.6,z:-41}],wait:[2,4]},{id:'gate3',who:'brute',x:4.6,z:-44.4,keys:0,pitch:.8,weight:1.2}],
+    guards:[{id:'dunn',who:'dunn',x:0,z:-17.5,keys:1,pitch:1.06,route:[{x:5,z:-16.5},{x:-4.5,z:-18}],wait:[1,2]},{id:'gate1',who:'brute',x:2.4,z:-12.4,keys:0,pitch:.86,weight:1.15},{id:'gate2',who:'brute',tune:'whistle',x:1,z:-34.6,keys:2,pitch:.94,ears:.95,route:[{x:0,z:-34.4},{x:6.6,z:-41}],wait:[2,4]},{id:'gate3',who:'brute',x:4.6,z:-44.4,keys:0,pitch:.8,weight:1.2}],
     checks:[[0,3.5,0],[5,-15.6,0,m=>m.room==='engine'],[-5,-32.4,0,m=>m.room==='loft']]};
   L.tick=(g,dt)=>{
     const D=g.G.dunn;
@@ -406,7 +417,7 @@ S.push({title:'Make some noise',make(){
     if(on&&D.state!=='search'&&D.state!=='alert'&&D.state!=='caught'){const k=g.masks[on];D.go('search',{x:k.x+(k.x<0?.9:-.9),z:k.z},'decoy');D.job=on;}
     // The one who guards that room goes too, which leaves his door.
     if(on)for(const id of ['gate1','gate2','gate3']){const b=g.G[id],k=g.masks[on];if(b.state==='caught'||b.state==='alert')continue;
-      if(b.room===k.room){if(b.state!=='search')b.go('search',{x:k.x+(k.x<0?1:-1),z:k.z+(id==='gate2'?-1.4:1.4)},'decoy');else if(!b.way.length)b.timer=Math.min(b.timer,3);}
+      if(b.room===k.room){if(b.state!=='search')b.go('search',{x:k.x+(k.x<0?1:-1),z:k.z+(id==='gate2'?.9:2)},'decoy');else if(!b.way.length)b.timer=Math.min(b.timer,3);}
       else if(b.state==='search'&&b.why==='decoy'){b.state='post';b.way=[];}}
   };
   L.onReset=g=>{for(const id of ['press','engine','wheel'])g.masks[id].level=0;};
@@ -452,9 +463,9 @@ S.push({title:'Quiet',make(){
     const talk=async(k,q,o)=>{const s=g.now=g.speak(k,{at:q,ref:9,...o});await g.until(()=>g.t>=s.end);g.now=null;await g.wait(.45);};
     if(answer){
       g.note('answer');g.store.ending='both';await g.wait(1);await talk('e8_b',E);await g.wait(.8);await talk('c8_rats',C);await talk('d8_loft',D);
-      for(const q of [E,D]){q.state='script';q.brain=()=>{q.travel(1/30,1.7);if(!q.way.length)q.off=true;return true;};q.way=g.w.route(q,{x:0,z:.5});q.silent=false;q.deaf=true;}
+      for(const q of [E,D]){q.state='script';q.brain=dt=>{q.travel(dt,1.7);if(!q.way.length)q.off=true;return true;};q.way=g.w.route(q,{x:0,z:.5});q.silent=false;q.deaf=true;}
       await g.wait(3.4);C.silent=false;C.pitch=1.12;C.weight=.8;C.x=Math.min(C.x,6);
-      g.w.masks.push(g.masks.steps={id:'steps',x:C.x,z:C.z,ref:7,level:0});C.brain=()=>{if(L.moving)C.travel(1/30,1.05);return true;};
+      g.w.masks.push(g.masks.steps={id:'steps',x:C.x,z:C.z,ref:7,level:0});C.brain=dt=>{if(L.moving)C.travel(dt,1.05);return true;};
       await talk('c8_walk',C,{ref:7});g.checks.push([m.x,m.z,m.h]);g.check=g.checks.length-1;
       const path=()=>[{x:5.2,z:-23},{x:3,z:-26.4},{x:.4,z:-28.6},{x:0,z:-31},{x:0,z:-37}];
       L.lead=path();L.hint='h_step';L.onReset=()=>{Object.assign(C,{x:6.6,z:-21,room:'great',way:[],state:'post'});L.step=false;L.beat=2.5;L.lead=path();for(const q of [E,D])q.off=true;};
@@ -463,7 +474,7 @@ S.push({title:'Quiet',make(){
       g.store.ending='one';await talk('e8_b',E);await talk('c8_none',C);
       // Then he walks away from you, as loudly as he can, and takes them all with him.
       g.checks.push([m.x,m.z,m.h]);g.check=g.checks.length-1;
-      const lure=()=>{C.silent=false;C.weight=1.2;C.pitch=1.12;C.brain=()=>{C.travel(1/30,1.3);return true;};C.way=g.w.route(C,{x:-8,z:-6});for(const [q,dx] of [[E,-1],[D,.6],[B,1.8]]){q.off=false;q.state='script';q.brain=()=>{q.travel(1/30,1.25);return true;};q.deaf=true;q.way=g.w.route(q,{x:-7+dx,z:-7.4});}};
+      const lure=()=>{C.silent=false;C.weight=1.2;C.pitch=1.12;C.brain=dt=>{C.travel(dt,1.3);return true;};C.way=g.w.route(C,{x:-8,z:-6});for(const [q,dx] of [[E,-1],[D,.6],[B,1.8]]){q.off=false;q.state='script';q.brain=dt=>{q.travel(dt,1.25);return true;};q.deaf=true;q.way=g.w.route(q,{x:-7+dx,z:-7.4});}};
       lure();L.onReset=lure;await g.until(()=>m.room==='street'&&m.z<-38);await g.finn('f8_one',{urgent:true});await g.wait(1.6);
       for(let k=0;k<3;k++)g.fx('click3',{x:0,z:-31,room:'great',g:1.8,ref:12,wet:1.4,delay:k*.42});await g.wait(3);
     }

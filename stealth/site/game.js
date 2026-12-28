@@ -5,7 +5,7 @@ const Hush={levels:[]};
 {
 const {World,Guard,RING,clamp,hyp,rnd,pick}=W;
 // Lines of Finn's that land on top of something loud.
-const LIFT={f2_edge:1.35,f2_pipes:1.35,d3_a:1.6,d3_c:1.6,w3_c:1.6,f0_good:1.45,f_stones:1.55,f_found:1.3,f5_focus:1.4};
+const LIFT={d1_d:3,c6_a:2.8,c6_b:3.4,r4_b:2,d4_b:1.5,d5_a:1.4,d_stone:1.3,f6_tape:1.3,f2_edge:1.35,f2_pipes:1.35,d3_a:1.6,d3_c:1.6,w3_c:1.6,f0_good:1.45,f_stones:1.55,f_found:1.3,f5_focus:1.4};
 class Stop extends Error{}
 const OUTSIDE=new Set(['heart','ring','woosh','radio_open','radio_cut']);
 const STEP={stone:['st_stone',10],grit:['st_grit',10],wet:['st_wet',10],metal:['st_metal',10],wood:['st_wood',10],tile:['st_stone',10],glass:['st_grit',10],soft:['st_soft',10],deep:['slap',8],mesh:['st_metal',10],mud:['st_soft',10],wrapped:['st_wrapped',10]};
@@ -102,11 +102,11 @@ class Game{
     w.stones--;this.throwAt=this.t+.6;this.note('throw',{side});
     const a=m.h+(side==='L'?-Math.PI/2:side==='R'?Math.PI/2:0);let x=m.x,z=m.z,d=0,wall=null;
     for(;d<11;d+=.2){const nx=x+Math.sin(a)*.2,nz=z-Math.cos(a)*.2;if(!w.free(nx,nz,.12)){const p=w.propAt(nx,nz,.12);wall=p?p.mat||'wood':w.rooms[w.roomAt(x,z,m.room)].wall||'stone';break;}x=nx;z=nz;}
-    this.own('pebble_pouch',.4);this.fx('bolt_toss',{fix:true,x:Math.sin(a-m.h)*.6,z:-Math.cos(a-m.h)*.6,g:.6,wet:.2,delay:.12});
-    this.stone={x,z,at:this.t+.3+d*.045,floor:wall&&(HARD[wall]??.5)<.2?'soft':w.floorAt(x,z),room:w.roomAt(x,z)};
+    this.own('pebble_pouch',.4);this.fx('bolt_toss',{fix:true,x:Math.sin(a-m.h)*.6,z:-Math.cos(a-m.h)*.6,g:.35,wet:.2,delay:.12});
+    this.stone={x,z,from:{x:m.x,z:m.z,t:this.t+.12},src:this.fx('whirr',{x:m.x,z:m.z,y:.1,g:1.2,ref:2.4,wet:.3,loop:true,travel:1}),at:this.t+.3+d*.045,floor:wall&&(HARD[wall]??.5)<.2?'soft':w.floorAt(x,z),room:w.roomAt(x,z)};
   }
   land(){
-    const s=this.stone;this.stone=null;const w=this.w,f=s.floor,at={x:s.x,z:s.z,room:s.room,y:-1};
+    const s=this.stone;this.stone=null;s.src.stop(.02);const w=this.w,f=s.floor,at={x:s.x,z:s.z,room:s.room,y:-1};
     if(f==='soft'||f==='mud')this.fx('coat_down',{...at,g:.5,ref:3,wet:.5,rate:1.3});
     else if(f==='wet'||f==='deep')this.fx(this.any('slap',8),{...at,g:1.6,ref:7,wet:1});
     else this.fx(f==='metal'?this.any('bolt_strike',2):'lw_throw',{...at,g:f==='metal'?1.7:2.2,ref:9,wet:1,rate:f==='tile'?1.25:f==='wood'?.85:1});
@@ -151,7 +151,7 @@ class Game{
   done(){if(this.ended)return;this.ended=true;this.store.stones=this.w.stones;this.store.boots=this.w.boots;this.store.heard=[...this.heard];const f=this.finish;for(const s of [...this.M.srcs])s.stop(1.6);this.note('done',{falls:this.falls});f?.();}
   async caught(g){
     if(this.busy)return;this.busy=true;this.falls++;this.failsHere++;this.note('caught',{by:g.id});
-    const w=this.w;this.stone=null;this.queue=this.queue.filter(q=>q.urgent);
+    const w=this.w;this.stone?.src.stop(.05);this.stone=null;this.queue=this.queue.filter(q=>q.urgent);
     this.now?.src?.stop(.05);const k=g.got||(g.who==='dunn'?'d_got':g.who==='charlie'?'c6_got':'b_got');
     this.now=this.speak(k,{at:g,ref:9,maxOcc:.1});this.own('heart',.5);
     if(g.who!=='charlie')this.fx('coat_down',{fix:true,x:0,z:-.5,g:1,wet:.4});
@@ -195,7 +195,7 @@ class Game{
       }
       // your own breath, when the place is quiet enough for it to matter
       this.breathT-=dt;if(this.breathT<=0&&!hold&&!m.under){this.breathT=rnd(3,3.6);if(m.still>.8||this.L.breath){this.own('breath',this.L.breath?.17:.05,{rate:rnd(.95,1.05),wet:this.L.breath?.5:.1});if(this.L.breath)w.noise(m.x,m.z,3.4,'breath');}}
-      if(this.stone&&this.t>=this.stone.at)this.land();
+      if(this.stone){const s=this.stone,q=clamp((this.t-s.from.t)/(s.at-s.from.t),0,1);s.src.x=s.from.x+(s.x-s.from.x)*q;s.src.z=s.from.z+(s.z-s.from.z)*q;if(q>=1)this.land();} // you hear it go
       for(const it of this.items)if(it.auto&&!it.gone&&hyp(it.x-m.x,it.z-m.z)<(it.r||1.1)){it.gone=true;it.src?.stop(.2);it.use(this,it);this.note('found',{id:it.id});}
       // Loose stones shift and settle, so they can be found by anyone who strays near.
       if((this.settle=(this.settle||2)-dt)<0){this.settle=rnd(3,5);for(const it of this.items)if(it.stones&&!it.gone&&hyp(it.x-m.x,it.z-m.z)<7)this.fx('pebble_pouch',{x:it.x,z:it.z,y:-1.4,g:.5,ref:2.2,rate:rnd(.85,1.05)});}
@@ -207,6 +207,9 @@ class Game{
       this.heartT=(this.heartT||0)-dt;if(danger>.1&&this.heartT<=0){this.heartT=1.15-.5*danger;this.own('heart',.10+.26*danger,{wet:0});}
     }else for(const mk of w.masks)mk.update?.(dt,w);
     for(const mk of w.masks){if(mk.src)mk.src.level=mk.level;}
+    // A warden who whistles on his round. It dulls when his back is turned, and stops when he has heard something.
+    for(const g of w.guards)if(g.tune){const on=!g.off&&(g.state==='patrol'||g.state==='return');g.sing=clamp((g.sing||0)+(on?dt*.7:-dt*9),0,1);
+      if(g.sing>0&&!g.src)g.src=this.fx(g.tune,{follow:g,y:.1,g:.62,ref:4,wet:.7,loop:true,level:0,facing:true});if(g.src)g.src.level=g.sing;}
     for(const e of w.events.splice(0))this.event(e);
     this.voices();this.L.tick?.(this,dt);
     // The world drops well back for Finn, in your ear. For someone who is really there it barely moves, because they are part of it.

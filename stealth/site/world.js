@@ -26,7 +26,7 @@ class World{
     for(const k in this.rooms)this.rooms[k].id=k;
     this.props=L.props||[];this.patches=L.patches||[];
     this.masks=[];this.guards=[];this.events=[];this.stones=0;this.boots=1;
-    this.me={x:0,z:0,h:0,still:9,held:0,air:1,room:null};this.noiseLog=[];
+    this.me={x:0,z:0,h:0,still:9,held:0,air:1,room:null};this.noiseLog=[];this.todo=[];
     this.voice=say;this.grid=null;
   }
   emit(type,o={}){this.events.push({type,...o});}
@@ -85,11 +85,13 @@ class World{
   cover(at){ // how much louder noises hide a small one, at this pair of ears
     let m=0;for(const k of this.masks)if(k.level){const c=k.ref*this.carries(k,at,.8);m+=k.level*c/(c+1);}return m;
   }
-  reach(at,g,loud){return loud*W.keen*(g.ears||1)*this.carries(at,g)/(1+7*this.cover(g));} // above 1: heard. The number says how clearly
+  // Someone with their back to you hears a little less.
+  back(at,g){return 1-.13*(1-Math.cos(Math.atan2(at.x-g.x,-(at.z-g.z))-(g.facing||0)));}
+  reach(at,g,loud){return loud*W.keen*(g.ears||1)*this.back(at,g)*this.carries(at,g)/(1+7*this.cover(g));} // above 1: heard. The number says how clearly
   noise(x,z,loud,kind='step',o={}){
     const mine=x===this.me.x&&z===this.me.z,at={x,z,room:this.roomAt(x,z,this.me.room),under:mine?this.me.under||0:0};
     this.noiseLog.push({t:this.t,x,z,loud,kind});if(this.noiseLog.length>40)this.noiseLog.shift();
-    for(const g of this.guards){if(g.off||g.id===o.not)continue;const s=this.reach(at,g,loud);if(s>1)g.hear({x,z,room:at.room,s,kind});}
+    for(const g of this.guards)if(!g.off&&g.id!==o.not)this.todo.push({g,at,loud,kind});
   }
   audible(loud){ // for the test player: would anyone hear this now?
     let m=0;for(const g of this.guards)if(!g.off&&!g.deaf)m=Math.max(m,this.reach(this.me,g,loud));return m;
@@ -115,7 +117,7 @@ class World{
       for(let r=0;r<6&&bi<0;r++)for(let j=cj-r;j<=cj+r;j++)for(let i=ci-r;i<=ci+r;i++){if(i<0||j<0||i>=g.nx||j>=g.nz||!g.f[j*g.nx+i])continue;const d=hyp(g.a+i*g.s-p.x,g.c+j*g.s-p.z);if(d<bd){bd=d;bi=j*g.nx+i;}}
       return bi;};
     const A=id(from),B=id(to);if(A<0||B<0)return [];
-    const D=new Float32Array(g.nx*g.nz).fill(1e9),P=new Int32Array(g.nx*g.nz).fill(-1),Q=[[0,A]];D[A]=0;
+    const D=new Float64Array(g.nx*g.nz).fill(1e9),P=new Int32Array(g.nx*g.nz).fill(-1),Q=[[0,A]];D[A]=0;
     const push=(c,n)=>{Q.push([c,n]);let i=Q.length-1;while(i){const p=(i-1)>>1;if(Q[p][0]<=Q[i][0])break;[Q[p],Q[i]]=[Q[i],Q[p]];i=p;}};
     const pop=()=>{const r=Q[0],l=Q.pop();if(Q.length){Q[0]=l;let i=0;for(;;){let m=i;for(const c of [2*i+1,2*i+2])if(c<Q.length&&Q[c][0]<Q[m][0])m=c;if(m===i)break;[Q[m],Q[i]]=[Q[i],Q[m]];i=m;}}return r;};
     while(Q.length){
@@ -158,6 +160,8 @@ class World{
   }
   update(dt){
     this.t+=dt;for(const k of this.masks)k.update?.(dt,this);
+    // One pair of ears a frame: working out what reaches somebody across a big echoing room is not quick on a phone.
+    for(let n=this.todo.length>6?3:1;n>0&&this.todo.length;n--){const {g,at,loud,kind}=this.todo.shift();if(g.off)continue;const s=this.reach(at,g,loud);if(s>1)g.hear({x:at.x,z:at.z,room:at.room,s,kind});}
     for(const g of this.guards)if(!g.off)g.update(dt);
   }
 }
