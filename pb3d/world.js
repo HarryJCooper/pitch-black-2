@@ -138,7 +138,7 @@ const PBWorld=(()=>{
   const cutoff=loss=>{const r=Math.max(0,loss[2]-loss[0]);return r<.15?20000:clamp(4000/Math.pow(Math.pow(10,r/10)-1,.25),90,20000)};
   /* a room's late sound, from how long bass, middle and treble last there and how loud each is. The same room always rings the same */
   function ring(ctx,r){
-    const sr=ctx.sampleRate,secs=Math.max(...r.T)*.8+.05,n=Math.ceil(secs*sr),b=ctx.createBuffer(2,n,sr),L=b.getChannelData(0),R=b.getChannelData(1),w=f=>1-Math.exp(-2*Math.PI*f/sr),k=[w(500),w(2000)],kc=w(520);
+    const sr=ctx.sampleRate,secs=Math.min(r.longest??9,Math.max(...r.T)*.8+.05),n=Math.ceil(secs*sr),b=ctx.createBuffer(2,n,sr),L=b.getChannelData(0),R=b.getChannelData(1),w=f=>1-Math.exp(-2*Math.PI*f/sr),k=[w(500),w(2000)],kc=w(520);
     let seed=2166136261;for(const c of r.T.join()+r.free)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;const rnd=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/2147483648-1};
     const pre=clamp(r.free/343,.002,.05),st=r.T.map(t=>Math.exp(-6.91/(t*sr))),g=r.T.map((t,i)=>Math.sqrt(r.E[i]*3*13.8/(t*sr))),e=[...g],lp=[0,0,0,0],air=w(9000);let q=0,l1=0,r1=0;
     for(let i=0;i<n;i++){const on=Math.min(1,Math.max(0,i/sr/pre-.5)),end=Math.min(1,(n-i)/(.3*n));let a=0,c=0;for(let j=0;j<2;j++){const x=rnd(),o=j*2;lp[o]+=k[0]*(x-lp[o]);lp[o+1]+=k[1]*(x-lp[o+1]);const y=lp[o]*e[0]+(lp[o+1]-lp[o])*e[1]+(x-lp[o+1])*e[2];if(j)c=y;else a=y}
@@ -259,7 +259,7 @@ const PBWorld=(()=>{
       this.shares=share}
     /* play each room's late sound: here, through a doorway, or not at all */
     rings(busy,any){const L=this.here,share=this.shares;
-      for(const [r,o] of this.rooms){if(busy.has(r))o.last=this.turn;const awake=o.last!==undefined&&this.turn-o.last<(Math.max(...r.T)+.5)*(this.fps||60);o.wake(awake||r===L&&any);o.hear(Math.sqrt(share.get(r)||0),awake&&r!==L?this.spill(r):null)}}
+      for(const [r,o] of this.rooms){if(busy.has(r))o.last=this.turn;const awake=!(this.light&&r!==L&&this.fps)&&o.last!==undefined&&this.turn-o.last<(Math.max(...r.T)+.5)*(this.fps||60);o.wake(awake||r===L&&any);o.hear(Math.sqrt(share.get(r)||0),awake&&r!==L?this.spill(r):null)}}
     /* once a frame. dt in seconds */
     frame(dt=1/60){if(!this.tree)return;this.keepUp();for(const [id,m] of this.moving){let o=m.d.open+m.rate*dt;if(!m.rate||(m.to-o)*m.rate<=0){o=m.to;this.moving.delete(id)}this.space.door(id,o);m.d.onmove?.(o)}
       const e=this.ear;this.listener(e.x,e.z,e.h);this.turn++;
