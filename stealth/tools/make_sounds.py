@@ -46,3 +46,25 @@ write(O/'washdrum.wav',sr,(y/abs(y).max()*.7*32767).astype('<i2'))
 n=sr*16;t=np.arange(n)/sr;swell=.5+.25*np.sin(2*np.pi*t/16)+.16*np.sin(2*np.pi*3*t/16+1)+.09*np.sin(2*np.pi*7*t/16+2.2)
 y=band(n,70,240)*(.35+.65*swell)+band(n,300,900)*.5*swell**1.6+band(n,1200,3200,2)*.14*swell**2.4
 write(O/'gust.wav',sr,(y/abs(y).max()*.39*32767).astype('<i2'))
+# A water pump: a motor's hum, water rushing through it, and two pistons that never land quite evenly. Whole cycles, so it loops.
+n=sr*12;t=np.arange(n)/sr;y=band(n,150,420,4)*.55+band(n,700,2600,2)*.16+sum(a*np.sin(2*np.pi*f*t+p) for f,a,p in((98,.20,0),(147,.14,1),(196.5,.10,2)));throb=np.zeros(n)
+for i in range(30):
+    at=(i*.4+r.normal(0,.014))*sr;m=int(.32*sr);u=np.arange(m)/sr;put(throb,np.minimum(1,u/.03)*np.exp(-u/.10),at);put(y,np.sin(2*np.pi*(72+(9 if i%2 else 0)+30*np.exp(-u/.02))*u)*np.exp(-u/.07)*.8,at)
+y*=.55+.6*throb;write(O/'pump.wav',sr,(y/abs(y).max()*.36*32767).astype('<i2'))
+# A crowd a long way off: this version's own voices, twenty deep, so no word can be made out.
+import subprocess
+n=sr*20;y=np.zeros(n);T=sorted((Path(__file__).parents[1]/'voice/ready').glob('*.flac'));L=[f for f in T if f.stem[0] in'bdew' and '_' in f.stem]
+for i in range(110):
+    f=L[int(r.integers(len(L)))];x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ar',str(int(sr*r.uniform(.84,1.2))),'-ac','1','-f','f32le','-'],capture_output=True,check=True).stdout,'<f4').astype(float)
+    if len(x)<sr*.6:continue
+    x=x[:n]/x.std();put(y,x*r.uniform(.3,1),r.uniform(0,n))
+b,a=butter(1,[180/(sr/2),2600/(sr/2)],'band');y=np.tile(y,2);y=lfilter(b,a,y)[n:]
+write(O/'crowd.wav',sr,(y/abs(y).max()*.55*32767).astype('<i2'))
+# A pail filling: a rush of water whose note climbs as it fills, and bubbles, no two alike.
+n=int(sr*2.6);t=np.arange(n)/sr;rush=r.standard_normal(n);y=np.zeros(n);k=1024;w=np.hanning(2*k)
+for i in range(0,n-2*k,k):
+    f=np.fft.rfftfreq(2*k,1/sr);c=520+620*(i/n)**1.4;y[i:i+2*k]+=np.fft.irfft(np.fft.rfft(rush[i:i+2*k])*(np.exp(-((f-c)/(c*.42))**2)+.22*np.exp(-((f-2900)/1500)**2)))*w
+y/=y.std()
+for a in r.uniform(.1,2.35,150):
+    m=int(.03*sr);u=np.arange(m)/sr;f=r.uniform(500,1900);put(y,np.sin(2*np.pi*(f*u+f*4*u*u))*np.exp(-u/.007)*r.uniform(.4,2),a*sr)
+y*=np.minimum(1,t/.12)*np.minimum(1,(2.6-t)/.35);write(O/'pour.wav',sr,(y/abs(y).max()*.55*32767).astype('<i2'))

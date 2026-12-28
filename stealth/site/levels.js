@@ -123,7 +123,7 @@ S.push({title:'The fallen hall',make(){
 
 // ------------------------------------------------------------ 3. move under a louder sound
 S.push({title:'The overflow',make(){
-  const pump=cycle(4.6,4.4,{id:'pump',x:0,z:-27,room:'basin',ref:16,loop:'ep_waterpump',g:2.1,y:-1,hearRef:9,wet:1});
+  const pump=cycle(4.6,4.4,{id:'pump',x:0,z:-27,room:'basin',ref:16,loop:'pump',g:2.1,y:-1,hearRef:9,wet:1});
   // The second machine keeps other time: short breaths, long rests.
   const fan=cycle(3.4,5.2,{id:'fan',x:-6,z:-60,room:'turbine',ref:15,loop:'ns_pump_cavitation',g:.45,y:-.4,hearRef:9,wet:1});
   const L={least:0,way:{x:0,z:-75.6,room:'shaft'},start:[0,0,0],hint:'h_cover',
@@ -134,7 +134,7 @@ S.push({title:'The overflow',make(){
     patches:[{...box(-9.5,-7.3,-36,-17),floor:'mud'},{...box(7.3,9.5,-36,-17),floor:'mud'},{...box(-9.5,9.5,-19,-17),floor:'stone'}],
     masks:[pump,fan],
     sounds:[{n:'lw_crypt',x:0,z:-22,y:-1,g:.35,ref:4},{n:'ns_pipe_drip',x:-6,z:-44,y:1,g:.7,ref:4},{n:'draft',x:0,z:-76,y:2,g:0.15,ref:7},{n:'chapel_drops',x:12.5,z:-27,y:-.6,g:.4,ref:2.5}],
-    items:[{id:'cloth',x:12,z:-26.5,auto:true,r:1.3,use(g){g.w.boots=.6;g.own('wick_tie',.7);g.finn('f2_rag',{urgent:true});}},stone('silt',-8.4,-20.5,2)],
+    items:[{id:'cloth',x:12,z:-26.5,auto:true,r:1.3,use(g){g.w.boots=.6;g.own('coat_down',.7,{rate:1.25});g.finn('f2_rag',{urgent:true});}},stone('silt',-8.4,-20.5,2)],
     guards:[{id:'keeper',who:'brute',x:5.2,z:-24,keys:0,pitch:.86,weight:1.15,route:[{x:5.2,z:-22},{x:5.2,z:-32.5},{x:-5,z:-32.5},{x:-5,z:-22}],wait:[1.2,2.4]},{id:'oiler',who:'brute',x:0,z:-54,keys:2,pitch:.98,ears:.9,route:[{x:0,z:-53.4},{x:0,z:-66},{x:-12.4,z:-66},{x:-12.4,z:-53.4}],wait:[1.2,2.6]}],
     checks:[[0,0,0],[0,-15.4,0,m=>m.z<-14.5],[-6,-37.4,0,m=>m.room==='pipe'],[-6,-47.6,0,m=>m.room==='pipe'&&m.z<-47]]};
   L.tick=(g)=>{if(fan.on!==L.wasF){L.wasF=fan.on;g.fx(fan.on?'intake_low0':'ep_valve_clunk',{x:-6,z:-57,room:'turbine',y:0,g:.4,ref:6,wet:.8,rate:1.35});}
@@ -164,12 +164,12 @@ S.push({title:'The wash house',make(){
     checks:[[0,1,0],[-10,-13,-PI/2,m=>m.room==='sheets'],[-13,-20,PI/2,m=>m.room==='passage'&&m.x<-6]]};
   // The drums are bolted to the walls, so every room has them, dull in the sheets and loud by the boiler.
   L.sounds.push(...theme('washdrum',.8,5,L.rooms,{per:{wash:.85,sheets:.9,yard:.7}}));
-  L.tick=(g,dt)=>{const k=g.masks.mangle,D=g.G.dunn;L.low=(L.low??1)+clamp((g.now?.16:1)-(L.low??1),-dt*8,dt*1.2);for(const s of L.sounds)if(s.src)s.src.level=L.low;
+  L.tick=(g,dt)=>{const k=g.masks.mangle,D=g.G.dunn;L.low=(L.low??.16)+clamp((g.now?.16:1)-(L.low??1),-dt*8,dt*1.2);for(const s of L.sounds)if(s.src)s.src.level=L.low;
     if(k.level&&(g.t>k.until||hyp(D.x+18.6,D.z+24.5)<1.6)){k.level=0;g.fx('works_tooth0',{x:k.x,z:k.z,room:'boiler',g:1.2,ref:6});if(hyp(D.x+18.6,D.z+24.5)<4)g.bark(D,'d3_off');}
     // It is only as loud as the doors let it be. Open one, and they hear it.
     if(k.level&&(L.call=(L.call||0)-dt)<0){L.call=1.2;for(const id of ['dunn','gate']){const q=g.G[id];if(q.state!=='search')g.w.noise(k.x,k.z,45,'decoy');}}
     L.sw=(L.sw??1)-dt;const m=g.w.me;if(L.sw<0){// She scrubs in fours, then wrings it out. Nowhere else has that, so it says where you are from any of the rooms.
-      const n=L.scrub=((L.scrub??-1)+1)%6;L.sw=n<4?.52:1.1;if(n<4)g.fx(n%2?'slap0':'slap3',{x:3.6,z:-14.2,room:'wash',y:-.6,g:g.now?.5:1.05,ref:6,wet:1,rate:n%2?1.15:.95});else if(n===4)g.fx('pail_fill',{x:3.8,z:-14.2,room:'wash',y:-.6,g:g.now?.4:.8,ref:5,wet:1});}
+      const n=L.scrub=((L.scrub??-1)+1)%6;L.sw=n<4?.52:1.1;if(n<4)g.fx(n%2?'slap0':'slap3',{x:3.6,z:-14.2,room:'wash',y:-.6,g:g.now?.26:1.05,ref:6,wet:1,rate:n%2?1.15:.95});else if(n===4)g.fx('pour',{x:3.8,z:-14.2,room:'wash',y:-.6,g:g.now?.2:.8,ref:5,wet:1});}
     if(m.room==='sheets'&&L.brush!==undefined&&m.still===0){L.brush-=dt;if(L.brush<0){L.brush=rnd(1.2,2.2);g.fx('cloth',{fix:true,x:pick([-.5,.5]),z:-.2,g:.35,wet:.05});}}else L.brush??=.8;};
   L.onAlert=()=>{};
   L.script=async g=>{
@@ -347,7 +347,7 @@ S.push({title:'The Listener',make(){
     (async()=>{await g.wait(9);await g.until(()=>C.state==='patrol'&&!g.now&&hyp(C.x-m.x,C.z-m.z)<16);await g.talk([['c6_a',C]]);await g.wait(16);await g.until(()=>C.state==='patrol'&&!g.now);await g.talk([['c6_b',C]]);})().catch(()=>{});
     await g.until(()=>g.items[0].gone);C.off=true;const d=g.w.doors[1];if(d.open)g.shut(d,false,'you');L.breath=false;
     await g.wait(1);await g.finn('f6_tape',{urgent:true});await g.wait(.6);g.own('tapeon',.8);const h=g.fx('tapehiss',{flat:true,bus:'direct',g:.55,wet:0,loop:true});await g.wait(1.2);
-    const s=g.now=g.speak('e6_tape',{x:m.x,z:m.z-1,room:m.room,g:.95,ref:4});await g.until(()=>g.t>=s.end+.6);g.now=null;h.stop(.05);g.own('last_stop',.7);await g.wait(1.6);
+    const s=g.now=g.speak('e6_tape',{x:m.x,z:m.z-1,room:m.room,g:.95,ref:4});await g.until(()=>g.t>=s.end+.6);g.now=null;h.stop(.05);g.own('radio_cut',.7);await g.wait(1.6);
     await g.finn('f6_after',{urgent:true});await g.wait(1.6);g.done();
   };
   return L;}});
@@ -426,7 +426,7 @@ S.push({title:'Quiet',make(){
     props:[{...box(-5.6,-4.2,-9,-7.6),mat:'stone'},{...box(4.2,5.6,-9,-7.6),mat:'stone'},{...box(-5.6,-4.2,-20,-18.6),mat:'stone'},{...box(4.2,5.6,-20,-18.6),mat:'stone'}],
     // One strip of carpet, with a turn in it. Your feet tell you when you have left it.
     patches:[{...box(-1.3,1.3,-13,-2),floor:'soft'},{...box(-1.3,8.2,-15.4,-13),floor:'soft'},{...box(5.8,8.2,-26,-13),floor:'soft'}],
-    masks:[],items:[],sounds:[{n:'gust',x:0,z:-44,y:2,g:.2,ref:9},{n:'lw_market',x:0,z:-47,y:0,g:.3,ref:9}],
+    masks:[],items:[],sounds:[{n:'gust',x:0,z:-44,y:2,g:.2,ref:9},{n:'crowd',x:0,z:-47,y:0,g:.3,ref:9}],
     guards:[{id:'examiner',who:'examiner',x:-7.4,z:-13.5,silent:true,mute:true,ears:.8,got:'b_got'},{id:'dunn',who:'dunn',x:-3.2,z:-23,keys:1,pitch:1.06,ears:.8},{id:'gate',who:'brute',x:2.6,z:-29.6,keys:0,pitch:.86,weight:1.15,ears:.65},{id:'charlie',who:'charlie',x:3.5,z:-20.8,deaf:true,mute:true,silent:true,keep:true}],
     checks:[[0,1.5,0],[0,-9.5,0,m=>m.z<-9&&m.room==='great'],[7,-15,0,m=>m.x>5.8&&m.z<-14&&m.room==='great']]};
   L.tick=(g,dt)=>{L.idle=(L.idle??3)-dt;if(L.idle<0){L.idle=rnd(4,8);const q=pick([g.G.dunn,g.G.gate,g.G.examiner]);if(!q.off&&!g.now)g.fx(pick(['cloth','last_shift','breath']),{follow:q,g:.2,ref:4,wet:1.2,maxOcc:.5});}

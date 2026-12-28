@@ -5,7 +5,7 @@ const Hush={levels:[]};
 {
 const {World,Guard,RING,clamp,hyp,rnd,pick}=W;
 // Lines of Finn's that land on top of something loud.
-const LIFT={f0_good:1.45,f_stones:1.3,f5_focus:1.4};
+const LIFT={f0_good:1.45,f_stones:1.55,f_found:1.3,f5_focus:1.4};
 class Stop extends Error{}
 const OUTSIDE=new Set(['heart','ring','woosh','radio_open','radio_cut']);
 const STEP={stone:['st_stone',10],grit:['st_grit',10],wet:['st_wet',10],metal:['st_metal',10],wood:['st_wood',10],tile:['st_stone',10],glass:['st_grit',10],soft:['st_soft',10],deep:['slap',8],mesh:['st_metal',10],mud:['st_soft',10],wrapped:['st_wrapped',10]};
@@ -26,7 +26,7 @@ class Game{
   speak(k,o={}){
     const [who,text]=this.lines[k]||['?',k],dur=this.length(k),b=this.M.clips['v:'+k];let src=null;
     if(b)src=who==='finn'&&!o.at?this.M.play('v:'+k,{flat:true,bus:'direct',g:1.75*(o.g||LIFT[k]||1)*(1+Math.min(.6,.3*this.w.cover(this.w.me))),wet:0,hp:170,cut:6200,voice:true})
-      :this.M.play('v:'+k,{follow:o.at,x:o.x,z:o.z,room:o.room,y:.1,g:1.9*(o.g||1),ref:o.ref||5,wet:o.wet??.55,voice:true,maxOcc:o.maxOcc??.8});
+      :this.M.play('v:'+k,{follow:o.at,x:o.x,z:o.z,room:o.room,y:.1,g:2.35*(o.g||1),ref:o.ref||5,wet:o.wet??.55,voice:true,maxOcc:o.maxOcc??.8});
     this.caption(who,text,dur);this.note('say',{k,dur:+dur.toFixed(2)});
     return {k,who,src,end:this.t+dur,dur};
   }
@@ -124,7 +124,7 @@ class Game{
     if(best.door)this.shut(best.door,!best.door.open);else best.use(this,best);
   }
   duck(on){ // head under the water, or up again
-    const w=this.w,m=w.me;if(!!m.under===on||on&&m.air<.25)return;m.under=on?1:0;this.own(on?'slap2':'slap5',on?.7:.55,{rate:on?.6:.8});if(on)this.own('catch_breath',.3);else{w.noise(m.x,m.z,2.5,'splash');if(m.air<.5)this.own('last_breath',.4,{rate:1.15});}
+    const w=this.w,m=w.me;if(!!m.under===on||on&&m.air<.25)return;m.under=on?1:0;this.own(on?'slap2':'slap5',on?.7:.55,{rate:on?.6:.8});if(on)this.own('catch_breath',.3);else{w.noise(m.x,m.z,2.5,'splash');if(m.air<.5)this.own('catch_breath',.4,{rate:.95});}
     this.note(on?'under':'up');
   }
   shut(d,open,who){
@@ -180,10 +180,11 @@ class Game{
       // holding your breath
       if(m.under&&w.floorAt(m.x,m.z,m.room)!=='deep')this.duck(false);
       const hold=!m.under&&!!k.Z&&!k.F&&m.air>0&&this.t>(this.gaspAt||0);
-      if(hold&&!this.held){this.held=true;this.own('catch_breath',.3);this.M.zoomOn=true;}
-      if(!hold&&this.held){this.held=false;this.M.zoomOn=false;if(m.air<.55)this.own('last_breath',.35,{rate:1.15});}
-      if(hold){m.held+=dt;m.air-=dt/11;if(m.air<=0){m.air=0;this.gaspAt=this.t+1.8;this.held=false;this.M.zoomOn=false;this.own('last_breath',.8);w.noise(m.x,m.z,4.5,'gasp');this.note('gasp');}}
-      else if(m.under){m.air-=dt/13;if(m.air<=0){m.air=0;this.duck(false);this.own('last_breath',.8);w.noise(m.x,m.z,6,'gasp');this.note('gasp');}}
+      // However fast the key is tapped, one breath at a time.
+      if(hold&&!this.held){this.held=true;if(this.t>(this.puffAt||0)){this.puffAt=this.t+1.1;this.own('catch_breath',.3);}this.M.zoomOn=true;}
+      if(!hold&&this.held){this.held=false;this.M.zoomOn=false;if(m.air<.55&&this.t>(this.puffAt||0)){this.puffAt=this.t+1.1;this.own('catch_breath',.35,{rate:.95});}}
+      if(hold){m.held+=dt;m.air-=dt/11;if(m.air<=0){m.air=0;this.gaspAt=this.t+1.8;this.held=false;this.M.zoomOn=false;this.own('catch_breath',.8,{rate:.82});w.noise(m.x,m.z,4.5,'gasp');this.note('gasp');}}
+      else if(m.under){m.air-=dt/13;if(m.air<=0){m.air=0;this.duck(false);this.own('catch_breath',.8,{rate:.82});w.noise(m.x,m.z,6,'gasp');this.note('gasp');}}
       else{m.held=0;m.air=Math.min(1,m.air+dt/5);}
       const go=k.F&&!this.L.pinned,moved=w.move(dt,go,k.H);
       if(moved){this.dist+=moved;this.stuck=0;const len=k.H?.95:.7;if(this.dist>=len||this.fresh&&this.dist>.16){this.dist=0;this.fresh=false;this.footstep(k.H);}}
@@ -209,7 +210,7 @@ class Game{
     for(const e of w.events.splice(0))this.event(e);
     this.voices();this.L.tick?.(this,dt);
     // The world drops well back for Finn, in your ear. For someone who is really there it barely moves, because they are part of it.
-    this.M.frame(dt,!this.now?0:this.now.who==='finn'?1:this.now.src?.d<9?.2:0);
+    this.M.frame(dt,!this.now?0:this.now.who==='finn'?1:this.now.src?.d<9?.32:0);
   }
   event(e){
     const g=e.guard;
