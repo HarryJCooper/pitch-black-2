@@ -40,7 +40,7 @@
   if(down.has(k))return;
   if(c.stick&&Object.values(c.stick).includes(k)){dirs.delete({L:'R',R:'L',F:'B',B:'F'}[k]);dirs.add(k);steer();return;}
   const z=(c.zones||'').indexOf(k);
-  if(z>=0){if(c.late){if(performance.now()-lastTap<220)return;lastTap=performance.now();}
+  if(z>=0){if(c.late){if(performance.now()-lastTap<95)return;lastTap=performance.now();}
    const id=next++,x=W()*(z+.5)/c.zones.length+11,y=H()*.66,t=performance.now();send('pointerdown',id,x,y);stats.zones++;
    down.set(k,()=>{setTimeout(()=>send('pointerup',id,x,y),Math.max(0,40-(performance.now()-t)));});return;}
   const dir=Object.entries(c.flick||{}).find(([,v])=>v===k)?.[0];
