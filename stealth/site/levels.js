@@ -5,6 +5,8 @@
 const {hyp,rnd,clamp,pick}=W,S=Hush.levels,PI=Math.PI;
 const box=(x0,x1,z0,z1)=>({x:[x0,x1],z:[z0,z1]});
 const room=(a,rev,floor,wall='stone')=>({...a,rev,floor,wall});
+/* The one sound that says which place this is, a source of it in every room, so no doorway takes it away. */
+const theme=(n,g,ref,rooms,o={})=>Object.entries(rooms).filter(([k])=>!(o.skip||[]).includes(k)).map(([k,q],i)=>({n,room:k,x:(q.x[0]+q.x[1])/2+.3,z:(q.z[0]+q.z[1])/2-.4,y:2,g:g*(o.per?.[k]??1),ref,wet:.7}));
 /* A machine that breathes: loud, then quiet, over and over. */
 const cycle=(on,off,o)=>({loop:null,level:0,clock:0,...o,update(dt){this.clock+=dt;const t=this.clock%(on+off);this.on=t<on;const want=this.on?1:0;this.level+=clamp(want-this.level,-dt*2.6,dt*3.4);}});
 const at=(g,x,z,r=1.5)=>hyp(g.w.me.x-x,g.w.me.z-z)<r;
@@ -13,8 +15,8 @@ const stone=(id,x,z,n=1)=>({id,x,z,auto:true,stones:n,r:1.2,use(g){g.w.stones+=n
 // ------------------------------------------------------------ 1. the lesson: clear means open, dull means blocked
 S.push({title:'Under the rubble',make(){
   /* Every way on has the same tapping behind it. The pipes carry it everywhere; only the rock differs. */
-  const TAPS={fork:[{x:9.2,z:-8.5,room:'crawl'},{x:-9.2,z:-8.5,room:'deadA'}],
-    three:[{x:-2,z:-19.6,room:'slabs'},{x:15.6,z:-19.6,room:'deadB'},{x:8,z:-28,room:'coats'}],gallery:[{x:-38.6,z:-21,room:'climb'},{x:-29,z:-6.2,room:'deadC'}]};
+  const TAPS={fork:[{x:9.2,z:-8.5,room:'crawl'},{x:-6.6,z:-8.5,room:'deadA'}],
+    three:[{x:-2,z:-19.6,room:'slabs'},{x:14.4,z:-19.6,room:'deadB'},{x:8,z:-28,room:'coats'}],gallery:[{x:-38.6,z:-21,room:'climb'},{x:-29,z:-6.8,room:'deadC'}]};
   const L={stones:0,start:[0,1.2,0],hint:'f0_wall',
     rooms:{pocket:room(box(-4,4,-4.4,2),'rubble','grit'),fork:room(box(-5,5,-13,-4.4),'hall','stone'),deadA:room(box(-11,-5,-12,-5.5),'rubble','grit'),crawl:room(box(5,11,-13,-5.5),'pipe','metal','metal'),
       three:room(box(3,13,-24,-13),'tunnel','wet'),deadB:room(box(13,18,-23,-16),'rubble','grit'),coats:room(box(4.5,11.5,-30,-24),'cloth','soft','cloth'),
@@ -25,15 +27,17 @@ S.push({title:'Under the rubble',make(){
       {a:'slabs',b:'out',x:-13,z:-18.2,dir:'ew',w:1.8},{a:'out',b:'gallery',x:-19,z:-18.6,dir:'ew',w:1.8},{a:'gallery',b:'deadC',x:-29,z:-8,dir:'ns',w:1.8,kind:'door',open:false,locked:true,mat:'rubble'},{a:'gallery',b:'climb',x:-37,z:-21,dir:'ew',w:1.8}],
     props:[{...box(-1.7,1.7,-1.5,-.9),mat:'stone'},{...box(-11,.6,-20.9,-20.2),mat:'stone'},{...box(-25.6,-24,-25.4,-13.6),mat:'stone'},{...box(-33,-31.4,-26,-15),mat:'stone'}],
     patches:[{...box(-37,-19,-11,-8),floor:'mud'}],
-    sounds:[{n:'ns_pipe_drip',x:-3.4,z:-11.8,y:-1,g:.3,ref:2},{n:'ns_rope_tension',x:-3,z:-22,y:2,g:.5,ref:4,rate:.6},{n:'ns4_pressure_high',x:3.4,z:-3.6,y:-.4,g:.2,ref:3},{n:'ns4_pressure_high',x:4.4,z:-12.4,y:.6,g:.4,ref:4,room:'fork'},{n:'ns4_pressure_high',x:12.4,z:-14,y:.4,g:.5,ref:4},{n:'ns4_pressure_high',x:1,z:-26,y:.4,g:.45,ref:4,room:'slabs'},{n:'ns5_water_steady',x:11,z:-22.6,y:-1,g:.4,ref:2.5},{n:'draft',x:-18,z:-18,y:1,g:0.15,ref:6}],
+    sounds:[{n:'ns_pipe_drip',x:-3.4,z:-11.8,y:-1,g:.3,ref:2},{n:'ns5_water_steady',x:11,z:-22.6,y:-1,g:.4,ref:2.5},{n:'draft',x:-18,z:-18,y:1,g:0.15,ref:6}],
     items:[{id:'earpiece',x:0,z:-3.2,auto:true,r:1,use(g){g.own('radio_open',.6,{wet:0});}},stone('coat',9.8,-28.4,2)],
     guards:[{id:'warden',who:'brute',x:-3,z:-24,off:true,keys:0,pitch:.86,weight:1.1,route:[{x:-1.4,z:-23.6},{x:-10,z:-23.6}],wait:[1,2]},{id:'second',who:'brute',x:-28.4,z:-27,off:true,keys:2,pitch:.98,ears:.8,route:[{x:-28.4,z:-27.4},{x:-28.4,z:-11.4}],wait:[2,3.4]}],
     checks:[[0,1.2,0],[0,-5.4,0,m=>m.room==='fork'],[8,-14.2,0,m=>m.room==='three'],[2,-18.2,-PI/2,m=>m.room==='slabs'],[-20.6,-18.6,-PI/2,m=>m.room==='gallery']]};
+  L.sounds.push(...theme('settle',.55,5,L.rooms,{skip:['deadA','deadB','deadC'],per:{coats:.8}}));
   L.tick=(g,dt)=>{
+    L.low=(L.low??1)+clamp((g.t<(L.hushT||0)||g.now?.45:1)-(L.low??1),-dt*5,dt*.8);for(const s of L.sounds)if(s.src)s.src.level=L.low; // the wreck drops back while the pipes are tapped
     const m=g.w.me,set=g.items[0].gone&&TAPS[m.room==='crawl'?'three':m.room==='coats'||m.room==='deadB'?'three':m.room];
     if(set&&!g.now&&(L.tapT=(L.tapT??.5)-dt)<0){ // one opening, then the next, so they can be told apart
-      const a=set[L.turn=((L.turn??-1)+1)%set.length];L.tapT=1.75;
-      for(let k=0;k<3;k++)g.fx('bolt_strike0',{...a,y:.3,g:1.5,ref:7,wet:.8,rate:1.25,delay:k*.24});
+      const a=set[L.turn=((L.turn??-1)+1)%set.length];L.tapT=1.75;L.hushT=g.t+1.2;
+      for(let k=0;k<3;k++)g.fx('bolt_strike0',{...a,y:.3,g:a.room.startsWith('dead')?14:1.9,ref:7,wet:.8,rate:1.25,delay:k*.24});
       g.note('tap',{room:a.room});
     }
     // Standing at rock, pushing. Say it again only for somebody who really is stuck.
@@ -153,11 +157,13 @@ S.push({title:'The wash house',make(){
     props:[...sheets,{...box(2.6,4.6,-11.5,-10.3),mat:'tile',low:true}],
     patches:[{...box(-4,2,-16,-6.5),floor:'wet'}],
     masks:[{id:'mangle',x:-18.6,z:-24.5,ref:11,loop:'ep_factory',g:2.4,hearRef:8,sound:{y:-.3}}],
-    sounds:[{n:'ns5_water_steady',x:7,z:-15,y:0,g:.35,ref:2.4},{n:'cylinder_spin',x:-6.6,z:-16.4,y:-.4,g:.85,ref:6},{n:'cylinder_spin',x:-9,z:-18.6,y:.2,g:.8,ref:5,rate:.8,room:'passage'},{n:'cistern_run',x:-19,z:-9,y:1,g:.6,ref:4},{n:'ep_wind_tower',x:14.5,z:-20,y:2,g:.6,ref:6},{n:'pipe_steam',x:-21,z:-19.5,y:.6,g:.5,ref:3},{n:'fire',x:-13.4,z:-27,y:-.8,g:.7,ref:4},{n:'drip0',x:-14,z:-9,y:-1,g:0,ref:2}],
+    sounds:[{n:'ns5_water_steady',x:7,z:-15,y:0,g:.35,ref:2.4},{n:'cistern_run',x:-19,z:-9,y:1,g:.6,ref:4},{n:'ep_wind_tower',x:14.5,z:-20,y:2,g:.6,ref:6},{n:'pipe_steam',x:-21,z:-19.5,y:.6,g:.5,ref:3},{n:'fire',x:-13.4,z:-27,y:-.8,g:.7,ref:4},{n:'drip0',x:-14,z:-9,y:-1,g:0,ref:2}],
     items:[{id:'mangle',x:-18.6,z:-24.5,touch:'ns3_wheel_ratchet',use(g){const k=g.masks.mangle;if(k.level){return;}k.level=1;k.until=g.t+30;g.own('ns3_wheel_ratchet',.8);g.w.noise(-18.6,-24.5,40,'decoy');g.note('machine');}},stone('soap',-10,-16.6,2),stone('peg',13.5,-17.2,1)],
     guards:[{id:'dunn',who:'dunn',x:5.4,z:-9.6,keys:1,pitch:1.06,ears:.6,route:[{x:5.4,z:-9.6},{x:4.5,z:-16.5},{x:-6,z:-20.2},{x:4.5,z:-20.2}],wait:[1.8,3.4]},{id:'washer',who:'washer',x:3.6,z:-13.4,mute:true,deaf:true,silent:true,route:[]},{id:'gate',who:'brute',x:3.2,z:-19,keys:0,pitch:.86,weight:1.15,ears:.52}],
     checks:[[0,1,0],[-10,-13,-PI/2,m=>m.room==='sheets'],[-13,-20,PI/2,m=>m.room==='passage'&&m.x<-6]]};
-  L.tick=(g,dt)=>{const k=g.masks.mangle,D=g.G.dunn;
+  // The drums are bolted to the walls, so every room has them, dull in the sheets and loud by the boiler.
+  L.sounds.push(...theme('washdrum',.8,5,L.rooms,{per:{wash:.85,sheets:.9,yard:.7}}));
+  L.tick=(g,dt)=>{const k=g.masks.mangle,D=g.G.dunn;L.low=(L.low??1)+clamp((g.now?.4:1)-(L.low??1),-dt*4,dt*1.2);for(const s of L.sounds)if(s.src)s.src.level=L.low;
     if(k.level&&(g.t>k.until||hyp(D.x+18.6,D.z+24.5)<1.6)){k.level=0;g.fx('works_tooth0',{x:k.x,z:k.z,room:'boiler',g:1.2,ref:6});if(hyp(D.x+18.6,D.z+24.5)<4)g.bark(D,'d3_off');}
     // It is only as loud as the doors let it be. Open one, and they hear it.
     if(k.level&&(L.call=(L.call||0)-dt)<0){L.call=1.2;for(const id of ['dunn','gate']){const q=g.G[id];if(q.state!=='search')g.w.noise(k.x,k.z,45,'decoy');}}
@@ -169,7 +175,7 @@ S.push({title:'The wash house',make(){
     const m=g.w.me,D=g.G.dunn,A=g.G.washer,rest=D.route;D.route=[rest[0]];D.state='post';
     await g.wait(1.6);
     // Their talk is there for anyone who creeps close enough to hear it.
-    const tea=g.talk([['d3_a',D,{gap:.5}],['w3_a',A,{ref:6,gap:11}],['d3_b',D,{gap:.5}],['w3_b',A,{ref:6,gap:10}],['d3_c',D,{gap:.9}],['w3_c',A,{ref:6}]]);
+    const tea=g.talk([['d3_a',D,{g:1.7,gap:.5}],['w3_a',A,{g:1.5,ref:6,gap:11}],['d3_b',D,{g:1.7,gap:.5}],['w3_b',A,{g:1.5,ref:6,gap:10}],['d3_c',D,{g:1.7,gap:.9}],['w3_c',A,{g:1.5,ref:6}]]);
     g.nudge('f3_door',45,()=>g.w.doors.every(d=>d.kind!=='door'||d.open||d.mat));
     await tea;await g.wait(5);D.route=rest;D.home.i=1;D.i=1;if(D.state==='post')D.state='patrol';
     D.bark=(k)=>k==='stone'&&g.masks.mangle.level?'d3_run':undefined;

@@ -24,3 +24,21 @@ n=sr*12;t=np.arange(n)/sr;hz=np.fft.rfftfreq(n,1/sr);wire=0
 for f,a,w in((392,1,1/12),(588,.5,2/12),(784,.4,3/12)):
     y=np.fft.irfft(np.fft.rfft(r.standard_normal(n))*np.exp(-((hz-f)/5)**2),n);wire+=a*y/abs(y).max()*(.55+.45*np.sin(2*np.pi*w*t+f))
 write(O/'wire.wav',sr,(wire/abs(wire).max()*.6*32767).astype('<i2'))
+def band(n,lo,hi,slope=6):
+    h=np.fft.rfftfreq(n,1/sr)+1e-3;g=1/(1+(lo/h)**slope)/(1+(h/hi)**slope);y=np.fft.irfft(np.fft.rfft(r.standard_normal(n))*g,n);return y/y.std()
+def put(y,k,at):y[np.arange(int(at),int(at)+len(k))%len(y)]+=k          # wraps, so it loops
+# A building that has come down and has not finished: a low mutter, slow steel giving way, and grit running out of the cracks.
+n=sr*14;t=np.arange(n)/sr;y=band(n,38,110)*.16*(1+.35*np.sin(2*np.pi*3*t/14))
+for a,f,d in((.4,88,2.6),(4.9,74,3.1),(9.6,101,2.2),(12.2,68,2.4)):
+    m=int(d*sr);u=np.arange(m)/sr;ph=2*np.pi*np.cumsum(f*(1-.16*u/d)*(1+.012*np.sin(2*np.pi*5.3*u)))/sr;stick=.55+.45*np.sign(np.sin(2*np.pi*(17-3*u)*u))*np.exp(-u)
+    put(y,sum(np.sin(ph*k)/k**1.1 for k in(1,1.52,2.02))*np.sin(np.pi*u/d)**1.3*stick*.30,a*sr)
+for a in np.concatenate([r.uniform(2.6,4.8,46),r.uniform(7.9,9.4,30),r.uniform(0,14,40)]):
+    m=int(.02*sr);u=np.arange(m)/sr;put(y,np.sin(2*np.pi*r.uniform(1900,4800)*u)*np.exp(-u/.0022)*r.uniform(.05,.22),a*sr)
+write(O/'settle.wav',sr,(y/abs(y).max()*.7*32767).astype('<i2'))
+# The big drums: a belt, a heavy thump each time the load falls, the slosh after it, and one squeak a turn.
+turn=1.5;n=int(sr*turn*6);t=np.arange(n)/sr;p=(t/turn)%1
+y=band(n,60,190)*.10+band(n,420,1300,4)*(.035+.20*np.exp(-((p-.30)/.13)**2))
+for i in range(6):
+    m=int(.4*sr);u=np.arange(m)/sr;put(y,np.sin(2*np.pi*(62+45*np.exp(-u/.03))*u)*np.exp(-u/.10)*1.0,(i*turn+.12)*sr)
+    m=int(.13*sr);u=np.arange(m)/sr;put(y,np.sin(2*np.pi*(1050+900*u+40*np.sin(2*np.pi*38*u))*u)*np.sin(np.pi*u/.13)*.17,(i*turn+1.02)*sr)
+write(O/'washdrum.wav',sr,(y/abs(y).max()*.7*32767).astype('<i2'))
