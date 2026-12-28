@@ -2,8 +2,9 @@ import AVFoundation
 import UIKit
 import WebKit
 
-/// While a game is being played, VoiceOver hands every touch straight to it.
-/// On the title, settings and pause pages VoiceOver reads the page as usual.
+/// From Play until the title page, VoiceOver hands every touch straight to the
+/// game, which reads its own controls, choices and pause page in recorded voices.
+/// On the title and settings pages VoiceOver reads the page as usual.
 final class GameWebView: WKWebView {
     var playing = false {
         didSet { if playing != oldValue { surfaceChanged() } }
@@ -19,7 +20,7 @@ final class GameWebView: WKWebView {
         set { super.accessibilityTraits = newValue }
     }
     override var accessibilityLabel: String? {
-        get { direct ? "Game. Touch anywhere to play. Tap with two fingers to pause." : super.accessibilityLabel }
+        get { direct ? "Game" : super.accessibilityLabel }
         set { super.accessibilityLabel = newValue }
     }
     func surfaceChanged() {
@@ -69,6 +70,13 @@ final class EyesFree: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDeleg
             u.prefersAssistiveTechnologySettings = true
             ids[ObjectIdentifier(u)] = id
             synth.speak(u)
+        }
+    }
+    func speechSynthesizer(_ s: AVSpeechSynthesizer, didStart u: AVSpeechUtterance) {
+        let key = ObjectIdentifier(u)
+        DispatchQueue.main.async { [weak self] in
+            guard let id = self?.ids[key] else { return }
+            self?.view?.evaluateJavaScript("globalThis.EF?.nativeStarted(\(id))")
         }
     }
     func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) {

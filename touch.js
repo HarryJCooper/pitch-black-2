@@ -100,16 +100,22 @@ const lessonId=()=>isMenu()?'menu':listening()?'quiet':mode;
 
 // ------------------------------------------------------------------ lessons
 // The world waits while a control is explained, so learning is never a risk.
+let asked=0;
 async function teach(force){
   const text=saying(),id=lessonId();
   if(!text||lesson||!active()||PB.isFrozen())return;
   if(!force&&(!EF.touched||!EF.spoken||!gestures()||taught.has(id)))return;
+  // The voice is ready before the world is held, so holding it is never silent.
+  const turn=++asked,now=mode;
+  if(EF.deviceSilent&&!EF.recorded(text))return;
+  await EF.ready(text);
+  if(turn!==asked||lesson||!active()||mode!==now||lessonId()!==id||PB.isFrozen()||document.hidden)return;
   const mine=lesson={id,mode};
   EF.dropFingers();PB.freezeGame();
   $('touch-say').textContent=text;
   await EF.say(text);
   if(lesson!==mine)return;
-  taught.add(id);try{localStorage.setItem('eyesfree.taught',JSON.stringify([...taught]));}catch{}
+  if(!EF.unheard){taught.add(id);try{localStorage.setItem('eyesfree.taught',JSON.stringify([...taught]));}catch{}}
   await endLesson();
 }
 async function endLesson(){

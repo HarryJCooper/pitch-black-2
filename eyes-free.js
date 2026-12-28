@@ -17,7 +17,7 @@ EF.direct=false;                    // the iPhone app is handing every touch str
 
 // ------------------------------------------------------------------ the voice
 let talk=null,serial=0;
-const finish=(job,done)=>{if(talk!==job)return;talk=null;clearTimeout(job.timer);job.end(done);};
+const finish=(job,done)=>{if(talk!==job)return;talk=null;clearTimeout(job.timer);clearTimeout(job.start);job.end(done);};
 function hush(){
   const job=talk;if(!job)return;
   if(job.clip)job.clip.stop();
@@ -69,6 +69,11 @@ function clip(id){
 }
 // Have a recording ready before it is wanted.
 EF.warm=text=>{if(EF.voices?.on())for(const id of EF.recorded(text)||[])clip(id);};
+// Resolves once the recordings for these words are here, or have taken too long.
+EF.ready=text=>{
+  const ids=EF.voices?.on()?EF.recorded(text):null;
+  return ids?Promise.race([Promise.all(ids.map(clip)),new Promise(r=>setTimeout(r,1500))]):Promise.resolve();
+};
 const GAP=.09;
 function wav(rows,hz){
   const n=rows.reduce((t,r)=>t+r.length,0),v=new DataView(new ArrayBuffer(44+n*2));
@@ -93,7 +98,7 @@ function perform(ids){
     if(V.frozen()){await new Promise(r=>setTimeout(r,50));if(off)return;}
     const c=V.ctx(),total=rows.reduce((t,b)=>t+b.duration,0)+GAP*(rows.length-1);
     const over=()=>{if(off)return;off=true;undo();end(true);};
-    let timer;
+    let timer,clock;
     if(c?.state==='running'){
       const made=[];let t=c.currentTime+.01;
       rows.forEach((b,i)=>{
@@ -102,8 +107,11 @@ function perform(ids){
         s.start(t);t+=b.duration+GAP;made.push([s,g]);
       });
       made.at(-1)[0].onended=over;
+      // A clock that has stopped says nothing. Give the words to the device instead.
+      const from=c.currentTime;
+      clock=setTimeout(()=>{if(c.currentTime-from<.05)stop();},600);
       undo=()=>{
-        clearTimeout(timer);
+        clearTimeout(timer);clearTimeout(clock);
         for(const [s,g] of made){
           s.onended=null;
           g.gain.setTargetAtTime(0,c.currentTime,.012);try{s.stop(c.currentTime+.06);}catch{}
@@ -129,7 +137,7 @@ function say(text){
   hush();
   text=String(text||'').replace(/[·→↑←↓]/g,',').replace(/\s+/g,' ').replace(/ ,/g,',').replace(/([.?!,])(\s*[.,])+/g,'$1').trim();
   if(!text)return Promise.resolve(true);
-  EF.said=text;EF.saidBy='device';
+  EF.said=text;EF.saidBy='device';EF.unheard=false;
   const ids=EF.voices?.on()?EF.recorded(text):null;
   return new Promise(end=>{
     const job=talk={id:++serial,end,text};
@@ -147,14 +155,21 @@ function device(job){
   const text=job.text;
   // Some devices have no voice, or never report that it ended.
   job.timer=setTimeout(()=>finish(job,true),1800+text.length*95);
+  // One that never starts must not hold a waiting game in silence, or do it twice.
+  job.start=setTimeout(()=>{
+    const s=globalThis.speechSynthesis;
+    if(job.begun||!native&&s?.speaking&&s.getVoices?.().length)return;
+    EF.unheard=EF.deviceSilent=true;finish(job,false);
+  },2200);
   if(native){native.postMessage({say:text,id:job.id});return;}
   const synth=globalThis.speechSynthesis;
   if(!synth)return;
   const u=new SpeechSynthesisUtterance(text);
   u.lang='en-GB';u.rate=1.08;
-  u.onend=()=>finish(job,true);u.onerror=()=>finish(job,false);
+  u.onstart=()=>{job.begun=true;EF.deviceSilent=false;};u.onend=()=>finish(job,true);u.onerror=()=>finish(job,false);
   job.u=u;synth.speak(u);
 }
+EF.nativeStarted=id=>{if(talk?.id===id)talk.begun=true;EF.deviceSilent=false;};
 EF.nativeSpoken=id=>{if(talk?.id===id)finish(talk,true);};
 EF.say=say;EF.hush=hush;EF.talking=()=>!!talk;
 
