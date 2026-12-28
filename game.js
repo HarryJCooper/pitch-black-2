@@ -7,7 +7,7 @@ const $ = i => document.getElementById(i), L = PB.lines;
 // the earlier native app; preserve all original progress and trophies in its namespace.
 try{if(!localStorage.getItem('pbnight.migrated')){for(const k of ['diff','caps','master','ambience','music','guide'])for(const prefix of ['pbdirector.','pbopening.','pbcommercial.']){const v=localStorage.getItem(prefix+k);if(v!==null&&localStorage.getItem('pbnight.'+k)===null)localStorage.setItem('pbnight.'+k,v);}localStorage.setItem('pbnight.migrated','1');}}catch(e){}
 const store=PB.progress;
-const S = PB.state = { saved: store.get('saved', true), scene: -1, diff: store.get('diff', 1), aid: null, mode: 'none', caps: store.get('caps', true), falls: 0, freed: store.get('freed', null) };
+const S = PB.state = { saved: store.get('saved', true), scene: -1, diff: store.get('diff', 1), aid: null, mode: 'none', wantCaps: store.get('caps', true), get caps() { return this.wantCaps || globalThis.ST?.on === true; }, falls: 0, freed: store.get('freed', null) };
 
 // how forgiving the timing is: gentle, standard, sharp
 const soft = () => [1.35, 1, .82][S.diff], pace = () => [1.18, 1, .9][S.diff];
@@ -792,7 +792,7 @@ function acousticMap(rects, zones = []) {
     return a;
   }
   function zone(x,z){return zones.find(v=>v.test(x,z))||zones.at(-1);}
-  return {inside,clear,sight,route,zone};
+  return {rects,inside,clear,sight,route,zone};
 }
 /* ---- the player's own feet. Every step in the game comes through here: a real recording for the
    floor underfoot, left then right, never the same take twice, on the channel that neither speech
@@ -4375,12 +4375,12 @@ $('quit').onclick=()=>{home();($('cont').hidden?$('begin'):$('cont')).focus();};
 $('again').onclick=()=>go(S.scene,S.practice,'restart');
 for(const b of document.querySelectorAll('[data-option]')){
   const option=b.dataset.option;
-  b.checked=option==='caps'?S.caps:option==='linger'?linger:toggleHolds;
+  b.checked=option==='caps'?S.wantCaps:option==='linger'?linger:toggleHolds;
   b.onchange=()=>{
     const value=b.checked;
     store.set(option,value);
     if(option==='caps'){
-      S.caps=value;
+      S.wantCaps=value;
       if(!value)caption('');
       else if(asked||activeSpeech().length)caption(asked||activeSpeech()[0].asset.slice(2));
     }else if(option==='linger'){

@@ -1,6 +1,6 @@
 # Pitch Black 2
 
-An audio-first adventure of about an hour: 20 chapters, played by ear with headphones. The game is plain JavaScript; the iPhone app is a thin wrapper around it. The newest version is 1.7.0. Tags mark each version.
+An audio-first adventure of about an hour: 20 chapters, played by ear with headphones. The game is plain JavaScript; the iPhone app is a thin wrapper around it. The newest version is 1.8.0. Tags mark each version.
 
 ## Play it
 ```sh
@@ -13,6 +13,7 @@ Open http://127.0.0.1:8771/. Do not open `index.html` directly: sounds load over
 |---|---|
 | `game.js`, `epic-part-a.js` to `epic-part-e.js` | The story and every chapter |
 | `engine.js`, `hrtf*`, `pb3d/` | Sound engine and the three kinds of 3D sound |
+| `streamer.js`, `stage.js` | Streamer mode: the picture for people watching |
 | `data.js`, `audio/` | The script, and the sounds packed as FLAC |
 | `rights/` | Where every sound came from, and the release check |
 | `ios/` | The iPhone project |
