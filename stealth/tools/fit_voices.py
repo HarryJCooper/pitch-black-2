@@ -8,7 +8,7 @@ WANT={'brute':-19,'charlie':-22}
 def do(k):
     f=V/f'picks/{k}.flac'
     if not f.exists():return k,None
-    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(sr),'-af','highpass=f=65','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
+    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(sr),'-af','aresample=48000,'+('asetrate=48000*.86,aresample=48000,atempo=1.08,' if lines[k][0]=='brute' else '')+'highpass=f=65','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
     h=480;e=np.sqrt((x[:len(x)//h*h].reshape(-1,h)**2).mean(1));top=np.percentile(e,95);on=np.where(e>top*.03)[0]
     a=max(0,on[0]*h-int(.03*sr));b=min(len(x),(on[-1]+1)*h+int(.12*sr));x=x[a:b]
     # Pauses longer than .55 s are shortened, so nobody trails off for ever.
