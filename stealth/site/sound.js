@@ -20,7 +20,7 @@ class Mixer{
   frame(dt,talking){
     const w=this.world;if(!w)return;const t=this.ctx.currentTime,m=w.me;
     this.zoom+=clamp((this.zoomOn?1:0)-this.zoom,-dt*4,dt*3);this.focus+=clamp((talking?1:0)-this.focus,-dt*1.6,dt*5);
-    const duck=1-.3*this.focus;if(Math.abs(duck-(this.ducked??1))>.005){this.ducked=duck;this.sum.gain.setTargetAtTime(duck,t,.05);}
+    const duck=1-.42*this.focus;if(Math.abs(duck-(this.ducked??1))>.005){this.ducked=duck;this.sum.gain.setTargetAtTime(duck,t,.05);}
     w.doors.forEach((d,i)=>{if(d.kind!=='curtain'&&d.open!==this.doors[i]){this.doors[i]=d.open;this.pb.door('d'+i,d.open?1:0,.25);}});
     if((m.under||0)!==this.under){this.under=m.under||0;this.pb.dive(this.under);}
     this.pb.listener(m.x,m.z,m.h);for(const s of this.srcs)s.follow_();this.pb.frame(dt);

@@ -23,7 +23,7 @@ class Game{
   length(k){const b=this.M.clips['v:'+k];return b?b.duration:.5+(this.lines[k]?.[1].length||20)*.062;}
   speak(k,o={}){
     const [who,text]=this.lines[k]||['?',k],dur=this.length(k),b=this.M.clips['v:'+k];let src=null;
-    if(b)src=who==='finn'&&!o.at?this.M.play('v:'+k,{flat:true,bus:'direct',g:1.0*(o.g||1),wet:0,hp:170,cut:6200,voice:true})
+    if(b)src=who==='finn'&&!o.at?this.M.play('v:'+k,{flat:true,bus:'direct',g:1.4*(o.g||1),wet:0,hp:170,cut:6200,voice:true})
       :this.M.play('v:'+k,{follow:o.at,x:o.x,z:o.z,room:o.room,y:.1,g:1.9*(o.g||1),ref:o.ref||5,wet:o.wet??.55,voice:true,maxOcc:o.maxOcc??.8});
     this.caption(who,text,dur);this.note('say',{k,dur:+dur.toFixed(2)});
     return {k,who,src,end:this.t+dur,dur};

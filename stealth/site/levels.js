@@ -19,11 +19,11 @@ S.push({title:'Under the rubble',make(){
     rooms:{pocket:room(box(-4,4,-4.4,2),'rubble','grit'),fork:room(box(-5,5,-13,-4.4),'hall','stone'),deadA:room(box(-11,-5,-12,-5.5),'rubble','grit'),crawl:room(box(5,11,-13,-5.5),'pipe','metal','metal'),
       three:room(box(3,13,-24,-13),'tunnel','wet'),deadB:room(box(13,18,-23,-16),'rubble','grit'),coats:room(box(4.5,11.5,-30,-24),'cloth','soft','cloth'),
       slabs:room(box(-13,3,-27,-16.4),'works','stone','metal'),out:room(box(-19,-13,-21,-16.4),'stair','stone')},
-    doors:[{a:'pocket',b:'fork',x:0,z:-4.4,dir:'ns',w:1.8},{a:'fork',b:'crawl',x:5,z:-8.5,dir:'ew',w:1.8},{a:'fork',b:'deadA',x:-5,z:-8.5,dir:'ew',w:1.8,kind:'door',open:false,locked:true,mat:'stone'},
-      {a:'crawl',b:'three',x:8,z:-13,dir:'ns',w:1.8},{a:'three',b:'slabs',x:3,z:-18.2,dir:'ew',w:1.8},{a:'three',b:'deadB',x:13,z:-19.6,dir:'ew',w:1.8,kind:'door',open:false,locked:true,mat:'stone'},{a:'three',b:'coats',x:8,z:-24,dir:'ns',w:1.8,kind:'curtain',open:true},
+    doors:[{a:'pocket',b:'fork',x:0,z:-4.4,dir:'ns',w:1.8},{a:'fork',b:'crawl',x:5,z:-8.5,dir:'ew',w:1.8},{a:'fork',b:'deadA',x:-5,z:-8.5,dir:'ew',w:1.8,kind:'door',open:false,locked:true,mat:'rubble'},
+      {a:'crawl',b:'three',x:8,z:-13,dir:'ns',w:1.8},{a:'three',b:'slabs',x:3,z:-18.2,dir:'ew',w:1.8},{a:'three',b:'deadB',x:13,z:-19.6,dir:'ew',w:1.8,kind:'door',open:false,locked:true,mat:'rubble'},{a:'three',b:'coats',x:8,z:-24,dir:'ns',w:1.8,kind:'curtain',open:true},
       {a:'slabs',b:'out',x:-13,z:-18.2,dir:'ew',w:1.8}],
     props:[{...box(-1.7,1.7,-1.5,-.9),mat:'stone'},{...box(-11,.6,-20.9,-20.2),mat:'stone'}],
-    sounds:[{n:'ns_pipe_drip',x:-3.4,z:-11.8,y:-1,g:.3,ref:2},{n:'ns_rope_tension',x:-3,z:-22,y:2,g:.5,ref:4,rate:.6},{n:'ns_rope_tension',x:2,z:-1,y:1,g:.1,ref:3,rate:.7},{n:'ns5_water_steady',x:11,z:-22.6,y:-1,g:.4,ref:2.5},{n:'draft',x:-18,z:-18,y:1,g:0.15,ref:6}],
+    sounds:[{n:'ns_pipe_drip',x:-3.4,z:-11.8,y:-1,g:.3,ref:2},{n:'ns_rope_tension',x:-3,z:-22,y:2,g:.5,ref:4,rate:.6},{n:'ns4_pressure_high',x:3.4,z:-3.6,y:-.4,g:.12,ref:2.5},{n:'ns4_pressure_high',x:12.4,z:-14,y:.4,g:.3,ref:3},{n:'ns5_water_steady',x:11,z:-22.6,y:-1,g:.4,ref:2.5},{n:'draft',x:-18,z:-18,y:1,g:0.15,ref:6}],
     items:[{id:'earpiece',x:0,z:-3.2,auto:true,r:1,use(g){g.own('radio_open',.6,{wet:0});}},stone('coat',9.8,-28.4,2)],
     guards:[{id:'warden',who:'brute',x:-3,z:-24,off:true,keys:0,pitch:.86,weight:1.1,route:[{x:-1.4,z:-23.6},{x:-10,z:-23.6}],wait:[1,2]}],
     checks:[[0,1.2,0],[0,-5.4,0,m=>m.room==='fork'],[8,-14.2,0,m=>m.room==='three'],[2,-18.2,-PI/2,m=>m.room==='slabs']]};
@@ -64,7 +64,7 @@ S.push({title:'Under the rubble',make(){
 S.push({title:'The fallen hall',make(){
   const L={way:{x:0,z:-27.4,room:'stair'},start:[0,2.6,0],hint:'h_stop',
     rooms:{pocket:room(box(-2,2,0,4),'rubble','grit'),hall:room(box(-7,7,-17,0),'hall','grit'),office:room(box(7,12,-9,-4),'chapel','wood','wood'),store:room(box(-13,-7,-15,-9),'tile','tile','tile'),stair:room(box(-2.2,2.2,-29,-17),'stair','stone')},
-    doors:[{a:'pocket',b:'hall',x:0,z:0,dir:'ns',w:1},{a:'hall',b:'office',x:7,z:-6.5,dir:'ew',w:1.4},{a:'hall',b:'store',x:-7,z:-12,dir:'ew',w:1.4},{a:'hall',b:'stair',x:0,z:-17,dir:'ns',w:2}],
+    doors:[{a:'pocket',b:'hall',x:0,z:0,dir:'ns',w:1,high:.7},{a:'hall',b:'office',x:7,z:-6.5,dir:'ew',w:1.4},{a:'hall',b:'store',x:-7,z:-12,dir:'ew',w:1.4},{a:'hall',b:'stair',x:0,z:-17,dir:'ns',w:2}],
     props:[{...box(-3.6,-1.2,-9.2,-7.6),mat:'stone'},{...box(2.4,4.2,-13.4,-12),mat:'stone'}],
     sounds:[{n:'ns_pipe_drip',x:4.5,z:-3,y:-1,g:.35,ref:2},{n:'pipe_steam',x:-6.4,z:-4,y:.4,g:.42,ref:2.2},{n:'draft',x:0,z:-28,y:1,g:0.17,ref:7},{n:'ep_wind_tower',x:0,z:-30,y:2,g:.16,ref:5},{n:'chapel_drops',x:-11,z:-13,y:-1,g:.6,ref:2.6},{n:'ward_clock',x:11.4,z:-5,y:.6,g:.7,ref:3}],
     items:[stone('tin',10.6,-7.6,2),stone('gravel',-11.4,-10.4,2)],
@@ -143,7 +143,7 @@ S.push({title:'The wash house',make(){
     doors:[{a:'lobby',b:'wash',x:0,z:-4,dir:'ns',w:1.6,kind:'door'},{a:'wash',b:'sheets',x:-8,z:-13,dir:'ew',w:1.6,kind:'curtain',open:true},{a:'sheets',b:'boiler',x:-17,z:-18,dir:'ns',w:1.5,kind:'door',open:false,mat:'metal'},{a:'boiler',b:'passage',x:-12,z:-20,dir:'ew',w:1.5,kind:'door',open:false,mat:'metal'},{a:'wash',b:'passage',x:4.5,z:-18,dir:'ns',w:1.6,kind:'door'},{a:'passage',b:'yard',x:9,z:-20,dir:'ew',w:1.6}],
     props:[...sheets,{...box(2.6,4.6,-11.5,-10.3),mat:'tile',low:true}],
     masks:[{id:'mangle',x:-18.6,z:-24.5,ref:11,loop:'ep_factory',g:2.4,hearRef:8,sound:{y:-.3}}],
-    sounds:[{n:'ns5_water_steady',x:7,z:-15,y:0,g:.35,ref:2.4},{n:'ep_wind_tower',x:14.5,z:-20,y:2,g:.6,ref:6},{n:'pipe_steam',x:-21,z:-19.5,y:.6,g:.5,ref:3},{n:'fire',x:-13.4,z:-27,y:-.8,g:.7,ref:4},{n:'drip0',x:-14,z:-9,y:-1,g:0,ref:2}],
+    sounds:[{n:'ns5_water_steady',x:7,z:-15,y:0,g:.35,ref:2.4},{n:'cylinder_spin',x:-6.6,z:-16.4,y:-.4,g:.5,ref:4},{n:'cistern_run',x:-19,z:-9,y:1,g:.25,ref:3},{n:'ep_wind_tower',x:14.5,z:-20,y:2,g:.6,ref:6},{n:'pipe_steam',x:-21,z:-19.5,y:.6,g:.5,ref:3},{n:'fire',x:-13.4,z:-27,y:-.8,g:.7,ref:4},{n:'drip0',x:-14,z:-9,y:-1,g:0,ref:2}],
     items:[{id:'mangle',x:-18.6,z:-24.5,touch:'ns3_wheel_ratchet',use(g){const k=g.masks.mangle;if(k.level){return;}k.level=1;k.until=g.t+30;g.own('ns3_wheel_ratchet',.8);g.w.noise(-18.6,-24.5,40,'decoy');g.note('machine');}},stone('soap',-10,-16.6,2),stone('peg',13.5,-17.2,1)],
     guards:[{id:'dunn',who:'dunn',x:5.4,z:-9.6,keys:1,pitch:1.06,ears:.6,route:[{x:5.4,z:-9.6},{x:4.5,z:-16.5},{x:-6,z:-20.2},{x:4.5,z:-20.2}],wait:[1.8,3.4]},{id:'washer',who:'washer',x:3.6,z:-13.4,mute:true,deaf:true,silent:true,route:[]},{id:'gate',who:'brute',x:3.2,z:-19,keys:0,pitch:.86,weight:1.15,ears:.52}],
     checks:[[0,1,0],[-10,-13,-PI/2,m=>m.room==='sheets'],[-13,-20,PI/2,m=>m.room==='passage'&&m.x<-6]]};
@@ -364,11 +364,11 @@ S.push({title:'Make some noise',make(){
   const start=(id)=>(g,it)=>{const k=g.masks[id];if(k.level)return;k.level=1;k.until=g.t+24;g.own('ns3_wheel_ratchet',.9);g.w.noise(k.x,k.z,45,'decoy');g.note('machine',{id});L.queue.push(id);};
   const L={least:1,way:{x:6,z:-53,room:'out'},start:[0,3.5,0],hint:'h_machine',queue:[],
     rooms:{cell:room(box(-2,2,1,5),'chapel','stone','metal'),press:room(box(-8,8,-14,1),'works','stone','metal'),engine:room(box(-8,8,-31,-14),'boiler','metal','metal'),loft:room(box(-8,8,-46,-31),'stair','wood','wood'),out:room(box(4,8,-54,-46),'marble','stone')},
-    doors:[{a:'cell',b:'press',x:0,z:1,dir:'ns',w:1},{a:'press',b:'engine',x:5,z:-14,dir:'ns',w:1.7},{a:'engine',b:'loft',x:-5,z:-31,dir:'ns',w:1.7},{a:'loft',b:'out',x:6,z:-46,dir:'ns',w:1.7}],
+    doors:[{a:'cell',b:'press',x:0,z:1,dir:'ns',w:1,high:.8},{a:'press',b:'engine',x:5,z:-14,dir:'ns',w:1.7},{a:'engine',b:'loft',x:-5,z:-31,dir:'ns',w:1.7},{a:'loft',b:'out',x:6,z:-46,dir:'ns',w:1.7}],
     props:[{...box(-2.2,2.4,-9,-6.4),mat:'metal',occ:.5},{...box(-3,3,-25,-20.5),mat:'metal',occ:.5},{...box(-1.5,2,-40,-36.5),mat:'wood',occ:.5}],
     patches:[{...box(-8,-6,-31,-14),floor:'soft'},{...box(-8,-3.6,-34,-29.6),floor:'soft'},{...box(2,8,-37,-33),floor:'glass'}],
     masks:[mk('press',-6.4,-10.5,'ep_factory','press'),mk('engine',6.4,-27,'ns_pump_cavitation','engine'),mk('wheel',-6.6,-42,'grind','loft',1.1)],
-    sounds:[{n:'ep_alarm_distant',x:0,z:-13,y:4,g:.45,ref:6,room:'press'},{n:'ep_alarm_distant',x:0,z:-45,y:3,g:.4,ref:6,room:'loft'},{n:'pipe_steam',x:7.5,z:-17,y:.4,g:.4,ref:2.5},{n:'draft',x:6,z:-53,y:1,g:0.15,ref:7}],
+    sounds:[{n:'ep_alarm_distant',x:0,z:-13,y:4,g:.45,ref:6,room:'press'},{n:'ep_alarm_distant',x:0,z:-45,y:3,g:.4,ref:6,room:'loft'},{n:'pipe_steam',x:7.5,z:-17,y:.4,g:.4,ref:2.5},{n:'roller_0',x:-7,z:-3,y:0,g:.5,ref:4},{n:'ns4_chain_tension',x:7,z:-39,y:2,g:.5,ref:4},{n:'draft',x:6,z:-53,y:1,g:0.15,ref:7}],
     items:[{id:'press',x:-6.4,z:-10.5,touch:'works_tooth0',use:start('press')},{id:'engine',x:6.4,z:-27,touch:'works_tooth1',use:start('engine')},{id:'wheel',x:-6.6,z:-42,touch:'works_tooth2',use:start('wheel')},stone('bolt',7,-4,2),stone('nut',-7.2,-28.6,1)],
     guards:[{id:'dunn',who:'dunn',x:0,z:-17.5,keys:1,pitch:1.06,route:[{x:5,z:-16.5},{x:-4.5,z:-18}],wait:[1,2]},{id:'gate1',who:'brute',x:2.4,z:-12.4,keys:0,pitch:.86,weight:1.15},{id:'gate2',who:'brute',x:1,z:-34.6,keys:2,pitch:.94,ears:.95,route:[{x:0,z:-34.4},{x:6.6,z:-41}],wait:[2,4]},{id:'gate3',who:'brute',x:4.6,z:-44.4,keys:0,pitch:.8,weight:1.2}],
     checks:[[0,3.5,0],[5,-15.6,0,m=>m.room==='engine'],[-5,-32.4,0,m=>m.room==='loft']]};
