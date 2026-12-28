@@ -10,7 +10,7 @@
  function steer(){
   const x=(dirs.has('R')?1:0)-(dirs.has('L')?1:0),y=(dirs.has('B')?1:0)-(dirs.has('F')?1:0);
   if(!x&&!y){if(stick){send('pointerup',stick.id,stick.x,stick.y);stick=null;}return;}
-  if(!stick){stick={id:next++,ox:W()*.32,oy:H()*.62};stick.x=stick.ox;stick.y=stick.oy;send('pointerdown',stick.id,stick.x,stick.y);stats.slides++;}
+  if(!stick){stick={id:next++,ox:W()*.32,oy:H()*.62,at:performance.now()};stick.x=stick.ox;stick.y=stick.oy;send('pointerdown',stick.id,stick.x,stick.y);stats.slides++;}
   stick.x=stick.ox+x*50;stick.y=stick.oy+y*50;send('pointermove',stick.id,stick.x,stick.y);
  }
  let busy=false;
@@ -40,7 +40,7 @@
   if(down.has(k))return;
   if(c.stick&&Object.values(c.stick).includes(k)){
    // The game let go by itself, as when a guard turns. A player lifts and touches again.
-   if(dirs.has(k)&&stick){send('pointerup',stick.id,stick.x,stick.y);stick=null;}
+   if(dirs.has(k)&&stick&&performance.now()-stick.at>700){send('pointerup',stick.id,stick.x,stick.y);stick=null;}
    dirs.delete({L:'R',R:'L',F:'B',B:'F'}[k]);dirs.add(k);steer();return;}
   const z=(c.zones||'').indexOf(k);
   if(z>=0){if(c.late){if(performance.now()-lastTap<95)return;lastTap=performance.now();}
