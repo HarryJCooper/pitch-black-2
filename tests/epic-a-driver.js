@@ -72,7 +72,7 @@ window.epicQuietWalk=({G,t,tap,set,release,PB},goal)=>{
   const w=G.world,q=w.quiet,d=window.__quietDriver ||= {last:-9};
   if(!goal){release();return;}
   if(G.goal?.confirm&&goal===G.goal&&PB.rel(G.goal.x,G.goal.z).d<G.goal.confirmRadius-.1){release();if(t-d.last>.5){tap('I');d.last=t;}return;}
-  const to=PB.map.route(goal),p=PB.rel(to.x,to.z),still=q&&q.inside&&!q.covered&&(!q.guard||Math.hypot(q.guard.x-PB.me.x,q.guard.z-PB.me.z)<(q.masked===false?q.reach+1:14));
+  const to=PB.map.route(goal),p=PB.rel(to.x,to.z),still=q&&q.inside&&!q.covered&&(!q.guard||Math.hypot(q.guard.x-PB.me.x,q.guard.z-PB.me.z)<(q.masked===false?q.reach+1:Math.max(14,q.reach*.62)));
   // Nothing to hide under: wait a little, then send him somewhere else.
   if(!still)d.free=t;else if(q.masked===false&&t-(d.free||0)>4&&t-d.last>8){tap('I');d.last=t;}
   set('Z',false);set('F',!still&&Math.abs(p.a)<.2);set('L',p.a<-.12);set('R',p.a>.12);

@@ -8,6 +8,7 @@
 
 **Echo**
 - In the chapters outside the acoustic world, every pitch used to ring for the same time, which sounds like hiss. Now each fades as it does in 37 measured rooms (`realism/measured.json`): in the largest, 8 kHz goes in about a third of the time of 1 kHz. Early echoes are blurred by the wall instead of being clicks.
+- Room echoes no longer come back at an even beat, which could be heard as a flutter behind footsteps and taps. `node soundcheck/flutter.cjs` checks every room: 20 of 126 repeated in 1.10.0, and now only three almost silent ones do. Voices across the water lost their short second copy.
 - The crypt, the Lantern House and Under the bells use acoustic engine 2.2. See `realism/`.
 
 # Version 1.10.0 (28 December 2026)

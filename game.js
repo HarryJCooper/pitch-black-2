@@ -356,19 +356,22 @@ let speechEnded=-99;
 const CUT=new Set(`n3a_f_relief nr_flood_wall nr_flood_lung nr_shift_train na_r02 na_r04 n3a_r_wire n3a_r_wire_unknown na_r_tin na_r10 da_f_chart2
  nr_stall_cart nr_door_shaun mb2s na_l04 nr_finn_guard nr_mum_bells epal21 nr_mum_wait na_l_out na_l_bench nr_works_two epbw28 nb_w04
  nc_w_dates epd19 epd23 nr_drawer_down nr_steam_hear epc_t15 epc_t25 nc_p_still epc_b8 epc_b14 epc_b25 epc_b4 nc_b_noise nb_r_desk
- s2 s3 nu_v_safe nu_c_after_creep nu_c_tradeoff_pro nc_w_stamp nf_learn_breathe epc_b3`.split(/\s+/));
+ s2 s3 nu_v_safe nu_c_after_creep nu_c_tradeoff_pro nc_w_stamp nf_learn_breathe epc_b3 epc_t29 epd30`.split(/\s+/));
 /* Directions a listener may not need. They wait. If the same thing is still being done after a
    while they are spoken once, and Repeat gives them at any time. */
 const LATER=new Set(`nr_flood_hiss nr_flood_again na_f15 na_f_chart_use na_r_island nm_mid_seller_return mb5 nr_lamp_stop nb_r_chain epbr12 nb_r11
  epbw04 epbw11 nr_works_drain nc_w_pump epd25 nr_shaft_low epc_t20 nc_b_door
- nu_v_route nu_c_route nu_c_free_move lw_churchIntro nr_steam_bolt nc_b_deck`.split(/\s+/));
+ nu_v_route nu_c_route nu_c_free_move lw_churchIntro nr_steam_bolt nc_b_deck nc_b_spans n3f_cap_guard`.split(/\s+/));
 let pending=null;
 const dropped=id=>{const t=PB.lineTake(id);return CUT.has(id)||CUT.has(t)?'cut':LATER.has(id)||LATER.has(t)?'later':'';};
 setInterval(()=>{
   if(!pending||PB.isFrozen?.()||!PB.ctx)return;const p=pending;
   if(p.scene!==S.scene){pending=null;return;}
   if(S.mode==='none'||S.mode==='skip'||S.mode==='choice'){if(p.open)pending=null;return;}
-  p.open??=now();if(now()-p.open<16||activeSpeech().length||PB.focus>.15||S.world?.quiet)return;
+  p.open??=now();
+  // Getting closer to where you are going is not being stuck.
+  if(S.goal&&Number.isFinite(S.goal.x)){const d=rel(S.goal.x,S.goal.z).d;if(!(d>(p.best??Infinity)-1.2)){p.best=d;p.open=now();}}
+  if(now()-p.open<16||activeSpeech().length||PB.focus>.15||S.world?.quiet)return;
   pending=null;bark(p.id,p.pos||undefined);
 },400);
 async function say(id,pos,{gap=null,skip=true,answer=null}={}){
@@ -3721,8 +3724,8 @@ SC.push({name:'The captain',need:()=>[...V('d1','d2','dt2','dt3','dt4','dq1','dq
   // One opening now accepts a single clean counter. A baton, charge
   // and then a changing pattern each demand their own response.
   const stages=[
-    {style:'baton',kindOnly:'swing',aid:'n3f_cap_guard',foe:2},
-    {style:'charge',kindOnly:'charge',aid:'n3f_cap_charge',foe:2},
+    {style:'baton',kindOnly:'swing',aid:'n3f_cap_guard',foe:3},
+    {style:'charge',kindOnly:'charge',aid:'n3f_cap_charge',foe:3},
     {style:'mixed',kindOnly:null,aid:'n4f_cap_mix',foe:5}
   ];
   for(let ph=0;ph<3;ph++){

@@ -210,29 +210,33 @@ function setLevels(values) {
   if (ctx) for (const [node, k] of [[PB.out, "master"], [ambienceLevel, "ambience"], [musicLevel, "music"]]) node.gain.setTargetAtTime(levels[k], ctx.currentTime, .025);
 }
 /* What a room is made of and how it is shaped, laid over its tail.
-   Tight and bright: metal, which rings at a pitch. Tight and dull: a flutter between two walls.
-   Large: single echoes far enough apart to be counted. */
+   Tight and bright: metal, which rings at a pitch. Small: walls that answer at once. Large: walls that answer late.
+   Never at an even beat. Two bare walls do that, and behind footsteps and taps it is a flutter
+   (soundcheck/flutter.cjs measures it for every room). */
 function character(b,secs,dark,size){
   const sr=b.sampleRate,L=b.getChannelData(0),R=b.getChannelData(1),n=L.length;
   let peak=0;for(let i=0;i<n;i+=3)peak=Math.max(peak,Math.abs(L[i]),Math.abs(R[i]));
   if(!peak||secs<.12)return b;
   const w=blunt(sr,dark);
+  let seed=Math.round(secs*7919+dark*31+size*1e6)>>>0;const any=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};
+  // `count` echoes between two times, closing up as they go, together as strong as one of `g`
+  const cluster=(from,to,count,g,fall)=>{const v=[];let sum=0;for(let k=0;k<count;k++){const u=(k+any()*.9)/count,a=Math.exp(-fall*u);v.push([from+(to-from)*Math.pow(u,.72),a,(any()<.5?-1:1)*(.25+.5*any())]);sum+=a*a;}for(const [t,a,side] of v)hit(t,g*a/Math.sqrt(sum),side);};
   const hit=(t,g,balance)=>{const i=Math.floor(t*sr);for(let k=0;k<w&&i+k<n;k++){const v=peak*g*Math.sqrt(9/w)*Math.sin(Math.PI*(k+1)/(w+1));L[i+k]+=v*(1-balance);R[i+k]+=v*(1+balance);}};
   // A small room has no tail to hear, so its walls have to do the work: a few hard early echoes at its own
   // spacing, and the boxy hum of its own size, an octave or more apart between a cupboard and a workshop.
   if(secs<1.25&&size<=.05){
     const lead=clamp(size,.004,.05),hum=clamp(1.25/lead,62,265),live=clamp(dark/5200,.25,1);
-    [1,1.83,2.41,3.7,4.58,6.1].forEach((k,i)=>hit(lead*k,1.5*Math.pow(.74,i),(i%2?-1:1)*(.35+.08*i)));
+    cluster(lead*.8,lead*3.4,18,2.1,1.9);
     for(const [m,g,q] of [[1,.62,1],[1.47,.46,.8],[2.09,.34,.62],[3.3,.2*live,.45]]){const w=2*Math.PI*hum*m/sr,life=sr*Math.max(.05,secs*.34*q);
       for(let i=0,e=Math.min(n,Math.floor(life*5));i<e;i++){const v=peak*g*Math.sin(w*i)*Math.exp(-i/life);L[i]+=v;R[i]+=v*(1-.12*m%1);}}
   }
   if(size>.05){
     const gap=.085+size*1.15;
-    for(let k=1;k<=4;k++)hit(gap*k,.85*Math.pow(.62,k-1),(k%2?-1:1)*.28);
+    [1,1.71,2.29,3.37].forEach((k,i)=>cluster(gap*k,gap*k+.016+.012*i,5+3*i,.95*Math.pow(.6,i),1.2));
   }else if(size<=.016&&secs>.5&&dark>4200){
     for(const [hz,g] of [[311,.34],[487,.26],[823,.17]])for(let i=0;i<Math.min(n,sr*secs*.8);i++){const v=peak*g*Math.sin(2*Math.PI*hz*i/sr)*Math.exp(-4.2*i/(sr*secs));L[i]+=v;R[i]+=v*.96;}
   }else if(secs>.3&&dark<3000&&size<.03){
-    const gap=.012+size*.55;for(let k=1;k<13&&gap*k<secs;k++)hit(gap*k,.55*Math.pow(.80,k),(k%2?-1:1)*.22);
+    cluster(.012+size*.5,Math.min(secs*.6,.012+size*4),26,.75,2.6);
   }
   return b;
 }
@@ -294,7 +298,7 @@ function impulse(ctx,secs,wet,dark,size,kind){
   late(L,R,sr,Math.max(.13,secs*.9),dark,.577*Math.sqrt((1-a)/(1+a)),roomRandom);
   for(let i=0;i<n;i++){const e=Math.min(1,i/(size*sr*2))*Math.min(1,(n-i)/(.25*n));L[i]*=e;R[i]*=e;}
   for (let k = 0; k < 7; k++) {
-    const t = size * (1 + k * .8 + roomRandom() * .5), side = k % 2 ? 1 : -1, itd = .0005 * side, g = .5 * Math.pow(.72, k);
+    const t = size * (1 + Math.pow(k, .8) * .8 + roomRandom() * .9), side = k % 2 ? 1 : -1, itd = .0005 * side, g = .5 * Math.pow(.72, k);
     const i = Math.floor(t * sr), j = Math.floor((t + itd) * sr), w = blunt(sr, dark), one = g * 1.4 / Math.sqrt(w);
     // a wall blurs what it sends back; a single sample would be a click with every pitch in it
     for (let m = 0; m < w; m++) { const v = one * Math.sin(Math.PI * (m + 1) / (w + 1)); if (i + m < n) L[i + m] += v * (side < 0 ? 1 : .6); if (j + m < n && j > 0) R[j + m] += v * (side > 0 ? 1 : .6); }

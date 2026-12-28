@@ -244,9 +244,9 @@ PB.epicParts.push(api=>{
     const lap=[-9,2,12].map((x,i)=>play('ep_flood_amb',{x,z:-10.5,y:-1.6,g:.16,ref:4,rate:.62+.05*i,wet:.02,loop:true})),air=play('ns_wind_shear',{x:-20,z:-30,y:6,g:.1,ref:9,wet:.02,loop:true});
     let free=true,talkAt=now()+3.2,turn=0,busyFar=false,gate=now()+1.5;const finds=[BELL,RIGHT];
     S.surveyLandmarks=finds.map(f=>({id:f.id,title:'Something on the bank',x:f.x,z:f.z,found:false}));
-    // A distant sound: small, dry, undulled, and its faint copy off the water.
+    // A distant sound: small, dry and undulled.
     const across=(name,x,g=1)=>{const o={x,z:-FAR,y:.4,mode:'poi',ref:7.5,wet:.02,skipMap:true,invariant:true,earlyReflections:.05,far:true};
-      const s=play(name,{...o,g});play(name,{...o,y:-9,g:g*.22,at:now()+.09});return s;};
+      return play(name,{...o,g});};
     const farTalk=async(lines,g)=>{busyFar=true;try{for(const [id,x] of lines){caption(id);const s=across('v_'+id,x,g);await wait(s.dur+.05);uncap(id);await wait(.55);}}finally{busyFar=false;}};
     const TALK=[['nr_lake_gate',-5],['nr_lake_leave',2]];
     const walk=navigateMap(map,{free:()=>free,speed:2.8,stepGain:.36,onZone:z=>{w.area=z.name;PB.setRoom(...z.room);}});
@@ -285,7 +285,7 @@ PB.epicParts.push(api=>{
       const nobody={name:'Causeway',test:()=>true,surface:'wood',stepWet:.02,room:[.22,.022,9500,.005]};
       await quietCrossing({rects:[[-2,2,-12,2],[-9,2,-15,-10.5],[-9,-5.4,-34,-13]],zones:[nobody],start:{x:0,z:.8},goal:{x:-7.2,z:-32.4},sound:'lw_creak',soundGain:1.3,every:4,
         posts:[{x:15,z:-8},{x:15,z:-24}],cover:{sound:'ep_flood_amb',low:'ep_waterpump',x:-13,z:-20,on:[5,6.4],off:[3.2,4.4],g:2},
-        inside:(x,z)=>z<-4&&z>-29,hint:null,hearing:60});
+        inside:(x,z)=>z<-4&&z>-29,hint:null,hearing:32});
       w.phase='complete';
     }finally{free=false;walk();life();stopNav();for(const s of [...lap,air])s.stop(.6);S.replayAction=null;S.goal=S.nav=S.surveyLandmarks=null;PB.map=null;}
   }
