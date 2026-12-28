@@ -217,6 +217,14 @@ function character(b,secs,dark,size){
   let peak=0;for(let i=0;i<n;i+=3)peak=Math.max(peak,Math.abs(L[i]),Math.abs(R[i]));
   if(!peak||secs<.12)return b;
   const hit=(t,g,balance)=>{const i=Math.floor(t*sr);for(let k=0;k<9&&i+k<n;k++){const v=peak*g*Math.sin(Math.PI*(k+1)/10)*(k%2&&dark>4200?-.6:1);L[i+k]+=v*(1-balance);R[i+k]+=v*(1+balance);}};
+  // A small room has no tail to hear, so its walls have to do the work: a few hard early echoes at its own
+  // spacing, and the boxy hum of its own size, an octave or more apart between a cupboard and a workshop.
+  if(secs<1.25&&size<=.05){
+    const lead=clamp(size,.004,.05),hum=clamp(1.25/lead,62,265),live=clamp(dark/5200,.25,1);
+    [1,1.83,2.41,3.7,4.58,6.1].forEach((k,i)=>hit(lead*k,1.5*Math.pow(.74,i),(i%2?-1:1)*(.35+.08*i)));
+    for(const [m,g,q] of [[1,.62,1],[1.47,.46,.8],[2.09,.34,.62],[3.3,.2*live,.45]]){const w=2*Math.PI*hum*m/sr,life=sr*Math.max(.05,secs*.34*q);
+      for(let i=0,e=Math.min(n,Math.floor(life*5));i<e;i++){const v=peak*g*Math.sin(w*i)*Math.exp(-i/life);L[i]+=v;R[i]+=v*(1-.12*m%1);}}
+  }
   if(size>.05){
     const gap=.085+size*1.15;
     for(let k=1;k<=4;k++)hit(gap*k,.85*Math.pow(.62,k-1),(k%2?-1:1)*.28);
@@ -604,6 +612,16 @@ class Src {
     const role=this.voiceRole;
     if(this.mode==='poi'||this.mode==='world'){if(!this.radio&&!['ear','sys','tape'].includes(role))this.wet=Math.max(this.wet||0,this.priority==='critical'?.10:role?.15:.20);}
     else if(this.mode==='bed')this.wet=Math.max(this.wet||0,.55); this.send = ctx.createGain(); this.send.gain.value = this.wet * k; (this.pan || this.vol).connect(this.send); this.send.connect(this.mode==='world'||this.mode==='bed'?ambientRoomIn:roomIn); }
+  // How much of a sound goes into the room. Your own steps are the main thing that tells you where you are,
+  // so they always ring the room in full and the room alone decides how loud that is. Everything else rings more the further off it is.
+  space(d){
+    if(this.ownFoot||this.footResidue){
+      const [secs,wet]=PB.roomNow||[1,.3];
+      // Small hard rooms answer at once and loudly. Padded rooms and open ground do not answer at all.
+      return wet<.055?.5:secs<1.25?.95*clamp(.62/wet,1,3.4):.95;
+    }
+    return this.wet*(this.voiceRole?clamp(.5+d/11,.5,2.2):clamp(.8+d/11,.8,2.5));
+  }
   place(snap,device=ctx) {
     if(this.disposeAt!==undefined&&now()>=this.disposeAt){this.dispose();return;}
     if (!this.pan || this.dead || this.stopping) return;
@@ -615,9 +633,10 @@ class Src {
     let far=this.ref / (this.ref + Math.max(0, d - 1));
     // A line meant for the player still sounds far away (dull, with more room), but never drops below hearing.
     if(this.voiceLane==='script')far=Math.max(far,.46);
-    let g = this.g * this.trim * (heard ? 1 : this.routeGain??1) * far, f = 20000 / (1 + d * .035);
     // Over still water at night: falls away at half the usual rate, and keeps its edges.
-    if(this.far){far=Math.sqrt(far);f=Math.max(f,9500);}
+    if(this.far)far=Math.sqrt(far);
+    let g = this.g * this.trim * (heard ? 1 : this.routeGain??1) * (this.placeGain??1) * far, f = 20000 / (1 + d * .035);
+    if(this.far)f=Math.max(f,9500);
     const back = clamp((Math.abs(p.a) - 1.5) / 1.4, 0, 1);          // behind you: duller and a touch quieter
     // HRTF already supplies spectral direction information. A moderate
     // redundant rear shade, not a second severe low-pass over the pinna.
@@ -669,7 +688,7 @@ class Src {
     // turning environment volume down; zoom leaves a small natural tail.
     if(PB.acoustics?.send(this,device))return;
     const directVoice=this.voiceLane==='script'||this.voiceLane==='hint'||this.voiceLane==='direct';
-    set(this.send.gain,this.wet*clamp(.35+d/12,.35,2.2)*(directVoice&&this.voiceRole!=='tan'?1-.42*levels.clarity:1));
+    set(this.send.gain,this.space(d)*(directVoice&&this.voiceRole!=='tan'?1-.42*levels.clarity:1));
   }
   stop(f = .08) {
     if (!this.s || this.dead || this.stopping) return;
