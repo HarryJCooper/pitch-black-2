@@ -16,8 +16,10 @@ phone(place,async({page})=>{
   // Still, close to him, through a whole quiet spell.
   await put(1.2,3);await page.waitForTimeout(9000);let q=await at();
   assert.equal(q.heard,0,'heard while standing still');assert(q.inside);
-  // Uncovered steps are answered.
-  await page.waitForFunction(()=>!PB.state.world.quiet.covered);
+  // Uncovered steps are answered. Start at the beginning of a quiet spell: set off at the end of one and the cover comes
+  // back mid-stride, he hears nothing, and you walk past him to the far wall.
+  const bare=async()=>{await page.waitForFunction(()=>{const q=PB.state.world.quiet;return !q.masked||q.covered;});await page.waitForFunction(()=>{const q=PB.state.world.quiet;return !q.covered&&!q.looking;});};
+  await bare();
   const walk=on=>page.evaluate(on=>PB.input.press('F',on,'w'),on);
   await put(0,5);await walk(true);await page.waitForFunction(()=>PB.state.world.quiet.heard===1);await walk(false);
   // Stop, and he gives up.
@@ -32,7 +34,7 @@ phone(place,async({page})=>{
   await put(1.2,3);let heard=(await at()).heard;await page.evaluate(()=>PB.input.press('R',true,'turn'));await page.waitForTimeout(6000);
   await page.evaluate(()=>PB.input.press('R',false,'turn'));q=await at();assert.equal(q.heard,heard,'heard while turning on the spot');
   // Heard first, then a stone: once it lands your steps are covered while he goes to it.
-  await page.waitForFunction(()=>!PB.state.world.quiet.covered&&!PB.state.world.quiet.looking);
+  await bare();
   await put(0,5);await walk(true);await page.waitForFunction(h=>PB.state.world.quiet.heard>h,heard);await walk(false);
   await page.evaluate(()=>{PB.me.h=Math.PI;PB.input.press('I',true,'i');PB.input.press('I',false,'i');});
   await page.waitForTimeout(1500);q=await at();assert(q.looking&&q.covered,'a stone did not cover the steps after being heard');

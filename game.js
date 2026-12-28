@@ -3841,7 +3841,7 @@ SC.push({name:'Little brother',need:()=>[...BOOTS,...V(/^e[1-57]$/,'h1','h2','h5
   await wait(1.1);
   // A cycle from the same distant alarm outside. Let it run down,
   // so there is actual quiet when the player thinks about the answer.
-  const alarm=play('last_alarm',{x:-8,z:10,y:5,g:.78,ref:8,wet:.46,mode:'poi'});
+  const alarm=play('last_alarm',{x:-2,z:12,y:5,g:.78,ref:8,wet:.46,mode:'poi'});
   await wait(.45);
   if(close){
     fx('radio_open',{fix:true,x:.49,z:-.12,wet:.018,g:.28});await wait(.162);
@@ -4081,22 +4081,26 @@ const AIR={
 };
 for(const [i,places] of Object.entries(AIR)){const prior=SC[i].need,names=Object.values(places).map(p=>p[0]).filter(Boolean);SC[i].need=()=>[...new Set([...prior(),...names])];}
 /* Lines the sound report could not make out over what is going on around them. */
-for(const id of ['nr_door_private','nr_price_help','nr_les_two','nr_les_four','nr_les_finn','nr_yard_call','nr_slater_match','nr_slater_estimate','nr_slater_sharp','dr_crypt_gate','nr_flood_blood','dc_tower_testimony','nm_church_exit'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.4);
+for(const id of ['nr_door_private','nr_price_help','nr_les_two','nr_les_four','nr_les_finn','nr_yard_call','nr_slater_match','nr_slater_estimate','nr_slater_sharp','dr_crypt_gate','nr_flood_blood','dc_tower_testimony','nm_church_exit','l3','epc_b16','nu_c_mother','nc_w_door','epd03','seal_mark','n3c_tower_flag','nb_r05','nb_r09','da_f_chart1','nr_flood_stuck','nr_les_finn','dc_tower_testimony'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.4);
 /* One steady sound under each part of the story, made by pass10/airs.py and used nowhere else. It never stops, so a few
    seconds of any chapter say which one it is. [sound, level]; the rooms above change what is laid over it. */
 const GROUND={0:['school',.5],2:['street',.5],5:['tombs',.42],20:['rubble',.6],11:['sluice',.5],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.5],4:['organ',.22],14:['clerks',.5],15:['turbine',.65],
-  6:['gears',.35],22:['groan',.55],19:['breath',.6],7:['locks',.7],17:['howl',.55],18:['wires',.62],8:['rain',.4],10:['alarm',.32]},SHARED=.55;
+  6:['gears',.35],22:['groan',.55],19:['breath',.6],7:['locks',.7],17:['howl',.36],18:['wires',.62],8:['rain',.4],10:['alarm',.32]},SHARED=.55;
 /* The organ stays low: at .55 it hid three wardens' footsteps in ten, and those are what you listen for there. */
 /* Where the chapter's own sound is shut out, or nearly. Everywhere else it carries on. */
 const HUSH={'Dry service conduit':.08,'Padded hall':.1,'Punishment room':.12,'Linen store':.15,'Cloakroom':.25,'Listening booth':.3,'Safe chamber':.5,'Lined receiver recess':.4,'Dry registry':.7};
 for(const [i,[n]] of Object.entries(GROUND)){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),'air_'+n])];}
 function airOf(i){
-  const table=AIR[i]||{},ground=GROUND[i];if(!AIR[i]&&!ground)return;let key=null,own=null,left=ground?SHARED:1,base=null,hush=1;
+  const table=AIR[i]||{},ground=GROUND[i];if(!AIR[i]&&!ground)return;let key=null,own=null,left=ground?SHARED:1,base=null,hush=1,level=-1,next=0,listening=false;const drift=rnd(0,90);
   tick(()=>{
     const place=(PB.map&&S.place)||S.area||S.world?.area||'';
-    if(place!==key){key=place;const a=table[place];own?.stop(.7);own=null;left=(a?a[3]:1)*(ground?SHARED:1);hush=HUSH[place]??1;base?.fade(ground[1]*hush,.8);}
+    if(place!==key){key=place;const a=table[place];own?.stop(.7);own=null;left=(a?a[3]:1)*(ground?SHARED:1);hush=HUSH[place]??1;level=-1;}
+    // Where someone is listening for you, he is what you need to hear.
+    // It swells and sinks slowly, never the same way twice, with lulls where the room itself can be heard. Holding Listen quietens it.
+    if(ground&&(level<0||now()>next||!!PB.zoomOn!==listening)){next=now()+.7;listening=!!PB.zoomOn;const t=now()+drift,swell=clamp(.58+.3*Math.sin(t*.37)+.3*Math.sin(t*.151+1)+.15*Math.sin(t*.83),.16,1);
+      level=ground[1]*hush*swell*(S.world?.quiet?.5:1)*(listening?.4:1);base?.fade(level,listening?.5:1.4);}
     const a=table[key];
-    if(ground&&S.air!==false&&(!base||base.dead||base.stopping)&&PB.srcs.size)base=Object.assign(play('air_'+ground[0],{mode:'bed',loop:true,g:ground[1]*hush,wet:.12}),{air:true});
+    if(ground&&S.air!==false&&(!base||base.dead||base.stopping)&&PB.srcs.size)base=Object.assign(play('air_'+ground[0],{mode:'bed',loop:true,g:Math.max(0,level),wet:.12}),{air:true});
     if(a?.[0]&&(!own||own.dead||own.stopping)&&PB.srcs.size)own=Object.assign(play(a[0],{mode:'bed',loop:true,g:a[1]*(ground?.75:1),rate:a[2],wet:.3}),{air:true});
     for(const s of PB.srcs)if(s.loop&&!s.air&&!s.voiceRole&&(s.mode==='bed'||s.mode==='world')&&s.priority!=='critical'&&(s.placeGain??1)!==left){s.placeGain=left;if(!s.pan)s.fade(s.g,.7);}
   });

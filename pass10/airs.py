@@ -58,10 +58,9 @@ def night():      # insects and frogs in the reeds
         n=int(.28*R);q=np.arange(n)/R;around(y,a,.8*np.sin(2*np.pi*(410*q+60*q*q))*(np.sin(2*np.pi*34*q)>0)*np.hanning(n),p)
     return y
 def rail():       # live rail buzz, and the rails themselves singing
-    b=sum(tone(100*k)*g for k,g in ((1,.6),(2,.5),(3,.45),(6,.35),(9,.22),(12,.15)))
-    y=pair(b,b)*.6;
+    y=pair(*(2*[sum(tone(100*k)*g*slow(.1,.5,1) for k,g in ((1,.7),(2,.6),(3,.5),(4,.3),(5,.25),(7,.15)))]))*.6
     for i in range(5):
-        f=curve(900+330*i,1000+420*i);x=glide(f)*slow(.15,.5,.95)**2*.4;p=rng.uniform(-.8,.8);y+=x[:,None]*np.array([np.sqrt((1-p)/2),np.sqrt((1+p)/2)])
+        f=curve(700+330*i,1300+480*i,.1,.5);x=glide(f)*slow(.15,.6,1)**3*.6;p=rng.uniform(-.8,.8);y+=x[:,None]*np.array([np.sqrt((1-p)/2),np.sqrt((1+p)/2)])
     return y
 def arcade():     # machines nobody is playing, each showing off its own little tune
     y=both(lambda:.03*noise(100,2000));sq=lambda f,d:np.sign(np.sin(2*np.pi*f*np.arange(int(d*R))/R))*np.linspace(1,.2,int(d*R))
@@ -97,7 +96,7 @@ def breath():     # a machine breathing for somebody, under a tube light
     return y
 def locks():      # dozens of time locks, each at its own speed
     y=pair(*(2*[.22*tone(55)+.1*tone(110)]))
-    for n,f,pan in ((36,3100,-.8),(43,2500,.7),(29,3900,.3),(17,1700,-.3),(53,4600,.9),(23,2100,-.9)):
+    for n,f,pan in ((36,2300,-.8),(43,1750,.7),(29,2700,.3),(17,1150,-.3),(31,1950,.9),(23,1400,-.9)):
         for i in range(n):around(y,i*T/n,(.9 if i%2 else .65)*ping(f,.006,((1,1),(1.9,.5)),.5),pan)
     return y
 def howl():       # air forced along a pipe: it finds one note and leans on it
@@ -117,7 +116,7 @@ def rain():       # rain on a tin roof
     for _ in range(900):around(y,rng.uniform(0,T),rng.exponential(.28)*ping(rng.uniform(900,3400),.005,((1,1),(1.6,.6)),.2),rng.uniform(-1,1))
     return y
 def alarm():      # every siren in the building, heard through two floors, and the generator that came on
-    f=np.where((t%1.5)<.75,392,311);s=np.sin(2*np.pi*np.cumsum(f)/R)+.4*np.sin(4*np.pi*np.cumsum(f)/R);s*=np.abs(np.sin(np.pi*t/.75))**.3
+    f=np.where((t%1.5)<.75,392,311);s=np.sin(2*np.pi*np.cumsum(f)/R)+.4*np.sin(4*np.pi*np.cumsum(f)/R);s*=np.abs(np.sin(np.pi*t/.75))**.3*np.clip(np.sin(2*np.pi*(t-1)/T)*1.6,0,1)
     s=np.fft.irfft(np.fft.rfft(s)/(1+(hz/700)**2),N);g=sum(tone(37.5*k)*h for k,h in ((1,.5),(2,.7),(3,.4),(4,.35),(6,.2)))*(.75+.25*np.sin(2*np.pi*12.5*t));return pair(.55*s+.5*g,.55*np.roll(s,300)+.5*g)
 def gears():      # a mechanism wound tight
     y=pair(*(2*[.12*tone(311)+.1*tone(466)]))*slow(.1,.3,.6)[:,None]
