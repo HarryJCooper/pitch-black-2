@@ -57,10 +57,12 @@ def night():      # insects and frogs in the reeds
     for a,p in ((1,-.5),(1.6,-.5),(5.3,.6),(5.9,.6),(6.5,.6),(10,-.4)):
         n=int(.28*R);q=np.arange(n)/R;around(y,a,.8*np.sin(2*np.pi*(410*q+60*q*q))*(np.sin(2*np.pi*34*q)>0)*np.hanning(n),p)
     return y
-def rail():       # live rail buzz, and the rails themselves singing
-    y=pair(*(2*[sum(tone(100*k)*g*slow(.1,.5,1) for k,g in ((1,.7),(2,.6),(3,.5),(4,.3),(5,.25),(7,.15)))]))*.6
-    for i in range(5):
-        f=curve(700+330*i,1300+480*i,.1,.5);x=glide(f)*slow(.15,.6,1)**3*.6;p=rng.uniform(-.8,.8);y+=x[:,None]*np.array([np.sqrt((1-p)/2),np.sqrt((1+p)/2)])
+def rail():       # long rails taking up the strain: the high notes run ahead of the low ones, so every knock down the line arrives as a chirp
+    y=pair(*(2*[sum(tone(100*k)*g*slow(.1,.5,.6) for k,g in ((1,.7),(2,.5),(3,.35)))]))*.4
+    at=.2
+    while at<T:
+        d=rng.uniform(.12,.42);n=int(1.1*R);q=np.arange(n)/R;f=330+5200*np.exp(-q/d*2.2);p=rng.uniform(-.9,.9);g=rng.uniform(.4,1)
+        around(y,at,g*np.sin(2*np.pi*np.cumsum(f)/R)*np.exp(-q/(d*1.3))*np.minimum(1,q/.002),p);around(y,at+.19,.4*g*np.sin(2*np.pi*np.cumsum(f*.93)/R)*np.exp(-q/d),-p);at+=rng.uniform(.25,1.0)
     return y
 def arcade():     # machines nobody is playing, each showing off its own little tune
     y=both(lambda:.03*noise(100,2000));sq=lambda f,d:np.sign(np.sin(2*np.pi*f*np.arange(int(d*R))/R))*np.linspace(1,.2,int(d*R))
