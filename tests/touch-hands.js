@@ -38,7 +38,10 @@
   if(c.menu||c.pick){pick(k);return;}
   // Keeping still takes a moment to count. Do not put down another finger meanwhile.
   if(down.has(k))return;
-  if(c.stick&&Object.values(c.stick).includes(k)){dirs.delete({L:'R',R:'L',F:'B',B:'F'}[k]);dirs.add(k);steer();return;}
+  if(c.stick&&Object.values(c.stick).includes(k)){
+   // The game let go by itself, as when a guard turns. A player lifts and touches again.
+   if(dirs.has(k)&&stick){send('pointerup',stick.id,stick.x,stick.y);stick=null;}
+   dirs.delete({L:'R',R:'L',F:'B',B:'F'}[k]);dirs.add(k);steer();return;}
   const z=(c.zones||'').indexOf(k);
   if(z>=0){if(c.late){if(performance.now()-lastTap<95)return;lastTap=performance.now();}
    const id=next++,x=W()*(z+.5)/c.zones.length+11,y=H()*.66,t=performance.now();send('pointerdown',id,x,y);stats.zones++;
