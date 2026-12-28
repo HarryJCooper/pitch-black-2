@@ -31,6 +31,7 @@ await p.evaluate(({skill,ending})=>{
   T+=dt;const set=d=>{for(const[k,v]of[['L',-1],['R',1]])if(d===v&&!AP.held[k])AP.press(k);else if(d!==v&&AP.held[k])AP.release(k);};
   if(gs){let best=0,m=-1;for(let x=-.76;x<=.76;x+=.04){const g=Math.min(...gs.map(q=>Math.abs(q-x)))-Math.abs(x-c.x)*.1;if(g>m){m=g;best=x}}const o=best-c.x;return set(Math.abs(o)>.06?Math.sign(o):0);}
   if(!c.live)return set(0);
+  for(const k of c.balls)if(k.vy>0)k.key=0;            // judge every return afresh, or one unlucky lean repeats for ever
   let q=null;for(const k of c.balls)if(!k.fake&&k.vy<0&&!(k.wait>0)&&(!q||k.y/-k.vy<q.y/-q.vy))q=k;
   if(!q)return set(0);
   if(q.key!==q.vy){q.key=q.vy;q.seen=T;q.off=(Math.random()-.5)*(1-skill)*1.5;q.tried=0;q.power=Math.random()<.45;}

@@ -16,4 +16,4 @@ def read(o):
     return R
 if __name__=='__main__':
     R=read(sys.argv[1]);R.sort(key=lambda r:-r['room'][0])
-    for r in R:print(f"{r['name'][:30]:31}{r['file'][:14]:15} set to ring {r['room'][0]:4.2f} s at {r['room'][1]:.2f}, step share {r['wet']:.2f} | heard {str(r['rings']):>5} s, echo {r['echo']:5.0f} dB under the step")
+    for r in R:print(f"{r['name'][:30]:31}{r['file'][:14]:15} {'simulated world                     ' if r.get('place') else f"set to ring {r['room'][0]:4.2f} s at {r['room'][1]:.2f}, step share {r['wet']:.2f}"} | heard {str(r['rings']):>5} s, echo {r['echo']:5.0f} dB under the step")
