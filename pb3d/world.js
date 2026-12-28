@@ -13,6 +13,14 @@ const PBSpace=(()=>{
     wood:{soak:[.16,.12,.14],stop:[6,13,27]},      plaster:{soak:[.12,.09,.1],stop:[8,18,32]},    earth:{soak:[.25,.5,.65],stop:[15,34,54]},
     grit:{soak:[.2,.4,.55],stop:[14,30,48]},       cloth:{soak:[.3,.65,.8],stop:[1.5,5,12]},      carpet:{soak:[.15,.45,.7],stop:[3,8,16]},
     books:{soak:[.3,.5,.6],stop:[9,20,34]},        water:{soak:[.01,.015,.03],stop:[20,40,60]},   sky:{soak:[1,1,1],stop:[0,0,0]}};
+  /* The late sound is worked out in nine octaves, 63 Hz to 16 kHz. Materials are given at three of them and spread over the rest the way measured walls behave: a little more lost in the deep bass, more and more towards the top.
+     AIR9: decibels lost per metre by the air itself, 15 degrees and 60% damp (ISO 9613-1). It is why nothing above 8 kHz rings for much over a second in any real place, however hard the walls. */
+  const OCT=[63,125,250,500,1000,2000,4000,8000,16000], AIR9=[.0001,.0004,.0012,.0023,.0042,.0097,.031,.109,.33],
+    spread=a=>a.length===9?a:[a[0]*1.15,a[0]*1.05,a[0],Math.sqrt(a[0]*a[1]),a[1],Math.sqrt(a[1]*a[2]),a[2],a[2]*1.4,a[2]*1.7].map(v=>Math.min(.98,v)),
+    /* the longest each octave may last next to 1 kHz, whatever the walls are said to be. In measured rooms treble never outlasts the middle, and when it does it is heard as hiss, not as a room */
+    MOST=[1.2,1.3,1.35,1.2,1,1,.9,.8,.7],
+    /* a mouth or a boot sends its treble forwards, so less of it goes into the room than you hear from in front (decibels) */
+    OUT=[-1,1,1,.5,0,-1,-2.5,-4,-6];
   const mat=m=>typeof m==='object'&&m?m:materials[m]||materials.stone, AIR=[.0003,.0011,.006], F=[250,1000,4000];
 
   class Space{
@@ -46,6 +54,11 @@ const PBSpace=(()=>{
       r.T=T.map(t=>clamp(t/T[1]*long,.08,7));r.E=E.map(e=>Math.min(e,1.4)*live*(r.wet??1)**2);if(r.open){r.T=[.5,.45,.3];r.E=[.004,.004,.002]}
       if(r.dead){r.T=[.06,.05,.05];r.E=[1e-7,1e-7,1e-7]}          /* no echo at all */
       if(r.tank){r.T=(Array.isArray(r.tank)?r.tank:[24,15,3.5]).map(t=>t*(.7+.3*p));r.E=[.8,.8,.8].map(e=>e*(r.wet??1)**2)}
+      /* the same answer in nine octaves, for the ear. Walls are stretched with push; the air is not */
+      const flat=(q,u,o)=>OCT.map((_,i)=>{const A=(walls*q[i]+fl*u[i]+fl*o[i])/S+full;return -.161*V/(S*Math.log(1-Math.min(.95,A)))}),raw=flat(spread(w),spread(f),spread(c)),k=long/raw[4];
+      r.tone=r.open||r.dead||r.tank?OCT.map((_,i)=>i<4?r.T[0]:i<6?r.T[1]:r.T[2]*[1,.7,.5][i-6]):raw.map((t,i)=>{const m=long*MOST[i],w=t*k;return Math.max(.05,1/(1/Math.min(w,m)+343*AIR9[i]/60))});
+      if(!r.open&&!r.dead&&!r.tank)r.T=[r.tone[2],r.tone[4],r.tone[6]];
+      r.out=OUT;
       r.free=4*V/S;r.V=V;r.back=(m,k)=>Math.sqrt(1-Math.min(1,mat(m).soak[1]+full*.5))*k}
     /* Places where sound can turn a corner: both sides of every opening, the corners of things that block it, and where rooms run into each other */
     #nodes(){const N=[],add=(x,z,door)=>N.push({x,z,door});
@@ -128,7 +141,7 @@ const PBSpace=(()=>{
   }
   /* a steady note between two walls has loud and silent places, half a wavelength apart: hum {hz, along:'x' or 'z', from: where the wall is} */
   const hum=(h,p)=>h?Math.max(.05,Math.abs(Math.cos(2*Math.PI*h.hz/343*(p[h.along||'x']-(h.from||0))))):1;
-  return{Space,materials,db,EAR,hum};
+  return{Space,materials,db,EAR,hum,OCT};
 })();
 globalThis.PBSpace=PBSpace;
 
@@ -136,18 +149,49 @@ const PBWorld=(()=>{
   const {Space,db,EAR,hum}=PBSpace,base=new URL('.',document.currentScript?.src||location.href),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),QUIET=8e-4;
   /* three losses as one volume and one low-pass */
   const cutoff=loss=>{const r=Math.max(0,loss[2]-loss[0]);return r<.15?20000:clamp(4000/Math.pow(Math.pow(10,r/10)-1,.25),90,20000)};
-  /* a room's late sound, from how long bass, middle and treble last there and how loud each is. The same room always rings the same */
+  /* A room's late sound. The same room always sounds the same.
+     How long each pitch lasts comes from the walls and the air (Space.tone), smoothly from the deep bass to 16 kHz.
+     The start is shaped by the room: the third and later reflections of a box this size arrive one by one, blurred by rough walls, and close up into an even wash (pb3d plays the first two, from their true places).
+     The two ears agree in the bass and not at all above about 600 Hz, as measured on a dummy head in real halls.
+     Below the pitch where a small room's own notes run together, those notes are played one by one. */
+  const AGREE=[[63,.96],[125,.92],[250,.7],[500,.12],[1000,0]];
+  const curve=(pts,f)=>{if(f<=pts[0][0])return pts[0][1];for(let i=1;i<pts.length;i++)if(f<=pts[i][0]){const [a,u]=pts[i-1],[b,v]=pts[i];return u+(v-u)*Math.log(f/a)/Math.log(b/a)}return pts.at(-1)[1]};
+  /* inverse Fourier transform in place, 1024 points: two real signals at once, one in each part */
+  const FN=1024,FC=new Float64Array(FN/2),FS=new Float64Array(FN/2),FW=new Float64Array(FN);for(let i=0;i<FN/2;i++){FC[i]=Math.cos(2*Math.PI*i/FN);FS[i]=Math.sin(2*Math.PI*i/FN)}for(let i=0;i<FN;i++)FW[i]=Math.sin(Math.PI*(i+.5)/FN);
+  function wave(re,im){for(let i=1,j=0;i<FN;i++){let b=FN>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+    for(let m=2;m<=FN;m<<=1){const h=m>>1,s=FN/m;for(let i=0;i<FN;i+=m)for(let j=0;j<h;j++){const c=FC[j*s],q=FS[j*s],a=i+j,b=a+h,x=re[b]*c-im[b]*q,y=re[b]*q+im[b]*c;re[b]=re[a]-x;im[b]=im[a]-y;re[a]+=x;im[a]+=y}}}
   function ring(ctx,r){
-    const sr=ctx.sampleRate,secs=Math.min(r.longest??9,Math.max(...r.T)*.8+.05),n=Math.ceil(secs*sr),b=ctx.createBuffer(2,n,sr),L=b.getChannelData(0),R=b.getChannelData(1),w=f=>1-Math.exp(-2*Math.PI*f/sr),k=[w(500),w(2000)],kc=w(520);
-    let seed=2166136261;for(const c of r.T.join()+r.free)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;const rnd=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/2147483648-1};
-    const pre=clamp(r.free/343,.002,.05),st=r.T.map(t=>Math.exp(-6.91/(t*sr))),g=r.T.map((t,i)=>Math.sqrt(r.E[i]*3*13.8/(t*sr))),e=[...g],lp=[0,0,0,0],air=w(9000);let q=0,l1=0,r1=0;
-    for(let i=0;i<n;i++){const on=Math.min(1,Math.max(0,i/sr/pre-.5)),end=Math.min(1,(n-i)/(.3*n));let a=0,c=0;for(let j=0;j<2;j++){const x=rnd(),o=j*2;lp[o]+=k[0]*(x-lp[o]);lp[o+1]+=k[1]*(x-lp[o+1]);const y=lp[o]*e[0]+(lp[o+1]-lp[o])*e[1]+(x-lp[o+1])*e[2];if(j)c=y;else a=y}
-      if(on>=.5)for(let j=0;j<3;j++)e[j]*=st[j];q+=kc*(c-q);const d=(c-q)*.9;const l=(a*.8+d*.6)*on*end,h=(a*.8-d*.6)*on*end;L[i]=l1+=air*(l-l1);R[i]=r1+=air*(h-r1)}
-    /* small hard rooms ring at a note */
-    const hard=['metal','tile','glass'].includes(r.wall)&&r.V<260;if(hard)for(const [m,len] of [r.x[1]-r.x[0],r.z[1]-r.z[0],r.high].entries())for(let h=1;h<4;h++){let f=343/(2*len)*h;while(f<140)f*=2;const d=Math.exp(-6.91/(r.T[1]*.8*sr)),a=Math.sqrt(r.E[1])*3/h*(1-d),c=2*Math.cos(2*Math.PI*f/sr)*d;let y1=0,y2=0,x=a*Math.sin(2*Math.PI*f/sr);for(let i=0;i<n;i++){const y=c*y1-d*d*y2+(i?0:x);y2=y1;y1=y;L[i]+=y*(m===0?1.1:.9);R[i]+=y*(m===1?1.1:.9)}}
-    /* two hard walls facing each other: a clap goes back and forth between them, a metallic brrr */
-    const X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],near=Math.min(X,Z),flat=r.flutter??(!r.open&&!r.dead&&Math.max(...PBSpace.materials[r.wall]?.soak||[1])<.12&&near>1.6&&near<6&&Math.max(X,Z)>near*2.5?.62:0);
-    if(flat){const gap=2*near/343*sr,ks=r.wall==='tile'||r.wall==='metal'?1:.8;for(let h=1;h*gap<n-40&&Math.pow(flat,h)>.002;h++){const a=.5*ks*Math.pow(flat,h)/(1+h*.05),i=Math.floor(h*gap),wide=1+Math.min(14,h*1.2);for(let j=0;j<40;j++){const u=j/wide,y=a*Math.exp(-u)*Math.cos(2*Math.PI*1500*j/sr)/Math.sqrt(wide);L[i+j]+=y*(h&1?1:.45);R[i+j]+=y*(h&1?.45:1)}}}
+    const sr=ctx.sampleRate,T=r.tone,secs=Math.min(r.longest??9,Math.max(...r.T)*.8+.05),n=Math.ceil(secs*sr),b=ctx.createBuffer(2,n,sr),L=b.getChannelData(0),R=b.getChannelData(1);
+    let seed=2166136261;for(const c of T.map(t=>t.toFixed(4)).join()+r.free)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;const rnd=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/2147483648-1};
+    const bell=()=>{let u=0;for(let i=0;i<4;i++)u+=rnd();return u*.866}; /* near enough a bell curve, spread 1 */
+    const X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],H=r.high,size=[X,H,Z],shut=!r.open&&!r.dead&&!r.tank,hard=['metal','tile','glass'].includes(r.wall);
+    const start=1.12*Math.exp(Math.min(.5,5*r.free/343/T[4]))*Math.sqrt(r.E[1]*13.8/(T[4]*sr)),lasts=f=>Math.exp(curve(PBSpace.OCT.map((o,i)=>[o,Math.log(T[i])]),f)),loud=f=>start*db(-curve(PBSpace.OCT.map((o,i)=>[o,r.out[i]]),f)),own=T[4];
+    const join=shut&&r.V<300?Math.min(420,2000*Math.sqrt(T[3]/r.V)):0; /* Schroeder's limit: below it a room has separate notes */
+    /* the wash: noise made a fortieth of a second at a time, every pitch fading at its own rate */
+    const half=FN/2,amp=new Float64Array(half),keep=new Float64Array(half),same=new Float64Array(half),rest=new Float64Array(half),re=new Float64Array(FN),im=new Float64Array(FN);
+    for(let k=1;k<half;k++){const f=k*sr/FN;amp[k]=loud(f)*Math.sqrt(.5/FN)*(join?1/Math.sqrt(1+(join/f)**8):1);keep[k]=Math.exp(-6.91*(half/sr)*(1/lasts(f)-1/own));same[k]=curve(AGREE,f);rest[k]=Math.sqrt(1-same[k]**2)}
+    for(let at=-half;at<n;at+=half){re.fill(0);im.fill(0);for(let k=1;k<half;k++){const g=amp[k];if(g<1e-9)continue;const a=bell()*g,c=bell()*g,d=same[k]*a+rest[k]*bell()*g,e=same[k]*c+rest[k]*bell()*g;re[k]=a-e;im[k]=c+d;re[FN-k]=a+e;im[FN-k]=d-c;amp[k]*=keep[k]}
+      wave(re,im);for(let i=Math.max(0,-at);i<FN&&at+i<n;i++){L[at+i]+=re[i]*FW[i];R[at+i]+=im[i]*FW[i]}}
+    /* how it begins. rough: the share scattered evenly by broken surfaces; the rest comes in with each reflection */
+    const pre=clamp(r.free/343,.002,.05),early=Math.min(n,Math.ceil(sr*clamp(Math.sqrt(r.V)*.0022,.02,.16)));
+    if(shut){const l=new Float64Array(early),h=new Float64Array(early),ear=[X*.41,Math.min(1.6,H*.6),Z*.37],src=[X*.62,Math.min(1.5,H*.55),Z*.66],far=early/sr*343,N=size.map(d=>Math.ceil(far/(2*d))),share=r.V/(4*Math.PI*343);
+      for(let i=-N[0];i<=N[0];i++)for(let j=-N[1];j<=N[1];j++)for(let k=-N[2];k<=N[2];k++)for(let u=0;u<8;u++){const p=[i,j,k].map((m,a)=>2*m*size[a]+((u>>a)&1?-src[a]:src[a])-ear[a]),order=[i,j,k].reduce((o,m,a)=>o+Math.abs(2*m-((u>>a)&1)),0);if(order<3)continue;
+        const d=Math.hypot(...p);if(d>far)continue;const t=d/343*sr,e=share/(d*d)*sr,side=p[0]/d,w=Math.max(20,sr*.0009*order),wide=Math.min(early,Math.ceil(t+w*5));
+        for(let q=Math.ceil(t);q<wide;q++){const v=e/w*Math.exp(-(q-t)/w);l[q]+=v*(1-.6*side);h[q]+=v*(1+.6*side)}}
+      for(let i=0;i<early;i++){const u=i/sr/pre,rough=.75*(1-Math.exp(-u*u)),mix=(i/early)**2,fill=rough+(1-rough)*mix;L[i]*=Math.sqrt(fill+(1-fill)*Math.min(12,l[i]));R[i]*=Math.sqrt(fill+(1-fill)*Math.min(12,h[i]))}}
+    else for(let i=0;i<early;i++){const on=clamp(i/sr/pre-.5,0,1);L[i]*=on;R[i]*=on}
+    for(let i=0;i<n;i++){const e=Math.exp(-6.91*i/(own*sr))*Math.min(1,(n-i)/(.3*n));L[i]*=e;R[i]*=e}
+    /* a small room's own notes, each as loud as the wash it stands in for. Hard little rooms boom on them */
+    if(join){const S=2*(X*Z+X*H+Z*H),edge=4*(X+Z+H),ear=[.41,Math.min(.8,1.6/H),.37],src=[.23,Math.min(.7,1.1/H),.81],M=size.map(d=>Math.ceil(join*1.4*2*d/343)),boom=hard?1.5:1,few=Math.ceil(n/8)+4,l=new Float64Array(few),h=new Float64Array(few); /* worked out at an eighth of the rate, then filled in: they are all low */
+      for(let i=0;i<=M[0];i++)for(let j=0;j<=M[1];j++)for(let k=0;k<=M[2];k++){const f=343/2*Math.hypot(i/X,j/H,k/Z);if(f<28||f>join*1.4)continue;const many=4*Math.PI*r.V*f*f/343**3+Math.PI*S*f/(2*343**2)+edge/(8*343);
+        let shape=1;[i,j,k].forEach((m,a)=>{if(m)shape*=2*Math.cos(Math.PI*m*ear[a])*Math.cos(Math.PI*m*src[a])});
+        const a=clamp(shape,-2.2,2.2)*2*loud(f)*boom/Math.sqrt(sr*many)/Math.sqrt(1+(f/join)**8),d=Math.exp(-6.91*8/(lasts(f)*sr)),w=2*Math.PI*f*8/sr,c=2*Math.cos(w)*d,turn=.25*rnd()*f/250;let y1=0,y2=-a*Math.sin(w)/d,z1=a*Math.sin(turn),z2=a*Math.sin(turn-w)/d;
+        for(let q=0;q<few;q++){const y=c*y1-d*d*y2,z=c*z1-d*d*z2;l[q]+=y1;h[q]+=z1;y2=y1;y1=y;z2=z1;z1=z}}
+      for(const [slow,out] of [[l,L],[h,R]])for(let q=0,i=0;q<few-3;q++){const p=q?slow[q-1]:0,a=slow[q],b=slow[q+1],e=slow[q+2];for(let j=0;j<8&&i<n;j++,i++){const u=j/8;out[i]+=a+.5*u*(b-p+u*(2*p-5*a+4*b-e+u*(3*(a-b)+e-p)))}}}
+    /* two hard walls facing each other: a clap goes back and forth between them, each pass duller and more blurred than the last */
+    const near=Math.min(X,Z),flat=r.flutter??(shut&&Math.max(...PBSpace.materials[r.wall]?.soak||[1])<.12&&near>1.6&&near<6&&Math.max(X,Z)>near*2.5?.62:0);
+    if(flat){const gap=2*near/343*sr,ks=r.wall==='tile'||r.wall==='metal'?1:.8,grain=new Float64Array(400);for(let j=0;j<400;j++)grain[j]=j?rnd():1.5;
+      for(let h=1;h*gap<n-400&&Math.pow(flat,h)>.002;h++){const i=Math.floor(h*gap),long=Math.min(80,5+h*2.5),k=1-Math.exp(-2*Math.PI*5500/Math.sqrt(1+h*.35)/sr),a=.42*ks*Math.pow(flat,h)/Math.sqrt(long*.35)/Math.sqrt(k);let l1=0,l2=0;for(let j=0;j<400;j++){l1+=k*(grain[j]*Math.exp(-j/long)-l1);l2+=k*(l1-l2);const y=a*l2;L[i+j]+=y*(h&1?1:.45);R[i+j]+=y*(h&1?.45:1)}}}
     return b}
   /* things that answer back with a sound of their own. Each is worked out once, for a clap of 1 at its mouth */
   function reply(ctx,a){const sr=ctx.sampleRate,pipe=a.kind==='pipe',far=pipe?2*(a.block??a.length??30)/343:2*(a.far??0)/343,secs=pipe?far*3+.35:a.kind==='stairs'?.3:far*2+.1,n=Math.ceil(secs*sr),b=ctx.createBuffer(1,n,sr),d=b.getChannelData(0);
@@ -253,7 +297,7 @@ const PBWorld=(()=>{
     around(){const e=this.ear,sp=this.space,L=this.here;
       if(this.near()&&(this.turn%4===1||this.turn<3)){ /* the nearest surfaces, for the first echoes */
         const a=sp.around(e.x,e.z),p=this.push,fl=sp.ground(e.x,e.z),k=.62+.17*p,key=[a.left,a.right,a.front,a.back,L.id,fl,p].map(v=>typeof v==='number'?v.toFixed(1):v).join();
-        if(key!==this.box){this.box=key;const soak=PBSpace.materials[L.wall]?.soak[2]??.1;this.walls({...a,up:Math.max(.4,L.high-e.y),down:e.y,walls:L.open||L.dead?0:Math.min(.94,L.back(L.wall,k)),floor:L.dead?0:Math.min(.9,L.back(fl,.62)),hz:clamp(11000*(1-soak)**2,1500,10000)})}}
+        if(key!==this.box){this.box=key;const soak=PBSpace.materials[L.wall]?.soak[2]??.1;this.walls({...a,up:Math.max(.4,L.high-e.y),down:e.y,walls:L.open||L.dead?0:Math.min(.94,L.back(L.wall,k)),floor:L.dead?0:Math.min(.9,L.back(fl,.62)),hz:clamp(9000*(1-soak)**2,1200,8000)})}}
       /* near an open doorway you begin to hear the next room as if you were in it */
       const share=new Map([[L,1]]);for(const d of sp.doors){const o=d.a===L.id?d.b:d.b===L.id?d.a:null;if(!o)continue;const n=d.across==='x'?'z':'x',away=Math.abs(e[n]-d.at[n]),side=Math.max(0,Math.abs(e[d.across]-d.at[d.across])-d.w*.3);const s=.5*d.open*clamp(1-Math.hypot(away,side*1.5)/1.1,0,1),r=sp.byId[o];if(s>0){share.set(r,Math.max(share.get(r)||0,s));share.set(L,Math.min(share.get(L),1-s))}}
       this.shares=share}
