@@ -6,13 +6,14 @@
 const PBSpace=(()=>{
   const EPS=.02,EAR=1.6,hyp=Math.hypot,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),db=a=>Math.pow(10,-a/20);
   /* What things are made of, at 250 Hz, 1 kHz and 4 kHz. soak: share of a sound lost each time it bounces. stop: decibels lost going through.
+     rough: share of a 1 kHz sound scattered at a bounce instead of mirrored, half that at 250 Hz and twice at 4 kHz.
      Real stone stops nearly everything; these figures let a little through, because a game needs you to know someone is there. */
   const materials={
-    stone:{soak:[.045,.055,.09],stop:[12,25,44]},  brick:{soak:[.05,.07,.1],stop:[12,25,42]},     concrete:{soak:[.03,.04,.06],stop:[14,30,48]},
-    tile:{soak:[.02,.025,.04],stop:[12,25,42]},    metal:{soak:[.05,.035,.04],stop:[8,20,34]},    glass:{soak:[.12,.06,.04],stop:[6,14,25]},
-    wood:{soak:[.16,.12,.14],stop:[6,13,27]},      plaster:{soak:[.12,.09,.1],stop:[8,18,32]},    earth:{soak:[.25,.5,.65],stop:[15,34,54]},
-    grit:{soak:[.2,.4,.55],stop:[14,30,48]},       cloth:{soak:[.3,.65,.8],stop:[1.5,5,12]},      carpet:{soak:[.15,.45,.7],stop:[3,8,16]},
-    books:{soak:[.3,.5,.6],stop:[9,20,34]},        water:{soak:[.01,.015,.03],stop:[20,40,60]},   sky:{soak:[1,1,1],stop:[0,0,0]}};
+    stone:{rough:0.2,soak:[.045,.055,.09],stop:[12,25,44]},  brick:{rough:0.25,soak:[.05,.07,.1],stop:[12,25,42]},     concrete:{rough:0.1,soak:[.03,.04,.06],stop:[14,30,48]},
+    tile:{rough:0.1,soak:[.02,.025,.04],stop:[12,25,42]},    metal:{rough:0.15,soak:[.05,.035,.04],stop:[8,20,34]},    glass:{rough:0.05,soak:[.12,.06,.04],stop:[6,14,25]},
+    wood:{rough:0.2,soak:[.16,.12,.14],stop:[6,13,27]},      plaster:{rough:0.1,soak:[.12,.09,.1],stop:[8,18,32]},    earth:{rough:0.5,soak:[.25,.5,.65],stop:[15,34,54]},
+    grit:{rough:0.5,soak:[.2,.4,.55],stop:[14,30,48]},       cloth:{rough:0.5,soak:[.3,.65,.8],stop:[1.5,5,12]},      carpet:{rough:0.3,soak:[.15,.45,.7],stop:[3,8,16]},
+    books:{rough:0.6,soak:[.3,.5,.6],stop:[9,20,34]},        water:{rough:0.05,soak:[.01,.015,.03],stop:[20,40,60]},   sky:{soak:[1,1,1],stop:[0,0,0]}};
   /* The late sound is worked out in nine octaves, 63 Hz to 16 kHz. Materials are given at three of them and spread over the rest the way measured walls behave: a little more lost in the deep bass, more and more towards the top.
      AIR9: decibels lost per metre by the air itself, 15 degrees and 60% damp (ISO 9613-1). It is why nothing above 8 kHz rings for much over a second in any real place, however hard the walls. */
   const OCT=[63,125,250,500,1000,2000,4000,8000,16000], AIR9=[.00012,.00042,.0012,.0023,.0041,.0095,.0306,.11,.367],
@@ -142,6 +143,16 @@ const PBSpace=(()=>{
       for(const m of a.more){const g=(db(m.loss[1])/Math.max(.5,m.gain))**2;if(g>e*2)from={x:m.x,z:m.z};e+=g}
       const k=rooms*rooms*db(25*Math.abs((t.start.under||0)-(q.under||0)))**2;if(a.home===a.here)e+=a.here.E[1]*a.far**2*k;else{e+=(a.into*db(Math.max(0,a.air?.loss[1]||0)))**2*a.here.E[1]*k;const s=this.spill(t,a.home);if(s)e+=(s.amp*db(s.loss[1]))**2*a.home.E[1]*k}
       return{e,from:from||{x:q.x,z:q.z},a}}
+    /* the flat surface on each side of a pair of ears that sends back a first echo: the wall of the room, or something broad standing nearer. Distance, what it is made of, and where along it there is anything */
+    sides(e){const r=this.at(e.x,e.z),box=!this.cover&&!r.round&&!r.dead&&this.in(r,e.x,e.z),O=[['x',-1],['x',1],['z',-1],['z',1]];if(!box||r.open)return null;
+      return O.map(([ax,s])=>{const w=ax==='x'?'z':'x',at=r[ax][s<0?0:1];let o={ax,s,at,d:Math.max(.2,(at-e[ax])*s),lo:r[w][0],hi:r[w][1],mat:r.wall};
+        for(const p of this.props){if(p.high<1.4||p[w][1]-p[w][0]<1.2||e[w]<p[w][0]||e[w]>p[w][1])continue;const f=p[ax][s<0?1:0],d=(f-e[ax])*s;if(d>.05&&d<o.d)o={ax,s,at:f,d,lo:p[w][0],hi:p[w][1],mat:p.mat,prop:p}}
+        return o})}
+    /* how much of each of them one sound can use: the place it would bounce has to be there, and in plain view of both. The edge of an opening is a blend a few tens of centimetres wide, as it is for real sound */
+    bounce(sides,e,q){return sides.map(o=>{const {ax,s,at}=o,w=ax==='x'?'z':'x',a=(at-e[ax])*s,b=(at-q[ax])*s;if(b<=0||a<=0)return 0;const u=a/(a+b),c=e[w]+(q[w]-e[w])*u,m=.35,hit=(lo,hi)=>clamp((Math.min(c-lo,hi-c)+m)/(2*m),0,1);let k=o.prop?hit(o.lo,o.hi):1;
+        if(!o.prop){for(const d of this.doors)if(d.across===w&&Math.abs(d.at[ax]-at)<=Math.abs(d.deep[1]-d.deep[0])/2+.3)k*=1-d.open*hit(d.span[0],d.span[1]);
+          for(const r of this.rooms)if(r!==this.at(e.x,e.z)&&this.in(r,ax==='x'?at+s*.3:c,ax==='x'?c:at+s*.3))if(!this.doors.some(d=>d.a===r.id||d.b===r.id))k=0} /* rooms that run into each other have no wall there */
+        if(k<.02)return 0;const P={[ax]:at-s*.06,[w]:clamp(c,o.lo+.05,o.hi-.05),y:EAR},hide=(x,y)=>this.props.some(p=>p!==o.prop&&this.#blocks(p,x,y));return hide(e,P)||hide(q,P)?0:k})}
     /* metres to the first surface on each side, looking through open doorways */
     around(x,z){const step=(dx,dz)=>{let d=0;const a={x,z};while(d<28){const n=d+.5;const s=this.see(a,{x:x+dx*n,z:z+dz*n});if(!s||s.doors.some(o=>o.open<.5))break;d=n}let lo=d,hi=d+.5;for(let i=0;i<8;i++){const m=(lo+hi)/2,s=this.see(a,{x:x+dx*m,z:z+dz*m});if(s&&!s.doors.some(o=>o.open<.5))lo=m;else hi=m}return Math.max(.3,lo)};return{left:step(-1,0),right:step(1,0),front:step(0,-1),back:step(0,1)}}
   }
@@ -239,16 +250,18 @@ const PBWorld=(()=>{
     volume(g,secs=.1){this.g=g;this.level.gain.setTargetAtTime(g,this.w.ctx.currentTime,Math.max(.005,secs/3))}
     ask(n,g){let s=this.asks?.get(n);if(!s){if(g<.03||this.loop&&!this.answered)return;s=this.w.ctx.createGain();s.gain.value=g;this.level.connect(s);s.connect(n.bus);(this.asks||=new Map).set(n,s);s.gain.want=g}else this.w.glide(s.gain,g)}
     send(room,g,gap=0){let s=this.sends.get(room);if(!s){if(g<QUIET)return;s=this.w.ctx.createGain();s.wait=this.w.ctx.createDelay(.06);s.wait.delayTime.value=gap;s.wait.want=gap;s.gain.value=0;s.lp=this.w.ctx.createBiquadFilter();s.lp.type='lowpass';s.lp.Q.value=-3;s.lp.frequency.value=20000;this.level.connect(s.lp);s.lp.connect(s);s.connect(s.wait);s.wait.connect(this.w.room(room).bus);this.sends.set(room,s);s.fresh=true}if(this.fresh||s.fresh&&this.age<2){s.gain.value=g;s.fresh=false}else this.w.glide(s.gain,g);if(gap||s.wait.want)this.w.set(s.wait.delayTime,gap,this.fresh)}
+    /* tell a voice which walls it can use, when that has changed */
+    bounce(v,q){const w=this.w;if(!v?.pan.sides||!w.sides)return void(v?.used4&&(v.pan.sides(1,1,1,1),v.used4=null));const e=w.ear,k=e.x.toFixed(1)+','+e.z.toFixed(1)+','+q.x.toFixed(1)+','+q.z.toFixed(1)+','+w.space.version;if(k===v.where)return;v.where=k;const b=w.space.bounce(w.sides,e,q).map(x=>+x.toFixed(2)),o=b.join();if(o!==v.used4){v.used4=o;v.pan.sides(...b)}}
     /* how long the room waits before answering something this far off */
     gap(r,far){return r.open||r.dead||r.tank?0:(1-WAIT)*clamp(r.free/343,.002,.05)*Math.max(0,1-far/r.free)}
     update(snap){if(this.ended)return;const w=this.w,f=this.follow;if(f){this.x=f.x;this.z=f.z}this.fresh=snap;this.age++;
-      if(this.mine){const p=this.mine;if(!this.air){this.air=w.voice();this.level.connect(this.air.lp)}const n=this.air;w.set(n.pan.positionX,p.x,snap);w.set(n.pan.positionY,p.y,snap);w.set(n.pan.positionZ,p.z,snap);w.set(n.g.gain,1/Math.max(.5,Math.hypot(p.x,p.y,p.z)),snap);w.set(n.pan.echo,this.echo,snap);this.send(w.here,this.wet*(1+.7*w.push),this.gap(w.here,0)); /* you hear a room best by what it does to you */ for(const r of this.sends.keys())if(r!==w.here)this.send(r,0);for(const n of w.answers.values())this.ask(n,n.at?db(n.at.loss[1])/Math.max(1,n.at.len):0);return}
+      if(this.mine){const p=this.mine;if(!this.air){this.air=w.voice();this.level.connect(this.air.lp)}const n=this.air;w.set(n.pan.positionX,p.x,snap);w.set(n.pan.positionY,p.y,snap);w.set(n.pan.positionZ,p.z,snap);w.set(n.g.gain,1/Math.max(.5,Math.hypot(p.x,p.y,p.z)),snap);w.set(n.pan.echo,this.echo,snap);this.bounce(n,w.ear);this.send(w.here,this.wet*(1+.7*w.push),this.gap(w.here,0)); /* you hear a room best by what it does to you */ for(const r of this.sends.keys())if(r!==w.here)this.send(r,0);for(const n of w.answers.values())this.ask(n,n.at?db(n.at.loss[1])/Math.max(1,n.at.len):0);return}
       const a=this.now=w.space.arrive(w.tree,this),loss=a.air&&[...a.air.loss];
       /* a voice or a lamp facing away is duller */
       if(loss&&this.facing!=null){const to=Math.atan2(w.ear.x-this.x,-(w.ear.z-this.z)),k=(1-Math.cos(to-this.facing))/2;loss[0]+=2*k;loss[1]+=5*k*(1+.3*w.push);loss[2]+=11*k*(1+.3*w.push)}
       if(loss&&this.plain){loss[0]*=.7;loss[2]=Math.min(loss[2],loss[0]+15)}
       const near=len=>this.ref/Math.max(.45,this.ref*.35,len),still=hum(this.hum,w.ear),ga=a.air?near(a.air.gain??a.air.len)*db(loss[0])*still:0,gt=a.wall?near(a.wall.len)*db(a.wall.loss[0]):0;this.heard=Math.max(ga,gt)*this.g;
-      this.air=this.way(this.air,a.air,ga,loss,this.echo*(a.home===a.here?1:.35),snap);this.through=this.way(this.through,a.wall,gt>ga*.3?gt:0,a.wall?.loss,.12,snap&&!this.air);
+      this.air=this.way(this.air,a.air,ga,loss,this.echo*(a.home===a.here?1:.35),snap);if(this.air&&a.air)this.bounce(this.air,a.home===a.here&&a.air.seen?this:a.air);this.through=this.way(this.through,a.wall,gt>ga*.3?gt:0,a.wall?.loss,.12,snap&&!this.air);
       for(const m of a.more)this.extra(m,near(m.gain)*db(m.loss[0]),snap);if(this.extras)for(const [k,v] of this.extras)if(v.used!==this.age){w.glide(v.g.gain,0);if(this.age-v.used>40){this.extras.delete(k);this.level.disconnect(v.hp);w.drop(v)}}
       for(const n of w.answers.values())this.ask(n,n.v?1/Math.max(1,Math.hypot(this.x-n.a.x,this.z-n.a.z))*(a.home===w.space.at(n.a.x,n.a.z)?1:a.into*db(Math.max(0,a.air?.loss[1]||0)))*this.ref:0);
       const wet=this.wet*this.ref*a.far*still*db(26*Math.abs((this.under||0)-(w.ear.under||0)));const out=a.home===a.here||w.shares.get(a.home)>0||w.spill(a.home);this.send(a.home,out?wet:0,a.home===a.here?this.gap(a.home,a.air?.len||0):0);if(a.home!==a.here){this.send(a.here,wet*a.into*(loss?db(Math.max(0,loss[0])):0));const f=this.sends.get(a.here)?.lp;if(f)w.set(f.frequency,cutoff(loss),snap)} /* the room rings with what got through the door, not with what was said */
@@ -271,7 +284,7 @@ const PBWorld=(()=>{
     listener(x,z,h=this.ear.h){const e=this.ear,first=!this.tree;e.x=x;e.z=z;e.h=h;this.tree=this.space.from(e);if(this.here!==this.tree.room||this.tree!==this.was){this.spills.clear();this.was=this.tree}this.here=this.tree.room;if(first||e.h!==this.faced){this.faced=h;this.face(h)}return this.here}
     /* the three places that speak to pb3d itself, so another panner can stand in for it */
     face(h){PB3D.heading(this.ctx,h)}
-    walls(o){PB3D.room(this.ctx,o)}
+    walls(o){PB3D.walls(this.ctx,o)}
     near(){return true}
     glide(p,v){this.set(p,v,false)}
     set(p,v,snap){if(!snap&&p.want!==undefined&&Math.abs(p.want-v)<=Math.abs(v)*.004+1e-5)return;const t=this.ctx.currentTime;if(snap||p.want===undefined){p.cancelScheduledValues(t);p.setValueAtTime(v,t)}else p.setTargetAtTime(v,t,.028);p.want=v}
@@ -308,8 +321,11 @@ const PBWorld=(()=>{
     /* what is round the listener: the walls near by, and how much of the next room is already here */
     around(){const e=this.ear,sp=this.space,L=this.here;
       if(this.near()&&(this.turn%4===1||this.turn<3)){ /* the nearest surfaces, for the first echoes */
-        const a=sp.around(e.x,e.z),p=this.push,fl=sp.ground(e.x,e.z),k=.62+.17*p,key=[a.left,a.right,a.front,a.back,L.id,fl,p].map(v=>typeof v==='number'?v.toFixed(2):v).join();
-        if(key!==this.box){this.box=key;const soak=PBSpace.materials[L.wall]?.soak[2]??.1;this.walls({...a,up:Math.max(.4,L.high-e.y),down:e.y,walls:L.open||L.dead?0:Math.min(.94,L.back(L.wall,k)),floor:L.dead?0:Math.min(.9,L.back(fl,.62)),hz:clamp(9000*(1-soak)**2,1200,8000)})}}
+        const S=this.sides=sp.sides(e),a=S?{left:S[0].d,right:S[1].d,front:S[2].d,back:S[3].d}:sp.around(e.x,e.z),p=this.push,fl=sp.ground(e.x,e.z),k=.62+.17*p,none=L.open||L.dead;
+        /* what a surface sends straight back: what it doesn't soak up, less what its roughness scatters. The scattered part is in the room's own sound */
+        const give=(m,k)=>{const M=PBSpace.materials[m]||(typeof m==='object'&&m)||PBSpace.materials.stone,r=M.rough??.15;return (M.soak.length===9?[M.soak[2],M.soak[4],M.soak[6]]:M.soak).map((v,i)=>Math.sqrt(Math.max(0,1-Math.min(1,v+(L.full??.03)*.5))*(1-Math.min(.9,r*[.5,1,2][i])))*k)},zero=[0,0,0];
+        const d=[a.left,a.right,a.front,a.back,Math.max(.4,L.high-e.y),e.y],w=[0,1,2,3].map(i=>none?zero:give(S?S[i].mat:L.wall,k)),v=[...d,...w.flat(),...(none?zero:give(L.roof??L.wall,k)),...(L.dead?zero:give(fl,.66))],key=v.map(x=>x.toFixed(2)).join();
+        if(key!==this.box){this.box=key;this.walls(v)}}
       /* near an open doorway you begin to hear the next room as if you were in it */
       const share=new Map([[L,1]]);for(const d of sp.doors){const o=d.a===L.id?d.b:d.b===L.id?d.a:null;if(!o)continue;const n=d.across==='x'?'z':'x',away=Math.abs(e[n]-d.at[n]),side=Math.max(0,Math.abs(e[d.across]-d.at[d.across])-d.w*.3);const s=.5*d.open*clamp(1-Math.hypot(away,side*1.5)/1.1,0,1),r=sp.byId[o];if(s>0){share.set(r,Math.max(share.get(r)||0,s));share.set(L,Math.min(share.get(L),1-s))}}
       this.shares=share}
@@ -327,6 +343,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);return new World(ctx,o)}
-  return{create,World,ring,reply,wire,cutoff,version:'2.3.1'};
+  return{create,World,ring,reply,wire,cutoff,version:'2.4'};
 })();
 globalThis.PBWorld=PBWorld;

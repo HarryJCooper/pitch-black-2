@@ -1,7 +1,8 @@
 /* pb3d 2: a binaural renderer for games, in plain C. Builds for the web (WebAssembly) and natively.
    Each sound:  direct path = smooth fractional delay per ear + 128-tap measured head filter, blended between the four nearest of 2,664 directions,
                 + closeness shelf (near.h), + optional travel time, which gives the pitch shift of something driving past;
-                echoes = 6 first and 12 second reflections in a box room that stays put when the listener turns, each late, duller and from its own side;
+                echoes = 6 first and 12 second reflections in a box room that stays put when the listener turns, each late, from its own side,
+                and coloured by the walls it met, each of which has its own bass, middle and treble; a sound can be told which walls it cannot use;
                 width = decorrelated copies spread round the sound, for things bigger than a point.
    Echoes and width go to 30 fixed directions shared by every sound, so they cost little each. The host plays those once per block with room().
    The late reverberation is left to the host, which can share one tail. */
@@ -23,12 +24,12 @@
 #define SQ 128
 #define PI 3.14159265358979f
 typedef struct { float d[2]; int from, n; } Dl;
-typedef struct { float dl, w[NV]; } Echo;
-typedef struct { int on, fresh, wr, idle, ver; float far, vel; int still; float ring[3][2*RING], lp1, lp2, p[5], sh[2][2], shz[2], dl[2], c[2][T], h[2][T-1+B]; Echo e[NE]; } Src;
+typedef struct { float dl, w[NV], r[3]; } Echo;
+typedef struct { int on, fresh, wr, idle, ver; float far, vel; int still, glide; float vis[4], see[4]; float ring[3][2*RING], lp1, lp2, p[5], sh[2][2], shz[2], dl[2], c[2][T], h[2][T-1+B]; Echo e[NE]; } Src;
 typedef struct { float itd[EL][AZ], h[EL][AZ][T]; } Head;
 static Src S[NS]; static float sinc[SQ+1][SP];
 static float V[NV][3]; static float vf[2][NV][R]; static int vd[2][NV], vlive[NG][NV]; static float bus[2][NG][NV][B], vh[NG][NV][R+64+B]; static int used[2][NG][NV];
-static float fs=48000, wall[6]={3,3,3,3,1.8f,1.6f}, goal[6]={3,3,3,3,1.8f,1.6f}, way[6]={3,3,3,3,1.8f,1.6f}, gw=0, gf=0, dull=.5f, cy=1, sy=0, M[9]={1,0,0,0,1,0,0,0,1}, headsize=1; static int ver=1, order=18;
+static float fs=48000, wall[6]={3,3,3,3,1.8f,1.6f}, goal[6]={3,3,3,3,1.8f,1.6f}, way[6]={3,3,3,3,1.8f,1.6f}, back[6][3], keepA=.09f, keepB=.3f, cy=1, sy=0, M[9]={1,0,0,0,1,0,0,0,1}, headsize=1; static int ver=1, order=18;
 API Head table[1]; API short pack[EL*AZ*T]; API float packitd[EL*AZ], in[B], out[2*B], gout[NG][2*B];
 API int tablesize(void){ return sizeof(Head)/4; }
 
@@ -52,13 +53,19 @@ static void shared(void){  /* filters for the 30 shared directions */
   int k=0; for(int i=0;i<12;i++,k++){ float a=i*PI/6; V[k][0]=sinf(a);V[k][1]=0;V[k][2]=-cosf(a); } for(int s=-1;s<2;s+=2) for(int i=0;i<8;i++,k++){ float a=(i+.5f)*PI/4,c=.70710678f; V[k][0]=sinf(a)*c;V[k][1]=s*c;V[k][2]=-cosf(a)*c; } V[28][1]=1;V[29][1]=-1;
   for(int v=0;v<NV;v++){ float l[T],r[T],d=aim(V[v][0],V[v][1],V[v][2]?V[v][2]:-1e-6f,T,l,r); vd[0][v]=(int)(24+d*.5f+.5f); vd[1][v]=(int)(24-d*.5f+.5f); for(int n=0;n<R;n++){ float w=n<R-16?1:.5f+.5f*cosf(PI*(n-(R-16))/16); vf[0][v][n]=l[n]*w; vf[1][v][n]=r[n]*w; } }
 }
-API void start(float rate,float size){ fs=rate; headsize=size;  /* after table is filled */
+API void start(float rate,float size){ fs=rate; headsize=size; keepA=1-expf(-2*PI*500/fs); keepB=1-expf(-2*PI*2000/fs);  /* after table is filled */
   for(int i=0;i<=SQ;i++){ double s=0; for(int k=0;k<SP;k++){ double t=k-(SP/2-1)-(double)i/SQ, w=fabs(t)<SP/2.?.5+.5*cos(PI*t/(SP/2.)):0; sinc[i][k]=(fabs(t)<1e-9?1:sin(PI*.92*t)/(PI*.92*t))*w; s+=sinc[i][k]; } for(int k=0;k<SP;k++) sinc[i][k]/=s; }
   shared(); ver++; }
 /* metres from the listener to each surface; how much walls and floor give back (0 = open air); treble they keep, Hz */
 /* a game measures the walls a few times a second. Walking towards one, they glide between measurements, because a step of ten centimetres is a chirp in every echo.
    A big change is a different wall, which the echoes cross over to */
-API void set_room(float left,float right,float front,float back,float up,float down,float walls,float floor,float hz){ float w[6]={left,right,front,back,up,down}; for(int k=0;k<6;k++){ goal[k]=w[k]; if(fabsf(w[k]-wall[k])>.6f) wall[k]=way[k]=w[k]; } gw=walls; gf=floor; dull=1-expf(-2*PI*hz/fs); ver++; }
+API float walls[24]; /* metres to each of the six surfaces, then what each gives back in bass, middle and treble (250 Hz, 1 kHz, 4 kHz): left, right, front, back, up, down */
+API void set_walls(void){ for(int k=0;k<6;k++){ float w=walls[k]; goal[k]=w; if(fabsf(w-wall[k])>.6f) wall[k]=way[k]=w; for(int j=0;j<3;j++) back[k][j]=walls[6+3*k+j]; } ver++; }
+/* the simple way: every side alike, and one figure for the treble they keep, Hz */
+API void set_room(float left,float right,float front,float rear,float up,float down,float side,float floor,float hz){ float w[6]={left,right,front,rear,up,down}; static const float f[3]={250,1000,4000};
+  for(int k=0;k<6;k++){ walls[k]=w[k]; for(int j=0;j<3;j++) walls[6+3*k+j]=(k==5?floor:side)/sqrtf(1+f[j]*f[j]/(hz*hz)); } set_walls(); }
+/* how much of each side wall this sound can really use, 0 to 1: a doorway, or a pillar in between, leaves nothing to bounce off */
+API void src_see(int i,float l,float r,float f,float b){ if(i<0||i>=NS)return; float v[4]={l,r,f,b}; memcpy(S[i].see,v,sizeof v); if(S[i].fresh) memcpy(S[i].vis,v,sizeof v); S[i].glide=1; }
 API void set_heading(float h){ cy=cosf(h); sy=sinf(h); ver++; }          /* which way the listener faces inside the room, radians, to the right */
 API void set_order(int n){ order=n<0?0:n>18?18:n; ver++; }
 API void set_head(float yaw,float pitch,float roll){                      /* tracked head on top of that: right, up, tilt to the right */
@@ -67,7 +74,7 @@ API void set_head(float yaw,float pitch,float roll){                      /* tra
   float r[3]={a,0,b},bk[3]={-b,0,a}; float u[3]={0,1,0}, fb[3]={bk[0]*c-u[0]*d*1,-d,bk[2]*c}, uu[3]={bk[0]*d,c,bk[2]*d};
   for(int i=0;i<3;i++){ M[i]=r[i]*e-uu[i]*f; M[3+i]=uu[i]*e+r[i]*f; M[6+i]=fb[i]; } ver++; }
 static void turn(float*p){ float x=p[0],y=p[1],z=p[2]; p[0]=M[0]*x+M[1]*y+M[2]*z; p[1]=M[3]*x+M[4]*y+M[5]*z; p[2]=M[6]*x+M[7]*y+M[8]*z; }
-API int src_new(void){ for(int i=0;i<NS;i++) if(!S[i].on){ memset(&S[i],0,sizeof(Src)); S[i].on=S[i].fresh=1; return i; } return -1; }
+API int src_new(void){ for(int i=0;i<NS;i++) if(!S[i].on){ memset(&S[i],0,sizeof(Src)); S[i].on=S[i].fresh=1; for(int k=0;k<4;k++) S[i].vis[k]=S[i].see[k]=1; return i; } return -1; }
 API void src_free(int i){ if(i>=0&&i<NS) S[i].on=0; }
 
 static void shelf(float d,float lat,float g[2]){ /* lat: cosine of the angle between the sound and this ear */
@@ -94,16 +101,19 @@ static void fir(const float*x,const float*c0,const float*c1,int taps,int still,f
   for(int k=0;k<taps;k+=4){ float a=c0[k],b=c0[k+1],c=c0[k+2],d=c0[k+3]; const float*q=x+taps-4-k; for(int n=0;n<B;n++) t[n]+=q[n+3]*a+q[n+2]*b+q[n+1]*c+q[n]*d; }
   for(int n=0;n<B;n++){ float u=(n+1)/(float)B; o[n]+=s[n]*u+t[n]*(1-u); }
 }
+/* one echo: the three rings in the shares that its walls leave */
+static void mix(Src*s,Echo*e,float from,float to,const float*r,float*o){ memset(o,0,B*4); for(int j=0;j<3;j++){ float a=e->r[j],u=(r[j]-a)/B; if(a==0&&r[j]==0) continue; float t[B]; tap2(s->ring[j],s->wr,from,to,t); for(int n=0;n<B;n++) o[n]+=t[n]*(a+u*(n+1)); } }
 static void put(float*ring,int wr,const float*x){ memcpy(ring+wr,x,B*4); memcpy(ring+wr+RING,x,B*4); }
 /* in -> out[0..B) left, out[B..2B) right; echoes and width -> shared directions of this group. half: which of two buffers to fill, alternating
    every block; the host plays the other. Returns 0 once the sound has rung out. */
 API int run(int id,int group,int half,int silent,float x,float y,float z,float echo,float width,float travel){
   memset(out,0,sizeof out); if(id<0||id>=NS) return 0; Src*s=&S[id]; s->idle=silent?s->idle+1:0; if(s->idle>RING/B) return 0; group&=NG-1; half&=1;
   static const float zero[B]; const float*x0=silent?zero:in; put(s->ring[0],s->wr,x0);
-  { float a[B],b[B],q=s->lp1,r=s->lp2; for(int n=0;n<B;n++){ q+=dull*(x0[n]-q)+1e-20f; r+=dull*(q-r)+1e-20f; a[n]=q; b[n]=r; } s->lp1=q; s->lp2=r; put(s->ring[1],s->wr,a); put(s->ring[2],s->wr,b); }
+  { float a[B],b[B],q=s->lp1,r=s->lp2; for(int n=0;n<B;n++){ q+=keepB*(x0[n]-q)+1e-20f; r+=keepA*(x0[n]-r)+1e-20f; a[n]=q; b[n]=r; } s->lp1=q; s->lp2=r; put(s->ring[1],s->wr,a); put(s->ring[2],s->wr,b); }
   /* the distance used for travel time glides, because games move things in steps and steps would warble */
   float go=travel*sqrtf(x*x+y*y+z*z), off=go-s->far, dt=B/fs; if(s->fresh||fabsf(off)>12){ s->far=go; s->vel=0; off=0; } else { s->vel+=dt*25*(25*off-2*s->vel); s->far+=dt*s->vel; }
   if(fabsf(off)<.002f&&fabsf(s->vel)<.01f){ s->far=go; s->vel=0; }
+  if(s->glide){ float k=1-expf(-B/(.05f*fs)); int more=0; for(int j=0;j<4;j++){ float u=s->see[j]-s->vis[j]; if(fabsf(u)<.004f) s->vis[j]=s->see[j]; else { s->vis[j]+=u*k; more=1; } } s->ver=0; s->glide=more; }
   float now[5]={x,y,z,echo,width}; int first=s->fresh, still=!first&&s->ver==ver&&s->far==go&&s->vel==0&&!memcmp(now,s->p,sizeof now)&&s->still==0; s->still=s->far!=go; s->fresh=0; s->ver=ver; memcpy(s->p,now,sizeof now);
   float d=sqrtf(x*x+y*y+z*z); if(d<1e-3f){ d=1e-3f; x=y=0; z=-1e-3f; }
   if(width<0)width=0; if(width>1)width=1; float core=cosf(width*PI*.4f), fly=s->far/343*fs; const float base=SP+44*fs/48000; if(fly>RING*.5f)fly=RING*.5f;
@@ -115,15 +125,18 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
   if(!still){ /* where every echo and copy is now */
     float q[3]={cy*x-sy*z,y,sy*x+cy*z}, dn=d<.5f?.5f:d;   /* into the room's frame: facing right by h turns the room left by h */
     static const signed char pair[18][2]={{0,-1},{1,-1},{2,-1},{3,-1},{4,-1},{5,-1},{0,2},{0,3},{1,2},{1,3},{0,5},{1,5},{2,5},{3,5},{0,4},{1,4},{2,4},{3,4}};
-    for(int i=0;i<NE;i++){ Echo*e=&s->e[i]; float p[3],g,to,w[NV]={0}; 
-      if(i<18){ memcpy(p,q,sizeof p); g=i<order?echo:0; for(int j=0;j<2;j++){ int k=pair[i][j]; if(k<0)break; /* a wall between you and the sound has nothing to send back to you */ int ax=k<2?0:k<4?2:1, sg=(k==0||k==2||k==5)?-1:1; float a=sg*q[ax],m=wall[k]; if(a>m){ g*=a<m+.5f?1-2*(a-m):0; } if(m<a+.1f)m=a+.1f; p[ax]=sg*(2*m-a); g*=k==5?gf:gw; }
-        float r=sqrtf(p[0]*p[0]+p[1]*p[1]+p[2]*p[2]); g*=dn/(r>dn?r:dn); to=base+fly+(r-d)/343*fs; float a=p[0],b=p[2]; p[0]=cy*a+sy*b; p[2]=-sy*a+cy*b; }
+    for(int i=0;i<NE;i++){ Echo*e=&s->e[i]; float p[3],g,to,w[NV]={0},c3[3]={0},rr[3]; 
+      if(i<18){ memcpy(p,q,sizeof p); g=i<order?echo:0; for(int j=0;j<3;j++) c3[j]=1; for(int j=0;j<2;j++){ int k=pair[i][j]; if(k<0)break; /* a wall between you and the sound has nothing to send back to you */ int ax=k<2?0:k<4?2:1, sg=(k==0||k==2||k==5)?-1:1; float a=sg*q[ax],m=wall[k]; if(a>m){ g*=a<m+.5f?1-2*(a-m):0; } if(m<a+.1f)m=a+.1f; p[ax]=sg*(2*m-a); if(k<4) g*=s->vis[k]; for(int c=0;c<3;c++) c3[c]*=back[k][c]; }
+        float r=sqrtf(p[0]*p[0]+p[1]*p[1]+p[2]*p[2]); g*=dn/(r>dn?r:dn); c3[1]*=1-.0005f*(r-d); c3[2]*=r-d<200?expf(-.0035f*(r-d)):0; to=base+fly+(r-d)/343*fs; float a=p[0],b=p[2]; p[0]=cy*a+sy*b; p[2]=-sy*a+cy*b; }
       else { static const float off[6][3]={{.5f,0,113},{-.5f,0,197},{1,0,331},{-1,0,263},{0,.8f,419},{0,-.8f,157}}; const float*f=off[i-18]; float az=atan2f(x,-z)+f[0]*width*1.5f, el=atan2f(y,sqrtf(x*x+z*z))+f[1]*width; p[0]=sinf(az)*cosf(el); p[1]=sinf(el); p[2]=-cosf(az)*cosf(el);
-        g=width>0?sinf(width*PI*.4f)*.42f*(i&1?-1:1):0; to=base+fly+f[2]*fs/48000; }
-      to-=B+24; if(to<1)to=1; if(to>RING-2*B)to=RING-2*B; /* the shared directions run a block behind and 24 samples deep */ if(g){ turn(p); float l=1/sqrtf(p[0]*p[0]+p[1]*p[1]+p[2]*p[2]+1e-12f), sum=0; for(int v=0;v<NV;v++){ float c=(p[0]*V[v][0]+p[1]*V[v][1]+p[2]*V[v][2])*l-.72f; if(c>0){ w[v]=c*c; sum+=w[v]*w[v]; } } sum=g/sqrtf(sum+1e-20f); for(int v=0;v<NV;v++) w[v]*=sum; }
-      float tmp[B]; int any=0; for(int v=0;v<NV;v++) any|=(w[v]!=0)|(e->w[v]!=0); if(any){ tap2(s->ring[i<6?1:i<18?2:0],s->wr,(first||e->dl==0)?to:e->dl,to,tmp); for(int v=0;v<NV;v++) if(w[v]!=0||e->w[v]!=0){ float a=first?w[v]:e->w[v], st=(w[v]-a)/B,*o=bus[half][group][v]; for(int n=0;n<B;n++) o[n]+=tmp[n]*(a+st*(n+1)); used[half][group][v]=1; } }
-      memcpy(e->w,w,sizeof w); e->dl=to; } }
-  else for(int i=0;i<NE;i++){ Echo*e=&s->e[i]; float tmp[B]; int got=0; for(int v=0;v<NV;v++) if(e->w[v]!=0){ if(!got){ tap2(s->ring[i<6?1:i<18?2:0],s->wr,e->dl,e->dl,tmp); got=1; } float a=e->w[v],*o=bus[half][group][v]; for(int n=0;n<B;n++) o[n]+=tmp[n]*a; used[half][group][v]=1; } }
+        c3[0]=c3[1]=c3[2]=1; g=width>0?sinf(width*PI*.4f)*.42f*(i&1?-1:1):0; to=base+fly+f[2]*fs/48000; }
+      to-=B+24; if(to<1)to=1; if(to>RING-2*B)to=RING-2*B; /* the shared directions run a block behind and 24 samples deep */ if(g){ turn(p); float l=1/sqrtf(p[0]*p[0]+p[1]*p[1]+p[2]*p[2]+1e-12f), sum=0; for(int v=0;v<NV;v++){ float c=(p[0]*V[v][0]+p[1]*V[v][1]+p[2]*V[v][2])*l-.72f; if(c>0){ w[v]=c*c; sum+=w[v]*w[v]; } } sum=1/sqrtf(sum+1e-20f); for(int v=0;v<NV;v++) w[v]*=sum; }
+      rr[0]=g*c3[2]; rr[1]=g*(c3[1]-c3[2]); rr[2]=g*(c3[0]-c3[1]); /* the whole sound at treble strength, plus what the middle and the bass have over it */
+      if(first) memcpy(e->r,rr,sizeof rr);
+      if(!g) memcpy(w,e->w,sizeof w);
+      if(g||e->r[0]||e->r[1]||e->r[2]){ float tmp[B]; mix(s,e,(first||e->dl==0)?to:e->dl,to,rr,tmp); for(int v=0;v<NV;v++) if(w[v]!=0||e->w[v]!=0){ float a=first?w[v]:e->w[v], st=(w[v]-a)/B,*o=bus[half][group][v]; for(int n=0;n<B;n++) o[n]+=tmp[n]*(a+st*(n+1)); used[half][group][v]=1; } }
+      memcpy(e->w,w,sizeof w); memcpy(e->r,rr,sizeof rr); e->dl=to; } }
+  else for(int i=0;i<NE;i++){ Echo*e=&s->e[i]; if(!e->r[0]&&!e->r[1]&&!e->r[2]) continue; float tmp[B]; mix(s,e,e->dl,e->dl,e->r,tmp); for(int v=0;v<NV;v++) if(e->w[v]!=0){ float a=e->w[v],*o=bus[half][group][v]; for(int n=0;n<B;n++) o[n]+=tmp[n]*a; used[half][group][v]=1; } }
   s->wr=(s->wr+B)&(RING-1); return 1;
 }
 /* once per block: the shared directions filled during the previous block -> gout[group] */

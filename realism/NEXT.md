@@ -2,7 +2,6 @@
 
 Harry's own remarks after listening go above everything here.
 
-1. **First echoes, wall by wall.** All walls share one brightness and one strength. Give each side its own, from what it is made of and how much of it is open. Needs a change in the C source of pb3d.
 2. **Which way everyone faces.** A talker's back loses about 11 dB of treble now. Use the measured pattern (Leishman 2021), and let the room hear it too: turning round should change the echo.
 3. **Corners, exactly.** Swap our formula for the corner filter of Kirsch and Ewert 2024 and check it against their figures.
 4. **Score what isn't scored.** Find measured doorways, corridors with turns, and next-door rooms with a licence that allows commercial use, and add them to score.py.

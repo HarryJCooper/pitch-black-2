@@ -7,7 +7,7 @@ What it works out, for each sound:
 - **Straight there**: direction, distance, and duller air further off.
 - **Round corners and through doorways**: the shortest way round, how much each turn takes off, and where it seems to come from. A voice in the next room comes from the doorway, and slides to its true place as you come level with it.
 - **Through walls and shut doors**: what the material lets past, mostly bass.
-- **First echoes**: from the real walls round you. An open doorway is a gap in them.
+- **First echoes**: from the real walls round you, each with its own material, worked out for every sound. An open doorway is a gap in them, a pillar in the way hides them, and a broad pillar or counter sends back its own.
 - **The room**: size and materials decide how long bass, middle and treble ring on. Small tiled or metal rooms ring at a note. You hear the room you are in all round you, and other rooms through their doors. A sound from next door also sets off the room you are in.
 
 ```html
@@ -29,7 +29,7 @@ world.load({
 
 Metres. x is right, z is towards you, north is -z. Heading 0 faces north and positive turns right. Rooms that share a side need a door to join them; rooms that overlap are one space, which is how to make an L.
 
-Materials: stone, brick, concrete, tile, metal, glass, wood, plaster, earth, grit, cloth, carpet, books, water, or your own `{soak: [bass, middle, treble], stop: [dB, dB, dB]}`. A room can also take `secs` (how long it rings) and `wet` (how loudly) to overrule the sums.
+Materials: stone, brick, concrete, tile, metal, glass, wood, plaster, earth, grit, cloth, carpet, books, water, or your own `{soak: [bass, middle, treble], stop: [dB, dB, dB], rough: 0 to 1}`. A room can also take `secs` (how long it rings) and `wet` (how loudly) to overrule the sums.
 
 | Call | What it does |
 |---|---|

@@ -29,7 +29,7 @@
     pb3d(){return PBHRTF.selected==='pb3d'&&PB3D.ready(this.ctx);}
     near(){return this.pb3d();}
     face(h){if(this.pb3d())PB3D.heading(this.ctx,h);}
-    walls(o){if(this.pb3d())PB3D.room(this.ctx,o);}
+    walls(o){if(this.pb3d())PB3D.walls(this.ctx,o);}
     setLight(on){this.light=on;if(this.pb3d())PB3D.echoes(this.ctx,on?6:18);}
     /* the audio clock falling behind the real one means the phone can't keep up */
     keepUp(){

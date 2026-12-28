@@ -8,6 +8,7 @@ From 2.3 on there are two more columns, both found after Harry heard a strange s
 
 | version | date | score | decay | direct | ears | thickness | clarity | treble | thin | air | repeat | walk | what changed |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2.4 | 28 Dec 2026 | 0.79 | 0.72 | 1.33 | 0.36 | 0.64 | 1.55 | 2.45 | 0.06 | 0.03 | 0.00 | 0.81 | first echoes wall by wall: each side, ceiling and floor gives back its own bass, middle and treble, less what it scatters; none from an open doorway or from behind a pillar; a broad pillar or counter sends back its own. The rooms scored are plain boxes, so most of this does not show in the score |
 | 2.3 | 28 Dec 2026 | 0.81 | 0.72 | 1.34 | 0.36 | 0.66 | 1.39 | 2.44 | 0.05 | 0.04 | 0.00 | 1.05 | no repeat between hard walls unless a place asks; first echoes glide as you walk instead of stepping; none from a wall that is between you and the sound; the tank no longer repeats itself |
 | 2.2 | 28 Dec 2026 | 1.35 | 0.72 | 1.35 | 0.36 | 0.65 | 1.47 | 2.36 | 0.05 | 0.04 | 0.03 | 6.46 | as below |
 
