@@ -94,3 +94,16 @@ n=sr*13;t=np.arange(n)/sr;y=band(n,1500,5200,2)*.16+band(n,180,420,4)*.4*(1+.4*n
 for a in np.sort(r.uniform(0,13,26)):
     m=int(.08*sr);u=np.arange(m)/sr;f=r.uniform(3100,4300);put(y,(np.sin(2*np.pi*f*u)+.5*np.sin(2*np.pi*f*1.52*u))*np.exp(-u/.014)*r.uniform(.3,1.1),a*sr)
 write(O/'censer.wav',sr,(y/abs(y).max()*.5*32767).astype('<i2'))
+# Rain starting on a glass roof: single drops you could count, each pane with its own note, two roofs that never match. Then the same rain on a street.
+q=np.random.default_rng(29)
+for name,secs,rate in(('skylight',15,5.5),('skylight2',13,4.5)):
+    n=sr*secs;y=np.zeros(n);panes=q.uniform(1700,3600,9)
+    for a in q.uniform(0,secs,int(rate*secs)):
+        f=q.choice(panes)*q.uniform(.985,1.015);m=int(.06*sr);u=np.arange(m)/sr;d=q.uniform(.004,.011)
+        k=np.sin(2*np.pi*f*u)*np.exp(-u/d)+.5*np.sin(2*np.pi*f*1.61*u)*np.exp(-u/d*1.6)+.5*q.standard_normal(m)*np.exp(-u/.0012)
+        put(y,k*np.minimum(1,u/.0003)*10**(q.uniform(-16,0)/20),a*sr)
+    write(O/f'{name}.wav',sr,(y/abs(y).max()*.6*32767).astype('<i2'))
+n=sr*14;y=np.zeros(n)
+for a in q.uniform(0,14,14*420):
+    m=int(.012*sr);u=np.arange(m)/sr;put(y,np.sin(2*np.pi*q.uniform(900,5200)*u)*np.exp(-u/q.uniform(.0008,.003))*10**(q.uniform(-26,0)/20),a*sr)
+write(O/'drizzle.wav',sr,(y/abs(y).max()*.6*32767).astype('<i2'))
