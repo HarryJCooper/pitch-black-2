@@ -6,7 +6,7 @@ set -e; R="$(cd "$(dirname "$0")/.." && pwd)"; O="${1:?output folder}"; shift ||
 rm -rf "$O/site"; mkdir -p "$O/site"; tar -C "$R" --exclude=./.git --exclude=./node_modules --exclude=./ios --exclude=./output --exclude=./overnight --exclude=./handover --exclude=./stealth -cf - . | tar -C "$O/site" -xf -
 cd "$O/site"
 # the player has to know the newest chapters, and the log has to start with the sound
-for k in e f g; do [ -f tests/epic-$k-driver.js ] && ! grep -q "'$k'\]" tests/night-listening-driver.cjs && sed -i "s/\(\['a','b','c','d'[^]]*\)\]/\1,'$k']/" tests/night-listening-driver.cjs; done
+for k in e f g; do [ -f tests/epic-$k-driver.js ] && ! grep -q "'$k'\]" tests/night-listening-driver.cjs && sed -i.bak "s/\(\['a','b','c','d'[^]]*\)\]/\1,'$k']/" tests/night-listening-driver.cjs; done
 [ -n "$DRIVER" ] && cp "$DRIVER" tests/night-listening-driver.cjs
 cp tests/epic-record-init.js "$O/base-init.js"; echo 48000 > "$O/rate.txt"; T0="$RANDOM-$(date +%s)"; echo "$T0" > stamp.txt; P=$((21000 + RANDOM % 9000))
 node pass8/serve.cjs $P & S=$!; trap 'kill $S 2>/dev/null' EXIT; sleep 1.5

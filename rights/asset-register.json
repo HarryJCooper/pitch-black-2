@@ -41558,5 +41558,203 @@
     "processedPCM_SHA256": "bd15b3d573815106c0917e6025141d1ad6e874151dd5f8ba65abbd3443d8f0fe",
     "class": "locally generated original Qwen dialogue",
     "source_pack": 152
+  },
+  "air_school": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 154,
+    "encoded_sha256": "b003b1128e47541209d4554015b93e5a82a808cdcdd1a9f89feea7c0dc1a2b98"
+  },
+  "air_rubble": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 155,
+    "encoded_sha256": "e5c25b550352d3dbaffbe2c4f13d1a4e3d5d10af6172e724ddf269adb6938bbd"
+  },
+  "air_sluice": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 156,
+    "encoded_sha256": "1386c9e917651d7983ffa9c93c72d4edc41c2c07812de5c79c4f19817c995c28"
+  },
+  "air_night": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 157,
+    "encoded_sha256": "2f3b6851a087a92032ffb93d1de3bb6a5e4d31f741a8cf3f274fcdfccadf7d9e"
+  },
+  "air_rail": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 158,
+    "encoded_sha256": "eeadc37f8dd999ab68757b33fc06cfe78ca6ecf6ba1908dd35eae6434e78eda8"
+  },
+  "air_arcade": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 159,
+    "encoded_sha256": "2dc53bd8ec955b1674266209ec53ac05beef43e5efd9f968946b7d36c12b2fec"
+  },
+  "air_radio": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 160,
+    "encoded_sha256": "b869582a7204886504b89c3086ba32a5845eb7dfa327bde8d04be39772f2bb67"
+  },
+  "air_organ": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 161,
+    "encoded_sha256": "aa6c0936cd1cd1f69c9979e612ea1fe120af2aade2664c2bbed85e9f994af50b"
+  },
+  "air_clerks": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 162,
+    "encoded_sha256": "d1918da4ccbe39740e5d414c0d08209a0810feedea2e177283fa6276bc2d16ed"
+  },
+  "air_turbine": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 163,
+    "encoded_sha256": "316c8af44bffaa9e9483a847710c5f2d10f4267ef7e9655b8a9429ddc51e1646"
+  },
+  "air_breath": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 164,
+    "encoded_sha256": "39203b5411cf51dbda0fe2440d695582d902cd3b6d8b54ee1a727b2dd993c837"
+  },
+  "air_locks": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 165,
+    "encoded_sha256": "23d888ebe72f3185aea8d2b4217042ffb3ce5e4f78f7f82a0d5b46463676d6c7"
+  },
+  "air_howl": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 166,
+    "encoded_sha256": "434bf3279218d109ee10820277240091adde7f232cca5d2893e2c146ae438127"
+  },
+  "air_wires": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 167,
+    "encoded_sha256": "b69fe4c2a46dd0deda6e84c7975647445b548d8a9b802495419a929110e4905e"
+  },
+  "air_rain": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 168,
+    "encoded_sha256": "00bd9a2713f52f4cc60d70fedaec689f8405ffcf7a6d43855ca634d02346e47e"
+  },
+  "air_alarm": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 169,
+    "encoded_sha256": "2253d2a7ca35a9f0f841776197518869c4af5bafa9e3057097fab5140d06eac5"
+  },
+  "air_gears": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 170,
+    "encoded_sha256": "097a4e65c45bd46b38bbc8a5a11906522d198fff3f6c83171f5a736344a9e262"
+  },
+  "air_groan": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 171,
+    "encoded_sha256": "bf2934542c7120b77cc7f593783b43b5ed2d349fa2772107712e700346db9020"
   }
 }

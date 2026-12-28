@@ -3,6 +3,9 @@
 const phone=require('./phone.cjs'),how=process.env.KNOCK||'712',knock=how!=='none',gap=how==='old'?320:+how||0,run=process.env.CHOICE==='R';
 const story={'epic.finnExposed':true,...(knock?{'epic.chapelLessonClue':true}:{}),...(+how?{'epic.chapelKnockMs':+how}:{})};
 phone(10,async({page,assert,wait,touch,mode,heard,state})=>{
+  // Stand still first: you are told which way he is. Then walk to him.
+  await mode('walk');await wait(()=>heard.some(s=>/^v_h[fblr]$/.test(s.name)));
+  await page.evaluate(()=>{PB.me.x=PB.state.goal.x;PB.me.z=PB.state.goal.z+1;});await page.waitForTimeout(500);await touch('I');
   await mode('choice');
   const names=async()=>(await heard()).map(s=>s.name),count=async n=>(await names()).filter(x=>x===n).length;
   assert.equal(await page.locator('#kZ').count(),knock?1:0);

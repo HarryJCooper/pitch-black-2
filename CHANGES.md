@@ -1,3 +1,39 @@
+# Version 1.9.0 (28 December 2026)
+
+A new opening, fewer voices, and places you can tell apart with your eyes shut and the words ignored.
+
+**The opening**
+- The quad bike and the pumping station pages are out of the running order (still in the code). You wake in a school buried under the station. A machine there gives four short lessons: which door is clear, the notes, a tune to follow from room to room, and turning until a voice is in front of you. Then you knock.
+- **After the fall** (the collapsed station), then The Floodline, then **Across the water**: a reservoir at night, where Listen brings voices from the far bank.
+- The Listening Chapel is out of the running order too. Its lesson is now the first chapter, so the knock at the end still works.
+
+**Places**
+- Your own steps ring every room in full, and the room alone decides how loudly it answers. Small rooms answer with hard early echoes and a hum of their own size. Hold Listen and a click tells you how far the walls are.
+- Every place has its own background (`AIR` in `game.js`), and Repeat also sounds the goal. `tests/places.py` measures neighbours that are too alike.
+- **The tank**: an iron cistern with a very long echo. Strike a pipe and walk while it roars. If you sent the street's water below, it is wetter and louder.
+- **The rotunda**, before the Register: a whispering gallery. By the wall you hear the guard beside you, and he hears you.
+- **The padded hall**, before the ward: nothing comes back at all.
+- The crypt, the Lantern House and Under the bells use the acoustic world in `pb3d/world.js`. `?oldsound=all` goes back. See `pb3d/WORLD.md`.
+
+**Playing**
+- Quiet crossings in seven places: cover from a pump, a train, steam or your own noise, and stones to throw. A stone covers your steps even after you have been heard. Turning on the spot is silent.
+- Five school bells are hidden from the market on. Each adds a note of the tune. Three change the Captain's fight, five change the ending.
+- You walk to the Captain in the last chapter instead of listening to a minute of talk.
+
+**Voices**
+- You, Finn and Charlie carry the story. The whole game has 13 voices instead of about 20, with 7 before the market. The narrator's story lines are now Finn's.
+- `CUT` in `game.js` lists lines the story does without, and `LATER` lists directions given only if you are still there after 16 seconds.
+
+**What the main mechanics rest on**
+- Turning to find a sound: moving the head settles front from back, though not every time (Wightman and Kistler, 1999).
+- Which door is clear: blindfolded people can judge an opening from the sound behind it (Gordon and Rosenblum, 2004).
+- The tune: people keep the shape of a melody better than its exact notes for a short while (Dowling, 1978), so the tune is one rise and one fall.
+- Cover: low sounds hide higher ones better than the reverse. Steam alone would not hide a footstep, so a pump now runs under it.
+- The click: people can learn to judge size from echoes, but it took ten weeks of training (Norman and others, 2021). So the echoes here are exaggerated, and nothing needs them.
+- These were checked from summaries and abstracts, not by reading every paper in full.
+
+@@CHECKS@@
+
 # Version 1.8.0 (28 December 2026)
 
 **Streamer mode** turns the sound into light, for people who are watching. Turn it on in Settings or in Pause. It is off until you do.

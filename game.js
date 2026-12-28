@@ -2990,7 +2990,7 @@ SC.push({ name: 'The vault', need: () => [...V('s2','s3','s6','sm','t1','t2','t3
     {test:(x,z)=>x>12.7,name:'Maintenance room',room:[.69,.29,3700,.018],stepWet:.48,rate:1.08},
     {test:(x,z)=>z<-16,name:'Safe chamber',room:[.84,.23,1950,.016],stepWet:.35,rate:.89},
     {test:(x,z)=>z<-8,name:'Stone archive',room:[3.6,.62,2250,.054],stepWet:.85,rate:.95},
-    {test:()=>true,name:'Entrance passage',room:[3.4,.54,2200,.054],stepWet:.38,rate:1.05}
+    {test:()=>true,name:'Entrance passage',room:[1.2,.55,5600,.022],stepWet:.38,rate:1.05}
   ]);
   PB.map=vaultMap;const goal={x:0,z:-21},secrets=[
     {id:'vault-register',title:'The numbered register',line:'nu_v_register',x:-8.5,z:-15,sound:'ep_archive_paper',gain:.84},
@@ -3548,7 +3548,7 @@ SC.push({name:"Lara's lesson",need:()=>[...V('q0','qs',/^nf_lara_/,/^nf_learn_/,
   me_('woosh',.18);await wait(.26);PB.setRoom(.5,.12,5000,.03);
   const wind=play('wind',{mode:'bed',loop:true,g:.055});
   const fire=play('fire',{x:3.2,z:-2.8,g:.26,loop:true,wet:.06});
-  const lar={fix:true,x:.34,z:-.92,g:1.16,wet:.05};
+  const lar={fix:true,x:.1,z:-.98,g:1.16,wet:.05};
   // The memory starts in close conversation. As Lara retreats from
   // the fire, the listener can follow or put space between them.
   await wait(.27);await say('nf_lara_shake',lar,{gap:.04});
@@ -3813,7 +3813,7 @@ const intimate=['last_breath','last_steady','last_shift','last_reach','last_gras
 SC.push({name:'Little brother',need:()=>[...BOOTS,...V(/^e[1-57]$/,'h1','h2','h5',/^n[1-7]$/,'z1',/^c[1-6]$/,'x0','x2','x4','t2','lw_nearPerson','hf','hb','hl','hr',/^nf_rec_/,/^nf_finn_/,/^nf_charlie_/,/^nf_choose_/,/^nf_hand_/,/^nf_run_/,/^n3f_hand_/,'n3f_run_radio',/^nr_proof_/),...intimate,'radio_open','tapeon','tapehiss','mdark','vault','quad_idle','wind','captain_whistle','mbox','heart','bell2','cab','bar','ok'],async go(){
   PB.setRoom(1.8,.4,2800,.03);put(0,0);
   let room=play('vault',{mode:'bed',loop:true,g:.15});
-  const c={x:-.12,z:-1.4,y:-.84,g:1.26,wet:.12},far={x:-1.9,z:-8.2,y:-.9,g:1.5,ref:5,wet:.34};
+  const c={x:-.12,z:-1.4,y:-.84,g:1.26,wet:.12},far={x:-1,z:-8.2,y:-.9,g:1.5,ref:5,wet:.34};
   S.world={part:'vault-floor',phase:'recognition'};
   // Lara's lesson. The Captain hears the player's breath before
   // the listener hears his voice. His elbow catches the chain.
@@ -3831,7 +3831,9 @@ SC.push({name:'Little brother',need:()=>[...BOOTS,...V(/^e[1-57]$/,'h1','h2','h5
     PB.map=floor;setConfirmGoal(body,1.9,'lw_nearPerson');let free=true;const walk=navigateMap(floor,{free:()=>free,speed:2.4,stepGain:.4});
     S.replayAction=()=>{const p=rel(body.x,body.z).a;bark(Math.abs(p)<.45?'hf':Math.abs(p)>2.2?'hb':p<0?'hl':'hr');};
     const call=callingFrom(floor,body,'last_shift',2.7,{g:1.5,after:.2});mode('walk');
-    try{await until(()=>confirmArrival(body,1.9,floor,'lw_nearPerson'));}
+    // Standing still, or lost: say which way he is, now and then.
+    let ask=now()+13;
+    try{await until(()=>{if(confirmArrival(body,1.9,floor,'lw_nearPerson'))return true;if(now()>ask&&rel(body.x,body.z).d>1.9){ask=now()+13;S.replayAction();}return false;});}
     finally{free=false;call();walk();S.replayAction=null;S.goal=S.nav=null;PB.map=null;mode('none');put(0,0,0);}
     fx('last_reach',{...c,g:.5,mode:'poi'});await wait(.5);}
   await say('e3',null,{gap:.24});await say('e4',c,{gap:.65});
@@ -4035,7 +4037,7 @@ const chapterFeet={
   4:[...stroll('stone','wet'),'wood'],
   5:[...stroll('metal','stone'),...allGaits('grit','soft','wet','wrapped')],
   6:[],7:stroll('metal','wood','stone'),
-  8:['stone','stone_run'],9:['stone','stone_run'],10:['stone','metal','wet'],
+  8:['stone','stone_run'],9:['stone','stone_run'],10:[...stroll('stone'),'metal','wet'],
   11:stroll('metal','wet'),12:[...stroll('stone','grit'),'metal'],
   13:stroll('stone','wood','soft'),14:stroll('stone','wood','soft'),
   15:stroll('metal','wet'),16:stroll('stone','wood'),
@@ -4078,13 +4080,23 @@ const AIR={
   10:{'':['draft',.14,1,.5]}
 };
 for(const [i,places] of Object.entries(AIR)){const prior=SC[i].need,names=Object.values(places).map(p=>p[0]).filter(Boolean);SC[i].need=()=>[...new Set([...prior(),...names])];}
+/* Lines the sound report could not make out over what is going on around them. */
+for(const id of ['nr_door_private','nr_price_help','nr_les_two','nr_les_four','nr_les_finn','nr_yard_call','nr_slater_match','nr_slater_estimate','nr_slater_sharp','dr_crypt_gate','nr_flood_blood','dc_tower_testimony','nm_church_exit'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.4);
+/* One steady sound under each part of the story, made by pass10/airs.py and used nowhere else. It never stops, so a few
+   seconds of any chapter say which one it is. [sound, level]; the rooms above change what is laid over it. */
+const GROUND={0:['school',.5],20:['rubble',.6],11:['sluice',.5],21:['night',.5],12:['rail',.5],3:['arcade',.45],13:['radio',.5],4:['organ',.55],14:['clerks',.5],15:['turbine',.55],
+  6:['gears',.35],22:['groan',.55],19:['breath',.5],7:['locks',.5],17:['howl',.55],18:['wires',.5],8:['rain',.4],10:['alarm',.32]},SHARED=.55;
+/* Where the chapter's own sound is shut out, or nearly. Everywhere else it carries on. */
+const HUSH={'Padded hall':.1,'Punishment room':.12,'Linen store':.15,'Cloakroom':.25,'Listening booth':.3,'Safe chamber':.5,'Lined receiver recess':.4,'Dry registry':.7};
+for(const [i,[n]] of Object.entries(GROUND)){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),'air_'+n])];}
 function airOf(i){
-  const table=AIR[i];if(!table)return;let key=null,own=null,left=1;
+  const table=AIR[i]||{},ground=GROUND[i];if(!AIR[i]&&!ground)return;let key=null,own=null,left=ground?SHARED:1,base=null,hush=1;
   tick(()=>{
     const place=(PB.map&&S.place)||S.area||S.world?.area||'';
-    if(place!==key){key=place;const a=table[place];own?.stop(.7);own=null;left=a?a[3]:1;}
+    if(place!==key){key=place;const a=table[place];own?.stop(.7);own=null;left=(a?a[3]:1)*(ground?SHARED:1);hush=HUSH[place]??1;base?.fade(ground[1]*hush,.8);}
     const a=table[key];
-    if(a?.[0]&&(!own||own.dead||own.stopping)&&PB.srcs.size)own=Object.assign(play(a[0],{mode:'bed',loop:true,g:a[1],rate:a[2],wet:.3}),{air:true});
+    if(ground&&S.air!==false&&(!base||base.dead||base.stopping)&&PB.srcs.size)base=Object.assign(play('air_'+ground[0],{mode:'bed',loop:true,g:ground[1]*hush,wet:.12}),{air:true});
+    if(a?.[0]&&(!own||own.dead||own.stopping)&&PB.srcs.size)own=Object.assign(play(a[0],{mode:'bed',loop:true,g:a[1]*(ground?.75:1),rate:a[2],wet:.3}),{air:true});
     for(const s of PB.srcs)if(s.loop&&!s.air&&!s.voiceRole&&(s.mode==='bed'||s.mode==='world')&&s.priority!=='critical'&&(s.placeGain??1)!==left){s.placeGain=left;if(!s.pan)s.fade(s.g,.7);}
   });
 }

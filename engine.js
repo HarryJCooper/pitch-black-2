@@ -627,7 +627,7 @@ class Src {
     if(this.ownFoot||this.footResidue){
       const [secs,wet]=PB.roomNow||[1,.3];
       // Small hard rooms answer at once and loudly. Padded rooms and open ground do not answer at all.
-      return wet<.055?.5:secs<1.25?.95*clamp(.62/wet,1,3.4):.95;
+      return wet<.055?.5:secs<1.25?.7*clamp(.62/wet,1,3):.7;
     }
     return this.wet*(this.voiceRole?clamp(.5+d/11,.5,2.2):clamp(.8+d/11,.8,2.5));
   }
