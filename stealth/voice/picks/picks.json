@@ -10,17 +10,17 @@
  "f_call2": {
   "speaker": "finn",
   "text": "It's Finn. If you can hear this, come towards my voice.",
-  "take": 0,
+  "take": 3,
   "engine": "voxcpm",
-  "seconds": 4.05,
+  "seconds": 3.51,
   "similar": 0.992
  },
  "f_found": {
   "speaker": "finn",
   "text": "There you are. Don't talk. Don't ever talk. The station's come down, and they've got the record. They'll be back for anyone still breathing.",
-  "take": 1,
+  "take": 3,
   "engine": "voxcpm",
-  "seconds": 8.44,
+  "seconds": 7.39,
   "similar": 0.992
  },
  "f_click": {
@@ -66,9 +66,9 @@
  "f_stairs": {
   "speaker": "finn",
   "text": "Hang on. There's someone else on those stairs. He's not moving. He's just listening.",
-  "take": 3,
+  "take": 2,
   "engine": "voxcpm",
-  "seconds": 4.8,
+  "seconds": 4.66,
   "similar": 0.991
  },
  "f_out1": {
@@ -170,10 +170,10 @@
  "f6_tape": {
   "speaker": "finn",
   "text": "That's it. That's the record. Let's hear what they wanted so badly.",
-  "take": 2,
+  "take": 0,
   "engine": "voxcpm",
-  "seconds": 4.23,
-  "similar": 0.986
+  "seconds": 3.89,
+  "similar": 0.989
  },
  "f6_after": {
   "speaker": "finn",
@@ -282,9 +282,9 @@
  "h_lost": {
   "speaker": "finn",
   "text": "Click your tongue, and listen for the knocking. That's the way on.",
-  "take": 0,
+  "take": 2,
   "engine": "voxcpm",
-  "seconds": 4.12,
+  "seconds": 4.0,
   "similar": 0.992
  },
  "h_again": {
@@ -294,5 +294,77 @@
   "engine": "voxcpm",
   "seconds": 2.12,
   "similar": 0.987
+ },
+ "f0_dull": {
+  "speaker": "finn",
+  "text": "You sound muffled to me. There's something solid between us. Step sideways till I'm clear.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 5.72,
+  "similar": 0.987
+ },
+ "f0_clear": {
+  "speaker": "finn",
+  "text": "There. That's clear. Now come straight to my voice.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 3.38,
+  "similar": 0.989
+ },
+ "f0_two": {
+  "speaker": "finn",
+  "text": "Someone's tapping on the pipes, and it's coming from both sides. The dull one's blocked. Go to the clear one.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 6.83,
+  "similar": 0.992
+ },
+ "f0_good": {
+  "speaker": "finn",
+  "text": "That's it. Clear means open.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 2.15,
+  "similar": 0.99
+ },
+ "f0_three": {
+  "speaker": "finn",
+  "text": "Three this time. Find the clear one.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 2.22,
+  "similar": 0.991
+ },
+ "f0_wall": {
+  "speaker": "finn",
+  "text": "Stop there. There's a warden in the next room, behind a slab. If he sounds dull to you, you sound dull to him. Keep it between you.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 8.77,
+  "similar": 0.991
+ },
+ "f0_past": {
+  "speaker": "finn",
+  "text": "He never knew. That's the whole trick, that.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 2.77,
+  "similar": 0.987
+ },
+ "h_dull": {
+  "speaker": "finn",
+  "text": "Dull means blocked. Turn until it's clear, then walk.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 2.97,
+  "similar": 0.99
+ },
+ "f2_pipes": {
+  "speaker": "finn",
+  "text": "Two pipes out of there. Click into each. A short whistle's a dead end. A long one goes somewhere.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 6.07,
+  "similar": 0.993
  }
 }
