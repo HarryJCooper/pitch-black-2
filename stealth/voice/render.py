@@ -7,7 +7,7 @@ ENGINE is qwen (Qwen3-TTS 1.7B, Apache 2.0) or voxcpm (VoxCPM2, Apache 2.0), bot
 Auditions go to output/stealth-voice/audition/ENGINE. The chosen reference for each character is
 output/stealth-voice/ref-NAME.wav. Takes go to output/stealth-voice/takes. Finished lines are skipped.
 """
-import inspect,json,sys
+import inspect,json,sys,time
 from pathlib import Path
 import numpy as np,mlx.core as mx
 from scipy.io.wavfile import read,write
@@ -24,18 +24,23 @@ def speak(**k):
     a=np.concatenate([np.asarray(x.audio,dtype=np.float32).reshape(-1) for x in r]);assert np.isfinite(a).all() and abs(a).max()>.003
     return sr,np.rint(a/abs(a).max()*.8*32767).astype('<i2')
 if what=='audition':
-    D=OUT/'audition'/engine;D.mkdir(parents=True,exist_ok=True)
+    D=OUT/'audition'/engine;D.mkdir(parents=True,exist_ok=True);log=D/'takes.json';A={}
     for who,c in CAST.items():
         for n in range(4):
             mx.random.seed(700+n)
             k=dict(text=c['ref'],instruct=c['voice'],lang_code='english',temperature=.7+.05*n) if engine=='qwen' else dict(text=f"({c['voice']}){c['ref']}")
-            sr,a=speak(**k);write(D/f'{who}-{n}.wav',sr,a);print(who,n,sr,round(len(a)/sr,2),flush=True)
+            t=time.time();sr,a=speak(**k);t=time.time()-t;write(D/f'{who}-{n}.wav',sr,a)
+            A[f'{who}-{n}']=dict(speaker=who,text=c['ref'],seed=700+n,engine=engine,seconds=round(len(a)/sr,2),compute=round(t,2),rate=sr);log.write_text(json.dumps(A,indent=1)+'\n')
+            print(who,n,sr,round(len(a)/sr,2),round(t,1),flush=True)
 else:
     D=OUT/'takes';D.mkdir(parents=True,exist_ok=True);log=OUT/'takes.json';T=json.loads(log.read_text()) if log.exists() else {}
     for i,(key,(who,text)) in enumerate(LINES.items()):
         if want and key not in want or not want and f'{key}-3' in T:continue
         for n in range(4):
             seed=2900+97*i+n+(400 if want else 0);mx.random.seed(seed)
-            sr,a=speak(text=text,ref_audio=str(OUT/f'ref-{who}.wav'),ref_text=CAST[who]['ref'],lang_code='english',temperature=[.62,.68,.73,.78][n],max_tokens=300)
+            ref=str(OUT/f'ref-{who}.wav');said=CAST[who]['ref']
+            # VoxCPM2 holds a voice best with the reference both as the speaker and as the speech it carries on from.
+            more=dict(prompt_audio=ref,prompt_text=said+' ') if engine=='voxcpm' else {}
+            sr,a=speak(text=text,ref_audio=ref,ref_text=said,**more,lang_code='english',temperature=[.62,.68,.73,.78][n],max_tokens=300)
             write(D/f'{key}-{n}.wav',sr,a);T[f'{key}-{n}']=dict(line=key,speaker=who,text=text,seed=seed,engine=engine,model=Path(model).name,seconds=round(len(a)/sr,2),rate=sr)
         print(key,[T[f'{key}-{n}']['seconds'] for n in range(4)],flush=True);log.write_text(json.dumps(T,indent=1,ensure_ascii=False)+'\n')
