@@ -1,0 +1,8 @@
+numpy
+scipy
+soundfile
+onnxruntime
+# only for voices.py
+torch
+distillmos
+faster-whisper
