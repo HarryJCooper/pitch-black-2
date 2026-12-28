@@ -6,6 +6,9 @@
 - In the iPhone app VoiceOver hands every touch to the game from Play onwards, pause page included, so it doesn't talk over the story. Before, this only began after the first pause.
 - A control is never explained in silence. The voice is loaded before the world is held, and if a device's voice doesn't start within about two seconds, play goes on.
 
+**Fixed**
+- The small sounds for pressing and releasing Listen were silent in nine chapters, among them the lesson, After the fall and The tank. Every chapter now loads them. `node tests/listen-press.cjs` checks all 21.
+
 # Version 1.9.0 (28 December 2026)
 
 A new opening, fewer voices, and places you can tell apart with your eyes shut and the words ignored.

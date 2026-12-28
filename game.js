@@ -4056,7 +4056,9 @@ for(const [key,stems] of Object.entries(chapterFeet)){
 }
 const LISTENER=['bolt_toss','lw_throw','warden_turn','warden_keys0','warden_keys1','warden_keys2','pipe_close','catch_breath','grab','slap0','bump','ep_hatch',...BOOTS,...V('nr_cover_stone','nr_dome_finn','nr_ward_soft','nr_watch_listen','nr_watch_there','nr_watch_reset','hl','hr','hf','hb','da_near')];
 for(const i of [14,19]){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),...LISTENER,'ep_factory','chime0'])];}
-PB.chapterSounds=i=>SC[i].need();
+// Listen, the player's own breath and heart, and walking into something can happen in any chapter.
+const ANYWHERE=['zin','zout','bump','cloth','catch_breath','heart'];
+PB.chapterSounds=i=>[...new Set([...SC[i].need(),...ANYWHERE])];
 PB.epicOrder=EPIC_ORDER;PB.epicChapters=SC.slice(11).map((v,i)=>({scene:i+11,id:v.id,name:v.name,after:v.after}));
 /* What each place sounds like when nobody speaks. [its own running sound or null, level, speed, how much of
    the chapter's shared background is left]. Walking through a doorway has to be obvious with your eyes
