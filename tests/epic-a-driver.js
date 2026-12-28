@@ -72,7 +72,7 @@ window.epicQuietWalk=({G,t,tap,set,release,PB},goal)=>{
   const w=G.world,q=w.quiet,d=window.__quietDriver ||= {last:-9};
   if(!goal){release();return;}
   if(G.goal?.confirm&&goal===G.goal&&PB.rel(G.goal.x,G.goal.z).d<G.goal.confirmRadius-.1){release();if(t-d.last>.5){tap('I');d.last=t;}return;}
-  const to=PB.map.route(goal),p=PB.rel(to.x,to.z),still=q&&q.inside&&!q.covered;
+  const to=PB.map.route(goal),p=PB.rel(to.x,to.z),still=q&&q.inside&&!q.covered&&(!q.guard||Math.hypot(q.guard.x-PB.me.x,q.guard.z-PB.me.z)<14);
   set('Z',false);set('F',!still&&Math.abs(p.a)<.2);set('L',p.a<-.12);set('R',p.a>.12);
 };
 window.epicQADrivers.yard=o=>{

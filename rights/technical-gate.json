@@ -1,7 +1,7 @@
 {
-  "assetCount": 1962,
+  "assetCount": 1985,
   "classes": {
-    "locally generated original Qwen dialogue": 1336,
+    "locally generated original Qwen dialogue": 1359,
     "original composition or procedural / sourced CC0 replacement": 32,
     "CC0 recorded Foley, edited and mixed": 415,
     "inherited CC0 identified waveform": 17,
@@ -9,9 +9,9 @@
     "locally generated original procedural nonmusical SFX": 11,
     "original procedural overnight Foley": 8
   },
-  "packCount": 150,
+  "packCount": 153,
   "maxPackBytes": 4182023,
-  "totalEncodedBytes": 229301240,
+  "totalEncodedBytes": 231920470,
   "exactHashCoverage": true,
   "nativeFLAC": true,
   "permissiveLibFLACFallback": true,

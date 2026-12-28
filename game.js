@@ -456,7 +456,27 @@ function confirmArrival(goal,r,map,line){
 }
 /* The Repeat button: says what to do again, whenever it is wanted. */
 function repeatImpl() { if(S.mode==='walk'&&S.goal?.confirm&&rel(S.goal.x,S.goal.z).d<S.goal.confirmRadius&&(!PB.map||PB.map.sight(me,S.goal))){bark(S.goal.confirmLine);return;} if(S.replayAction){S.replayAction();return;} if(S.mode==='walk'&&S.scene===2&&S.world?.tapeReady&&!S.goal?.listen){bark('n4m_tape_near');return;} if(S.mode==='walk'&&S.scene===2&&S.world?.near&&!S.goal?.listen){bark('lw_nearPerson');return;} if(S.mode==='walk'&&(S.scene===2||S.scene===7)&&S.nav&&!S.goal?.listen){const a=rel(S.nav.x,S.nav.z).a;bark(Math.abs(a)<.4?'hf':Math.abs(a)>2.3?'hb':a<0?'hl':'hr');return;} if (S.mode === 'bells' && S.replayTune) { S.replayTune(); return; } const id = S.aid; if(S.mode==='arena'&&id&&!combatAsset(id)){combatHint(id);return;} if (!id || S.mode === 'none' || S.mode === 'skip' || [...PB.srcs].some(s => s.n === 'v_' + id && s.g)) return; bark(id, HOME[L[id][0]] ? {} : { fix: true, x: .1, z: -1.2, g: 1.2 }); }
-function repeat(){requestedVoice=true;try{return repeatImpl();}finally{requestedVoice=false;}}
+function repeat(){requestedVoice=true;try{return repeatImpl();}finally{requestedVoice=false;goalAgain();}}
+// Repeat also lets you hear the thing itself: the sound you are walking towards, once, from the way that leads to it.
+let goalAgainAt=-9;
+function goalAgain(){
+  const c=S.goalCall,p=S.nav,t=now();if(S.mode!=='walk'||!c||!p||t-goalAgainAt<2)return;goalAgainAt=t;
+  const s=play(c.name,{x:p.x,z:p.z,rate:c.rate,ref:7,wet:.25,mode:'poi',skipMap:true,g:1.25,loop:c.loop,priority:'critical',at:t+.75});
+  if(c.loop)wait(2.4).then(()=>s.stop(.3),()=>{});
+}
+/* Holding Listen clicks a tongue once. Each wall ahead, behind and to the sides answers from its own
+   side and after its own delay; an opening stays silent. So a room can be measured without a word.
+   Delays are two and a half times life, so a beginner can hear them apart. Not where someone is listening. */
+let clickAt=-9;
+function clickRoom(map,quiet){
+  const t=now();if(quiet||t-clickAt<1.1)return;clickAt=t;
+  play('tick',{fix:true,x:0,y:-.12,z:-.4,mode:'poi',g:.5,ref:3,wet:.55,invariant:true,ownFoot:true});
+  for(const a of [0,Math.PI/2,Math.PI,-Math.PI/2]){
+    let d=.5;const X=Math.sin(me.h+a),Z=-Math.cos(me.h+a);while(d<15&&map.clear(me.x+X*d,me.z+Z*d))d+=.25;
+    if(d>=15)continue;
+    play('tick',{fix:true,x:Math.sin(a)*2.2,y:0,z:-Math.cos(a)*2.2,mode:'poi',g:.62/(1+d*.10),ref:3,wet:.12,rate:1-.006*d,invariant:true,ownFoot:true,at:t+d*2/343*2.5});
+  }
+}
 // Survey is opt-in and separate from Repeat/main-route guidance. It never
 // moves the listener, names an undiscovered object or runs during a danger mode.
 let surveyLast=-99,surveyCursor=0,surveyActive=false,surveyRevision=0,surveyHintAt=-999,surveyFacing=null,surveyOrigin=null;
@@ -890,7 +910,7 @@ function navigateMap(map,{free=()=>true,speed=3,stepGain=.48,onStep,onZone=()=>{
   }
   const stop=tick((dt,t)=>{
     if(!free()||S.mode!=='walk'){PB.zoomOn=zoom=walking=false;pivot=travel=0;nextPlant=.055;nextPivot=.22;return;}
-    const z=!!held.Z; if(z!==zoom){zoom=z;me_(z?'zin':'zout',.16);}PB.zoomOn=z;
+    const z=!!held.Z; if(z!==zoom){zoom=z;me_(z?'zin':'zout',.16);if(z)clickRoom(map,S.world?.quiet?.inside);}PB.zoomOn=z;
     const turn=(held.R?1:0)-(held.L?1:0);me.h+=turn*dt*(z?1.1:1.75);
     const here=map.zone(me.x,me.z);
     if(here!==pendingZone){pendingZone=here;zoneAt=t;}
@@ -1047,7 +1067,7 @@ async function quietCrossing({rects,zones,start,goal,sound,every=4.4,soundGain=1
 /* A place you are looking for gives itself away now and then: at the thing itself
    when nothing is in the way, otherwise at the opening that leads to it. */
 function callingFrom(map,goal,sound,every,opts={}){
-  let next=now()+(opts.after??.4);
+  let next=now()+(opts.after??.4);S.goalCall={name:sound,rate:1,loop:!!PB.loops[sound]};
   return tick((dt,t)=>{
     const p=map.route(goal);S.nav={...p,final:{x:goal.x,z:goal.z}};
     if(t<next||S.mode!=='walk'||PB.focus>.2)return;
@@ -1061,6 +1081,7 @@ function callingFrom(map,goal,sound,every,opts={}){
 function routeCue(map,goal,source,extra={}) {
   let proxy=null,next=0,closed=false;
   const name=extra.name||source?.n||'fountain';
+  S.goalCall={name,rate:source?.rate??1,loop:!!PB.loops[name]};
   const same=!!source&&name===source.n;
   const looping=extra.loop??(same?!!source.loop:!!PB.loops[name]);
   const originalOcc=source?.mapOcc,originalGain=source?.routeGain;

@@ -20,7 +20,7 @@ page.on('pageerror',e=>errs.push(String(e)));page.on('console',m=>{if(m.type()==
 await page.addInitScript({path:require('path').resolve('tests/epic-cue-audit.js')});
 if(process.env.HANDS==='touch')await page.addInitScript({path:require('path').resolve('tests/touch-hands.js')});
 if(process.env.INIT)await page.addInitScript({path:require('path').resolve(process.env.INIT)});
-for(const k of ['a','b','c','d'])await page.addInitScript({path:require('path').resolve('tests/epic-'+k+'-driver.js')});
+for(const k of ['a','b','c','d','e'])await page.addInitScript({path:require('path').resolve('tests/epic-'+k+'-driver.js')});
 await page.route('https://fonts.googleapis.com/**',r=>r.abort());await page.goto(url);await page.waitForFunction(()=>document.getElementById('ready').textContent==='Sound ready',{},{timeout:60000});if(process.env.PROFILE){await page.locator('#hrtf-profile').selectOption(process.env.PROFILE);await page.waitForFunction(id=>PBHRTF.selected===id&&!document.querySelector('#hrtf-profile').disabled,process.env.PROFILE,{timeout:60000})};await page.getByRole('button',{name:'Play',exact:true}).click();await page.waitForFunction(()=>PB.ctx?.state==='running'&&PB.state.scene>=0,{},{timeout:20000});
 if(process.env.START)await page.evaluate(i=>PB.go(i),+process.env.START);
 const run=await page.evaluate(({skip,choice,route,help,archive,stopScene,throwTest,missCourier,abandon,epicFight,epicRight,epicExplore,seekTapes,lateExplore})=>{
@@ -51,7 +51,7 @@ const run=await page.evaluate(({skip,choice,route,help,archive,stopScene,throwTe
  const epicDriver=G.world?.part?window.epicQADrivers?.[G.world.part]:null;
  const partHandled=!!(epicDriver&&mode!=='skip'&&mode!=='none'&&epicDriver({G,held,src,fresh,t,tap,set,release,PB,opts:{epicFight,epicRight,epicExplore,lateExplore}}));
  if(!partHandled){
- if(mode==='choice' && t>=lastChoice && t-last>1){let c=scene===10?choice:'L';if(scene===0&&epicRight)c='R';if(scene===2&&G.choiceKind==='route')c=route==='courier'?'R':'L';if(scene===2&&G.choiceKind==='courier-switch')c=abandon?'R':'L';if(scene===2&&G.choiceKind==='use-clue')c=route==='seller'?'L':'R';if(scene===2&&G.choiceKind==='seller')c=help?'L':'R';tap(c);last=t;}
+ if(mode==='choice' && t>=lastChoice && t-last>1){let c=scene===10?choice:'L';if(scene===20&&epicRight)c='R';if(scene===2&&G.choiceKind==='route')c=route==='courier'?'R':'L';if(scene===2&&G.choiceKind==='courier-switch')c=abandon?'R':'L';if(scene===2&&G.choiceKind==='use-clue')c=route==='seller'?'L':'R';if(scene===2&&G.choiceKind==='seller')c=help?'L':'R';tap(c);last=t;}
  if(mode==='ride')for(const s of fresh)if(s.n==='mega')tap(s.x<0?'R':'L');
  if(mode==='walk'&&G.goal){
    let goal=G.goal.listen?G.goal:(G.nav||G.goal);

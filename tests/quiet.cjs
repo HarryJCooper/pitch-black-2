@@ -1,8 +1,8 @@
 // Quiet ground, by touch, on a small phone: standing still is safe, walking uncovered is heard,
-// carrying on is caught, a thrown stone draws him away. PLACE=0 the yard, 11 the pump floor, 12 the platform.
+// carrying on is caught, a thrown stone draws him away. PLACE=20 the yard, 22 the tank, 11 the pump floor, 12 the platform.
 'use strict';
 const assert=require('node:assert/strict'),phone=require('./phone.cjs');
-const place=+(process.env.PLACE||0);
+const place=+(process.env.PLACE||20);
 phone(place,async({page})=>{
   await page.addScriptTag({path:require('path').join(__dirname,'epic-a-driver.js')});
   // Reach the ground with the ordinary player, then take over.

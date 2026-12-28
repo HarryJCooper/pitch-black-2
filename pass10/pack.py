@@ -31,7 +31,7 @@ if (V/'chosen.json').exists():
         retakes['takes']['v_'+key]={k:c[k] for k in('speaker','text','ref','refText','refHash','seed','temperature')}|({'before':c['before']} if 'before' in c else {})|{'model':'mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c','keep':c['keep'],'level':round(loud(x),3),'trim':trim[key]}
         new['v_'+key]=(b,{'made_by':'pass10/voices.py','rate':24000,'channels':1,'frames':len(x),'speaker':c['speaker'],'text':c['text'],'reference_clip':c['ref'],'reference_sha256':c['refHash'],'manifest':'rights/retakes.json','source':'Qwen/Qwen3-TTS-12Hz-1.7B-Base','encoded_sha256':hashlib.sha256(b).hexdigest(),'processedPCM_SHA256':hashlib.sha256(pcm).hexdigest(),'class':'locally generated original Qwen dialogue'})
 DROP=['v_nr_door_directions']  # Mother's first take (v_e7) is used instead
-HOME=[(r'v_nr_(yard|cover|rail_token)','yard'),(r'v_nr_(door|knock|stairs)','door'),(r'v_nr_pipes','v_nr_rail_letters'),(r'v_nr_watch','nr_watch'),(r'ward_','ward'),(r'sole_','sole')]
+HOME=[(r'v_nr_(les|lake|tank|lock)','lesson'),(r'v_nr_(yard|cover|rail_token)','yard'),(r'v_nr_(door|knock|stairs)','door'),(r'v_nr_pipes','v_nr_rail_letters'),(r'v_nr_watch','nr_watch'),(r'ward_','ward'),(r'sole_','sole')]
 fresh={};last=max(v[0] for v in idx.values());touched={}
 def pack(i):
     if i not in touched:

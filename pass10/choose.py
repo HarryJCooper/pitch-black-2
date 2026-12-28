@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from scipy.io.wavfile import read,write
 O=Path(__file__).resolve().parents[1]/'output/voices';T=json.loads((O/'takes.json').read_text())
-PICK=dict(nr_door_phone=4,nr_door_twice=5,nr_knock_answer=1,nr_knock_door=4,nr_knock_hand=3,nr_knock_hall=5,nr_stairs_order=4,nr_pipes_done=0,nr_watch_listen=2,nr_watch_there=3,nr_watch_reset=0,nr_watch_grab=0,nr_watch_post=1,nr_watch_turn=2,nr_yard_call=0,nr_yard_under=2,nr_yard_box=0,nr_yard_guard=2,nr_rail_token=0,nr_cover_pump=0,nr_cover_train=2,nr_cover_stone=5)
+PICK=dict(nr_door_phone=4,nr_door_twice=5,nr_knock_answer=1,nr_knock_door=4,nr_knock_hand=3,nr_knock_hall=5,nr_stairs_order=4,nr_pipes_done=0,nr_watch_listen=2,nr_watch_there=3,nr_watch_reset=0,nr_watch_grab=0,nr_watch_post=1,nr_watch_turn=2,nr_yard_call=0,nr_yard_under=2,nr_yard_guard=2,nr_rail_token=0,nr_cover_pump=0,nr_cover_train=2,nr_cover_stone=5,nr_les_one=4,nr_les_two=2,nr_les_three=0,nr_les_four=2,nr_les_last=1,nr_les_school=0,nr_les_song=3,nr_les_finn=1,nr_yard_order=0,nr_lake_finn=0,nr_lake_gate=4,nr_lake_leave=1,nr_lake_bell=1,nr_lake_wind=5,nr_tank_finn=1,nr_lock_memory=2)
 out={}
 for k,n in PICK.items():
     r,a=read(O/f'{k}-{n}.wav');x=a/32768;e=np.sqrt(np.convolve(x*x,np.ones(240)/240,'same'));on=np.where(e>max(e)*.02)[0]

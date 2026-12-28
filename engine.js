@@ -227,7 +227,23 @@ function character(b,secs,dark,size){
   }
   return b;
 }
-function impulse(ctx,secs,wet,dark,size){
+/* An iron cistern: the low end hangs for half a minute, the top for a few seconds.
+   Cut at twelve seconds with a fade, which is where a phone still copes and an ear has given up. */
+function endless(ctx){
+  const sr=ctx.sampleRate,n=Math.floor(12*sr),b=ctx.createBuffer(2,n,sr);
+  for(let c=0;c<2;c++){
+    const d=b.getChannelData(c);let rs=(c?77:31)>>>0,a=0,m=0;
+    const ka=1-Math.exp(-2*Math.PI*230/sr),km=1-Math.exp(-2*Math.PI*1500/sr);
+    for(let i=0;i<n;i++){
+      rs=(Math.imul(1664525,rs)+1013904223)>>>0;const x=rs/2147483648-1,t=i/sr;
+      a+=(x-a)*ka;m+=(x-m)*km;
+      d[i]=(a*2.6*Math.exp(-6.9*t/24)+(m-a)*.62*Math.exp(-6.9*t/9)+(x-m)*.14*Math.exp(-6.9*t/3.4))*Math.min(1,t/.07)*Math.min(1,(12-t)/3);
+    }
+  }
+  return b;
+}
+function impulse(ctx,secs,wet,dark,size,kind){
+  if(kind==='endless')return endless(ctx);
   const custom=PBHRTF.room?.(ctx,secs,wet,dark,size);
   if(custom)return character(custom,secs,dark,size);
   const sr = ctx.sampleRate, n = Math.floor(Math.max(.15, secs) * sr), b = ctx.createBuffer(2, n, sr);
@@ -258,8 +274,8 @@ const exaggerate=(secs,wet,dark,size)=>[
   wet?clamp(apart(wet,.33,1.4),.012,.98):0,
   clamp(apart(dark,3300,1.45),900,13000),
   clamp(apart(size,.026,1.3),.004,.13)];
-function setRoom(secs, wet, dark = 4000, size = .02) {
-  roomSpec=exaggerate(secs,wet,dark,size);
+function setRoom(secs, wet, dark = 4000, size = .02, kind) {
+  roomSpec=exaggerate(secs,wet,dark,size);if(kind)roomSpec.push(kind);
   const b=impulse(ctx,...roomSpec);
   // Crossfade between spaces to preserve the preceding tail through an archway.
   const old=room, oldG=roomG, t=ctx.currentTime;
@@ -579,6 +595,8 @@ class Src {
     // A line meant for the player still sounds far away (dull, with more room), but never drops below hearing.
     if(this.voiceLane==='script')far=Math.max(far,.46);
     let g = this.g * this.trim * (this.routeGain??1) * far, f = 20000 / (1 + d * .035);
+    // Over still water at night: falls away at half the usual rate, and keeps its edges.
+    if(this.far){far=Math.sqrt(far);f=Math.max(f,9500);}
     const back = clamp((Math.abs(p.a) - 1.5) / 1.4, 0, 1);          // behind you: duller and a touch quieter
     // HRTF already supplies spectral direction information. A moderate
     // redundant rear shade, not a second severe low-pass over the pinna.
