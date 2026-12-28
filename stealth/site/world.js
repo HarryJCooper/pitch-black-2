@@ -13,7 +13,7 @@ const BRIGHT={soak:[.75,.09,.01],stop:[14,28,46]},DARK={soak:[.01,.12,.95],stop:
 const REV={rubble:{high:1.9,secs:.13,full:.2,wet:.7},hall:{high:6,secs:1.9,wet:1.35,roof:DARK},stair:{high:5,secs:.62,wet:1.35,roof:BRIGHT,flutter:.8},tunnel:{high:2.6,secs:1.5,wet:1.25,roof:DARK,flutter:.86},cistern:{high:7,secs:1.7,wet:1.5,roof:BOOM},pipe:{high:2.2,secs:.85,wet:1.6,flutter:.9},
   tile:{high:3.2,secs:1.15,wet:1.6,roof:BRIGHT},cloth:{high:2.4,secs:.15,full:.3},boiler:{high:4,secs:.72,wet:1.3,roof:BOOM},nave:{high:18,secs:3,wet:1.5},chapel:{high:2.8,secs:.3,roof:DARK},dome:{high:16,secs:2.2,wet:1.6,roof:BRIGHT},
   archive:{high:3.2,secs:.2,full:.3},works:{high:7,secs:1.05,wet:1.5,roof:BRIGHT,flutter:.88},marble:{high:8,secs:1.6,wet:1.5,roof:BRIGHT},street:{open:true},lake:{open:true,carry:1},tank:{high:12,tank:true},dead:{high:4,dead:true}};
-const MATS={rubble:{soak:[.2,.4,.55],stop:[5,18,42]},soft:'carpet',wet:'water',mud:'earth',paper:'books',iron:'metal',deep:'water',mesh:'cloth'};
+const MATS={rubble:{soak:[.2,.4,.55],stop:[2,14,40]},soft:'carpet',wet:'water',mud:'earth',paper:'books',iron:'metal',deep:'water',mesh:'cloth'};
 /* What a thrown stone does when it lands. */
 const RING={stone:15,grit:12,wet:9,metal:20,wood:15,tile:19,glass:22,soft:2.5,mud:3,deep:10,mesh:6};
 let seed=1;
