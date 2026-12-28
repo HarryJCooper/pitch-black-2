@@ -491,6 +491,8 @@ PB.replaceFailedPanners=device=>{
     old.disconnect();
   }
 };
+// Someone listening for you is never turned down.
+const S_quiet=()=>!!PB.state?.world?.quiet;
 class Src {
   constructor(n, o = {}) {
     Object.assign(this, { n, x: 0, z: 0, y: 0, g: 1, ref: 2.5, mode: 'world', wet: .25, rate: 1, loop: false, fix: false }, o);
@@ -661,7 +663,8 @@ class Src {
       const z = PB.zoom; g *= (1 - z) + z * (.12 + 3.2 * beam); if (this.secret) g *= z * beam;
     }
     if(this.voiceLane==='ambient')g*=1-.83*PB.focus;
-    if (this.loop && !(this.mode==='poi'&&CRITICAL.has(this.n)) && this.priority!=='critical') g *= 1 - .6 * PB.focus;                           // ambience steps back while someone speaks
+    if (this.loop && !(this.mode==='poi'&&CRITICAL.has(this.n)) && this.priority!=='critical') g *= 1 - .74 * PB.focus;
+    else if(this.loop&&!this.voiceRole&&!S_quiet())g*=1-.45*PB.focus;   // even what you are looking for makes room for words                           // ambience steps back while someone speaks
     // very close sounds sit just off the head, never inside it
     const m = Math.max(d, .35), k = m < 1 && !this.pan.pb3d ? 1 / m : 1, t = device.currentTime, tc = snap ? 0 : .025;
     this.params ||= new Map();

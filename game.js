@@ -1673,7 +1673,7 @@ SC.push({ name: "Slater's arcade", need: () => [...V('nr_hand_back','nr_missing_
   const cab=play('cab',{...MAIN,loop:true,mode:'poi',g:1.6,ref:5,wet:.30});
   const radio=play('tapehiss',{...RADIO,loop:true,g:.55,ref:3.3,wet:.17,rate:.85});
   const machine=play('ball',{...TRAIN,loop:true,mode:'poi',g:.42,ref:3.7,wet:.18,rate:.70});
-  const sl={x:0,z:-3.2,g:1.35},aside={fix:true,x:.55,z:-.55,g:1.31,ref:2,wet:.03};
+  const sl={x:0,z:-3.2,g:1.35},aside={fix:true,x:.14,z:-.76,g:1.42,ref:2,wet:.05};
   let roomT=now()+3,radioT=now()+2,trainT=now()+2.9,free=false,exploring=true;
   const offerArcade=proximityHint();
   const journal=(id,title,line)=>{if(world.discoveries.includes(id))return;world.discoveries.push(id);const j=store.get('discoveries',[]);if(!j.some(x=>x.id===id))store.set('discoveries',[...j,{id,title,line}]);};
@@ -3810,11 +3810,11 @@ async function blankSide(vehicle){
 const intimate=['last_breath','last_steady','last_shift','last_reach','last_grasp','last_release',
   'last_alarm','last_glass','last_water','last_offer','last_play','last_spool','last_stop','last_case',
   'chapel_tap0','chapel_tap1','pass_tap0',...V(/^nr_knock_/,'nr_door_phone','nr_door_twice')];
-SC.push({name:'Little brother',need:()=>[...V(/^e[1-57]$/,'h1','h2','h5',/^n[1-7]$/,'z1',/^c[1-6]$/,'x0','x2','x4','t2',/^nf_rec_/,/^nf_finn_/,/^nf_charlie_/,/^nf_choose_/,/^nf_hand_/,/^nf_run_/,/^n3f_hand_/,'n3f_run_radio',/^nr_proof_/),...intimate,'radio_open','tapeon','tapehiss','mdark','vault','quad_idle','wind','captain_whistle','mbox','heart','bell2','cab','bar','ok'],async go(){
+SC.push({name:'Little brother',need:()=>[...BOOTS,...V(/^e[1-57]$/,'h1','h2','h5',/^n[1-7]$/,'z1',/^c[1-6]$/,'x0','x2','x4','t2','lw_nearPerson','hf','hb','hl','hr',/^nf_rec_/,/^nf_finn_/,/^nf_charlie_/,/^nf_choose_/,/^nf_hand_/,/^nf_run_/,/^n3f_hand_/,'n3f_run_radio',/^nr_proof_/),...intimate,'radio_open','tapeon','tapehiss','mdark','vault','quad_idle','wind','captain_whistle','mbox','heart','bell2','cab','bar','ok'],async go(){
   PB.setRoom(1.8,.4,2800,.03);put(0,0);
   let room=play('vault',{mode:'bed',loop:true,g:.15});
-  const c={x:-.39,z:-1.35,y:-.84,g:1.22,wet:.095};
-  S.world={phase:'recognition'};
+  const c={x:-.12,z:-1.4,y:-.84,g:1.26,wet:.12},far={x:-1.9,z:-8.2,y:-.9,g:1.5,ref:5,wet:.34};
+  S.world={part:'vault-floor',phase:'recognition'};
   // Lara's lesson. The Captain hears the player's breath before
   // the listener hears his voice. His elbow catches the chain.
   me_('last_breath',.66);
@@ -3823,12 +3823,20 @@ SC.push({name:'Little brother',need:()=>[...V(/^e[1-57]$/,'h1','h2','h5',/^n[1-7
   room.fade(.035,.37);fx('last_shift',{...c,mode:'poi',g:close?.78:.61});
   await wait(.398);
   if(close){c.z=-.86;c.y=-.38;c.wet=.06;}
-  await say('e1',c,{gap:.14});
-  const rise=fx('last_reach',{...c,x:-.64,g:.41,mode:'poi'});await wait(.58);
-  await say('e2',c,{gap:.65});rise.stop(.1);
+  await say('e1',far,{gap:.14});
+  const rise=fx('last_reach',{...far,g:.7,mode:'poi'});await wait(.58);
+  await say('e2',far,{gap:.65});rise.stop(.1);
+  // Nobody tells you to go to him. He is lying where he fell, and you can hear where.
+  {const floor=acousticMap([[-4.5,4.5,-10.5,2.5]],[{name:'The vault',test:()=>true,surface:'stone',stepWet:.6,room:[1.8,.4,2800,.03]}]),body={x:far.x,z:far.z};
+    PB.map=floor;setConfirmGoal(body,1.9,'lw_nearPerson');let free=true;const walk=navigateMap(floor,{free:()=>free,speed:2.4,stepGain:.4});
+    S.replayAction=()=>{const p=rel(body.x,body.z).a;bark(Math.abs(p)<.45?'hf':Math.abs(p)>2.2?'hb':p<0?'hl':'hr');};
+    const call=callingFrom(floor,body,'last_shift',2.7,{g:1.5,after:.2});mode('walk');
+    try{await until(()=>confirmArrival(body,1.9,floor,'lw_nearPerson'));}
+    finally{free=false;call();walk();S.replayAction=null;S.goal=S.nav=null;PB.map=null;mode('none');put(0,0,0);}
+    fx('last_reach',{...c,g:.5,mode:'poi'});await wait(.5);}
   await say('e3',null,{gap:.24});await say('e4',c,{gap:.65});
   await say('nf_rec_tape',null,{gap:.013});await say('nf_rec_ask',c,{gap:.16});
-  await say('nf_rec_who',null,{gap:.84});await say('nf_rec_no',c,{gap:.27});
+  await wait(1.1);
   // A cycle from the same distant alarm outside. Let it run down,
   // so there is actual quiet when the player thinks about the answer.
   const alarm=play('last_alarm',{x:-8,z:10,y:5,g:.78,ref:8,wet:.46,mode:'poi'});
@@ -3837,7 +3845,6 @@ SC.push({name:'Little brother',need:()=>[...V(/^e[1-57]$/,'h1','h2','h5',/^n[1-7
     fx('radio_open',{fix:true,x:.49,z:-.12,wet:.018,g:.28});await wait(.162);
     await say('nr_door_phone',null,{gap:.21});
   }else await say('e5',null,{gap:.07});
-  await say('nf_finn_motor',null,{gap:.02});
   await say('nf_charlie_stair',c,{gap:.05});
   fx('last_case',{fix:true,x:.51,z:-.42,y:-.52,g:.65,wet:.06,mode:'poi'});await wait(.304);
   await say('nf_choose_tape',null,{gap:.025});
@@ -3865,12 +3872,12 @@ SC.push({name:'Little brother',need:()=>[...V(/^e[1-57]$/,'h1','h2','h5',/^n[1-7
   if(hand){
     fx('last_grasp',{fix:true,x:-.48,z:-.37,y:-.74,g:.78,mode:'poi',wet:.04});await wait(.28);
     await say('nf_hand_trust',null,{gap:.18});
-    await say('nf_hand_hold',{fix:true,x:-.47,z:-.34,g:1.18,wet:.07},{gap:.074});
+    await say('nf_hand_hold',{fix:true,x:-.13,z:-.56,g:1.2,wet:.07},{gap:.074});
   }else{
     fx('last_release',{fix:true,x:-.76,z:-.57,g:.52,mode:'poi'});
     fx('last_case',{fix:true,x:.38,z:-.36,g:.56,mode:'poi'});
     await wait(.19);
-    await say('nf_run_reason',null,{gap:.12});
+    await say('nf_run_reason',null,{gap:.12});await say('nf_finn_motor',null,{gap:.1});
     await say(recognised?'nr_knock_door':'n1',{x:0,z:2.2,g:1.62,ref:5,wet:.56},{gap:.24});
   }
   // The decision immediately leads into the interactive consequence. No
@@ -3884,7 +3891,7 @@ SC.push({name:'Little brother',need:()=>[...V(/^e[1-57]$/,'h1','h2','h5',/^n[1-7
   // discovering what the tape actually contains.
   if(hand){
     PB.setRoom(.9,.27,3200,.025);room=play('vault',{mode:'bed',loop:true,g:.06});
-    const w={fix:true,x:-.53,z:-.52,g:1.14,wet:.06};
+    const w={fix:true,x:-.15,z:-.72,g:1.16,wet:.08};
     await wait(.20);fx('bell2',{x:0,z:-5,y:8,g:.54,ref:7,wet:.35});await wait(.42);
     // Charlie demonstrably helped us out of the passages. Finn's warning
     // now has something real to contend with, not just an arbitrary choice.
