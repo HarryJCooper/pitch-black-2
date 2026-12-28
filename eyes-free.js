@@ -401,5 +401,7 @@ EF.pages=cfg=>{
 // VoiceOver on. On a page, VoiceOver reads the page as usual.
 EF.playing=on=>{try{native?.postMessage({playing:!!on});}catch{}};
 EF.nativeState=s=>{EF.voiceOver=!!s.voiceOver;EF.onVoiceOver?.(EF.voiceOver);};
-if(native)native.postMessage({ready:true});
+// Wait for every script: the game's greeting is set up in the file after this one,
+// and an answer that came sooner would leave the title silent.
+if(native)addEventListener('DOMContentLoaded',()=>native.postMessage({ready:true}),{once:true});
 }
