@@ -8120,7 +8120,7 @@
         67200
       ],
       "level": -25.541,
-      "trim": 1.236
+      "trim": 1.183
     },
     "v_rd_thirds": {
       "speaker": "ear",
@@ -8136,7 +8136,7 @@
         107520
       ],
       "level": -25.484,
-      "trim": 1.228
+      "trim": 1.106
     },
     "v_rd_go": {
       "speaker": "ear",
@@ -8152,7 +8152,7 @@
         88320
       ],
       "level": -22.359,
-      "trim": 0.857
+      "trim": 0.837
     },
     "v_rd_move": {
       "speaker": "ear",
@@ -8168,7 +8168,7 @@
         155520
       ],
       "level": -22.332,
-      "trim": 0.854
+      "trim": 0.909
     },
     "v_rd_walk": {
       "speaker": "ear",
@@ -8184,7 +8184,7 @@
         239875
       ],
       "level": -26.14,
-      "trim": 1.324
+      "trim": 0.981
     },
     "v_rd_two_pause": {
       "speaker": "ear",
@@ -8200,7 +8200,7 @@
         44160
       ],
       "level": -25.596,
-      "trim": 1.244
+      "trim": 1.194
     },
     "v_rd_quiet": {
       "speaker": "ear",
@@ -8216,7 +8216,7 @@
         182400
       ],
       "level": -25.464,
-      "trim": 1.225
+      "trim": 1.037
     },
     "v_rd_stone": {
       "speaker": "ear",
@@ -8232,7 +8232,7 @@
         67200
       ],
       "level": -25.919,
-      "trim": 1.291
+      "trim": 1.085
     },
     "v_rd_lanes": {
       "speaker": "ear",
@@ -8248,7 +8248,7 @@
         55680
       ],
       "level": -21.062,
-      "trim": 0.738
+      "trim": 0.818
     },
     "v_rd_turn_it": {
       "speaker": "ear",
@@ -8264,7 +8264,7 @@
         99438
       ],
       "level": -22.682,
-      "trim": 0.889
+      "trim": 0.827
     },
     "v_rd_press_in": {
       "speaker": "ear",
@@ -8280,7 +8280,7 @@
         34560
       ],
       "level": -22.169,
-      "trim": 0.838
+      "trim": 0.857
     },
     "v_rd_fit": {
       "speaker": "ear",
@@ -8296,7 +8296,7 @@
         36480
       ],
       "level": -29.9,
-      "trim": 2.042
+      "trim": 1.248
     },
     "v_rd_leave": {
       "speaker": "ear",
@@ -8312,7 +8312,7 @@
         32640
       ],
       "level": -27.982,
-      "trim": 1.637
+      "trim": 1.083
     },
     "v_rd_listen": {
       "speaker": "ear",
@@ -8328,7 +8328,7 @@
         55680
       ],
       "level": -18.63,
-      "trim": 0.558
+      "trim": 0.708
     },
     "v_rd_pong": {
       "speaker": "ear",
@@ -8344,7 +8344,7 @@
         94080
       ],
       "level": -23.635,
-      "trim": 0.993
+      "trim": 0.872
     },
     "v_rd_feet": {
       "speaker": "ear",
@@ -8360,7 +8360,7 @@
         200900
       ],
       "level": -25.607,
-      "trim": 1.246
+      "trim": 0.925
     },
     "v_rd_fight": {
       "speaker": "ear",
@@ -8376,7 +8376,7 @@
         155520
       ],
       "level": -24.195,
-      "trim": 1.059
+      "trim": 0.897
     },
     "v_rd_handles": {
       "speaker": "ear",
@@ -8392,7 +8392,7 @@
         107520
       ],
       "level": -24.539,
-      "trim": 1.101
+      "trim": 0.856
     },
     "v_rd_docket": {
       "speaker": "ear",
@@ -8408,7 +8408,7 @@
         51440
       ],
       "level": -23.334,
-      "trim": 0.959
+      "trim": 1.069
     },
     "v_rd_valve": {
       "speaker": "ear",
@@ -8424,7 +8424,7 @@
         158934
       ],
       "level": -24.309,
-      "trim": 1.073
+      "trim": 0.803
     },
     "v_rd_tune": {
       "speaker": "ear",
@@ -8440,7 +8440,7 @@
         115200
       ],
       "level": -23.542,
-      "trim": 0.982
+      "trim": 0.869
     },
     "v_rd_pressure": {
       "speaker": "ear",
@@ -8456,7 +8456,7 @@
         111360
       ],
       "level": -24.73,
-      "trim": 1.126
+      "trim": 0.883
     },
     "v_rd_balance": {
       "speaker": "ear",
@@ -8472,7 +8472,7 @@
         118817
       ],
       "level": -18.705,
-      "trim": 0.563
+      "trim": 0.642
     },
     "v_rd_latch": {
       "speaker": "ear",
@@ -8488,7 +8488,7 @@
         110159
       ],
       "level": -23.566,
-      "trim": 0.985
+      "trim": 0.875
     },
     "v_rd_knock": {
       "speaker": "ear",
@@ -8504,7 +8504,7 @@
         41212
       ],
       "level": -18.687,
-      "trim": 0.561
+      "trim": 0.754
     },
     "v_rd_hunt": {
       "speaker": "ear",
@@ -8520,7 +8520,7 @@
         136320
       ],
       "level": -22.631,
-      "trim": 0.884
+      "trim": 0.797
     },
     "v_rd_signal": {
       "speaker": "ear",
@@ -8536,7 +8536,7 @@
         88820
       ],
       "level": -27.165,
-      "trim": 1.49
+      "trim": 0.828
     },
     "v_rd_span": {
       "speaker": "ear",
@@ -8552,7 +8552,7 @@
         124800
       ],
       "level": -23.143,
-      "trim": 0.938
+      "trim": 0.817
     },
     "v_rd_cross": {
       "speaker": "ear",
@@ -8568,7 +8568,7 @@
         124800
       ],
       "level": -21.099,
-      "trim": 0.741
+      "trim": 0.955
     },
     "v_rd_menu": {
       "speaker": "ear",
@@ -8584,7 +8584,7 @@
         129657
       ],
       "level": -26.598,
-      "trim": 1.396
+      "trim": 0.988
     },
     "v_rd_pick": {
       "speaker": "ear",
@@ -8600,7 +8600,7 @@
         172800
       ],
       "level": -25.695,
-      "trim": 1.258
+      "trim": 0.973
     },
     "v_rd_nothing": {
       "speaker": "ear",
@@ -8616,7 +8616,7 @@
         88320
       ],
       "level": -24.861,
-      "trim": 1.143
+      "trim": 1.056
     },
     "v_rd_c_seller": {
       "speaker": "ear",
@@ -8632,7 +8632,7 @@
         31594
       ],
       "level": -22.822,
-      "trim": 0.904
+      "trim": 0.849
     },
     "v_rd_c_explore": {
       "speaker": "ear",
@@ -8648,7 +8648,7 @@
         34528
       ],
       "level": -22.765,
-      "trim": 0.898
+      "trim": 0.899
     },
     "v_rd_c_follow": {
       "speaker": "ear",
@@ -8664,7 +8664,7 @@
         32394
       ],
       "level": -20.473,
-      "trim": 0.69
+      "trim": 0.681
     },
     "v_rd_c_fountain": {
       "speaker": "ear",
@@ -8680,7 +8680,7 @@
         21120
       ],
       "level": -18.019,
-      "trim": 0.52
+      "trim": 0.733
     },
     "v_rd_c_password": {
       "speaker": "ear",
@@ -8696,7 +8696,7 @@
         48000
       ],
       "level": -23.14,
-      "trim": 0.938
+      "trim": 0.947
     },
     "v_rd_c_route": {
       "speaker": "ear",
@@ -8712,7 +8712,7 @@
         49920
       ],
       "level": -20.471,
-      "trim": 0.69
+      "trim": 0.806
     },
     "v_rd_c_talk": {
       "speaker": "ear",
@@ -8728,7 +8728,7 @@
         40320
       ],
       "level": -20.34,
-      "trim": 0.679
+      "trim": 0.752
     },
     "v_rd_c_courier": {
       "speaker": "ear",
@@ -8744,7 +8744,7 @@
         36943
       ],
       "level": -19.498,
-      "trim": 0.616
+      "trim": 0.651
     },
     "v_rd_c_ears": {
       "speaker": "ear",
@@ -8760,7 +8760,7 @@
         38400
       ],
       "level": -23.051,
-      "trim": 0.928
+      "trim": 0.912
     },
     "v_rd_c_knees": {
       "speaker": "ear",
@@ -8776,7 +8776,7 @@
         32640
       ],
       "level": -23.442,
-      "trim": 0.971
+      "trim": 1.089
     },
     "v_rd_c_lift": {
       "speaker": "ear",
@@ -8792,7 +8792,7 @@
         26880
       ],
       "level": -24.021,
-      "trim": 1.038
+      "trim": 0.928
     },
     "v_rd_c_gate": {
       "speaker": "ear",
@@ -8808,7 +8808,7 @@
         34529
       ],
       "level": -24.319,
-      "trim": 1.074
+      "trim": 0.907
     },
     "v_rd_c_unlock": {
       "speaker": "ear",
@@ -8824,7 +8824,7 @@
         39533
       ],
       "level": -19.133,
-      "trim": 0.591
+      "trim": 0.725
     },
     "v_rd_c_lock": {
       "speaker": "ear",
@@ -8840,7 +8840,7 @@
         30720
       ],
       "level": -20.497,
-      "trim": 0.692
+      "trim": 0.747
     },
     "v_rd_c_train": {
       "speaker": "ear",
@@ -8856,7 +8856,7 @@
         38400
       ],
       "level": -18.568,
-      "trim": 0.554
+      "trim": 0.715
     },
     "v_rd_c_tofight": {
       "speaker": "ear",
@@ -8872,7 +8872,7 @@
         26876
       ],
       "level": -20.56,
-      "trim": 0.697
+      "trim": 0.685
     },
     "v_rd_c_practise": {
       "speaker": "ear",
@@ -8888,7 +8888,7 @@
         44160
       ],
       "level": -23.7,
-      "trim": 1.0
+      "trim": 0.913
     },
     "v_rd_c_moveon": {
       "speaker": "ear",
@@ -8904,7 +8904,7 @@
         34560
       ],
       "level": -18.27,
-      "trim": 0.535
+      "trim": 0.656
     },
     "v_rd_c_hand": {
       "speaker": "ear",
@@ -8920,7 +8920,7 @@
         41569
       ],
       "level": -22.745,
-      "trim": 0.896
+      "trim": 0.8
     },
     "v_rd_c_tape": {
       "speaker": "ear",
@@ -8936,7 +8936,7 @@
         34560
       ],
       "level": -18.744,
-      "trim": 0.565
+      "trim": 0.708
     },
     "v_rd_c_recall_vault": {
       "speaker": "ear",
@@ -8952,7 +8952,7 @@
         38400
       ],
       "level": -17.633,
-      "trim": 0.497
+      "trim": 0.504
     },
     "v_rd_c_recall_two": {
       "speaker": "ear",
@@ -8968,7 +8968,7 @@
         42240
       ],
       "level": -22.363,
-      "trim": 0.857
+      "trim": 0.67
     },
     "v_rd_c_twice": {
       "speaker": "ear",
@@ -8984,7 +8984,7 @@
         32640
       ],
       "level": -26.052,
-      "trim": 1.311
+      "trim": 0.931
     },
     "v_rd_c_divert": {
       "speaker": "ear",
@@ -9000,7 +9000,7 @@
         44160
       ],
       "level": -25.066,
-      "trim": 1.17
+      "trim": 0.82
     },
     "v_rd_c_vent": {
       "speaker": "ear",
@@ -9016,7 +9016,7 @@
         41695
       ],
       "level": -24.415,
-      "trim": 1.086
+      "trim": 0.847
     },
     "v_rd_c_medicine": {
       "speaker": "ear",
@@ -9032,7 +9032,7 @@
         42240
       ],
       "level": -19.286,
-      "trim": 0.602
+      "trim": 0.791
     },
     "v_rd_c_leavecourier": {
       "speaker": "ear",
@@ -9048,7 +9048,7 @@
         48000
       ],
       "level": -19.574,
-      "trim": 0.622
+      "trim": 0.757
     },
     "v_rd_c_footway": {
       "speaker": "ear",
@@ -9064,7 +9064,7 @@
         41656
       ],
       "level": -17.721,
-      "trim": 0.502
+      "trim": 0.621
     },
     "v_rd_c_platform": {
       "speaker": "ear",
@@ -9080,7 +9080,7 @@
         40320
       ],
       "level": -26.208,
-      "trim": 1.335
+      "trim": 0.892
     },
     "v_rd_c_givepass": {
       "speaker": "ear",
@@ -9096,7 +9096,7 @@
         34560
       ],
       "level": -21.356,
-      "trim": 0.763
+      "trim": 0.859
     },
     "v_rd_c_keeppass": {
       "speaker": "ear",
@@ -9112,7 +9112,7 @@
         35895
       ],
       "level": -24.137,
-      "trim": 1.052
+      "trim": 0.889
     },
     "v_rd_c_retained": {
       "speaker": "ear",
@@ -9128,7 +9128,7 @@
         30720
       ],
       "level": -19.727,
-      "trim": 0.633
+      "trim": 0.728
     },
     "v_rd_c_transferred": {
       "speaker": "ear",
@@ -9144,7 +9144,7 @@
         21267
       ],
       "level": -24.927,
-      "trim": 1.152
+      "trim": 0.647
     },
     "v_rd_c_pending": {
       "speaker": "ear",
@@ -9160,7 +9160,7 @@
         26119
       ],
       "level": -24.459,
-      "trim": 1.091
+      "trim": 0.793
     },
     "v_rd_c_pattern": {
       "speaker": "ear",
@@ -9176,7 +9176,7 @@
         36480
       ],
       "level": -18.134,
-      "trim": 0.527
+      "trim": 0.724
     },
     "v_rd_c_desks": {
       "speaker": "ear",
@@ -9192,7 +9192,7 @@
         30720
       ],
       "level": -24.917,
-      "trim": 1.15
+      "trim": 0.929
     },
     "v_rd_c_mara": {
       "speaker": "ear",
@@ -9208,7 +9208,7 @@
         26880
       ],
       "level": -14.885,
-      "trim": 0.362
+      "trim": 0.539
     },
     "v_rd_c_ivo": {
       "speaker": "ear",
@@ -9224,7 +9224,7 @@
         37944
       ],
       "level": -24.092,
-      "trim": 1.046
+      "trim": 0.922
     },
     "v_rd_c_edda": {
       "speaker": "ear",
@@ -9240,7 +9240,7 @@
         30720
       ],
       "level": -20.175,
-      "trim": 0.666
+      "trim": 0.695
     },
     "v_rd_c_seal": {
       "speaker": "ear",
@@ -9256,7 +9256,7 @@
         33951
       ],
       "level": -27.634,
-      "trim": 1.573
+      "trim": 1.102
     },
     "v_rd_c_copynames": {
       "speaker": "ear",
@@ -9272,7 +9272,7 @@
         50159
       ],
       "level": -23.46,
-      "trim": 0.973
+      "trim": 0.981
     },
     "v_rd_c_keepcopy": {
       "speaker": "ear",
@@ -9288,7 +9288,7 @@
         46080
       ],
       "level": -24.069,
-      "trim": 1.043
+      "trim": 0.956
     },
     "v_rd_c_rubbing": {
       "speaker": "ear",
@@ -9304,7 +9304,7 @@
         44160
       ],
       "level": -22.337,
-      "trim": 0.855
+      "trim": 0.8
     },
     "v_rd_c_records": {
       "speaker": "ear",
@@ -9320,7 +9320,7 @@
         48000
       ],
       "level": -22.321,
-      "trim": 0.853
+      "trim": 0.79
     },
     "v_rd_c_supply": {
       "speaker": "ear",
@@ -9336,7 +9336,7 @@
         61440
       ],
       "level": -18.464,
-      "trim": 0.547
+      "trim": 0.691
     },
     "v_rd_c_below": {
       "speaker": "ear",
@@ -9352,7 +9352,7 @@
         38400
       ],
       "level": -18.113,
-      "trim": 0.526
+      "trim": 0.671
     },
     "v_rd_c_capsule": {
       "speaker": "ear",
@@ -9368,7 +9368,7 @@
         44160
       ],
       "level": -23.048,
-      "trim": 0.928
+      "trim": 0.84
     },
     "v_rd_c_inplace": {
       "speaker": "ear",
@@ -9384,7 +9384,7 @@
         36625
       ],
       "level": -23.119,
-      "trim": 0.935
+      "trim": 0.874
     },
     "v_rd_c_post": {
       "speaker": "ear",
@@ -9400,7 +9400,7 @@
         61440
       ],
       "level": -23.482,
-      "trim": 0.975
+      "trim": 0.857
     },
     "v_rd_c_plate": {
       "speaker": "ear",
@@ -9416,7 +9416,7 @@
         46080
       ],
       "level": -22.712,
-      "trim": 0.893
+      "trim": 0.901
     },
     "v_rd_c_keepnames": {
       "speaker": "ear",
@@ -9432,7 +9432,7 @@
         38400
       ],
       "level": -18.692,
-      "trim": 0.562
+      "trim": 0.713
     },
     "v_rd_c_destroy": {
       "speaker": "ear",
@@ -9448,7 +9448,7 @@
         38400
       ],
       "level": -19.077,
-      "trim": 0.587
+      "trim": 0.678
     },
     "v_rd_c_slip": {
       "speaker": "ear",
@@ -9464,7 +9464,7 @@
         48000
       ],
       "level": -25.483,
-      "trim": 1.228
+      "trim": 1.204
     },
     "v_rd_c_confront": {
       "speaker": "ear",
@@ -9480,7 +9480,7 @@
         36480
       ],
       "level": -20.063,
-      "trim": 0.658
+      "trim": 0.708
     },
     "v_rd_c_pull": {
       "speaker": "ear",
@@ -9488,15 +9488,15 @@
       "ref": "v_no_radio",
       "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
       "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
-      "seed": 19062,
-      "temperature": 0.72,
+      "seed": 119072,
+      "temperature": 0.62,
       "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
       "keep": [
-        5980,
-        21616
+        17678,
+        34483
       ],
-      "level": -19.601,
-      "trim": 0.624
+      "level": -25.477,
+      "trim": 0.924
     },
     "v_rd_c_leavehim": {
       "speaker": "ear",
@@ -9512,7 +9512,7 @@
         23040
       ],
       "level": -26.434,
-      "trim": 1.37
+      "trim": 0.932
     },
     "v_rd_c_evidence": {
       "speaker": "ear",
@@ -9528,7 +9528,7 @@
         26880
       ],
       "level": -17.341,
-      "trim": 0.481
+      "trim": 0.644
     },
     "v_rd_c_gate_alarm": {
       "speaker": "ear",
@@ -9544,7 +9544,7 @@
         40320
       ],
       "level": -25.156,
-      "trim": 1.183
+      "trim": 0.96
     },
     "v_rd_c_alarm_gate": {
       "speaker": "ear",
@@ -9560,7 +9560,7 @@
         45950
       ],
       "level": -18.03,
-      "trim": 0.521
+      "trim": 0.594
     },
     "v_rd_c_valve_water": {
       "speaker": "ear",
@@ -9576,7 +9576,7 @@
         56782
       ],
       "level": -17.812,
-      "trim": 0.508
+      "trim": 0.622
     },
     "v_rd_c_water_valve": {
       "speaker": "ear",
@@ -9592,7 +9592,7 @@
         42240
       ],
       "level": -18.461,
-      "trim": 0.547
+      "trim": 0.582
     },
     "v_rd_c_footsteps_alarm": {
       "speaker": "ear",
@@ -9608,7 +9608,7 @@
         49920
       ],
       "level": -24.322,
-      "trim": 1.074
+      "trim": 0.91
     },
     "v_rd_c_alarm_footsteps": {
       "speaker": "ear",
@@ -9624,7 +9624,7 @@
         61440
       ],
       "level": -17.958,
-      "trim": 0.516
+      "trim": 0.666
     },
     "v_rd_c_valve_gate": {
       "speaker": "ear",
@@ -9640,7 +9640,7 @@
         34560
       ],
       "level": -21.775,
-      "trim": 0.801
+      "trim": 0.571
     },
     "v_rd_c_gate_valve": {
       "speaker": "ear",
@@ -9656,7 +9656,7 @@
         46080
       ],
       "level": -15.896,
-      "trim": 0.407
+      "trim": 0.576
     },
     "v_rd_c_signal_door": {
       "speaker": "ear",
@@ -9672,7 +9672,7 @@
         52308
       ],
       "level": -28.304,
-      "trim": 1.699
+      "trim": 1.018
     },
     "v_rd_c_door_signal": {
       "speaker": "ear",
@@ -9688,7 +9688,7 @@
         50173
       ],
       "level": -24.363,
-      "trim": 1.079
+      "trim": 0.682
     },
     "v_rd_c_hear_gate": {
       "speaker": "ear",
@@ -9704,7 +9704,7 @@
         30720
       ],
       "level": -21.933,
-      "trim": 0.816
+      "trim": 0.798
     },
     "v_rd_c_hear_alarm": {
       "speaker": "ear",
@@ -9720,7 +9720,7 @@
         26880
       ],
       "level": -17.218,
-      "trim": 0.474
+      "trim": 0.602
     },
     "v_rd_c_hear_valve": {
       "speaker": "ear",
@@ -9736,7 +9736,7 @@
         28800
       ],
       "level": -14.823,
-      "trim": 0.36
+      "trim": 0.521
     },
     "v_rd_c_hear_water": {
       "speaker": "ear",
@@ -9752,7 +9752,7 @@
         38400
       ],
       "level": -14.874,
-      "trim": 0.362
+      "trim": 0.524
     },
     "v_rd_c_hear_footsteps": {
       "speaker": "ear",
@@ -9768,7 +9768,7 @@
         29144
       ],
       "level": -23.782,
-      "trim": 1.009
+      "trim": 0.889
     },
     "v_rd_c_hear_signal": {
       "speaker": "ear",
@@ -9784,7 +9784,7 @@
         38400
       ],
       "level": -18.831,
-      "trim": 0.571
+      "trim": 0.705
     },
     "v_rd_c_hear_door": {
       "speaker": "ear",
@@ -9800,7 +9800,7 @@
         26880
       ],
       "level": -14.342,
-      "trim": 0.355
+      "trim": 0.461
     },
     "v_rd_p_paused": {
       "speaker": "ear",
@@ -9808,15 +9808,15 @@
       "ref": "v_no_radio",
       "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
       "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
-      "seed": 21002,
-      "temperature": 0.72,
+      "seed": 121010,
+      "temperature": 0.78,
       "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
       "keep": [
-        9903,
-        23907
+        8089,
+        21120
       ],
-      "level": -26.734,
-      "trim": 1.418
+      "level": -18.022,
+      "trim": 0.723
     },
     "v_rd_p_back": {
       "speaker": "ear",
@@ -9824,15 +9824,15 @@
       "ref": "v_no_radio",
       "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
       "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
-      "seed": 21098,
+      "seed": 121110,
       "temperature": 0.68,
       "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
       "keep": [
-        12776,
-        24684
+        9460,
+        20614
       ],
-      "level": -24.312,
-      "trim": 1.073
+      "level": -22.379,
+      "trim": 0.633
     },
     "v_rd_p_top": {
       "speaker": "ear",
@@ -9848,7 +9848,7 @@
         38400
       ],
       "level": -21.605,
-      "trim": 0.786
+      "trim": 0.736
     },
     "v_rd_p_set": {
       "speaker": "ear",
@@ -9864,7 +9864,7 @@
         21120
       ],
       "level": -26.755,
-      "trim": 1.422
+      "trim": 0.741
     },
     "v_rd_p_resume": {
       "speaker": "ear",
@@ -9880,7 +9880,7 @@
         37952
       ],
       "level": -24.687,
-      "trim": 1.12
+      "trim": 0.887
     },
     "v_rd_p_what": {
       "speaker": "ear",
@@ -9896,7 +9896,7 @@
         46080
       ],
       "level": -18.302,
-      "trim": 0.537
+      "trim": 0.79
     },
     "v_rd_p_restart": {
       "speaker": "ear",
@@ -9912,7 +9912,7 @@
         40320
       ],
       "level": -23.69,
-      "trim": 0.999
+      "trim": 0.788
     },
     "v_rd_p_quit": {
       "speaker": "ear",
@@ -9920,15 +9920,15 @@
       "ref": "v_no_radio",
       "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
       "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
-      "seed": 21684,
-      "temperature": 0.7,
+      "seed": 21680,
+      "temperature": 0.68,
       "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
       "keep": [
-        22138,
-        42240
+        4615,
+        24960
       ],
-      "level": -23.965,
-      "trim": 1.031
+      "level": -26.215,
+      "trim": 0.822
     },
     "v_rd_p_cut": {
       "speaker": "ear",
@@ -9944,7 +9944,7 @@
         42240
       ],
       "level": -17.476,
-      "trim": 0.488
+      "trim": 0.776
     },
     "v_rd_p_reconnect": {
       "speaker": "ear",
@@ -9960,7 +9960,7 @@
         49920
       ],
       "level": -24.465,
-      "trim": 1.092
+      "trim": 0.869
     },
     "v_rd_p_dialogue": {
       "speaker": "ear",
@@ -9976,7 +9976,7 @@
         40320
       ],
       "level": -21.355,
-      "trim": 0.763
+      "trim": 0.894
     },
     "v_rd_p_notes": {
       "speaker": "ear",
@@ -9992,7 +9992,7 @@
         28800
       ],
       "level": -27.179,
-      "trim": 1.493
+      "trim": 0.874
     },
     "v_rd_p_nonotes": {
       "speaker": "ear",
@@ -10008,7 +10008,7 @@
         90240
       ],
       "level": -23.785,
-      "trim": 1.01
+      "trim": 0.97
     },
     "v_rd_p_streamer": {
       "speaker": "ear",
@@ -10024,7 +10024,7 @@
         107839
       ],
       "level": -27.851,
-      "trim": 1.613
+      "trim": 1.058
     },
     "v_rd_p_controls": {
       "speaker": "ear",
@@ -10040,7 +10040,7 @@
         50894
       ],
       "level": -24.814,
-      "trim": 1.137
+      "trim": 0.851
     },
     "v_rd_p_captions": {
       "speaker": "ear",
@@ -10056,7 +10056,7 @@
         32640
       ],
       "level": -26.445,
-      "trim": 1.372
+      "trim": 1.035
     },
     "v_rd_p_linger": {
       "speaker": "ear",
@@ -10072,7 +10072,7 @@
         62332
       ],
       "level": -16.22,
-      "trim": 0.423
+      "trim": 0.594
     },
     "v_rd_p_speak": {
       "speaker": "ear",
@@ -10088,7 +10088,7 @@
         49920
       ],
       "level": -22.308,
-      "trim": 0.852
+      "trim": 0.964
     },
     "v_rd_p_buttons": {
       "speaker": "ear",
@@ -10104,7 +10104,7 @@
         63360
       ],
       "level": -24.929,
-      "trim": 1.152
+      "trim": 0.901
     },
     "v_rd_p_taphold": {
       "speaker": "ear",
@@ -10120,7 +10120,7 @@
         69344
       ],
       "level": -21.764,
-      "trim": 0.8
+      "trim": 0.758
     },
     "v_rd_p_awake": {
       "speaker": "ear",
@@ -10136,7 +10136,7 @@
         39333
       ],
       "level": -21.792,
-      "trim": 0.803
+      "trim": 1.104
     },
     "v_rd_p_mix": {
       "speaker": "ear",
@@ -10152,7 +10152,7 @@
         38400
       ],
       "level": -15.767,
-      "trim": 0.401
+      "trim": 0.601
     },
     "v_rd_p_master": {
       "speaker": "ear",
@@ -10168,7 +10168,7 @@
         30720
       ],
       "level": -18.501,
-      "trim": 0.55
+      "trim": 0.818
     },
     "v_rd_p_around": {
       "speaker": "ear",
@@ -10184,7 +10184,7 @@
         33470
       ],
       "level": -22.134,
-      "trim": 0.835
+      "trim": 0.826
     },
     "v_rd_p_music": {
       "speaker": "ear",
@@ -10200,7 +10200,7 @@
         27862
       ],
       "level": -26.013,
-      "trim": 1.305
+      "trim": 1.203
     },
     "v_rd_p_steps": {
       "speaker": "ear",
@@ -10216,7 +10216,7 @@
         34560
       ],
       "level": -24.22,
-      "trim": 1.062
+      "trim": 0.855
     },
     "v_rd_p_lead": {
       "speaker": "ear",
@@ -10232,7 +10232,7 @@
         48000
       ],
       "level": -19.943,
-      "trim": 0.649
+      "trim": 0.897
     },
     "v_rd_p_clarity": {
       "speaker": "ear",
@@ -10248,7 +10248,7 @@
         59520
       ],
       "level": -23.729,
-      "trim": 1.003
+      "trim": 0.923
     },
     "v_rd_p_bearing": {
       "speaker": "ear",
@@ -10264,7 +10264,7 @@
         53637
       ],
       "level": -24.071,
-      "trim": 1.044
+      "trim": 0.984
     },
     "v_rd_p_zero": {
       "speaker": "ear",
@@ -10280,7 +10280,7 @@
         115200
       ],
       "level": -23.929,
-      "trim": 1.027
+      "trim": 0.893
     },
     "v_rd_p_on": {
       "speaker": "ear",
@@ -10296,7 +10296,7 @@
         17280
       ],
       "level": -15.175,
-      "trim": 0.375
+      "trim": 0.493
     },
     "v_rd_p_off": {
       "speaker": "ear",
@@ -10312,7 +10312,7 @@
         21120
       ],
       "level": -14.523,
-      "trim": 0.355
+      "trim": 0.448
     },
     "v_rd_p_slider": {
       "speaker": "ear",
@@ -10328,7 +10328,7 @@
         94080
       ],
       "level": -21.767,
-      "trim": 0.801
+      "trim": 0.864
     },
     "v_rd_p_stall": {
       "speaker": "ear",
@@ -10344,7 +10344,7 @@
         104043
       ],
       "level": -22.367,
-      "trim": 0.858
+      "trim": 0.909
     },
     "v_rd_p_error": {
       "speaker": "ear",
@@ -10360,7 +10360,7 @@
         101628
       ],
       "level": -20.557,
-      "trim": 0.696
+      "trim": 0.774
     },
     "v_rd_p_of0": {
       "speaker": "ear",
@@ -10376,7 +10376,7 @@
         32640
       ],
       "level": -16.862,
-      "trim": 0.455
+      "trim": 0.624
     },
     "v_rd_p_of1": {
       "speaker": "ear",
@@ -10392,7 +10392,7 @@
         36480
       ],
       "level": -17.989,
-      "trim": 0.518
+      "trim": 0.682
     },
     "v_rd_p_of2": {
       "speaker": "ear",
@@ -10408,7 +10408,7 @@
         34819
       ],
       "level": -25.908,
-      "trim": 1.289
+      "trim": 0.921
     },
     "v_rd_p_of3": {
       "speaker": "ear",
@@ -10424,7 +10424,7 @@
         34560
       ],
       "level": -19.153,
-      "trim": 0.592
+      "trim": 0.831
     },
     "v_rd_p_of4": {
       "speaker": "ear",
@@ -10440,7 +10440,7 @@
         28800
       ],
       "level": -17.541,
-      "trim": 0.492
+      "trim": 0.65
     },
     "v_rd_p_of5": {
       "speaker": "ear",
@@ -10456,7 +10456,7 @@
         38400
       ],
       "level": -17.105,
-      "trim": 0.468
+      "trim": 0.55
     },
     "v_rd_p_of6": {
       "speaker": "ear",
@@ -10472,7 +10472,7 @@
         26880
       ],
       "level": -19.295,
-      "trim": 0.602
+      "trim": 0.676
     },
     "v_rd_p_of7": {
       "speaker": "ear",
@@ -10488,7 +10488,7 @@
         28800
       ],
       "level": -23.406,
-      "trim": 0.967
+      "trim": 0.859
     },
     "v_rd_p_of8": {
       "speaker": "ear",
@@ -10504,7 +10504,7 @@
         34560
       ],
       "level": -22.097,
-      "trim": 0.832
+      "trim": 0.873
     },
     "v_rd_p_of9": {
       "speaker": "ear",
@@ -10520,7 +10520,7 @@
         28800
       ],
       "level": -19.37,
-      "trim": 0.607
+      "trim": 0.809
     },
     "v_rd_p_of10": {
       "speaker": "ear",
@@ -10536,7 +10536,7 @@
         30720
       ],
       "level": -19.584,
-      "trim": 0.623
+      "trim": 0.789
     },
     "v_rd_n00": {
       "speaker": "ear",
@@ -10552,7 +10552,7 @@
         28596
       ],
       "level": -23.353,
-      "trim": 0.961
+      "trim": 0.845
     },
     "v_rd_n01": {
       "speaker": "ear",
@@ -10568,7 +10568,7 @@
         48000
       ],
       "level": -16.285,
-      "trim": 0.426
+      "trim": 0.536
     },
     "v_rd_n02": {
       "speaker": "ear",
@@ -10584,7 +10584,7 @@
         42478
       ],
       "level": -26.276,
-      "trim": 1.345
+      "trim": 0.975
     },
     "v_rd_n03": {
       "speaker": "ear",
@@ -10600,7 +10600,7 @@
         33560
       ],
       "level": -17.949,
-      "trim": 0.516
+      "trim": 0.569
     },
     "v_rd_n04": {
       "speaker": "ear",
@@ -10616,7 +10616,7 @@
         30664
       ],
       "level": -24.601,
-      "trim": 1.109
+      "trim": 1.081
     },
     "v_rd_n05": {
       "speaker": "ear",
@@ -10632,7 +10632,7 @@
         42240
       ],
       "level": -18.196,
-      "trim": 0.531
+      "trim": 0.533
     },
     "v_rd_n06": {
       "speaker": "ear",
@@ -10648,7 +10648,7 @@
         30720
       ],
       "level": -18.705,
-      "trim": 0.563
+      "trim": 0.666
     },
     "v_rd_n07": {
       "speaker": "ear",
@@ -10664,7 +10664,7 @@
         36480
       ],
       "level": -20.569,
-      "trim": 0.697
+      "trim": 0.755
     },
     "v_rd_n08": {
       "speaker": "ear",
@@ -10680,7 +10680,7 @@
         36480
       ],
       "level": -22.418,
-      "trim": 0.863
+      "trim": 1.001
     },
     "v_rd_n09": {
       "speaker": "ear",
@@ -10696,7 +10696,7 @@
         43181
       ],
       "level": -21.347,
-      "trim": 0.763
+      "trim": 0.821
     },
     "v_rd_n10": {
       "speaker": "ear",
@@ -10712,7 +10712,7 @@
         34310
       ],
       "level": -29.476,
-      "trim": 1.944
+      "trim": 0.929
     },
     "v_rd_n11": {
       "speaker": "ear",
@@ -10728,7 +10728,7 @@
         44767
       ],
       "level": -23.491,
-      "trim": 0.976
+      "trim": 0.91
     },
     "v_rd_n12": {
       "speaker": "ear",
@@ -10744,7 +10744,7 @@
         22756
       ],
       "level": -21.876,
-      "trim": 0.811
+      "trim": 0.868
     },
     "v_rd_n13": {
       "speaker": "ear",
@@ -10760,7 +10760,7 @@
         26447
       ],
       "level": -26.708,
-      "trim": 1.414
+      "trim": 0.95
     },
     "v_rd_n14": {
       "speaker": "ear",
@@ -10776,7 +10776,7 @@
         48000
       ],
       "level": -20.603,
-      "trim": 0.7
+      "trim": 0.86
     },
     "v_rd_n15": {
       "speaker": "ear",
@@ -10792,7 +10792,7 @@
         25012
       ],
       "level": -26.963,
-      "trim": 1.456
+      "trim": 0.922
     },
     "v_rd_n16": {
       "speaker": "ear",
@@ -10808,7 +10808,7 @@
         37860
       ],
       "level": -20.127,
-      "trim": 0.663
+      "trim": 0.763
     },
     "v_rd_n17": {
       "speaker": "ear",
@@ -10824,7 +10824,7 @@
         53760
       ],
       "level": -20.693,
-      "trim": 0.707
+      "trim": 0.859
     },
     "v_rd_n18": {
       "speaker": "ear",
@@ -10840,7 +10840,7 @@
         30720
       ],
       "level": -16.709,
-      "trim": 0.447
+      "trim": 0.603
     },
     "v_rd_n19": {
       "speaker": "ear",
@@ -10856,7 +10856,7 @@
         30720
       ],
       "level": -28.504,
-      "trim": 1.739
+      "trim": 0.922
     },
     "v_rd_n20": {
       "speaker": "ear",
@@ -10872,7 +10872,7 @@
         28800
       ],
       "level": -15.367,
-      "trim": 0.383
+      "trim": 0.552
     }
   }
 }

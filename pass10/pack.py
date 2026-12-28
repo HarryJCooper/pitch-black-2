@@ -22,12 +22,17 @@ def loud(x):
     X=np.fft.rfft(x);f=np.maximum(np.fft.rfftfreq(len(x),1/24000),1)**2
     y=np.fft.irfft(X*1.2589*12194**2*f**2/((f+20.6**2)*np.sqrt((f+107.7**2)*(f+737.9**2))*(f+12194**2)),len(x));k=len(y)//480*480
     return float(np.percentile(10*np.log10((y[:k].reshape(-1,480)**2).mean(1)+1e-9),75))
+def spoken(x):
+    # Only the part that is speech: with the silence round it counted, a two-word label came out up to 10 dB off.
+    X=np.fft.rfft(x);f=np.maximum(np.fft.rfftfreq(len(x),1/24000),1)**2
+    y=np.fft.irfft(X*1.2589*12194**2*f**2/((f+20.6**2)*np.sqrt((f+107.7**2)*(f+737.9**2))*(f+12194**2)),len(x));k=len(y)//480*480
+    p=(y[:k].reshape(-1,480)**2).mean(1);return float(10*np.log10(p[p>p.max()/100].mean()))
 if (V/'chosen.json').exists():
     for key,c in json.loads((V/'chosen.json').read_text()).items():
         wav=V/f'{key}.wav';flac=V/f'{key}.flac'
         subprocess.run(['ffmpeg','-v','error','-y','-i',str(wav),'-map_metadata','-1','-fflags','+bitexact','-c:a','flac','-compression_level','8',str(flac)],check=True)
         b=flac.read_bytes();pcm=subprocess.run(['ffmpeg','-v','error','-i',str(wav),'-f','s16le','-'],capture_output=True,check=True).stdout;x=np.frombuffer(pcm,'<i2')/32768
-        lines[key]=[c['speaker'],c['text']];trim[key]=round(10**(float(np.clip(-(loud(x)+23.7),-9,9) if key.startswith('rd_') else np.clip(-.7*(loud(x)+23.7),-3.5,8))/20),3)  # Read one after another, so all level
+        lines[key]=[c['speaker'],c['text']];trim[key]=round(min(1.25/max(abs(x)),10**(-(spoken(x)+21.7)/20)) if key.startswith('rd_') else 10**(float(np.clip(-.7*(loud(x)+23.7),-3.5,8))/20),3)  # Read one after another, so all level
         retakes['takes']['v_'+key]={k:c[k] for k in('speaker','text','ref','refText','refHash','seed','temperature')}|({'before':c['before']} if 'before' in c else {})|{'model':'mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c','keep':c['keep'],'level':round(loud(x),3),'trim':trim[key]}
         new['v_'+key]=(b,{'made_by':'pass10/voices.py','rate':24000,'channels':1,'frames':len(x),'speaker':c['speaker'],'text':c['text'],'reference_clip':c['ref'],'reference_sha256':c['refHash'],'manifest':'rights/retakes.json','source':'Qwen/Qwen3-TTS-12Hz-1.7B-Base','encoded_sha256':hashlib.sha256(b).hexdigest(),'processedPCM_SHA256':hashlib.sha256(pcm).hexdigest(),'class':'locally generated original Qwen dialogue'})
 DROP=['v_nr_door_directions']  # Mother's first take (v_e7) is used instead

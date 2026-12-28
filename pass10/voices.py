@@ -3,10 +3,10 @@
   python pass10/voices.py MODEL_FOLDER [line ...]
 
 Each reference is a line the same character already speaks in the game. Six takes
-of each line go to output/voices; pass10/choose.py picks one. Needs mlx-audio and
+of each line go to output/voices (FIRST=6 LAST=18 adds twelve more); pass10/choose.py picks one. Needs mlx-audio and
 mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit (Apache 2.0).
 """
-import hashlib,json,re,subprocess,sys
+import hashlib,json,os,re,subprocess,sys
 from pathlib import Path
 import numpy as np,mlx.core as mx
 from scipy.io.wavfile import write
@@ -25,6 +25,7 @@ REF={'cha':('v_h1','Quietly, now. Like when we snuck past Mother.'),
      'w1':('v_l3','Do you ever wonder what the light looks like?'),
      'w2':('v_lh2',"Who's there? Is that you, Kevin?"),
      'mum':('v_e7',"All you've got in this world are choices. Left, take your brother's hand. Right, take the tape, and run.")}
+TAKES=range(int(os.environ.get('FIRST',0)),int(os.environ.get('LAST',6)))
 LINES=json.loads((R/'pass10/lines.json').read_text())
 idx=json.loads(re.findall(r'PB.index = (\{.*?\});',(R/'data.js').read_text(),re.S)[-1])
 
@@ -43,11 +44,11 @@ if __name__=='__main__':
     log=OUT/'takes.json';takes=json.loads(log.read_text()) if log.exists() else {}
     for key in want:
         who,text=LINES[key];p,ref,h,e=refs[who]
-        for n in range(6):
-            seed=1600+97*list(LINES).index(key)+n;temp=[.62,.68,.72,.75,.78,.70][n];mx.random.seed(seed)
+        for n in TAKES:
+            seed=1600+97*list(LINES).index(key)+n+(n>5)*100000;temp=[.62,.68,.72,.75,.78,.70][n%6];mx.random.seed(seed)
             r=list(m.generate(text=text,ref_audio=str(p),ref_text=ref,lang_code='english',temperature=temp,max_tokens=260,stream=False))
             a=np.concatenate([np.asarray(x.audio,dtype=np.float32).reshape(-1) for x in r]);a=np.rint(np.clip(a/max(abs(a))*.8,-1,1)*32767).astype('<i2')
             f=OUT/f'{key}-{n}.wav';write(f,24000,a)
             takes[f.stem]=dict(line=key,speaker=who,text=text,ref=REF[who][0],refText=ref,refHash=h,seed=seed,temperature=temp,seconds=round(len(a)/24000,2),similar=round(float(e@emb(a)),3))
-        print(key,[(takes[f'{key}-{n}']['seconds'],takes[f'{key}-{n}']['similar']) for n in range(6)],flush=True)
+        print(key,[(takes[f'{key}-{n}']['seconds'],takes[f'{key}-{n}']['similar']) for n in TAKES],flush=True)
         log.write_text(json.dumps(takes,indent=1,ensure_ascii=False)+'\n')
