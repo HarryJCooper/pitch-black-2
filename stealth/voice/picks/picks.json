@@ -223,6 +223,14 @@
   "seconds": 1.24,
   "similar": 0.972
  },
+ "e5_a": {
+  "speaker": "examiner",
+  "text": "Again. Play it until he remembers something.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 2.84,
+  "similar": 0.991
+ },
  "c5_a": {
   "speaker": "charlie",
   "text": "There's a child on it. Crying.",
@@ -230,6 +238,14 @@
   "engine": "voxcpm",
   "seconds": 2.26,
   "similar": 0.988
+ },
+ "e5_b": {
+  "speaker": "examiner",
+  "text": "There is no child on it.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 1.38,
+  "similar": 0.975
  },
  "c5_b": {
   "speaker": "charlie",
@@ -359,6 +375,14 @@
   "seconds": 3.89,
   "similar": 0.989
  },
+ "e6_tape": {
+  "speaker": "examiner",
+  "text": "Subject two. Charlie. He survived the fall. He keeps asking for his brother. We told him the boy is dead.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 7.83,
+  "similar": 0.991
+ },
  "f6_after": {
   "speaker": "finn",
   "text": "That's your brother. That was him on the pipes. That's him out there now. Oh, mate.",
@@ -366,6 +390,14 @@
   "engine": "voxcpm",
   "seconds": 4.97,
   "similar": 0.989
+ },
+ "e7_a": {
+  "speaker": "examiner",
+  "text": "The record is gone. Shut every door.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 2.54,
+  "similar": 0.988
  },
  "f7_in": {
   "speaker": "finn",
@@ -406,6 +438,22 @@
   "engine": "voxcpm",
   "seconds": 4.49,
   "similar": 0.991
+ },
+ "e8_a": {
+  "speaker": "examiner",
+  "text": "Nobody move. Nobody breathe. Let him listen.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 3.81,
+  "similar": 0.991
+ },
+ "e8_b": {
+  "speaker": "examiner",
+  "text": "Well? Is there anyone?",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 1.83,
+  "similar": 0.98
  },
  "f8_choice": {
   "speaker": "finn",
@@ -687,6 +735,14 @@
   "seconds": 3.06,
   "similar": 0.991
  },
+ "lk_e1": {
+  "speaker": "examiner",
+  "text": "He did not ask. He begged. There is a difference.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 3.78,
+  "similar": 0.991
+ },
  "lk_d2": {
   "speaker": "dunn",
   "text": "And the record, ma'am?",
@@ -694,6 +750,14 @@
   "engine": "voxcpm",
   "seconds": 1.05,
   "similar": 0.972
+ },
+ "lk_e2": {
+  "speaker": "examiner",
+  "text": "In the archive, behind him. Where nobody with a pulse could reach it.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 4.51,
+  "similar": 0.992
  },
  "f_lake_under": {
   "speaker": "finn",
@@ -727,6 +791,14 @@
   "seconds": 4.57,
   "similar": 0.991
  },
+ "e_d1": {
+  "speaker": "examiner",
+  "text": "What do you hear?",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 0.94,
+  "similar": 0.963
+ },
  "c_d1": {
   "speaker": "charlie",
   "text": "Your watch. Your left shoe. You've had it mended twice, and it still squeaks.",
@@ -734,6 +806,14 @@
   "engine": "voxcpm",
   "seconds": 5.35,
   "similar": 0.987
+ },
+ "e_d2": {
+  "speaker": "examiner",
+  "text": "Go on. Everything.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 2.12,
+  "similar": 0.981
  },
  "c_d2": {
   "speaker": "charlie",
@@ -743,6 +823,14 @@
   "seconds": 8.12,
   "similar": 0.989
  },
+ "e_d3": {
+  "speaker": "examiner",
+  "text": "And further off?",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 1.11,
+  "similar": 0.961
+ },
  "c_d3": {
   "speaker": "charlie",
   "text": "There isn't any further off. You've built a room without one. That's why I like it. It's the only place I get any sleep.",
@@ -750,6 +838,70 @@
   "engine": "voxcpm",
   "seconds": 8.03,
   "similar": 0.978
+ },
+ "e_d4": {
+  "speaker": "examiner",
+  "text": "Is there anyone else in this room?",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 1.68,
+  "similar": 0.977
+ },
+ "c_d4": {
+  "speaker": "charlie",
+  "text": "There's a heart going too fast. I've been listening to it for a while now. It sounds like somebody I used to know.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 6.84,
+  "similar": 0.984
+ },
+ "e_d5": {
+  "speaker": "examiner",
+  "text": "Whose heart?",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 0.75,
+  "similar": 0.962
+ },
+ "c_d5": {
+  "speaker": "charlie",
+  "text": "Mine. I expect it's mine. Everybody's frightened in here. You should hear yours.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 5.48,
+  "similar": 0.979
+ },
+ "e_d6": {
+  "speaker": "examiner",
+  "text": "Then we shall be here all night.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 1.71,
+  "similar": 0.977
+ },
+ "c_d6": {
+  "speaker": "charlie",
+  "text": "Then I'll tell you about the sea. I went once, with my brother. He shouted at it, and it shouted back, and he laughed so much he fell over.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 9.38,
+  "similar": 0.989
+ },
+ "e_d7": {
+  "speaker": "examiner",
+  "text": "Enough about the sea.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 1.23,
+  "similar": 0.977
+ },
+ "c_d7": {
+  "speaker": "charlie",
+  "text": "He was always loud. We had a game. Whoever made a noise first, lost. He never won. Not once.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 7.76,
+  "similar": 0.982
  },
  "f_dead_out": {
   "speaker": "finn",
