@@ -356,7 +356,8 @@ let speechEnded=-99;
 const CUT=new Set(`n3a_f_relief nr_flood_wall nr_flood_lung nr_shift_train na_r02 na_r04 n3a_r_wire n3a_r_wire_unknown na_r_tin na_r10 da_f_chart2
  nr_stall_cart nr_door_shaun mb2s na_l04 nr_finn_guard nr_mum_bells epal21 nr_mum_wait na_l_out na_l_bench nr_works_two epbw28 nb_w04
  nc_w_dates epd19 epd23 nr_drawer_down nr_steam_hear epc_t15 epc_t25 nc_p_still epc_b8 epc_b14 epc_b25 epc_b4 nc_b_noise nb_r_desk
- s2 s3 nu_v_safe nu_c_after_creep nu_c_tradeoff_pro nc_w_stamp nf_learn_breathe epc_b3 epc_t29 epd30`.split(/\s+/));
+ s2 s3 nu_v_safe nu_c_after_creep nu_c_tradeoff_pro nc_w_stamp nf_learn_breathe epc_b3 epc_t29 epd30
+  nf_rec_tape nf_rec_ask nf_choose_tape nf_hand_trust nf_lara_cold nf_lara_no`.split(/\s+/));
 /* Directions a listener may not need. They wait. If the same thing is still being done after a
    while they are spoken once, and Repeat gives them at any time. */
 const LATER=new Set(`nr_flood_hiss nr_flood_again na_f15 na_f_chart_use na_r_island nm_mid_seller_return mb5 nr_lamp_stop nb_r_chain epbr12 nb_r11

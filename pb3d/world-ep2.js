@@ -98,7 +98,7 @@
   function build(){
     const spec=place.world,ready=prepare(PB.ctx).up;
     /* a tail is most of what a room costs, so none is drawn out past LONGEST seconds. It fades out rather than stopping */
-    const rooms=Object.fromEntries(Object.entries(spec.rooms).map(([k,r])=>[k,{longest:LONGEST,...r,...(r.tank&&!ready?{tank:null,secs:3}:{})}]));
+    const rooms=Object.fromEntries(Object.entries(spec.rooms).map(([k,r])=>[k,{longest:LONGEST,flutter:0,...r,...(r.tank&&!ready?{tank:null,secs:3}:{})}]));
     states=new WeakMap();joined.clear();
     world=new Place(PB.ctx,PB.mixer.master,1);
     const e=place.ear?place.ear():PB.me;
