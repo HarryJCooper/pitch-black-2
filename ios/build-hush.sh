@@ -7,6 +7,7 @@ cd "$(dirname "$0")"
 stage="$PWD/games/hush"; mkdir -p "$stage"
 rsync -a --delete --exclude pb3d ../stealth/site/ "$stage/"
 rsync -a --delete --exclude '*.md' --exclude pb3d-ep2.js ../pb3d "$stage/"
+rm -rf build/hush                                        # a second build into the same place leaves a broken signature
 xcodebuild -project PitchBlack.xcodeproj -target PitchBlackHush -configuration Release -sdk iphoneos -arch arm64 -allowProvisioningUpdates \
   DEVELOPMENT_TEAM="${PB_TEAM:?set PB_TEAM to your Apple team ID}" WEB_SOURCE="$stage" MARKETING_VERSION="$1" CURRENT_PROJECT_VERSION="$2" \
   SYMROOT="$PWD/build/hush" OBJROOT="$PWD/build/hush-obj" -quiet
