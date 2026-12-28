@@ -5,7 +5,7 @@ const Hush={levels:[]};
 {
 const {World,Guard,RING,clamp,hyp,rnd,pick}=W;
 // Lines of Finn's that land on top of something loud.
-const LIFT={d1_d:3,c6_a:2.8,c6_b:3.4,r4_b:2,d4_b:1.5,d5_a:1.4,d_stone:1.3,f6_tape:1.3,f2_edge:1.35,f2_pipes:1.35,d3_a:1.6,d3_c:1.6,w3_c:1.6,f0_good:1.45,f_stones:1.55,f_found:1.3,f5_focus:1.4};
+const LIFT={d1_d:3,c6_a:2.8,c6_b:3.4,r4_b:2,d4_b:1.5,d5_a:1.4,d_stone:1.3,f6_tape:1.3,f2_edge:1.35,f2_pipes:1.35,d3_a:1.6,d3_c:1.6,w3_c:1.9,f0_good:1.45,f_stones:1.55,f_found:1.3,f5_focus:1.4,c_d3:2.6,e_d3:1.6,b_tank:1.8,b_tank2:1.8,d7_b:2.2,d_no2:1.6,d7_a:1.5,c8_walk:1.5,lk_d3:1.5,lk_d2:1.3,lk_e2:1.3};
 class Stop extends Error{}
 const OUTSIDE=new Set(['heart','ring','woosh','radio_open','radio_cut']);
 const STEP={stone:['st_stone',10],grit:['st_grit',10],wet:['st_wet',10],metal:['st_metal',10],wood:['st_wood',10],tile:['st_stone',10],glass:['st_grit',10],soft:['st_soft',10],deep:['slap',8],mesh:['st_metal',10],mud:['st_soft',10],wrapped:['st_wrapped',10]};
@@ -208,12 +208,12 @@ class Game{
     }else for(const mk of w.masks)mk.update?.(dt,w);
     for(const mk of w.masks){if(mk.src)mk.src.level=mk.level;}
     // A warden who whistles on his round. It dulls when his back is turned, and stops when he has heard something.
-    for(const g of w.guards)if(g.tune){const on=!g.off&&(g.state==='patrol'||g.state==='return');g.sing=clamp((g.sing||0)+(on?dt*.7:-dt*9),0,1);
+    for(const g of w.guards)if(g.tune){const on=!g.off&&(g.state==='patrol'||g.state==='return');g.sing=clamp((g.sing||0)+(on?dt*.7:-dt*9),0,this.now?Math.max(.22,(g.sing||0)-dt*3):1);
       if(g.sing>0&&!g.src)g.src=this.fx(g.tune,{follow:g,y:.1,g:.62,ref:4,wet:.7,loop:true,level:0,facing:true});if(g.src)g.src.level=g.sing;}
     for(const e of w.events.splice(0))this.event(e);
     this.voices();this.L.tick?.(this,dt);
     // The world drops well back for Finn, in your ear. For someone who is really there it barely moves, because they are part of it.
-    this.M.frame(dt,!this.now?0:this.now.who==='finn'?1:this.now.src?.d<9?.32:0);
+    this.M.frame(dt,this.now?.who==='finn'?1:0,!!this.now&&this.now.who!=='finn');
   }
   event(e){
     const g=e.guard;

@@ -17,18 +17,20 @@ class Mixer{
     this.pb.load({...S,listener:{x:m.x,z:m.z,h:m.h}});this.doors=world.doors.map(d=>d.open);this.under=0;this.pb.dive(0);
   }
   play(n,o={}){return new Src(this,n,o);}
-  frame(dt,talking){
+  frame(dt,talking,others){
     const w=this.world;if(!w)return;const t=this.ctx.currentTime,m=w.me;
     this.zoom+=clamp((this.zoomOn?1:0)-this.zoom,-dt*4,dt*3);this.focus+=clamp(+talking-this.focus,-dt*1.6,dt*6);
+    // While people talk to each other, everything that drones gives them room.
+    const room=(this.room??1)+clamp((others?.42:1)-(this.room??1),-dt*2,dt*.8);if(room!==this.room){this.room=room;for(const s of this.srcs)if(s.loop&&!s.flat)s.level=s.level;}
     const duck=1-.76*this.focus;if(Math.abs(duck-(this.ducked??1))>.005){this.ducked=duck;this.sum.gain.setTargetAtTime(duck,t,.05);}
-    w.doors.forEach((d,i)=>{if(d.kind!=='curtain'&&d.open!==this.doors[i]){this.doors[i]=d.open;this.pb.door('d'+i,d.open?1:0,.25);}});
+    w.doors.forEach((d,i)=>{if(d.kind!=='curtain'&&d.open!==this.doors[i]){this.doors[i]=d.open;this.pb.door('d'+i,d.open?1:0,d.kind==='door'?.8:.25);}});
     if((m.under||0)!==this.under){this.under=m.under||0;this.pb.dive(this.under);}
     this.pb.listener(m.x,m.z,m.h);for(const s of this.srcs)s.follow_();this.pb.frame(dt);
   }
 }
 class Src{
   constructor(M,n,o){
-    Object.assign(this,{n,x:0,z:0,y:0,g:1,ref:3,wet:.6,rate:1,loop:false},o);this.M=M;this._level=o.level??1;
+    Object.assign(this,{n,x:0,z:0,y:0,g:1,ref:3,wet:.6,rate:1,loop:false},o);this.M=M;this._level=o.level??1;this.at=undefined;
     const ctx=M.ctx,b=M.clips[n];if(!b){this.dur=0;this.dead=true;if(!n.startsWith('v:'))(M.missing||=new Set()).add(n);return;}
     this.dur=b.duration/this.rate;const s=this.s=ctx.createBufferSource();s.buffer=b;s.playbackRate.value=this.rate;let node=s;
     if(this.loop){s.loop=true;const l=b.loop||b.duration;if(l<b.duration-.02){s.loopStart=.12;s.loopEnd=.12+l;}}
@@ -45,7 +47,7 @@ class Src{
     M.srcs.add(this);s.onended=()=>{this.dead=this.done=true;M.srcs.delete(this);this.e?.end();this.vol?.disconnect();};s.start(at,off);
   }
   get level(){return this._level;}
-  set level(v){if(Math.abs(v-this._level)<.004)return;this._level=v;if(!this.dead)this.e?.volume(this.g*.8*v,.1);}
+  set level(v){const at=v*(this.loop?this.M?.room??1:1);if(v&&Math.abs(at-(this.at??-1))<.004||!v&&!this.at&&this.at!==undefined)return;this._level=v;this.at=at;if(!this.dead)this.e?.volume(this.g*.8*at,.1);}
   get d(){const m=this.M.world.me;return this.fix?0:hyp(this.x-m.x,this.z-m.z);}
   follow_(){const f=this.follow;if(f){this.x=f.x;this.z=f.z;}if(this.e&&!this.fix){this.e.x=this.x;this.e.z=this.z;}}
   stop(f=.08){if(this.dead||this.stopping)return;this.stopping=true;const t=this.M.ctx.currentTime,g=(this.e?.level||this.vol).gain;g.cancelScheduledValues(t);g.setTargetAtTime(0,t,f/3);try{this.s.stop(t+f*1.7+.02);}catch{}this.dead=true;this.M.srcs.delete(this);}
