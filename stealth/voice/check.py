@@ -11,7 +11,11 @@ from mlx_audio.stt.utils import load_model
 J,D=Path(sys.argv[2]),Path(sys.argv[3]);want=sys.argv[4:];T=json.loads(J.read_text());out=J.parent/'heard.json'
 H=json.loads(out.read_text()) if out.exists() else {}
 SAME={'draught':'draft','dunn':'done','dun':'done','fin':'finn','ok':'okay','1':'one','2':'two','3':'three','4':'four','5':'five'}  # sound the same
-norm=lambda t:[SAME.get(w,w) for w in re.sub(r"[^a-z0-9 ]",'',t.lower().replace('-',' ').replace("'",'')).split()]
+PHRASE=[("where've",'where have'),("tapping's stopped",'tapping stopped'),('200 met','two hundred met'),('metres','meters'),('alright','all right'),('watergate','water gate'),('weighed in','wade in')]
+def norm(t):
+    t=t.lower()
+    for a,b in PHRASE:t=t.replace(a,b)
+    return [SAME.get(w,w) for w in re.sub(r"[^a-z0-9 ]",'',t.replace('-',' ').replace("'",'')).split()]
 def wrong(t,g):
     a,b=norm(t),norm(g);return sum(max(j-i,q-p) for op,i,j,p,q in difflib.SequenceMatcher(None,a,b,autojunk=False).get_opcodes() if op!='equal')
 m=None

@@ -167,6 +167,14 @@
   "seconds": 5.93,
   "similar": 0.992
  },
+ "d3_a": {
+  "speaker": "dunn",
+  "text": "So where've they put this record, then?",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 1.78,
+  "similar": 0.984
+ },
  "w3_a": {
   "speaker": "washer",
   "text": "Lantern House, love. Under the big dome. She wants it played to him.",
@@ -783,6 +791,14 @@
   "seconds": 2.77,
   "similar": 0.987
  },
+ "f0_taps": {
+  "speaker": "finn",
+  "text": "The tapping's stopped. That wasn't me, you know. Somebody just showed you the way out.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 4.88,
+  "similar": 0.992
+ },
  "h_dull": {
   "speaker": "finn",
   "text": "Dull means blocked. Turn until it's clear, then walk.",
@@ -798,6 +814,14 @@
   "engine": "voxcpm",
   "seconds": 6.07,
   "similar": 0.993
+ },
+ "f_lake_in": {
+  "speaker": "finn",
+  "text": "Cold night, flat water. Sound skates across it. Listen. That's the far bank, and it's two hundred metres off.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 6.68,
+  "similar": 0.991
  },
  "lk_d1": {
   "speaker": "dunn",
@@ -842,9 +866,9 @@
  "f_lake_two": {
   "speaker": "finn",
   "text": "If we can hear them, they can hear you. There's a man on this bank, too. Wade in, then duck right under.",
-  "take": 0,
+  "take": 2,
   "engine": "voxcpm",
-  "seconds": 5.68,
+  "seconds": 6.14,
   "similar": 0.992
  },
  "f_lake_under": {
