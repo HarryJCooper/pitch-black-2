@@ -142,5 +142,61 @@
   "engine": "voxcpm",
   "seconds": 6.72,
   "similar": 0.99
+ },
+ "f5_focus": {
+  "speaker": "finn",
+  "text": "Find the spot where the far side sounds close. Then click. He'll think you're right behind him.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 5.35,
+  "similar": 0.99
+ },
+ "f6_in": {
+  "speaker": "finn",
+  "text": "That's him. The Listener. Don't let him click at you. Keep something solid in between.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 5.07,
+  "similar": 0.992
+ },
+ "f6_breath": {
+  "speaker": "finn",
+  "text": "He can hear you breathe. Hold it. Not for too long.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 3.72,
+  "similar": 0.991
+ },
+ "f6_tape": {
+  "speaker": "finn",
+  "text": "That's it. That's the record. Let's hear what they wanted so badly.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 4.23,
+  "similar": 0.986
+ },
+ "f6_after": {
+  "speaker": "finn",
+  "text": "That's your brother. That was him on the pipes. That's him out there now. Oh, mate.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 5.74,
+  "similar": 0.988
+ },
+ "f7_in": {
+  "speaker": "finn",
+  "text": "Whole place is awake. So make some noise. Just not with your feet. Start a machine, then leave it.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 6.23,
+  "similar": 0.993
+ },
+ "f8_in": {
+  "speaker": "finn",
+  "text": "They've stopped the bells. They've stopped everything. I can hear your boots from here.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 4.42,
+  "similar": 0.991
  }
 }
