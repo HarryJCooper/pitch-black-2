@@ -1,7 +1,7 @@
+"""Reads every clip in the library and says how each space sounds.   python3 real/qa.py LIBRARY ENGINE_ROOT"""
 import sys,json,numpy as np,soundfile as sf,importlib.util
 from concurrent.futures import ProcessPoolExecutor
-open('/tmp/rl/measure.py','w').write(__import__('subprocess').check_output(['git','-C','/home/user/pitch-black-2','show','4bf2507:realism/measure.py'],text=True))
-sys.path.insert(0,'/tmp/rl');from measure import look
+sys.path.insert(0,sys.argv[2]+'/realism');from measure import look
 O=sys.argv[1]
 def one(r):
     x,sr=sf.read(O+'/'+r['file'],always_2d=True)
