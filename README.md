@@ -13,7 +13,7 @@ Open http://127.0.0.1:8771/. Do not open `index.html` directly: sounds load over
 |---|---|
 | `game.js`, `epic-part-a.js` to `epic-part-e.js` | The story and every chapter |
 | `engine.js`, `hrtf*`, `pb3d/` | Sound engine and the three kinds of 3D sound |
-| `streamer.js`, `stage.js` | Streamer mode: the picture for people watching |
+| `streamer.js`, `light.js`, `stage.js` | Streamer mode: the sound as light, for people watching |
 | `data.js`, `audio/` | The script, and the sounds packed as FLAC |
 | `rights/` | Where every sound came from, and the release check |
 | `ios/` | The iPhone project |
