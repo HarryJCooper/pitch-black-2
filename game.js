@@ -1939,13 +1939,6 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
     {id:'lantern-chapel-confession',title:'A little bell off the entrance',...CHAPEL,get found(){return world.chapel;}}
   ];S.surveyLandmarks=[];
   const vestibuleBed=play('nave',{mode:'bed',loop:true,g:.12});
-  // The great bell's frame, swaying high in the roof. No other place has it, so it says where you are
-  // with nobody speaking. One slow groan each way, too low and too high up to be taken for a warden.
-  const frame={x:0,z:-15,g:.85};let swayAt=now()+.4,swing=1;
-  tick((dt,t)=>{
-    if(t<swayAt||world.phase==='exit')return;swayAt=t+2.3;swing=-swing;
-    play('lw_creak',{hangs:true,x:frame.x+swing*3.5,z:frame.z,y:10,rate:swing>0?.5:.44,g:frame.g,ref:26,wet:.4,invariant:true});
-  });
   const hum=play('lw_church',{...GATE,y:9,loop:true,mode:'poi',g:.91,ref:6,wet:.78});
   const stairAir=play('lw_vault',{...STAIR,loop:true,g:.42,ref:3.5,wet:.45,rate:.88});
   const chapelWind=play('wind',{...CHAPEL,loop:true,g:.3,ref:4,wet:.8,rate:.93});
@@ -2056,7 +2049,7 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
     }
   }
   entry=false;free=false;S.surveyLandmarks=[];move();S.goal=null;S.nav=null;S.replayAction=null;PB.map=null;hum.stop(.27);stairAir.stop(.22);chapelWind.stop(.24);landingAir?.stop(.22);for(const src of PB.srcs)if(/^bell[012]$/.test(src.n))src.stop(.14);
-  put(0,world.serviceUsed?-14.2:0);PB.acoustics?.enter('nave-patrol');world.phase='threshold';frame.z=-26;world.near=null;S.area=world.area=world.serviceUsed?'Great nave':'Entrance gallery';
+  put(0,world.serviceUsed?-14.2:0);PB.acoustics?.enter('nave-patrol');world.phase='threshold';world.near=null;S.area=world.area=world.serviceUsed?'Great nave':'Entrance gallery';
   PB.setRoom(4.2,.85,2600,.06);vestibuleBed.fade(.20,.45);play('lw_church',{x:4,z:-17,y:9,loop:true,g:.24,ref:9,wet:.9});play('lw_church',{x:-6,z:-43,y:7,loop:true,g:.19,ref:7,wet:.8,rate:.94});
   fx('chain',{x:0,z:-2,g:.52,wet:.53});await wait(.72);
   await say('nm_church_threshold',null,{gap:.11});await say('lw_churchIntro',null,{gap:.04});
@@ -4091,10 +4084,11 @@ for(const [i,places] of Object.entries(AIR)){const prior=SC[i].need,names=Object
 for(const id of ['nr_door_private','nr_price_help','nr_les_two','nr_les_four','nr_les_finn','nr_yard_call','nr_slater_match','nr_slater_estimate','nr_slater_sharp','dr_crypt_gate','nr_flood_blood','dc_tower_testimony','nm_church_exit'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.4);
 /* One steady sound under each part of the story, made by pass10/airs.py and used nowhere else. It never stops, so a few
    seconds of any chapter say which one it is. [sound, level]; the rooms above change what is laid over it. */
-const GROUND={0:['school',.5],2:['street',.5],5:['tombs',.42],20:['rubble',.6],11:['sluice',.5],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.5],4:['organ',.55],14:['clerks',.5],15:['turbine',.65],
+const GROUND={0:['school',.5],2:['street',.5],5:['tombs',.42],20:['rubble',.6],11:['sluice',.5],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.5],4:['organ',.22],14:['clerks',.5],15:['turbine',.65],
   6:['gears',.35],22:['groan',.55],19:['breath',.6],7:['locks',.7],17:['howl',.55],18:['wires',.62],8:['rain',.4],10:['alarm',.32]},SHARED=.55;
+/* The organ stays low: at .55 it hid three wardens' footsteps in ten, and those are what you listen for there. */
 /* Where the chapter's own sound is shut out, or nearly. Everywhere else it carries on. */
-const HUSH={'Padded hall':.1,'Punishment room':.12,'Linen store':.15,'Cloakroom':.25,'Listening booth':.3,'Safe chamber':.5,'Lined receiver recess':.4,'Dry registry':.7};
+const HUSH={'Dry service conduit':.08,'Padded hall':.1,'Punishment room':.12,'Linen store':.15,'Cloakroom':.25,'Listening booth':.3,'Safe chamber':.5,'Lined receiver recess':.4,'Dry registry':.7};
 for(const [i,[n]] of Object.entries(GROUND)){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),'air_'+n])];}
 function airOf(i){
   const table=AIR[i]||{},ground=GROUND[i];if(!AIR[i]&&!ground)return;let key=null,own=null,left=ground?SHARED:1,base=null,hush=1;
