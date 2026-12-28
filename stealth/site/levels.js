@@ -441,7 +441,7 @@ S.push({title:'Quiet',make(){
     await ask();g.finn('f8_choice',{urgent:true});const from=g.t,n=g.clicks;let answer=false;
     // Clicking is loud in here. This once, somebody is on your side.
     const deaf=[E,D,B].map(q=>[q,q.hear]);for(const [q,h] of deaf)q.hear=x=>{if(x.kind!=='click')h.call(q,x);};
-    let again=g.t+9;await g.until(()=>{if(g.clicks>n&&g.t>from+.5){answer=true;return true;}if(g.t>again&&m.z>-24){again=g.t+10;ask().catch(()=>{});}return m.z<-26.5||m.room==='street';});
+    let again=g.t+9,asks=0;await g.until(()=>{if(g.clicks>n&&g.t>from+.5){answer=true;return true;}if(g.t>again&&m.z>-24){again=g.t+10;if(++asks>2)return true;ask().catch(()=>{});}return m.z<-26||m.room==='street';});
     const talk=async(k,q,o)=>{const s=g.now=g.speak(k,{at:q,ref:9,...o});await g.until(()=>g.t>=s.end);g.now=null;await g.wait(.45);};
     if(answer){
       g.note('answer');g.store.ending='both';await g.wait(1);await talk('e8_b',E);await g.wait(.8);await talk('c8_rats',C);await talk('d8_loft',D);
@@ -453,7 +453,11 @@ S.push({title:'Quiet',make(){
       L.lead=path();L.hint='h_step';L.onReset=()=>{Object.assign(C,{x:6.6,z:-21,room:'great',way:[],state:'post'});L.step=false;L.beat=2.5;L.lead=path();for(const q of [E,D])q.off=true;};
       await g.until(()=>m.room==='street'&&m.z<-36);C.brain=()=>true;await g.wait(1);await talk('c8_loud',C,{ref:7});await g.wait(1);await g.finn('f8_both',{urgent:true});
     }else{
-      g.store.ending='one';await talk('e8_b',E);await talk('c8_none',C);await g.until(()=>m.room==='street'&&m.z<-38);await g.finn('f8_one',{urgent:true});await g.wait(1.6);
+      g.store.ending='one';await talk('e8_b',E);await talk('c8_none',C);
+      // Then he walks away from you, as loudly as he can, and takes them all with him.
+      g.checks.push([m.x,m.z,m.h]);g.check=g.checks.length-1;
+      const lure=()=>{C.silent=false;C.weight=1.2;C.pitch=1.12;C.brain=()=>{C.travel(1/30,1.3);return true;};C.way=g.w.route(C,{x:-8,z:-6});for(const [q,dx] of [[E,-1],[D,.6],[B,1.8]]){q.off=false;q.state='script';q.brain=()=>{q.travel(1/30,1.25);return true;};q.deaf=true;q.way=g.w.route(q,{x:-7+dx,z:-7.4});}};
+      lure();L.onReset=lure;await g.until(()=>m.room==='street'&&m.z<-38);await g.finn('f8_one',{urgent:true});await g.wait(1.6);
       for(let k=0;k<3;k++)g.fx('click3',{x:0,z:-31,room:'great',g:1.8,ref:12,wet:1.4,delay:k*.42});await g.wait(3);
     }
     await g.wait(.6);await g.finn('f8_end',{urgent:true});await g.wait(2.5);g.done();
