@@ -35,6 +35,8 @@ class Game{
     if(once&&this.heard.has(k))return Promise.resolve(false);if(once)this.heard.add(k);
     const r=this.run;return new Promise(ok=>{const q={k,urgent,by:this.t+within,gap,ok,r};urgent?this.queue.unshift(q):this.queue.push(q);});
   }
+  /* Advice that only comes if you have not worked it out: after s seconds, and only while cond still holds. */
+  nudge(k,s,cond=()=>true){this.wait(s).then(()=>{if(cond())this.finn(k,{within:15});},()=>{});}
   async talk(list){ // people in the world, one after another. Stops dead if anyone is alarmed
     for(const [k,at,o={}] of list){
       await this.until(()=>!this.now,8);
@@ -56,7 +58,7 @@ class Game{
     const q=this.queue[0];if(!q)return;
     if(q.r!==this.run){this.queue.shift();return;}
     if(!q.urgent&&this.t>q.by){this.queue.shift();this.heard.delete(q.k);q.ok(false);return;}
-    if(this.now||this.t-(this.quietAt??-9)<(q.urgent?.25:q.gap))return;
+    if(this.now||this.t-(this.quietAt??-9)<(q.urgent?.6:Math.max(q.gap,q.k[0]==='h'?2:7)))return;
     if(!q.urgent&&(this.keys.Z||this.w.guards.some(g=>!g.off&&(g.state==='alert'||g.state==='search'))))return;
     this.queue.shift();this.now=this.speak(q.k);const s=this.now;this.until(()=>this.now!==s||this.t>=s.end).then(()=>q.ok(true),()=>{});
   }
@@ -240,6 +242,8 @@ class Game{
     else if(e.type==='bark'){
       if(g.mute||this.busy)return;const D=g.who==='dunn';
       const k=g.bark?.(e.kind,this)??({huh:D?this.cycle(['d_huh2','d_huh1','d_huh3']):this.cycle(['b_huh','b_huh2']),near:D?'d_near':null,no:D?this.cycle(['d_no2','d_no1']):'b_no',stone:D?'d_stone':this.cycle(['b_huh2','b_huh'])}[e.kind]);
+      // Their feet and their turning say most of it. The words come now and then.
+      if(k&&/^(b|d_huh|d_no)/.test(k)){const w=this.t-((this.barked||={})[g.who+e.kind]??-99);if(w<({no:40,huh:14,stone:20}[e.kind]||0))return;this.barked[g.who+e.kind]=this.t;}
       if(k)this.bark(g,k);
     }
   }

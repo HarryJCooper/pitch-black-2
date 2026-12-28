@@ -18,7 +18,7 @@ srv.listen(0,async()=>{
         Hush.levels.push({title:i+'.'+r,make(){const L=levels[i].make();let x=(R.x[0]+R.x[1])/2,z=(R.z[0]+R.z[1])/2;if(R.z[1]-R.z[0]>40)z=R.z[1]-9;const w=new W.World(L);while(!w.free(x,z)){x+=.4;z+=.3;}
           L.start=[x,z+.8>R.z[1]?z:z+.8,0];if(!w.free(L.start[0],L.start[1]))L.start=[x,z,0];L.guards=[];L.items=[];L.tick=null;L.way=null;for(const m of L.masks||[]){m.level=0;m.update=null;}L.script=async g=>{await g.wait(.6);g.keys.F=true;await g.wait(2.2);g.keys.F=false;await g.wait(.5);g.click();await g.wait(3);g.done();};return L;}});}});
       list=Hush.levels.map((_,i)=>i);}
-    let store={stones:list[0]>1?2:0,boots:list[0]>2?.6:1},heard=[],logs=[],base=0;
+    let store={stones:list[0]>1?2:0,boots:list[0]>2?.6:1},heard=[...(list[0]>0?['f_stones']:[]),...(list[0]>8?['h_again']:[])],logs=[],base=0;
     for(const i of list){
       const max=tour?12:560,ctx=new OfflineAudioContext(2,48000*max,48000),M=await Snd.create(ctx,clips);W.seed(seed*7919+i);
       const g=new Hush.Game({mixer:M,lines:D.lines,store:{...store,heard},caption:(who,text)=>logs.push({t:base+g.t,cap:who+': '+text})}),bot0=new Player(g,bot);let end=0,err=null;
