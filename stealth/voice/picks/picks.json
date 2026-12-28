@@ -82,10 +82,10 @@
  "f2_in": {
   "speaker": "finn",
   "text": "That's the overflow. The pump breathes. When it's loud, nobody can hear you. When it stops, you stop.",
-  "take": 2,
+  "take": 3,
   "engine": "voxcpm",
-  "seconds": 6.2,
-  "similar": 0.991
+  "seconds": 5.97,
+  "similar": 0.992
  },
  "f2_rag": {
   "speaker": "finn",
@@ -178,10 +178,10 @@
  "f6_after": {
   "speaker": "finn",
   "text": "That's your brother. That was him on the pipes. That's him out there now. Oh, mate.",
-  "take": 1,
+  "take": 0,
   "engine": "voxcpm",
-  "seconds": 5.74,
-  "similar": 0.988
+  "seconds": 4.97,
+  "similar": 0.989
  },
  "f7_in": {
   "speaker": "finn",
@@ -194,9 +194,105 @@
  "f8_in": {
   "speaker": "finn",
   "text": "They've stopped the bells. They've stopped everything. I can hear your boots from here.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 4.49,
+  "similar": 0.991
+ },
+ "f8_choice": {
+  "speaker": "finn",
+  "text": "He's clicking at you. He knows. Click back, or keep walking. I can't tell you which.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 5.62,
+  "similar": 0.992
+ },
+ "f8_both": {
+  "speaker": "finn",
+  "text": "I can hear two of you.",
   "take": 0,
   "engine": "voxcpm",
-  "seconds": 4.42,
-  "similar": 0.991
+  "seconds": 1.17,
+  "similar": 0.979
+ },
+ "f8_one": {
+  "speaker": "finn",
+  "text": "You're out. Just you, then. He covered for you, didn't he?",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 3.77,
+  "similar": 0.986
+ },
+ "f8_end": {
+  "speaker": "finn",
+  "text": "Come home. Quietly.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 1.66,
+  "similar": 0.978
+ },
+ "h_cover": {
+  "speaker": "finn",
+  "text": "Wait for the noise, then move. Stop when it stops.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 3.79,
+  "similar": 0.989
+ },
+ "h_stop": {
+  "speaker": "finn",
+  "text": "When their feet stop, they're listening. So stand still.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 3.03,
+  "similar": 0.99
+ },
+ "h_stone": {
+  "speaker": "finn",
+  "text": "Send him somewhere else. Throw a stone, then go the other way.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 3.83,
+  "similar": 0.989
+ },
+ "h_solid": {
+  "speaker": "finn",
+  "text": "Keep something solid between you and the clicking.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 2.22,
+  "similar": 0.99
+ },
+ "h_machine": {
+  "speaker": "finn",
+  "text": "Start the machine and get away from it. He'll come and turn it off.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 3.71,
+  "similar": 0.989
+ },
+ "h_step": {
+  "speaker": "finn",
+  "text": "Only move while he's moving.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 1.59,
+  "similar": 0.971
+ },
+ "h_lost": {
+  "speaker": "finn",
+  "text": "Click your tongue, and listen for the knocking. That's the way on.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 4.12,
+  "similar": 0.992
+ },
+ "h_again": {
+  "speaker": "finn",
+  "text": "He heard you. Try that again.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 2.12,
+  "similar": 0.987
  }
 }
