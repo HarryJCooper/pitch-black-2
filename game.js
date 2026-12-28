@@ -4084,7 +4084,7 @@ for(const [i,places] of Object.entries(AIR)){const prior=SC[i].need,names=Object
 for(const id of ['nr_door_private','nr_price_help','nr_les_two','nr_les_four','nr_les_finn','nr_yard_call','nr_slater_match','nr_slater_estimate','nr_slater_sharp','dr_crypt_gate','nr_flood_blood','dc_tower_testimony','nm_church_exit','l3','epc_b16','nu_c_mother','nc_w_door','epd03','seal_mark','n3c_tower_flag','nb_r05','nb_r09','da_f_chart1','nr_flood_stuck','nr_les_finn','dc_tower_testimony'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.4);
 /* One steady sound under each part of the story, made by pass10/airs.py and used nowhere else. It never stops, so a few
    seconds of any chapter say which one it is. [sound, level]; the rooms above change what is laid over it. */
-const GROUND={0:['school',.5],2:['street',.5],5:['tombs',.52],20:['rubble',.6],11:['sluice',.5],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.55],4:['organ',.32],14:['clerks',.5],15:['turbine',.65],
+const GROUND={0:['school',.5],2:['street',.5],5:['tombs',.52],20:['rubble',.5],11:['sluice',.5],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.55],4:['organ',.32],14:['clerks',.5],15:['turbine',.65],
   6:['gears',.35],22:['groan',.55],19:['breath',.6],7:['locks',.7],17:['howl',.38],18:['wires',.62],8:['rain',.4],10:['alarm',.38]},SHARED=.55;
 /* Where wardens patrol the Lantern House the organ drops to four tenths. Louder, it hid their footsteps. */
 /* Where the chapter's own sound is shut out, or nearly. Everywhere else it carries on. */

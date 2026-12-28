@@ -9,7 +9,8 @@ A new opening, fewer voices, and places you can tell apart with your eyes shut a
 
 **Places**
 - Your own steps ring every room in full, and the room alone decides how loudly it answers. Small rooms answer with hard early echoes and a hum of their own size. Hold Listen and a click tells you how far the walls are.
-- Every place has its own background (`AIR` in `game.js`), and Repeat also sounds the goal. `tests/places.py` measures neighbours that are too alike.
+- Every part of the story has one steady background that nothing else uses: a breathing organ, insects at night, rails that chirp, dozens of time locks. `pass10/airs.py` makes them from noise and tones, and `GROUND` in `game.js` says where they go. `AIR` lays something different over each room. Repeat also sounds the goal.
+- Backgrounds sink for a few seconds every twenty or so, and drop for speech, for Listen and wherever someone is listening for you.
 - **The tank**: an iron cistern with a very long echo. Strike a pipe and walk while it roars. If you sent the street's water below, it is wetter and louder.
 - **The rotunda**, before the Register: a whispering gallery. By the wall you hear the guard beside you, and he hears you.
 - **The padded hall**, before the ward: nothing comes back at all.
@@ -32,7 +33,18 @@ A new opening, fewer voices, and places you can tell apart with your eyes shut a
 - The click: people can learn to judge size from echoes, but it took ten weeks of training (Norman and others, 2021). So the echoes here are exaggerated, and nothing needs them.
 - These were checked from summaries and abstracts, not by reading every paper in full.
 
-@@CHECKS@@
+## Checked
+- All 21 chapters played from start to finish on both routes by an automatic player. No errors or missing sounds.
+- By touch at iPhone size: `quiet.cjs` in places 20, 22, 11, 12 and 19, `bells.cjs`, `knock.cjs`, `ward.cjs`, `nave.cjs`, `shoes.cjs` and `chapel.cjs`. `rights/check_release.py` passes.
+- `soundcheck/check.py`: 75% of four second clips without speech are matched to the right place, against 49% in 1.6.1. Guessing gets 5%. 4 of 693 stretches of speech are hard to hear. After the fall's background was turned down slightly after that check.
+- The words of every new line were checked by a transcriber.
+
+## Not done
+- No person has played or listened to this version yet.
+- The crypt (37%) and Little brother (48%) are still the hardest places to recognise. The Ward, the arcade and the Register are next.
+- The backgrounds in the market, the arcade, After the fall and the Drowned Works leave little quiet, and the Floodline's hides the size of its rooms.
+- Charlie's voice is close to the player's and is the least natural of the three.
+- The three chapters in the acoustic world have not been timed on an older phone.
 
 # Version 1.8.0 (28 December 2026)
 

@@ -2,7 +2,7 @@
 
 Everything here is made from noise and sine waves, so there is no recording to credit. Each is a seamless
 12 second stereo loop. The aim is that a few seconds of it, with no words and no footsteps, says where you are.
-uv run --no-project --python 3.12 --with scipy --with numpy python pass10/airs.py [name...]   then pass10/pack.py
+uv run --no-project --python 3.12 --with scipy --with numpy python pass10/airs.py   then pass10/pack.py
 """
 import json,subprocess,sys,hashlib
 from pathlib import Path
