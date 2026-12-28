@@ -86,6 +86,8 @@ Real effects, exaggerated by `push` like everything else. Guards are fooled by t
 - A chapter calls `PB.acoustics.enter('nave-patrol')` and `PB.acoustics.leave()`. Its rooms are described under `PLACES`. Everything the chapter plays with `play` or `fx` is then heard through the rooms, so nothing else in it changes.
 - Sounds keep the player's chosen 3D sound, one position each. Inside a chapter `PB.setRoom` is ignored, because the rooms ring by themselves.
 - Speech and critical cues are softened by walls less than other sounds. The draught in the chase is never blocked.
+- Long echoes are set with `rings(seconds)`, which states how long the room should be heard ringing. Keep the sizes well apart.
+- While someone speaks, rooms and sounds that never stop step back. `clear` on a voice lifts its upper half by that many dB, for murmurs from right behind the player.
 - To put one chapter back: set it to `false` in `CHAPTERS`. To try that without changing code: open the game with `?oldsound=crypt` (or `nave`, `bells`, `all`).
 - If the world fails, the chapter goes on with the old sound.
 
@@ -94,8 +96,8 @@ Real effects, exaggerated by `push` like everything else. Guards are fooled by t
 | Share of the core | Lantern House | Crypt |
 |---|---|---|
 | 50% | keeps up | keeps up |
-| 40% | keeps up | not run |
+| 40% | keeps up (run again with the longer nave echo) | not run |
 | 33% | slips once, by about a quarter of a second | keeps up |
 | 25% | drops to the light version, then to the old sound | drops to the light version |
 
-The 50% and 25% rows were run before the last trimming, so they err on the slow side. An iPhone SE (third generation) scores 2361 on one core in Geekbench 6, and a similar server chip about 1400, so the phone should have room to spare. Heat and Safari's own engine could change that. The limits are `RINGING` (two rooms at once), `LONGEST` (3.2 seconds of tail), and `keepUp()`: after about four seconds of the sound falling behind, only the room you are in rings; after four more, the old sound comes back until the game is reopened.
+The 50% and 25% rows were run before the last trimming, so they err on the slow side. An iPhone SE (third generation) scores 2361 on one core in Geekbench 6, and a similar server chip about 1400, so the phone should have room to spare. Heat and Safari's own engine could change that. The limits are `RINGING` (two rooms at once), `LONGEST` (3.2 seconds of tail, or a room's own `longest`), and `keepUp()`: after about four seconds of the sound falling behind, only the room you are in rings; after four more, the old sound comes back until the game is reopened.
