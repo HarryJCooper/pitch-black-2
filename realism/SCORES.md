@@ -2,6 +2,15 @@
 
 From 2.2 on the score has two more columns and four more rooms: thin (bass that dies before the middle) and air (treble that outlasts what air allows). Both are near 0 when all is well, which lowers the average for every version, so every version here was scored again the same way. Scores move by about .02 between runs of the same engine whenever a setting changes a room's noise.
 
+From 2.3 on there are two more columns, both found after Harry heard a strange short flutter in Hush. repeat: an echo that comes back at an even spacing, which no real corridor or stairway here does. walk: a steady note heard while walking, and how much of it the moving echoes spoil. 2.2 was scored again with them; 2.1 and older were not.
+
+| version | date | score | decay | direct | ears | thickness | clarity | treble | thin | air | repeat | walk | what changed |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2.3 | 28 Dec 2026 | 0.81 | 0.72 | 1.34 | 0.36 | 0.66 | 1.39 | 2.44 | 0.05 | 0.04 | 0.00 | 1.05 | no repeat between hard walls unless a place asks; first echoes glide as you walk instead of stepping; none from a wall that is between you and the sound; the tank no longer repeats itself |
+| 2.2 | 28 Dec 2026 | 1.35 | 0.72 | 1.35 | 0.36 | 0.65 | 1.47 | 2.36 | 0.05 | 0.04 | 0.03 | 6.46 | as below |
+
+The first table, before those columns:
+
 | version | date | score | decay | direct | ears | thickness | clarity | treble | thin | air | what changed |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 2.2 | 28 Dec 2026 | 0.88 | 0.72 | 1.35 | 0.36 | 0.65 | 1.47 | 2.39 | 0.03 | 0.04 | bass never dies much before the middle, whatever the ceiling; dark rooms no duller than a little below real ones; whistling pipes lose treble to the air |

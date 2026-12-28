@@ -42,3 +42,15 @@ if __name__=='__main__':
         print(f'{n:32s} T',f1(r['T']));print(' '*30,'DRR',f1(r['drr'],1));
         if r['iacc']:print(' '*29,'IACC',f1(r['iacc']))
         print(' '*28,'thick',f1(r['dens']),' C50 %.1f'%r['C50'])
+
+def repeat(x,sr,a=.03,b=.45,lo=500,hi=4000):
+    """How alike an echo is to itself a fixed moment later, 8 to 90 ms: 0 not at all, 1 a perfect copy. An even repeat is heard as a buzz or a flutter.
+    Among the real rooms the corridors, stairways, halls and churches are all .05 to .12."""
+    x=x if x.ndim==2 else x[:,None];p=(x**2).sum(1);i=int(np.argmax(p>.1*p.max()));o=[]
+    for c in range(min(2,x.shape[1])):
+        y=sosfiltfilt(butter(4,[lo,hi],'band',fs=sr,output='sos'),x[:,c])[i+int(a*sr):i+int(b*sr)];e=np.sqrt(np.convolve(y**2,np.hanning(int(.05*sr)),'same')+1e-20)
+        y=np.where(e>e.max()*10**(-45/20),y/e,0);n=len(y);r=np.fft.irfft(abs(np.fft.rfft(y,2*n))**2)[:n];o.append((r/r[0]/(1-np.arange(n)/n))[int(.008*sr):int(.09*sr)])
+    w=np.mean(o,0);k=int(np.argmax(w));return float(w[k]),(k+int(.008*sr))/sr*1000
+def smear(x,sr,tone=1000):
+    """A steady note heard while walking: how much of it has turned into something else, in decibels. -58 with no echoes at all."""
+    y=x[sr//2:-sr//2,0];X=abs(np.fft.rfft(y*np.hanning(len(y))))**2;f=np.fft.rfftfreq(len(y),1/sr);m=abs(f-tone)<20;return float(10*np.log10(X[~m&(f>300)&(f<4000)].sum()/X[m].sum()))

@@ -4,7 +4,7 @@ Every difference is counted in steps a listener could just notice, so 1 is the e
 Then the rooms as the games use them (push 1) are held against what real rooms of the same length do."""
 import sys,os,json,subprocess,numpy as np,soundfile as sf
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H)
-from measure import look,band,B
+from measure import look,band,repeat,smear,B
 # one step: 10% of a decay, 1.5 dB of direct against reverberant, .1 of agreement between the ears, .1 of echo thickness, 1 dB of clarity
 STEP=dict(decay=.1,direct=1.5,ears=.1,thick=.1,clear=1.);USE=slice(1,8)  # 125 Hz to 8 kHz: the loudspeakers and microphones used are not to be trusted outside that
 AIR=[.00012,.00042,.0012,.0023,.0041,.0095,.0306,.11,.367]                  # decibels a metre taken by air, 63 Hz to 16 kHz
@@ -50,7 +50,11 @@ def main():
         for i in(5,6,7,8):  # and nothing outlasts the air
             over.append(min(CAP,max(0,np.log(r['T'][i]/(60/343/AIR[i]))/np.log(1.1))))
         print(f"{k:34s}{r['T'][4]:8.2f}"+''.join(f"{r['T'][6+i]:8.2f}{want[i]:8.2f}" for i in range(3)))
-    mean['treble']=float(np.mean(g));mean['thin']=float(np.mean(thin));mean['air']=float(np.mean(over));total=float(np.mean(list(mean.values())))
+    # an even repeat, which nobody hears as a room, and echoes that jump about as you walk
+    M=json.load(open(H+'/moving.json'));f=os.path.join(out,'moving.json');json.dump(M,open(f,'w'));d=os.path.join(out,'moving');subprocess.run(['node',os.path.join(H,'ir.cjs'),f,d],check=True,env={**os.environ,'ROOT':root},stdout=subprocess.DEVNULL)
+    E={k:repeat(*sf.read(os.path.join(out,'games',k+'.wav'))) for k in P};E['tank']=repeat(*sf.read(d+'/tank.wav'),a=.2,b=1.4);jump=smear(*sf.read(d+'/walk.wav'))
+    print('\nrepeats (real rooms .05 to .17): '+'  '.join(f'{k} {v:.2f}'+(f' every {t:.0f} ms' if v>.17 else '') for k,(v,t) in E.items())+f'\nwalking past a steady note: {jump:.0f} dB of something else')
+    mean['treble']=float(np.mean(g));mean['thin']=float(np.mean(thin));mean['air']=float(np.mean(over));mean['repeat']=float(np.mean([min(CAP,max(0,v-.17)/.05) for v,_ in E.values()]));mean['walk']=min(CAP,max(0,jump+36)/3);total=float(np.mean(list(mean.values())))
     print('\nsteps away from real: '+'  '.join(f'{k} {v:.2f}' for k,v in mean.items())+f'\nSCORE {total:.2f}   (0 is real, lower is better)')
     json.dump(dict(mean,score=total),open(out+'/score.json','w'))
 main()

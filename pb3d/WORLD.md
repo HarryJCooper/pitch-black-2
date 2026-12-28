@@ -67,7 +67,7 @@ Real effects, exaggerated by `push` like everything else. Guards are fooled by t
 | `answers: [{kind: 'stairs', x, z, steps}]` | A clap comes back as a chirp |
 | `answers: [{kind: 'cliff', x, z, far}]` | A plain, separate echo, `far` metres beyond that point |
 | `world.dive(1)` | Head under water: no left or right, and the air is a murmur. Sounds with `under: 1` are clear. `dive(0)` comes up |
-| room `flutter: .9` | The metallic brrr of a clap between two hard walls. Narrow hard passages do it by themselves. 0 turns it off |
+| room `flutter: .9` | The metallic brrr of a clap between two hard walls. Off unless you ask. It lands on every voice and footstep in the room as an even buzz, so keep it for a place that is about that sound |
 | `play(…, {hum: {hz: 110, along: 'x', from: 0}})` | A steady note with quiet lines in it, half a wavelength apart, to walk along |
 | `PBWorld.wire(ctx, 400)` | A looped sound of wind in a wire. 130 is a bottle |
 | `rule: (arrival, source, ear) => {}` | Your own rule. Change `arrival.air.loss` (dB in three bands), `.gain` (as if this many metres away), or push to `.more` |

@@ -1,4 +1,4 @@
-/* world.js: a space that rings far too long to do any other way, such as an empty oil tank. Twelve delays feeding each other, each losing bass, middle and treble at its own rate, and the top of the treble as fast as air takes it.
+/* world.js: a space that rings far too long to do any other way, such as an empty oil tank. Twelve delays feeding each other, each passing on to another so that none is heard going round by itself, each losing bass, middle and treble at its own rate, and the top of the treble as fast as air takes it.
    The louder the tank already is, the less a new sound adds, so it fills up but never runs away. */
 class Tank extends AudioWorkletProcessor{
   constructor(o){super();const {T,E,size}=o.processorOptions,N=this.N=12,base=[1,1.093,1.187,1.301,1.399,1.523,1.637,1.789,1.913,2.081,2.237,2.411],w=f=>1-Math.exp(-2*Math.PI*f/sampleRate);
@@ -9,7 +9,7 @@ class Tank extends AudioWorkletProcessor{
     this.k1=w(350);this.k2=w(2600);const g=this.g.reduce((a,x)=>a+x[1],0)/N;this.out=Math.sqrt(E*(1-g*g));this.inn=1/Math.sqrt(N);this.env=0;this.cap=.05;this.port.onmessage=()=>this.end=1}
   process([i],[o]){if(this.end)return false;const x=i[0],{N,b,d,p,l1,l2,l3,a:air,y,g,k1,k2,out,inn,ap}=this,L=o[0],R=o[1];this.idle=x?0:(this.idle||0)+1;if(this.idle>60&&this.env<1e-13)return true;let e=0;const duck=1/(1+this.env/this.cap);
     for(let n=0;n<128;n++){let sum=0;for(let j=0;j<N;j++){const v=l3[j]+=air[j]*(b[j][p[j]]-l3[j]);l1[j]+=k1*(v-l1[j]);l2[j]+=k2*(v-l2[j]);sum+=y[j]=l1[j]*g[j][0]+(l2[j]-l1[j])*g[j][1]+(v-l2[j])*g[j][2]}
-      const f=sum*2/N;let q=x?x[n]*inn*duck:0;for(const a of ap){const v=a.b[a.p],u=q+a.g*v;a.b[a.p]=u;if(++a.p===a.b.length)a.p=0;q=v-a.g*u}let a=0,c=0;for(let j=0;j<N;j++){const v=y[j];a+=j&1?-v:v;c+=j&2?-v:v;b[j][p[j]]=(v-f)+(j%3?q:-q)+1e-20;if(++p[j]===d[j])p[j]=0}
+      const f=sum*2/N;let q=x?x[n]*inn*duck:0;for(const a of ap){const v=a.b[a.p],u=q+a.g*v;a.b[a.p]=u;if(++a.p===a.b.length)a.p=0;q=v-a.g*u}let a=0,c=0;for(let j=0;j<N;j++){const v=y[j];a+=j&1?-v:v;c+=j&2?-v:v;b[j][p[j]]=(y[(j+5)%N]-f)+(j%3?q:-q)+1e-20;if(++p[j]===d[j])p[j]=0}
       L[n]=a*out;R[n]=c*out;e+=L[n]*L[n]}
     this.env+=.05*(e/128-this.env);return true}
 }
