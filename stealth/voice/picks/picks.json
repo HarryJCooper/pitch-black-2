@@ -167,6 +167,14 @@
   "seconds": 5.93,
   "similar": 0.992
  },
+ "w3_a": {
+  "speaker": "washer",
+  "text": "Lantern House, love. Under the big dome. She wants it played to him.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 4.8,
+  "similar": 0.991
+ },
  "d3_b": {
   "speaker": "dunn",
   "text": "The Listener? I stood next to him once. He told me what I'd had for breakfast.",
@@ -175,12 +183,28 @@
   "seconds": 4.41,
   "similar": 0.991
  },
+ "w3_b": {
+  "speaker": "washer",
+  "text": "They say he can hear a heart stop.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 2.71,
+  "similar": 0.976
+ },
  "d3_c": {
   "speaker": "dunn",
   "text": "I heard he can hear one start.",
   "take": 0,
   "engine": "voxcpm",
   "seconds": 1.63,
+  "similar": 0.981
+ },
+ "w3_c": {
+  "speaker": "washer",
+  "text": "Drink your tea, Dunn.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 1.65,
   "similar": 0.981
  },
  "d3_run": {
@@ -206,6 +230,22 @@
   "engine": "voxcpm",
   "seconds": 5.93,
   "similar": 0.991
+ },
+ "r4_a": {
+  "speaker": "ringer",
+  "text": "I used to ring for weddings. Now I ring so nobody can hear them ask their questions.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 6.02,
+  "similar": 0.99
+ },
+ "r4_b": {
+  "speaker": "ringer",
+  "text": "I know you're there. I'll give you a long one. Go on.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 4.23,
+  "similar": 0.984
  },
  "d4_a": {
   "speaker": "dunn",
@@ -655,6 +695,38 @@
   "seconds": 1.11,
   "similar": 0.979
  },
+ "b_huh": {
+  "speaker": "brute",
+  "text": "Oi.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 0.48,
+  "similar": 0.919
+ },
+ "b_huh2": {
+  "speaker": "brute",
+  "text": "Who's there?",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 0.78,
+  "similar": 0.959
+ },
+ "b_got": {
+  "speaker": "brute",
+  "text": "Got you.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 0.69,
+  "similar": 0.965
+ },
+ "b_no": {
+  "speaker": "brute",
+  "text": "Nothing.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 0.66,
+  "similar": 0.944
+ },
  "f0_dull": {
   "speaker": "finn",
   "text": "You sound muffled to me. There's something solid between us. Step sideways till I'm clear.",
@@ -775,6 +847,14 @@
   "seconds": 4.5,
   "similar": 0.992
  },
+ "b_fish": {
+  "speaker": "brute",
+  "text": "Fish.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 0.7,
+  "similar": 0.912
+ },
  "f_dead_in": {
   "speaker": "finn",
   "text": "I don't like this room. Click. Go on. Nothing comes back. You'll only hear what's making a noise.",
@@ -890,9 +970,9 @@
  "e_d7": {
   "speaker": "examiner",
   "text": "Enough about the sea.",
-  "take": 0,
+  "take": 1,
   "engine": "voxcpm",
-  "seconds": 1.23,
+  "seconds": 1.35,
   "similar": 0.977
  },
  "c_d7": {
@@ -926,6 +1006,22 @@
   "engine": "voxcpm",
   "seconds": 2.88,
   "similar": 0.99
+ },
+ "b_tank": {
+  "speaker": "brute",
+  "text": "Where's that coming from?",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 1.33,
+  "similar": 0.978
+ },
+ "b_tank2": {
+  "speaker": "brute",
+  "text": "It's all round me.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 1.59,
+  "similar": 0.974
  },
  "f_tank_out": {
   "speaker": "finn",
