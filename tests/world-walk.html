@@ -1,0 +1,43 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>A walk through the sound world</title>
+<button id=go style="font:600 22px system-ui;padding:1em 2em">Listen (headphones on)</button>
+<script src="../pb3d/pb3d.js"></script><script src="../pb3d/world.js"></script>
+<script>
+'use strict';
+/* A minute and a half with nothing in it but world.js: a small room hung with cloth, a tiled passage, a church with two wardens, and the yard outside.
+   Nothing here sets a reverb, a filter or a pan. It says where things are, and moves them. walk(ctx) plays it; record() makes it without playing. */
+const clips={"st_stone0":[131,0,22609],"st_stone1":[131,22609,20922],"st_stone2":[131,43531,21908],"st_stone3":[131,65439,21983],"st_stone4":[36,92794,22404],"st_stone5":[36,115198,20647],"st_stone6":[36,135845,22999],"st_stone7":[36,158844,22448],"st_wood0":[136,0,18379],"st_wood1":[136,18379,17432],"st_wood2":[136,35811,18881],"st_wood3":[136,54692,18553],"st_wood4":[137,0,18968],"st_wood5":[137,18968,18503],"st_wood6":[137,37471,17969],"st_wood7":[137,55440,18950],"st_grit0":[138,0,22688],"st_grit1":[138,22688,22746],"st_grit2":[138,45434,22578],"st_grit3":[138,68012,22304],"st_grit4":[139,0,23408],"st_grit5":[139,23408,22732],"st_grit6":[139,46140,22899],"st_grit7":[139,69039,25211],"boot0":[142,0,21123],"boot1":[142,21123,20994],"boot2":[142,42117,20916],"boot3":[142,63033,21462],"boot4":[142,84495,20367],"boot5":[142,104862,22000],"boot6":[142,126862,21626],"boot7":[142,148488,21684],"creak":[49,0,31158],"door":[47,0,42456],"lw_throw":[86,0,27227],"clang":[74,26780,12152],"fire":[46,0,419401],"wind":[31,0,1381184],"lw_drip":[84,0,19376],"drip0":[49,131292,20441],"drip1":[49,151733,18044],"warden_keys0":[145,0,21618],"bell0":[52,0,104698],"v_l3":[57,0,99965],"v_l4":[57,99965,58232],"v_l5":[3,389619,29256],"v_l6":[3,418875,41010],"v_av_epc_t11_1":[116,2539404,45284],"v_lh2":[57,253889,60523],"v_lh3":[57,314412,178428],"v_epal18":[9,2661019,129320],"breath":[37,0,166310]};
+const map={rooms:{
+    store:{x:[-2,2],z:[0,3.4],high:2.3,wall:'cloth',roof:'wood',floor:'wood',full:.15},
+    passage:{x:[-1.2,1.2],z:[-13,0],high:2.6,wall:'tile',floor:'stone'},
+    church:{x:[-9,9],z:[-43,-13],high:15,wall:'stone',floor:'stone'},
+    vestry:{x:[9,14],z:[-25,-19],high:2.8,wall:'wood',floor:'wood',full:.12},
+    yard:{x:[-14,14],z:[-70,-43],open:true,floor:'grit'}},
+  doors:[{id:'store',a:'store',b:'passage',x:0,z:0,w:1.1,kind:'door',open:0},{id:'arch',a:'passage',b:'church',x:0,z:-13,w:1.7,high:2.4},
+    {id:'vestry',a:'church',b:'vestry',x:9,z:-22,w:1.2,kind:'door',open:1},{id:'west',a:'church',b:'yard',x:0,z:-43,w:2,high:3}],
+  props:[-18,-26,-34].flatMap(z=>[{x:-4,z,w:1.3,high:14},{x:4,z,w:1.3,high:14}]),listener:{x:.9,z:3,h:0}};
+const END=88,SKIP=4,to=(a,b,t)=>a+(b-a)*Math.max(0,Math.min(1,t));
+/* where someone is at a time, from [time, x, z] points */
+const along=(p,t)=>{let i=0;while(i<p.length-2&&t>p[i+1][0])i++;const [a,b]=[p[i],p[i+1]],u=(t-a[0])/(b[0]-a[0]);return{x:to(a[1],b[1],u),z:to(a[2],b[2],u),h:Math.atan2(b[1]-a[1],-(b[2]-a[2])),still:u<0||u>1||Math.hypot(b[1]-a[1],b[2]-a[2])<.05}};
+const me=[[0,.9,3],[4.4,.9,3],[6.6,0,1.4],[9,0,1.2],[10.5,0,.4],[23.5,0,-12.2],[25,0,-13.8],[28,-2.6,-16],[69,-2.6,-16],[71,-1.6,-18],[88,0,-46],[92,0,-49]];
+const one=[[0,5,-33],[24,5,-33],[34,1.5,-19],[36.5,-1.4,-17.2],[40,2,-19.4],[46,8,-22],[48.5,11.6,-22],[57,11.6,-22],[59.5,8.4,-22],[63,6,-24],[68,8,-22],[70.5,11.5,-22],[92,11.5,-22]];
+const two=one.map(([t,x,z],i)=>[t+(i>1&&i<11?.9:0),x+(i>5&&i<8?1.2:.9),z-(i>5&&i<8?1.5:.9)]);
+async function load(ctx){const kept={},bank={};await Promise.all(Object.entries(clips).map(async([n,[f,a,l]])=>{const all=await(kept[f]||=fetch('../audio/scene'+f+'.flac').then(r=>r.arrayBuffer()));bank[n]=await ctx.decodeAudioData(all.slice(a,a+l))}));return bank}
+async function walk(ctx,out,push=1){
+  const bank=await load(ctx),w=await PBWorld.create(ctx,{out,bank:n=>bank[n],push});w.load(map);let k=0,last=0,foot=1;const p1={...along(one,0)},p2={...along(two,0)},seq=[];
+  const at=(t,f)=>seq.push([t,f]),pick=(n,c)=>n+(k++*5%c),say=(t,who,line,g=2)=>at(t,()=>{const s=w.play('v_'+line,{x:who.x,z:who.z,y:1.65,follow:who,g});Object.defineProperty(s,'facing',{get:()=>who.h});});
+  at(0,()=>{w.play('fire',{x:-1.4,z:.7,y:.4,g:.35,loop:true});w.play('fire',{x:12.6,z:-20,y:.5,g:.25,loop:true});w.play('wind',{x:-6,z:-58,y:3,g:.3,ref:4,loop:true,width:.6});w.play('wind',{x:9,z:-50,y:3,g:.22,ref:4,loop:true,offset:5,width:.6})});
+  for(const t of [3,12.5,16.2,19.4,22])at(t,()=>w.play(pick('drip',2),{x:t%2?1:-.9,z:-4-t*.35,y:.1,g:.7}));
+  at(8.6,()=>{w.play('creak',{x:0,z:.1,y:1,g:.8});w.door('store',1,1.5)});
+  say(28,p1,'l3');say(32.2,p2,'l4');say(35.2,p1,'l5');say(37.4,p2,'l6');at(41,()=>w.play('warden_keys0',{follow:p1,x:p1.x,z:p1.z,y:1,g:.7}));
+  at(49.2,()=>{w.play('door',{x:9,z:-22,y:1,g:1.2});w.door('vestry',0,.35)});say(50.4,p1,'lh3',2.6);
+  at(54.2,()=>w.play('clang',{x:-7,z:-36,y:.1,g:1.3,loud:30}));say(55.6,p1,'av_epc_t11_1',2.4);at(57.2,()=>{w.play('creak',{x:9,z:-22,y:1,g:1});w.door('vestry',1,.9)});
+  say(60.4,p2,'lh2',2.4);say(64.4,p1,'lh3');at(70.8,()=>{w.play('door',{x:9,z:-22,y:1,g:1.2});w.door('vestry',0,.4)});
+  seq.sort((a,b)=>a[0]-b[0]);const steps=[{who:p1,path:one,next:.2},{who:p2,path:two,next:.45}];
+  return{w,frame(t,dt){t+=SKIP;const m=along(me,t),h=t<40&&t>27?to(m.h,.7,(t-27)/2):t<69&&t>=40?to(.7,1.2,(t-40)/6):m.still?w.ear.h:to(w.ear.h,m.h,dt*3);w.listener(m.x,m.z,h);
+      for(const s of steps){const p=along(s.path,t);s.who.x=p.x;s.who.z=p.z;if(!p.still){s.who.h=p.h;if(t>s.next){s.next=t+.56;w.play(pick('boot',8),{x:p.x,z:p.z,y:.05,g:.9,rate:s.who===p2?.93:1})}}}
+      if(!m.still&&t>last+.6){last=t;foot=-foot;const f=w.ground();w.step(foot,pick('st_'+(f==='wood'?'wood':f==='grit'?'grit':'stone'),8),{g:.5,loud:3})}
+      while(seq.length&&seq[0][0]<=t)seq.shift()[1]();w.frame(dt)}}}
+async function record(push=1,secs=END){const ctx=new OfflineAudioContext(2,secs*48000,48000),out=ctx.createGain();out.gain.value=1.6;out.connect(ctx.destination);const r=await walk(ctx,out,push);r.frame(0,1/60);await new Promise(f=>setTimeout(f,80));
+  for(let i=1;i<secs*60;i++){const t=Math.round(i*800/128)*128/48000;ctx.suspend(t).then(()=>{try{r.frame(t,1/60)}catch(e){console.error(e.stack)}ctx.resume()})}return ctx.startRendering()}
+document.getElementById('go').onclick=async e=>{e.target.disabled=true;const ctx=globalThis.live=new AudioContext({latencyHint:'playback'});await ctx.resume();const out=ctx.createGain();out.gain.value=1.6;out.connect(ctx.destination);const r=await walk(ctx,out);globalThis.world=r.w;const t0=ctx.currentTime;let last=t0;const f=()=>{const t=ctx.currentTime;r.frame(t-t0,Math.min(.1,t-last));last=t;if(t-t0<END)requestAnimationFrame(f);else{e.target.disabled=false;ctx.close()}};f()};
+</script>

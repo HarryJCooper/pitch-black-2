@@ -1114,6 +1114,11 @@ function callingFrom(map,goal,sound,every,opts={}){
    object's gain, restarting its material rhythm or inventing new attacks. */
 function routeCue(map,goal,source,extra={}) {
   let proxy=null,next=0,closed=false;
+  // In the acoustic world the source is already heard through the doorways.
+  if(PB.acoustics?.active){
+    const off=tick((dt,t)=>{if(t<next)return;next=t+.16;S.nav={...map.route(goal),final:{x:goal.x,z:goal.z}};if(source)source.guided=clamp(levels?.guide??1,0,1);});
+    return ()=>{if(closed)return;closed=true;off();if(source)source.guided=0;S.nav=null;};
+  }
   const name=extra.name||source?.n||'fountain';
   S.goalCall={name,rate:source?.rate??1,loop:!!PB.loops[name]};
   const same=!!source&&name===source.n;
@@ -1927,7 +1932,7 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
     {test:(x,z)=>x>4,name:'Candle chapel',room:[3.35,.78,2400,.051],rate:.85,stepWet:.84},
     {test:(x,z)=>z<-10,name:'Processional gate',room:[3.9,.85,2500,.06],rate:.94,stepWet:.80},
     {test:()=>true,name:'Vestibule',room:[2.8,.67,2700,.047],rate:.94,stepWet:.61}
-  ];const entryMap=acousticMap(entryRects,entryZones);PB.map=entryMap;
+  ];const entryMap=acousticMap(entryRects,entryZones);PB.map=entryMap;PB.acoustics?.enter('nave-porch',{rects:entryRects});
   const world=S.world={part:'lantern-house',area:'Vestibule',phase:'vestibule',near:null,cache:false,chapel:false,chapelPealUsed:false,peals:0,discoveries:[],throws:0,ringing:false,distracted:false,guards:[],throwCount:0,heardCount:0,bonus:store.get('marketAid',false),serviceOpen:false,serviceUsed:false,serviceAttempts:0,serviceCueReady:false,hasKey:store.get('epic.market.worksKey',false),hasLatchIntel:store.get('epic.arcade.latchHeard',false)};
   const surveyLandmarks=[
     {id:'lantern-stair-cache',title:store.get('marketService',false)?'Service stair mentioned by receiver':'Something moving below a stair',...STAIR,get found(){return world.cache;}},
@@ -1942,7 +1947,8 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
   let landingAir=null;
   function openService(){
     if(world.serviceOpen)return;world.serviceOpen=true;
-    Object.assign(entryMap,acousticMap([...entryRects,[-13,-8,-20,-8],[-15,-8,-26,-18]],entryZones));
+    const opened=[...entryRects,[-13,-8,-20,-8],[-15,-8,-26,-18]];
+    Object.assign(entryMap,acousticMap(opened,entryZones));PB.acoustics?.enter('nave-porch',{rects:opened});
     surveyLandmarks.push({id:'lantern-service-landing',title:'A chain rattling below the service stair',...LANDING,get found(){return world.serviceUsed;}});
     landingAir=play('lw_vault',{...LANDING,loop:true,mode:'poi',g:.38,ref:4.1,wet:.48,rate:.70});
   }
@@ -2043,7 +2049,7 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
     }
   }
   entry=false;free=false;S.surveyLandmarks=[];move();S.goal=null;S.nav=null;S.replayAction=null;PB.map=null;hum.stop(.27);stairAir.stop(.22);chapelWind.stop(.24);landingAir?.stop(.22);for(const src of PB.srcs)if(/^bell[012]$/.test(src.n))src.stop(.14);
-  put(0,world.serviceUsed?-14.2:0);world.phase='threshold';world.near=null;S.area=world.area=world.serviceUsed?'Great nave':'Entrance gallery';
+  put(0,world.serviceUsed?-14.2:0);PB.acoustics?.enter('nave-patrol');world.phase='threshold';world.near=null;S.area=world.area=world.serviceUsed?'Great nave':'Entrance gallery';
   PB.setRoom(4.2,.85,2600,.06);vestibuleBed.fade(.20,.45);play('lw_church',{x:4,z:-17,y:9,loop:true,g:.24,ref:9,wet:.9});play('lw_church',{x:-6,z:-43,y:7,loop:true,g:.19,ref:7,wet:.8,rate:.94});
   fx('chain',{x:0,z:-2,g:.52,wet:.53});await wait(.72);
   await say('nm_church_threshold',null,{gap:.11});await say('lw_churchIntro',null,{gap:.04});
@@ -2308,7 +2314,7 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
       i++;
     }
   }finally{off();S.replayAction=null;world.repeating=false;}
-  busy=true;ringing=false;world.phase='exit';S.replayAction=null;mode('none');for(const src of PB.srcs)if(/^bell[012]$/.test(src.n))src.stop(.16);await wait(.46);me_('good',.2);await say('nm_church_exit',null,{gap:.19});fx('doorc', { x: 0, z: me.z - 1, g: .8 }); await wait(.54);silence(.8);await wait(.52);
+  busy=true;ringing=false;world.phase='exit';S.replayAction=null;mode('none');for(const src of PB.srcs)if(/^bell[012]$/.test(src.n))src.stop(.16);await wait(.46);me_('good',.2);await say('nm_church_exit',null,{gap:.19});fx('doorc', { x: 0, z: me.z - 1, g: .8 }); await wait(.54);silence(.8);await wait(.52);PB.acoustics?.leave();
 } });
 
 // ------------------------------------------------------------------ 5. the crypt
@@ -2415,6 +2421,7 @@ SC.push({ name: 'The crypt', need: () => [...V('u4b','u4c','u6','u7','u8b','u10'
     }});
     endRoute=routeCue(galleries,exit,draught,{name:'draft'});
   };
+  PB.acoustics?.enter('crypt-gallery',{rects:cryptGalleryRects});
   attachGallery();
   let prev=null,nextObject=now();for(const [i,n] of nodes.entries())n.next=now()+.45+i*1.9;
   const discoveryTick=tick((dt,t)=>{
@@ -2427,7 +2434,7 @@ SC.push({ name: 'The crypt', need: () => [...V('u4b','u4c','u6','u7','u8b','u10'
       n.next=t+rnd(d<6?3.7:5.3,d<6?6.2:9.5);nextObject=t+rnd(.85,1.6);
       // One source, never two simultaneous copies of an object. If
       // occluded, it radiates more softly at the doorway.
-      if(galleries.sight(me,n))fx(n.sound,{x:n.x,z:n.z,g:gain,ref:3.2,wet:.27,mode:'poi',rate:rnd(.93,1.07)});
+      if(PB.acoustics?.active||galleries.sight(me,n))fx(n.sound,{x:n.x,z:n.z,g:gain,ref:3.2,wet:.27,mode:'poi',rate:rnd(.93,1.07)});
       else if(d<15){const p=galleries.route(n);fx(n.sound,{...p,g:gain*.58,ref:3.6,wet:.43,mode:'poi',skipMap:true});}
       break;
     }
@@ -2464,7 +2471,7 @@ SC.push({ name: 'The crypt', need: () => [...V('u4b','u4c','u6','u7','u8b','u10'
       fx('ep_shutter',{x:-18.1,z:-4.9,g:.9,ref:4,wet:.22,mode:'poi'});
       await wait(.32);fx('ns3_sluice_release',{x:-18.2,z:-5.4,y:-1.0,g:.77,ref:4.8,wet:.24,mode:'poi'});
       await wait(.52);fx('lw_drip',{x:-18.3,z:-7.6,g:.54,ref:4,wet:.16,mode:'poi'});
-      galleries=makeCryptGallery(true);attachGallery();
+      galleries=makeCryptGallery(true);PB.acoustics?.enter('crypt-gallery',{rects:galleries.rects});attachGallery();
       await say('n3u_c_drain',null,{gap:.12});n.found=true;
       const foundLandmark=S.surveyLandmarks?.find(x=>x.id===n.id);if(foundLandmark)foundLandmark.found=true;
       world.discoveries.push(n.id);journal(n);me_('good',.19);
@@ -2492,7 +2499,7 @@ SC.push({ name: 'The crypt', need: () => [...V('u4b','u4c','u6','u7','u8b','u10'
     free=true;draught.fade(.83,.28);mode('walk');
   }
   endRoute();walk();discoveryTick();draught.stop(.16);flood.stop(.35);alcove.stop(.35);servicePump.stop(.30);S.surveyLandmarks=null;S.replayAction=null;S.goal=null;S.nav=null;PB.map=null;world.near=null;world.part=null;world.phase='lesson';
-  mode('none');put(0,0);water.fix=true;water.x=-2.2;water.z=-4;water.g=world.sluiceOpened?.12:.29;PB.setRoom(.78,.33,1650,.016);
+  mode('none');put(0,0);PB.acoustics?.enter('crypt-steps');water.fix=true;water.x=-2.2;water.z=-4;water.g=world.sluiceOpened?.12:.29;PB.setRoom(.78,.33,1650,.016);
   await say('nu_c_step',mum,{skip:false,gap:.06});S.aid='nu_c_step';mode('feet');W.on=true;W.steps=world.steps=0;
   // The lesson waits for the player; no fixed-duration teleport.
   let reminder=now()+15;
@@ -2504,7 +2511,8 @@ SC.push({ name: 'The crypt', need: () => [...V('u4b','u4c','u6','u7','u8b','u10'
 
   // creeping past him
   const H={x:1.5,z:-7};
-  let pos=0,want=0,stir=0,woke=false,took=false,calm=0,ease=1,diverted=false;
+  let pos=0,want=0;PB.acoustics?.enter('crypt-cistern',{moved:()=>pos});
+  let stir=0,woke=false,took=false,calm=0,ease=1,diverted=false;
   const h=play('husk',{fix:true,...H,g:1.26,ref:3.2,wet:.16,loop:true,mode:'poi',sync:true});
   const box=store.get('tapes',[]).includes(3)?null:play('mbox',{fix:true,x:-1.6,z:-4.6,g:.5,loop:true,mode:'poi',wet:.1});
   const atHusk=(n,g)=>fx(n,{fix:true,x:h.x,z:h.z,g,ref:3.4,wet:.13,mode:'poi'});
@@ -2602,6 +2610,7 @@ SC.push({ name: 'The crypt', need: () => [...V('u4b','u4c','u6','u7','u8b','u10'
   const rooms=['Cistern','Narrow passage','Flooded chamber','Ventilation passage','Exit passage'];
   const spaces=[[2,.42,1800,.03],[.55,.29,1500,.014],[1.8,.58,2400,.034],[.65,.23,4000,.014],[1.2,.34,2200,.022]];
   const score=[.065,.13,.09,.19,.245],lost=[0,0,0,0,0];
+  PB.acoustics?.enter('crypt-chase',{sides,lengths:LEG,leg:()=>leg,step:()=>W.steps});
   const atJunction=(side,retry=false)=>{
     W.steps=world.steps=0;world.wind=world.turn=turn=0;hold=0;world.leg=leg;
     depth=Math.min(3,leg+1);S.area=world.area=rooms[leg];
@@ -2703,7 +2712,7 @@ SC.push({ name: 'The crypt', need: () => [...V('u4b','u4c','u6','u7','u8b','u10'
   W.on=W.run=false;S.replayAction=null;world.phase='choice';mode('none');cue('');
   mus.stop(.35);water.fade(.07,.35);cryptBed.fade(.035,.4);runner.g=.42;
   await say('nu_c_door',null,{gap:.015});runner.stop(.21);fx('doorc',{fix:true,x:0,z:.8,g:1.36,wet:.18,mode:'poi'});await wait(.49);
-  const door={fix:true,x:0,z:1.3,wet:.22};
+  const door={fix:true,x:0,z:1.3,wet:.22};PB.acoustics?.enter('crypt-door');
   // Three very different knocks, then breath. The pursuing monster turns
   // back into a voice. Give the plea and the player a genuine quiet gap.
   for(const [i,space] of [.295,.818,1.12].entries()){
@@ -2729,7 +2738,7 @@ SC.push({ name: 'The crypt', need: () => [...V('u4b','u4c','u6','u7','u8b','u10'
     // creates a short, careful retreat. He is heard behind you, and the
     // player must make five slow steps to give him space. There is no
     // fail timer; rushing pauses progress. The sealed route is shorter.
-    world.huskOutcome='release';fx('cistern_bolt0',{...door,g:.94,mode:'poi'});h.occ=0;await wait(.35);
+    world.huskOutcome='release';fx('cistern_bolt0',{...door,g:.94,mode:'poi'});h.occ=0;PB.acoustics?.door('cell',1,.5);await wait(.35);
     await say('uo1',null,{gap:.05});await say('nu_c_free_move',null,{skip:false,gap:.05});
     world.phase='escape-care';world.steps=0;W.steps=0;W.double=null;W.run=false;freshFeet();h.g=.62;let hurried=false;
     W.step=gap=>{
@@ -2752,7 +2761,7 @@ SC.push({ name: 'The crypt', need: () => [...V('u4b','u4c','u6','u7','u8b','u10'
     fx('cistern_knock2',{...door,g:.45,rate:.94,mode:'poi'});await wait(1.23);
   }
   h.stop(.62);cryptBed.fade(.06,.3);water.fade(.06,.4);await wait(S.freed?.76:1.3);
-  await say('u15',{g:1.5},{gap:.05});world.phase='complete';silence(.48);await wait(.52);
+  await say('u15',{g:1.5},{gap:.05});world.phase='complete';silence(.48);await wait(.52);PB.acoustics?.leave();
 } });
 
 // ------------------------------------------------------------------ 6. the tune lock

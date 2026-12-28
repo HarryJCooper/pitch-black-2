@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><title>world</title><script src="../pb3d/pb3d.js"></script><script src="../pb3d/world.js"></script>
+<script>
+/* renders a moment of the world without playing it, moving things sixty times a second */
+const noise=(ctx,secs)=>{const b=ctx.createBuffer(1,secs*ctx.sampleRate,ctx.sampleRate),d=b.getChannelData(0);let s=7;for(let i=0;i<d.length;i++){s=(Math.imul(1664525,s)+1013904223)>>>0;d[i]=(s/2147483648-1)*.2}return b};
+const burst=(ctx,secs,on=.05)=>{const b=noise(ctx,secs),d=b.getChannelData(0);for(let i=0;i<d.length;i++)if(i/ctx.sampleRate>on)d[i]=0;return b};
+async function render(secs,world,at,start,move,{push=1,fps=60}={}){const ctx=new OfflineAudioContext(2,secs*48000,48000),w=await PBWorld.create(ctx,{push});w.load(world);w.listener(...at);start(w,ctx);w.frame(1/60);await new Promise(r=>setTimeout(r,60));
+  for(let i=1;i<secs*fps;i++){const t=Math.round(i*48000/fps/128)*128/48000;if(t<secs)ctx.suspend(t).then(()=>{move?.(w,t);w.frame(1/fps);ctx.resume()})}
+  const b=await ctx.startRendering();return[b.getChannelData(0),b.getChannelData(1)]}
+/* loudness in dB between two times: each ear, bass, middle, treble */
+function hear([L,R],a=0,b=1e9){const s=Math.floor(a*48000),e=Math.min(L.length,Math.floor(b*48000)),band=(x,lo,hi)=>{let l=0,h=0,q=0;const kl=1-Math.exp(-6.283*hi/48000),kh=1-Math.exp(-6.283*lo/48000);let l2=0;for(let i=s;i<e;i++){l+=kl*(x[i]-l);l2+=kl*(l-l2);h+=kh*(l2-h);q+=(l2-h)**2}return 10*Math.log10(q/(e-s)+1e-14)};const all=x=>{let q=0;for(let i=s;i<e;i++)q+=x[i]*x[i];return 10*Math.log10(q/(e-s)+1e-14)};
+  let bad=0;for(let i=s;i<e;i++)if(!(Math.abs(L[i])<2&&Math.abs(R[i])<2))bad++;const m=L.map((v,i)=>v+R[i]);const r=v=>Math.round(v*10)/10;return{L:r(all(L)),R:r(all(R)),low:r(band(m,80,400)),mid:r(band(m,600,2000)),high:r(band(m,3000,9000)),bad}}
+const W={rooms:{nave:{x:[-8,8],z:[-30,0],high:14,wall:'stone',floor:'stone'},porch:{x:[-2,2],z:[0,4],high:3,wall:'wood',floor:'wood'},cell:{x:[8,12],z:[-6,-2],high:2.6,wall:'cloth',floor:'carpet'},yard:{x:[-10,10],z:[4,30],open:true,floor:'grit'}},
+  doors:[{id:'d',a:'nave',b:'porch',x:0,z:0,w:1.6},{id:'c',a:'nave',b:'cell',x:8,z:-4,w:1,kind:'door',open:0},{id:'y',a:'porch',b:'yard',x:0,z:4,w:1.2}],props:[{x:-4,z:-10,w:1.4}]};
+</script>
