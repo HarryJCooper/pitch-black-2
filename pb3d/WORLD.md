@@ -47,7 +47,7 @@ Materials: stone, brick, concrete, tile, metal, glass, wood, plaster, earth, gri
 
 - `g` is loudness at one metre (`ref: 3` moves that to three metres, for big things).
 - `loud` is the distance in metres at which a sound can only just be heard outdoors in quiet. A careful step is about 2, a dropped tray 25. `masks: true` makes a playing sound cover for others.
-- `facing` is a heading, or `'follow'` for whatever way the thing it follows is `facing`. Use it for voices. A voice turned away from you is quieter and duller, and the wall it faces answers more brightly than the voice itself. `plain: true` keeps enough treble for words you must follow, and still says which way and how far.
+- `facing` is a heading, or `'follow'` for whatever way the thing it follows is `facing`. Use it for voices. A voice turned away from you is quieter and duller, and the wall it faces answers more brightly than the voice itself. That can cost a line 6 dB. If the player must catch the words, `turned: .5` halves it, and 0 leaves only the walls. `plain: true` keeps enough treble for words you must follow, and still says which way and how far.
 - An echoing room gives you away: a step on stone in a big church carries further than the same step in a carpeted cell.
 - Record without playing in real time: use an OfflineAudioContext and call `frame` from `ctx.suspend(t)`. `tests/world.html` does it.
 
@@ -86,3 +86,7 @@ Real effects, exaggerated by `push` like everything else. Guards are fooled by t
 - Close sounds have a gap before the room answers, far ones none, and the room's answer falls slowly with distance.
 - `push: 0` is as in life, loudness of rooms included. Games use 1, where rooms are longer but quieter than life so that you can still tell where things are.
 - `PBWorld.version` names the engine. `realism/` scores it against measured rooms and lists what to do next. Take a new version only if its score is better.
+
+## Small fast things
+
+A ball, an arrow, a bat. Move it every frame and pass `frame(dt)` the same time you moved it by: the engine aims a moving sound at where it is about to be, so it is heard where it is. Just after a bounce it is out for a frame or two, so play the bounce as a sound of its own, at the point of contact. `travel: 1` adds the rise and fall in pitch of something passing.

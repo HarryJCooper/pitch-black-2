@@ -1,5 +1,5 @@
 """Walking away from a sound through a real doorway.   python realism/doors.py [ENGINE_ROOT] [--out DIR] [-v]
-Seven measured walks of five metres from one room to the next (McKenzie, Schlecht and Pulkki 2021), with the talker out of sight once you are through.
+Measured walks of five metres from one room to the next (McKenzie, Schlecht and Pulkki 2021): seven with the talker out of sight once you are through, and seven with the talker in sight all the way, which are set aside as a test.
 Compares how much quieter each stretch is than it was in the talker's own room, at push 0."""
 import json, os, subprocess, sys
 import numpy as np, soundfile as sf
@@ -18,12 +18,13 @@ def main():
     for k, w in D['walks'].items():
         for i, z in enumerate(w['z']): P[f'{k} {i}'] = dict(world=D['places'][w['place']], **{'from': dict(x=w['src'][0], z=w['src'][1], y=1.5)}, ear=dict(x=0, z=z, h=0), push=0, secs=1.5)
     f = out + '/doors.json'; json.dump(P, open(f, 'w')); subprocess.run(['node', H + '/ir.cjs', f, out + '/doors'], check=True, env={**os.environ, 'ROOT': root}, stdout=subprocess.DEVNULL)
-    all_ = []
+    all_ = [[], []]
     for k, w in D['walks'].items():
-        m = np.array(w['levels']); s = np.array([energy(*sf.read(f'{out}/doors/{k} {i}.wav')) for i in range(len(w['z']))]); z = np.array(w['z']); one = k.endswith('one'); home = z < -.4 if one else z > .4; away = z > .4 if one else z < -.4
-        m = m - m[home].mean(0); s = s - s[home].mean(0); d = (s - m)[away]; all_.append(d)
-        print(f'{k:18}', '   '.join(f'{SPANS[j]}: ' + ' '.join(f'{d[:, i, j].mean():+5.1f}' for i in range(3)) for j in range(3)))
+        m = np.array(w['levels']); s = np.array([energy(*sf.read(f'{out}/doors/{k} {i}.wav')) for i in range(len(w['z']))]); z = np.array(w['z']); one = ' one' in k; home = z < -.4 if one else z > .4; away = z > .4 if one else z < -.4
+        m = m - m[home].mean(0); s = s - s[home].mean(0); d = (s - m)[away]; all_[k.endswith('sight')].append(d)
+        print(f'{k:26}', '   '.join(f'{SPANS[j]}: ' + ' '.join(f'{d[:, i, j].mean():+5.1f}' for i in range(3)) for j in range(3)))
         if v:
             for i in range(len(z)): print(f'   {z[i]:5.2f} m  real', '  '.join('/'.join(f'{x:5.1f}' for x in m[i, :, j]) for j in range(3)), '  ours', '  '.join('/'.join(f'{x:5.1f}' for x in s[i, :, j]) for j in range(3)))
-    d = np.concatenate(all_); print('typical miss, dB, at 250 Hz, 1 kHz, 4 kHz:', '   '.join(f'{SPANS[j]} ' + ' '.join(f'{np.abs(d[:, i, j]).mean():.1f}' for i in range(3)) for j in range(3)), '  overall', round(float(np.abs(d[:, :, 1:]).mean()), 2))
+    for n, g in zip(('out of sight, used for tuning', 'in sight, set aside and not to be tuned on'), all_):
+        d = np.concatenate(g); print(n + ': typical miss, dB, at 250 Hz, 1 kHz, 4 kHz:', '   '.join(f'{SPANS[j]} ' + ' '.join(f'{np.abs(d[:, i, j]).mean():.1f}' for i in range(3)) for j in range(3)), '  overall', round(float(np.abs(d[:, :, 1:]).mean()), 2))
 main()

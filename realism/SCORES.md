@@ -8,6 +8,7 @@ From 2.3 on there are two more columns, both found after Harry heard a strange s
 
 | version | date | score | decay | direct | ears | thickness | clarity | treble | thin | air | repeat | walk | what changed |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2.8 | 28 Dec 2026 | 0.79 | 0.72 | 1.33 | 0.36 | 0.64 | 1.54 | 2.45 | 0.06 | 0.03 | 0.00 | 0.81 | doors.py: 3.2 dB out of sight (2.5: 4.2), 2.6 dB in sight (2.5: 2.6, 2.7: 3.3). 2.7 took the bass lost in an open doorway off everything, so people in plain sight through one were too quiet. Moving sounds are heard where they are, not half a metre behind at 15 metres a second |
 | 2.7 | 28 Dec 2026 | 0.79 | 0.72 | 1.33 | 0.36 | 0.64 | 1.54 | 2.45 | 0.06 | 0.03 | 0.00 | 0.81 | sound bends round corners, pillars, shelves and doorways as wave theory says. corners.py: typical miss 0.9 dB, was 4.2. doors.py, seven measured walks from room to room: 3.3 dB, was 4.2, and no longer always too loud. Plaster walls stop as much as real ones. Replaces 2.6, which could crash where no way round was found |
 | 2.5 | 28 Dec 2026 | 0.79 | 0.72 | 1.33 | 0.36 | 0.64 | 1.55 | 2.45 | 0.06 | 0.03 | 0.00 | 0.81 | a voice sends each wall what a real talker sends that way. Turned away it loses 15 dB of treble before pushing while the room still answers brightly. Nothing changes without `facing`, and no scored recording has a turned source yet, so the score is the same by construction |
 | 2.4 | 28 Dec 2026 | 0.79 | 0.72 | 1.33 | 0.36 | 0.64 | 1.55 | 2.45 | 0.06 | 0.03 | 0.00 | 0.81 | first echoes wall by wall: each side, ceiling and floor gives back its own bass, middle and treble, less what it scatters; none from an open doorway or from behind a pillar; a broad pillar or counter sends back its own. The rooms scored are plain boxes, so most of this does not show in the score |
@@ -24,3 +25,5 @@ The first table, before those columns:
 | 1.x | 28 Dec 2026 | 2.85 | 3.65 | 3.60 | 2.81 | 1.03 | 2.90 | 6.06 | 0.29 | 2.46 | three bands of filtered noise |
 
 corners.py and doors.py are separate from the score above, because the rooms it was built on have no corners or doorways in them.
+
+The walks in sight were set aside until 2.8. They showed up the fault in 2.7, which was then fixed by its cause, not by turning a number until they fitted. Still, they have been looked at once, so new recordings should take over as the unseen test.
