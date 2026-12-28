@@ -50,13 +50,14 @@ enum SelfTest {
         try{
           document.getElementById('volume').value=0;
           for(let i=0;i<Hush.levels.length;i++){
+            const from=performance.now();let hid=0;const seen=()=>{if(document.hidden)hid++;};document.addEventListener('visibilitychange',seen);
             document.getElementById('list').children[i].click();
             for(let t=0;t<60&&!(window.HUSH&&HUSH.i===i&&HUSH.w);t++)await wait(.5);
-            const g=HUSH,M=g.m||g.mixer||g.M,c=M?.ctx;await wait(2.5);
+            const load=Math.round(performance.now()-from),g=HUSH,M=g.m||g.mixer||g.M,c=M?.ctx;await c.resume();await wait(2.5);
             g.frozen=false;g.keys={F:true};const dt=[],a0=c?.currentTime,t0=performance.now();let prev=t0,n=0;
             await new Promise(ok=>{const f=t=>{dt.push(t-prev);prev=t;g.keys={F:n%240<150,R:n%240>=150&&n%240<190};n++;t-t0<9000?requestAnimationFrame(f):ok();};requestAnimationFrame(f);});
             g.keys={};const wall=(performance.now()-t0)/1000;
-            out.levels.push({i,title:Hush.levels[i].title,fps:Math.round(n/wall),median:Math.round(pc(dt,.5)*10)/10,p95:Math.round(pc(dt,.95)*10)/10,max:Math.round(Math.max(...dt)),over50:dt.filter(x=>x>50).length,clock:c?Math.round((c.currentTime-a0)/wall*1000)/1000:null,state:c?.state,light:!!M?.pb?.light});
+            document.removeEventListener('visibilitychange',seen);out.levels.push({i,load,hid,title:Hush.levels[i].title,fps:Math.round(n/wall),median:Math.round(pc(dt,.5)*10)/10,p95:Math.round(pc(dt,.95)*10)/10,max:Math.round(Math.max(...dt)),over50:dt.filter(x=>x>50).length,clock:c?Math.round((c.currentTime-a0)/wall*1000)/1000:null,state:c?.state,light:!!M?.pb?.light});
             document.getElementById('quit').click();await wait(.6);
           }
           for(const voices of [6,12]){
@@ -68,7 +69,7 @@ enum SelfTest {
             let e=0;for(const v of r.getChannelData(0))e+=v*v;out.offline.push({voices,loadMs:Math.round(load),timesRealTime:Math.round(secs*10000/(performance.now()-t))/10,energy:e>0});
           }
         }catch(e){out.error=String(e.stack||e);}
-        return JSON.stringify(out);
+        out.stalls=window.__stalls||0;return JSON.stringify(out);
         """
         do { print("PERFCHECK \(try await v.callAsyncJavaScript(js, contentWorld: .page) ?? "nil")"); print("PERFCHECK_THERMAL \(ProcessInfo.processInfo.thermalState.rawValue)") }
         catch { print("PERFCHECK FAILED \(error)") }

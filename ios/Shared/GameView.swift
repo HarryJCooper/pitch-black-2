@@ -23,6 +23,15 @@ struct GameView: UIViewRepresentable {
         addEventListener('error',e=>send('error',(e.message||'load failed')+' '+(e.filename||e.target?.src||'')+':'+(e.lineno||'')),true);
         addEventListener('unhandledrejection',e=>send('rejection',String(e.reason?.stack||e.reason)));
         for(const k of ['error','warn']){const f=console[k];console[k]=(...a)=>{send(k,a.map(String).join(' '));f.apply(console,a)}}
+        // iOS can stop a game's audio clock while still calling it running, for example a moment after going back to the title.
+        // Everything then waits for ever in silence. Suspending and resuming starts it again, so do that when it happens.
+        const Real=window.AudioContext||window.webkitAudioContext,live=[];
+        if(Real){const Watched=new Proxy(Real,{construct(T,a){const c=Reflect.construct(T,a),o={c,t:-1,at:performance.now(),stop:false};
+            const s=c.suspend.bind(c),r=c.resume.bind(c);c.suspend=()=>{o.stop=true;return s();};c.resume=()=>{o.stop=false;o.at=performance.now();return r();};o.again=()=>s().then(()=>{if(!o.stop)return r();});live.push(o);return c;}});
+          for(const k of ['AudioContext','webkitAudioContext'])if(window[k])window[k]=Watched;
+          setInterval(()=>{const now=performance.now();for(const o of live){const t=o.c.currentTime;
+            if(o.c.state!=='running'||o.stop||document.hidden||t!==o.t){o.t=t;o.at=now;continue;}
+            if(now-o.at>900){o.at=now+2000;window.__stalls=(window.__stalls||0)+1;send('audio clock stopped, starting it again',t);o.again().catch(()=>{});}}},300);}
         addEventListener('DOMContentLoaded',()=>document.querySelectorAll('claude-share').forEach(e=>e.remove()));})();
         """
         c.userContentController.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: true))
