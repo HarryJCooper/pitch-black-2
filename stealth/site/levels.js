@@ -16,7 +16,7 @@ const stone=(id,x,z,n=1)=>({id,x,z,auto:true,stones:n,r:1.2,use(g){g.w.stones+=n
 S.push({title:'Under the rubble',make(){
   /* Every way on has the same tapping behind it. The pipes carry it everywhere; only the rock differs. */
   const TAPS={fork:[{x:9.2,z:-8.5,room:'crawl'},{x:-6.6,z:-8.5,room:'deadA'}],
-    three:[{x:-2,z:-19.6,room:'slabs'},{x:14.4,z:-19.6,room:'deadB'},{x:8,z:-28,room:'coats'}],gallery:[{x:-37.6,z:-21,room:'climb',g:4.5},{x:-29,z:-6.8,room:'deadC',g:2.6}]};
+    three:[{x:-2,z:-19.6,room:'slabs'},{x:14.4,z:-19.6,room:'deadB'},{x:8,z:-28,room:'coats'}],gallery:[{x:-37.6,z:-21,room:'climb',g:3.8},{x:-29,z:-6.8,room:'deadC',g:3}]};
   const L={stones:0,start:[0,1.2,0],hint:'f0_wall',
     rooms:{pocket:room(box(-4,4,-4.4,2),'rubble','grit'),fork:room(box(-5,5,-13,-4.4),'hall','stone'),deadA:room(box(-11,-5,-12,-5.5),'rubble','grit'),crawl:room(box(5,11,-13,-5.5),'pipe','metal','metal'),
       three:room(box(3,13,-24,-13),'tunnel','wet'),deadB:room(box(13,18,-23,-16),'rubble','grit'),coats:room(box(4.5,11.5,-30,-24),'cloth','soft','cloth'),
@@ -175,7 +175,7 @@ S.push({title:'The wash house',make(){
     const m=g.w.me,D=g.G.dunn,A=g.G.washer,rest=D.route;D.route=[rest[0]];D.state='post';
     await g.wait(1.6);
     // Their talk is there for anyone who creeps close enough to hear it.
-    const tea=g.talk([['d3_a',D,{g:1.7,gap:.5}],['w3_a',A,{g:1.5,ref:6,gap:11}],['d3_b',D,{g:1.7,gap:.5}],['w3_b',A,{g:1.5,ref:6,gap:10}],['d3_c',D,{g:1.7,gap:.9}],['w3_c',A,{g:1.5,ref:6}]]);
+    const tea=g.talk([['d3_a',D,{g:2.3,gap:.5}],['w3_a',A,{g:1.5,ref:6,gap:11}],['d3_b',D,{g:1.7,gap:.5}],['w3_b',A,{g:1.5,ref:6,gap:10}],['d3_c',D,{g:1.7,gap:.9}],['w3_c',A,{g:1.5,ref:6}]]);
     g.nudge('f3_door',45,()=>g.w.doors.every(d=>d.kind!=='door'||d.open||d.mat));
     await tea;await g.wait(5);D.route=rest;D.home.i=1;D.i=1;if(D.state==='post')D.state='patrol';
     D.bark=(k)=>k==='stone'&&g.masks.mangle.level?'d3_run':undefined;

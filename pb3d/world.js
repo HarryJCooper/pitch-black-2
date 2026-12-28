@@ -19,6 +19,8 @@ const PBSpace=(()=>{
     spread=a=>a.length===9?a:[a[0]*1.15,a[0]*1.05,a[0],Math.sqrt(a[0]*a[1]),a[1],Math.sqrt(a[1]*a[2]),a[2],a[2]*1.4,a[2]*1.7].map(v=>Math.min(.98,v)),
     /* the longest each octave may last next to 1 kHz, whatever the walls are said to be. In measured rooms treble never outlasts the middle, and when it does it is heard as hiss, not as a room */
     MOST=[2.2,2.1,1.9,1.4,1,1,.9,.8,.7],
+    /* and the least. Bass that dies first leaves a room sounding thin and bright, and no measured room of any size does it. The treble end is a little below the dullest real ones, so dark places stay dark */
+    LEAST=[.6,.8,.85,.85,1,.7,.38,.17,.09],
     /* and how much of push's stretching each octave takes. Bigger than life is longer, not brighter */
     HOLD=[1,1,1,1,1,.8,.4,.2,.2],
     /* a mouth sends its treble forwards, so less of it goes into the room than you hear from in front, and our sounds were all recorded close and from in front. Between six measured talkers (Leishman 2021) and a studio loudspeaker, decibels next to 1 kHz */
@@ -57,7 +59,7 @@ const PBSpace=(()=>{
       if(r.tank){r.T=(Array.isArray(r.tank)?r.tank:[24,15,3.5]).map(t=>t*(.7+.3*p));r.E=[.8,.8,.8].map(e=>e*(r.wet??1)**2)}
       /* the same answer in nine octaves, for the ear. Walls are stretched with push; the air is not */
       const flat=(q,u,o)=>OCT.map((_,i)=>{const A=(walls*q[i]+fl*u[i]+fl*o[i])/S+full;return -.161*V/(S*Math.log(1-Math.min(.95,A)))}),raw=flat(spread(w),spread(f),spread(c)),k=long/raw[4];
-      r.tone=r.open||r.dead||r.tank?OCT.map((_,i)=>i<4?r.T[0]:i<6?r.T[1]:r.T[2]*[1,.7,.5][i-6]):raw.map((t,i)=>{const m=long*MOST[i],w=t*Math.pow(k,k>1?HOLD[i]:1);return Math.max(.05,1/(1/Math.min(w,m)+343*AIR9[i]/60))});
+      r.tone=r.open||r.dead||r.tank?OCT.map((_,i)=>i<4?r.T[0]:i<6?r.T[1]:r.T[2]*[1,.7,.5][i-6]):raw.map((t,i)=>{const m=long*MOST[i],w=t*Math.pow(k,k>1?HOLD[i]:1);return Math.max(.05,Math.min(long*LEAST[i]*(i<5?1:clamp((long-.3)/.4,0,1)),.8*60/343/AIR9[i]),1/(1/Math.min(w,m)+343*AIR9[i]/60))});
       /* or give the decay as measured in a real room: lasts, nine numbers in seconds */
       if(r.lasts)r.tone=[...r.lasts];
       if(!r.open&&!r.dead&&!r.tank)r.T=[r.tone[2],r.tone[4],r.tone[6]];
@@ -204,7 +206,7 @@ const PBWorld=(()=>{
   /* things that answer back with a sound of their own. Each is worked out once, for a clap of 1 at its mouth */
   function reply(ctx,a){const sr=ctx.sampleRate,pipe=a.kind==='pipe',far=pipe?2*(a.block??a.length??30)/343:2*(a.far??0)/343,secs=pipe?far*3+.35:a.kind==='stairs'?.3:far*2+.1,n=Math.ceil(secs*sr),b=ctx.createBuffer(1,n,sr),d=b.getChannelData(0);
     if(pipe){ /* treble comes back first and the bass trails after it, so a clap returns as a falling whistle */
-      const fc=200/(a.wide??.8),back=a.block!=null?.8:.6;for(let e=1;e<4;e++){const T0=far*e,g=Math.pow(back,e-1);let ph=0,end=Math.min(n,Math.floor((T0*1.9+.12)*sr));for(let i=Math.ceil(T0*sr)+1;i<end;i++){const t=i/sr,q=1-(T0/t)**2,f=fc/Math.sqrt(Math.max(1e-9,q));if(f>9000){continue}ph+=2*Math.PI*f/sr;const slope=fc*Math.pow(q,-1.5)*T0*T0/(t*t*t),env=Math.min(1,(end-i)/(.12*sr))*Math.min(1,(9000-f)/2500);d[i]+=g*.75*Math.sqrt(slope)/sr*3.6*env*Math.sin(ph)}
+      const fc=200/(a.wide??.8),back=a.block!=null?.8:.6;for(let e=1;e<4;e++){const T0=far*e,g=Math.pow(back,e-1);let ph=0,end=Math.min(n,Math.floor((T0*1.9+.12)*sr));for(let i=Math.ceil(T0*sr)+1;i<end;i++){const t=i/sr,q=1-(T0/t)**2,f=fc/Math.sqrt(Math.max(1e-9,q));if(f>9000){continue}ph+=2*Math.PI*f/sr;const slope=fc*Math.pow(q,-1.5)*T0*T0/(t*t*t),env=Math.min(1,(end-i)/(.12*sr))*Math.min(1,(9000-f)/2500);d[i]+=g*.75*Math.sqrt(slope)/sr*3.6*env*Math.pow(10,-.0306*Math.pow(f/4000,1.83)*343*t/20)*Math.sin(ph)}
         const j=Math.floor(T0*sr);for(let i=0;i<60&&j+i<n;i++)d[j+i]+=g*.07*Math.sin(Math.PI*(i+1)/61)}}
     else if(a.kind==='stairs'){ /* every step sends back its own little echo, further apart as they climb: a clap comes back as a chirp */
       let t=2*(a.steps0??0)/343+.004;const N=a.steps??70;for(let k=0;k<N;k++){const f=t*sr,i=Math.floor(f),u=f-i,g=.42*Math.sin(Math.PI*(k+1)/(N+1))**.5;for(const [o,w] of [[0,(1-u)],[1,u],[2,-(1-u)*.8],[3,-u*.8]])if(i+o<n)d[i+o]+=g*w;t+=(1.26+.86*k/N)/1000}}
@@ -325,6 +327,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);return new World(ctx,o)}
-  return{create,World,ring,reply,wire,cutoff,version:'2.1'};
+  return{create,World,ring,reply,wire,cutoff,version:'2.2'};
 })();
 globalThis.PBWorld=PBWorld;
