@@ -1,0 +1,23 @@
+/* How sound travels, checked without playing any. node tests/world-paths.cjs */
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const src=fs.readFileSync(path.join(__dirname,'../pb3d/world.js'),'utf8').split('const PBWorld=')[0];vm.runInThisContext(src);
+const {Space}=PBSpace;
+const world={rooms:{nave:{x:[-8,8],z:[-30,0],high:14,wall:'stone',floor:'stone'},porch:{x:[-2,2],z:[0,4],high:3,wall:'wood',floor:'wood'},cell:{x:[8,12],z:[-6,-2],high:2.6,wall:'cloth',floor:'carpet'},yard:{x:[-10,10],z:[4,30],open:true,floor:'grit'}},
+  doors:[{id:'d',a:'nave',b:'porch',x:0,z:0,w:1.6},{id:'c',a:'nave',b:'cell',x:8,z:-4,w:1,kind:'door',open:0},{id:'y',a:'porch',b:'yard',x:0,z:4,w:1.2}],props:[{x:-4,z:-10,w:1.4}]};
+const s=new Space(world,1),P=(x,z)=>({x,z}),show=(n,p,q)=>{const t=s.from(P(...p)),a=s.arrive(t,P(...q)),f=l=>l&&`${l.len.toFixed(1)}m [${l.loss.map(v=>v.toFixed(0))}] at ${l.x.toFixed(1)},${l.z.toFixed(1)}`;console.log(n.padEnd(34),'air',f(a.air),'| wall',f(a.wall),'| into',a.into.toFixed(2),'| level',(10*Math.log10(s.level(t,P(...q)).e)).toFixed(1));return a};
+for(const r of s.rooms)console.log(r.id,'T',r.T.map(v=>v.toFixed(2)).join(' '),'E dB',r.E.map(v=>(10*Math.log10(v)).toFixed(1)).join(' '));
+let a=show('same room, clear',[0,-5],[0,-10]);assert(a.air.seen&&!a.wall);
+a=show('behind a pillar',[-4,-6],[-4,-13]);assert(!a.air.seen&&a.air.loss[2]>a.air.loss[0]+3);
+a=show('straight through a doorway',[0,2],[0,-10]);assert(a.air.seen);
+a=show('round a doorway',[1.5,2],[-6,-1.5]);assert(!a.air.seen&&Math.abs(a.air.z)<2&&a.wall);
+a=show('two rooms away',[-6,12],[-6,-6]);
+a=show('shut door',[9.5,-4],[2,-4]);const shut=a.air.loss[1];s.door('c',1);a=show('same door open',[9.5,-4],[2,-4]);assert(shut>a.air.loss[1]+12);
+/* same both ways, so a guard hears you exactly as well as you hear the guard */
+for(const [p,q] of [[[1.5,2],[-6,-6]],[[-4,-6],[-4,-13]],[[9,-3],[-6,-20]],[[-6,12],[3,-9]]]){const x=s.route(s.from(P(...p)),P(...q)),y=s.route(s.from(P(...q)),P(...p));assert(Math.abs(x.len-y.len)<.01&&Math.abs(x.loss[1]-y.loss[1])<1,'not the same both ways')}
+/* nothing jumps as you walk past the doorway */
+let prev=null,worst=0,far=0;for(let x=-1.8;x<=1.8;x+=.03){const r=s.route(s.from(P(x,2)),P(-5,-2));if(prev){worst=Math.max(worst,Math.abs(r.loss[2]-prev.loss[2]));far=Math.max(far,Math.abs(Math.atan2(r.x-x,-(r.z-2))-prev.a))}prev={loss:r.loss,a:Math.atan2(r.x-x,-(r.z-2))}}
+console.log('walking past a doorway, every 3 cm: largest change',worst.toFixed(1),'dB at 4 kHz,',(far*57.3).toFixed(1),'degrees');assert(worst<3&&far*57.3<8);
+/* push */
+for(const p of [0,1,2]){s.set(p);const t=s.from(P(1.5,2));const r=s.route(t,P(-6,-1.5));console.log('push',p,'corner',r.loss.map(v=>v.toFixed(0)).join(' '),'nave',s.byId.nave.T[1].toFixed(1)+'s','cell',s.byId.cell.T[1].toFixed(2)+'s')}
+s.set(1);let t0=process.hrtime.bigint();for(let i=0;i<300;i++){const t=s.from(P(-1+i*.003,2));for(let j=0;j<16;j++)s.arrive(t,P(-6+j*.5,-6))}console.log('one frame with 16 sounds',(Number(process.hrtime.bigint()-t0)/3e8).toFixed(3),'ms');
+assert(s.clear(0,0)&&!s.clear(3,0)&&!s.clear(-4,-10));console.log(s.around(0,-5));console.log('ok');
