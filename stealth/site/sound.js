@@ -39,7 +39,7 @@ class Src{
       const near=Math.max(1,this.ref*.55),say=!!o.voice,p={x:this.x,z:this.z,y:EAR+this.y,g:this.g*.8*this._level,ref:near,wet:this.wet*1.15,plain:say&&(o.maxOcc??.8)<.85&&o.plain!==false,voice:say,under:o.under,echo:o.echo??1,hum:o.hum,answered:o.answered,width:o.width||0};
       const tap=M.G(1);node.connect(tap);node=tap;
       if(this.fix)this.e=M.pb.mine(node,{...p,ref:1,x:this.x,y:this.y,z:this.z,g:this.g*.62});
-      else{if(this.follow){p.x=this.follow.x;p.z=this.follow.z;}this.e=M.pb.play(node,p);}
+      else{if(this.follow){p.x=this.follow.x;p.z=this.follow.z;if(say&&this.follow.facing!=null){p.follow=this.follow;p.facing='follow';}}this.e=M.pb.play(node,p);}
       if(this.fadeIn&&this.loop){this.e.level.gain.value=0;this.e.volume(this.g*.8*this._level,this.fadeIn);}
     }
     M.srcs.add(this);s.onended=()=>{this.dead=this.done=true;M.srcs.delete(this);this.e?.end();this.vol?.disconnect();};s.start(at,off);

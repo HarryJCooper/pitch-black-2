@@ -5,7 +5,7 @@ const Hush={levels:[]};
 {
 const {World,Guard,RING,clamp,hyp,rnd,pick}=W;
 // Lines of Finn's that land on top of something loud.
-const LIFT={f0_good:1.45,f_stones:1.55,f_found:1.3,f5_focus:1.4};
+const LIFT={f2_edge:1.35,f2_pipes:1.35,d3_a:1.6,d3_c:1.6,w3_c:1.6,f0_good:1.45,f_stones:1.55,f_found:1.3,f5_focus:1.4};
 class Stop extends Error{}
 const OUTSIDE=new Set(['heart','ring','woosh','radio_open','radio_cut']);
 const STEP={stone:['st_stone',10],grit:['st_grit',10],wet:['st_wet',10],metal:['st_metal',10],wood:['st_wood',10],tile:['st_stone',10],glass:['st_grit',10],soft:['st_soft',10],deep:['slap',8],mesh:['st_metal',10],mud:['st_soft',10],wrapped:['st_wrapped',10]};
@@ -26,7 +26,7 @@ class Game{
   speak(k,o={}){
     const [who,text]=this.lines[k]||['?',k],dur=this.length(k),b=this.M.clips['v:'+k];let src=null;
     if(b)src=who==='finn'&&!o.at?this.M.play('v:'+k,{flat:true,bus:'direct',g:1.75*(o.g||LIFT[k]||1)*(1+Math.min(.6,.3*this.w.cover(this.w.me))),wet:0,hp:170,cut:6200,voice:true})
-      :this.M.play('v:'+k,{follow:o.at,x:o.x,z:o.z,room:o.room,y:.1,g:2.35*(o.g||1),ref:o.ref||5,wet:o.wet??.55,voice:true,maxOcc:o.maxOcc??.8});
+      :this.M.play('v:'+k,{follow:o.at,x:o.x,z:o.z,room:o.room,y:.1,g:2.35*(o.g||1)*(LIFT[k]||1),ref:o.ref||5,wet:o.wet??.55,voice:true,maxOcc:o.maxOcc??.8});
     this.caption(who,text,dur);this.note('say',{k,dur:+dur.toFixed(2)});
     return {k,who,src,end:this.t+dur,dur};
   }

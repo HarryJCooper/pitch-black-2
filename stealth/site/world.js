@@ -92,7 +92,7 @@ class World{
     for(const g of this.guards){if(g.off||g.id===o.not)continue;const s=this.reach(at,g,loud);if(s>1)g.hear({x,z,room:at.room,s,kind});}
   }
   audible(loud){ // for the test player: would anyone hear this now?
-    let m=0;for(const g of this.guards)if(!g.off)m=Math.max(m,this.reach(this.me,g,loud));return m;
+    let m=0;for(const g of this.guards)if(!g.off&&!g.deaf)m=Math.max(m,this.reach(this.me,g,loud));return m;
   }
   stepLoud(x=this.me.x,z=this.me.z,hurry=false){return FLOORS[this.floorAt(x,z,this.me.room)]*this.boots*(hurry?1.8:1);}
   // ---- finding a way (for people who walk, and for the test player)

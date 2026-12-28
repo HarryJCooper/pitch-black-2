@@ -123,7 +123,7 @@ S.push({title:'The fallen hall',make(){
 
 // ------------------------------------------------------------ 3. move under a louder sound
 S.push({title:'The overflow',make(){
-  const pump=cycle(4.6,4.4,{id:'pump',x:0,z:-27,room:'basin',ref:16,loop:'pump',g:2.1,y:-1,hearRef:9,wet:1});
+  const pump=cycle(4.6,4.4,{id:'pump',x:0,z:-27,room:'basin',ref:16,loop:'pump',g:2.7,y:-1,hearRef:9,wet:1});
   // The second machine keeps other time: short breaths, long rests.
   const fan=cycle(3.4,5.2,{id:'fan',x:-6,z:-60,room:'turbine',ref:15,loop:'ns_pump_cavitation',g:.45,y:-.4,hearRef:9,wet:1});
   const L={least:0,way:{x:0,z:-75.6,room:'shaft'},start:[0,0,0],hint:'h_cover',
@@ -133,7 +133,7 @@ S.push({title:'The overflow',make(){
     props:[{...box(-1.8,1.8,-28.6,-25.4),mat:'metal'},{...box(-8.4,-3.6,-62,-58),mat:'metal'}],
     patches:[{...box(-9.5,-7.3,-36,-17),floor:'mud'},{...box(7.3,9.5,-36,-17),floor:'mud'},{...box(-9.5,9.5,-19,-17),floor:'stone'}],
     masks:[pump,fan],
-    sounds:[{n:'lw_crypt',x:0,z:-22,y:-1,g:.35,ref:4},{n:'ns_pipe_drip',x:-6,z:-44,y:1,g:.7,ref:4},{n:'draft',x:0,z:-76,y:2,g:0.15,ref:7},{n:'chapel_drops',x:12.5,z:-27,y:-.6,g:.4,ref:2.5}],
+    sounds:[{n:'weir',x:-8.6,z:-20,y:-.4,g:.75,ref:5},{n:'weir',x:2,z:-68,y:-.6,g:.5,ref:5},{n:'lw_crypt',x:0,z:-22,y:-1,g:.35,ref:4},{n:'ns_pipe_drip',x:-6,z:-44,y:1,g:.7,ref:4},{n:'draft',x:0,z:-76,y:2,g:0.15,ref:7},{n:'chapel_drops',x:12.5,z:-27,y:-.6,g:.4,ref:2.5}],
     items:[{id:'cloth',x:12,z:-26.5,auto:true,r:1.3,use(g){g.w.boots=.6;g.own('coat_down',.7,{rate:1.25});g.finn('f2_rag',{urgent:true});}},stone('silt',-8.4,-20.5,2)],
     guards:[{id:'keeper',who:'brute',x:5.2,z:-24,keys:0,pitch:.86,weight:1.15,route:[{x:5.2,z:-22},{x:5.2,z:-32.5},{x:-5,z:-32.5},{x:-5,z:-22}],wait:[1.2,2.4]},{id:'oiler',who:'brute',x:0,z:-54,keys:2,pitch:.98,ears:.9,route:[{x:0,z:-53.4},{x:0,z:-66},{x:-12.4,z:-66},{x:-12.4,z:-53.4}],wait:[1.2,2.6]}],
     checks:[[0,0,0],[0,-15.4,0,m=>m.z<-14.5],[-6,-37.4,0,m=>m.room==='pipe'],[-6,-47.6,0,m=>m.room==='pipe'&&m.z<-47]]};
@@ -326,7 +326,7 @@ S.push({title:'The Listener',make(){
     if(L.shots>0&&(L.shot-=dt)<=0){L.shots--;L.shot=.34;
       g.fx('click3',{follow:C,y:.2,g:1.5,ref:7,wet:.8,maxOcc:.8});
       // His echo off you, if there is nothing in between.
-      const d=hyp(C.x-m.x,C.z-m.z),open=C.room===m.room&&!g.w.blocked(C,m)&&d<9;if(open)L.seen++;
+      const d=hyp(C.x-m.x,C.z-m.z),open=C.room===m.room&&!g.w.blocked(C,m)&&d<Math.max(4.5,9-1.1*(L.falls||0));if(open)L.seen++;
       if(open)g.fx('click3',{fix:true,x:0,z:-.3,g:.16,cut:1500,wet:0,delay:.05+d*.01});
       if(!L.shots&&L.seen>=2&&!g.busy){
         g.note('seen',{d:+d.toFixed(1)});

@@ -68,3 +68,8 @@ y/=y.std()
 for a in r.uniform(.1,2.35,150):
     m=int(.03*sr);u=np.arange(m)/sr;f=r.uniform(500,1900);put(y,np.sin(2*np.pi*(f*u+f*4*u*u))*np.exp(-u/.007)*r.uniform(.4,2),a*sr)
 y*=np.minimum(1,t/.12)*np.minimum(1,(2.6-t)/.35);write(O/'pour.wav',sr,(y/abs(y).max()*.55*32767).astype('<i2'))
+# Water going over the lip of a tank and down a deep hole: a hollow roar with slow gulps in it. Whole cycles, so it loops.
+n=sr*15;t=np.arange(n)/sr;y=band(n,55,150)*.8+band(n,210,330,8)*.45+band(n,500,1100,3)*.12
+for a in np.sort(r.uniform(0,15,34)):
+    d=r.uniform(.12,.3);m=int(d*sr);u=np.arange(m)/sr;f=r.uniform(95,190);put(y,np.sin(2*np.pi*(f*u+f*.9*u*u/d))*np.sin(np.pi*u/d)**1.5*r.uniform(.9,2.6),a*sr)
+write(O/'weir.wav',sr,(y/abs(y).max()*.55*32767).astype('<i2'))
