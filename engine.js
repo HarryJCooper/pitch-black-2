@@ -275,6 +275,7 @@ const exaggerate=(secs,wet,dark,size)=>[
   clamp(apart(dark,3300,1.45),900,13000),
   clamp(apart(size,.026,1.3),.004,.13)];
 function setRoom(secs, wet, dark = 4000, size = .02, kind) {
+  PB.hangs=secs;                                     // how long this place holds a sound, for Streamer mode
   roomSpec=exaggerate(secs,wet,dark,size);if(kind)roomSpec.push(kind);
   const b=impulse(ctx,...roomSpec);
   // Crossfade between spaces to preserve the preceding tail through an archway.

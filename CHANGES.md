@@ -1,26 +1,24 @@
 # Version 1.8.0 (28 December 2026)
 
-**Streamer mode** draws the game for people who are watching. Turn it on in Settings or in Pause. It is off until you do.
+**Streamer mode** turns the sound into light, for people who are watching. Turn it on in Settings or in Pause. It is off until you do.
 
-- The world is dark and sound is the only light. Each real sound sends out a ring that shows the walls and floor it passes, and leaves a small picture and a word for what it was.
-- Every mechanic from the market onwards has its own picture: the pinball table, the nave and its wardens, the blind man in the crypt, the tune lock, the safe, both fights, the valves, the trains, the wardens' radio, the seals, the pressure gauge, the bridge, the hunt, the last choice and the rest. One line underneath says what the player is trying to do.
-- Voices have a face, and lips that move. Voices on the radio, the loudspeaker or a tape appear in a circle.
+- Nothing is drawn. Every sound that is playing puts light where it is heard, as strong as it is loud at that instant. Rumbles are deep red, voices amber, hisses pale.
+- The light behaves as the sound does. It spreads, stops at walls, comes round corners, and hangs for as long as the place echoes. Something muffled is a dim, wide smear. A sudden sound sends one faint wave through the rest. In silence the screen is close to dark.
+- Every place has its own colour of air. One quiet line says what the player is trying to do, then steps back.
 - "Close your eyes for the best experience" stays on screen the whole time it is on, on the title, in play and in Pause.
 - Captions are always shown while it is on. Your own caption setting comes back when it is off.
-- Nothing gives away a hidden answer.
-- It only looks. It never changes the game, makes a sound or takes a touch, and screen readers skip it. If drawing is slow it gets softer; if it breaks it stops and the game carries on.
-- `streamer.js` is also in Audio Pong 2, so change both. `stage.js` draws this game.
+- It only looks. Loudness is read from the recordings themselves at the point they have reached, so nothing is added to the sound's path. It never changes the game or takes a touch, and screen readers skip it. If drawing is slow it gets softer; if it breaks it stops and the game carries on.
+- `streamer.js` and `light.js` are also in Audio Pong 2, so change both. `stage.js` says where each sound of this game belongs. A new sound or scene needs nothing: it lights up by itself. A new chapter can have a colour in `PLACES`, and a new passage without a map its width in `LANES`.
 
 ## Checked
-- All 20 chapters played from start to finish by an automatic player with Streamer mode on, and 8 of them again by touch at iPhone size. No errors, falls or missing sounds.
-- Pictures of every mechanic looked at in wide, upright phone and sideways phone shapes.
-- Switched on in Settings, off again in Pause: the screen, the controls and the caption setting go back to how they were.
-- Drawing takes about 0.4 ms a frame on a desktop computer.
-- `knock.cjs`, `chapel.cjs`, `nave.cjs`, `ward.cjs`, `shoes.cjs` and `rights/check_release.py` pass.
+- Every chapter played from start to finish by an automatic player with Streamer mode on, and the start of three of them by touch at iPhone size. No errors or falls.
+- Scenes from every chapter looked at on a wide screen, and some on an upright phone.
+- Without a graphics chip, the light switches to plain soft glows after a few seconds. The game then runs at full speed, never more than 4 ms late.
+- `knock.cjs`, `nave.cjs`, `shoes.cjs` and `rights/check_release.py` pass.
 
 ## Not done
-- The quad bike and the other scenes before the market only have the general picture (people, sounds, light), because the opening is being remade.
-- Not tried on a real phone or in streaming software, and nobody sighted has been asked whether they can follow it.
+- Not tried on a real phone, or in a real stream.
+- Nobody sighted has been asked whether they can follow it.
 
 # Version 1.7.0 (28 December 2026)
 
