@@ -4084,11 +4084,12 @@ for(const [i,places] of Object.entries(AIR)){const prior=SC[i].need,names=Object
 for(const id of ['nr_door_private','nr_price_help','nr_les_two','nr_les_four','nr_les_finn','nr_yard_call','nr_slater_match','nr_slater_estimate','nr_slater_sharp','dr_crypt_gate','nr_flood_blood','dc_tower_testimony','nm_church_exit'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.4);
 /* One steady sound under each part of the story, made by pass10/airs.py and used nowhere else. It never stops, so a few
    seconds of any chapter say which one it is. [sound, level]; the rooms above change what is laid over it. */
-const GROUND={0:['school',.5],2:['street',.5],5:['tombs',.42],20:['rubble',.6],11:['sluice',.5],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.5],4:['organ',.22],14:['clerks',.5],15:['turbine',.65],
+const GROUND={0:['school',.5],2:['street',.5],5:['tombs',.42],20:['rubble',.6],11:['sluice',.5],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.5],4:['organ',.3],14:['clerks',.5],15:['turbine',.65],
   6:['gears',.35],22:['groan',.55],19:['breath',.6],7:['locks',.7],17:['howl',.55],18:['wires',.62],8:['rain',.4],10:['alarm',.32]},SHARED=.55;
-/* The organ stays low: at .55 it hid three wardens' footsteps in ten, and those are what you listen for there. */
+/* Where wardens patrol the Lantern House the organ drops to .12. At .55 it hid more than a quarter of their
+   footsteps, and at .22 a few more than before. */
 /* Where the chapter's own sound is shut out, or nearly. Everywhere else it carries on. */
-const HUSH={'Dry service conduit':.08,'Padded hall':.1,'Punishment room':.12,'Linen store':.15,'Cloakroom':.25,'Listening booth':.3,'Safe chamber':.5,'Lined receiver recess':.4,'Dry registry':.7};
+const HUSH={'Entrance gallery':.4,'Great nave':.4,'Side chapel':.4,'Stair gallery':.4,'Dry service conduit':.08,'Padded hall':.1,'Punishment room':.12,'Linen store':.15,'Cloakroom':.25,'Listening booth':.3,'Safe chamber':.5,'Lined receiver recess':.4,'Dry registry':.7};
 for(const [i,[n]] of Object.entries(GROUND)){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),'air_'+n])];}
 function airOf(i){
   const table=AIR[i]||{},ground=GROUND[i];if(!AIR[i]&&!ground)return;let key=null,own=null,left=ground?SHARED:1,base=null,hush=1;
