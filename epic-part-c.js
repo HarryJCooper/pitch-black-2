@@ -3,7 +3,7 @@
    No changes to the canonical final choice or epilogue. */
 'use strict';
 PB.epicParts ||= [];
-PB.epicParts.push(({PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,take,registerMode,clearInput,say,bark,play,fx,footstep,strides,me_,put,tick,wait,until,choose,clamp,rnd,pick,soft,pace,V,rel,acousticMap,navigateMap,routeCue,setConfirmGoal,confirmArrival})=>{
+PB.epicParts.push(({LISTENER,quietCrossing,PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,take,registerMode,clearInput,say,bark,play,fx,footstep,strides,me_,put,tick,wait,until,choose,clamp,rnd,pick,soft,pace,V,rel,acousticMap,navigateMap,routeCue,setConfirmGoal,confirmArrival})=>{
  const dc=(id,pos)=>say(id,pos),nc=(id,pos)=>say('nc_'+id,pos),ncb=(id,pos)=>bark('nc_'+id,pos),journal=(id,title,line)=>{const j=store.get('discoveries',[]);if(!j.some(x=>x.id===id))store.set('discoveries',[...j,{id,title,line}]);};
  const id=k=>'epc_'+k, sayc=(k,pos)=>say(id(k),pos), barkc=(k,pos)=>bark(id(k),pos);
  const boot=['boot0','boot1','boot2','boot3','boot4'];
@@ -1131,6 +1131,14 @@ PB.epicParts.push(({PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,t
     PB.map=null;S.surveyLandmarks=[];store.set('epic.charlieSharedLoad',false);store.set('epic.finnYardHold',false);
     PB.silence?.(.24);await wait(.275);put(0,0);S.aid=null;mode('none');
     if(hand){
+      // Out of the vault together. He goes ahead and knocks; the alarm is loud enough to walk under, until it winds down.
+      state('way-out');S.area='The vault stair';
+      await quietCrossing({
+        rects:[[-4,4,-10,2],[-3,1,-20,-9],[-3,10,-26,-19],[6,10,-38,-25]],
+        zones:[{name:'The vault',test:(x,z)=>z>-9.5,surface:'stone',stepWet:.6,room:[1.8,.4,2800,.03]},{name:'Records corridor',test:(x,z)=>z>-25.5,surface:'stone',stepWet:.4,room:[1.1,.38,3400,.018]},{name:'Bell stair',test:()=>true,surface:'metal',stepWet:.4,room:[2,.52,3500,.09]}],
+        start:{x:0,z:.8},goal:{x:8,z:-36.2},sound:'pass_tap0',soundGain:1.6,every:3.4,
+        posts:[{x:-1,z:-21},{x:8,z:-21},{x:8,z:-29},{x:8,z:-21}],cover:{sound:'last_alarm',low:'ep_waterpump',x:-1,z:-24,on:[5.2,6.8],off:[3,4.4],g:1.7},
+        inside:(x,z)=>z<-11&&z>-32,back:{x:0,z:-7,h:0},hint:null});
       PB.setRoom(2,.52,3500,.09);
       await underBells();await catches(knockGap);
       const charPos={fix:true,x:-.63,z:-.89,g:1.15,wet:.115};
@@ -1186,7 +1194,7 @@ PB.epicParts.push(({PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,t
  const escapeSounds=['pass_cupboard','pass_shoe0','pass_shoe1','pass_tap0','pass_pull0',
    'yard_lift','yard_rise','yard_load','yard_latch','yard_buzz',
    'ep_valve_clunk','ep_bell_air','ep_rail_amb','ns5_water_steady','ep_comms_static','ns_rope_tension'];
- return {chapters:[tunnels,tower],finalEscape,finalEscapeNeed:()=>[
+ return {chapters:[tunnels,tower],finalEscape,finalEscapeNeed:()=>[...LISTENER,'last_alarm','ep_waterpump',
    ...V(...['h2','h3','h9','h10','h13','h14','h17','h20','r3','r10','r13','r14','r15','r17'].map(id)),
    ...common,...escapeSounds,'v_nr_stairs_order']};
 });
