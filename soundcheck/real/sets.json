@@ -1,0 +1,122 @@
+{
+ "openair": {
+  "title": "OpenAIR, 24 places",
+  "by": "Audiolab, University of York (www.openairlib.net)",
+  "licence": "CC BY 4.0",
+  "link": "https://www.openair.hosted.york.ac.uk/",
+  "checked": "the licence on the page of every place used, 28 Dec 2026",
+  "got": "audEERING audb-public, openair 1.0.0"
+ },
+ "tyndaris": {
+  "title": "Acoustic measurements in the ancient open-air theatre of Tyndaris",
+  "by": "Astolfi, Bo, Shtrepi and others, Politecnico di Torino",
+  "licence": "CC BY 4.0",
+  "link": "https://zenodo.org/records/7928804",
+  "checked": "the record and its files on Zenodo, 28 Dec 2026"
+ },
+ "aachen": {
+  "title": "St. Nicholas Chapel, Aachen Cathedral",
+  "by": "Zerwas and Kayku",
+  "licence": "CC BY 4.0",
+  "link": "https://zenodo.org/records/23312556",
+  "checked": "the record and its files on Zenodo, 28 Dec 2026"
+ },
+ "ecirs": {
+  "title": "ECIRS, one classroom with 23 kinds of wall and ceiling",
+  "by": "de la Prida Caballero, Arvidsson, Negreira (Ecophon)",
+  "licence": "CC BY 4.0",
+  "link": "https://zenodo.org/records/16947513",
+  "checked": "the record and its files on Zenodo, 28 Dec 2026"
+ },
+ "commons": {
+  "title": "House of Commons, Acoustic Reconstruction (its measured rooms only)",
+  "by": "Foteinou, Murphy, Cooper",
+  "licence": "CC BY 4.0",
+  "link": "https://zenodo.org/records/7560885",
+  "checked": "the record and its files on Zenodo, 28 Dec 2026"
+ },
+ "ilmenau_turned": {
+  "title": "Five seats in a small conference room, speaker facing and turned away",
+  "by": "Neidhardt, Schneiderwind, Klein",
+  "licence": "CC BY 4.0",
+  "link": "https://zenodo.org/records/2593714",
+  "checked": "the record and its files on Zenodo, 28 Dec 2026"
+ },
+ "flair": {
+  "title": "FLAIR, a room scanned by laser",
+  "by": "Sundström, Elvander, Jakobsson",
+  "licence": "CC BY 4.0",
+  "link": "https://zenodo.org/records/17037517",
+  "checked": "the record and its files on Zenodo, 28 Dec 2026"
+ },
+ "berlin_auditorium": {
+  "title": "KEMAR in a mid-size lecture hall",
+  "by": "Wierstorf, Geier",
+  "licence": "CC BY 4.0",
+  "link": "https://zenodo.org/records/160749",
+  "checked": "the record and its files on Zenodo, 28 Dec 2026"
+ },
+ "coupled_rooms": {
+  "title": "Multi Room Transition Dataset",
+  "by": "Götz, Götz, Meyer-Kahlen and others",
+  "licence": "CC BY 4.0",
+  "link": "https://zenodo.org/records/13341566",
+  "checked": "the record and its files on Zenodo, 28 Dec 2026"
+ },
+ "huddersfield": {
+  "title": "St. Paul's Hall, Huddersfield",
+  "by": "Bacila, Lee",
+  "licence": "CC BY 4.0",
+  "link": "https://zenodo.org/records/2641166",
+  "checked": "the record and its files on Zenodo, 28 Dec 2026"
+ },
+ "arvedi": {
+  "title": "Arvedi Auditorium, Cremona",
+  "by": "Miotello, Greco, Ostan and others",
+  "licence": "CC BY 4.0",
+  "link": "https://zenodo.org/records/20098848",
+  "checked": "the record and its files on Zenodo, 28 Dec 2026"
+ },
+ "adream": {
+  "title": "An apartment-like environment (ADREAM, Toulouse)",
+  "by": "Winter, Wierstorf, Podlubne and others",
+  "licence": "CC BY 4.0",
+  "link": "https://zenodo.org/records/49357",
+  "checked": "the record and its files on Zenodo, 28 Dec 2026"
+ },
+ "stanford": {
+  "title": "Hearing Anything Anywhere (DIFFRIR)",
+  "by": "Wang, Sawata, Clarke and others",
+  "licence": "CC BY 4.0",
+  "link": "https://zenodo.org/records/11195833",
+  "checked": "the record and its files on Zenodo, 28 Dec 2026"
+ },
+ "doorways": {
+  "title": "Transition between coupled rooms",
+  "by": "McKenzie, Schlecht, Pulkki",
+  "licence": "CC BY 4.0",
+  "link": "https://zenodo.org/records/7848561",
+  "checked": "the record and its files on Zenodo, 28 Dec 2026"
+ },
+ "in_and_out": {
+  "title": "IOT-SRIR, an indoor to outdoor transition",
+  "by": "Popp, Treybig, Stolz and others",
+  "licence": "CC BY 4.0",
+  "link": "https://zenodo.org/records/24275634",
+  "checked": "the record and its files on Zenodo, 28 Dec 2026"
+ },
+ "maida_vale": {
+  "title": "BBC Maida Vale, studio MV5",
+  "by": "Kearney, Daffern, Cairns and others",
+  "licence": "CC BY 3.0",
+  "link": "https://zenodo.org/records/10020866",
+  "checked": "the record and its files on Zenodo, 28 Dec 2026"
+ },
+ "left_out": {
+  "4040994 and 5150020": "York Minster Chapter House and Ely Lady Chapel: Zenodo's tag says CC BY, their own text says non-commercial",
+  "15564430, 7389996, 13987509, 8096639, 206860, 6408611": "non-commercial",
+  "12169116, 5528124, 5747086": "simulated, not recorded",
+  "21264202 and BRAS": "CC BY-SA: allowed for checking, not used yet; EDGE is a scale model, BRAS sits on a site the cloud machines cannot reach",
+  "OpenAIR: Maes Howe, Tvísöngur, St Marys Abbey, bottle dungeon": "no licence seen on the page, or a model"
+ }
+}
