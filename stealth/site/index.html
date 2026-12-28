@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pitch Black: Hush</title>
+<meta name="claude:search" content="Pitch Black: Hush is a stealth game played entirely by ear, with headphones. You move through eight dark places by listening: cross under the cover of a louder sound, throw stones, click your tongue to hear the walls, and stand still while wardens walk past.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0a10">
+<link rel="stylesheet" href="hush.css">
+</head><body>
+<main id="home">
+  <canvas id="art" aria-hidden="true"></canvas>
+  <div class="cover">
+    <p class="series">A Dusklight story</p>
+    <h1>Pitch Black: <span>Hush</span></h1>
+    <p class="lead">A stealth game you play by ear. Everyone here is blind, so everyone is listening.</p>
+    <p class="note">Headphones on. About half an hour.</p>
+    <div class="acts">
+      <button id="cont" type="button" hidden>Continue</button>
+      <button id="begin" type="button">Play</button>
+    </div>
+    <p id="ready" role="status"></p>
+    <details id="chapters" class="more"><summary>Choose a place</summary><div id="list"></div></details>
+    <details class="more"><summary>How to play</summary><div id="howto"></div></details>
+    <details class="more"><summary>Settings</summary>
+      <label>Volume <input id="volume" type="range" min="10" max="100" step="10" value="90"></label>
+      <label><input id="caps" type="checkbox" checked> Show captions</label>
+      <label><input id="spoken" type="checkbox"> Speak menus and explain the controls aloud</label>
+    </details>
+    <p class="note voice-note">Using VoiceOver on a phone? Safari can't pass your touches to a game, so turn VoiceOver off once you press Play. The game speaks for itself.</p>
+  </div>
+</main>
+<section id="game" hidden aria-label="Playing. The whole screen is the control.">
+  <p id="place"></p>
+  <p id="cap" aria-hidden="true"></p>
+  <p id="say" class="sr" role="status"></p>
+  <button id="pause" type="button">Pause</button>
+</section>
+<section id="menu" hidden aria-label="Paused">
+  <h2>Paused</h2><p id="where"></p>
+  <button id="resume" type="button">Carry on</button>
+  <button id="again" type="button">Start this place again</button>
+  <button id="controls" type="button">Hear the controls</button>
+  <button id="quit" type="button">Back to the title</button>
+</section>
+<section id="end" hidden><h2>The end</h2><p id="ending"></p><button id="home2" type="button">Back to the title</button></section>
+<script src="eyes-free.js"></script>
+<script src="world.js"></script>
+<script src="sound.js"></script>
+<script src="data.js"></script>
+<script src="game.js"></script>
+<script src="levels.js"></script>
+<script src="app.js"></script>
+</body></html>

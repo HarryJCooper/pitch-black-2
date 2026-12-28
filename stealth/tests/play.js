@@ -1,0 +1,91 @@
+/* A test player with ordinary ears and ordinary patience. It hears what the game would let a person
+   hear, waits, wanders, gets things wrong, and learns. Used to check every level can be won and lost,
+   and to play the recordings. */
+'use strict';
+(function(root){
+const W=root.W||require('../site/world.js'),{hyp,rnd,clamp}=W;
+class Player{
+  constructor(g,o={}){this.g=g;this.o={care:1.0,slip:.10,wander:true,pause:1,answer:true,...o};this.plan=[];this.waitT=2;this.mode='';this.r=.5;}
+  turnTo(x,z){const m=this.g.w.me,a=Math.atan2(x-m.x,-(z-m.z));let d=((a-m.h)%6.2832+9.4248)%6.2832-3.1416;return d;}
+  goals(){ // where to go in each place, in order. Anything marked extra is worth finding, not needed
+    return [
+      [{p:[-3.8,-5.2],look:1},{p:[-2,-6.6],click:2,wait:2},{p:[9.8,-7.2],extra:1,click:1},{p:[-11,-10.8],extra:1},{p:[-3,-14],click:1},{p:[.5,-15]},{until:g=>g.L.digging&&g.heard.has('f_dig'),still:1},{p:[0,-20]},{p:[-.6,-21],wait:3},{p:[-.7,-28]}],
+      [{p:[0,-15.6],click:1,wait:4},{p:[0,-18.2],wait:3},{p:[8.4,-20.4]},{p:[12,-26.5],extra:1},{p:[8.4,-27]},{p:[8.4,-34]},{p:[-5.6,-34.4]},{p:[-6,-42],wait:1},{p:[-6,-53.5]}],
+      [{p:[0,-5.6],wait:9},{p:[-5.5,-8.4],wait:2},{p:[-6.6,-13]},{p:[-9.4,-13],wait:3},{p:[-17,-9.4],extra:1},{p:[-17,-17.2]},{door:2},{p:[-17,-20.4]},{p:[-17.6,-24.2],wait:1},{use:'mangle'},{p:[-13.2,-20.2]},{door:3},{p:[-13.4,-26.6],wait:3},{until:g=>g.w.guards.some(q=>q.id==='gate'&&q.x<-12)||g.t>(g.w0??=g.t+25)},{p:[-10.6,-21]},{p:[0,-21.3]},{p:[5.6,-21.4]},{p:[12.4,-20]}],
+      [{p:[0,-4.7]},{wait:4},{door:0},{p:[0,-7.6],wait:6},{p:[-10,-9]},{p:[-10,-18.6]},{p:[12.6,-18.5],extra:1,wait:9},{p:[0,-20.4]},{p:[-9.8,-27]},{p:[-9.2,-32]},{p:[-8.6,-39]},{p:[0,-42.6]},{p:[0,-52]}],
+      [{p:[0,-3.4],click:2,wait:2},{p:[6,-6],wait:3},{p:[-7.5,-8],wait:2},{until:g=>g.heard.has('f5_focus')||g.t>90,still:1},{click:1,wait:6},{p:[-10.6,-16]},{p:[-9.8,-24.6]},{p:[-1.4,-25.8]},{p:[0,-34]}],
+      [{p:[0,-5.6],wait:3},{p:[-6.8,-11.7]},{hide:1},{p:[10.8,-21],extra:1},{p:[4,-21.8]},{hide:1},{p:[-6.4,-26.6]},{hide:1},{p:[7.6,-30.5]},{p:[0,-32.4]},{p:[0,-39.4]}],
+      [{p:[0,-1]},{p:[6.4,-3.8],extra:1},{p:[-5.6,-9.6]},{use:'press'},{p:[5,-12.8],near:1},{p:[5,-16.4]},{p:[6,-26.6]},{use:'engine'},{p:[4.4,-29.8]},{p:[-5,-30]},{p:[-5,-34.6]},{p:[-6.4,-40.6]},{use:'wheel'},{p:[-3,-43]},{p:[6.4,-43.4]},{p:[6,-53]}],
+      [{p:[0,-9],wait:3},{p:[0,-13.9],click:0},{p:[6.8,-14.3]},{p:[7,-16.5],wait:4},{answer:1},{follow:1},{p:[0,-40]}]
+    ][g=this.g.i].map(x=>({...x}));var g;
+  }
+  danger(){ // what a person could tell by listening: who is close, and whether their feet have stopped
+    const g=this.g,m=g.w.me;let near=99,alert=false;
+    for(const q of g.w.guards){if(q.off||q.deaf||q.state==='script')continue;const d=hyp(q.x-m.x,q.z-m.z);near=Math.min(near,d);if(['alert','search'].includes(q.state)&&q.why!=='stone'&&q.why!=='decoy'&&d<14)alert=true;}
+    return {near,alert};
+  }
+  update(dt){
+    const g=this.g,w=g.w,m=w.me,k=g.keys;if(!w||g.ended)return;
+    if(this.level!==g.i||this.L!==g.L){this.level=g.i;this.L=g.L;this.plan=this.goals().filter(x=>!x.extra||this.o.wander&&W.rand()<(this.o.extra??.85));this.way=null;this.waitT=2.5;this.falls=g.falls;this.stepOK=true;this.lossT=g.t;}
+    k.F=k.L=k.R=k.Z=k.H=false;
+    if(g.busy||g.L.pinned)return;
+    if(g.falls>this.falls){this.falls=g.falls;this.way=null;this.waitT=rnd(2,3.5);this.o.slip*=.5;this.o.care*=1.06;// go back to the first goal still ahead
+      const all=this.goals();this.plan=all.filter((x,i)=>!x.extra);let best=0,bd=1e9;this.plan.forEach((x,i)=>{if(x.p){const r=w.route(m,{x:x.p[0],z:x.p[1]});if(!r.length)return;let l=0,a=m;for(const q of r){l+=hyp(q.x-a.x,q.z-a.z);a=q;}if(l<bd-.5){bd=l;best=i;}}});this.plan=this.plan.slice(best);this.used=0;}
+    const D=this.danger(),L=g.L;
+    if(g.i===5&&!g.G.charlie.off){const C=g.G.charlie,cd=hyp(C.x-m.x,C.z-m.z);if(cd<4.4&&m.air>.12&&(this.hold=(this.hold||0)+dt)>.5){if(!(this.dodge>0)){k.Z=true;if(!this.exposed())return;}}else if(cd>5)this.hold=0;}
+    if(D.alert&&g.i!==4){this.calm=0;this.still=1;if(D.near<6&&m.air>.2)k.Z=g.t%9<5;this.waitT=Math.max(this.waitT,1);if(g.i!==5)return;}
+    if(this.aim){const a=((this.aim.h-m.h)%6.2832+9.4248)%6.2832-3.1416;if(Math.abs(a)>.4){if(!g.turning)k[a<0?'L':'R']=true;return;}if(g.turning)return;g.taps.push('T');this.aim=null;this.waitT=1.6;return;}
+    if(this.waitT>0){this.waitT-=dt;if(this.z===undefined)this.z=W.rand()<.4;if(this.z&&m.air>.45&&this.waitT>.4)k.Z=true;return;}this.z=undefined;
+    const q=this.plan[0];if(!q){k.F=false;return;}
+    if(q.until){if(q.until(g))this.plan.shift();return;}
+    if(q.door!==undefined){const d=w.doors[q.door];if(!d.open){g.taps.push('I');this.waitT=.9;this.tries=(this.tries||0)+1;if(this.tries>4)this.next(q);}else this.next(q);return;}
+    if(q.use){this.last={p:[m.x,m.z],use:q.use};g.taps.push('I');this.waitT=rnd(.5,.9);this.next(q);return;}
+    if(q.stone){if(w.stones){const a=this.turnTo(m.x-4,m.z);if(Math.abs(a)>.5){k[a<0?'L':'R']=true;return;}g.taps.push('T');}this.waitT=2.4;this.next(q);return;}
+    if(q.click&&!q.p){g.taps.push('C');this.next(q);return;}
+    if(q.hide){this.next(q);return;}
+    if(q.answer){if(!g.heard.has('f8_choice')||g.queue.length||g.now)return;this.askT=(this.askT||0)+dt;if(this.askT>2.2){if(this.o.answer){this.ck=(this.ck||0)+1;g.taps.push('C');this.waitT=.6;if(this.ck<3)return;}this.next(q);}return;}
+    if(q.follow){if(!this.o.answer){this.next(q);return;}if(m.room==='street'){this.next(q);return;}if(!L.lead&&!L.moving)return;const C=g.G.charlie;this.lag=L.moving?(this.lag||0)+dt:0;if(this.lag<.35)return;this.walk({x:C.x+(C.z>-31?.0:0),z:C.z+.9},dt,k,true);return;}
+    if(q.wait&&!q.p){this.waitT=q.wait*this.o.pause;this.next(q);return;}
+    const p={x:q.p[0],z:q.p[1]};
+    if(hyp(p.x-m.x,p.z-m.z)<.55){if(q.click){for(let i=0;i<q.click;i++)g.wait(.3+i*.7).then(()=>g.taps.push('C'),()=>{});}this.waitT=(q.wait||rnd(.2,1.2))*this.o.pause+(q.click||0)*.7;this.next(q);return;}
+    this.walk(p,dt,k,q.near);
+  }
+  pick(t,near){ // the way to throw that takes them furthest from where you want to go
+    const w=this.g.w,m=w.me;let best=0,bs=-9;for(let i=0;i<8;i++){const h=i*Math.PI/4;let x=m.x,z=m.z;for(let d=0;d<11;d+=.4){const a=x+Math.sin(h)*.4,b=z-Math.cos(h)*.4;if(!w.free(a,b,.12))break;x=a;z=b;}
+      const s=hyp(x-t.x,z-t.z)*.6+hyp(x-m.x,z-m.z)-(w.floorAt(x,z)==='soft'?9:0)-Math.max(0,hyp(x-near.x,z-near.z)-13)*2;if(s>bs){bs=s;best=h;}}
+    return {h:best};}
+  next(q){this.plan.shift();this.way=null;this.tries=0;}
+  exposed(){const g=this.g,C=g.G.charlie,m=g.w.me;return C.room===m.room&&!g.w.blocked(C,m)&&hyp(C.x-m.x,C.z-m.z)<11;}
+  walk(p,dt,k,bold){
+    const g=this.g,w=g.w,m=w.me;
+    // Is it a good moment? People judge it by ear, roughly.
+    this.judge=(this.judge||0)-dt;
+    if(this.judge<=0){this.judge=rnd(.22,.42);this.slipped=W.rand()<this.o.slip*.22;
+      const a=w.audible(w.stepLoud()*this.o.care*(this.going?.94:1.08)),sus=Math.max(0,...w.guards.filter(q=>!q.off).map(q=>q.sus));
+      let go=a<1||sus<.05&&a<1.25&&w.guards.some(q=>q.state!=='alert')&&W.rand()<.10||this.slipped;
+      if(g.i===3){const b=g.masks.bell;go=b.level>.45&&(L_left(g)>0||g.L.next>4.4)||a<.8||this.slipped&&W.rand()<.4;}
+      if(g.i===1&&w.masks[0].on===false&&a>.85&&!this.slipped)go=false;
+      if(g.i===5&&!g.G.charlie.off){const C=g.G.charlie,d=hyp(C.x-m.x,C.z-m.z);go=a<1||d>7.5||this.exposed()&&d>3;}
+      if(bold&&g.i===7)go=true;
+      if(!go&&this.going)this.waitT=0;
+      this.going=go;if(!go)this.idle=(this.idle||0);
+    }
+    if(!this.going){this.idle=(this.idle||0)+dt;
+      if(this.idle>9&&w.stones&&g.i!==5&&!g.stone&&g.t>(this.thrown||0)+10){const near=w.guards.filter(q=>!q.off&&!q.deaf).sort((a,b)=>hyp(a.x-m.x,a.z-m.z)-hyp(b.x-m.x,b.z-m.z))[0];if(near&&hyp(near.x-m.x,near.z-m.z)<16){this.thrown=g.t;this.idle=0;const t=this.way?.[0]||p,s=this.turnTo(t.x,t.z);this.aim=this.pick(t,near);}}
+      if(this.idle>6&&this.last&&g.i===6&&!w.masks.some(k=>k.level)&&w.guards.every(q=>q.off||q.state==='patrol'||q.state==='post')&&(this.redo||0)<g.t){this.redo=g.t+30;const r=w.route(m,{x:this.last.p[0],z:this.last.p[1]});if(r.length){this.plan.unshift({p:this.last.p},{use:this.last.use});this.way=null;this.idle=0;this.going=true;}}
+      if(this.idle>28){this.going=true;this.judge=1.2;this.idle=0;}
+      if(this.idle>2&&m.air>.6&&g.t%7<3)k.Z=true;return;}
+    this.idle=Math.max(0,(this.idle||0)-dt*2);
+    this.re=(this.re||0)-dt;
+    if(!this.way||!this.way.length||this.re<0){this.re=2.5;this.way=w.route(m,p);if(!this.way.length){this.lost=(this.lost||0)+1;if(this.lost>40){this.lost=0;this.plan.shift();}return;}this.lost=0;}
+    while(this.way.length>1&&hyp(this.way[0].x-m.x,this.way[0].z-m.z)<.4)this.way.shift();
+    this.sideT=(this.sideT||0)-dt;const t=this.sideT>0?this.side:this.way[0],a=this.turnTo(t.x,t.z);
+    if(Math.abs(a)>.45&&!g.turning){k[a<0?'L':'R']=true;return;}
+    if(g.turning)return;k.F=true;
+    // Slide off a wall that a person would feel their way round.
+    if(m.still>.7){this.jam=(this.jam||0)+dt;if(this.jam>.5){this.jam=0;this.side={x:m.x+rnd(-1.6,1.6),z:m.z+rnd(-1.6,1.6)};this.sideT=1.4;}}
+  }
+}
+const L_left=g=>g.L.left||0;
+root.Player=Player;if(typeof module!=='undefined')module.exports={Player};
+})(typeof window!=='undefined'?window:globalThis);
