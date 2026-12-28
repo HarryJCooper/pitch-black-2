@@ -10,9 +10,9 @@ const FLOORS={stone:7,grit:7.5,wet:10,metal:11,wood:7.5,tile:9,glass:16,soft:1.8
 /* How each kind of place is built. secs is how long it rings before the acoustic world pushes it further. */
 /* A ceiling that eats bass, or treble, gives a place its colour. */
 const BRIGHT={soak:[.75,.09,.01],stop:[14,28,46]},DARK={soak:[.01,.12,.95],stop:[14,28,46]},BOOM={soak:[.005,.4,.98],stop:[14,28,46]};
-const REV={rubble:{high:1.9,secs:.13,full:.2,wet:.7},hall:{high:6,secs:1.9,wet:1.35,roof:DARK},stair:{high:5,secs:.62,wet:1.35,roof:BRIGHT,flutter:.8},tunnel:{high:2.6,secs:1.5,wet:1.25,roof:DARK,flutter:.86},cistern:{high:7,secs:1.7,wet:1.5,roof:BOOM},pipe:{high:2.2,secs:.85,wet:1.6,flutter:.9},
-  tile:{high:3.2,secs:1.15,wet:1.6,roof:BRIGHT},cloth:{high:2.4,secs:.15,full:.3},boiler:{high:4,secs:.72,wet:1.3,roof:BOOM},nave:{high:18,secs:3,wet:1.5},chapel:{high:2.8,secs:.3,roof:DARK},dome:{high:16,secs:2.2,wet:1.6,roof:BRIGHT},
-  archive:{high:3.2,secs:.2,full:.3},works:{high:7,secs:1.05,wet:1.5,roof:BRIGHT,flutter:.88},marble:{high:8,secs:1.6,wet:1.5,roof:BRIGHT},street:{open:true},lake:{open:true,carry:1},tank:{high:12,tank:true},dead:{high:4,dead:true}};
+const REV={rubble:{high:1.9,secs:.13,full:.2,wet:.7},hall:{high:6,secs:1.9,wet:1.35,roof:DARK},stair:{high:5,secs:.62,wet:1.35,roof:BRIGHT},tunnel:{high:2.6,secs:1.5,wet:1.25,roof:DARK},cistern:{high:7,secs:1.7,wet:1.5,roof:BOOM},pipe:{high:2.2,secs:.85,wet:1.6},
+  tile:{high:3.2,secs:.62,wet:1.6,roof:BRIGHT},cloth:{high:2.4,secs:.15,full:.3},boiler:{high:4,secs:.72,wet:1.3,roof:BOOM},nave:{high:18,secs:3,wet:1.5},chapel:{high:2.8,secs:.3,roof:DARK},dome:{high:16,secs:2.2,wet:1.6,roof:BRIGHT},
+  archive:{high:3.2,secs:.2,full:.3},works:{high:7,secs:1.05,wet:1.5,roof:BRIGHT},marble:{high:8,secs:1.6,wet:1.5,roof:BRIGHT},street:{open:true},lake:{open:true,carry:1},tank:{high:12,tank:true},dead:{high:4,dead:true}};
 const MATS={rubble:{soak:[.2,.4,.55],stop:[2,14,40]},soft:'carpet',wet:'water',mud:'earth',paper:'books',iron:'metal',deep:'water',mesh:'cloth'};
 /* What a thrown stone does when it lands. */
 const RING={stone:15,grit:12,wet:9,metal:20,wood:15,tile:19,glass:22,soft:2.5,mud:3,deep:10,mesh:6};
@@ -69,7 +69,7 @@ class World{
   /* This place as the acoustic world wants it: sizes, materials, openings. One description for your ears and for theirs. */
   scene(){
     const mat=m=>MATS[m]||m,rooms={};
-    for(const k in this.rooms){const r=this.rooms[k],q=REV[r.rev];rooms[k]={wall:mat(r.wall),floor:mat(r.floor),...q,...r.air,x:[...r.x],z:[...r.z]};if(r.round)rooms[k].round=true;}
+    for(const k in this.rooms){const r=this.rooms[k],q=REV[r.rev];rooms[k]={wall:mat(r.wall),floor:mat(r.floor),flutter:0,...q,...r.air,x:[...r.x],z:[...r.z]};if(r.round)rooms[k].round=true;}
     const L=this.L;
     return {rooms,doors:this.doors.map((d,i)=>({id:'d'+i,a:d.a,b:d.b,x:d.x,z:d.z,w:d.w,...(d.high?{high:d.high}:{}),kind:d.kind,open:d.kind==='curtain'?0:d.open?1:0,mat:d.kind==='curtain'?'cloth':mat(d.mat||'wood')})),
       props:this.props.map(p=>({x:p.x,z:p.z,mat:mat(p.mat),occ:p.occ,high:p.low?1:p.high||2.6})),patches:this.patches.map(p=>({x:p.x,z:p.z,floor:mat(p.floor)})),

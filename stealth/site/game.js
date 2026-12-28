@@ -71,23 +71,6 @@ class Game{
     return this.M.play(n,{fix:true,x:0,z:-.14,y:-.45,bus:'self',g:g*1.15,ref:4,...o,wet:o.wet??.6});
   }
   any(p,n){let i;do i=Math.floor(W.rand()*n);while(n>1&&i===this['_'+p]);this['_'+p]=i;return p+i;}
-  /* The echo of a sound you make: each wall sends it back from where it stands, later the further
-     off it is. The delay is a little over twice life, so ears untrained in it can use it. */
-  echo(n,power,rays=12,reach=15){
-    const w=this.w,m=w.me,out=[];
-    for(let i=0;i<rays;i++){
-      const a=m.h+i/rays*6.2832,sx=Math.sin(a),sz=-Math.cos(a);let r=m.room,d=.3,mat=null;
-      for(;d<reach;d+=.2){
-        const x=m.x+sx*d,z=m.z+sz*d,p=w.propAt(x,z);if(p&&!p.low){mat=p.mat||'wood';break;}
-        const k=w.roomAt(x,z,r);
-        if(!k){mat=w.rooms[r].wall||w.rooms[r].floor;break;}
-        if(k!==r){const g=w.doors.find(g=>(g.a===r&&g.b===k||g.b===r&&g.a===k)&&(g.dir==='ns'?Math.abs(x-g.x)<g.w/2:Math.abs(z-g.z)<g.w/2));if(!g){mat=w.rooms[r].wall||w.rooms[r].floor;break;}if(!g.open){mat=g.kind==='curtain'?'cloth':g.mat||'wood';break;}r=k;}
-      }
-      if(mat)out.push([d,HARD[mat]??.6,m.x+sx*d,m.z+sz*d,r]);
-    }
-    for(const [d,h,x,z,room] of out){if(h<.1)continue;this.M.play(n,{x,z,room,y:.1,delay:d*2/150,g:power*h*(1.25/(1+d*.14)),ref:40,wet:.12,cut:h>.7?9000:h>.4?4200:1800,maxOcc:.2});}
-    return out;
-  }
   footstep(hurry){
     if(this.w.me.under){this.foot=!this.foot;this.fx('cloth',{fix:true,x:this.foot?.3:-.3,z:-.2,y:-.6,g:.5,under:1,rate:.5});return;}
     const w=this.w,m=w.me,f=w.floorAt(m.x,m.z,m.room);let [base,n]=STEP[f]||STEP.stone;if(w.boots<1&&f!=='wet'&&f!=='glass'&&f!=='deep')[base,n]=STEP.wrapped;
@@ -95,12 +78,11 @@ class Game{
     // Beneath you, both feet close to the middle.
     this.fx(this.any(base,n),{fix:true,x:this.foot?.055:-.055,z:-.06,y:-1.45,g:1.15*lv,ref:4,wet:.8,rate:rnd(.96,1.04)});
     if(f==='glass')this.fx(pick(['crunch','glass']),{fix:true,x:0,z:-.1,y:-1.4,g:.8,ref:4,wet:.8,rate:rnd(.9,1.3)});
-    if(!w.boots||w.boots===1)if(lv>.7)this.echo(this.any(base,n),.16*lv,4,9);
     w.noise(m.x,m.z,loud,hurry?'run':'step');
   }
   click(){
     if(this.t<(this.clickAt||0))return;this.clickAt=this.t+.42;const w=this.w,m=w.me;
-    this.fx('click',{fix:true,x:0,z:-.25,y:-.2,g:.75,ref:4,wet:1.1});this.echo('click',1.5);
+    this.fx('click',{fix:true,x:0,z:-.25,y:-.2,g:1,ref:4,wet:1.3}); // the walls answer it through the acoustic world, like everything else
     this.clicks=(this.clicks||0)+1;this.lastClick=this.t;w.noise(m.x,m.z,5,'click');this.L.onClick?.(this);this.knock();
   }
   /* Click, and whoever is on the pipes knocks three times where the way on is: at the next opening,
@@ -156,7 +138,7 @@ class Game{
     this.cancel();const def=Hush.levels[i],L=def.make();this.i=i;this.L=L;L.def=def;const w=this.w=new World(L);this.ended=false;this.clicks=0;this.breathT=1.5;this.near=null;this.dist=0;this.throwAt=0;this.stone=null;this.held=null;this.stuck=0;this.failsHere=0;
     w.stones=L.stones??this.store.stones??0;w.boots=this.store.boots||1;if(L.stones===undefined)w.stones=Math.max(w.stones,L.least||0);
     w.put(...L.start);this.items=(L.items||[]).map(o=>({...o}));
-    for(const g of L.guards||[]){const G=new Guard(w,{...g});G.off=G.startOff=!!g.off;w.guards.push(G);}
+    for(const g of L.guards||[]){const G=new Guard(w,{stride:[.74,.63,.82,.69][w.guards.length%4],...g}); /* no two people walk in step: that sounds like an echo */ G.off=G.startOff=!!g.off;w.guards.push(G);}
     this.G=Object.fromEntries(w.guards.map(g=>[g.id,g]));
     w.masks=(L.masks||[]).map(m=>({level:0,...m}));this.masks=Object.fromEntries(w.masks.map(m=>[m.id,m]));
     this.M.enter(w);this.checks=L.checks||[[...L.start]];this.check=0;this.snap=null;

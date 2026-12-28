@@ -46,7 +46,7 @@ S.push({title:'Under the rubble',make(){
   };
   L.script=async g=>{
     const m=g.w.me,ear=g.items[0],G=g.G.warden;
-    L.pinned=true;g.own('boom',.7,{wet:.4});g.own('ring',.12,{wet:0});await g.wait(2.6);g.fx('crash',{x:0,z:-11,room:'fork',g:1.1,ref:7,rate:.7,wet:1.2});await g.wait(2.2);g.own('last_breath',.5);await g.wait(1.6);L.pinned=false;
+    L.pinned=true;g.own('boom',.7,{wet:.4});g.own('ring',.12,{wet:0});await g.wait(2.6);g.fx('crash',{x:0,z:-11,room:'fork',g:1.1,ref:7,rate:.7,wet:1.2});await g.wait(2.2);g.own('catch_breath',.5);await g.wait(1.6);L.pinned=false;
     // Finn, out of a tiny loudspeaker on the floor, with a slab in between.
     const open=()=>!g.w.blocked(m,ear),calls=['f_call','f0_dull','f_call2','f0_dull'];let i=0,was=false;
     while(!ear.gone){
@@ -63,7 +63,7 @@ S.push({title:'Under the rubble',make(){
     G.off=G.startOff=false;await g.finn('f0_wall',{urgent:true});
     await g.until(()=>m.room==='out');await g.wait(.6);await g.finn('f0_past',{urgent:true});
     // The same two things once more, bigger, and nobody says a word about it.
-    const S=g.G.second;S.off=S.startOff=false;await g.until(()=>m.room==='climb'&&m.x<-39.5);await g.wait(1);await g.finn('f0_taps',{urgent:true});await g.wait(1.2);g.done();
+    const S=g.G.second;S.off=S.startOff=false;g.until(()=>m.room==='gallery'&&m.x<-20).then(()=>G.off=G.startOff=true,()=>{});await g.until(()=>m.room==='climb'&&m.x<-39.5);await g.wait(1);await g.finn('f0_taps',{urgent:true});await g.wait(1.2);g.done();
   };
   return L;}});
 
@@ -74,9 +74,9 @@ S.push({title:'The fallen hall',make(){
     doors:[{a:'stair',b:'desks',x:0,z:-29,dir:'ns',w:1.8},{a:'desks',b:'ramp',x:-13.6,z:-43,dir:'ns',w:1.8},{a:'pocket',b:'hall',x:0,z:0,dir:'ns',w:1,high:.7},{a:'hall',b:'office',x:7,z:-6.5,dir:'ew',w:1.4},{a:'hall',b:'store',x:-7,z:-12,dir:'ew',w:1.4},{a:'hall',b:'stair',x:0,z:-17,dir:'ns',w:2}],
     props:[{...box(-3.6,-1.2,-9.2,-7.6),mat:'stone'},{...box(2.4,4.2,-13.4,-12),mat:'stone'},{...box(-4.6,-3,-40,-32),mat:'wood',occ:.75},{...box(-10.6,-9,-40.4,-31),mat:'wood',occ:.75}],
     patches:[{...box(-9,-4.6,-34,-29),floor:'glass'},{...box(-16,-10.6,-37,-34),floor:'glass'}],
-    sounds:[{n:'ns_pipe_drip',x:4.5,z:-3,y:-1,g:.35,ref:2},{n:'pipe_steam',x:-6.4,z:-4,y:.4,g:.42,ref:2.2},{n:'draft',x:-13.6,z:-50,y:1,g:0.17,ref:7},{n:'ward_clock',x:3.4,z:-41,y:.6,g:.6,ref:4},{n:'ep_wind_tower',x:-13.6,z:-52,y:2,g:.16,ref:5},{n:'chapel_drops',x:-11,z:-13,y:-1,g:.6,ref:2.6},{n:'ward_clock',x:11.4,z:-5,y:.6,g:.7,ref:3}],
+    sounds:[{n:'ns_pipe_drip',x:4.5,z:-3,y:-1,g:.35,ref:2},{n:'pipe_steam',x:-6.4,z:-4,y:.4,g:.42,ref:2.2},{n:'draft',x:-13.6,z:-50,y:1,g:0.17,ref:7},{n:'ward_clock',x:3.4,z:-41,y:.6,g:.6,ref:4},{n:'gust',x:-13.6,z:-52,y:2,g:.16,ref:5},{n:'chapel_drops',x:-11,z:-13,y:-1,g:.6,ref:2.6},{n:'ward_clock',x:11.4,z:-5,y:.6,g:.7,ref:3}],
     items:[stone('tin',10.6,-7.6,2),stone('gravel',-11.4,-10.4,2)],
-    guards:[{id:'dunn',who:'dunn',x:.6,z:-27,off:true,keys:1,pitch:1.06,speed:1.15,grace:1},{id:'listener',who:'charlie',x:1.5,z:-23.4,off:true,silent:true,mute:true,deaf:true},{id:'night',who:'brute',x:-6.8,z:-36,keys:0,pitch:.86,weight:1.1,ears:.9,route:[{x:-6.8,z:-31},{x:-6.8,z:-41.6},{x:-1.4,z:-41.6},{x:-6.8,z:-41.6}],wait:[1.6,3]}],
+    guards:[{id:'dunn',who:'dunn',x:.6,z:-27,off:true,keys:1,pitch:1.06,speed:1.15,grace:1},{id:'listener',who:'charlie',x:1.5,z:-23.4,off:true,silent:true,mute:true,deaf:true},{id:'night',who:'brute',off:true,x:-6.8,z:-36,keys:0,pitch:.86,weight:1.1,ears:.9,route:[{x:-6.8,z:-31},{x:-6.8,z:-41.6},{x:-1.4,z:-41.6},{x:-6.8,z:-41.6}],wait:[1.6,3]}],
     masks:[{id:'dig',x:-.6,z:2.6,ref:9}],
     checks:[[0,2.6,0]]};
   L.tick=(g,dt)=>{
@@ -110,6 +110,7 @@ S.push({title:'The fallen hall',make(){
     await g.talk([['d1_d',D]]);L.shovel=.2;L.beat=0;L.digging=true;await g.wait(3.2);
     C.off=false;g.nudge('f_dig',7,()=>m.room==='hall');
     await g.until(()=>m.room==='stair'&&m.z<-18.2);g.checks.push([0,-18.4,0]);g.check=g.checks.length-1;
+    g.G.night.off=g.G.night.startOff=false;
     // Someone who doesn't walk, or talk, or dig.
     for(let k=0;k<3;k++)g.fx('click3',{follow:C,y:.2,g:.8,ref:4,wet:1.2,delay:k*.30});
     await g.wait(1.4);await g.finn('f_stairs',{urgent:true});
@@ -157,7 +158,7 @@ S.push({title:'The wash house',make(){
     props:[...sheets,{...box(2.6,4.6,-11.5,-10.3),mat:'tile',low:true}],
     patches:[{...box(-4,2,-16,-6.5),floor:'wet'}],
     masks:[{id:'mangle',x:-18.6,z:-24.5,ref:11,loop:'ep_factory',g:2.4,hearRef:8,sound:{y:-.3}}],
-    sounds:[{n:'ns5_water_steady',x:7,z:-15,y:0,g:.35,ref:2.4},{n:'cistern_run',x:-19,z:-9,y:1,g:.6,ref:4},{n:'ep_wind_tower',x:14.5,z:-20,y:2,g:.6,ref:6},{n:'pipe_steam',x:-21,z:-19.5,y:.6,g:.5,ref:3},{n:'fire',x:-13.4,z:-27,y:-.8,g:.7,ref:4},{n:'drip0',x:-14,z:-9,y:-1,g:0,ref:2}],
+    sounds:[{n:'ns5_water_steady',x:7,z:-15,y:0,g:.35,ref:2.4},{n:'cistern_run',x:-19,z:-9,y:1,g:.6,ref:4},{n:'gust',x:14.5,z:-20,y:2,g:.6,ref:6},{n:'pipe_steam',x:-21,z:-19.5,y:.6,g:.5,ref:3},{n:'fire',x:-13.4,z:-27,y:-.8,g:.7,ref:4},{n:'drip0',x:-14,z:-9,y:-1,g:0,ref:2}],
     items:[{id:'mangle',x:-18.6,z:-24.5,touch:'ns3_wheel_ratchet',use(g){const k=g.masks.mangle;if(k.level){return;}k.level=1;k.until=g.t+30;g.own('ns3_wheel_ratchet',.8);g.w.noise(-18.6,-24.5,40,'decoy');g.note('machine');}},stone('soap',-10,-16.6,2),stone('peg',13.5,-17.2,1)],
     guards:[{id:'dunn',who:'dunn',x:5.4,z:-9.6,keys:1,pitch:1.06,ears:.6,route:[{x:5.4,z:-9.6},{x:4.5,z:-16.5},{x:-6,z:-20.2},{x:4.5,z:-20.2}],wait:[1.8,3.4]},{id:'washer',who:'washer',x:3.6,z:-13.4,mute:true,deaf:true,silent:true,route:[]},{id:'gate',who:'brute',x:3.2,z:-19,keys:0,pitch:.86,weight:1.15,ears:.52}],
     checks:[[0,1,0],[-10,-13,-PI/2,m=>m.room==='sheets'],[-13,-20,PI/2,m=>m.room==='passage'&&m.x<-6]]};
@@ -425,7 +426,7 @@ S.push({title:'Quiet',make(){
     props:[{...box(-5.6,-4.2,-9,-7.6),mat:'stone'},{...box(4.2,5.6,-9,-7.6),mat:'stone'},{...box(-5.6,-4.2,-20,-18.6),mat:'stone'},{...box(4.2,5.6,-20,-18.6),mat:'stone'}],
     // One strip of carpet, with a turn in it. Your feet tell you when you have left it.
     patches:[{...box(-1.3,1.3,-13,-2),floor:'soft'},{...box(-1.3,8.2,-15.4,-13),floor:'soft'},{...box(5.8,8.2,-26,-13),floor:'soft'}],
-    masks:[],items:[],sounds:[{n:'ep_wind_tower',x:0,z:-44,y:2,g:.2,ref:9},{n:'lw_market',x:0,z:-47,y:0,g:.3,ref:9}],
+    masks:[],items:[],sounds:[{n:'gust',x:0,z:-44,y:2,g:.2,ref:9},{n:'lw_market',x:0,z:-47,y:0,g:.3,ref:9}],
     guards:[{id:'examiner',who:'examiner',x:-7.4,z:-13.5,silent:true,mute:true,ears:.8,got:'b_got'},{id:'dunn',who:'dunn',x:-3.2,z:-23,keys:1,pitch:1.06,ears:.8},{id:'gate',who:'brute',x:2.6,z:-29.6,keys:0,pitch:.86,weight:1.15,ears:.65},{id:'charlie',who:'charlie',x:3.5,z:-20.8,deaf:true,mute:true,silent:true,keep:true}],
     checks:[[0,1.5,0],[0,-9.5,0,m=>m.z<-9&&m.room==='great'],[7,-15,0,m=>m.x>5.8&&m.z<-14&&m.room==='great']]};
   L.tick=(g,dt)=>{L.idle=(L.idle??3)-dt;if(L.idle<0){L.idle=rnd(4,8);const q=pick([g.G.dunn,g.G.gate,g.G.examiner]);if(!q.off&&!g.now)g.fx(pick(['cloth','last_shift','breath']),{follow:q,g:.2,ref:4,wet:1.2,maxOcc:.5});}

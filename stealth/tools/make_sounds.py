@@ -42,3 +42,7 @@ for i in range(6):
     m=int(.4*sr);u=np.arange(m)/sr;put(y,np.sin(2*np.pi*(62+45*np.exp(-u/.03))*u)*np.exp(-u/.10)*1.0,(i*turn+.12)*sr)
     m=int(.13*sr);u=np.arange(m)/sr;put(y,np.sin(2*np.pi*(1050+900*u+40*np.sin(2*np.pi*38*u))*u)*np.sin(np.pi*u/.13)*.17,(i*turn+1.02)*sr)
 write(O/'washdrum.wav',sr,(y/abs(y).max()*.7*32767).astype('<i2'))
+# Wind outdoors: a low push and a breathy top that swell together, never the same twice in a gust. Whole cycles, so it loops.
+n=sr*16;t=np.arange(n)/sr;swell=.5+.25*np.sin(2*np.pi*t/16)+.16*np.sin(2*np.pi*3*t/16+1)+.09*np.sin(2*np.pi*7*t/16+2.2)
+y=band(n,70,240)*(.35+.65*swell)+band(n,300,900)*.5*swell**1.6+band(n,1200,3200,2)*.14*swell**2.4
+write(O/'gust.wav',sr,(y/abs(y).max()*.39*32767).astype('<i2'))
