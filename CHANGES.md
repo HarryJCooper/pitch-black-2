@@ -45,9 +45,11 @@ A new opening, fewer voices, and places you can tell apart with your eyes shut a
 - Captions are always shown while it is on. Your own caption setting comes back when it is off.
 - It only looks. Loudness is read from the recordings themselves at the point they have reached, so nothing is added to the sound's path. It never changes the game or takes a touch, and screen readers skip it. If drawing is slow it gets softer; if it breaks it stops and the game carries on.
 - `streamer.js` and `light.js` are also in Audio Pong 2, so change both. `stage.js` says where each sound of this game belongs. A new sound or scene needs nothing: it lights up by itself. A new chapter can have a colour in `PLACES`, and a new passage without a map its width in `LANES`.
+- In a chapter that uses the acoustic world, the light comes from where the sound arrives, such as the doorway it came through, as dull as the walls made it. The walls are the rooms of that world. A padded place lets go of the light at once.
+- A sound with `hidden=true` only brightens the air. The five school bells have it, so a viewer sees that something rings but not where. `tests/bells.cjs` checks this.
 
 ## Checked
-- Every chapter played from start to finish by an automatic player with Streamer mode on, and the start of three of them by touch at iPhone size. No errors or falls.
+- Every chapter played from start to finish by an automatic player with Streamer mode on, and the start of three of them by touch at iPhone size. No errors or falls. All 21 were played again after the whispering gallery, the padded hall, the guard crossings and the acoustic world went in.
 - Scenes from every chapter looked at on a wide screen, and some on an upright phone.
 - Without a graphics chip, the light switches to plain soft glows after a few seconds. The game then runs at full speed, never more than 4 ms late.
 - `knock.cjs`, `nave.cjs`, `shoes.cjs` and `rights/check_release.py` pass.
