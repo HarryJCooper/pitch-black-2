@@ -2,6 +2,7 @@
 
 **The game's own voice**
 - From Play until the title page, Finn reads the controls, the choices and the pause page. The device's voice only says what has no recording. The lines are the `rd_` ones in `pass10/lines.json`, and the game finds them by their words, so change a sentence in `touch.js` and there together. `node tests/voices.cjs` lists any that are missing.
+- All 173 lines are recorded, in three packs: controls, choices with chapter names, and the pause page. `pass10/pack.py` sets them to one loudness because they are read one after another. A transcriber checked the takes. Nobody has listened to them yet.
 - In the iPhone app VoiceOver hands every touch to the game from Play onwards, pause page included, so it doesn't talk over the story. Before, this only began after the first pause.
 - A control is never explained in silence. The voice is loaded before the world is held, and if a device's voice doesn't start within about two seconds, play goes on.
 

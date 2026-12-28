@@ -8105,6 +8105,2774 @@
       ],
       "level": -25.506,
       "trim": 1.157
+    },
+    "v_rd_again": {
+      "speaker": "ear",
+      "text": "Flick down with two fingers to hear it again.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 10721,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        14314,
+        67200
+      ],
+      "level": -25.541,
+      "trim": 1.236
+    },
+    "v_rd_thirds": {
+      "speaker": "ear",
+      "text": "The screen has three parts. Tap the left, the middle or the right.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 10818,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12517,
+        107520
+      ],
+      "level": -25.484,
+      "trim": 1.228
+    },
+    "v_rd_go": {
+      "speaker": "ear",
+      "text": "Hold a finger anywhere to walk. Lift it to stop.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 10914,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        16410,
+        88320
+      ],
+      "level": -22.359,
+      "trim": 0.857
+    },
+    "v_rd_move": {
+      "speaker": "ear",
+      "text": "Slide a finger to move. Up is forward, down is back, left and right step sideways.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 11011,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        19051,
+        155520
+      ],
+      "level": -22.332,
+      "trim": 0.854
+    },
+    "v_rd_walk": {
+      "speaker": "ear",
+      "text": "Put a finger anywhere. Slide it up to walk. Slide it left or right to turn. Keep it still to listen closely. Tap to interact. Lift your finger to stop.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 11107,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12462,
+        239875
+      ],
+      "level": -26.14,
+      "trim": 1.324
+    },
+    "v_rd_two_pause": {
+      "speaker": "ear",
+      "text": "Tap with two fingers to pause.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 11208,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        6333,
+        44160
+      ],
+      "level": -25.596,
+      "trim": 1.244
+    },
+    "v_rd_quiet": {
+      "speaker": "ear",
+      "text": "Someone is listening for you. Lift your finger to stand still. Slide it to walk, as before. Tap to throw a stone the way you are facing.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 11303,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8742,
+        182400
+      ],
+      "level": -25.464,
+      "trim": 1.225
+    },
+    "v_rd_stone": {
+      "speaker": "ear",
+      "text": "Flick left or right to throw a stone that way.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 11400,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        13134,
+        67200
+      ],
+      "level": -25.919,
+      "trim": 1.291
+    },
+    "v_rd_lanes": {
+      "speaker": "ear",
+      "text": "Flick left or right to change lanes.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 11496,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8622,
+        55680
+      ],
+      "level": -21.062,
+      "trim": 0.738
+    },
+    "v_rd_turn_it": {
+      "speaker": "ear",
+      "text": "Slide a finger left or right, and hold it there, to turn it.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 11594,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8773,
+        99438
+      ],
+      "level": -22.682,
+      "trim": 0.889
+    },
+    "v_rd_press_in": {
+      "speaker": "ear",
+      "text": "Tap to press it in.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 11692,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12147,
+        34560
+      ],
+      "level": -22.169,
+      "trim": 0.838
+    },
+    "v_rd_fit": {
+      "speaker": "ear",
+      "text": "Tap to fit the stop.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 11786,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        9675,
+        36480
+      ],
+      "level": -29.9,
+      "trim": 2.042
+    },
+    "v_rd_leave": {
+      "speaker": "ear",
+      "text": "Flick up to leave.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 11882,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        9536,
+        32640
+      ],
+      "level": -27.982,
+      "trim": 1.637
+    },
+    "v_rd_listen": {
+      "speaker": "ear",
+      "text": "Tap anywhere to listen closer.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 11984,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        18018,
+        55680
+      ],
+      "level": -18.63,
+      "trim": 0.558
+    },
+    "v_rd_pong": {
+      "speaker": "ear",
+      "text": "Touch the left or right half of the screen to hit the ball on that side.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 12079,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        16033,
+        94080
+      ],
+      "level": -23.635,
+      "trim": 0.993
+    },
+    "v_rd_feet": {
+      "speaker": "ear",
+      "text": "The left half of the screen is your left foot. The right half is your right foot. Tap them in turn to walk. Tap one side twice to step that way.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 12175,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        7775,
+        200900
+      ],
+      "level": -25.607,
+      "trim": 1.246
+    },
+    "v_rd_fight": {
+      "speaker": "ear",
+      "text": "Keep a finger still to guard. Tap to strike. A second finger can guard or strike while the first one moves.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 12273,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        10532,
+        155520
+      ],
+      "level": -24.195,
+      "trim": 1.059
+    },
+    "v_rd_handles": {
+      "speaker": "ear",
+      "text": "Tap the left half for the left handle, and the right half for the right handle.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 12371,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        13418,
+        107520
+      ],
+      "level": -24.539,
+      "trim": 1.101
+    },
+    "v_rd_docket": {
+      "speaker": "ear",
+      "text": "Tap anywhere to examine the docket.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 12468,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8298,
+        51440
+      ],
+      "level": -23.334,
+      "trim": 0.959
+    },
+    "v_rd_valve": {
+      "speaker": "ear",
+      "text": "The three valves are the left, middle and right of the screen. Hold one, and lift when you hear the bell.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 12564,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        16562,
+        158934
+      ],
+      "level": -24.309,
+      "trim": 1.073
+    },
+    "v_rd_tune": {
+      "speaker": "ear",
+      "text": "Flick left or right to tune. Keep a finger still to listen and lock the channel.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 12661,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12837,
+        115200
+      ],
+      "level": -23.542,
+      "trim": 0.982
+    },
+    "v_rd_pressure": {
+      "speaker": "ear",
+      "text": "Hold the left half of the screen to fill. Hold the right half to drain.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 12759,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        21491,
+        111360
+      ],
+      "level": -24.73,
+      "trim": 1.126
+    },
+    "v_rd_balance": {
+      "speaker": "ear",
+      "text": "Hold the left half of the screen for the street valve. Hold the right half for the lower valve.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 12854,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        5201,
+        118817
+      ],
+      "level": -18.705,
+      "trim": 0.563
+    },
+    "v_rd_latch": {
+      "speaker": "ear",
+      "text": "Hold a finger anywhere to pull the counterweight. Lift it to let go.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 12951,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        13830,
+        110159
+      ],
+      "level": -23.566,
+      "trim": 0.985
+    },
+    "v_rd_knock": {
+      "speaker": "ear",
+      "text": "Tap anywhere to knock.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 13047,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12861,
+        41212
+      ],
+      "level": -18.687,
+      "trim": 0.561
+    },
+    "v_rd_hunt": {
+      "speaker": "ear",
+      "text": "Flick down quickly to crouch or stand. Flick up quickly to throw a bolt. Tap to look in a recess.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 13146,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        9104,
+        136320
+      ],
+      "level": -22.631,
+      "trim": 0.884
+    },
+    "v_rd_signal": {
+      "speaker": "ear",
+      "text": "Flick left to hear the call, and right to hear the replies.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 13240,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        10139,
+        88820
+      ],
+      "level": -27.165,
+      "trim": 1.49
+    },
+    "v_rd_span": {
+      "speaker": "ear",
+      "text": "Slide a finger up to go forward. Slide it left or right to lean and keep your balance.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 13341,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        18146,
+        124800
+      ],
+      "level": -23.143,
+      "trim": 0.938
+    },
+    "v_rd_cross": {
+      "speaker": "ear",
+      "text": "Slide a finger up to go forward, or down to go back. Lift it to stop.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 13438,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        20537,
+        124800
+      ],
+      "level": -21.099,
+      "trim": 0.741
+    },
+    "v_rd_menu": {
+      "speaker": "ear",
+      "text": "Flick left or right to hear each choice. Double tap to choose the one you just heard.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 13533,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        18617,
+        129657
+      ],
+      "level": -26.598,
+      "trim": 1.396
+    },
+    "v_rd_pick": {
+      "speaker": "ear",
+      "text": "There is one choice on each half of the screen. Touch a half to hear it. Double tap to choose the one you just heard.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 13633,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        17724,
+        172800
+      ],
+      "level": -25.695,
+      "trim": 1.258
+    },
+    "v_rd_nothing": {
+      "speaker": "ear",
+      "text": "Nothing to do here but listen. Tap to skip a line.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 13729,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        18958,
+        88320
+      ],
+      "level": -24.861,
+      "trim": 1.143
+    },
+    "v_rd_c_seller": {
+      "speaker": "ear",
+      "text": "Help the seller.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 13826,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8564,
+        31594
+      ],
+      "level": -22.822,
+      "trim": 0.904
+    },
+    "v_rd_c_explore": {
+      "speaker": "ear",
+      "text": "Keep exploring.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 13924,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        11967,
+        34528
+      ],
+      "level": -22.765,
+      "trim": 0.898
+    },
+    "v_rd_c_follow": {
+      "speaker": "ear",
+      "text": "Keep following.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 14020,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12937,
+        32394
+      ],
+      "level": -20.473,
+      "trim": 0.69
+    },
+    "v_rd_c_fountain": {
+      "speaker": "ear",
+      "text": "Go to fountain.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 14117,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        4375,
+        21120
+      ],
+      "level": -18.019,
+      "trim": 0.52
+    },
+    "v_rd_c_password": {
+      "speaker": "ear",
+      "text": "Use seller's password.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 14211,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        18588,
+        48000
+      ],
+      "level": -23.14,
+      "trim": 0.938
+    },
+    "v_rd_c_route": {
+      "speaker": "ear",
+      "text": "Investigate another route.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 14312,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        15154,
+        49920
+      ],
+      "level": -20.471,
+      "trim": 0.69
+    },
+    "v_rd_c_talk": {
+      "speaker": "ear",
+      "text": "Fountain conversation.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 14408,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        9096,
+        40320
+      ],
+      "level": -20.34,
+      "trim": 0.679
+    },
+    "v_rd_c_courier": {
+      "speaker": "ear",
+      "text": "Follow courier.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 14503,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        14419,
+        36943
+      ],
+      "level": -19.498,
+      "trim": 0.616
+    },
+    "v_rd_c_ears": {
+      "speaker": "ear",
+      "text": "The night has ears.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 14599,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        14082,
+        38400
+      ],
+      "level": -23.051,
+      "trim": 0.928
+    },
+    "v_rd_c_knees": {
+      "speaker": "ear",
+      "text": "The night has knees.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 14698,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        6759,
+        32640
+      ],
+      "level": -23.442,
+      "trim": 0.971
+    },
+    "v_rd_c_lift": {
+      "speaker": "ear",
+      "text": "Lift latch.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 14795,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8736,
+        26880
+      ],
+      "level": -24.021,
+      "trim": 1.038
+    },
+    "v_rd_c_gate": {
+      "speaker": "ear",
+      "text": "Return to gate.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 14889,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12382,
+        34529
+      ],
+      "level": -24.319,
+      "trim": 1.074
+    },
+    "v_rd_c_unlock": {
+      "speaker": "ear",
+      "text": "Leave it unlocked.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 14986,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        15739,
+        39533
+      ],
+      "level": -19.133,
+      "trim": 0.591
+    },
+    "v_rd_c_lock": {
+      "speaker": "ear",
+      "text": "Lock him in.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 15088,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        14408,
+        30720
+      ],
+      "level": -20.497,
+      "trim": 0.692
+    },
+    "v_rd_c_train": {
+      "speaker": "ear",
+      "text": "Train with Lara.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 15182,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        17840,
+        38400
+      ],
+      "level": -18.568,
+      "trim": 0.554
+    },
+    "v_rd_c_tofight": {
+      "speaker": "ear",
+      "text": "Go to the fight.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 15277,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        7702,
+        26876
+      ],
+      "level": -20.56,
+      "trim": 0.697
+    },
+    "v_rd_c_practise": {
+      "speaker": "ear",
+      "text": "Practise missed skills.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 15379,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        14387,
+        44160
+      ],
+      "level": -23.7,
+      "trim": 1.0
+    },
+    "v_rd_c_moveon": {
+      "speaker": "ear",
+      "text": "Move on.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 15474,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        20870,
+        34560
+      ],
+      "level": -18.27,
+      "trim": 0.535
+    },
+    "v_rd_c_hand": {
+      "speaker": "ear",
+      "text": "Take Charlie's hand.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 15569,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        14179,
+        41569
+      ],
+      "level": -22.745,
+      "trim": 0.896
+    },
+    "v_rd_c_tape": {
+      "speaker": "ear",
+      "text": "Take the tape and run.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 15665,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        10547,
+        34560
+      ],
+      "level": -18.744,
+      "trim": 0.565
+    },
+    "v_rd_c_recall_vault": {
+      "speaker": "ear",
+      "text": "Recall the vault.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 15765,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        14540,
+        38400
+      ],
+      "level": -17.633,
+      "trim": 0.497
+    },
+    "v_rd_c_recall_two": {
+      "speaker": "ear",
+      "text": "Recall tape two.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 15863,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        18196,
+        42240
+      ],
+      "level": -22.363,
+      "trim": 0.857
+    },
+    "v_rd_c_twice": {
+      "speaker": "ear",
+      "text": "Knock twice.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 15959,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        14950,
+        32640
+      ],
+      "level": -26.052,
+      "trim": 1.311
+    },
+    "v_rd_c_divert": {
+      "speaker": "ear",
+      "text": "Divert to lift the grating.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 16055,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        11806,
+        44160
+      ],
+      "level": -25.066,
+      "trim": 1.17
+    },
+    "v_rd_c_vent": {
+      "speaker": "ear",
+      "text": "Vent to clear the escape.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 16154,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8788,
+        41695
+      ],
+      "level": -24.415,
+      "trim": 1.086
+    },
+    "v_rd_c_medicine": {
+      "speaker": "ear",
+      "text": "Carry the medicine.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 16250,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        18105,
+        42240
+      ],
+      "level": -19.286,
+      "trim": 0.602
+    },
+    "v_rd_c_leavecourier": {
+      "speaker": "ear",
+      "text": "Leave it with the courier.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 16347,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        18979,
+        48000
+      ],
+      "level": -19.574,
+      "trim": 0.622
+    },
+    "v_rd_c_footway": {
+      "speaker": "ear",
+      "text": "Take the narrow footway.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 16442,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        11539,
+        41656
+      ],
+      "level": -17.721,
+      "trim": 0.502
+    },
+    "v_rd_c_platform": {
+      "speaker": "ear",
+      "text": "Use the public platform.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 16543,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        10297,
+        40320
+      ],
+      "level": -26.208,
+      "trim": 1.335
+    },
+    "v_rd_c_givepass": {
+      "speaker": "ear",
+      "text": "Give her the pass.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 16638,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12476,
+        34560
+      ],
+      "level": -21.356,
+      "trim": 0.763
+    },
+    "v_rd_c_keeppass": {
+      "speaker": "ear",
+      "text": "Keep the pass.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 16735,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        14607,
+        35895
+      ],
+      "level": -24.137,
+      "trim": 1.052
+    },
+    "v_rd_c_retained": {
+      "speaker": "ear",
+      "text": "Retained.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 16829,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        13542,
+        30720
+      ],
+      "level": -19.727,
+      "trim": 0.633
+    },
+    "v_rd_c_transferred": {
+      "speaker": "ear",
+      "text": "Transferred.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 16927,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        3901,
+        21267
+      ],
+      "level": -24.927,
+      "trim": 1.152
+    },
+    "v_rd_c_pending": {
+      "speaker": "ear",
+      "text": "Pending.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 17026,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        11764,
+        26119
+      ],
+      "level": -24.459,
+      "trim": 1.091
+    },
+    "v_rd_c_pattern": {
+      "speaker": "ear",
+      "text": "Replay pattern.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 17123,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        14227,
+        36480
+      ],
+      "level": -18.134,
+      "trim": 0.527
+    },
+    "v_rd_c_desks": {
+      "speaker": "ear",
+      "text": "Compare desks.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 17222,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        9335,
+        30720
+      ],
+      "level": -24.917,
+      "trim": 1.15
+    },
+    "v_rd_c_mara": {
+      "speaker": "ear",
+      "text": "Mara Venn.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 17316,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8833,
+        26880
+      ],
+      "level": -14.885,
+      "trim": 0.362
+    },
+    "v_rd_c_ivo": {
+      "speaker": "ear",
+      "text": "Ivo Tern.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 17411,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        18536,
+        37944
+      ],
+      "level": -24.092,
+      "trim": 1.046
+    },
+    "v_rd_c_edda": {
+      "speaker": "ear",
+      "text": "Edda Sorn.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 17508,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12186,
+        30720
+      ],
+      "level": -20.175,
+      "trim": 0.666
+    },
+    "v_rd_c_seal": {
+      "speaker": "ear",
+      "text": "Back to seal.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 17605,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        14035,
+        33951
+      ],
+      "level": -27.634,
+      "trim": 1.573
+    },
+    "v_rd_c_copynames": {
+      "speaker": "ear",
+      "text": "Copy the original names as well.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 17707,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        10248,
+        50159
+      ],
+      "level": -23.46,
+      "trim": 0.973
+    },
+    "v_rd_c_keepcopy": {
+      "speaker": "ear",
+      "text": "Keep only the copied appeal.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 17801,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        10358,
+        46080
+      ],
+      "level": -24.069,
+      "trim": 1.043
+    },
+    "v_rd_c_rubbing": {
+      "speaker": "ear",
+      "text": "Take a rubbing of names.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 17897,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        13443,
+        44160
+      ],
+      "level": -22.337,
+      "trim": 0.855
+    },
+    "v_rd_c_records": {
+      "speaker": "ear",
+      "text": "Leave records untouched.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 17996,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        14469,
+        48000
+      ],
+      "level": -22.321,
+      "trim": 0.853
+    },
+    "v_rd_c_supply": {
+      "speaker": "ear",
+      "text": "Keep both branches supplied.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 18091,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        25718,
+        61440
+      ],
+      "level": -18.464,
+      "trim": 0.547
+    },
+    "v_rd_c_below": {
+      "speaker": "ear",
+      "text": "Send all water below.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 18188,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        9939,
+        38400
+      ],
+      "level": -18.113,
+      "trim": 0.526
+    },
+    "v_rd_c_capsule": {
+      "speaker": "ear",
+      "text": "Carry the hidden capsule.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 18286,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        10390,
+        44160
+      ],
+      "level": -23.048,
+      "trim": 0.928
+    },
+    "v_rd_c_inplace": {
+      "speaker": "ear",
+      "text": "Leave it in place.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 18383,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12143,
+        36625
+      ],
+      "level": -23.119,
+      "trim": 0.935
+    },
+    "v_rd_c_post": {
+      "speaker": "ear",
+      "text": "Post anonymous timing corrections.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 18479,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        17985,
+        61440
+      ],
+      "level": -23.482,
+      "trim": 0.975
+    },
+    "v_rd_c_plate": {
+      "speaker": "ear",
+      "text": "Leave the plate untouched.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 18580,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12904,
+        46080
+      ],
+      "level": -22.712,
+      "trim": 0.893
+    },
+    "v_rd_c_keepnames": {
+      "speaker": "ear",
+      "text": "Keep the names.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 18674,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        18102,
+        38400
+      ],
+      "level": -18.692,
+      "trim": 0.562
+    },
+    "v_rd_c_destroy": {
+      "speaker": "ear",
+      "text": "Destroy the record.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 18770,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        13905,
+        38400
+      ],
+      "level": -19.077,
+      "trim": 0.587
+    },
+    "v_rd_c_slip": {
+      "speaker": "ear",
+      "text": "Slip through the hatch.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 18870,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        18883,
+        48000
+      ],
+      "level": -25.483,
+      "trim": 1.228
+    },
+    "v_rd_c_confront": {
+      "speaker": "ear",
+      "text": "Confront the warden.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 18963,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12123,
+        36480
+      ],
+      "level": -20.063,
+      "trim": 0.658
+    },
+    "v_rd_c_pull": {
+      "speaker": "ear",
+      "text": "Pull him out.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 19062,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        5980,
+        21616
+      ],
+      "level": -19.601,
+      "trim": 0.624
+    },
+    "v_rd_c_leavehim": {
+      "speaker": "ear",
+      "text": "Leave him.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 19160,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8990,
+        23040
+      ],
+      "level": -26.434,
+      "trim": 1.37
+    },
+    "v_rd_c_evidence": {
+      "speaker": "ear",
+      "text": "Replay evidence.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 19258,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        4919,
+        26880
+      ],
+      "level": -17.341,
+      "trim": 0.481
+    },
+    "v_rd_c_gate_alarm": {
+      "speaker": "ear",
+      "text": "Gate, then alarm.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 19351,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        9003,
+        40320
+      ],
+      "level": -25.156,
+      "trim": 1.183
+    },
+    "v_rd_c_alarm_gate": {
+      "speaker": "ear",
+      "text": "Alarm, then gate.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 19452,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        9740,
+        45950
+      ],
+      "level": -18.03,
+      "trim": 0.521
+    },
+    "v_rd_c_valve_water": {
+      "speaker": "ear",
+      "text": "Valve, then water.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 19547,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        18337,
+        56782
+      ],
+      "level": -17.812,
+      "trim": 0.508
+    },
+    "v_rd_c_water_valve": {
+      "speaker": "ear",
+      "text": "Water, then valve.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 19647,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        7514,
+        42240
+      ],
+      "level": -18.461,
+      "trim": 0.547
+    },
+    "v_rd_c_footsteps_alarm": {
+      "speaker": "ear",
+      "text": "Footsteps, then alarm.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 19739,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12613,
+        49920
+      ],
+      "level": -24.322,
+      "trim": 1.074
+    },
+    "v_rd_c_alarm_footsteps": {
+      "speaker": "ear",
+      "text": "Alarm, then footsteps.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 19839,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        20301,
+        61440
+      ],
+      "level": -17.958,
+      "trim": 0.516
+    },
+    "v_rd_c_valve_gate": {
+      "speaker": "ear",
+      "text": "Valve, then gate.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 19935,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        1803,
+        34560
+      ],
+      "level": -21.775,
+      "trim": 0.801
+    },
+    "v_rd_c_gate_valve": {
+      "speaker": "ear",
+      "text": "Gate, then valve.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 20034,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        11112,
+        46080
+      ],
+      "level": -15.896,
+      "trim": 0.407
+    },
+    "v_rd_c_signal_door": {
+      "speaker": "ear",
+      "text": "Signal, then door.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 20131,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12305,
+        52308
+      ],
+      "level": -28.304,
+      "trim": 1.699
+    },
+    "v_rd_c_door_signal": {
+      "speaker": "ear",
+      "text": "Door, then signal.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 20229,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        15934,
+        50173
+      ],
+      "level": -24.363,
+      "trim": 1.079
+    },
+    "v_rd_c_hear_gate": {
+      "speaker": "ear",
+      "text": "Hear gate.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 20322,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        14715,
+        30720
+      ],
+      "level": -21.933,
+      "trim": 0.816
+    },
+    "v_rd_c_hear_alarm": {
+      "speaker": "ear",
+      "text": "Hear alarm.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 20418,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        10908,
+        26880
+      ],
+      "level": -17.218,
+      "trim": 0.474
+    },
+    "v_rd_c_hear_valve": {
+      "speaker": "ear",
+      "text": "Hear valve.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 20520,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12577,
+        28800
+      ],
+      "level": -14.823,
+      "trim": 0.36
+    },
+    "v_rd_c_hear_water": {
+      "speaker": "ear",
+      "text": "Hear water.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 20617,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        20475,
+        38400
+      ],
+      "level": -14.874,
+      "trim": 0.362
+    },
+    "v_rd_c_hear_footsteps": {
+      "speaker": "ear",
+      "text": "Hear footsteps.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 20714,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        6204,
+        29144
+      ],
+      "level": -23.782,
+      "trim": 1.009
+    },
+    "v_rd_c_hear_signal": {
+      "speaker": "ear",
+      "text": "Hear signal.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 20808,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        19096,
+        38400
+      ],
+      "level": -18.831,
+      "trim": 0.571
+    },
+    "v_rd_c_hear_door": {
+      "speaker": "ear",
+      "text": "Hear door.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 20905,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        11025,
+        26880
+      ],
+      "level": -14.342,
+      "trim": 0.355
+    },
+    "v_rd_p_paused": {
+      "speaker": "ear",
+      "text": "Paused.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 21002,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        9903,
+        23907
+      ],
+      "level": -26.734,
+      "trim": 1.418
+    },
+    "v_rd_p_back": {
+      "speaker": "ear",
+      "text": "Back.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 21098,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12776,
+        24684
+      ],
+      "level": -24.312,
+      "trim": 1.073
+    },
+    "v_rd_p_top": {
+      "speaker": "ear",
+      "text": "This is the top.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 21194,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        16765,
+        38400
+      ],
+      "level": -21.605,
+      "trim": 0.786
+    },
+    "v_rd_p_set": {
+      "speaker": "ear",
+      "text": "Set.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 21294,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        11334,
+        21120
+      ],
+      "level": -26.755,
+      "trim": 1.422
+    },
+    "v_rd_p_resume": {
+      "speaker": "ear",
+      "text": "Resume.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 21391,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        22741,
+        37952
+      ],
+      "level": -24.687,
+      "trim": 1.12
+    },
+    "v_rd_p_what": {
+      "speaker": "ear",
+      "text": "What do I do here?",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 21489,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        22824,
+        46080
+      ],
+      "level": -18.302,
+      "trim": 0.537
+    },
+    "v_rd_p_restart": {
+      "speaker": "ear",
+      "text": "Restart this scene.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 21584,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        13530,
+        40320
+      ],
+      "level": -23.69,
+      "trim": 0.999
+    },
+    "v_rd_p_quit": {
+      "speaker": "ear",
+      "text": "Quit to title.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 21684,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        22138,
+        42240
+      ],
+      "level": -23.965,
+      "trim": 1.031
+    },
+    "v_rd_p_cut": {
+      "speaker": "ear",
+      "text": "Sound cut out?",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 21778,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        23472,
+        42240
+      ],
+      "level": -17.476,
+      "trim": 0.488
+    },
+    "v_rd_p_reconnect": {
+      "speaker": "ear",
+      "text": "Reconnect and check sound.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 21876,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        14388,
+        49920
+      ],
+      "level": -24.465,
+      "trim": 1.092
+    },
+    "v_rd_p_dialogue": {
+      "speaker": "ear",
+      "text": "Recent dialogue.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 21970,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        16019,
+        40320
+      ],
+      "level": -21.355,
+      "trim": 0.763
+    },
+    "v_rd_p_notes": {
+      "speaker": "ear",
+      "text": "Case notes.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 22068,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12433,
+        28800
+      ],
+      "level": -27.179,
+      "trim": 1.493
+    },
+    "v_rd_p_nonotes": {
+      "speaker": "ear",
+      "text": "Important information will appear here as you discover it.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 22167,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        19182,
+        90240
+      ],
+      "level": -23.785,
+      "trim": 1.01
+    },
+    "v_rd_p_streamer": {
+      "speaker": "ear",
+      "text": "Streamer mode. Light on the screen, for people watching.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 22263,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        20609,
+        107839
+      ],
+      "level": -27.851,
+      "trim": 1.613
+    },
+    "v_rd_p_controls": {
+      "speaker": "ear",
+      "text": "Controls and captions.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 22358,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        18101,
+        50894
+      ],
+      "level": -24.814,
+      "trim": 1.137
+    },
+    "v_rd_p_captions": {
+      "speaker": "ear",
+      "text": "Captions.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 22456,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        17925,
+        32640
+      ],
+      "level": -26.445,
+      "trim": 1.372
+    },
+    "v_rd_p_linger": {
+      "speaker": "ear",
+      "text": "Hear extra details without asking.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 22554,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        18554,
+        62332
+      ],
+      "level": -16.22,
+      "trim": 0.423
+    },
+    "v_rd_p_speak": {
+      "speaker": "ear",
+      "text": "Speak menus and explain new controls.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 22654,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        1948,
+        49920
+      ],
+      "level": -22.308,
+      "trim": 0.852
+    },
+    "v_rd_p_buttons": {
+      "speaker": "ear",
+      "text": "On-screen buttons instead of gestures.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 22746,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        17726,
+        63360
+      ],
+      "level": -24.929,
+      "trim": 1.152
+    },
+    "v_rd_p_taphold": {
+      "speaker": "ear",
+      "text": "Tap once to start, and again to stop.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 22846,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        15405,
+        69344
+      ],
+      "level": -21.764,
+      "trim": 0.8
+    },
+    "v_rd_p_awake": {
+      "speaker": "ear",
+      "text": "Keep the screen awake.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 22942,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        10421,
+        39333
+      ],
+      "level": -21.792,
+      "trim": 0.803
+    },
+    "v_rd_p_mix": {
+      "speaker": "ear",
+      "text": "Sound mix.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 23042,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        19598,
+        38400
+      ],
+      "level": -15.767,
+      "trim": 0.401
+    },
+    "v_rd_p_master": {
+      "speaker": "ear",
+      "text": "Master volume.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 23136,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        9735,
+        30720
+      ],
+      "level": -18.501,
+      "trim": 0.55
+    },
+    "v_rd_p_around": {
+      "speaker": "ear",
+      "text": "Surroundings.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 23232,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        11296,
+        33470
+      ],
+      "level": -22.134,
+      "trim": 0.835
+    },
+    "v_rd_p_music": {
+      "speaker": "ear",
+      "text": "Music.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 23332,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        13909,
+        27862
+      ],
+      "level": -26.013,
+      "trim": 1.305
+    },
+    "v_rd_p_steps": {
+      "speaker": "ear",
+      "text": "Your footsteps.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 23426,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12445,
+        34560
+      ],
+      "level": -24.22,
+      "trim": 1.062
+    },
+    "v_rd_p_lead": {
+      "speaker": "ear",
+      "text": "The sound that leads you.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 23525,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        15384,
+        48000
+      ],
+      "level": -19.943,
+      "trim": 0.649
+    },
+    "v_rd_p_clarity": {
+      "speaker": "ear",
+      "text": "Quieter surroundings while people speak.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 23620,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12509,
+        59520
+      ],
+      "level": -23.729,
+      "trim": 1.003
+    },
+    "v_rd_p_bearing": {
+      "speaker": "ear",
+      "text": "Spoken directions when you survey.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 23717,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        9870,
+        53637
+      ],
+      "level": -24.071,
+      "trim": 1.044
+    },
+    "v_rd_p_zero": {
+      "speaker": "ear",
+      "text": "At zero you also stop hearing the floor change under you. Guards still hear you.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 23813,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8586,
+        115200
+      ],
+      "level": -23.929,
+      "trim": 1.027
+    },
+    "v_rd_p_on": {
+      "speaker": "ear",
+      "text": "On.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 23913,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8359,
+        17280
+      ],
+      "level": -15.175,
+      "trim": 0.375
+    },
+    "v_rd_p_off": {
+      "speaker": "ear",
+      "text": "Off.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 24010,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12438,
+        21120
+      ],
+      "level": -14.523,
+      "trim": 0.355
+    },
+    "v_rd_p_slider": {
+      "speaker": "ear",
+      "text": "Flick left or right to change it, and double tap when it is right.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 24104,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12696,
+        94080
+      ],
+      "level": -21.767,
+      "trim": 0.801
+    },
+    "v_rd_p_stall": {
+      "speaker": "ear",
+      "text": "The sound was interrupted. Choose Resume when you are ready.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 24204,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        18289,
+        104043
+      ],
+      "level": -22.367,
+      "trim": 0.858
+    },
+    "v_rd_p_error": {
+      "speaker": "ear",
+      "text": "A sound did not load. Choose Restart this scene.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 24298,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        16269,
+        101628
+      ],
+      "level": -20.557,
+      "trim": 0.696
+    },
+    "v_rd_p_of0": {
+      "speaker": "ear",
+      "text": "Zero out of ten.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 24398,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8240,
+        32640
+      ],
+      "level": -16.862,
+      "trim": 0.455
+    },
+    "v_rd_p_of1": {
+      "speaker": "ear",
+      "text": "One out of ten.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 24494,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        18004,
+        36480
+      ],
+      "level": -17.989,
+      "trim": 0.518
+    },
+    "v_rd_p_of2": {
+      "speaker": "ear",
+      "text": "Two out of ten.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 24591,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        14269,
+        34819
+      ],
+      "level": -25.908,
+      "trim": 1.289
+    },
+    "v_rd_p_of3": {
+      "speaker": "ear",
+      "text": "Three out of ten.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 24691,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12940,
+        34560
+      ],
+      "level": -19.153,
+      "trim": 0.592
+    },
+    "v_rd_p_of4": {
+      "speaker": "ear",
+      "text": "Four out of ten.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 24785,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        9254,
+        28800
+      ],
+      "level": -17.541,
+      "trim": 0.492
+    },
+    "v_rd_p_of5": {
+      "speaker": "ear",
+      "text": "Five out of ten.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 24885,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        17255,
+        38400
+      ],
+      "level": -17.105,
+      "trim": 0.468
+    },
+    "v_rd_p_of6": {
+      "speaker": "ear",
+      "text": "Six out of ten.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 24979,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        7903,
+        26880
+      ],
+      "level": -19.295,
+      "trim": 0.602
+    },
+    "v_rd_p_of7": {
+      "speaker": "ear",
+      "text": "Seven out of ten.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 25079,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        7608,
+        28800
+      ],
+      "level": -23.406,
+      "trim": 0.967
+    },
+    "v_rd_p_of8": {
+      "speaker": "ear",
+      "text": "Eight out of ten.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 25175,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        13678,
+        34560
+      ],
+      "level": -22.097,
+      "trim": 0.832
+    },
+    "v_rd_p_of9": {
+      "speaker": "ear",
+      "text": "Nine out of ten.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 25270,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8493,
+        28800
+      ],
+      "level": -19.37,
+      "trim": 0.607
+    },
+    "v_rd_p_of10": {
+      "speaker": "ear",
+      "text": "Ten out of ten.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 25366,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        10929,
+        30720
+      ],
+      "level": -19.584,
+      "trim": 0.623
+    },
+    "v_rd_n00": {
+      "speaker": "ear",
+      "text": "The lesson.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 25462,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        10505,
+        28596
+      ],
+      "level": -23.353,
+      "trim": 0.961
+    },
+    "v_rd_n01": {
+      "speaker": "ear",
+      "text": "After the fall.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 25560,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        28020,
+        48000
+      ],
+      "level": -16.285,
+      "trim": 0.426
+    },
+    "v_rd_n02": {
+      "speaker": "ear",
+      "text": "The Floodline.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 25661,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        19340,
+        42478
+      ],
+      "level": -26.276,
+      "trim": 1.345
+    },
+    "v_rd_n03": {
+      "speaker": "ear",
+      "text": "Across the water.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 25753,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8629,
+        33560
+      ],
+      "level": -17.949,
+      "trim": 0.516
+    },
+    "v_rd_n04": {
+      "speaker": "ear",
+      "text": "The last train.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 25853,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8776,
+        30664
+      ],
+      "level": -24.601,
+      "trim": 1.109
+    },
+    "v_rd_n05": {
+      "speaker": "ear",
+      "text": "District Five.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 25950,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        21377,
+        42240
+      ],
+      "level": -18.196,
+      "trim": 0.531
+    },
+    "v_rd_n06": {
+      "speaker": "ear",
+      "text": "Slater's arcade.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 26046,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8654,
+        30720
+      ],
+      "level": -18.705,
+      "trim": 0.563
+    },
+    "v_rd_n07": {
+      "speaker": "ear",
+      "text": "The listening post.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 26142,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        14232,
+        36480
+      ],
+      "level": -20.569,
+      "trim": 0.697
+    },
+    "v_rd_n08": {
+      "speaker": "ear",
+      "text": "The Lantern House.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 26243,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12432,
+        36480
+      ],
+      "level": -22.418,
+      "trim": 0.863
+    },
+    "v_rd_n09": {
+      "speaker": "ear",
+      "text": "Register of the Lost.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 26339,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        15004,
+        43181
+      ],
+      "level": -21.347,
+      "trim": 0.763
+    },
+    "v_rd_n10": {
+      "speaker": "ear",
+      "text": "The crypt.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 26436,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        17258,
+        34310
+      ],
+      "level": -29.476,
+      "trim": 1.944
+    },
+    "v_rd_n11": {
+      "speaker": "ear",
+      "text": "The Drowned Works.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 26529,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        17748,
+        44767
+      ],
+      "level": -23.491,
+      "trim": 0.976
+    },
+    "v_rd_n12": {
+      "speaker": "ear",
+      "text": "The tune lock.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 26631,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        932,
+        22756
+      ],
+      "level": -21.876,
+      "trim": 0.811
+    },
+    "v_rd_n13": {
+      "speaker": "ear",
+      "text": "The tank.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 26727,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        11981,
+        26447
+      ],
+      "level": -26.708,
+      "trim": 1.414
+    },
+    "v_rd_n14": {
+      "speaker": "ear",
+      "text": "The Examination Ward.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 26823,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        17798,
+        48000
+      ],
+      "level": -20.603,
+      "trim": 0.7
+    },
+    "v_rd_n15": {
+      "speaker": "ear",
+      "text": "The vault.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 26918,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8496,
+        25012
+      ],
+      "level": -26.963,
+      "trim": 1.456
+    },
+    "v_rd_n16": {
+      "speaker": "ear",
+      "text": "Pressure Tunnels.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 27018,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12053,
+        37860
+      ],
+      "level": -20.127,
+      "trim": 0.663
+    },
+    "v_rd_n17": {
+      "speaker": "ear",
+      "text": "Broken Signal Tower.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 27111,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        27671,
+        53760
+      ],
+      "level": -20.693,
+      "trim": 0.707
+    },
+    "v_rd_n18": {
+      "speaker": "ear",
+      "text": "Lara's lesson.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 27213,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        11117,
+        30720
+      ],
+      "level": -16.709,
+      "trim": 0.447
+    },
+    "v_rd_n19": {
+      "speaker": "ear",
+      "text": "The captain.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 27306,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        14625,
+        30720
+      ],
+      "level": -28.504,
+      "trim": 1.739
+    },
+    "v_rd_n20": {
+      "speaker": "ear",
+      "text": "Little brother.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 27404,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        10629,
+        28800
+      ],
+      "level": -15.367,
+      "trim": 0.383
     }
   }
 }
