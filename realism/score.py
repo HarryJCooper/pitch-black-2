@@ -7,6 +7,7 @@ H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H)
 from measure import look,band,B
 # one step: 10% of a decay, 1.5 dB of direct against reverberant, .1 of agreement between the ears, .1 of echo thickness, 1 dB of clarity
 STEP=dict(decay=.1,direct=1.5,ears=.1,thick=.1,clear=1.);USE=slice(1,8)  # 125 Hz to 8 kHz: the loudspeakers and microphones used are not to be trusted outside that
+AIR=[.00012,.00042,.0012,.0023,.0041,.0095,.0306,.11,.367]                  # decibels a metre taken by air, 63 Hz to 16 kHz
 CAP=8                                                                      # nothing counts for more than this, so one bad number cannot hide the rest
 def steps(m,r):
     o={};a=np.array(m['T'],float)[USE];b=np.array(r['T'],float)[USE];o['decay']=np.abs(np.log(a/b))/np.log(1+STEP['decay'])
@@ -39,13 +40,17 @@ def main():
         all_.append(o);print(f'{k:34s}'+''.join(f'{o[j]:8.1f}' if j in o else '       -' for j in STEP))
     mean={j:float(np.mean([o[j] for o in all_ if j in o])) for j in STEP}
     # treble against middle, as rooms of every length really are
-    P=json.load(open(H+'/game-rooms.json'));game=run(P,root,out,'games');X=[(r['T'][4],r['T'][6],r['T'][7],r['T'][8]) for r in R.values() if None not in r['T']];X=np.array(X);print();g=[]
+    P=json.load(open(H+'/game-rooms.json'));game=run(P,root,out,'games');X=[(r['T'][4],r['T'][6],r['T'][7],r['T'][8],r['T'][1],r['T'][2]) for r in R.values() if None not in r['T']];X=np.array(X);print();g=[];thin=[];over=[]
     fit=[np.polyfit(1/X[:,0],1/X[:,i],1) for i in(1,2,3)]
     print(f"{'the games, push 1':34s}{'1 kHz':>8s}{'4 kHz':>8s}{'real':>8s}{'8 kHz':>8s}{'real':>8s}{'16 kHz':>8s}{'real':>8s}")
     for k,r in game.items():
         want=[1/np.polyval(q,1/r['T'][4]) for q in fit];e=[abs(np.log(r['T'][6+i]/want[i]))/np.log(1.1) for i in range(3)];g.append(np.nanmean(np.minimum(e,CAP)))
+        for i in(1,2,3):  # bass that dies before the middle, which no real room does by more than a little
+            thin.append(min(CAP,max(0,np.log(.85*r['T'][4]/r['T'][i])/np.log(1.1))) if r['T'][i]>0 else 0)
+        for i in(5,6,7,8):  # and nothing outlasts the air
+            over.append(min(CAP,max(0,np.log(r['T'][i]/(60/343/AIR[i]))/np.log(1.1))))
         print(f"{k:34s}{r['T'][4]:8.2f}"+''.join(f"{r['T'][6+i]:8.2f}{want[i]:8.2f}" for i in range(3)))
-    mean['treble']=float(np.mean(g));total=float(np.mean(list(mean.values())))
+    mean['treble']=float(np.mean(g));mean['thin']=float(np.mean(thin));mean['air']=float(np.mean(over));total=float(np.mean(list(mean.values())))
     print('\nsteps away from real: '+'  '.join(f'{k} {v:.2f}' for k,v in mean.items())+f'\nSCORE {total:.2f}   (0 is real, lower is better)')
     json.dump(dict(mean,score=total),open(out+'/score.json','w'))
 main()

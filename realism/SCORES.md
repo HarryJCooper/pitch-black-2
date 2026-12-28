@@ -1,7 +1,10 @@
 # Scores, newest first. 0 is real, 1 is the edge of hearing
 
-| version | date | score | decay | direct | ears | thickness | clarity | treble | what changed |
-|---|---|---|---|---|---|---|---|---|---|
-| 2.1 | 28 Dec 2026 | 1.17 | 0.65 | 1.46 | 0.36 | 0.70 | 1.52 | 2.32 | level and gap by distance, corners in three bands, openings by size, less treble sent into rooms, flutter dulls as it goes |
-| 2.0 | 28 Dec 2026 | 1.98 | 3.26 | 2.89 | 0.46 | 0.67 | 1.92 | 2.69 | decay in nine octaves with air absorption, starts shaped by the room, ears that differ in the treble, thicker tank |
-| 1.x | 28 Dec 2026 | 3.28 | 3.63 | 3.57 | 2.81 | 1.04 | 2.98 | 5.64 | three bands of filtered noise |
+From 2.2 on the score has two more columns and four more rooms: thin (bass that dies before the middle) and air (treble that outlasts what air allows). Both are near 0 when all is well, which lowers the average for every version, so every version here was scored again the same way. Scores move by about .02 between runs of the same engine whenever a setting changes a room's noise.
+
+| version | date | score | decay | direct | ears | thickness | clarity | treble | thin | air | what changed |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2.2 | 28 Dec 2026 | 0.88 | 0.72 | 1.35 | 0.36 | 0.65 | 1.47 | 2.39 | 0.03 | 0.04 | bass never dies much before the middle, whatever the ceiling; dark rooms no duller than a little below real ones; whistling pipes lose treble to the air |
+| 2.1 | 28 Dec 2026 | 1.02 | 0.65 | 1.46 | 0.36 | 0.70 | 1.52 | 2.68 | 0.74 | 0.05 | level and gap by distance, corners in three bands, openings by size, less treble sent into rooms, flutter dulls as it goes |
+| 2.0 | 28 Dec 2026 | 1.68 | 3.26 | 2.89 | 0.46 | 0.67 | 1.92 | 3.11 | 0.83 | 0.28 | decay in nine octaves with air absorption, starts shaped by the room, ears that differ in the treble, thicker tank |
+| 1.x | 28 Dec 2026 | 2.85 | 3.65 | 3.60 | 2.81 | 1.03 | 2.90 | 6.06 | 0.29 | 2.46 | three bands of filtered noise |
