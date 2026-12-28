@@ -1,5 +1,5 @@
 """Two backgrounds had a faint beat of their own: thin lines at every multiple of 10 Hz, so the sound was like itself
-100 ms later, which an ear takes for an echo. This puts them back among what is around them.
+100 ms later, which an ear takes for an echo. This evens them out.
 The tower's wind had little else in it, so that one is made again, in the same length and as loud: a low push and a breathy top
 that swell together.
 Run it, then pass10/pack.py. Reads and writes the game's own sounds."""
@@ -18,11 +18,10 @@ LOOPS={k:float(v) for k,v in re.findall(r'"(lw_market|ep_wind_tower)"\]?\s*[:=]\
 for n in('lw_market','ep_wind_tower'):
     p,o,l=idx[n];b=(R/f'audio/scene{p+1}.flac').read_bytes()[o:o+l];row=reg[n]
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','-','-f','s16le','-'],input=b,capture_output=True,check=True).stdout,'<i2')/32768;N=len(x)
-    X=np.fft.rfft(x);hz=np.fft.rfftfreq(N,1/48000);m=np.abs(X);w=max(2,round(.25*N/48000))
-    for k in range(3,2390):
-        c=round(k*10*N/48000);a=m[max(0,c-12*w):c-w];z=m[c+w+1:c+12*w];level=np.median(np.r_[a,z])
-        for i in range(c-w,min(len(m),c+w+1)):
-            X[i]*=level/1.177*rng.rayleigh()/max(m[i],1e-9)
+    X=np.fft.rfft(x);hz=np.fft.rfftfreq(N,1/48000);on=hz>100
+    for _ in range(3):      # the same shape repeats every 40 Hz up the spectrum: measure it, and take it out
+        m=np.abs(X)**2;W=m/(np.convolve(m,np.ones(3001)/3001,'same')+1e-20);b=np.floor(hz%40/.25).astype(int);use=on&(hz<12000)
+        shape=np.bincount(b[use],W[use],160)/np.bincount(b[use],minlength=160);X[on]/=np.sqrt(shape[b[on]])
     L=round(LOOPS[n]*48000)
     y=np.resize(wind(L),N) if n=='ep_wind_tower' else np.fft.irfft(X,N)
     f=N-L;up=np.linspace(0,1,f);y[:f]=y[:f]*up+y[L:]*(1-up)      # the loop turns at L, so its end has to run into its start

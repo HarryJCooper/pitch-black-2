@@ -12,7 +12,7 @@
   },
   "packCount": 177,
   "maxPackBytes": 4202281,
-  "totalEncodedBytes": 251398391,
+  "totalEncodedBytes": 251388381,
   "exactHashCoverage": true,
   "nativeFLAC": true,
   "permissiveLibFLACFallback": true,
