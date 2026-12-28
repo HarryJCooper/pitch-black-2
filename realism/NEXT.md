@@ -10,4 +10,5 @@ Harry's own remarks after listening go above everything here.
 6. **Long tunnels.** Sound along a tunnel does not spread evenly. The tail should change with distance as measured corridors do.
 7. **Clear enough up close.** The chapel at 2.6 m is still about two steps less clear than the recording.
 8. **Rooms of unknown size.** Find the sizes of the Aalto rooms so that their loudness can be scored.
+   Also find more large, hard halls that ring about 2 seconds: only the Detmold concert hall is close, and the next nearest are corridors and stairs, which lose treble faster and make a marble hall look too bright beside them.
 9. **Real iPhone cost.** Measure it on the phone, not on a server.

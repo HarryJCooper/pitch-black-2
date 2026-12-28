@@ -12,8 +12,7 @@ const wav=(ch,sr)=>{const n=ch[0].length,b=Buffer.alloc(58+n*ch.length*4);b.writ
 srv.listen(0,'127.0.0.1',async()=>{const b=await chromium.launch({headless:true}),p=await b.newPage();p.on('pageerror',e=>{console.error(e.stack);process.exitCode=1});p.on('console',m=>console.log(m.text()));await p.goto('http://127.0.0.1:'+srv.address().port+'/');fs.mkdirSync(out,{recursive:true});
   for(const [name,o] of Object.entries(JSON.parse(fs.readFileSync(file)))){
     const s=await p.evaluate(async o=>{const sr=48000,secs=o.secs||6,run=async part=>{const c=new OfflineAudioContext(2,sr*secs,sr),w=await PBWorld.create(c,{push:o.push??1});w.load({...o.world,listener:o.ear});
-        const dry=c.createGain();dry.gain.value=part==='late'?0:1;
-        if(part!=='all')w.voice=(f=>function(){const v=f.call(this);v.pan.disconnect();if(part==='wet'){v.pan.connect(w.out)}return v})(w.voice);
+                if(part==='late')w.voice=(f=>function(){const v=f.call(this);v.g.disconnect();return v})(w.voice);
         for(let i=0;i<4;i++)w.frame(1/60);const k=c.createBuffer(1,128,sr);k.getChannelData(0)[0]=1;const s=w.play(k,{ref:1,g:1,delay:.02,...o.from,...(part==='straight'?{echo:0,wet:0}:{})});s.node.onended=null;s.end=()=>{};for(let i=0;i<4;i++)w.frame(1/60);const r=await c.startRendering();return[Array.from(r.getChannelData(0)),Array.from(r.getChannelData(1))]};
       if(o.part!=='wet')return run(o.part||'all');const [a,d]=[await run('all'),await run('straight')];return a.map((x,c)=>x.map((v,i)=>v-d[c][i]))},o);
     fs.writeFileSync(path.join(out,name+'.wav'),wav(s,48000));console.log(name)}
