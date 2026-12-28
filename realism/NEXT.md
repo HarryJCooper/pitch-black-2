@@ -2,8 +2,7 @@
 
 Harry's own remarks after listening go above everything here.
 
-2. **Which way everyone faces.** A talker's back loses about 11 dB of treble now. Use the measured pattern (Leishman 2021), and let the room hear it too: turning round should change the echo.
-3. **Corners, exactly.** Swap our formula for the corner filter of Kirsch and Ewert 2024 and check it against their figures.
+3. **Corners, further.** Corners, pillars and doorways are now within about 1 dB of exact wave theory (corners.py). Left: two things in a row are added up, not solved together, and what rooms throw into an opening is an estimate that needs a measured doorway to check.
 4. **Score what isn't scored.** Find measured doorways, corridors with turns, and next-door rooms with a licence that allows commercial use, and add them to score.py.
 5. **Outdoors.** Yards and streets have almost no sound of their own. Add echoes from far walls and the ground, and compare with measured courtyards and forests.
 6. **Long tunnels.** Sound along a tunnel does not spread evenly. The tail should change with distance as measured corridors do.

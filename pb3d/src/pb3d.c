@@ -25,7 +25,7 @@
 #define PI 3.14159265358979f
 typedef struct { float d[2]; int from, n; } Dl;
 typedef struct { float dl, w[NV], r[3]; } Echo;
-typedef struct { int on, fresh, wr, idle, ver; float far, vel; int still, glide; float vis[4], see[4]; float ring[3][2*RING], lp1, lp2, p[5], sh[2][2], shz[2], dl[2], c[2][T], h[2][T-1+B]; Echo e[NE]; } Src;
+typedef struct { int on, fresh, wr, idle, ver; float far, vel; int still, glide; float vis[6][3], see[6][3]; float ring[3][2*RING], lp1, lp2, p[5], sh[2][2], shz[2], dl[2], c[2][T], h[2][T-1+B]; Echo e[NE]; } Src;
 typedef struct { float itd[EL][AZ], h[EL][AZ][T]; } Head;
 static Src S[NS]; static float sinc[SQ+1][SP];
 static float V[NV][3]; static float vf[2][NV][R]; static int vd[2][NV], vlive[NG][NV]; static float bus[2][NG][NV][B], vh[NG][NV][R+64+B]; static int used[2][NG][NV];
@@ -64,8 +64,10 @@ API void set_walls(void){ for(int k=0;k<6;k++){ float w=walls[k]; goal[k]=w; if(
 /* the simple way: every side alike, and one figure for the treble they keep, Hz */
 API void set_room(float left,float right,float front,float rear,float up,float down,float side,float floor,float hz){ float w[6]={left,right,front,rear,up,down}; static const float f[3]={250,1000,4000};
   for(int k=0;k<6;k++){ walls[k]=w[k]; for(int j=0;j<3;j++) walls[6+3*k+j]=(k==5?floor:side)/sqrtf(1+f[j]*f[j]/(hz*hz)); } set_walls(); }
-/* how much of each side wall this sound can really use, 0 to 1: a doorway, or a pillar in between, leaves nothing to bounce off */
-API void src_see(int i,float l,float r,float f,float b){ if(i<0||i>=NS)return; float v[4]={l,r,f,b}; memcpy(S[i].see,v,sizeof v); if(S[i].fresh) memcpy(S[i].vis,v,sizeof v); S[i].glide=1; }
+/* what one sound sends towards each surface, bass, middle and treble in turn: left, right, front, back, up, down. 1 is as much as it sends to you.
+   A doorway, or a pillar in between, leaves nothing to bounce off: 0. Somebody facing a wall sends it more than they send you */
+API float sides[18];
+API void src_see(int i){ if(i<0||i>=NS)return; memcpy(S[i].see,sides,sizeof sides); if(S[i].fresh) memcpy(S[i].vis,sides,sizeof sides); S[i].glide=1; }
 API void set_heading(float h){ cy=cosf(h); sy=sinf(h); ver++; }          /* which way the listener faces inside the room, radians, to the right */
 API void set_order(int n){ order=n<0?0:n>18?18:n; ver++; }
 API void set_head(float yaw,float pitch,float roll){                      /* tracked head on top of that: right, up, tilt to the right */
@@ -74,7 +76,7 @@ API void set_head(float yaw,float pitch,float roll){                      /* tra
   float r[3]={a,0,b},bk[3]={-b,0,a}; float u[3]={0,1,0}, fb[3]={bk[0]*c-u[0]*d*1,-d,bk[2]*c}, uu[3]={bk[0]*d,c,bk[2]*d};
   for(int i=0;i<3;i++){ M[i]=r[i]*e-uu[i]*f; M[3+i]=uu[i]*e+r[i]*f; M[6+i]=fb[i]; } ver++; }
 static void turn(float*p){ float x=p[0],y=p[1],z=p[2]; p[0]=M[0]*x+M[1]*y+M[2]*z; p[1]=M[3]*x+M[4]*y+M[5]*z; p[2]=M[6]*x+M[7]*y+M[8]*z; }
-API int src_new(void){ for(int i=0;i<NS;i++) if(!S[i].on){ memset(&S[i],0,sizeof(Src)); S[i].on=S[i].fresh=1; for(int k=0;k<4;k++) S[i].vis[k]=S[i].see[k]=1; return i; } return -1; }
+API int src_new(void){ for(int i=0;i<NS;i++) if(!S[i].on){ memset(&S[i],0,sizeof(Src)); S[i].on=S[i].fresh=1; for(int k=0;k<18;k++) S[i].vis[0][k]=S[i].see[0][k]=1; return i; } return -1; }
 API void src_free(int i){ if(i>=0&&i<NS) S[i].on=0; }
 
 static void shelf(float d,float lat,float g[2]){ /* lat: cosine of the angle between the sound and this ear */
@@ -113,7 +115,7 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
   /* the distance used for travel time glides, because games move things in steps and steps would warble */
   float go=travel*sqrtf(x*x+y*y+z*z), off=go-s->far, dt=B/fs; if(s->fresh||fabsf(off)>12){ s->far=go; s->vel=0; off=0; } else { s->vel+=dt*25*(25*off-2*s->vel); s->far+=dt*s->vel; }
   if(fabsf(off)<.002f&&fabsf(s->vel)<.01f){ s->far=go; s->vel=0; }
-  if(s->glide){ float k=1-expf(-B/(.05f*fs)); int more=0; for(int j=0;j<4;j++){ float u=s->see[j]-s->vis[j]; if(fabsf(u)<.004f) s->vis[j]=s->see[j]; else { s->vis[j]+=u*k; more=1; } } s->ver=0; s->glide=more; }
+  if(s->glide){ float k=1-expf(-B/(.05f*fs)); int more=0; for(int j=0;j<18;j++){ float u=s->see[0][j]-s->vis[0][j]; if(fabsf(u)<.004f) s->vis[0][j]=s->see[0][j]; else { s->vis[0][j]+=u*k; more=1; } } s->ver=0; s->glide=more; }
   float now[5]={x,y,z,echo,width}; int first=s->fresh, still=!first&&s->ver==ver&&s->far==go&&s->vel==0&&!memcmp(now,s->p,sizeof now)&&s->still==0; s->still=s->far!=go; s->fresh=0; s->ver=ver; memcpy(s->p,now,sizeof now);
   float d=sqrtf(x*x+y*y+z*z); if(d<1e-3f){ d=1e-3f; x=y=0; z=-1e-3f; }
   if(width<0)width=0; if(width>1)width=1; float core=cosf(width*PI*.4f), fly=s->far/343*fs; const float base=SP+44*fs/48000; if(fly>RING*.5f)fly=RING*.5f;
@@ -126,7 +128,8 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
     float q[3]={cy*x-sy*z,y,sy*x+cy*z}, dn=d<.5f?.5f:d;   /* into the room's frame: facing right by h turns the room left by h */
     static const signed char pair[18][2]={{0,-1},{1,-1},{2,-1},{3,-1},{4,-1},{5,-1},{0,2},{0,3},{1,2},{1,3},{0,5},{1,5},{2,5},{3,5},{0,4},{1,4},{2,4},{3,4}};
     for(int i=0;i<NE;i++){ Echo*e=&s->e[i]; float p[3],g,to,w[NV]={0},c3[3]={0},rr[3]; 
-      if(i<18){ memcpy(p,q,sizeof p); g=i<order?echo:0; for(int j=0;j<3;j++) c3[j]=1; for(int j=0;j<2;j++){ int k=pair[i][j]; if(k<0)break; /* a wall between you and the sound has nothing to send back to you */ int ax=k<2?0:k<4?2:1, sg=(k==0||k==2||k==5)?-1:1; float a=sg*q[ax],m=wall[k]; if(a>m){ g*=a<m+.5f?1-2*(a-m):0; } if(m<a+.1f)m=a+.1f; p[ax]=sg*(2*m-a); if(k<4) g*=s->vis[k]; for(int c=0;c<3;c++) c3[c]*=back[k][c]; }
+      if(i<18){ memcpy(p,q,sizeof p); g=i<order?echo:0; for(int j=0;j<3;j++) c3[j]=1; for(int j=0;j<2;j++){ int k=pair[i][j]; if(k<0)break; /* a wall between you and the sound has nothing to send back to you */ int ax=k<2?0:k<4?2:1, sg=(k==0||k==2||k==5)?-1:1; float a=sg*q[ax],m=wall[k]; if(a>m){ g*=a<m+.5f?1-2*(a-m):0; } if(m<a+.1f)m=a+.1f; p[ax]=sg*(2*m-a); for(int c=0;c<3;c++) c3[c]*=back[k][c]*s->vis[k][c]; }
+        if(pair[i][1]>=0) for(int c=0;c<3;c++) if(c3[c]>0){ float a=s->vis[(int)pair[i][0]][c], b=s->vis[(int)pair[i][1]][c], m=a>b?a:b; if(m>1) c3[c]/=sqrtf(a>1?a:1)*sqrtf(b>1?b:1); } /* it left the mouth once, not twice */
         float r=sqrtf(p[0]*p[0]+p[1]*p[1]+p[2]*p[2]); g*=dn/(r>dn?r:dn); c3[1]*=1-.0005f*(r-d); c3[2]*=r-d<200?expf(-.0035f*(r-d)):0; to=base+fly+(r-d)/343*fs; float a=p[0],b=p[2]; p[0]=cy*a+sy*b; p[2]=-sy*a+cy*b; }
       else { static const float off[6][3]={{.5f,0,113},{-.5f,0,197},{1,0,331},{-1,0,263},{0,.8f,419},{0,-.8f,157}}; const float*f=off[i-18]; float az=atan2f(x,-z)+f[0]*width*1.5f, el=atan2f(y,sqrtf(x*x+z*z))+f[1]*width; p[0]=sinf(az)*cosf(el); p[1]=sinf(el); p[2]=-cosf(az)*cosf(el);
         c3[0]=c3[1]=c3[2]=1; g=width>0?sinf(width*PI*.4f)*.42f*(i&1?-1:1):0; to=base+fly+f[2]*fs/48000; }

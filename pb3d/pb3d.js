@@ -43,7 +43,7 @@ const PB3D=(()=>{
     for(const k of ['positionX','positionY','positionZ','echo','width','travel'])n[k]=w.parameters.get(k);out.gain.value=LEVEL;w.connect(out);let dead=false,routed=false;
     w.addEventListener('processorerror',()=>{if(!dead)fail(ctx,st);},{once:true});
     n.connect=(d,...a)=>{if(!routed){routed=true;w.port.postMessage({group:group(st,ctx,d)})}return out.connect(d,...a)};
-    n.sides=(...v)=>w.port.postMessage({sides:v}); // how much of the left, right, front and back wall this sound can use, 0 to 1
+    n.sides=v=>w.port.postMessage({sides:v}); // 18 numbers: what this sound sends to each surface in bass, middle and treble, next to what it sends to you. 0 where there is nothing to bounce off
     n.disconnect=()=>{if(dead)return;dead=true;setTimeout(()=>{try{w.port.postMessage({end:1});w.disconnect();out.disconnect()}catch(e){}},220)}; // let the last echoes land
     return n}
   /* the late part of a room, one ConvolverNode for everything: bass lasts longest, treble goes first, and the two ears agree only in the bass, as in real rooms. The same room always sounds the same */

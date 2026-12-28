@@ -26,7 +26,9 @@ const PBSpace=(()=>{
     HOLD=[1,1,1,1,1,.8,.4,.2,.2],
     /* a mouth sends its treble forwards, so less of it goes into the room than you hear from in front, and our sounds were all recorded close and from in front. Between six measured talkers (Leishman 2021) and a studio loudspeaker, decibels next to 1 kHz */
     OUT=[1.5,1,-1,-.5,0,-2.7,-4,-6,-8];
-  const mat=m=>typeof m==='object'&&m?m:materials[m]||materials.stone, AIR=[.0003,.0011,.006], F=[250,1000,4000];
+  const mat=m=>typeof m==='object'&&m?m:materials[m]||materials.stone, AIR=[.0003,.0011,.006], F=[250,1000,4000], EDGE=[.79,1.26];
+  /* Fresnel's integrals, C and minus S, to within .002 */
+  const fres=v=>{const x=Math.abs(v),f=(1+.926*x)/(2+1.792*x+3.104*x*x),g=1/(2+4.142*x+3.492*x*x+6.67*x*x*x),t=Math.PI*x*x/2,c=Math.cos(t),s=Math.sin(t),C=.5+f*s-g*c,S=.5-f*c-g*s;return v<0?[-C,S]:[C,-S]};
 
   class Space{
     constructor(world={},push=1){this.push=push;this.load(world)}
@@ -53,7 +55,7 @@ const PBSpace=(()=>{
     door(id,open){const d=this.doors.find(d=>d.id===id);if(!d)throw new Error('No door called '+id);d.open=clamp(open,0,1);this.#leaf(d);this.version++;return d}
     /* how a room answers: how long it rings, and how loud that is next to the sound itself at one metre. push drives each room away from an ordinary one */
     #sound(r){const p=this.push,X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],H=r.high,V=X*Z*H,walls=2*(X+Z)*H,fl=X*Z,S=walls+2*fl,w=mat(r.open?(r.wall_open??'sky'):r.wall).soak,f=mat(r.floor).soak,c=mat(r.open?'sky':r.roof??r.wall).soak,full=r.full??.03;
-      const T=[],E=[];for(let i=0;i<3;i++){const A=walls*w[i]+fl*f[i]+fl*c[i]+S*full,a=Math.min(.95,A/S),t=.161*V/(-S*Math.log(1-a)+4*AIR[i]*V);T[i]=t;E[i]=16*Math.PI/(A/(1-a)+4*AIR[i]*V)}
+      const T=[],E=[];for(let i=0;i<3;i++){const A=walls*w[i]+fl*f[i]+fl*c[i]+S*full,a=Math.min(.95,A/S),t=.161*V/(-S*Math.log(1-a)+4*AIR[i]*V);T[i]=t;E[i]=16*Math.PI/(A/(1-a)+4*AIR[i]*V)}r.fills=r.open||r.dead?null:[...E];
       const mid=r.secs??T[1],long=clamp(.7*Math.pow(mid/.7,1+.42*p),.12,5.5),real=1-Math.min(1,p),live=Math.pow(.13,1-real)*clamp(Math.pow(long/.7,.42*p),.12,2.6);   /* at push 1, kept under what a real empty room would do, so you can still tell where things are. At push 0, as loud as life */
       r.T=T.map(t=>clamp(t/T[1]*long,.08,7));r.E=E.map(e=>Math.min(e,1.4+40*real)*live*(r.wet??1)**2);if(r.open){r.T=[.5,.45,.3];r.E=[.004,.004,.002]}
       if(r.dead){r.T=[.06,.05,.05];r.E=[1e-7,1e-7,1e-7]}          /* no echo at all */
@@ -67,10 +69,10 @@ const PBSpace=(()=>{
       r.out??=OUT;r.real=p<=0;
       r.free=4*V/S;r.V=V;r.back=(m,k)=>Math.sqrt(1-Math.min(1,mat(m).soak[1]+full*.5))*k}
     /* Places where sound can turn a corner: both sides of every opening, the corners of things that block it, and where rooms run into each other */
-    #nodes(){const N=[],add=(x,z,door)=>N.push({x,z,door});
+    #nodes(){const N=[],add=(x,z,door,edge)=>N.push({x,z,door,edge:edge||door});this.edges=this.props.filter(p=>p.high>.3);
       for(const d of this.doors){const i=Math.min(.12,d.w*.2),deep=d.deep[1]-d.deep[0]>.5?[d.deep[0]+.08,d.deep[1]-.08]:[d.mid];for(const s of [d.span[0]+i,d.span[1]-i])for(const m of deep)d.across==='x'?add(s,m,d):add(m,s,d)}
-      for(const p of this.props)if(p.high>1.4)for(const x of [p.x[0]-.15,p.x[1]+.15])for(const z of [p.z[0]-.15,p.z[1]+.15])if(this.clear(x,z,0))add(x,z);
-      const air=this.cover||this.rooms;air.forEach((a,i)=>air.forEach((b,j)=>{if(i===j)return;for(const x of a.x)for(const z of b.z)if(x>b.x[0]&&x<b.x[1]&&z>a.z[0]&&z<a.z[1]){const sx=x===a.x[0]?1:-1,sz=z===b.z[0]?1:-1;add(x+sx*.12,z+sz*.12)}}));
+      for(const p of this.props)if(p.high>1.4)for(const x of [p.x[0]-.15,p.x[1]+.15])for(const z of [p.z[0]-.15,p.z[1]+.15])if(this.clear(x,z,0))add(x,z,null,p);
+      const air=this.cover||this.rooms;air.forEach((a,i)=>air.forEach((b,j)=>{if(i===j)return;for(const x of a.x)for(const z of b.z)if(x>b.x[0]&&x<b.x[1]&&z>a.z[0]&&z<a.z[1]){const sx=x===a.x[0]?1:-1,sz=z===b.z[0]?1:-1;const o={x,z,wall:{x:-sx,z:-sz}};this.edges.push(o);add(x+sx*.12,z+sz*.12,null,o)}}));
       this.nodes=N;N.forEach((n,i)=>{n.i=i;n.to=[]});for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const v=this.see(N[i],N[j]);if(v){N[i].to.push([N[j],v]);N[j].to.push([N[i],v])}}}
     in(b,x,z,m=0){return x>=b.x[0]+m&&x<=b.x[1]-m&&z>=b.z[0]+m&&z<=b.z[1]-m}
     /* the room at a point; the nearest one if the point is in a wall */
@@ -90,21 +92,41 @@ const PBSpace=(()=>{
       for(const [s,e,r] of parts){if(s>at+1e-4+(at===0||s>=1?.06/len:0)){if(!through)return null;gap(at,s,r)}if(e>at){at=e;last=r??last}}
       if(at<1-.06/len-1e-4){if(!through)return null;gap(at,1,null)}
       return{doors,walls,len}}
-    /* turning a corner costs more the sharper the turn and the higher the pitch */
-    #bend(a,n,b){let ax=a.x-n.x,az=a.z-n.z,bx=b.x-n.x,bz=b.z-n.z;const la=hyp(ax,az)||1e-6,lb=hyp(bx,bz)||1e-6,A=Math.min(la,5),B=Math.min(lb,5);ax*=A/la;az*=A/la;bx*=B/lb;bz*=B/lb;
-      const more=Math.max(0,A+B-hyp(ax-bx,az-bz)),p=this.push;return F.map((f,i)=>Math.min(26,10*Math.log10(1+[2.2,4,6][i]*2*more*f/343))*[.8+.4*p,.8+.25*p,.85+.35*p][i])}
+    /* What is left of a sound that has to squeeze through an opening or bend round something, from the wave sum for an edge (Fresnel's integrals), checked against realism/corners.py.
+       The same sum counts just before you lose sight of a thing, so nothing jumps as you step round a corner. What the rooms on both sides throw into the opening fills the shadow in */
+    #bend(a,o,b){const p=this.push,out=[0,0,0],ay=a.y??EAR,by=b.y??EAR,dx=b.x-a.x,dz=b.z-a.z,d=hyp(dx,dz)||1e-6;let e,u=.5,door=o.span;
+      if(door){const x=o.across==='x',m=o.mid,qa=x?a.z:a.x,qb=x?b.z:b.x;if((qa-m)*(qb-m)>=0)return out;u=(m-qa)/(qb-qa);e=o.span.map(v=>x?{x:v,z:m}:{x:m,z:v})}
+      else if(o.wall){e=[o];u=clamp(((o.x-a.x)*dx+(o.z-a.z)*dz)/d/d,0,1)}
+      else{let lo=9e9,hi=-9e9;for(const x of o.x)for(const z of o.z){const k=(dx*(z-a.z)-dz*(x-a.x))/d;if(k<lo){lo=k;e=[{x,z},e?.[1]]}if(k>hi){hi=k;e[1]={x,z}}}u=clamp((((o.x[0]+o.x[1])/2-a.x)*dx+((o.z[0]+o.z[1])/2-a.z)*dz)/d/d,.02,.98)}
+      /* how far round each edge is, in the measure the sum uses. Less than nothing on the other side of the straight line */
+      const v=e.map(c=>{const k=dx*(c.z-a.z)-dz*(c.x-a.x);return Math.sign(k||1)*Math.sqrt(Math.max(0,hyp(c.x-a.x,c.z-a.z)+hyp(c.x-b.x,c.z-b.z)-d))});
+      if(o.wall){const side=dx*o.wall.z-dz*o.wall.x>0;v[1]=side?99:-99}if(v[0]>v[1])v.reverse();if(!door&&!o.wall&&(v[0]>1.5||v[1]<-1.5))return out;
+      const top=o.high??99,A=u*d,B=d-A,up=top-(ay+(by-ay)*u),h=top>50?99:Math.sign(up)*Math.sqrt(Math.max(0,hyp(A,top-ay)+hyp(B,top-by)-hyp(d,ay-by)));
+      /* a solid right-angled corner passes on more than a thin edge would, because sound also slides along its two faces (the wedge term of Kouyoumjian and Pathak) */
+      let more=1;if(o.wall){const t=q=>{const g=Math.atan2(-o.wall.z*(q.z-o.z),-o.wall.x*(q.x-o.x))+Math.PI/2;return clamp(g<0?g+2*Math.PI:g,0,1.5*Math.PI)},g=t(a),k=t(b),w=Math.abs(g-k);if(w>Math.PI+.02){const W=q=>.5774/(-.5-Math.cos(q/1.5));more=((W(w)+W(g+k))*2*Math.sin((w-Math.PI)/2))**2}}
+      let fill=null;if(door&&this.byId){fill=[0,0,0];const ra=Math.max(.5,A),rb=Math.max(.5,B),k=o.w*Math.min(top,3)/(4*Math.PI)*(ra+rb)**2*.15*Math.pow(.25,p);const one=this.at(a.x,a.z),two=this.at(b.x,b.z);for(let i=0;i<3;i++)fill[i]=k*((one?.fills?.[i]||0)/rb/rb+(two?.fills?.[i]||0)/ra/ra)}
+      for(let i=0;i<3;i++){let sum=0;for(const f of EDGE){const k=2*Math.sqrt(F[i]*f/343),P=fres(k*v[0]),Q=fres(k*v[1]),T=h>=99?null:fres(k*h);let x=Q[0]-P[0],y=Q[1]-P[1];[x,y]=[(x-y)/2,(x+y)/2];
+          if(T){const s=T[0]+.5,t=T[1]-.5,c=(s-t)/2,g=(s+t)/2;[x,y]=[x*c-y*g,x*g+y*c]}if(!door){x=1-x;y=-y}sum+=x*x+y*y}
+        out[i]=clamp(-10*Math.log10(more*sum/EDGE.length+(fill?.[i]||0)+1e-4),0,34)*[1,1+.05*p,1+.15*p][i]}return out}
+    /* is this thing really in the way? If not, a path has no business going by its corner */
+    #needs(a,o,b){const dx=b.x-a.x,dz=b.z-a.z,d=hyp(dx,dz)||1e-6,k=(x,z)=>(dx*(z-a.z)-dz*(x-a.x))/d;
+      if(o.span){const x=o.across==='x',qa=x?a.z:a.x,qb=x?b.z:b.x;if((qa-o.mid)*(qb-o.mid)>=0)return true;const c=x?a.x+dx*(o.mid-qa)/(qb-qa):a.z+dz*(o.mid-qa)/(qb-qa);return c<o.span[0]+.3||c>o.span[1]-.3||qa===o.mid||qb===o.mid}
+      if(o.wall)return k(o.x,o.z)*Math.sign(dx*o.wall.z-dz*o.wall.x)<.25;
+      const v=[k(o.x[0],o.z[0]),k(o.x[1],o.z[0]),k(o.x[0],o.z[1]),k(o.x[1],o.z[1])];return Math.min(...v)<.25&&Math.max(...v)>-.25}
+    /* what a straight line loses to the doorways it goes through and the things it only just misses */
+    #graze(a,b,s){const loss=[0,0,0];for(const o of [...s.doors,...this.edges]){const l=this.#bend(a,o,b);for(let i=0;i<3;i++)loss[i]+=l[i]}return loss}
     #turn(a,n,b){let t=Math.atan2(b.x-n.x,b.z-n.z)-Math.atan2(n.x-a.x,n.z-a.z);t=Math.abs(t)%(2*Math.PI);return t>Math.PI?2*Math.PI-t:t}
     /* every way out from one pair of ears, worked out once and used for all sounds */
     from(p){const key=[p.x,p.z,this.version].join();if(p.tree?.key===key)return p.tree;const N=this.nodes,best=N.map(()=>null),open=[],start={x:p.x,z:p.z,y:p.y,under:p.under||0};
-      const reach=(n,prev,seen,back)=>{const loss=[0,0,0];if(prev){const b=this.#bend(back,prev.n,n);for(let i=0;i<3;i++)loss[i]=prev.loss[i]+b[i]}for(const d of seen.doors)if(!prev||d!==prev.n.door)for(let i=0;i<3;i++)loss[i]+=d.loss[i];
-        const len=(prev?.len||0)+seen.len,cost=len+loss[1]*.45,o=best[n.i];if(o&&o.cost<=cost)return;const e={n,prev,len,loss,cost,first:prev?prev.first:n};best[n.i]=e;open.push(e)};
+      const reach=(n,prev,seen,back)=>{const loss=[0,0,0];let base=loss,from=start;if(prev){if(n.edge===prev.n.edge){base=prev.base;from=prev.from;for(let i=0;i<3;i++)loss[i]=prev.loss[i]}else{if(!this.#needs(prev.from,prev.n.edge,n))return;const b=this.#bend(prev.from,prev.n.edge,n);for(let i=0;i<3;i++)loss[i]=prev.base[i]+b[i];from=prev.n}}for(const d of seen.doors)if(!prev||d!==prev.n.door)for(let i=0;i<3;i++)loss[i]+=d.loss[i];if(base!==prev?.base)base=loss;
+        const len=(prev?.len||0)+seen.len,cost=len+loss[1]*.45,o=best[n.i];if(o&&o.cost<=cost)return;const e={n,prev,len,loss,base,from,cost,first:prev?prev.first:n};best[n.i]=e;open.push(e)};
       for(const n of N){const s=this.see(start,n);if(s){const own=n.door&&!s.doors.includes(n.door)?{...s,doors:[...s.doors,n.door]}:s;reach(n,null,own,start)}}
       while(open.length){let k=0;for(let i=1;i<open.length;i++)if(open[i].cost<open[k].cost)k=i;const e=open.splice(k,1)[0];if(best[e.n.i]!==e)continue;for(const [n,s] of e.n.to){if(n===e.prev?.n)continue;reach(n,e,n.door&&!s.doors.includes(n.door)?{...s,doors:[...s.doors,n.door]}:s,e.prev?.n||start)}}
       const t={key,start,best:best.filter(Boolean),room:this.at(p.x,p.z)};try{p.tree=t}catch(e){}return t}
     #air(len){const k=.6+.7*this.push;return[0,.02*k*len,.13*k*len]}
     /* the best way round between a pair of ears and a point: how long, what it lost, and where it seems to come from */
-    route(t,q){let win=null;const s=this.see(t.start,q);if(s){const loss=[0,0,0];for(const d of s.doors)for(let i=0;i<3;i++)loss[i]+=d.loss[i];win={len:s.len,loss,cost:s.len+loss[1]*.45,x:q.x,z:q.z,last:s.doors.at(-1)||null,rest:s.len,seen:true}}
-      for(const e of t.best){if(win&&e.cost>=win.cost)continue;const v=this.see(e.n,q);if(!v)continue;const b=this.#bend(e.prev?.n||t.start,e.n,q),loss=e.loss.map((l,i)=>l+b[i]);let last=e.n.door||null;for(const d of v.doors)if(d!==e.n.door){last=d;for(let i=0;i<3;i++)loss[i]+=d.loss[i]}
+    route(t,q){let win=null;const s=this.see(t.start,q);if(s){const loss=this.#graze(t.start,q,s);for(const d of s.doors)for(let i=0;i<3;i++)loss[i]+=d.loss[i];win={len:s.len,loss,cost:s.len+loss[1]*.45,x:q.x,z:q.z,last:s.doors.at(-1)||null,rest:s.len,seen:true}}
+      for(const e of t.best){if(win&&e.cost>=win.cost)continue;const v=this.see(e.n,q);if(!v||!this.#needs(e.from,e.n.edge,q))continue;const b=this.#bend(e.from,e.n.edge,q),loss=e.base.map((l,i)=>l+b[i]);let last=e.n.door||null;for(const d of v.doors)if(d!==e.n.door){last=d;for(let i=0;i<3;i++)loss[i]+=d.loss[i]}
         const len=e.len+v.len,cost=len+loss[1]*.45;if(win&&win.cost<=cost)continue;let c=e;while(!last&&c){last=c.n.door||null;c=c.prev}
         /* it seems to be at the corner it came round, sliding back to the real place as the turn straightens out */
         const f=e.first,df=hyp(f.x-t.start.x,f.z-t.start.z)||1e-6,turn=e.prev?1:clamp(this.#turn(t.start,f,q)/.6,0,1),d=Math.max(.6,len*(1-turn)+Math.max(df,.6)*turn);
@@ -168,6 +190,8 @@ const PBWorld=(()=>{
   /* Bass, middle and treble each lose what the sums say: a shelf takes the middle down, and a low-pass the rest. Going round a corner loses 3 dB an octave, not a cliff, so words stay words */
   const middle=loss=>-clamp(loss[1]-loss[0],0,40),above=loss=>cutoff([0,0,Math.max(0,loss[2]-loss[1])]);
   const cutoff=loss=>{const r=Math.max(0,loss[2]-loss[0]);return r<.15?20000:clamp(4000/Math.pow(Math.pow(10,r/10)-1,.25),90,20000)};
+  /* what a talker sends off to one side, in decibels less than straight ahead, at 250 Hz, 1 kHz and 4 kHz: men and women averaged, every 45 degrees from the front to the back (Acta Acustica 2026, aacus260033, table B.3) */
+  const TALK=[[0,0,1.6,3.5,5],[0,.2,0,6.2,6.2],[0,2.1,5.8,13.2,15.4]],mouth=(x,y,z,h)=>{const d=Math.hypot(x,y,z)||1,t=Math.acos(clamp((x*Math.sin(h)-z*Math.cos(h))/d,-1,1))*4/Math.PI,i=Math.min(3,Math.floor(t));return TALK.map(a=>a[i]+(a[i+1]-a[i])*(t-i))};
   /* A room's late sound. The same room always sounds the same.
      How long each pitch lasts comes from the walls and the air (Space.tone), smoothly from the deep bass to 16 kHz.
      The start is shaped by the room: the third and later reflections of a box this size arrive one by one, blurred by rough walls, and close up into an even wash (pb3d plays the first two, from their true places).
@@ -250,15 +274,21 @@ const PBWorld=(()=>{
     volume(g,secs=.1){this.g=g;this.level.gain.setTargetAtTime(g,this.w.ctx.currentTime,Math.max(.005,secs/3))}
     ask(n,g){let s=this.asks?.get(n);if(!s){if(g<.03||this.loop&&!this.answered)return;s=this.w.ctx.createGain();s.gain.value=g;this.level.connect(s);s.connect(n.bus);(this.asks||=new Map).set(n,s);s.gain.want=g}else this.w.glide(s.gain,g)}
     send(room,g,gap=0){let s=this.sends.get(room);if(!s){if(g<QUIET)return;s=this.w.ctx.createGain();s.wait=this.w.ctx.createDelay(.06);s.wait.delayTime.value=gap;s.wait.want=gap;s.gain.value=0;s.lp=this.w.ctx.createBiquadFilter();s.lp.type='lowpass';s.lp.Q.value=-3;s.lp.frequency.value=20000;this.level.connect(s.lp);s.lp.connect(s);s.connect(s.wait);s.wait.connect(this.w.room(room).bus);this.sends.set(room,s);s.fresh=true}if(this.fresh||s.fresh&&this.age<2){s.gain.value=g;s.fresh=false}else this.w.glide(s.gain,g);if(gap||s.wait.want)this.w.set(s.wait.delayTime,gap,this.fresh)}
-    /* tell a voice which walls it can use, when that has changed */
-    bounce(v,q){const w=this.w;if(!v?.pan.sides||!w.sides)return void(v?.used4&&(v.pan.sides(1,1,1,1),v.used4=null));const e=w.ear,k=e.x.toFixed(1)+','+e.z.toFixed(1)+','+q.x.toFixed(1)+','+q.z.toFixed(1)+','+w.space.version;if(k===v.where)return;v.where=k;const b=w.space.bounce(w.sides,e,q).map(x=>+x.toFixed(2)),o=b.join();if(o!==v.used4){v.used4=o;v.pan.sides(...b)}}
+    /* tell a voice what it sends to each wall, when that has changed: nothing where there is no wall, and the most to the wall it faces */
+    bounce(v,q){const w=this.w;if(!v?.pan.sides)return;if(!w.sides){if(v.sent){v.pan.sides(Array(18).fill(1));v.sent=v.where=null}return}
+      const e=w.ear,f=q===this?this.face():null,k=[e.x,e.z,q.x,q.z,f??9].map(n=>n.toFixed(1)).join()+w.space.version;if(k===v.where)return;v.where=k;
+      const b=w.space.bounce(w.sides,e,q),o=[],me=f==null?null:mouth(e.x-q.x,(e.y??EAR)-(q.y??EAR),e.z-q.z,f);
+      for(let i=0;i<6;i++){const g=b[i]??1;let t=null;if(me&&g){const s=w.sides[i],p={x:e.x,y:e.y??EAR,z:e.z};if(s)p[s.ax]=2*s.at-e[s.ax];else p.y=i===4?2*w.here.high-p.y:-p.y;t=mouth(p.x-q.x,p.y-(q.y??EAR),p.z-q.z,f)}for(let c=0;c<3;c++)o.push(+(t?g*db(clamp(t[c]-me[c],-20,20)):g).toFixed(2))}
+      const s=o.join();if(s!==v.sent){v.sent=s;v.pan.sides(o)}}
+    /* which way it faces: a heading, or 'follow' for wherever the thing it follows is facing */
+    face(){return this.facing==='follow'?this.follow?.facing??null:this.facing??null}
     /* how long the room waits before answering something this far off */
     gap(r,far){return r.open||r.dead||r.tank?0:(1-WAIT)*clamp(r.free/343,.002,.05)*Math.max(0,1-far/r.free)}
     update(snap){if(this.ended)return;const w=this.w,f=this.follow;if(f){this.x=f.x;this.z=f.z}this.fresh=snap;this.age++;
       if(this.mine){const p=this.mine;if(!this.air){this.air=w.voice();this.level.connect(this.air.lp)}const n=this.air;w.set(n.pan.positionX,p.x,snap);w.set(n.pan.positionY,p.y,snap);w.set(n.pan.positionZ,p.z,snap);w.set(n.g.gain,1/Math.max(.5,Math.hypot(p.x,p.y,p.z)),snap);w.set(n.pan.echo,this.echo,snap);this.bounce(n,w.ear);this.send(w.here,this.wet*(1+.7*w.push),this.gap(w.here,0)); /* you hear a room best by what it does to you */ for(const r of this.sends.keys())if(r!==w.here)this.send(r,0);for(const n of w.answers.values())this.ask(n,n.at?db(n.at.loss[1])/Math.max(1,n.at.len):0);return}
       const a=this.now=w.space.arrive(w.tree,this),loss=a.air&&[...a.air.loss];
-      /* a voice or a lamp facing away is duller */
-      if(loss&&this.facing!=null){const to=Math.atan2(w.ear.x-this.x,-(w.ear.z-this.z)),k=(1-Math.cos(to-this.facing))/2;loss[0]+=2*k;loss[1]+=5*k*(1+.3*w.push);loss[2]+=11*k*(1+.3*w.push)}
+      /* a voice turned away is quieter and duller, and more so when pushed. Not round a corner: there it is the corner they face, or not */
+      const turned=loss?this.face():null;if(turned!=null){const to=a.air.corner&&!a.air.seen?a.air.corner:w.ear,m=mouth(to.x-this.x,(to===w.ear?w.ear.y??EAR:this.y)-this.y,to.z-this.z,turned);for(let i=0;i<3;i++)loss[i]+=Math.max(0,m[i])*(1+[0,.2,.3][i]*w.push)}
       if(loss&&this.plain){loss[0]*=.7;loss[2]=Math.min(loss[2],loss[0]+15)}
       const near=len=>this.ref/Math.max(.45,this.ref*.35,len),still=hum(this.hum,w.ear),ga=a.air?near(a.air.gain??a.air.len)*db(loss[0])*still:0,gt=a.wall?near(a.wall.len)*db(a.wall.loss[0]):0;this.heard=Math.max(ga,gt)*this.g;
       this.air=this.way(this.air,a.air,ga,loss,this.echo*(a.home===a.here?1:.35),snap);if(this.air&&a.air)this.bounce(this.air,a.home===a.here&&a.air.seen?this:a.air);this.through=this.way(this.through,a.wall,gt>ga*.3?gt:0,a.wall?.loss,.12,snap&&!this.air);
@@ -343,6 +373,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);return new World(ctx,o)}
-  return{create,World,ring,reply,wire,cutoff,version:'2.4'};
+  return{create,World,ring,reply,wire,cutoff,version:'2.6'};
 })();
 globalThis.PBWorld=PBWorld;

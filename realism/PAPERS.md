@@ -14,9 +14,11 @@ Read as long extracts from the published pages, not cover to cover, unless it sa
 | Blau et al. 2021, Toward realistic binaural auralizations (Acta Acustica 5) | Leaving out which way a source points was the worst mistake. Generic ears did as well as the listener's own | Less treble sent into rooms than straight ahead |
 | Leishman et al. 2021, Directivity of live speech (PMC8329840) | How much of each pitch a talker sends forwards | The numbers for the row above |
 | Barron 2007 and Barron and Lee 1988 (the second through the first) | Room sound falls slowly with distance. Agreed with 17 halls to 1.1 dB | The same fall, inside every room |
-| Kirsch and Ewert 2024, Filter-based diffraction (Acta Acustica) | A corner takes about 3 dB an octave. It is not a cliff | Losses kept in three bands instead of one low-pass. Their exact filter is on the list in NEXT.md |
+| Kirsch and Ewert 2024, Filter-based diffraction (Acta Acustica) | A corner takes about 3 dB an octave. It is not a cliff | Losses kept in three bands instead of one low-pass. Since 2.6 the amount comes from Fresnel's sums, which are as exact and handle a doorway's two edges and top together |
 | Neidhardt et al. 2022, Perceptual matching of room acoustics (PMC9073123) | Rooms become even after 30 to 60 ms. Low notes in small rooms stand 20 dB out | Small rooms play their own low notes one by one |
 | Late reverberation while walking (Acta Acustica 2026, aacus250056) | One tail per room is enough while walking. A tail that is the same in both ears is rated poorly | One tail per room |
 | Kolarik et al. 2016, Auditory distance perception (PMC4744263) | Loudness, direct against room sound, and dullness beyond 15 m tell distance | Room level and the gap before it now follow distance |
 | Fagerström et al. 2024, Dark velvet noise (arXiv 2403.20090) | Tails from sparse pulses, cheap to compute | Not used: our tails are worked out once at load, so there is nothing to save |
 | Abel and Huang 2006 (the measure only, from memory) | How to count echo thickness | The thickness column |
+| Speech directivity, 2026 (Acta Acustica, aacus260033, table B.3) | What men's and women's voices send to 16 directions in third octaves | The pattern behind `facing`, and what each wall gets from a turned voice |
+| Kouyoumjian and Pathak 1974, wedge diffraction, and the exact series for a hard wedge and a hard post (standard results) | Exact sound behind corners and pillars | corners.py checks the engine against them |
