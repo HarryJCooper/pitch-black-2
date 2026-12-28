@@ -4102,7 +4102,7 @@ function bellOf(i){
     if(got||S.mode!=='walk'||!PB.map||!PB.map.clear(at.x,at.z))return;
     const d=rel(at.x,at.z).d,open=PB.map.sight(me,at);
     if(t>next&&PB.focus<.2&&d<26){next=t+5.8;const p=open?at:PB.map.route(at);
-      play('chime'+TUNE[bellsFound().length%5],{x:p.x,z:p.z,mode:'poi',ref:3.6,g:open?.8:.42,wet:.35,skipMap:true,invariant:true});}
+      play('chime'+TUNE[bellsFound().length%5],{x:p.x,z:p.z,mode:'poi',ref:3.6,g:open?.8:.42,wet:.35,skipMap:true,invariant:true}).hidden=true;}   // Streamer mode doesn't show where it is
     near=d<1.7&&open?near+dt:0;
     if(near>.35){
       got=true;const list=[...bellsFound(),i];store.set('epic.notes',list);

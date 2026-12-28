@@ -636,7 +636,7 @@ class Src {
     if (!this.pan || this.dead || this.stopping) return;
     // In the acoustic world a sound arrives round corners and through walls,
     // from where it really seems to come from, instead of straight at you.
-    const heard=PB.acoustics?.hear(this);
+    const heard=this.heard=PB.acoustics?.hear(this);   // kept for Streamer mode
     const p = heard || (this.fix ? { r: this.x, f: -this.z, d: Math.hypot(this.x, this.z), a: Math.atan2(this.x, -this.z) } : rel(this.x, this.z));
     const y = heard ? heard.y : this.y, d = Math.hypot(heard ? heard.len : p.d, y); this.d = d; this.a = p.a;
     let far=this.ref / (this.ref + Math.max(0, d - 1));
