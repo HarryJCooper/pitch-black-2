@@ -79,6 +79,22 @@
   "seconds": 5.45,
   "similar": 0.991
  },
+ "d1_a": {
+  "speaker": "dunn",
+  "text": "Mind the step, Dunn. Half of it's missing. Which half? They never say.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 4.22,
+  "similar": 0.991
+ },
+ "d1_b": {
+  "speaker": "dunn",
+  "text": "Hello? Anyone alive? Say no if you're not.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 3.53,
+  "similar": 0.987
+ },
  "f2_in": {
   "speaker": "finn",
   "text": "That's the overflow. The pump breathes. When it's loud, nobody can hear you. When it stops, you stop.",
@@ -234,10 +250,10 @@
  "h_cover": {
   "speaker": "finn",
   "text": "Wait for the noise, then move. Stop when it stops.",
-  "take": 1,
+  "take": 0,
   "engine": "voxcpm",
-  "seconds": 3.79,
-  "similar": 0.989
+  "seconds": 3.03,
+  "similar": 0.988
  },
  "h_stop": {
   "speaker": "finn",
@@ -290,9 +306,9 @@
  "h_again": {
   "speaker": "finn",
   "text": "He heard you. Try that again.",
-  "take": 0,
+  "take": 1,
   "engine": "voxcpm",
-  "seconds": 2.12,
+  "seconds": 2.04,
   "similar": 0.987
  },
  "f0_dull": {
@@ -366,5 +382,85 @@
   "engine": "voxcpm",
   "seconds": 6.07,
   "similar": 0.993
+ },
+ "f_lake_under": {
+  "speaker": "finn",
+  "text": "I lost you completely then. So did he.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 2.63,
+  "similar": 0.991
+ },
+ "h_water": {
+  "speaker": "finn",
+  "text": "Duck under where it's deep, and swim. Come up before your air runs out.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 4.5,
+  "similar": 0.992
+ },
+ "f_dead_in": {
+  "speaker": "finn",
+  "text": "I don't like this room. Click. Go on. Nothing comes back. You'll only hear what's making a noise.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 5.94,
+  "similar": 0.991
+ },
+ "f_dead_talk": {
+  "speaker": "finn",
+  "text": "They'd hear a sock on that floor. Move while they're talking. Stop when they stop.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 4.57,
+  "similar": 0.991
+ },
+ "f_dead_out": {
+  "speaker": "finn",
+  "text": "He knew you were there. He knew the whole time, and he kept on talking.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 4.11,
+  "similar": 0.992
+ },
+ "f_tank_in": {
+  "speaker": "finn",
+  "text": "That's the old oil tank. Drop a pin in there on Monday and it's still ringing on Tuesday. So hit something, and move while it rings.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 7.41,
+  "similar": 0.993
+ },
+ "f_tank_more": {
+  "speaker": "finn",
+  "text": "It's dying away. Slow down, or hit it again.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 2.88,
+  "similar": 0.99
+ },
+ "f_tank_out": {
+  "speaker": "finn",
+  "text": "They'll be hearing that till Christmas.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 1.67,
+  "similar": 0.989
+ },
+ "h_tank": {
+  "speaker": "finn",
+  "text": "Bang on the tank, then go while it's loud. Stop before it fades.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 3.9,
+  "similar": 0.99
+ },
+ "f_knock": {
+  "speaker": "finn",
+  "text": "Hear that? You clicked, and somebody knocked. Three knocks. That'll be the way on.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 5.24,
+  "similar": 0.992
  }
 }
