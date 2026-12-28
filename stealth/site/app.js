@@ -41,7 +41,7 @@ async function start(i){
   $('begin').disabled=$('cont').disabled=false;$('home').hidden=true;$('game').hidden=false;EF.playing(true);EF.page?.leave();
   if(!game){game=new Hush.Game({mixer,lines:D.lines,caption,store:{}});window.HUSH=game;}
   for(;i<Hush.levels.length;i++){
-    const s=save.at?.[i]||{stones:i?2:0,boots:1,heard:[]};game.store={...s};game.heard=new Set(s.heard);game.falls=0;save.level=i;(save.at||={})[i]=s;keep();
+    const s=save.at?.[i]||{stones:i>1?2:0,boots:1,heard:[]};game.store={...s};game.heard=new Set(s.heard);game.falls=0;save.level=i;(save.at||={})[i]=s;keep();
     $('place').textContent=(i+1)+'. '+Hush.levels[i].title;$('where').textContent=$('place').textContent;$('say').textContent=$('place').textContent;
     mixer.fader.gain.setTargetAtTime(1,ctx.currentTime,.1);const p=game.load(i);loop();if(i===0||!save.taught)teach();
     await p;if(mine!==token)return;

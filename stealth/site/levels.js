@@ -1,4 +1,4 @@
-/* Pitch Black: Hush. Eight places. Each one adds a way to use sound, or takes one away.
+/* Pitch Black: Hush. Nine places. Each one adds a way to use sound, or takes one away.
    Metres, north is -z. Rooms touch only at their doors. */
 'use strict';
 {
@@ -10,14 +10,64 @@ const cycle=(on,off,o)=>({loop:null,level:0,clock:0,...o,update(dt){this.clock+=
 const at=(g,x,z,r=1.5)=>hyp(g.w.me.x-x,g.w.me.z-z)<r;
 const stone=(id,x,z,n=1)=>({id,x,z,auto:true,r:1.2,loop:'chapel_drops',g:.0,use(g){g.w.stones+=n;g.own('pebble_pouch',.8);g.finn('f_stones',{within:6});}});
 
+// ------------------------------------------------------------ the lesson: clear means open, dull means blocked
+S.push({title:'Under the rubble',make(){
+  /* Every way on has the same tapping behind it. The pipes carry it everywhere; only the rock differs. */
+  const TAPS={fork:[{x:9.2,z:-8.5,room:'crawl'},{x:-9.2,z:-8.5,room:'deadA'}],
+    three:[{x:-2,z:-19.6,room:'slabs'},{x:15.6,z:-19.6,room:'deadB'},{x:8,z:-28,room:'coats'}]};
+  const L={stones:0,start:[0,1.2,0],hint:'f0_wall',
+    rooms:{pocket:room(box(-4,4,-4.4,2),'rubble','grit'),fork:room(box(-5,5,-13,-4.4),'hall','stone'),deadA:room(box(-11,-5,-12,-5.5),'rubble','grit'),crawl:room(box(5,11,-13,-5.5),'pipe','metal','metal'),
+      three:room(box(3,13,-24,-13),'tunnel','wet'),deadB:room(box(13,18,-23,-16),'rubble','grit'),coats:room(box(4.5,11.5,-30,-24),'cloth','soft','cloth'),
+      slabs:room(box(-13,3,-27,-16.4),'hall','stone'),out:room(box(-19,-13,-21,-16.4),'stair','stone')},
+    doors:[{a:'pocket',b:'fork',x:0,z:-4.4,dir:'ns',w:1.8},{a:'fork',b:'crawl',x:5,z:-8.5,dir:'ew',w:1.8},{a:'fork',b:'deadA',x:-5,z:-8.5,dir:'ew',w:1.8,kind:'door',open:false,locked:true,mat:'stone'},
+      {a:'crawl',b:'three',x:8,z:-13,dir:'ns',w:1.8},{a:'three',b:'slabs',x:3,z:-18.2,dir:'ew',w:1.8},{a:'three',b:'deadB',x:13,z:-19.6,dir:'ew',w:1.8,kind:'door',open:false,locked:true,mat:'stone'},{a:'three',b:'coats',x:8,z:-24,dir:'ns',w:1.8,kind:'curtain',open:true},
+      {a:'slabs',b:'out',x:-13,z:-18.2,dir:'ew',w:1.8}],
+    props:[{...box(-1.7,1.7,-1.5,-.9),mat:'stone'},{...box(-11,.6,-20.9,-20.2),mat:'stone'}],
+    sounds:[{n:'ns_pipe_drip',x:-3.4,z:-11.8,y:-1,g:.3,ref:2},{n:'draft',x:-18,z:-18,y:1,g:.9,ref:6}],
+    items:[{id:'earpiece',x:0,z:-3.2,auto:true,r:1,use(g){g.own('radio_open',.6,{wet:0});}},stone('coat',9.8,-28.4,2)],
+    guards:[{id:'warden',who:'brute',x:-3,z:-24,off:true,keys:0,pitch:.86,weight:1.1,route:[{x:-1.4,z:-23.6},{x:-10,z:-23.6}],wait:[1,2]}],
+    checks:[[0,1.2,0],[0,-5.4,0,m=>m.room==='fork'],[8,-14.2,0,m=>m.room==='three'],[2,-18.2,-PI/2,m=>m.room==='slabs']]};
+  L.tick=(g,dt)=>{
+    const m=g.w.me,set=g.items[0].gone&&TAPS[m.room==='crawl'?'three':m.room==='coats'||m.room==='deadB'?'three':m.room];
+    if(set&&!g.now&&(L.tapT=(L.tapT??.5)-dt)<0){ // one opening, then the next, so they can be told apart
+      const a=set[L.turn=((L.turn??-1)+1)%set.length];L.tapT=1.75;
+      for(let k=0;k<3;k++)g.fx('bolt_strike0',{...a,y:.3,g:1.5,ref:7,wet:.8,rate:1.25,delay:k*.24});
+      g.note('tap',{room:a.room});
+    }
+    // Standing at rock, pushing. Say it again only for somebody who really is stuck.
+    if(g.w.doors.some(d=>d.locked&&hyp(d.x-m.x,d.z-m.z)<1.4))L.rock=(L.rock||0)+dt;
+    if(L.rock>4&&g.t>(L.told||0)){L.told=g.t+30;L.rock=0;g.finn('h_dull',{once:false,within:6});}
+  };
+  L.script=async g=>{
+    const m=g.w.me,ear=g.items[0],G=g.G.warden;
+    L.pinned=true;g.own('boom',.7,{wet:.4});g.own('ring',.12,{wet:0});await g.wait(2.6);g.fx('crash',{x:0,z:-11,room:'fork',g:1.1,ref:7,rate:.7,wet:1.2});await g.wait(2.2);g.own('last_breath',.5);await g.wait(1.6);L.pinned=false;
+    // Finn, out of a tiny loudspeaker on the floor, with a slab in between.
+    const open=()=>!g.w.blocked(m,ear),calls=['f_call','f0_dull','f_call2','f0_dull'];let i=0,was=false;
+    while(!ear.gone){
+      const k=open()&&!was?(was=true,'f0_clear'):was&&open()?'f_call2':calls[i++%4];
+      const s=g.now=g.speak(k,{x:ear.x,z:ear.z,room:'pocket',g:1,ref:3.6,wet:.7,maxOcc:.75});
+      await g.until(()=>ear.gone||g.now!==s||g.t>=s.end);if(ear.gone){s.src?.stop?.(.03);if(g.now===s)g.now=null;break;}
+      g.fx('radio_cut',{x:ear.x,z:ear.z,y:-1,g:.35});const o=open();await g.until(()=>ear.gone||open()!==o&&!was,2.2);
+    }
+    await g.wait(.5);await g.finn('f_found',{urgent:true});
+    await g.until(()=>m.room==='fork');await g.wait(4.2);if(m.room==='fork')await g.finn('f0_two',{urgent:true});
+    await g.until(()=>m.room==='crawl');g.finn('f0_good',{within:5});
+    await g.until(()=>m.room==='three');await g.wait(5.6);if(m.room==='three')g.finn('f0_three',{within:6});
+    await g.until(()=>m.room==='three'&&m.x<5.4||m.room==='slabs');
+    G.off=G.startOff=false;await g.finn('f0_wall',{urgent:true});
+    await g.until(()=>m.room==='out');await g.wait(.6);await g.finn('f0_past',{urgent:true});
+    await g.until(()=>m.x<-16.4,40);await g.wait(1);await g.finn('f0_taps',{urgent:true});await g.wait(1.2);g.done();
+  };
+  return L;}});
+
 // ------------------------------------------------------------ 1. a space, an echo, and standing still
-S.push({title:'After the fall',make(){
-  const L={stones:0,start:[0,2.6,0],hint:'h_stop',
+S.push({title:'The fallen hall',make(){
+  const L={start:[0,2.6,0],hint:'h_stop',
     rooms:{pocket:room(box(-2,2,0,4),'rubble','grit'),hall:room(box(-7,7,-17,0),'hall','grit'),office:room(box(7,12,-9,-4),'chapel','wood','wood'),store:room(box(-13,-7,-15,-9),'tile','tile','tile'),stair:room(box(-2.2,2.2,-29,-17),'stair','stone')},
     doors:[{a:'pocket',b:'hall',x:0,z:0,dir:'ns',w:1.5},{a:'hall',b:'office',x:7,z:-6.5,dir:'ew',w:1.4},{a:'hall',b:'store',x:-7,z:-12,dir:'ew',w:1.4},{a:'hall',b:'stair',x:0,z:-17,dir:'ns',w:2}],
     props:[{...box(-3.6,-1.2,-9.2,-7.6),mat:'stone'},{...box(2.4,4.2,-13.4,-12),mat:'stone'}],
     sounds:[{n:'ns_pipe_drip',x:4.5,z:-3,y:-1,g:.35,ref:2},{n:'pipe_steam',x:-6.4,z:-4,y:.4,g:.42,ref:2.2},{n:'draft',x:0,z:-28,y:1,g:1.0,ref:7},{n:'ep_wind_tower',x:0,z:-30,y:2,g:.35,ref:5},{n:'chapel_drops',x:-11,z:-13,y:-1,g:.6,ref:2.6}],
-    items:[{id:'earpiece',x:-3.8,z:-5.2,auto:true,r:1.1,use(g){g.own('radio_open',.6,{wet:0});}},stone('tin',10.6,-7.6,2),stone('gravel',-11.4,-10.4,2)],
+    items:[stone('tin',10.6,-7.6,2),stone('gravel',-11.4,-10.4,2)],
     guards:[{id:'dunn',who:'dunn',x:.6,z:-27,off:true,keys:1,pitch:1.06,speed:1.15,grace:1},{id:'listener',who:'charlie',x:1.5,z:-23.4,off:true,silent:true,mute:true,deaf:true}],
     masks:[{id:'dig',x:-.6,z:2.6,ref:9}],
     checks:[[0,2.6,0]]};
@@ -29,12 +79,8 @@ S.push({title:'After the fall',make(){
       L.loud=Math.max(0,(L.loud||0)-dt);m.level=L.loud>0?1:Math.max(0,m.level-dt*2.5);}
   };
   L.script=async g=>{
-    const w=g.w,m=w.me,D=g.G.dunn,C=g.G.listener,ear=g.items[0];
-    L.pinned=true;g.own('boom',.7,{wet:.4});g.own('ring',.12,{wet:0});await g.wait(2.6);g.fx('crash',{x:3,z:-9,room:'hall',g:1.1,ref:7,rate:.7,wet:1.2});await g.wait(2.2);g.own('last_breath',.5);await g.wait(2);L.pinned=false;L.quake=9;
-    // Finn, somewhere on the floor of the next room, out of a tiny loudspeaker.
-    const calls=['f_call','f_call2','f_call3'];let i=0;
-    (async()=>{while(!ear.gone){const s=g.speak(calls[i++%3],{x:ear.x,z:ear.z,room:'hall',g:.95,ref:3.4,wet:.9,maxOcc:.75});const v=s.src;await g.until(()=>ear.gone,s.dur);if(ear.gone){v?.stop?.(.03);break;}g.fx('radio_cut',{x:ear.x,z:ear.z,y:-1,g:.35});await g.until(()=>ear.gone,i<3?1.6:3);}})().catch(()=>{});
-    await g.until(()=>ear.gone);L.checks=g.checks=[[-3.8,-5.2,0]];await g.wait(.5);await g.finn('f_found',{urgent:true});await g.wait(1.6);
+    const w=g.w,m=w.me,D=g.G.dunn,C=g.G.listener;
+    L.quake=9;await g.wait(3);
     await g.finn('f_click',{urgent:true});const n=g.clicks;await g.until(()=>g.clicks>n,14);
     // Now it is yours for a while. Nobody comes until you have had a look round.
     const t0=g.t;await g.until(()=>g.t-t0>16&&(m.z<-13.5||g.items.every(x=>x.gone))||g.t-t0>75,120);
