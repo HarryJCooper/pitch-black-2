@@ -3,7 +3,7 @@
    and to play the recordings. */
 'use strict';
 (function(root){
-const W=root.W||require('../site/world.js'),{hyp,rnd,clamp}=W;
+const world=typeof W!=='undefined'?W:root.W||require('../site/world.js'),{hyp,rnd,clamp}=world;
 class Player{
   constructor(g,o={}){this.g=g;this.o={care:1.0,slip:.10,wander:true,pause:1,answer:true,...o};this.plan=[];this.waitT=2;this.mode='';this.r=.5;}
   turnTo(x,z){const m=this.g.w.me,a=Math.atan2(x-m.x,-(z-m.z));let d=((a-m.h)%6.2832+9.4248)%6.2832-3.1416;return d;}
@@ -18,7 +18,7 @@ class Player{
       [{p:[0,-5.6],wait:3},{p:[-6.8,-11.7]},{hide:1},{p:[10.8,-21],extra:1},{p:[4,-21.8]},{hide:1},{p:[-6.4,-26.6]},{hide:1},{p:[7.6,-30.5]},{p:[0,-32.4]},{p:[0,-39.4]}],
       [{p:[0,-1]},{p:[6.4,-3.8],extra:1},{p:[-5.6,-9.6]},{use:'press'},{p:[5,-12.8],near:1},{p:[5,-16.4]},{p:[6,-26.6]},{use:'engine'},{p:[4.4,-29.8]},{p:[-5,-30]},{p:[-5,-34.6]},{p:[-6.4,-40.6]},{use:'wheel'},{p:[-3,-43]},{p:[6.4,-43.4]},{p:[6,-53]}],
       [{p:[0,-9],wait:3},{p:[0,-13.9],click:0},{p:[6.8,-14.3]},{p:[7,-16.5],wait:4},{answer:1},{follow:1},{p:[0,-40]}]
-    ][g=this.g.i].map(x=>({...x}));
+    ][this.g.i].map(x=>({...x}));
   }
   danger(){ // what a person could tell by listening: who is close, and whether their feet have stopped
     const g=this.g,m=g.w.me;let near=99,alert=false;
@@ -27,7 +27,7 @@ class Player{
   }
   update(dt){
     const g=this.g,w=g.w,m=w.me,k=g.keys;if(!w||g.ended)return;
-    if(this.level!==g.i||this.L!==g.L){this.level=g.i;this.L=g.L;this.plan=this.goals().filter(x=>!x.extra||this.o.wander&&W.rand()<(this.o.extra??.85));this.way=null;this.waitT=2.5;this.falls=g.falls;this.stepOK=true;this.lossT=g.t;}
+    if(this.level!==g.i||this.L!==g.L){this.level=g.i;this.L=g.L;this.plan=this.goals().filter(x=>!x.extra||this.o.wander&&world.rand()<(this.o.extra??.85));this.way=null;this.waitT=2.5;this.falls=g.falls;this.stepOK=true;this.lossT=g.t;}
     k.F=k.L=k.R=k.Z=k.H=false;
     if(g.busy||g.L.pinned)return;
     if(g.falls>this.falls){this.falls=g.falls;this.way=null;this.waitT=rnd(2,3.5);this.o.slip*=.5;this.o.care*=1.06;// go back to the first goal still ahead
@@ -36,7 +36,7 @@ class Player{
     if(g.i===6&&!g.G.charlie.off){const C=g.G.charlie,cd=hyp(C.x-m.x,C.z-m.z);if(cd<4.4&&m.air>.12&&(this.hold=(this.hold||0)+dt)>.5){if(!(this.dodge>0)){k.Z=true;if(!this.exposed())return;}}else if(cd>5)this.hold=0;}
     if(D.alert&&g.i!==5){this.calm=0;this.still=1;if(D.near<6&&m.air>.2)k.Z=g.t%9<5;this.waitT=Math.max(this.waitT,1);if(g.i!==6)return;}
     if(this.aim){const a=((this.aim.h-m.h)%6.2832+9.4248)%6.2832-3.1416;if(Math.abs(a)>.4){if(!g.turning)k[a<0?'L':'R']=true;return;}if(g.turning)return;g.taps.push('T');this.aim=null;this.waitT=1.6;return;}
-    if(this.waitT>0){this.waitT-=dt;if(this.z===undefined)this.z=W.rand()<.4;if(this.z&&m.air>.45&&this.waitT>.4)k.Z=true;return;}this.z=undefined;
+    if(this.waitT>0){this.waitT-=dt;if(this.z===undefined)this.z=world.rand()<.4;if(this.z&&m.air>.45&&this.waitT>.4)k.Z=true;return;}this.z=undefined;
     const q=this.plan[0];if(!q){k.F=false;return;}
     if(q.until){if(q.until(g))this.plan.shift();return;}
     if(q.door!==undefined){const d=w.doors[q.door];if(!d.open){g.taps.push('I');this.waitT=.9;this.tries=(this.tries||0)+1;if(this.tries>4)this.next(q);}else this.next(q);return;}
@@ -61,10 +61,10 @@ class Player{
     const g=this.g,w=g.w,m=w.me;
     // Is it a good moment? People judge it by ear, roughly.
     this.judge=(this.judge||0)-dt;
-    if(this.judge<=0){this.judge=rnd(.22,.42);this.slipped=W.rand()<this.o.slip*.22;
+    if(this.judge<=0){this.judge=rnd(.22,.42);this.slipped=world.rand()<this.o.slip*.22;
       const a=w.audible(w.stepLoud()*this.o.care*(this.going?.94:1.08)),sus=Math.max(0,...w.guards.filter(q=>!q.off).map(q=>q.sus));
-      let go=a<1||sus<.05&&a<1.25&&w.guards.some(q=>q.state!=='alert')&&W.rand()<.10||this.slipped;
-      if(g.i===4){const b=g.masks.bell;go=b.level>.45&&(L_left(g)>0||g.L.next>4.4)||a<.8||this.slipped&&W.rand()<.4;}
+      let go=a<1||sus<.05&&a<1.25&&w.guards.some(q=>q.state!=='alert')&&world.rand()<.10||this.slipped;
+      if(g.i===4){const b=g.masks.bell;go=b.level>.45&&(L_left(g)>0||g.L.next>4.4)||a<.8||this.slipped&&world.rand()<.4;}
       if(g.i===2&&w.masks[0].on===false&&a>.85&&!this.slipped)go=false;
       if(g.i===6&&!g.G.charlie.off){const C=g.G.charlie,d=hyp(C.x-m.x,C.z-m.z);go=a<1||d>7.5||this.exposed()&&d>3;}
       if(bold&&g.i===8)go=true;

@@ -402,5 +402,145 @@
  "h_dull": [
   "finn",
   "Dull means blocked. Turn until it's clear, then walk."
+ ],
+ "f2_pipes": [
+  "finn",
+  "Two pipes out of there. Click into each. A short whistle's a dead end. A long one goes somewhere."
+ ],
+ "f_lake_in": [
+  "finn",
+  "Cold night, flat water. Sound skates across it. Listen. That's the far bank, and it's two hundred metres off."
+ ],
+ "lk_d1": [
+  "dunn",
+  "They've put the Listener in the quiet room, ma'am. He asked for it."
+ ],
+ "lk_e1": [
+  "examiner",
+  "He did not ask. He begged. There is a difference."
+ ],
+ "lk_d2": [
+  "dunn",
+  "And the record, ma'am?"
+ ],
+ "lk_e2": [
+  "examiner",
+  "In the archive, behind him. Where nobody with a pulse could reach it."
+ ],
+ "lk_d3": [
+  "dunn",
+  "I've got a pulse, ma'am. Is that all right?"
+ ],
+ "f_lake_two": [
+  "finn",
+  "If we can hear them, they can hear you. There's a man on this bank, too. Wade in, then duck right under."
+ ],
+ "f_lake_under": [
+  "finn",
+  "I lost you completely then. So did he."
+ ],
+ "f_lake_out": [
+  "finn",
+  "That's the water gate. Lantern House is right on top of you."
+ ],
+ "h_water": [
+  "finn",
+  "Duck under where it's deep, and swim. Come up before your air runs out."
+ ],
+ "b_fish": [
+  "brute",
+  "Fish."
+ ],
+ "f_dead_in": [
+  "finn",
+  "I don't like this room. Click. Go on. Nothing comes back. You'll only hear what's making a noise."
+ ],
+ "f_dead_talk": [
+  "finn",
+  "They'd hear a sock on that floor. Move while they're talking. Stop when they stop."
+ ],
+ "e_d1": [
+  "examiner",
+  "What do you hear?"
+ ],
+ "c_d1": [
+  "charlie",
+  "Your watch. Your left shoe. You've had it mended twice, and it still squeaks."
+ ],
+ "e_d2": [
+  "examiner",
+  "Go on. Everything."
+ ],
+ "c_d2": [
+  "charlie",
+  "The lamp on the wall. It's singing to itself. One high note, and a little one underneath, like a child copying its mother."
+ ],
+ "e_d3": [
+  "examiner",
+  "And further off?"
+ ],
+ "c_d3": [
+  "charlie",
+  "There isn't any further off. You've built a room without one. That's why I like it. It's the only place I get any sleep."
+ ],
+ "e_d4": [
+  "examiner",
+  "Is there anyone else in this room?"
+ ],
+ "c_d4": [
+  "charlie",
+  "There's a heart going too fast. I've been listening to it for a while now. It sounds like somebody I used to know."
+ ],
+ "e_d5": [
+  "examiner",
+  "Whose heart?"
+ ],
+ "c_d5": [
+  "charlie",
+  "Mine. I expect it's mine. Everybody's frightened in here. You should hear yours."
+ ],
+ "e_d6": [
+  "examiner",
+  "Then we shall be here all night."
+ ],
+ "c_d6": [
+  "charlie",
+  "Then I'll tell you about the sea. I went once, with my brother. He shouted at it, and it shouted back, and he laughed so much he fell over."
+ ],
+ "e_d7": [
+  "examiner",
+  "Enough about the sea."
+ ],
+ "c_d7": [
+  "charlie",
+  "He was always loud. We had a game. Whoever made a noise first, lost. He never won. Not once."
+ ],
+ "f_dead_out": [
+  "finn",
+  "He knew you were there. He knew the whole time, and he kept on talking."
+ ],
+ "f_tank_in": [
+  "finn",
+  "That's the old oil tank. Drop a pin in there on Monday and it's still ringing on Tuesday. So hit something, and move while it rings."
+ ],
+ "f_tank_more": [
+  "finn",
+  "It's dying away. Slow down, or hit it again."
+ ],
+ "b_tank": [
+  "brute",
+  "Where's that coming from?"
+ ],
+ "b_tank2": [
+  "brute",
+  "It's all round me."
+ ],
+ "f_tank_out": [
+  "finn",
+  "They'll be hearing that till Christmas."
+ ],
+ "h_tank": [
+  "finn",
+  "Bang on the tank, then go while it's loud. Stop before it fades."
  ]
 }
