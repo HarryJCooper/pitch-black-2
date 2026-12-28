@@ -322,10 +322,10 @@
  "d5_a": {
   "speaker": "dunn",
   "text": "Who's that? You're right behind me.",
-  "take": 2,
+  "take": 0,
   "engine": "voxcpm",
-  "seconds": 1.72,
-  "similar": 0.985
+  "seconds": 1.67,
+  "similar": 0.987
  },
  "d5_b": {
   "speaker": "dunn",
@@ -831,6 +831,22 @@
   "seconds": 4.51,
   "similar": 0.992
  },
+ "lk_d3": {
+  "speaker": "dunn",
+  "text": "I've got a pulse, ma'am. Is that all right?",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 2.2,
+  "similar": 0.989
+ },
+ "f_lake_two": {
+  "speaker": "finn",
+  "text": "If we can hear them, they can hear you. There's a man on this bank, too. Wade in, then duck right under.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 5.68,
+  "similar": 0.992
+ },
  "f_lake_under": {
   "speaker": "finn",
   "text": "I lost you completely then. So did he.",
@@ -838,6 +854,14 @@
   "engine": "voxcpm",
   "seconds": 2.63,
   "similar": 0.991
+ },
+ "f_lake_out": {
+  "speaker": "finn",
+  "text": "That's the water gate. Lantern House is right on top of you.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 3.62,
+  "similar": 0.99
  },
  "h_water": {
   "speaker": "finn",
