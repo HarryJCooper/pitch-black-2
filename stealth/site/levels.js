@@ -298,13 +298,13 @@ S.push({title:'The Listener',make(){
     sounds:[{n:'ward_clock',x:0,z:-40.2,y:.3,g:1.1,ref:7},{n:'ep_archive_paper',x:-11,z:-12,y:1,g:.0,ref:2}],masks:[],
     items:[{id:'record',x:0,z:-39.4,auto:true,r:1.5,use(g){g.own('cylinder_set',.8);}},stone('pin',10.8,-21,2)],
     guards:[{id:'charlie',who:'charlie',x:0,z:-27,silent:true,ears:1.15,speed:.9,route:[{x:0,z:-21.6},{x:-9,z:-26.6},{x:8,z:-31.5},{x:-1,z:-11.7},{x:9.5,z:-16.5},{x:-5,z:-16.6}],wait:[1.5,3],bark:(k)=>({huh:'c6_c',no:'c6_e',near:null,stone:null})[k]??undefined,got:'c6_got'}],
-    checks:[[0,1.4,0],[-6.5,-11.7,0,m=>m.room==='stacks'&&m.z<-10.4],[0,-21.7,0,m=>m.z<-20.4&&m.room==='stacks'],[0,-35.4,0,m=>m.room==='vault']]};
+    checks:[[0,1.4,0],[-6.5,-11.7,0,m=>m.room==='stacks'&&m.z<-10.4],[0,-15.4,0,m=>m.room==='stacks'&&m.z<-15],[0,-21.7,0,m=>m.z<-20.4&&m.room==='stacks'],[0,-35.4,0,m=>m.room==='vault']]};
   const say=[0,0];
   L.tick=(g,dt)=>{
     const C=g.G.charlie,m=g.w.me;if(C.off)return;
     L.next=(L.next??3)-dt;
     if(L.next<0&&C.state!=='caught'&&!g.busy){
-      L.next=rnd(4.6,6.2);L.shots=3;L.shot=0;L.seen=0;}
+      L.next=rnd(4.6,6.2)+Math.min(4,(L.falls||0)*1.1);L.shots=3;L.shot=0;L.seen=0;}
     if(L.shots>0&&(L.shot-=dt)<=0){L.shots--;L.shot=.34;
       g.fx('click3',{follow:C,y:.2,g:1.5,ref:7,wet:.8,maxOcc:.8});
       // His echo off you, if there is nothing in between.
@@ -319,6 +319,8 @@ S.push({title:'The Listener',make(){
     if(g.held&&m.held>4.5&&!L.creep&&hyp(C.x-m.x,C.z-m.z)<4.2&&C.state!=='alert'&&!g.now){L.creep=true;g.bark(C,'c6_d');}
   };
   L.onReset=g=>{const C=g.G.charlie,m=g.w.me;C.sure=0;L.next=5;
+    // Each time he finds you he gets a little easier to slip past, so nobody is stuck here.
+    if(g.t>5)L.falls=(L.falls||0)+1;C.ears=1.15*Math.max(.6,1-.12*(L.falls||0));
     // Start him at the far end of his round, so nobody wakes up in his arms.
     const far=C.route.map((p,i)=>[hyp(p.x-m.x,p.z-m.z),i]).sort((a,b)=>b[0]-a[0]),f=pick(far.slice(0,3))[1];Object.assign(C,{x:C.route[f].x,z:C.route[f].z,i:(f+1)%C.route.length,room:'stacks'});};
   L.script=async g=>{
