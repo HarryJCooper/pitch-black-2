@@ -19,9 +19,12 @@ enum SelfTest {
         out.files=files.length;
         // Episode 2: {name:[pack,start,length]}. Audio Pong: {pack:{name:[start,length]}}.
         const isEp=files.includes('audio/scene1.flac');
-        const clips=isEp?Object.entries(PB.index).map(([n,a])=>[n,'audio/scene'+(a[0]+1)+'.flac',a[1],a[2]]):Object.entries(PB.index).flatMap(([p,m])=>Object.entries(m).map(([n,a])=>[n,'audio/'+p+'.mp3',a[0],a[1]]));
+        // Hush: one long store cut into parts, {name:[start,length]}.
+        const hush=typeof HUSH_DATA!=='undefined';
+        if(hush){const got=await Promise.all(HUSH_DATA.parts.map(async p=>new Uint8Array(await (await fetch(p)).arrayBuffer())));const all=new Uint8Array(HUSH_DATA.size);got.forEach((b,i)=>all.set(b,i*HUSH_DATA.part));globalThis.hushStore=all.buffer;}
+        const clips=hush?Object.entries(HUSH_DATA.index).map(([n,a])=>[n,'hush',a[0],a[1]]):isEp?Object.entries(PB.index).map(([n,a])=>[n,'audio/scene'+(a[0]+1)+'.flac',a[1],a[2]]):Object.entries(PB.index).flatMap(([p,m])=>Object.entries(m).map(([n,a])=>[n,'audio/'+p+'.mp3',a[0],a[1]]));
         clips.sort((x,y)=>x[1]<y[1]?-1:x[1]>y[1]?1:0);out.index=clips.length;
-        const packs={};
+        const packs=hush?{hush:globalThis.hushStore}:{};
         for(const [n,src,from,len] of clips)try{
           if(!packs[src]){for(const k in packs)delete packs[k];const r=await fetch(src);if(!r.ok)throw Error(src+' '+r.status);packs[src]=await r.arrayBuffer();}
           const b=await off.decodeAudioData(packs[src].slice(from,from+len));

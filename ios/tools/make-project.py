@@ -3,7 +3,8 @@ import os,sys
 root=sys.argv[1]; ids={}
 def i(k): return ids.setdefault(k,'B1%022X'%(len(ids)+1))
 T=[('Episode2','PitchBlackEpisode2','com.purplejam.pitchblack.episode2','Pitch Black 2','$(SRCROOT)/games/episode2',''),
-   ('AudioPong','PitchBlackAudioPong','com.purplejam.pitchblack.audiopong2','Audio Pong 2','$(SRCROOT)/games/audiopong','INFOPLIST_KEY_NSMicrophoneUsageDescription = "Your friend hears you talk during an online match. Nothing is recorded."; ')]
+   ('AudioPong','PitchBlackAudioPong','com.purplejam.pitchblack.audiopong2','Audio Pong 2','$(SRCROOT)/games/audiopong','INFOPLIST_KEY_NSMicrophoneUsageDescription = "Your friend hears you talk during an online match. Nothing is recorded."; '),
+   ('Hush','PitchBlackHush','com.purplejam.pitchblack.hush','Hush','$(SRCROOT)/games/hush','')]
 o=[];a=o.append
 a(f"{i('shared')} = {{isa = PBXFileSystemSynchronizedRootGroup; path = Shared; sourceTree = \"<group>\"; }};")
 kids=[i('shared')];prods=[];targets=[]
