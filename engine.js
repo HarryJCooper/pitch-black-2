@@ -627,7 +627,7 @@ class Src {
     if(this.ownFoot||this.footResidue){
       const [secs,wet]=PB.roomNow||[1,.3];
       // Small hard rooms answer at once and loudly. Padded rooms and open ground do not answer at all.
-      return wet<.055?.5:secs<1.25?.95*clamp(.62/wet,1,3.4):.95;
+      return wet<.055?.5:secs<1.25?.7*clamp(.62/wet,1,3):.7;
     }
     return this.wet*(this.voiceRole?clamp(.5+d/11,.5,2.2):clamp(.8+d/11,.8,2.5));
   }
@@ -636,7 +636,7 @@ class Src {
     if (!this.pan || this.dead || this.stopping) return;
     // In the acoustic world a sound arrives round corners and through walls,
     // from where it really seems to come from, instead of straight at you.
-    const heard=PB.acoustics?.hear(this);
+    const heard=this.heard=PB.acoustics?.hear(this);   // kept for Streamer mode
     const p = heard || (this.fix ? { r: this.x, f: -this.z, d: Math.hypot(this.x, this.z), a: Math.atan2(this.x, -this.z) } : rel(this.x, this.z));
     const y = heard ? heard.y : this.y, d = Math.hypot(heard ? heard.len : p.d, y); this.d = d; this.a = p.a;
     let far=this.ref / (this.ref + Math.max(0, d - 1));

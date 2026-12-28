@@ -17,14 +17,19 @@ const PLACES={
 const air=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255);
 // Scenes with walls that the game does not keep as a map: half the width of the passage.
 const LANES={nave:8,feet:4.5,'epA-arch':4.2,'epc-hunt':4.2,'epc-rail':2.6,'epc-passage':2.3,'epc-cross':6,'epc-span':1.1};
-let lane=null,laneKey='';
+let lane=null,laneKey='',built=null,rooms=null;
 function room(){
   if(PB.map?.rects)return PB.map.rects;
+  // The acoustic world knows its own rooms, wherever the player walks about in them.
+  const space=PB.acoustics?.active&&!PB.acoustics.place.ear&&PB.acoustics.world.space;
+  if(space){if(space!==built){built=space;rooms=space.rooms.map(r=>[r.x[0]-.1,r.x[1]+.1,r.z[0]-.1,r.z[1]+.1]);}return rooms;}
   const half=S.world?.phase==='chase'?2.6:LANES[S.mode];if(!half)return null;
   const z=Math.round(me.z/8)*8,key=half+','+z;if(key!==laneKey){laneKey=key;lane=[[-half,half,z-34,z+18]];}return lane;
 }
 // Sounds that travel with the player sit very close. They are moved outwards so that left is seen as left.
 function place(s){
+  // In the acoustic world a sound arrives from the doorway or the wall it came through, so that is where the light is.
+  if(s.heard&&PB.acoustics?.active)return [me.x+s.heard.r*Math.cos(me.h)+s.heard.f*Math.sin(me.h),me.z+s.heard.r*Math.sin(me.h)-s.heard.f*Math.cos(me.h)];
   if(!s.fix)return [s.x||0,s.z||0];
   let r=s.x||0,f=-(s.z||0);const d=Math.hypot(r,f);
   if(d<.06)return [me.x,me.z];
@@ -48,9 +53,11 @@ ST.draw=dt=>{
   for(const s of PB.srcs){
     if(s.dead||s.stopping&&!s.dur||s.routeFrom)continue;
     const {level,tone,kick}=LIGHT.hear(s,now);if(level<.0004)continue;
-    const loud=level*(s.g??1)*(s.trim??1);
+    const heard=PB.acoustics?.active?s.heard:null,loud=level*(s.g??1)*(s.trim??1)*(s.placeGain??1)*(heard?heard.g:1);
+    // Something hidden brightens the air a little and nothing more: that it rings can be seen, but not where.
+    if(s.hidden){bed+=level*.12;continue;}
     if(s.mode==='bed'||s.mode==='music'){bed+=loud;continue;}
-    const muffled=Math.max(s.occ||0,s.fix||s.skipMap&&!s.occ?0:s.wallOcc||0),voice=!!s.voiceRole;
+    const muffled=PB.acoustics?.active?heard?clamp(Math.log2(20000/(1+heard.len*.05)/heard.cut)/6,0,.8):0:Math.max(s.occ||0,s.fix||s.skipMap&&!s.occ?0:s.wallOcc||0),voice=!!s.voiceRole;
     const [x,z]=place(s),far=Math.hypot(x-me.x,z-me.z);if(far>60)continue;
     // Muffled light is dimmer, redder and wider. What is far away over water is brought to the edge of sight.
     let X=x,Z=z;if(far>19){X=me.x+(x-me.x)/far*19;Z=me.z+(z-me.z)/far*19;}
@@ -58,10 +65,10 @@ ST.draw=dt=>{
     LIGHT.emit(X,Z,(voice?.75:.5)+(1-tone)*.8+muffled*1.1,LIGHT.hue(tone*(1-.45*muffled)+(voice?.06:0),tint,voice?.3:.5),strength*26,Math.min(.5,kick*(s.g??1)*(s.trim??1)*(1-.8*muffled)*2.2));
   }
   haze+=(Math.min(1,bed*5)-haze)*Math.min(1,dt*3);
-  const hangs=clamp(PB.hangs||.6,.2,6),wide=!!PB.map||!!LANES[S.mode];
+  const dead=PB.acoustics?.active?PB.acoustics.world.here?.dead:PB.hangs<.15,hangs=clamp(PB.hangs||.6,.2,6),wide=!!PB.map||!!LANES[S.mode];
   // Light dies away towards the colour of the place, as embers do.
   const last=tint.map(v=>.45+v*.75);
-  LIGHT.draw(g,w,h,dt,{sharp:ST.sharp,plain:ST.plain,seed:S.scene*3+1,loose:wide?1:.55,even:/^(arena|spar)$/.test(S.mode)?.12:0,x:px,z:pz,turn,last,glow:tint,back:wide?9.5:7.5,up:wide?6.6:4.8,tilt:wide?.5:.42,lens:h>w?.8:1.05,horizon:.05,fade:clamp(.3+hangs*.32,.35,1.7),air:air(dark).map(v=>v*(.55+haze*3)),gain:1,tall:clamp(1.8+hangs*.6,2,4)});
+  LIGHT.draw(g,w,h,dt,{sharp:ST.sharp,plain:ST.plain,seed:S.scene*3+1,loose:wide?1:.55,even:/^(arena|spar)$/.test(S.mode)?.12:0,x:px,z:pz,turn,last,glow:tint,back:wide?9.5:7.5,up:wide?6.6:4.8,tilt:wide?.5:.42,lens:h>w?.8:1.05,horizon:.05,fade:dead?.14:clamp(.3+hangs*.32,.35,1.7),air:air(dark).map(v=>v*((dead?.3:.55)+haze*3)),gain:1,tall:clamp(1.8+hangs*.6,2,4)});
   if(title&&title.t<5.5){title.t+=dt;const a=Math.min(1,title.t/1.6)*clamp((5.5-title.t)/2,0,1);g.globalAlpha=a*.8;g.fillStyle='#efe2d3';g.textAlign='center';g.textBaseline='middle';g.font=`400 ${clamp(h*.034,17,30)}px "Atkinson Hyperlegible",sans-serif`;g.letterSpacing='.14em';g.fillText(title.name,w/2,h*.44);g.letterSpacing='0px';g.globalAlpha=1;}
   ST.note(note());
 };
@@ -81,11 +88,17 @@ const NOTE={
 };
 const LESSON={clear:'One doorway is open and rings out. The other is blocked, so its bell is dull.',tune:'Each door sings a note. The tune says which door comes next.',notes:'A machine teaches three notes: low, middle, high.',wake:'A schoolroom, buried under the station. Something in here is still ticking.',hall:'The end of the lesson. Something else is ticking in a side room.',door:'A door that only opens from the other side.',voice:'Turn until the recorded voice is straight ahead.',
   explore:'The pumping station has fallen. Look around by ear: rushing water, knocking, a radio.',shore:'A reservoir at night. Voices carry right across still water.',tank:'An iron tank, where every sound lasts. Strike a pipe, then walk while it roars.'};
-const HUSH='Somebody is listening. Walk while something louder hides your steps, or throw a stone to send him the wrong way.',CLICK='One click of the tongue. The walls answer, so the room can be measured by ear.';
+const HUSH='Somebody is listening. Walk while something louder hides your steps, or throw a stone as a decoy.',CLICK='One click of the tongue. The walls answer, so the room can be measured by ear.';
 const FEET={creep:'Tap left foot, right foot. Slowly: he can hear, and he can’t see.',chase:'Left, right, left, right to run. Follow the air at each turning.','escape-care':'Small, slow steps. Give him room.',lesson:'Left foot, then right foot. That is how you walk down here.'};
+// Some places hide nobody's steps, and one carries them all the way round.
+function hush(W){
+  if(W.area==='The rotunda')return 'A whispering gallery. The round wall carries every step to the far side, so the middle is safer.';
+  if(W.area==='Padded hall')return 'A padded hall, where nothing echoes. The listener has to be close to hear a step, and is just as hard to hear.';
+  return W.quiet.masked?HUSH:'Somebody is listening, and nothing here hides a footstep. Throw a stone as a decoy.';
+}
 function note(){
   const W=S.world,m=S.mode;
-  return W?.charlieLoad!==undefined&&m==='epc-span'?'Lifting a beam between two people. Hold it level.':m==='feet'?FEET[W?.phase]||FEET.lesson:m==='walk'&&W?.quiet?.inside?HUSH:m==='walk'&&PB.held.Z&&PB.map?CLICK:W?.part==='e'&&LESSON[W.phase]&&/^(walk|bells|epb-bearing|none|skip)$/.test(m)?LESSON[W.phase]:NOTE[m]||'';
+  return W?.charlieLoad!==undefined&&m==='epc-span'?'Lifting a beam between two people. Hold it level.':m==='feet'?FEET[W?.phase]||FEET.lesson:m==='walk'&&W?.quiet?.inside?hush(W):m==='walk'&&PB.held.Z&&PB.map?CLICK:W?.part==='e'&&LESSON[W.phase]&&/^(walk|bells|epb-bearing|none|skip)$/.test(m)?LESSON[W.phase]:NOTE[m]||'';
 }
 ST.start();
 }

@@ -2286,13 +2286,20 @@
     "encoded_sha256": "e4fd11c1866851bcbc9b29702c40ddaa1c985f1d569171c8349fa8622b61f0d6"
   },
   "v_u15": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 6,
-    "source_slice_sha256": "a4a4e9cdafa14a033e7c2c1d8c4c602f436f0244507118db0a8af6cd1007dfc0",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 48431,
-    "encoded_sha256": "10abd7c1e0cf069d2ff1362d989d6c47692fc94a1e4d3d7cb489cf6683dbf874"
+    "frames": 43649,
+    "speaker": "pro",
+    "text": "There. The vault.",
+    "reference_clip": "v_a3",
+    "reference_sha256": "f110b5515dde82b3a21b52e85b5733ddf668941a3abbffd3d5236b7f4e2adccf",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "26f1153f1d5d0a148972840720eb6190409f48c7622d2b271b4e46a54968c9b2",
+    "processedPCM_SHA256": "cb276783b2196c0d1223a45f1ca560c7a0baa09723c2752586882e2d2425caf6",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 61
   },
   "v_x3": {
     "made_by": "pass10/voices.py",
@@ -2768,13 +2775,20 @@
     "encoded_sha256": "50d970e2005602345adf3605bdc944d08d10716f672ea4580f71396da30f0db9"
   },
   "v_kb": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 7,
-    "source_slice_sha256": "3b540674d497b9ddd4574f838a8f8905c7c44fa78e5dfd73865a4214c6ea5ea8",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 44399,
-    "encoded_sha256": "e7fb0973cef6f3e8a4f9e82c19c815631d0585467a12656cf8b9513c1fd9bb9d"
+    "frames": 45275,
+    "speaker": "pro",
+    "text": "No. Listen again.",
+    "reference_clip": "v_a3",
+    "reference_sha256": "f110b5515dde82b3a21b52e85b5733ddf668941a3abbffd3d5236b7f4e2adccf",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "c150ee90d190a9e0c4271b34485f899f32211abd5f420f5dfc379b536c08ea46",
+    "processedPCM_SHA256": "d22734e653a75799f988a3ef790b7c4fb18f3b5ee5acbba618ecc4a1cff29813",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 66
   },
   "chime0": {
     "class": "original composition or procedural / sourced CC0 replacement",
@@ -7944,13 +7958,20 @@
     "encoded_sha256": "ac0eac47dade13afee8a3722d98d6763d03b6e395f3d5d77349ace6966cd9886"
   },
   "v_epc_t29": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 19,
-    "source_slice_sha256": "8aa87ec36b9abaa5faa108cbddf09d72d1cb9a93fc7c458f5e97393b89e0b4f8",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 36911,
-    "encoded_sha256": "8a1b6ab8afdbcbf4f27fcbf93ea47e4d572ec3cbaad126087557fb4c51a31f01"
+    "frames": 36131,
+    "speaker": "pro",
+    "text": "He knew to come down here.",
+    "reference_clip": "v_a3",
+    "reference_sha256": "f110b5515dde82b3a21b52e85b5733ddf668941a3abbffd3d5236b7f4e2adccf",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "4dbda65c149dcb0690d53d6a6d7e9b69c30a911f2bd0f4bae158234f70569ccf",
+    "processedPCM_SHA256": "bea910c137310c6fc67779dc6008e3c428482b6785522177ae869b1a2381d9b8",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 116
   },
   "v_epc_t30": {
     "class": "locally generated original Qwen dialogue",
@@ -8345,22 +8366,36 @@
     "text": "Use Forward along the rail. When I tap to the left or right, follow that side. If I stop tapping, stop walking. There are breaks in the rail."
   },
   "v_epc_h13": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 19,
-    "source_slice_sha256": "e0b6b9067414b939e501c1b760fe30ff5757c9d427f80c3ad9e4520dd12b0125",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 27119,
-    "encoded_sha256": "996892b62fbd9adc759598f7d4b607d197a723ea4e3b7ec05ed5e6a318df6e9d"
+    "frames": 21124,
+    "speaker": "pro",
+    "text": "Don't let go.",
+    "reference_clip": "v_a3",
+    "reference_sha256": "f110b5515dde82b3a21b52e85b5733ddf668941a3abbffd3d5236b7f4e2adccf",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "26a2ddd9e59ed29ade37008e5f3d799824210b4344d0d37f9efd3feed566f5a0",
+    "processedPCM_SHA256": "a09d737d54cd0ab3143cfe403a738418966f83f20a65f3acd4b61e21f2763580",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 75
   },
   "v_epc_h14": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 19,
-    "source_slice_sha256": "53728c05b46b6b976bba72368ac8208af13f76a44b3119fc85f6c76296eea899",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 19631,
-    "encoded_sha256": "f39ccfb536336f8c141728af144e19dba4c62c52c532bea9bee4ae3cd6b91706"
+    "frames": 18612,
+    "speaker": "cha",
+    "text": "Not yet.",
+    "reference_clip": "v_h1",
+    "reference_sha256": "20ce6b4dfd355c65125aec504b3503c261f3737d80ea0bd8f1d005a1c1535c11",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "fa114f67a80c6da4a938881d828f869bfe3878173ae7a6d3be61b9aac6b7ac67",
+    "processedPCM_SHA256": "a67923970dc26b36a985ef5664b7aeb551262724247a48ff82602b37889fb4b2",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 75
   },
   "v_epc_h15": {
     "class": "locally generated original Qwen dialogue",
@@ -16872,21 +16907,20 @@
     "processedPCM_SHA256": "8497416cde57d07897dae48f69394d83be5a9b5bedde321617eec519076a6baa"
   },
   "v_no_you": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 48,
-    "source_slice_sha256": "00a2f9f041a15679209177475c378210f1e58032bdadc802ea3205cd58b3a247",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 19200,
-    "encoded_sha256": "214a54585ffdd4c555e554e17512ffd6dd248dc91ebb54077ed7b9e5e1b47d5e",
+    "frames": 20300,
     "speaker": "pro",
     "text": "Where am I?",
-    "direction": "Waking from sleep, dry throat, quiet startled thought. Quick question.",
-    "model_revision": "5c390979e4b93af5f2932f90742ca99c7dd04687",
-    "source": "overnight/render.py and exact lines.json, same bespoke original synthetic cast",
-    "quietSpanEdits": [],
-    "tempo": 1.0,
-    "processedPCM_SHA256": "747a0cd9c05594338df0a3c97359a71544c4c59a575ad703cd46036c28d05025"
+    "reference_clip": "v_a3",
+    "reference_sha256": "f110b5515dde82b3a21b52e85b5733ddf668941a3abbffd3d5236b7f4e2adccf",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "e1079d5255193bd2be39b4531fbb375abcdebf4c517748a070520dd953fe866b",
+    "processedPCM_SHA256": "7fb6c649ecb32fb0a9c390f179193ed2ea9e2d3c0ca8d2ffc20e3ff7461d87db",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 121
   },
   "v_no_memory": {
     "class": "locally generated original Qwen dialogue",
@@ -35043,27 +35077,20 @@
     ]
   },
   "v_nu_v_recognised": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 63,
-    "source_slice_sha256": "afc2b0de8a3a68421cc35fc4d1ec963bfb1147bfb9e75070b380e111c7efb87f",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 97079,
-    "encoded_sha256": "cc77ed456ebcd14e89c3cf098a1bec0b99ccf610ef0581e7286ab6be3d6df429",
+    "frames": 66895,
     "speaker": "pro",
     "text": "No. No, I know that tune.",
-    "made_by": "pass9/lines.py",
-    "original_clip": "v_s4",
-    "original_sha256": "62aff7bd93b2cda420ec13f7014a673061773d58d799ec4dee925182b9d3984c",
-    "source_frames": [
-      [
-        26232,
-        123311
-      ]
-    ],
-    "source": "Excerpt from the original supplied performance",
-    "processedPCM_SHA256": "8de38aeb06bcb13534845c41344e90c310abd22e1878cdae1a3b54833de323b0",
-    "quietSpanEdits": []
+    "reference_clip": "v_a3",
+    "reference_sha256": "f110b5515dde82b3a21b52e85b5733ddf668941a3abbffd3d5236b7f4e2adccf",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "45dcd6794e684a9faccb975bd8db13cfac9e4f3d3e969b5005201cf766cddc51",
+    "processedPCM_SHA256": "0e7cf03a94916dc733ec5ad0fc5ece1944db5f6e9b88af3b86f4306322dcb1a0",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 68
   },
   "v_nc_b_deck": {
     "class": "locally generated original Qwen dialogue",
@@ -41558,5 +41585,257 @@
     "processedPCM_SHA256": "bd15b3d573815106c0917e6025141d1ad6e874151dd5f8ba65abbd3443d8f0fe",
     "class": "locally generated original Qwen dialogue",
     "source_pack": 152
+  },
+  "air_school": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 154,
+    "encoded_sha256": "b003b1128e47541209d4554015b93e5a82a808cdcdd1a9f89feea7c0dc1a2b98"
+  },
+  "air_rubble": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 155,
+    "encoded_sha256": "e5c25b550352d3dbaffbe2c4f13d1a4e3d5d10af6172e724ddf269adb6938bbd"
+  },
+  "air_sluice": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 156,
+    "encoded_sha256": "1386c9e917651d7983ffa9c93c72d4edc41c2c07812de5c79c4f19817c995c28"
+  },
+  "air_night": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 157,
+    "encoded_sha256": "2f3b6851a087a92032ffb93d1de3bb6a5e4d31f741a8cf3f274fcdfccadf7d9e"
+  },
+  "air_rail": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 158,
+    "encoded_sha256": "eeadc37f8dd999ab68757b33fc06cfe78ca6ecf6ba1908dd35eae6434e78eda8"
+  },
+  "air_arcade": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 159,
+    "encoded_sha256": "2dc53bd8ec955b1674266209ec53ac05beef43e5efd9f968946b7d36c12b2fec"
+  },
+  "air_radio": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 160,
+    "encoded_sha256": "b869582a7204886504b89c3086ba32a5845eb7dfa327bde8d04be39772f2bb67"
+  },
+  "air_organ": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 161,
+    "encoded_sha256": "aa6c0936cd1cd1f69c9979e612ea1fe120af2aade2664c2bbed85e9f994af50b"
+  },
+  "air_clerks": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 162,
+    "encoded_sha256": "d1918da4ccbe39740e5d414c0d08209a0810feedea2e177283fa6276bc2d16ed"
+  },
+  "air_turbine": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 163,
+    "encoded_sha256": "316c8af44bffaa9e9483a847710c5f2d10f4267ef7e9655b8a9429ddc51e1646"
+  },
+  "air_breath": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 164,
+    "encoded_sha256": "39203b5411cf51dbda0fe2440d695582d902cd3b6d8b54ee1a727b2dd993c837"
+  },
+  "air_locks": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 165,
+    "encoded_sha256": "23d888ebe72f3185aea8d2b4217042ffb3ce5e4f78f7f82a0d5b46463676d6c7"
+  },
+  "air_howl": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 166,
+    "encoded_sha256": "434bf3279218d109ee10820277240091adde7f232cca5d2893e2c146ae438127"
+  },
+  "air_wires": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 167,
+    "encoded_sha256": "b69fe4c2a46dd0deda6e84c7975647445b548d8a9b802495419a929110e4905e"
+  },
+  "air_rain": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 168,
+    "encoded_sha256": "00bd9a2713f52f4cc60d70fedaec689f8405ffcf7a6d43855ca634d02346e47e"
+  },
+  "air_alarm": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 169,
+    "encoded_sha256": "2253d2a7ca35a9f0f841776197518869c4af5bafa9e3057097fab5140d06eac5"
+  },
+  "air_gears": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 170,
+    "encoded_sha256": "097a4e65c45bd46b38bbc8a5a11906522d198fff3f6c83171f5a736344a9e262"
+  },
+  "air_groan": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 171,
+    "encoded_sha256": "bf2934542c7120b77cc7f593783b43b5ed2d349fa2772107712e700346db9020"
+  },
+  "air_tombs": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 172,
+    "encoded_sha256": "b9661c3d0ea24363c963595fb1bc54f3fb6db9c54d875591335b14b84871c399"
+  },
+  "air_street": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 173,
+    "encoded_sha256": "c3970dfac3a15708c820f97b37dc3c4805787692b948338caabd6b898a8d60fe"
+  },
+  "v_nr_dome_finn": {
+    "made_by": "pass10/voices.py",
+    "rate": 24000,
+    "channels": 1,
+    "frames": 131644,
+    "speaker": "ear",
+    "text": "It's a whispering gallery. The wall carries every sound round to him. Keep to the middle.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "b4022b036b18d0ec8b2c862fd83d62180bf16fc76a2e4ab51ccce2926e0f81fc",
+    "processedPCM_SHA256": "f76457f7ca6740910357d443539fd3a5a39f649e54c774040b2d625f983ec0bb",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 174
+  },
+  "v_nr_ward_soft": {
+    "made_by": "pass10/voices.py",
+    "rate": 24000,
+    "channels": 1,
+    "frames": 124968,
+    "speaker": "ear",
+    "text": "The padding swallows everything. You won't hear him until he's close. Same goes for him.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "4403b6d81db3d6d00c4fd83ab670e7dca50a864ee506b487899cb26c14229531",
+    "processedPCM_SHA256": "bea7751559eb7de65c1b7e2ce4911639ed73684685bbd521a9e937b37e0ed403",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 174
   }
 }

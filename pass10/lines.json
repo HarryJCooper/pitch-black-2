@@ -346,5 +346,33 @@
  "nr_ward_soft": [
   "ear",
   "The padding swallows everything. You won't hear him until he's close. Same goes for him."
+ ],
+ "epc_t29": [
+  "pro",
+  "He knew to come down here."
+ ],
+ "no_you": [
+  "pro",
+  "Where am I?"
+ ],
+ "kb": [
+  "pro",
+  "No. Listen again."
+ ],
+ "epc_h14": [
+  "cha",
+  "Not yet."
+ ],
+ "u15": [
+  "pro",
+  "There. The vault."
+ ],
+ "epc_h13": [
+  "pro",
+  "Don't let go."
+ ],
+ "nu_v_recognised": [
+  "pro",
+  "No. No, I know that tune."
  ]
 }

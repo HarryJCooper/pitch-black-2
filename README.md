@@ -1,6 +1,6 @@
 # Pitch Black 2
 
-An audio-first adventure of about an hour: 20 chapters, played by ear with headphones. The game is plain JavaScript; the iPhone app is a thin wrapper around it. The newest version is 1.8.0. Tags mark each version.
+An audio-first adventure of about an hour: 21 chapters, played by ear with headphones. The game is plain JavaScript; the iPhone app is a thin wrapper around it. The newest version is 1.9.0. Tags mark each version.
 
 ## Play it
 ```sh
@@ -40,7 +40,7 @@ These are working notes. Older ones describe older versions, and some paths poin
 ## Change it
 ```sh
 npm install              # once, for the tests; they also need Google Chrome
-pass8/replay.sh check    # plays all 20 chapters, about 5 minutes; look for "BAD 0"
+pass8/replay.sh check    # plays all 21 chapters, about 5 minutes; look for "BAD 0"
 python3 rights/check_release.py
 ```
 Every new sound needs an entry in `rights/asset-register.json`. Keep the saved-progress names and the app's `pitchblack://localhost/` address, or players lose their place.

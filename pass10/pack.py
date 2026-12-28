@@ -12,7 +12,7 @@ R=Path(__file__).resolve().parents[1];D=R/'data.js';s=D.read_text()
 s=re.sub(r'\n// pass 10\n.*?// end pass 10\n','\n',s,flags=re.S)
 m=list(re.finditer(r'PB.index = (\{.*?\});',s,re.S))[-1];idx=json.loads(m[1]);reg=json.loads((R/'rights/asset-register.json').read_text())
 new={}
-for folder in('admitting','soles','steps'):
+for folder in('admitting','soles','steps','airs'):
     f=R/'output'/folder/'manifest.json'
     if f.exists():
         for row in json.loads(f.read_text()):
@@ -31,7 +31,7 @@ if (V/'chosen.json').exists():
         retakes['takes']['v_'+key]={k:c[k] for k in('speaker','text','ref','refText','refHash','seed','temperature')}|({'before':c['before']} if 'before' in c else {})|{'model':'mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c','keep':c['keep'],'level':round(loud(x),3),'trim':trim[key]}
         new['v_'+key]=(b,{'made_by':'pass10/voices.py','rate':24000,'channels':1,'frames':len(x),'speaker':c['speaker'],'text':c['text'],'reference_clip':c['ref'],'reference_sha256':c['refHash'],'manifest':'rights/retakes.json','source':'Qwen/Qwen3-TTS-12Hz-1.7B-Base','encoded_sha256':hashlib.sha256(b).hexdigest(),'processedPCM_SHA256':hashlib.sha256(pcm).hexdigest(),'class':'locally generated original Qwen dialogue'})
 DROP=['v_nr_door_directions']  # Mother's first take (v_e7) is used instead
-HOME=[(r'v_nr_(les|lake|tank|lock|dome|ward_soft)','lesson'),(r'v_nr_(yard|cover|rail_token)','yard'),(r'v_nr_(door|knock|stairs)','door'),(r'v_nr_pipes','v_nr_rail_letters'),(r'v_nr_watch','nr_watch'),(r'ward_','ward'),(r'sole_','sole')]
+HOME=[(r'v_nr_(les|lake|tank|lock|dome|ward_soft)','lesson'),(r'v_nr_(yard|cover|rail_token)','yard'),(r'v_nr_(door|knock|stairs)','door'),(r'v_nr_pipes','v_nr_rail_letters'),(r'v_nr_watch','nr_watch'),(r'air_','air_'),(r'ward_','ward'),(r'sole_','sole')]
 fresh={};last=max(v[0] for v in idx.values());touched={}
 def pack(i):
     if i not in touched:
@@ -41,13 +41,13 @@ for n,(b,row) in new.items():
     if n in idx:
         i=idx[n][0];rows=pack(i);touched[i]=[(k,b if k==n else x) for k,x in rows]
     else:
-        home=next(h for r,h in HOME if re.match(r,n))
+        home=next(n if h=='air_' else h for r,h in HOME if re.match(r,n))
         if home in idx:i=idx[home][0];pack(i)
         else:
             if home not in fresh:last+=1;fresh[home]=last;touched[last]=[]
             i=fresh[home]
         touched[i].append((n,b));idx[n]=[i,0,len(b)]
-    row['source_pack']=i+1;reg[n]=row
+    row['source_pack']=i+1;row.setdefault('encoded_sha256',hashlib.sha256(b).hexdigest());reg[n]=row
 for n in DROP:
     if n in idx:
         i=idx[n][0];touched[i]=[r for r in pack(i) if r[0]!=n];del idx[n];reg.pop(n);retakes['takes'].pop(n,None)
@@ -58,6 +58,6 @@ for i,rows in touched.items():
 s=s[:m.start(1)]+json.dumps(idx,separators=(',',':'))+s[m.end(1):]
 sizes=[(R/f'audio/scene{i+1}.flac').stat().st_size for i in range(max(v[0] for v in idx.values())+1)]
 s,k=re.subn(r'PB\.packSizes=\[[^\]]*\];',lambda _:'PB.packSizes='+json.dumps(sizes,separators=(',',':'))+';',s);assert k==1
-s=s.rstrip('\n')+'\n\n// pass 10\nObject.assign(PB.lines,'+json.dumps(lines,ensure_ascii=False,separators=(',',':'))+');\nObject.assign(PB.voiceTrim,'+json.dumps(trim,separators=(',',':'))+');\n// end pass 10\n'
+s=s.rstrip('\n')+'\n\n// pass 10\n'+''.join(f'PB.loops["{n}"] = 12;\n' for n in sorted(idx) if n.startswith('air_'))+'Object.assign(PB.lines,'+json.dumps(lines,ensure_ascii=False,separators=(',',':'))+');\nObject.assign(PB.voiceTrim,'+json.dumps(trim,separators=(',',':'))+');\n// end pass 10\n'
 D.write_text(s);(R/'rights/asset-register.json').write_text(json.dumps(reg,indent=2,ensure_ascii=False)+'\n');(R/'rights/retakes.json').write_text(json.dumps(retakes,indent=2,ensure_ascii=False)+'\n')
 print(len(new),'sounds placed;',len(idx),'in the game;',len(sizes),'packs; largest',max(sizes),'; new packs',fresh)
