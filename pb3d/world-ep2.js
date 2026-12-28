@@ -9,7 +9,7 @@
    If anything here fails, the chapter carries on with the old sound by itself. */
 'use strict';
 (()=>{
-  const CHAPTERS={nave:true,crypt:true,bells:true};
+  const CHAPTERS={nave:true,crypt:true,bells:true,ground:true};
   const KEY='pbcommercial.oldsound',{db}=PBSpace,{cutoff}=PBWorld,clamp=PB.clamp;
   const old=new Set((new URLSearchParams(location.search).get('oldsound')||(()=>{try{return localStorage.getItem(KEY)}catch{return ''}})()||'').split(',').filter(Boolean));
   let speed=2; /* 2 all of it, 1 lighter, 0 this phone can't: the old sound until the game is opened again */
@@ -227,7 +227,32 @@
      works backwards from the answer. Keep the sizes well apart: nobody can tell 5 seconds from 6. */
   const rings=t=>.7*Math.pow(t/.7,1/1.42);
   const across=(a,b,x,z,w,way='x',more={})=>({a,b,x,z,w,across:way,...more});
+  /* Any stretch made of plain rectangles and named zones, which is how quietCrossing and walkTo describe theirs. Each zone
+     becomes a room, with an opening wherever two of them meet. Walls are guessed from the floor and how bright the zone is
+     meant to be; a zone can say better with wall, high, open or dead. */
+  function ground({rects,zones}){
+    const C=.5,cell=new Map(),at=(x,z)=>rects.some(([a,b,c,d])=>x>=a&&x<=b&&z>=c&&z<=d)?zones.findIndex(q=>q.test(x,z)):-1;
+    const lo=[0,2].map(i=>Math.min(...rects.map(q=>q[i]))),hi=[1,3].map(i=>Math.max(...rects.map(q=>q[i])));
+    const box=zones.map(()=>null),gaps=new Map();
+    for(let x=lo[0]+C/2;x<hi[0];x+=C)for(let z=lo[1]+C/2;z<hi[1];z+=C){
+      const a=at(x,z);if(a<0)continue;
+      const b=box[a]||=[x,x,z,z];b[0]=Math.min(b[0],x);b[1]=Math.max(b[1],x);b[2]=Math.min(b[2],z);b[3]=Math.max(b[3],z);
+      for(const [dx,dz,way] of [[C,0,'z'],[0,C,'x']]){
+        const o=at(x+dx,z+dz);if(o<0||o===a)continue;
+        const key=[Math.min(a,o),Math.max(a,o),way].join();if(!gaps.has(key))gaps.set(key,[]);gaps.get(key).push([x+dx/2,z+dz/2]);}
+    }
+    const FLOOR={stone:'stone',wood:'wood',metal:'metal',wet:'water',grit:'grit',soft:'carpet'};
+    const rooms={},doors=[];
+    zones.forEach((q,i)=>{if(!box[i])return;const [secs,wet,dark]=q.room,[a,b,c,d]=box[i];
+      rooms['r'+i]={test:q.test,x:[a-C/2,b+C/2],z:[c-C/2,d+C/2],high:q.high||clamp(secs*4.5,2.2,16),floor:FLOOR[q.surface]||'stone',
+        wall:q.wall||(q.surface==='metal'||q.surface==='wood'?q.surface:dark<1700?'earth':dark<2200?'brick':'stone'),
+        ...(q.open?{open:true}:q.dead||wet<.03?{dead:true}:{secs:rings(secs),wet:clamp(Math.sqrt(wet/.36),.5,1.3)})};});
+    for(const [key,points] of gaps){const [a,b,way]=key.split(','),n=points.length,mid=i=>points.reduce((t,p)=>t+p[i],0)/n;
+      if(rooms['r'+a]&&rooms['r'+b])doors.push(across('r'+a,'r'+b,mid(0),mid(1),n*C,way));}
+    return {world:{cover:rects,rooms,doors}};
+  }
   const PLACES={
+    'ground-map':ground,
     /* the Lantern House before the gate: rects is the chapter's own walkable map */
     'nave-porch':({rects})=>({world:{cover:rects,
       rooms:{

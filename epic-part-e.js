@@ -285,7 +285,7 @@ PB.epicParts.push(api=>{
       const nobody={name:'Causeway',test:()=>true,surface:'wood',stepWet:.02,room:[.22,.022,9500,.005]};
       await quietCrossing({rects:[[-2,2,-12,2],[-9,2,-15,-10.5],[-9,-5.4,-34,-13]],zones:[nobody],start:{x:0,z:.8},goal:{x:-7.2,z:-32.4},sound:'lw_creak',soundGain:1.3,every:4,
         posts:[{x:15,z:-8},{x:15,z:-24}],cover:{sound:'ep_flood_amb',low:'ep_waterpump',x:-13,z:-20,on:[5,6.4],off:[3.2,4.4],g:2},
-        inside:(x,z)=>z<-4&&z>-29,hint:null,hearing:32});
+        inside:(x,z)=>z<-4&&z>-29,hint:null,hearing:32,world:false});
       w.phase='complete';
     }finally{free=false;walk();life();stopNav();for(const s of [...lap,air])s.stop(.6);S.replayAction=null;S.goal=S.nav=S.surveyLandmarks=null;PB.map=null;}
   }

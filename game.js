@@ -1020,6 +1020,7 @@ function quietGround(map,{posts,cover,inside,back,free=()=>true,hearing=11,galle
   let covered=false,nextChange=cover?now()+1.2:Infinity,roar=null,under=null,coverEnds=0,hidden=0;
   let wary=0,heardAt=-99,stone=null,throwAt=0,busy=false,falls=0,closed=false,loose=0,looseAt=-99;
   const q=w.quiet={reach:hearing,masked:!!cover,covered:false,inside:false,looking:false,guard:at,throws:0,heard:0,falls:0};
+  Object.defineProperty(q,'voice',{value:null,writable:true});   // a live sound, so not part of the state that is written out
   const span=v=>Array.isArray(v)?rnd(...v):v;
   const near=(b,a=me)=>Math.hypot(a.x-b.x,a.z-b.z);
   const speak=(id,g=1.7)=>{const s=bark(id,{x:at.x,z:at.z,g,ref:7,wet:.2,priority:'critical',facing:at});q.voice=s;return s;};
@@ -1063,7 +1064,9 @@ function quietGround(map,{posts,cover,inside,back,free=()=>true,hearing=11,galle
   // Called for every footfall. Two uncovered steps in his hearing make him ask; carrying on gives you away.
   async function step(){
     if(busy||closed||!free()||!inside(me.x,me.z)||q.covered)return;
-    const d=near(at),reach=hearing*(carried()?2.3:map.sight(me,at)?1:.55);
+    // He hears by the same sums you do: the way your step really travels to him, and what a corner or a wall takes from it.
+    const path=!gallery&&PB.acoustics?.world?.path({x:me.x,z:me.z},{x:at.x,z:at.z});
+    const d=path?path.d:near(at),reach=hearing*(carried()?2.3:path?Math.pow(10,-path.occ*30/40):map.sight(me,at)?1:.55);
     if(d>reach)return;
     // Shuffling round on the spot is not walking. Only steps close together add up.
     const t=now();if(t-looseAt>2.2)loose=0;looseAt=t;loose++;
@@ -1098,9 +1101,9 @@ function quietGround(map,{posts,cover,inside,back,free=()=>true,hearing=11,galle
 }
 /* One room to cross with someone listening in it. Stones and cover, no lines but the first hint.
    hint: null says nothing at all, for later in the story; aid is then what Repeat and a second failure give. */
-async function quietCrossing({rects,zones,start,goal,sound,every=4.4,soundGain=1.15,posts,cover,inside,back=start,hint,aid='nr_cover_stone',radius=2.1,speed=2.9,hearing=11,gallery=null,...who}){
+async function quietCrossing({rects,zones,start,goal,sound,every=4.4,soundGain=1.15,posts,cover,inside,back=start,hint,aid='nr_cover_stone',radius=2.1,speed=2.9,hearing=11,gallery=null,world=!gallery,...who}){
   const map=acousticMap(rects,zones),w=S.world,before=w.phase,part=w.part;let free=true;w.part='a';
-  put(start.x,start.z,start.h||0);PB.map=map;w.phase='quiet';w.near=null;PB.setRoom(...map.zone(me.x,me.z).room);
+  put(start.x,start.z,start.h||0);PB.map=map;w.phase='quiet';w.near=null;PB.setRoom(...map.zone(me.x,me.z).room);if(world)PB.acoustics?.enter('ground-map',{rects,zones});
   const quiet=quietGround(map,{posts,cover,inside,back,free:()=>free,hearing,gallery,...who});
   const walk=navigateMap(map,{free:()=>free,speed,stepGain:.34,onZone:z=>{w.area=z.name;PB.setRoom(...z.room);},onStep:({turn})=>{if(!turn)quiet.step();}});
   if(hint!==null&&!L[hint])hint='nr_cover_stone';
@@ -1109,18 +1112,18 @@ async function quietCrossing({rects,zones,start,goal,sound,every=4.4,soundGain=1
   S.replayAction=()=>{const p=map.route(goal),a=rel(p.x,p.z).a;bark(Math.abs(a)<.45?'hf':Math.abs(a)>2.2?'hb':a<0?'hl':'hr');};
   const call=callingFrom(map,goal,sound,every,{g:soundGain,after:.5});
   try{await until(()=>{if(confirmArrival(goal,radius,map,'da_near'))return true;if(take('I'))quiet.toss();return false;});}
-  finally{free=false;call();quiet.stop();walk();S.replayAction=null;S.goal=null;S.nav=null;PB.map=null;mode('none');put(0,0,0);w.phase=before;w.part=part;}
+  finally{free=false;call();quiet.stop();walk();S.replayAction=null;S.goal=null;S.nav=null;PB.map=null;mode('none');put(0,0,0);if(world)PB.acoustics?.leave();w.phase=before;w.part=part;}
 }
 /* A plain walk to something you can hear, with nobody talking. */
-async function walkTo({rects,zones,start,goal,sound,every=4,soundGain=1.1,radius=1.8,speed=2.9}){
+async function walkTo({rects,zones,start,goal,sound,every=4,soundGain=1.1,radius=1.8,speed=2.9,world=true}){
   const map=acousticMap(rects,zones),w=S.world;let free=true;
-  put(start.x,start.z,start.h||0);PB.map=map;PB.setRoom(...map.zone(me.x,me.z).room);
+  put(start.x,start.z,start.h||0);PB.map=map;PB.setRoom(...map.zone(me.x,me.z).room);if(world)PB.acoustics?.enter('ground-map',{rects,zones});
   const walk=navigateMap(map,{free:()=>free,speed,stepGain:.4,onZone:z=>{w.area=z.name;PB.setRoom(...z.room);}});
   setConfirmGoal(goal,radius,'da_near');mode('walk');
   S.replayAction=()=>{const p=map.route(goal),a=rel(p.x,p.z).a;bark(Math.abs(a)<.45?'hf':Math.abs(a)>2.2?'hb':a<0?'hl':'hr');};
   const call=callingFrom(map,goal,sound,every,{g:soundGain,after:.3});let ask=now()+16;
   try{await until(()=>{if(confirmArrival(goal,radius,map,'da_near'))return true;if(now()>ask){ask=now()+16;S.replayAction();}return false;});}
-  finally{free=false;call();walk();S.replayAction=null;S.goal=S.nav=null;PB.map=null;mode('none');put(0,0,0);}
+  finally{free=false;call();walk();S.replayAction=null;S.goal=S.nav=null;PB.map=null;mode('none');put(0,0,0);if(world)PB.acoustics?.leave();}
 }
 /* A place you are looking for gives itself away now and then: at the thing itself
    when nothing is in the way, otherwise at the opening that leads to it. */
