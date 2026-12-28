@@ -91,13 +91,6 @@
   "link": "https://zenodo.org/records/11195833",
   "checked": "the record and its files on Zenodo, 28 Dec 2026"
  },
- "doorways": {
-  "title": "Transition between coupled rooms",
-  "by": "McKenzie, Schlecht, Pulkki",
-  "licence": "CC BY 4.0",
-  "link": "https://zenodo.org/records/7848561",
-  "checked": "the record and its files on Zenodo, 28 Dec 2026"
- },
  "in_and_out": {
   "title": "IOT-SRIR, an indoor to outdoor transition",
   "by": "Popp, Treybig, Stolz and others",
@@ -111,6 +104,27 @@
   "licence": "CC BY 3.0",
   "link": "https://zenodo.org/records/10020866",
   "checked": "the record and its files on Zenodo, 28 Dec 2026"
+ },
+ "ilmenau_rooms": {
+  "title": "Spatial room impulse responses of seminar rooms, offices and lecture halls",
+  "by": "Klein, Surdu, Aretz, Birth, Edelmann, Seitelman, Ziener, Werner",
+  "licence": "CC BY 4.0",
+  "link": "https://zenodo.org/records/6541444",
+  "checked": "the record on Zenodo, 28 Dec 2026"
+ },
+ "locata": {
+  "title": "LOCATA, development set",
+  "by": "Evers, Löllmann, Mellmann, Schmidt, Barfuss, Naylor, Kellermann",
+  "licence": "ODC-BY 1.0",
+  "link": "https://zenodo.org/records/3630471",
+  "checked": "the record on Zenodo, 28 Dec 2026"
+ },
+ "facing": {
+  "title": "Real Binaural Speech Source Directivity Dataset",
+  "by": "Viveros-Muñoz, Guajardo Herrera",
+  "licence": "CC BY 4.0",
+  "link": "https://zenodo.org/records/20162598",
+  "checked": "the record on Zenodo, 28 Dec 2026"
  },
  "left_out": {
   "4040994 and 5150020": "York Minster Chapter House and Ely Lady Chapel: Zenodo's tag says CC BY, their own text says non-commercial",

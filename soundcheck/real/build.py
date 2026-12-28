@@ -135,13 +135,6 @@ def diffrir():
             x=np.load(R/'RIRs.npy',mmap_mode='r');P=np.load(R/'xyzs.npy')
             for i in range(0,len(P),3):s.add(f'{d}_mic{i:03d}',np.array(x[i]),48000,'stanford_'+k.split()[0],k,ear=P[i].round(3).tolist(),speaker_moved=d,made='speaker, omni microphone')
     s.done()
-def doors():
-    s=Set('doorways')
-    for f in sorted(glob.glob(str(D/'b/7848561/*.npz'))):
-        z=np.load(f);t=Path(f).stem;m=re.match(r'(.+?)_src(.+?)_(noLOS|LOS)',t)
-        for i in range(0,len(z['mean']),5):s.add(f'{t}_{i:03d}',z['mean'][i],float(z['sr']),'aalto_'+m[1],'through a doorway',walked=round(-2.5+.05*i,2),source_in=m[2],in_sight=m[3]=='LOS',made='speaker (Genelec 8331A), average of the 32 capsules of a ball microphone, so highs above 4 kHz are low')
-        for i in range(0,len(z['cap']),20):s.add(f'{t}_{i:03d}_onecapsule',z['cap'][i],float(z['sr']),'aalto_'+m[1],'through a doorway',walked=round(-2.5+.05*i,2),source_in=m[2],in_sight=m[3]=='LOS',made='speaker (Genelec 8331A), one capsule of a ball microphone')
-    s.done()
 def inout():
     s=Set('in_and_out')
     for f in sorted(glob.glob(str(D/'b/24275634/*.sofa'))):
@@ -159,14 +152,52 @@ def maida():
         t=Path(f).stem;x,sr=wav(f);m=re.search(r'R_(.+)_S_(.+)_([NESW])$',t)
         if x.shape[1]==2 and m:s.add(t,x,sr,'maida_vale_mv5','music studio',ear=m[1],source=m[2],speaker_points=m[3],made='speaker turned to each side, dummy head KEMAR')
     s.done()
+def ilmenau_rooms():
+    s=Set('ilmenau_rooms');import scipy.io as si;K={'0':'classroom','1':'small room','2':'lecture hall'}
+    for f in sorted(glob.glob(str(D/'b/6541444/measurements/*/*.mat'))):
+        m=re.match(r'(.+?)_(\d+)_(\d)_(\d)',Path(f).stem);r=si.loadmat(f,squeeze_me=True,struct_as_record=False)['recordings']
+        s.add(Path(f).stem,r.ir[:,6],r.fs,'ilmenau_'+m[1].replace('-','').lower(),K[m[3]],source=f'{m[2]} degrees to the side',seat=m[4],made='speaker sweep, one microphone of a small array')
+    s.done()
+# Things really happening, not measurements: what the microphone in each ear heard, and where everything was at every moment.
+def scene(name,ears,sr,dry=None,path=None,**m):
+    P=O/'scenes'/('kept-back' if m.pop('back') else 'tuning');P.mkdir(parents=True,exist_ok=True)
+    for q,x in(('',ears),('-dry',dry)):
+        if x is not None:x=to48(np.asarray(x,float),sr);sf.write(P/f'{name}{q}.flac',x/max(1,abs(x).max()/.95)*(1 if q else 1),SR,subtype='PCM_24')
+    SC.append(dict(file=f"scenes/{P.name}/{name}.flac",dry=dry is not None,secs=round(len(ears)/sr,1),**m))
+    if path is not None:(P/f'{name}.json').write_text(json.dumps(path))
+SC=[]
+def locata():
+    def track(f,t0,cols):
+        L=[r.split() for r in open(f)];H=L[0];A=np.array(L[1:],float);t=A[:,3]*3600+A[:,4]*60+A[:,5]-t0;return t,A[:,[H.index(c) for c in cols]]
+    for d in sorted(glob.glob(str(D/'c/3630471/dev/task*/recording*/dummy'))):
+        task,rec=re.findall(r'\d+',d.split('dev/')[1])[:2];x,sr=wav(d+'/audio_array_dummy.wav');ts=open(d+'/audio_array_timestamps_dummy.txt').readlines()[1].split();t0=float(ts[3])*3600+float(ts[4])*60+float(ts[5])
+        t,e=track(d+'/position_array_dummy.txt',t0,['x','y','z','ref_vec_x','ref_vec_y']);T=np.arange(0,min(len(x)/sr,t[-1]),.05);at=lambda t,v:np.stack([np.interp(T,t,c) for c in v.T],1)
+        # the engine's axes: x right, z towards you, heading 0 is -z and turns right
+        turn=lambda vx,vy:np.unwrap(np.arctan2(vx,vy));E=at(t,e[:,:3]);h=np.interp(T,t,turn(e[:,3],e[:,4]));who=[]
+        S=sorted(glob.glob(d+'/audio_source_talker*.wav'));dry=[]
+        for f in S:
+            k=re.search(r'(\d+)\.wav',f)[1];ts,q=track(d+f'/position_source_talker{k}.txt',t0,['x','y','z','ref_vec_x','ref_vec_y']);Q=at(ts,q[:,:3]);w=np.interp(T,ts,turn(q[:,3],q[:,4]));dry.append(wav(f)[0][:len(x),0])
+            who.append([dict(x=round(a,3),z=round(-b,3),y=round(c,3),facing=round(v,3)) for (a,b,c),v in zip(Q,w)])
+        what={'1':'one still talker','3':'one person talking while walking','4':'two people talking while walking','5':'you walk while a person walks and talks'}[task]
+        if not dry:print('no dry sound',d);continue
+        n=min(len(q) for q in dry);X2=np.stack([q[:n] for q in dry],1)
+        scene(f'locata_task{task}_{rec}',x[:n,[0,2]],sr,X2,dict(step=.05,ears=[dict(x=round(a,3),z=round(-b,3),y=round(c,3),h=round(v,3)) for (a,b,c),v in zip(E,h)],talkers=who),set='locata',what=what,room='computer room, 7.1 x 9.8 x 3 m, ring about .55 s',made='hearing aids in the ears of a dummy head on a trolley or stand; a microphone at each mouth for the dry sound; everything tracked by cameras',back=int(rec)==max(int(re.search(r'recording(\d+)',q)[1]) for q in glob.glob(str(D/f'c/3630471/dev/task{task}/recording*'))))
+    print('locata',len(SC),flush=True)
+def facing():
+    import py7zr,tempfile
+    with tempfile.TemporaryDirectory() as t:
+        py7zr.SevenZipFile(D/'a/AudioRecordings.7z').extractall(t);F={f.name:f for f in Path(t).rglob('*.wav')};n=0
+        for r in csv.DictReader(open(D/'a/metadata.csv',encoding='utf-8-sig')):
+            f=F.get(r['file_name'])
+            if not f:continue
+            x,sr=wav(f);n+=1;scene('facing_'+f.stem,x,sr,None,None,set='facing',what='one person speaking Spanish',talker=r['class'],side=float(r['DoA (deg)']),turned=float(r['angle_source']),distance=float(r['distance (m)']),made='microphones in a real person\'s ears',back=r['class'].endswith('3'))
+    print('facing',n,flush=True)
 def finish():
-    # A third of the spaces is kept back, chosen by a fixed rule, never by how the engine does on them.
+    # About a third of the spaces is kept back, chosen by a fixed rule, never by how the engine does on them. Once chosen a space never moves.
     import hashlib
-    kinds={}
-    for r in X:kinds.setdefault(r['kind'].split(':')[0],set()).add(r['space'])
-    back=set()
-    for k,v in kinds.items():
-        v=sorted(v,key=lambda n:hashlib.sha1(n.encode()).hexdigest());back|=set(v[:round(len(v)/3)])
+    F=Path(__file__).parent/'halves.json';H=json.loads(F.read_text())
+    for r in X:H.setdefault(r['space'],'kept-back' if int(hashlib.sha1(r['space'].encode()).hexdigest(),16)%3==0 else 'tuning')
+    back={k for k,v in H.items() if v=='kept-back'}
     for r in X:
         r['use']='kept back' if r['space'] in back else 'tuning'
         if r['set']=='doorways':r['use']='tuning'      # the engine has been tuned on all of these walks
@@ -175,12 +206,16 @@ def finish():
         if r['set']=='ecirs':r['use']='kept back' if int(r['space'].split('_')[-1])%3==0 else 'tuning'
         a=O/r['file'];r['file']=('kept-back/' if r['use']=='kept back' else 'tuning/')+r['file'];b=O/r['file'];b.parent.mkdir(parents=True,exist_ok=True);a.rename(b)
     for d in O.iterdir():
-        if d.is_dir() and d.name not in('tuning','kept-back') and not any(d.iterdir()):d.rmdir()
+        if d.is_dir() and d.name not in('tuning','kept-back','scenes') and not any(d.iterdir()):d.rmdir()
     for u,n in(('tuning','tuning'),('kept back','kept-back')):(O/n/'index.json').write_text(json.dumps([r for r in X if r['use']==u],indent=0))
+    for r in X:H[r['space']]='kept-back' if r['use']=='kept back' else 'tuning'
+    F.write_text(json.dumps(H,indent=1,sort_keys=True))
+    for u in('tuning','kept-back'):
+        if (O/'scenes'/u).exists():(O/'scenes'/u/'index.json').write_text(json.dumps([r for r in SC if f'/{u}/' in r['file']],indent=0))
     print(len(X),'clips',len({r['space'] for r in X}),'spaces;',sum(r['use']=='kept back' for r in X),'kept back')
 if __name__=='__main__':
     only=sys.argv[3:]
-    for f in(openair,tyndaris,aachen,ecirs,commons,ilmenau_turn,flair,berlin,mrtd,huddersfield,arvedi,adream,diffrir,doors,inout,maida):
+    for f in(openair,tyndaris,aachen,ecirs,commons,ilmenau_turn,flair,berlin,mrtd,huddersfield,arvedi,adream,diffrir,inout,maida,ilmenau_rooms,locata,facing):
         if only and f.__name__ not in only:continue
         try:f()
         except Exception as e:print('ERR',f.__name__,repr(e)[:300],flush=True)
