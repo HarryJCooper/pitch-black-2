@@ -6,11 +6,14 @@ const W={};
 {
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 /* How far one careful step can be heard, in metres, in a plain room with nothing else going on. */
-const FLOORS={stone:7,grit:7.5,wet:10,metal:11,wood:7.5,tile:9,glass:16,soft:1.8,mud:2.6};
-/* A live room carries a sound further than a dead one. */
-const CARRY={rubble:.7,hall:1.1,tunnel:1.25,cistern:1.3,pipe:1.3,stair:1,tile:1.3,cloth:.4,boiler:.8,nave:1.3,chapel:.6,dome:1.2,archive:.75,works:1,marble:1.35,street:.8};
+const FLOORS={stone:7,grit:7.5,wet:10,metal:11,wood:7.5,tile:9,glass:16,soft:1.8,mud:2.6,deep:6,mesh:7};
+/* How each kind of place is built. secs is how long it rings before the acoustic world pushes it further. */
+const REV={rubble:{high:1.9,secs:.32,full:.2},hall:{high:6,secs:1.45},stair:{high:5,secs:1.1},tunnel:{high:2.6,secs:1.4},cistern:{high:7,secs:2.5,wet:1.15},pipe:{high:2.2,secs:1.05,wet:1.2},
+  tile:{high:3.2,secs:1.5,wet:1.2},cloth:{high:2.4,secs:.2,full:.3},boiler:{high:4,secs:.75},nave:{high:18,secs:3,wet:1.3},chapel:{high:2.8,secs:.4},dome:{high:16,secs:2.4,wet:1.1},
+  archive:{high:3.2,secs:.27,full:.3},works:{high:7,secs:1.1},marble:{high:8,secs:2.4,wet:1.25},street:{open:true},lake:{open:true,carry:1},tank:{high:12,tank:true},dead:{high:4,dead:true}};
+const MATS={soft:'carpet',wet:'water',mud:'earth',paper:'books',iron:'metal',deep:'water',mesh:'cloth'};
 /* What a thrown stone does when it lands. */
-const RING={stone:15,grit:12,wet:9,metal:20,wood:15,tile:19,glass:22,soft:2.5,mud:3};
+const RING={stone:15,grit:12,wet:9,metal:20,wood:15,tile:19,glass:22,soft:2.5,mud:3,deep:10,mesh:6};
 let seed=1;
 const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
 const rnd=(a,b)=>a+rand()*(b-a),pick=a=>a[Math.floor(rand()*a.length)];
@@ -44,6 +47,7 @@ class World{
     const k=this.roomAt(x,z);if(!k)return false;
     if(this.propAt(x,z,pad))return false;
     const r=this.rooms[k];
+    if(r.round&&!this.doors.some(d=>(d.a===k||d.b===k)&&(d.dir==='ns'?Math.abs(x-d.x)<d.w/2-pad*.3&&Math.abs(z-d.z)<2:Math.abs(z-d.z)<d.w/2-pad*.3&&Math.abs(x-d.x)<2))){const X=(r.x[1]-r.x[0])/2,Z=(r.z[1]-r.z[0])/2;if(((x-r.x[0]-X)/(X-pad))**2+((z-r.z[0]-Z)/(Z-pad))**2>1)return false;}
     if(x>=r.x[0]+pad&&x<=r.x[1]-pad&&z>=r.z[0]+pad&&z<=r.z[1]-pad)return true;
     return !!this.doorGap(x,z,pad);
   }
@@ -60,58 +64,28 @@ class World{
     }
     return null;
   }
-  /* The way a sound really takes: round corners and through doors. The listener hears it come from
-     the last opening, duller for every corner, and much duller through anything shut. */
-  path(S,L){
-    const sr=S.room||this.roomAt(S.x,S.z)||Object.keys(this.rooms)[0],lr=L.room||this.roomAt(L.x,L.z)||sr;
-    if(sr===lr){
-      const d=hyp(S.x-L.x,S.z-L.z),b=this.blocked(S,L);
-      return {d:d*(b?1.15:1),x:S.x,z:S.z,occ:b?(b.occ??.62):0,shut:0,same:true,door:null};
-    }
-    let best=null;
-    const walk=(room,seen,list,len)=>{
-      if(best&&len>best.cost)return;
-      for(const d of this.doors){
-        const next=d.a===room?d.b:d.b===room?d.a:null;if(!next||seen.includes(next))continue;
-        const from=list.length?list.at(-1):S,l=len+hyp(d.x-from.x,d.z-from.z)+(d.open?0:d.kind==='curtain'?4:14);
-        if(next===lr){const c=l+hyp(L.x-d.x,L.z-d.z);if(!best||c<best.cost)best={cost:c,list:[...list,d]};}
-        else if(seen.length<4)walk(next,[...seen,next],[...list,d],l);
-      }
-    };
-    walk(sr,[sr],[],0);
-    if(!best)return {d:60,x:S.x,z:S.z,occ:1,shut:2,same:false,door:null};
-    // from the listener back to the source, pull the line tight through each gap
-    const list=[...best.list].reverse();let at=L,d=0,occ=0,shut=0,first=null,prev=null;
-    for(let i=0;i<list.length;i++){
-      const g=list[i],to=list[i+1]||S;let px=g.x,pz=g.z;const half=g.w/2*.85;
-      if(g.dir==='ns'){const k=(to.z-at.z)||1e-6,u=at.x+(to.x-at.x)*(g.z-at.z)/k;px=clamp(u,g.x-half,g.x+half);if((to.z-g.z)*(at.z-g.z)>0)px=clamp((to.x+at.x)/2,g.x-half,g.x+half);}
-      else{const k=(to.x-at.x)||1e-6,u=at.z+(to.z-at.z)*(g.x-at.x)/k;pz=clamp(u,g.z-half,g.z+half);if((to.x-g.x)*(at.x-g.x)>0)pz=clamp((to.z+at.z)/2,g.z-half,g.z+half);}
-      const p={x:px,z:pz};first??=p;
-      const ax=px-at.x,az=pz-at.z,bx=to.x-px,bz=to.z-pz,al=hyp(ax,az),bl=hyp(bx,bz);
-      const turn=al>.05&&bl>.05?Math.acos(clamp((ax*bx+az*bz)/(al*bl),-1,1)):0;
-      occ=1-(1-occ)*(1-clamp(turn/1.5,0,1)*.62)*(1-.10);
-      if(!g.open){if(g.kind==='curtain')occ=1-(1-occ)*.5;else{shut++;occ=1-(1-occ)*.12;}}
-      d+=al;at=p;prev=g;
-    }
-    d+=hyp(S.x-at.x,S.z-at.z);
-    if(sr!==lr){const b=this.blocked(S,at)||this.blocked(first,L);if(b)occ=1-(1-occ)*.6;}
-    // point towards the opening, at the full length of the path
-    const fx=first.x-L.x,fz=first.z-L.z,fl=hyp(fx,fz)||.01,straight=occ<.16&&!shut;
-    const k=Math.max(d,.5)/fl;
-    return {d,x:straight?S.x:L.x+fx*k,z:straight?S.z:L.z+fz*k,occ,shut,same:false,door:list[0]};
+  /* This place as the acoustic world wants it: sizes, materials, openings. One description for your ears and for theirs. */
+  scene(){
+    const mat=m=>MATS[m]||m,rooms={};
+    for(const k in this.rooms){const r=this.rooms[k],q=REV[r.rev];rooms[k]={wall:mat(r.wall),floor:mat(r.floor),...q,...r.air,x:[...r.x],z:[...r.z]};if(r.round)rooms[k].round=true;}
+    const L=this.L;
+    return {rooms,doors:this.doors.map((d,i)=>({id:'d'+i,a:d.a,b:d.b,x:d.x,z:d.z,w:d.w,kind:d.kind,open:d.kind==='curtain'?0:d.open?1:0,mat:d.kind==='curtain'?'cloth':mat(d.mat||'wood')})),
+      props:this.props.map(p=>({x:p.x,z:p.z,mat:mat(p.mat),occ:p.occ,high:p.low?1:p.high||2.6})),patches:this.patches.map(p=>({x:p.x,z:p.z,floor:mat(p.floor)})),
+      curves:L.curves||[],domes:L.domes||[],answers:L.answers||[],rule:L.rule||null};
   }
+  get space(){ // the same sums with no sound, for everybody who listens
+    const s=this._s||(this._s=new PBSpace.Space(this.scene(),1),this._o=this.doors.map(d=>d.open),this._s);
+    this.doors.forEach((d,i)=>{if(d.kind!=='curtain'&&d.open!==this._o[i]){this._o[i]=d.open;s.door('d'+i,d.open?1:0);}});return s;
+  }
+  // How much of a sound of 1 at a metre gets from one point to another, echoes and all.
+  carries(q,p,rooms=.2){const s=this.space;return Math.sqrt(s.level(s.from(p),{x:q.x,z:q.z,under:q.under||0},rooms).e);}
   // ---- being heard
   cover(at){ // how much louder noises hide a small one, at this pair of ears
-    let m=0;
-    for(const k of this.masks){if(!k.level)continue;const p=this.path(k,at);m+=k.level*k.ref/(k.ref+p.d*(1+1.2*p.occ));}
-    return m;
+    let m=0;for(const k of this.masks)if(k.level){const c=k.ref*this.carries(k,at,.8);m+=k.level*c/(c+1);}return m;
   }
-  reach(at,g,loud){ // above 1: heard. The number says how clearly
-    const p=this.path(at,g),far=Math.max(.4,p.d*(1+1.5*p.occ)*(p.shut?2.2:1));
-    return loud*(CARRY[this.rooms[at.room||this.roomAt(at.x,at.z)]?.rev]||1)*(g.ears||1)/(1+7*this.cover(g))/far;
-  }
+  reach(at,g,loud){return loud*(g.ears||1)*this.carries(at,g)/(1+7*this.cover(g));} // above 1: heard. The number says how clearly
   noise(x,z,loud,kind='step',o={}){
-    const at={x,z,room:this.roomAt(x,z,this.me.room)};
+    const mine=x===this.me.x&&z===this.me.z,at={x,z,room:this.roomAt(x,z,this.me.room),under:mine?this.me.under||0:0};
     this.noiseLog.push({t:this.t,x,z,loud,kind});if(this.noiseLog.length>40)this.noiseLog.shift();
     for(const g of this.guards){if(g.off||g.id===o.not)continue;const s=this.reach(at,g,loud);if(s>1)g.hear({x,z,room:at.room,s,kind});}
   }
@@ -159,10 +133,10 @@ class World{
     return out;
   }
   // ---- the player
-  put(x,z,h=0){Object.assign(this.me,{x,z,h,still:9,held:0,air:1,room:this.roomAt(x,z)});}
+  put(x,z,h=0){Object.assign(this.me,{x,z,h,still:9,held:0,air:1,under:0,room:this.roomAt(x,z)});}
   move(dt,walk,hurry){ // returns metres moved
     const m=this.me;if(!walk){m.still+=dt;return 0;}
-    const v=hurry?2.3:1.25;let dx=Math.sin(m.h)*v*dt,dz=-Math.cos(m.h)*v*dt;
+    const v=(hurry?2.3:1.25)*(m.under?.95:1);let dx=Math.sin(m.h)*v*dt,dz=-Math.cos(m.h)*v*dt;
     // Near a doorway, drift to the middle of it, so nobody has to thread a needle by ear.
     for(const d of this.doors){
       if(!d.open)continue;const along=d.dir==='ns'?d.z-m.z:d.x-m.x,off=d.dir==='ns'?d.x-m.x:d.z-m.z,go=d.dir==='ns'?dz:dx;
@@ -231,7 +205,7 @@ class Guard{
   update(dt){
     const w=this.w,m=w.me;this.sus=Math.max(0,this.sus-dt*.11);
     if(this.brain&&this.brain(dt)===true)return;
-    if(!w.ghost&&!this.kind_ghost&&m.still<.05&&hyp(m.x-this.x,m.z-this.z)<.6&&this.state!=='caught'){this.state='caught';w.emit('caught',{guard:this});return;}
+    if(!w.ghost&&!this.kind_ghost&&m.still<.05&&!m.under&&hyp(m.x-this.x,m.z-this.z)<.6&&this.state!=='caught'){this.state='caught';w.emit('caught',{guard:this});return;}
     if(this.state==='caught')return;
     if(this.state==='alert'){
       this.timer+=dt;
@@ -256,6 +230,6 @@ class Guard{
   back(){this.state='return';this.sus=.15;const p=this.route.length>1?this.route[this.i]:this.home;this.way=w_route(this,p);}
 }
 const w_route=(g,p)=>g.w.route(g,p);
-Object.assign(W,{World,Guard,FLOORS,CARRY,RING,clamp,hyp,rnd,pick,rand,seed:s=>{seed=s>>>0;}});
+Object.assign(W,{World,Guard,FLOORS,REV,RING,clamp,hyp,rnd,pick,rand,seed:s=>{seed=s>>>0;}});
 }
 if(typeof module!=='undefined')module.exports=W;

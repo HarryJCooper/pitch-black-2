@@ -313,7 +313,7 @@
  ],
  "h_lost": [
   "finn",
-  "Click your tongue. Listen for the side that doesn't answer."
+  "Click your tongue, and listen for the knocking. That's the way on."
  ],
  "h_again": [
   "finn",
@@ -542,5 +542,9 @@
  "h_tank": [
   "finn",
   "Bang on the tank, then go while it's loud. Stop before it fades."
+ ],
+ "f_knock": [
+  "finn",
+  "Hear that? You clicked, and somebody knocked. Three knocks. That'll be the way on."
  ]
 }

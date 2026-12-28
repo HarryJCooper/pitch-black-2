@@ -6,8 +6,8 @@ const Hush={levels:[]};
 const {World,Guard,RING,clamp,hyp,rnd,pick}=W;
 class Stop extends Error{}
 const OUTSIDE=new Set(['heart','ring','woosh','radio_open','radio_cut']);
-const STEP={stone:['st_stone',10],grit:['st_grit',10],wet:['st_wet',10],metal:['st_metal',10],wood:['st_wood',10],tile:['st_stone',10],glass:['st_grit',10],soft:['st_soft',10],mud:['st_soft',10],wrapped:['st_wrapped',10]};
-const HARD={stone:.8,grit:.5,wet:.6,metal:1,wood:.6,tile:1,glass:.9,soft:.12,mud:.2,cloth:.05,paper:.12,iron:1};
+const STEP={stone:['st_stone',10],grit:['st_grit',10],wet:['st_wet',10],metal:['st_metal',10],wood:['st_wood',10],tile:['st_stone',10],glass:['st_grit',10],soft:['st_soft',10],deep:['slap',8],mesh:['st_metal',10],mud:['st_soft',10],wrapped:['st_wrapped',10]};
+const HARD={stone:.8,grit:.5,wet:.6,metal:1,wood:.6,tile:1,glass:.9,soft:.12,mud:.2,cloth:.05,deep:.1,mesh:.1,paper:.12,iron:1};
 class Game{
   constructor({mixer,lines={},caption=()=>{},store={}}){
     Object.assign(this,{M:mixer,lines,caption,store});
@@ -85,7 +85,8 @@ class Game{
     return out;
   }
   footstep(hurry){
-    const w=this.w,m=w.me,f=w.floorAt(m.x,m.z,m.room);let [base,n]=STEP[f]||STEP.stone;if(w.boots<1&&f!=='wet'&&f!=='glass')[base,n]=STEP.wrapped;
+    if(this.w.me.under){this.foot=!this.foot;this.fx('cloth',{fix:true,x:this.foot?.3:-.3,z:-.2,y:-.6,g:.5,under:1,rate:.5});return;}
+    const w=this.w,m=w.me,f=w.floorAt(m.x,m.z,m.room);let [base,n]=STEP[f]||STEP.stone;if(w.boots<1&&f!=='wet'&&f!=='glass'&&f!=='deep')[base,n]=STEP.wrapped;
     this.foot=!this.foot;const loud=w.stepLoud(m.x,m.z,hurry),lv=clamp(Math.sqrt(loud/7),.42,1.5);
     // Beneath you, both feet close to the middle.
     this.fx(this.any(base,n),{fix:true,x:this.foot?.055:-.055,z:-.06,y:-1.45,g:1.15*lv,ref:4,wet:.8,rate:rnd(.96,1.04)});
@@ -96,7 +97,18 @@ class Game{
   click(){
     if(this.t<(this.clickAt||0))return;this.clickAt=this.t+.42;const w=this.w,m=w.me;
     this.fx('click',{fix:true,x:0,z:-.25,y:-.2,g:.75,ref:4,wet:1.1});this.echo('click',1.5);
-    this.clicks=(this.clicks||0)+1;this.lastClick=this.t;w.noise(m.x,m.z,5,'click');this.L.onClick?.(this);
+    this.clicks=(this.clicks||0)+1;this.lastClick=this.t;w.noise(m.x,m.z,5,'click');this.L.onClick?.(this);this.knock();
+  }
+  /* Click, and whoever is on the pipes knocks three times where the way on is: at the next opening,
+     or at the end of it. So the goal can always be asked for, and is always a place you can hear. */
+  knock(force){
+    const p=this.next();if(!p||!force&&this.t<(this.knockAt||0))return;this.knockAt=this.t+3.2;
+    for(let k=0;k<3;k++)this.fx('bolt_strike0',{...p,y:.4,g:1.5,ref:11,wet:.8,rate:1.25,delay:(force?0:.95)+k*.24});this.note('knock',p);
+  }
+  next(){
+    const w=this.w,to=this.L.way;if(!to)return null;const from=w.me.room;if(from===to.room)return {x:to.x,z:to.z,room:to.room};
+    const seen={[from]:null},q=[from];while(q.length){const r=q.shift();for(const d of w.doors){if(d.locked)continue;const n=d.a===r?d.b:d.b===r?d.a:null;if(!n||n in seen)continue;seen[n]=[r,d];q.push(n);}}
+    let r=to.room;if(!seen[r])return null;while(seen[r][0]!==from)r=seen[r][0];const d=seen[r][1],R=w.rooms[r],x=clamp(d.x,R.x[0]+.5,R.x[1]-.5),z=clamp(d.z,R.z[0]+.5,R.z[1]-.5);return {x,z,room:r};
   }
   throwStone(side){
     const w=this.w,m=w.me;if(this.t<(this.throwAt||0)||this.stone)return;
@@ -110,18 +122,24 @@ class Game{
   land(){
     const s=this.stone;this.stone=null;const w=this.w,f=s.floor,at={x:s.x,z:s.z,room:s.room,y:-1};
     if(f==='soft'||f==='mud')this.fx('coat_down',{...at,g:.5,ref:3,wet:.5,rate:1.3});
-    else if(f==='wet')this.fx(this.any('slap',8),{...at,g:1.6,ref:7,wet:1});
+    else if(f==='wet'||f==='deep')this.fx(this.any('slap',8),{...at,g:1.6,ref:7,wet:1});
     else this.fx(f==='metal'?this.any('bolt_strike',2):'lw_throw',{...at,g:f==='metal'?1.7:2.2,ref:9,wet:1,rate:f==='tile'?1.25:f==='wood'?.85:1});
     if(f==='glass')this.fx('glass',{...at,g:2,ref:9,wet:1});
-    if(f!=='wet')for(let i=1;i<4;i++)this.fx(f==='metal'?'bolt_strike1':'lw_throw',{...at,x:s.x+rnd(-.5,.5),z:s.z+rnd(-.5,.5),delay:.16*i+rnd(0,.05),g:(f==='soft'||f==='mud'?.05:.9)/(i*1.6),ref:7,wet:.8,rate:1.3+i*.12});
+    if(f!=='wet'&&f!=='deep')for(let i=1;i<4;i++)this.fx(f==='metal'?'bolt_strike1':'lw_throw',{...at,x:s.x+rnd(-.5,.5),z:s.z+rnd(-.5,.5),delay:.16*i+rnd(0,.05),g:(f==='soft'||f==='mud'?.05:.9)/(i*1.6),ref:7,wet:.8,rate:1.3+i*.12});
     w.noise(s.x,s.z,RING[f]||12,'stone');this.L.onStone?.(this,s);
   }
   use(){
     const w=this.w,m=w.me;let best=null,bd=2.2;
     for(const i of this.items){if(i.gone||i.auto||i.locked)continue;const d=hyp(i.x-m.x,i.z-m.z);if(d<bd){bd=d;best=i;}}
     for(const d of w.doors){if(d.kind!=='door'||d.locked)continue;const q=hyp(d.x-m.x,d.z-m.z);if(q<Math.min(bd,1.9)+(best?0:.4)&&q<2.1){bd=q;best={door:d};}}
+    if(!best&&w.floorAt(m.x,m.z,m.room)==='deep'){this.duck(!m.under);return;}
+    if(!best&&this.L.stamp){this.L.stamp(this);return;}
     if(!best){this.own('cloth',.25);return;}
     if(best.door)this.shut(best.door,!best.door.open);else best.use(this,best);
+  }
+  duck(on){ // head under the water, or up again
+    const w=this.w,m=w.me;if(!!m.under===on||on&&m.air<.25)return;m.under=on?1:0;this.own(on?'slap2':'slap5',on?.7:.55,{rate:on?.6:.8});if(on)this.own('catch_breath',.3);else{w.noise(m.x,m.z,2.5,'splash');if(m.air<.5)this.own('last_breath',.4,{rate:1.15});}
+    this.note(on?'under':'up');
   }
   shut(d,open,who){
     if(d.open===open)return;d.open=open;const w=this.w;
@@ -163,6 +181,7 @@ class Game{
     this.t+=dt;const w=this.w,k=this.keys;
     for(const q of [...this.waits]){if(q.r!==this.run){this.waits.delete(q);q.no(new Stop());continue;}const hit=q.fn?q.fn():false;if(hit||this.t>=q.t){this.waits.delete(q);q.ok(hit);}}
     if(!w)return;
+    if(w.me.room!==this.wasIn){this.wasIn=w.me.room;this.note('room',{room:w.me.room,rev:w.rooms[w.me.room].rev});}
     const m=w.me,live=!this.ended&&!this.busy&&!this.frozen;
     if(live){
       // turning goes an eighth of a circle at a time, so a room can be kept in mind
@@ -173,10 +192,12 @@ class Game{
       }
       if(this.turning){const s=clamp(this.turning,-dt*3.6,dt*3.6);m.h+=s;this.turning-=s;if(Math.abs(this.turning)<1e-3){this.turning=0;const q=Math.PI/4;m.h=Math.round(m.h/q)*q;}}
       // holding your breath
-      const hold=!!k.Z&&!k.F&&m.air>0&&this.t>(this.gaspAt||0);
+      if(m.under&&w.floorAt(m.x,m.z,m.room)!=='deep')this.duck(false);
+      const hold=!m.under&&!!k.Z&&!k.F&&m.air>0&&this.t>(this.gaspAt||0);
       if(hold&&!this.held){this.held=true;this.own('catch_breath',.3);this.M.zoomOn=true;}
       if(!hold&&this.held){this.held=false;this.M.zoomOn=false;if(m.air<.55)this.own('last_breath',.35,{rate:1.15});}
       if(hold){m.held+=dt;m.air-=dt/11;if(m.air<=0){m.air=0;this.gaspAt=this.t+1.8;this.held=false;this.M.zoomOn=false;this.own('last_breath',.8);w.noise(m.x,m.z,4.5,'gasp');this.note('gasp');}}
+      else if(m.under){m.air-=dt/13;if(m.air<=0){m.air=0;this.duck(false);this.own('last_breath',.8);w.noise(m.x,m.z,6,'gasp');this.note('gasp');}}
       else{m.held=0;m.air=Math.min(1,m.air+dt/5);}
       const go=k.F&&!this.L.pinned,moved=w.move(dt,go,k.H);
       if(moved){this.dist+=moved;this.stuck=0;const len=k.H?.95:.7;if(this.dist>=len||this.fresh&&this.dist>.16){this.dist=0;this.fresh=false;this.footstep(k.H);}}
@@ -186,7 +207,7 @@ class Game{
         this.fresh=true;this.dist=0;this.stuck+=dt;
       }
       // your own breath, when the place is quiet enough for it to matter
-      this.breathT-=dt;if(this.breathT<=0&&!hold){this.breathT=rnd(3,3.6);if(m.still>.8||this.L.breath){this.own('breath',this.L.breath?.17:.05,{rate:rnd(.95,1.05),wet:this.L.breath?.5:.1});if(this.L.breath)w.noise(m.x,m.z,3.4,'breath');}}
+      this.breathT-=dt;if(this.breathT<=0&&!hold&&!m.under){this.breathT=rnd(3,3.6);if(m.still>.8||this.L.breath){this.own('breath',this.L.breath?.17:.05,{rate:rnd(.95,1.05),wet:this.L.breath?.5:.1});if(this.L.breath)w.noise(m.x,m.z,3.4,'breath');}}
       if(this.stone&&this.t>=this.stone.at)this.land();
       for(const it of this.items)if(it.auto&&!it.gone&&hyp(it.x-m.x,it.z-m.z)<(it.r||1.1)){it.gone=true;it.src?.stop(.2);it.use(this,it);this.note('found',{id:it.id});}
       let near=null;for(const it of this.items)if(!it.auto&&!it.gone&&!it.locked&&hyp(it.x-m.x,it.z-m.z)<2)near=it;
@@ -204,9 +225,9 @@ class Game{
   event(e){
     const g=e.guard;
     if(e.type==='boot'){
-      if(g.silent)return;const quiet=e.floor==='soft'||e.floor==='mud';
+      if(g.silent)return;if(g.boat){this.fx(this.any('slap',8),{x:g.x,z:g.z,room:g.room,y:-1.4,g:.9,ref:6,rate:rnd(.55,.7)});this.fx('creak',{x:g.x,z:g.z,room:g.room,y:-1,g:.35,ref:5,rate:rnd(.8,1),delay:.5});return;}const quiet=e.floor==='soft'||e.floor==='mud';
       this.fx(quiet?this.any('st_soft',10):this.any('boot',10),{x:g.x,z:g.z,room:g.room,y:-1.3,g:(quiet?.8:1.25)*(e.fast?1.2:1)*(g.weight||1),ref:4.4,wet:.8,rate:(g.pitch||1)*rnd(.97,1.03),maxOcc:.85});
-      if(e.floor==='wet')this.fx(this.any('slap',10),{x:g.x,z:g.z,room:g.room,y:-1.3,g:.7,ref:4,wet:.8,rate:rnd(.8,.95)});
+      if(e.floor==='wet')this.fx(this.any('slap',8),{x:g.x,z:g.z,room:g.room,y:-1.3,g:.7,ref:4,wet:.8,rate:rnd(.8,.95)});
       g.keyT=(g.keyT||2)-1;if(g.keyT<=0&&g.keys!==undefined){g.keyT=Math.floor(rnd(2,4));this.fx('warden_keys'+g.keys,{x:g.x,z:g.z,room:g.room,y:-.4,g:.55,ref:3.6,wet:.4});}
     }else if(e.type==='turn')this.fx('warden_turn',{x:g.x,z:g.z,room:g.room,y:-1,g:e.soft?.35:.9,ref:4.5,wet:.6});
     else if(e.type==='stop'){this.note('alert',{by:g.id});this.L.onAlert?.(this,g);}

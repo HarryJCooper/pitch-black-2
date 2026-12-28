@@ -2,9 +2,9 @@
    node stealth/tests/record.js OUT.wav LEVELS SEED        needs playwright and Chrome */
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),cp=require('child_process');
 const [,,out='/tmp/hush.wav',which='0',seed='1']=process.argv,site=path.join(__dirname,'../site');
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css'};
-const srv=http.createServer((q,r)=>{const p=q.url.split('?')[0],f=p==='/play.js'?path.join(__dirname,'play.js'):path.join(site,p==='/'?'index.html':path.basename(p));
-  if(p==='/blank'){r.writeHead(200,{'content-type':'text/html'});return r.end('<title>rec</title>'+['world.js','sound.js','data.js','game.js','levels.js','play.js'].map(x=>`<script src="/${x}"></script>`).join(''));}
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.wasm':'application/wasm'};
+const srv=http.createServer((q,r)=>{const p=q.url.split('?')[0],f=p==='/play.js'?path.join(__dirname,'play.js'):p.startsWith('/pb3d/')?path.join(__dirname,'../..',p):path.join(site,p==='/'?'index.html':path.basename(p));
+  if(p==='/blank'){r.writeHead(200,{'content-type':'text/html'});return r.end('<title>rec</title>'+['pb3d/pb3d.js','pb3d/world.js','world.js','sound.js','data.js','game.js','levels.js','play.js'].map(x=>`<script src="/${x}"></script>`).join(''));}
   fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':types[path.extname(f)]||'application/octet-stream'});r.end(b);});});
 srv.listen(0,async()=>{
   const b=await chromium.launch({args:['--js-flags=--max-old-space-size=4096']}),page=await b.newPage();page.on('console',m=>console.log(m.text()));page.on('pageerror',e=>{console.log('PAGE',e.stack);process.exit(1);});
@@ -12,10 +12,10 @@ srv.listen(0,async()=>{
   const pcm=fs.openSync(out+'.pcm','w');await page.exposeFunction('chunk',s=>{fs.writeSync(pcm,Buffer.from(s,'base64'));});
   const log=await page.evaluate(async({list,seed,bot})=>{
     const D=HUSH_DATA,all=new Uint8Array(D.size);let o=0;for(const p of D.parts){const b=new Uint8Array(await(await fetch('/'+p)).arrayBuffer());all.set(b,o);o+=b.length;}
-    const dc=new OfflineAudioContext(2,48000,48000),clips={},irs={};for(const [n,[at,len,loop]] of Object.entries(D.index)){const b=await dc.decodeAudioData(all.buffer.slice(at,at+len));if(loop)b.loop=loop;clips[n]=b;}
+    const dc=new OfflineAudioContext(2,48000,48000),clips={};for(const [n,[at,len,loop]] of Object.entries(D.index)){const b=await dc.decodeAudioData(all.buffer.slice(at,at+len));if(loop)b.loop=loop;clips[n]=b;}
     let store={stones:list[0]>1?2:0,boots:list[0]>2?.6:1},heard=[],logs=[],base=0;
     for(const i of list){
-      const max=560,ctx=new OfflineAudioContext(2,48000*max,48000),M=new Snd.Mixer(ctx,clips,{irs});M.offline=true;W.seed(seed*7919+i);
+      const max=560,ctx=new OfflineAudioContext(2,48000*max,48000),M=await Snd.create(ctx,clips);W.seed(seed*7919+i);
       const g=new Hush.Game({mixer:M,lines:D.lines,store:{...store,heard},caption:(who,text)=>logs.push({t:base+g.t,cap:who+': '+text})}),bot0=new Player(g,bot);let end=0,err=null;
       g.load(i).then(()=>end=g.t+1.7,e=>{err=e;end=g.t;});
       const dt=1536/48000,t0=performance.now();let stopAt;

@@ -2,6 +2,7 @@
    node stealth/tests/sim.js [level|all] [seeds] [verbose] */
 const fs=require('fs'),path=require('path'),vm=require('vm'),S=path.join(__dirname,'../site');
 const ctx=vm.createContext({console,setTimeout,Math,Promise});
+vm.runInContext(fs.readFileSync(path.join(S,'../../pb3d/world.js'),'utf8').split('const PBWorld=')[0],ctx);
 for(const f of ['world.js','game.js','levels.js'])vm.runInContext(fs.readFileSync(path.join(S,f),'utf8').replace(/^const (W|Hush)=/m,'var $1=globalThis.$1='),ctx,{filename:f});
 vm.runInContext('globalThis.W=W;globalThis.Hush=Hush',ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,'play.js'),'utf8'),ctx,{filename:'play.js'});
 const lines=JSON.parse(fs.readFileSync(path.join(__dirname,'../voice/lines.json')));let ready={};try{ready=JSON.parse(fs.readFileSync(path.join(__dirname,'../voice/ready/seconds.json')));}catch{}
@@ -9,7 +10,7 @@ const none={gain:{setTargetAtTime(){}}};
 const mixer=()=>({clips:Object.fromEntries(Object.entries(ready).map(([k,v])=>['v:'+k,{duration:v}])),ctx:{currentTime:0},fader:none,srcs:new Set(),play:()=>({stop(){},dur:1}),enter(){},frame(){}});
 const [,,which='all',seeds=3,verbose]=process.argv;
 (async()=>{
-  let bad=0;const list=which==='all'?[0,1,2,3,4,5,6,7,8]:which.split(',').map(Number),T=[];
+  let bad=0;const list=which==='all'?[...Array(12).keys()]:which.split(',').map(Number),T=[];
   for(const i of list)for(let s=1;s<=seeds;s++){
     ctx.W.seed(s*7919+i);const g=new ctx.Hush.Game({mixer:mixer(),lines,store:{stones:i>1?2:0,boots:i>2?.6:1}}),p=new ctx.Player(g,JSON.parse(process.env.BOT||'{}'));
     let done=false,err=null;g.load(i).then(()=>done=true,e=>err=e);const dt=1/30;

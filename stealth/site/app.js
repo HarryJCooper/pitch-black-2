@@ -28,7 +28,7 @@ async function ready(){
   if(!ctx){try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch{}
     ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});}
   ctx.resume();await decode(await bytes);
-  if(!mixer){mixer=new Snd.Mixer(ctx,clips,{volume:$('volume').value/100});}
+  if(!mixer){mixer=await Snd.create(ctx,clips,{volume:$('volume').value/100});}
   if(ctx.state!=='running')await ctx.resume();
 }
 
