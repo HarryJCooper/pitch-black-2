@@ -42,7 +42,40 @@ enum SelfTest {
     /// A silent on-device, production-engine workload. No save, campaign or user
     /// settings changes. The 18 overlapping point sources deliberately exceed a
     /// normal dialogue scene; both measured HRTF profiles and native are exercised.
+    /// Hush, played by itself with the volume at almost nothing: every place for a few seconds, walking and turning.
+    /// Then how much faster than real time the phone can work out a big stone room with twelve sounds in it.
+    @MainActor static func hush(_ v: WKWebView) async {
+        let js = """
+        const out={levels:[],offline:[]},wait=s=>new Promise(r=>setTimeout(r,s*1000)),pc=(a,p)=>[...a].sort((x,y)=>x-y)[Math.floor((a.length-1)*p)]||0;
+        try{
+          document.getElementById('volume').value=0;
+          for(let i=0;i<Hush.levels.length;i++){
+            document.getElementById('list').children[i].click();
+            for(let t=0;t<60&&!(window.HUSH&&HUSH.i===i&&HUSH.w);t++)await wait(.5);
+            const g=HUSH,M=g.m||g.mixer||g.M,c=M?.ctx;await wait(2.5);
+            g.frozen=false;g.keys={F:true};const dt=[],a0=c?.currentTime,t0=performance.now();let prev=t0,n=0;
+            await new Promise(ok=>{const f=t=>{dt.push(t-prev);prev=t;g.keys={F:n%240<150,R:n%240>=150&&n%240<190};n++;t-t0<9000?requestAnimationFrame(f):ok();};requestAnimationFrame(f);});
+            g.keys={};const wall=(performance.now()-t0)/1000;
+            out.levels.push({i,title:Hush.levels[i].title,fps:Math.round(n/wall),median:Math.round(pc(dt,.5)*10)/10,p95:Math.round(pc(dt,.95)*10)/10,max:Math.round(Math.max(...dt)),over50:dt.filter(x=>x>50).length,clock:c?Math.round((c.currentTime-a0)/wall*1000)/1000:null,state:c?.state,light:!!M?.pb?.light});
+            document.getElementById('quit').click();await wait(.6);
+          }
+          for(const voices of [6,12]){
+            const secs=8,ac=new OfflineAudioContext(2,48000*secs,48000),w=await PBWorld.create(ac,{push:1});
+            const t1=performance.now();w.load({rooms:{nave:{x:[-8,8],z:[-30,0],high:14,wall:'stone',floor:'stone'}},listener:{x:0,z:-12,h:0}});
+            const b=ac.createBuffer(1,48000,48000),d=b.getChannelData(0);let q=1;for(let i=0;i<d.length;i++){q=(1664525*q+1013904223)>>>0;d[i]=(q/2147483648-1)*.02;}
+            for(let i=0;i<voices;i++)w.play(b,{x:-6+12*i/voices,z:-28+2.2*i,loop:true,g:.5});
+            for(let i=0;i<8;i++)w.frame(1/60);const load=performance.now()-t1,t=performance.now(),r=await ac.startRendering();
+            let e=0;for(const v of r.getChannelData(0))e+=v*v;out.offline.push({voices,loadMs:Math.round(load),timesRealTime:Math.round(secs*10000/(performance.now()-t))/10,energy:e>0});
+          }
+        }catch(e){out.error=String(e.stack||e);}
+        return JSON.stringify(out);
+        """
+        do { print("PERFCHECK \(try await v.callAsyncJavaScript(js, contentWorld: .page) ?? "nil")"); print("PERFCHECK_THERMAL \(ProcessInfo.processInfo.thermalState.rawValue)") }
+        catch { print("PERFCHECK FAILED \(error)") }
+        exit(0)
+    }
     @MainActor static func performance(_ v: WKWebView) async {
+        if (try? await v.evaluateJavaScript("typeof HUSH_DATA")) as? String == "object" { await hush(v); return }
         let requested = CommandLine.arguments.first(where: { $0.hasPrefix("--profile=") }).map { String($0.dropFirst(10)) } ?? "native"
         let profiles = requested == "all" ? ["native", "D1", "D2"] : (["native", "D1", "D2", "pb3d"].contains(requested) ? [requested] : ["native"])
         let profileJSON = String(data: try! JSONSerialization.data(withJSONObject: profiles), encoding: .utf8)!
