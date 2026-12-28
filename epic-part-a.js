@@ -1,7 +1,7 @@
 'use strict';
 PB.epicParts ||= [];
 PB.epicParts.push(api=>{
-  const {PB,S,store,proximityHint,mode,held,take,registerMode,clearInput,say,bark,play,fx,footstep,me_,put,tick,wait,until,choose,clamp,V,soft,acousticMap,navigateMap,routeCue,rel,setConfirmGoal,confirmArrival}=api;
+  const {PB,S,store,proximityHint,mode,held,take,registerMode,clearInput,say,bark,play,fx,footstep,me_,put,tick,wait,until,choose,clamp,V,soft,acousticMap,navigateMap,routeCue,rel,setConfirmGoal,confirmArrival,quietCrossing}=api;
   const keys=['L','M','R'], sides=[-3,0,3], now=PB.now;
   const line=(c,n)=>'epa'+c+String(n).padStart(2,'0');
   const sayN=(c,n,pos,gap=.08)=>say(line(c,n),pos,{gap});
@@ -88,8 +88,7 @@ PB.epicParts.push(api=>{
       fx('platform_step0',stair);await wait(.47);
       fx('platform_step0',{...stair,x:5.83,y:-3,g:.49});await wait(.18);
       fx('tin_jostle0',{...stair,x:5.67,y:-2.41,g:.47});
-      await wait(.50);await voice('na_r09',{x:-1,z:-2,g:1.12,wet:.18},.14);
-      fx('ep_platform_creak',{...at,x:-1.38,g:.64});await wait(.61);
+      await wait(.50);      fx('ep_platform_creak',{...at,x:-1.38,g:.64});await wait(.61);
       return;
     }
     // From inside the shelter a small pair of shoes runs to meet
@@ -100,10 +99,9 @@ PB.epicParts.push(api=>{
       await wait([.256,.312,.267,.31,.356][i]);
     }
     fx('tin_jostle0',{...at,x:-1.6,g:.719});await wait(.395);
-    await voice('na_r08',{x:-1,z:-2,g:1.3,wet:.12},.10);
     fx('lantern_token',fixed(-.34,-.47,.63,.057));await wait(.674);
     fx('tin_open',{...at,x:-1.79,g:.72});await wait(1.151);
-    event('rail.delivery');event('rail.lanternToken');q.lanternToken=true;
+    event('rail.delivery');event('rail.lanternToken');q.lanternToken=true;await voice('nr_rail_token');
   }
   // At the bench she counts the bell with her fingers before she
   // mentions her daughter. On the second stroke she misses a beat.
@@ -323,9 +321,15 @@ PB.epicParts.push(api=>{
     await voice('na_f06',null,.015);
     // One real valve teaches the pitch and release bell immediately.
     await valveBank(1,[[0,.33]]);
-    await sayN('f',8,{x:-2,z:-3.1,y:-1,g:1.2,wet:.3},.04);await voice('na_f07',null,.025);
-    // New demand: simultaneous reservoirs, not another predetermined queue.
-    await valveBank(2,[[1,.64],[2,.73]]);
+    // The feeder is shut and the pumps change over. Someone has come down to see why.
+    await quietCrossing({
+      rects:[[-6.5,6.5,-25,2],[-11,-6,-19,-13],[6,11,-12,-6]],
+      zones:[{name:'Low service bay',test:(x,z)=>Math.abs(x)>6.3,surface:'wet',stepWet:.5,room:[.7,.5,1900,.02]},{name:'Pump floor',test:()=>true,surface:'metal',stepWet:.4,room:[2.4,.6,2500,.06]}],
+      start:{x:0,z:.6},goal:{x:-3,z:-23.6},sound:'ep_valve_clunk',
+      posts:[{x:-4.5,z:-13},{x:4.8,z:-15}],cover:{sound:'ep_waterpump',x:4.5,z:-9,on:[4.8,6],off:[3,4.3],g:2.1},
+      inside:(x,z)=>z<-2.5&&z>-22.5,hint:'nr_cover_pump'});
+    PB.setRoom(.9,.35,4200,.05);await voice('na_f07');
+    await valveBank(2,[[1,.55],[2,.62]]);
     // Stop and hear the human being first. The irregular pair below the
     // floor must be different from the official three-knock inspection call.
     const below={x:-2.65,z:-2.15,y:-1.7,ref:5,wet:.26,mode:'poi'};
@@ -349,7 +353,6 @@ PB.epicParts.push(api=>{
     w().help=help;
     flood.fade(.28,.3);
     if(help){
-      await sayN('f',20,{x:-2,z:-3,y:-1,g:1.2,wet:.35},.025);
       // More live reservoirs are the genuine time/risk of solidarity.
       const relief=w().relief?.72:1;await valveBank(3,[[2,.74*relief],[0,.79*relief]]);
       fx('grate_lifting',{...below,g:1.12});await wait(1.62);
@@ -371,10 +374,9 @@ PB.epicParts.push(api=>{
     await voice('na_f14',null,.045);
     if(w().chart)await voice('na_f_chart_use',null,.035);else await sayN('f',27,null,.015);
     await valveBank(4,w().chart?[[2,.72]]:[[1,.58],[2,.84]]);
-    await sayN('f',28,{x:2,z:9,y:4,g:1.9,wet:.55},.04);
     fx('ep_hatch',{x:0,z:-1,g:1,wet:.6});flood.stop(.65);drip.stop(.65);
     // Air and distance return: solidarity or uncertainty, then the next goal.
-    PB.setRoom(.8,.18,6500,.03);await sayN('f',S.saved?14:15,null,.12);const distant=play('ep_rail_amb',{x:2,z:-4,y:4,ref:7,mode:'world',g:.57,wet:.48});
+    PB.setRoom(.8,.18,6500,.03);const distant=play('ep_rail_amb',{x:2,z:-4,y:4,ref:7,mode:'world',g:.57,wet:.48});
     await wait(.827);await voice('na_f_station',{radio:true,g:1.09},.082);distant.stop(.27);w().phase='complete';
   }
   // Periodic traffic is simulated, not an invisible reflex timer. Three lanes have
@@ -486,20 +488,18 @@ PB.epicParts.push(api=>{
     const amb=play('ep_rail_amb',{mode:'bed',loop:true,g:.25});
     const bustle=play('market',{x:10,z:-12,loop:true,g:.20,wet:.28});
     fx('ep_train_pass',{x:-10,z:-24,g:.78,ref:8,wet:.48});await wait(.42);
-    await sayN('r',1,{x:7,z:-16,y:6,g:1.5,ref:8,wet:.57},.045);
-    await voice('na_r01',null,.015);bustle.fade(.06,.3);
+    await wait(1.6);await voice('na_r01');bustle.fade(.06,.3);
     // First crossing is a short successful application of the cue.
     await railCross(1,[.5,10.5,1.1],.47);await voice('na_r02',null,.025);
     await railCross(2,[10.5,1.71,10.3],.92);
     // Great station becomes a small, unhurried human island. The player
     // chooses whether to explore, and the entry to the courier is deliberate.
     PB.setRoom(.82,.24,5400,.05);amb.fade(.11,.3);bustle.fade(.30,.4);
-    await sayN('r',13,{x:8,z:-14,y:5,g:1.18,ref:7,wet:.36},.055);
-    await voice('na_r_counter',{x:-7.27,z:-3.09,g:1.22,ref:5,wet:.18},.025);
+    await wait(.9);
     fx('paper_fare0',{x:-7.06,z:-3.04,g:.88,ref:5,mode:'world',wet:.22});await wait(.32);
     await gallery('r','ep_clockwork',[
-      {id:'rail-footway-map',title:'The forgotten footway',surveyTitle:'Rustling ticket alcove',journal:'na_r04',x:-9.6,z:-3.6,sound:'ep_archive_paper',cadence:2.65,g:1.28,reward:'footway',reveal:async(f)=>{await voice('da_r_map1',{x:f.x,z:f.z,g:1.25,ref:3,wet:.1});await voice('na_r04');}},
-      {id:'rail-lost-whistle',title:'The lost passenger whistle',surveyTitle:'Creaking lost-property bench',journal:'da_r_whistle1',x:9.5,z:-7.4,sound:'ep_platform_creak',cadence:3.1,g:1.08,reveal:async(f)=>{await voice('da_r_whistle1',{x:f.x,z:f.z,g:1.2,ref:3.6,wet:.2});const whistle=fx('whistle',fixed(.65,-1,.23,.08));await wait(.32);whistle.stop(.1);await wait(.31);await voice('na_r_return');}},
+      {id:'rail-footway-map',title:'The forgotten footway',surveyTitle:'Rustling ticket alcove',journal:'na_r04',x:-9.6,z:-3.6,sound:'ep_archive_paper',cadence:2.65,g:1.28,reward:'footway',reveal:async(f)=>{fx('ep_archive_paper',{x:f.x,z:f.z,g:1.1,ref:3,wet:.1,mode:'poi'});await wait(1);await voice('na_r04');}},
+      {id:'rail-lost-whistle',title:'The lost passenger whistle',surveyTitle:'Creaking lost-property bench',journal:'na_r_return',x:9.5,z:-7.4,sound:'ep_platform_creak',cadence:3.1,g:1.08,reveal:async(f)=>{const whistle=fx('whistle',fixed(.65,-1,.23,.08));await wait(.32);whistle.stop(.1);await wait(.31);await voice('na_r_return');}},
       {id:'rail-inspection-handset',title:'The old inspection line',surveyTitle:'A rhythmic clank in the covered spur',journal:'n3a_r_wire',x:-10.0,z:-13.55,inspection:true,g:1.12,
         reveal:async(f)=>{
           const earlier=!!store.get('epic.flood.inspectionCall',false);
@@ -540,18 +540,20 @@ PB.epicParts.push(api=>{
       PB.setRoom(1.42,.39,4900,.08);amb.fade(.29,.25);await railCross(6,[10.3,4.32,1.72],.85);
     }
     await platformFour(parcel);
-    if(parcel){
-      // The tannoy doesn't know who the woman is or what it is interrupting.
-      const lid=fx('tin_close',{x:-1.59,z:-2.37,y:-.39,g:.52,mode:'poi',wet:.23});
-      await sayN('r',24,{x:-8,z:-13,y:5,g:1.31,ref:7,wet:.49},.065);lid.stop(.13);
-    }else await wait(.13);
-    await voice('na_r_last',{radio:true},.071);
-    PB.setRoom(2.0,.39,5600,.09);amb.fade(.32,.3);await railCross(8,[1.89,6.03,10.2],1.05);
+    if(parcel){fx('tin_close',{x:-1.59,z:-2.37,y:-.39,g:.52,mode:'poi',wet:.23});await wait(.8);}
+    // The last platform. The trains were the danger. Now they are the only thing hiding you.
+    amb.fade(.32,.3);
+    await quietCrossing({
+      rects:[[-5,5,-30,2],[-10,-4.5,-17,-11],[4.5,9,-24,-18]],
+      zones:[{name:'Covered ticket bay',test:x=>Math.abs(x)>4.8,surface:'wood',stepWet:.12,room:[.34,.12,3000,.014]},{name:'Open platform',test:()=>true,surface:'stone',stepWet:.14,room:[2.0,.39,5600,.09]}],
+      start:{x:0,z:.6},goal:{x:2.6,z:-28.4},sound:'ep_platform_creak',soundGain:1.4,
+      posts:[{x:-3.4,z:-13},{x:3.4,z:-20}],cover:{sound:'ns4_train_roll',end:'ep_cross_signal',x:-8,z:-15,on:[5,6.5],off:[3.2,4.6],g:2.2},
+      inside:(x,z)=>z<-3&&z>-27,hint:'nr_cover_train'});
     // Final rail noise recedes underfoot, and the distant market becomes
     // the next goal rather than another station exposition.
     amb.fade(.06,.5);bustle.fade(.06,.5);PB.setRoom(1.7,.48,3300,.12);
     amb.stop(.65);bustle.fade(.38,.52);
-    await wait(.42);await sayN('r',29,null,.04);await voice('na_r10',null,.12);bustle.stop(.44);w().phase='complete';
+    await wait(1.1);await voice('na_r10',null,.12);bustle.stop(.44);w().phase='complete';
   }
   // The receiver is a three-position switch. Each wrong position
   // can carry a real dispatch. They fall away when the dial moves.
@@ -816,9 +818,10 @@ PB.epicParts.push(api=>{
     // Let the last sound of the arch carry into Lantern House.
     w().phase='complete';
   }
+  const QUIET=['bolt_toss','lw_throw','warden_turn','warden_keys0','warden_keys1','warden_keys2','pipe_close','catch_breath','grab','slap0','boot0','boot1','boot2','boot3','boot4'];
   return{chapters:[
-    {id:'epA-flood',after:1,name:'The Floodline',need:()=>['pipe_script','pipe_worn',...V(...calls('f',4,8,14,15,20,27,28),/^da_f_/,/^na_f/,/^n3a_f_/,/^h[lrbf]$/,'da_near','dr_flood_gate'),'ep_rail_amb','ep_waterpump','ep_archive_paper','chain','tick','no','bump','zin','zout','step0','step1','step2','step3','step4','ep_valve_clunk','ep_flood_amb','ep_water_rise','ns5_water_steady','ep_hatch','lw_crypt','drip0','ns3_wheel_ratchet','ns3_sluice_release','valve_turn0','valve_turn1','valve_turn2','valve_bell','worker_knock0','worker_knock1','grate_lifting','worker_air','vent_opening','ok'],go:flood},
-    {id:'epA-rail',after:1,name:'The last train',need:()=>[...V(...calls('r',1,13,17,24,29),/^da_r_/,/^na_r/,/^n3a_r_/,/^h[lrbf]$/,'da_near','dr_rail_gate'),'platform_step0','paper_fare0','tin_jostle0','tin_open','tin_close','lantern_token','queue_cough0','queue_cough1','ep_rail_amb','ep_clockwork','ep_valve_clunk','medicine_tin0','medicine_tin1','whistle','no','zin','zout','step0','step1','step2','step3','step4','ep_train_pass','ns4_train_roll','ep_cross_signal','ep_platform_creak','market','boot0','boot1','boot2','boot3','boot4','tick','good','bump','ok','ep_archive_paper'],go:rail},
+    {id:'epA-flood',after:1,name:'The Floodline',need:()=>['pipe_script','pipe_worn',...V(...calls('f',4,27),/^da_f_/,/^na_f/,/^n3a_f_/,/^h[lrbf]$/,'da_near','dr_flood_gate','nr_cover_pump','nr_cover_stone','nr_watch_listen','nr_watch_there','nr_watch_reset'),...QUIET,'ep_rail_amb','ep_waterpump','ep_archive_paper','chain','tick','no','bump','zin','zout','step0','step1','step2','step3','step4','ep_valve_clunk','ep_flood_amb','ep_water_rise','ns5_water_steady','ep_hatch','lw_crypt','drip0','ns3_wheel_ratchet','ns3_sluice_release','valve_turn0','valve_turn1','valve_turn2','valve_bell','worker_knock0','worker_knock1','grate_lifting','worker_air','vent_opening','ok'],go:flood},
+    {id:'epA-rail',after:1,name:'The last train',need:()=>[...V(...calls('r',17),/^na_r(?!0[89]$|_counter$)/,/^n3a_r_/,/^h[lrbf]$/,'da_near','dr_rail_gate','nr_rail_token','nr_cover_train','nr_cover_stone','nr_watch_listen','nr_watch_there','nr_watch_reset'),...QUIET,'platform_step0','paper_fare0','tin_jostle0','tin_open','tin_close','lantern_token','queue_cough0','queue_cough1','ep_rail_amb','ep_clockwork','ep_valve_clunk','medicine_tin0','medicine_tin1','whistle','no','zin','zout','step0','step1','step2','step3','step4','ep_train_pass','ns4_train_roll','ep_cross_signal','ep_platform_creak','market','boot0','boot1','boot2','boot3','boot4','tick','good','bump','ok','ep_archive_paper'],go:rail},
     {id:'epA-listen',after:3,name:'The listening post',need:()=>[...V(...calls('l',4,5,9,10,15,17,20,21,22,25,26),/^da_l_/,/^na_l/,/^n3a_l_/,/^h[lrbf]$/,'da_near','lw_nearPerson'),
       'queue_brass0','queue_turn','queue_count0','queue_count1','paper_fare0','lantern_token','radio_catch','radio_open','radio_cut','radio_jack','blank_pass','queue_bench','tuner0','tuner1','warden_turn','warden_keys0','warden_keys1','ep_factory','ep_valve_clunk','tick','zin','zout','bump','no','ep_clockwork','ep_comms_static','ep_bell_air','ns6_radio_carrier','ep_shutter','ep_archive_paper','chime0','chime1','chime2','boot0','boot1','boot2','boot3','boot4','step0','step1','step2','step3','step4','dial','ok','good'],go:listen},
   ]};

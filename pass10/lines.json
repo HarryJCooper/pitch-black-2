@@ -1,16 +1,90 @@
 {
- "nr_door_phone":["ear","Agent, the alarm's gone. Get the tape and get out. Who's that with you?"],
- "nr_door_twice":["mum","All you've got in this world are choices. Left, take your brother's hand. Right, take the tape, and run. Or knock twice."],
- "nr_knock_answer":["cha","I used to sit outside your door."],
- "nr_knock_door":["cha","If you ever come back, knock. I'll know it's you."],
- "nr_knock_hand":["pro","You knew me from a knock."],
- "nr_knock_hall":["cha","You always knocked like that when you wanted to come in."],
- "nr_stairs_order":["w1","Someone's knocking upstairs. Stay here. I'll go and look."],
- "nr_pipes_done":["ear","That carries. He'll go to a sound like that. There's one loose bolt in each passage."],
- "nr_watch_listen":["w1","Something moved. Listen."],
- "nr_watch_there":["w2","There. Did you hear that?"],
- "nr_watch_reset":["w2","Nothing there. Carry on."],
- "nr_watch_grab":["w1","Got you. Stand still."],
- "nr_watch_post":["w1","Did you leave the service gate open?"],
- "nr_watch_turn":["w2","It was your turn to check it."]
+ "nr_door_phone": [
+  "ear",
+  "Agent, the alarm's gone. Get the tape and get out. Who's that with you?"
+ ],
+ "nr_door_twice": [
+  "mum",
+  "All you've got in this world are choices. Left, take your brother's hand. Right, take the tape, and run. Or knock twice."
+ ],
+ "nr_knock_answer": [
+  "cha",
+  "I used to sit outside your door."
+ ],
+ "nr_knock_door": [
+  "cha",
+  "If you ever come back, knock. I'll know it's you."
+ ],
+ "nr_knock_hand": [
+  "pro",
+  "You knew me from a knock."
+ ],
+ "nr_knock_hall": [
+  "cha",
+  "You always knocked like that when you wanted to come in."
+ ],
+ "nr_stairs_order": [
+  "w1",
+  "Someone's knocking upstairs. Stay here. I'll go and look."
+ ],
+ "nr_pipes_done": [
+  "ear",
+  "That carries. He'll go to a sound like that. There's one loose bolt in each passage."
+ ],
+ "nr_watch_listen": [
+  "w1",
+  "Something moved. Listen."
+ ],
+ "nr_watch_there": [
+  "w2",
+  "There. Did you hear that?"
+ ],
+ "nr_watch_reset": [
+  "w2",
+  "Nothing there. Carry on."
+ ],
+ "nr_watch_grab": [
+  "w1",
+  "Got you. Stand still."
+ ],
+ "nr_watch_post": [
+  "w1",
+  "Did you leave the service gate open?"
+ ],
+ "nr_watch_turn": [
+  "w2",
+  "It was your turn to check it."
+ ],
+ "nr_yard_call": [
+  "finn",
+  "Agent! Over here. I've found a way out."
+ ],
+ "nr_yard_under": [
+  "pro",
+  "It's Shaun. Left, pull him out. Right, leave him."
+ ],
+ "nr_yard_box": [
+  "pro",
+  "My mother's music box. It still plays."
+ ],
+ "nr_yard_guard": [
+  "finn",
+  "There's a hatch across the yard. Force Nine have left a man on it. Move while the steam blows. Stop when it stops."
+ ],
+ "nr_rail_token": [
+  "ear",
+  "That's a Lantern Quarter token. Keep hold of it."
+ ],
+ "nr_cover_pump": [
+  "ear",
+  "There's a guard down here. Walk while the pump's running. Stand still when it cuts out."
+ ],
+ "nr_cover_train": [
+  "ear",
+  "Someone's listening on the platform. Move while the train goes by. Stop when it's gone."
+ ],
+ "nr_cover_stone": [
+  "ear",
+  "He heard you. Face away from him. Then press Interact to throw a stone."
+ ]
 }

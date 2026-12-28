@@ -15,6 +15,7 @@ from mlx_audio.tts.utils import load_model
 R=Path(__file__).resolve().parents[1];OUT=R/'output/voices';OUT.mkdir(parents=True,exist_ok=True)
 REF={'cha':('v_h1','Quietly, now. Like when we snuck past Mother.'),
      'ear':('v_no_radio',"Here, take my earpiece. Slater's got the arcade. I'll stay on the other end."),
+     'finn':('v_no_radio',"Here, take my earpiece. Slater's got the arcade. I'll stay on the other end."),
      'pro':('v_a3','I need what Force Nine took from the pumping station.'),
      'w1':('v_l3','Do you ever wonder what the light looks like?'),
      'w2':('v_lh2',"Who's there? Is that you, Kevin?"),

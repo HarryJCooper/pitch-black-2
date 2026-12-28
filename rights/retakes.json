@@ -4903,45 +4903,20 @@
       "trim": 0.828
     },
     "v_nr_yard_call": {
-      "id": "yard-call",
-      "base": "n2",
       "speaker": "finn",
-      "text": "Here! Get on. Did you get the tape?",
+      "text": "Agent! Over here. I've found a way out.",
       "ref": "v_no_radio",
       "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
       "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
-      "seed": 631,
-      "params": {
-        "temperature": 0.76,
-        "top_p": 0.93,
-        "top_k": 40,
-        "repetition_penalty": 1.052,
-        "subtalker_temperature": 0.79,
-        "subtalker_top_k": 45,
-        "max_new_tokens": 108,
-        "non_streaming_mode": false
-      },
-      "frames": 90240,
-      "gain": 0.9791705069124423,
-      "pcm": "9745a1a44fb3168ab5d3d25d2054aaa525f483ee70bc85859ec3d8c55ba91651",
-      "batch": [
-        "yard-call",
-        "yard-play",
-        "yard-turn",
-        "yard-only",
-        "yard-shaun",
-        "yard-miss",
-        "yard-radio",
-        "yard-charlie"
-      ],
-      "batchIndex": 0,
-      "wav_sha256": "59f54d16c0cb65e94e26c17ef866b14f49e3cf288c9cca9d012a1a429d1c2fef",
+      "seed": 2958,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
       "keep": [
-        11269,
-        90240
+        15042,
+        80640
       ],
-      "level": -19.983,
-      "trim": 1.113
+      "level": -18.219,
+      "trim": 0.668
     },
     "v_nr_yard_play": {
       "id": "yard-play",
@@ -7178,6 +7153,118 @@
       ],
       "level": -22.68,
       "trim": 0.921
+    },
+    "v_nr_yard_under": {
+      "speaker": "pro",
+      "text": "It's Shaun. Left, pull him out. Right, leave him.",
+      "ref": "v_a3",
+      "refText": "I need what Force Nine took from the pumping station.",
+      "refHash": "f110b5515dde82b3a21b52e85b5733ddf668941a3abbffd3d5236b7f4e2adccf",
+      "seed": 3057,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        3094,
+        117120
+      ],
+      "level": -29.707,
+      "trim": 1.623
+    },
+    "v_nr_yard_box": {
+      "speaker": "pro",
+      "text": "My mother's music box. It still plays.",
+      "ref": "v_a3",
+      "refText": "I need what Force Nine took from the pumping station.",
+      "refHash": "f110b5515dde82b3a21b52e85b5733ddf668941a3abbffd3d5236b7f4e2adccf",
+      "seed": 3152,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        4274,
+        74880
+      ],
+      "level": -23.894,
+      "trim": 1.016
+    },
+    "v_nr_yard_guard": {
+      "speaker": "finn",
+      "text": "There's a hatch across the yard. Force Nine have left a man on it. Move while the steam blows. Stop when it stops.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 3251,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12516,
+        190080
+      ],
+      "level": -22.897,
+      "trim": 0.937
+    },
+    "v_nr_rail_token": {
+      "speaker": "ear",
+      "text": "That's a Lantern Quarter token. Keep hold of it.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 3540,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12958,
+        78760
+      ],
+      "level": -23.641,
+      "trim": 0.995
+    },
+    "v_nr_cover_pump": {
+      "speaker": "ear",
+      "text": "There's a guard down here. Walk while the pump's running. Stand still when it cuts out.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 3637,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        13304,
+        130028
+      ],
+      "level": -25.919,
+      "trim": 1.196
+    },
+    "v_nr_cover_train": {
+      "speaker": "ear",
+      "text": "Someone's listening on the platform. Move while the train goes by. Stop when it's gone.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 3736,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8896,
+        128680
+      ],
+      "level": -22.473,
+      "trim": 0.906
+    },
+    "v_nr_cover_stone": {
+      "speaker": "ear",
+      "text": "He heard you. Face away from him. Then press Interact to throw a stone.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 3642,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        11033,
+        136320
+      ],
+      "level": -23.551,
+      "trim": 0.988
     }
   }
 }

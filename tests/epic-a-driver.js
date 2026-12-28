@@ -65,3 +65,21 @@ window.epicQADrivers.a=({G,held,src,fresh,t,tap,set,release,PB,opts={}})=>{
   if(mode==='choice'){d.choiceAt||=t;if(can(.65)&&t-d.choiceAt>=(opts.choiceWait||0)){tap(opts.epicRight?'R':'L');d.last=t;}return true;}
   return false;
 };
+
+/* Quiet ground, in any chapter: walk only while something louder covers the steps.
+   The opening also visits what can be found when EPIC_EXPLORE is set. */
+window.epicQuietWalk=({G,t,tap,set,release,PB},goal)=>{
+  const w=G.world,q=w.quiet,d=window.__quietDriver ||= {last:-9};
+  if(!goal){release();return;}
+  if(G.goal?.confirm&&goal===G.goal&&PB.rel(G.goal.x,G.goal.z).d<G.goal.confirmRadius-.1){release();if(t-d.last>.5){tap('I');d.last=t;}return;}
+  const to=PB.map.route(goal),p=PB.rel(to.x,to.z),still=q&&q.inside&&!q.covered;
+  set('Z',false);set('F',!still&&Math.abs(p.a)<.2);set('L',p.a<-.12);set('R',p.a>.12);
+};
+window.epicQADrivers.yard=o=>{
+  const {G,t,tap,release,PB,opts={}}=o,w=G.world,d=window.__quietDriver ||= {last:-9};
+  if(G.mode!=='walk')return false;
+  const item=(opts.epicExplore||opts.epicRight)&&w.phase==='explore'?(G.surveyLandmarks||[]).find(f=>!w.found.includes(f.id)):null;
+  if(item&&w.near===item.id){release();if(t-d.last>.6){tap('I');d.last=t;}return true;}
+  window.epicQuietWalk(o,item||G.goal);return true;
+};
+{const a=window.epicQADrivers.a;window.epicQADrivers.a=o=>{if(o.G.mode==='walk'&&o.G.world?.quiet){window.epicQuietWalk(o,o.G.goal);return true;}return a(o);};}

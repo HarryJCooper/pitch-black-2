@@ -61,6 +61,8 @@ PB.touchControls=TOUCH;
 const MENU_SAY='Flick left or right to hear each choice. Double tap to choose the one you just heard.';
 const PICK_SAY='There is one choice on each half of the screen. Touch a half to hear it. Double tap to choose the one you just heard.';
 
+const QUIET_SAY='Someone is listening for you. Lift your finger to stand still. Slide it to walk, as before. Tap to throw a stone the way you are facing.';
+
 let taught=new Set();
 try{taught=new Set(JSON.parse(localStorage.getItem('eyesfree.taught')||'[]'));}catch{}
 let mode='none',selected=null,lesson=null,assisted=false;
@@ -69,8 +71,9 @@ const paused=()=>game.classList.contains('paused');
 const active=()=>S.scene>=0&&!game.hidden&&!paused();
 const options=()=>[...$('pad').children].filter(b=>!b.disabled);
 const isMenu=()=>{const c=TOUCH[mode];return !!c&&(c.menu||c.pick&&options().length>2);};
-const saying=()=>{const c=TOUCH[mode];return !c?'':isMenu()?MENU_SAY:c.pick?PICK_SAY:c.say||'';};
-const lessonId=()=>isMenu()?'menu':mode;
+const saying=()=>{const c=TOUCH[mode];return !c?'':isMenu()?MENU_SAY:c.pick?PICK_SAY:listening()?QUIET_SAY:c.say||'';};
+const listening=()=>mode==='walk'&&!!S.world?.quiet;
+const lessonId=()=>isMenu()?'menu':listening()?'quiet':mode;
 
 // ------------------------------------------------------------------ lessons
 // The world waits while a control is explained, so learning is never a risk.
