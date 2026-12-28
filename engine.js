@@ -209,9 +209,27 @@ function setLevels(values) {
   for (const k of Object.keys(levels)) if (Number.isFinite(values[k])) levels[k] = clamp(values[k], 0, 1);
   if (ctx) for (const [node, k] of [[PB.out, "master"], [ambienceLevel, "ambience"], [musicLevel, "music"]]) node.gain.setTargetAtTime(levels[k], ctx.currentTime, .025);
 }
+/* What a room is made of and how it is shaped, laid over its tail.
+   Tight and bright: metal, which rings at a pitch. Tight and dull: a flutter between two walls.
+   Large: single echoes far enough apart to be counted. */
+function character(b,secs,dark,size){
+  const sr=b.sampleRate,L=b.getChannelData(0),R=b.getChannelData(1),n=L.length;
+  let peak=0;for(let i=0;i<n;i+=3)peak=Math.max(peak,Math.abs(L[i]),Math.abs(R[i]));
+  if(!peak||secs<.12)return b;
+  const hit=(t,g,balance)=>{const i=Math.floor(t*sr);for(let k=0;k<9&&i+k<n;k++){const v=peak*g*Math.sin(Math.PI*(k+1)/10)*(k%2&&dark>4200?-.6:1);L[i+k]+=v*(1-balance);R[i+k]+=v*(1+balance);}};
+  if(size>.05){
+    const gap=.085+size*1.15;
+    for(let k=1;k<=4;k++)hit(gap*k,.85*Math.pow(.62,k-1),(k%2?-1:1)*.28);
+  }else if(size<=.016&&secs>.5&&dark>4200){
+    for(const [hz,g] of [[311,.34],[487,.26],[823,.17]])for(let i=0;i<Math.min(n,sr*secs*.8);i++){const v=peak*g*Math.sin(2*Math.PI*hz*i/sr)*Math.exp(-4.2*i/(sr*secs));L[i]+=v;R[i]+=v*.96;}
+  }else if(secs>.3&&dark<3000&&size<.03){
+    const gap=.012+size*.55;for(let k=1;k<13&&gap*k<secs;k++)hit(gap*k,.55*Math.pow(.80,k),(k%2?-1:1)*.22);
+  }
+  return b;
+}
 function impulse(ctx,secs,wet,dark,size){
   const custom=PBHRTF.room?.(ctx,secs,wet,dark,size);
-  if(custom)return custom;
+  if(custom)return character(custom,secs,dark,size);
   const sr = ctx.sampleRate, n = Math.floor(Math.max(.15, secs) * sr), b = ctx.createBuffer(2, n, sr);
   const L = b.getChannelData(0), R = b.getChannelData(1), a = Math.exp(-2 * Math.PI * dark / sr);
   // Consistent architectural signature on returning to exactly the same
@@ -230,10 +248,18 @@ function impulse(ctx,secs,wet,dark,size){
     const i = Math.floor(t * sr), j = Math.floor((t + itd) * sr);
     if (i < n) L[i] += g * (side < 0 ? 1 : .6); if (j < n && j > 0) R[j] += g * (side > 0 ? 1 : .6);
   }
-  return b;
+  return character(b,secs,dark,size);
 }
+/* Rooms are pushed further apart than life. Each value moves away from an ordinary
+   room, so small places turn dry and close, and halls turn vast. */
+const apart=(v,middle,power)=>middle*Math.pow(v/middle,power);
+const exaggerate=(secs,wet,dark,size)=>[
+  clamp(apart(secs,.95,1.42),.10,6.2),
+  wet?clamp(apart(wet,.33,1.4),.012,.98):0,
+  clamp(apart(dark,3300,1.45),900,13000),
+  clamp(apart(size,.026,1.3),.004,.13)];
 function setRoom(secs, wet, dark = 4000, size = .02) {
-  roomSpec=[secs,wet,dark,size];
+  roomSpec=exaggerate(secs,wet,dark,size);
   const b=impulse(ctx,...roomSpec);
   // Crossfade between spaces to preserve the preceding tail through an archway.
   const old=room, oldG=roomG, t=ctx.currentTime;
@@ -556,7 +582,10 @@ class Src {
     // Sound through a solid wall is softer and darker, but is not silenced.
     // Doorway cues opt out; fixed-to-head controls and voices are unaffected.
     if(PB.map&&!this.fix&&!this.skipMap){if(snap||!this.mapAt||now()>this.mapAt){this.mapAt=now()+.18;this.wallOcc=PB.map.sight(me,this)?0:.72;}occ=Math.max(occ,this.wallOcc||0,this.mapOcc||0);}
-    if(occ){f=Math.min(f,20000*Math.pow(.02,occ));g*=1-.60*occ;}
+    // More than life here too: a wall takes nearly all the treble, so round a corner
+    // is unmistakable. Words and warnings keep enough to be understood.
+    if(occ){const plain=this.voiceLane==='script'||this.voiceLane==='hint'||this.priority==='critical';
+      f=Math.min(f,20000*Math.pow(plain?.02:.0045,occ));g*=1-(plain?.55:.62)*occ;}
     // Listen is a directional search tool, not a hidden volume control for
     // an already addressed instruction. Preserve a speaking character's true
     // location, occlusion, distance and room; exempt only script/hint from
