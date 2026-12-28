@@ -200,7 +200,7 @@ const PBWorld=(()=>{
   const {Space,db,EAR,hum}=PBSpace,base=new URL('.',document.currentScript?.src||location.href),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),QUIET=8e-4;
   /* three losses as one volume and one low-pass */
   /* Bass, middle and treble each lose what the sums say: a shelf takes the middle down, and a low-pass the rest. Going round a corner loses 3 dB an octave, not a cliff, so words stay words */
-  const middle=loss=>-clamp(loss[1]-loss[0],0,40),above=loss=>cutoff([0,0,Math.max(0,loss[2]-loss[1])]);
+  const middle=loss=>-clamp(loss[1]-loss[0],-12,40),above=loss=>cutoff([0,0,Math.max(0,loss[2]-loss[1])]);
   const cutoff=loss=>{if(!loss)return 20000;const r=Math.max(0,loss[2]-loss[0]);return r<.15?20000:clamp(4000/Math.pow(Math.pow(10,r/10)-1,.25),90,20000)};
   /* what a talker sends off to one side, in decibels less than straight ahead, at 250 Hz, 1 kHz and 4 kHz: men and women averaged, every 45 degrees from the front to the back (Acta Acustica 2026, aacus260033, table B.3) */
   const TALK=[[0,0,1.6,3.5,5],[0,.2,0,6.2,6.2],[0,2.1,5.8,13.2,15.4]],mouth=(x,y,z,h)=>{const d=Math.hypot(x,y,z)||1,t=Math.acos(clamp((x*Math.sin(h)-z*Math.cos(h))/d,-1,1))*4/Math.PI,i=Math.min(3,Math.floor(t));return TALK.map(a=>a[i]+(a[i+1]-a[i])*(t-i))};
@@ -300,13 +300,13 @@ const PBWorld=(()=>{
       if(this.mine){const p=this.mine;if(!this.air){this.air=w.voice();this.level.connect(this.air.lp)}const n=this.air;w.set(n.pan.positionX,p.x,snap);w.set(n.pan.positionY,p.y,snap);w.set(n.pan.positionZ,p.z,snap);w.set(n.g.gain,1/Math.max(.5,Math.hypot(p.x,p.y,p.z)),snap);w.set(n.pan.echo,this.echo,snap);this.bounce(n,w.ear);this.send(w.here,this.wet*(1+.7*w.push),this.gap(w.here,0)); /* you hear a room best by what it does to you */ for(const r of this.sends.keys())if(r!==w.here)this.send(r,0);for(const n of w.answers.values())this.ask(n,n.at?db(n.at.loss[1])/Math.max(1,n.at.len):0);return}
       const a=this.now=w.space.arrive(w.tree,this),loss=a.air&&[...a.air.loss];
       /* a voice turned away is quieter and duller, and more so when pushed. Not round a corner: there it is the corner they face, or not */
-      const turned=loss?this.face():null;if(turned!=null){const to=a.air.corner&&!a.air.seen?a.air.corner:w.ear,m=mouth(to.x-this.x,(to===w.ear?w.ear.y??EAR:this.y)-this.y,to.z-this.z,turned);for(let i=0;i<3;i++)loss[i]+=Math.max(0,m[i])*(1+[0,.2,.3][i]*w.push)}
+      const turned=loss?this.face():null;if(turned!=null){const to=a.air.corner&&!a.air.seen?a.air.corner:w.ear,m=mouth(to.x-this.x,(to===w.ear?w.ear.y??EAR:this.y)-this.y,to.z-this.z,turned);for(let i=0;i<3;i++)loss[i]+=Math.max(0,m[i])*(1+[0,.2,.3][i]*w.push)*(this.turned??1)}
       if(loss&&this.plain){loss[0]*=.7;loss[2]=Math.min(loss[2],loss[0]+15)}
       const near=len=>this.ref/Math.max(.45,this.ref*.35,len),still=hum(this.hum,w.ear),ga=a.air?near(a.air.gain??a.air.len)*db(loss[0])*still:0,gt=a.wall?near(a.wall.len)*db(a.wall.loss[0]):0;this.heard=Math.max(ga,gt)*this.g;
       this.air=this.way(this.air,a.air,ga,loss,this.echo*(a.home===a.here?1:.35),snap);if(this.air&&a.air)this.bounce(this.air,a.home===a.here&&a.air.seen?this:a.air);this.through=this.way(this.through,a.wall,gt>ga*.3?gt:0,a.wall?.loss,.12,snap&&!this.air);
       for(const m of a.more)this.extra(m,near(m.gain)*db(m.loss[0]),snap);if(this.extras)for(const [k,v] of this.extras)if(v.used!==this.age){w.glide(v.g.gain,0);if(this.age-v.used>40){this.extras.delete(k);this.level.disconnect(v.hp);w.drop(v)}}
       for(const n of w.answers.values())this.ask(n,n.v?1/Math.max(1,Math.hypot(this.x-n.a.x,this.z-n.a.z))*(a.home===w.space.at(n.a.x,n.a.z)?1:a.into*db(Math.max(0,a.air?.loss[1]||0)))*this.ref:0);
-      const wet=this.wet*this.ref*a.far*still*db(26*Math.abs((this.under||0)-(w.ear.under||0)));const out=a.home===a.here||w.shares.get(a.home)>0||w.spill(a.home);this.send(a.home,out?wet:0,a.home===a.here?this.gap(a.home,a.air?.len||0):0);if(a.home!==a.here){this.send(a.here,wet*a.into*(loss?db(Math.max(0,loss[0])):0));const f=this.sends.get(a.here)?.lp;if(f)w.set(f.frequency,cutoff(loss),snap)} /* the room rings with what got through the door, not with what was said */
+      const wet=this.wet*this.ref*a.far*still*db(26*Math.abs((this.under||0)-(w.ear.under||0)));const out=a.home===a.here||w.shares.get(a.home)>0||w.spill(a.home);this.send(a.home,out?wet:0,a.home===a.here?this.gap(a.home,a.air?.len||0):0);if(a.home!==a.here){this.send(a.here,wet*a.into*(loss?db(Math.max(0,Math.min(loss[0],loss[1]))):0));const f=this.sends.get(a.here)?.lp;if(f)w.set(f.frequency,cutoff(loss),snap)} /* the room rings with what got through the door, not with what was said */
       const back=this.sends.get(a.home)?.lp;if(back)w.set(back.frequency,20000,snap);for(const r of this.sends.keys())if(r!==a.home&&r!==a.here)this.send(r,0)}
     way(v,at,g,loss,echo,snap){const w=this.w,on=g*this.g>QUIET*(v?.6:1)&&!this.cull;if(on&&!v){v=w.voice();v.g.gain.value=snap?g:0;this.level.connect(v.lp);v.new=true}if(!v)return null;if(!on){v.idle=(v.idle||0)+1;w.glide(v.g.gain,0);if(v.idle>30){this.level.disconnect(v.lp);w.drop(v);return null}return v}
       v.idle=0;const s=v.new;v.new=false;w.aim(v,at,g,loss,echo,s,this.y,snap);if(s){v.pan.width.value=this.width;v.pan.travel.value=this.travel}return v}
@@ -332,7 +332,10 @@ const PBWorld=(()=>{
     set(p,v,snap){if(!snap&&p.want!==undefined&&Math.abs(p.want-v)<=Math.abs(v)*.004+1e-5)return;const t=this.ctx.currentTime;if(snap||p.want===undefined){p.cancelScheduledValues(t);p.setValueAtTime(v,t)}else p.setTargetAtTime(v,t,.028);p.want=v}
     voice(){const c=this.ctx,lp=c.createBiquadFilter(),mid=c.createBiquadFilter(),g=c.createGain(),pan=PB3D.create(c);mid.type='highshelf';mid.frequency.value=600;if(!pan)throw new Error('Load the 3D sound first');lp.type='lowpass';lp.Q.value=-3;lp.frequency.value=20000;lp.connect(mid);mid.connect(g);g.connect(pan.input);pan.connect(this.out);this.voices++;return{lp,mid,g,pan}}
     drop(v,wait=0){this.voices--;if(wait)setTimeout(()=>v.pan.disconnect(),wait);else v.pan.disconnect();setTimeout(()=>{v.lp.disconnect();v.mid?.disconnect();v.g.disconnect()},wait+260)}
-    aim(v,at,g,loss,echo,first,y=1.6){if(!at)return this.glide(v.g.gain,0);const e=this.ear,dx=at.x-e.x,dz=at.z-e.z,c=Math.cos(e.h),s=Math.sin(e.h),P=v.pan;let X=c*dx+s*dz,Z=-s*dx+c*dz;if(e.under){const d=Math.hypot(X,Z)||1,k=1-.8*e.under;X*=k;Z=Z*k-Math.sqrt(1-k*k)*d}/* under water both ears hear nearly the same */this.set(P.positionX,X,first);this.set(P.positionZ,Z,first);this.set(P.positionY,y-e.y,first);this.set(v.g.gain,g,false);this.set(v.mid.gain,middle(loss),first);this.set(v.lp.frequency,above(loss),first);this.set(P.echo,echo,first)}
+    /* Everything glides to where it should be, so nothing clicks, and a glide always runs a little late: 36 thousandths of a second, which is half a metre for a fast ball. So a thing on the move is aimed at where it is about to be, and is heard where it is */
+    lead(v,X,Z,first){const dt=this.dt,o=v.was;v.was={X,Z,x:0,z:0,n:this.count};if(first||!o||o.n!==this.count-1)return[X,Z];const w=v.was;w.x=(X-o.X)/dt;w.z=(Z-o.Z)/dt;const sp=Math.hypot(w.x,w.z);if(sp>50){w.x=w.z=0;return[X,Z]}
+      const same=o.x*w.x+o.z*w.z>0,k=(.028+dt/2)*clamp((sp-.8)/1.5,0,1),x=same?(o.x+w.x)/2:w.x,z=same?(o.z+w.z)/2:w.z;return[X+x*k,Z+z*k]}
+    aim(v,at,g,loss,echo,first,y=1.6){if(!at)return this.glide(v.g.gain,0);const e=this.ear,dx=at.x-e.x,dz=at.z-e.z,c=Math.cos(e.h),s=Math.sin(e.h),P=v.pan;let X=c*dx+s*dz,Z=-s*dx+c*dz;if(e.under){const d=Math.hypot(X,Z)||1,k=1-.8*e.under;X*=k;Z=Z*k-Math.sqrt(1-k*k)*d}/* under water both ears hear nearly the same */if(at.seen!==false)[X,Z]=this.lead(v,X,Z,first);this.set(P.positionX,X,first);this.set(P.positionZ,Z,first);this.set(P.positionY,y-e.y,first);this.set(v.g.gain,g,false);this.set(v.mid.gain,middle(loss),first);this.set(v.lp.frequency,above(loss),first);this.set(P.echo,echo,first)}
     buffer(b){if(typeof b!=='string')return b;const v=this.bank?.(b);if(!v)throw new Error('No sound called '+b);return v}
     /* the one way to make a sound in the world */
     play(sound,o={}){if(o.flat)return this.outside(sound,o);if(!this.tree)throw new Error('Call load and listener before play');const s=new Source(this,this.buffer(sound),o);this.sources.add(s);return s}
@@ -375,7 +378,7 @@ const PBWorld=(()=>{
     rings(busy,any){const L=this.here,share=this.shares;
       for(const [r,o] of this.rooms){if(busy.has(r))o.last=this.turn;const awake=!(this.light&&r!==L&&this.fps)&&o.last!==undefined&&this.turn-o.last<(Math.max(...r.T)+.5)*(this.fps||60);o.wake(awake||r===L&&any);o.hear(Math.sqrt(share.get(r)||0),awake&&r!==L?this.spill(r):null)}}
     /* once a frame. dt in seconds */
-    frame(dt=1/60){if(!this.tree)return;this.keepUp();for(const [id,m] of this.moving){let o=m.d.open+m.rate*dt;if(!m.rate||(m.to-o)*m.rate<=0){o=m.to;this.moving.delete(id)}this.space.door(id,o);m.d.onmove?.(o)}
+    frame(dt=1/60){if(!this.tree)return;this.dt=Math.max(dt,1/250);this.count=(this.count||0)+1;this.keepUp();for(const [id,m] of this.moving){let o=m.d.open+m.rate*dt;if(!m.rate||(m.to-o)*m.rate<=0){o=m.to;this.moving.delete(id)}this.space.door(id,o);m.d.onmove?.(o)}
       const e=this.ear;this.listener(e.x,e.z,e.h);this.turn++;
       this.around();const busy=new Set;for(const s of this.sources)for(const [r,g] of s.sends)if(g.gain.want>0)busy.add(r);this.rings(busy,this.sources.size>0);
       /* far more sounds than a phone needs at once: the faintest give way */
@@ -385,6 +388,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);return new World(ctx,o)}
-  return{create,World,ring,reply,wire,cutoff,version:'2.7'};
+  return{create,World,ring,reply,wire,cutoff,version:'2.8'};
 })();
 globalThis.PBWorld=PBWorld;

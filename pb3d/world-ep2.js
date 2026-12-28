@@ -268,7 +268,7 @@
     'crypt-steps':()=>({world:{rooms:{landing:{x:[-4.5,4.5],z:[-9,5],high:3,wall:'brick',floor:'water',secs:.85}}}}),
     /* the cistern: a drowned tank that keeps every sound for seconds. The player moves through it, so the ears do too */
     'crypt-cistern':({moved})=>({ear:()=>({x:0,z:-moved(),h:0}),world:{
-      rooms:{cistern:{x:[-8,8],z:[-26,6],high:7,wall:'stone',floor:'water',tank:[7,4.6,1.5],wet:.42}}}}),
+      rooms:{cistern:{x:[-8,8],z:[-26,6],high:7,wall:'stone',floor:'water',tank:[7,3.6,.7],wet:.42}}}}),
     /* the run: five stretches joined at corners, laid out from the turns this playthrough picked */
     'crypt-chase':({sides,lengths,leg,step})=>{
       const kinds=[
