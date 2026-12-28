@@ -2033,209 +2033,84 @@
       "trim": 0.725
     },
     "v_nr_price_stall": {
-      "id": "price-stall",
-      "base": "lw_sellerCall",
-      "speaker": "seller",
+      "speaker": "passer",
       "text": "Could you give me a hand? I've dropped the takings. Under that cart, I think.",
-      "ref": "v_lw_sellerCall",
-      "refText": "You there! Lost my change near the cart down the alley. Can you help?",
-      "refHash": "034e63c31744cf8c8648d0a00a96874158a8946b0d0a240386a41d89cf4b7026",
-      "seed": 142,
-      "params": {
-        "temperature": 0.75,
-        "top_p": 0.93,
-        "top_k": 40,
-        "repetition_penalty": 1.052,
-        "subtalker_temperature": 0.79,
-        "subtalker_top_k": 45,
-        "max_new_tokens": 190,
-        "non_streaming_mode": false
-      },
-      "frames": 130560,
-      "gain": 1.2353488372093022,
-      "pcm": "ae61e7d6d80cfebac84472ff8344fa913b43da9255de7df41dd7fcd23e21a95d",
-      "batch": [
-        "price-stall",
-        "price-return",
-        "price-seller",
-        "price-help",
-        "door-password",
-        "door-shaun",
-        "door-private",
-        "door-knees"
-      ],
-      "batchIndex": 0,
-      "wav_sha256": "b822c821e45142b872f3a82769ce60f40cf32c4bc7b0252bd09e008ca8d0654a",
+      "ref": "v_nr_mum_daughter",
+      "refText": "If you see her, she'll have a brass charm on her coat. Tell her I didn't leave.",
+      "refHash": "6a739bbfaae5b7dc0cf519010b9cba6c88cdd32c9764c8950db96baddde3793a",
+      "seed": 9071,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
       "keep": [
-        11066,
-        127781
+        3664,
+        111301
       ],
-      "level": -19.233,
-      "trim": 1.021
+      "level": -23.803,
+      "trim": 1.008
     },
     "v_nr_price_help": {
-      "id": "price-help",
-      "base": "lw_reward",
-      "speaker": "seller",
+      "speaker": "passer",
       "text": "You've saved me a shift. Slater's password is the night has ears. Here, take a pebble. Distract the wardens.",
-      "ref": "v_lw_sellerCall",
-      "refText": "You there! Lost my change near the cart down the alley. Can you help?",
-      "refHash": "034e63c31744cf8c8648d0a00a96874158a8946b0d0a240386a41d89cf4b7026",
-      "seed": 142,
-      "params": {
-        "temperature": 0.75,
-        "top_p": 0.93,
-        "top_k": 40,
-        "repetition_penalty": 1.052,
-        "subtalker_temperature": 0.79,
-        "subtalker_top_k": 45,
-        "max_new_tokens": 190,
-        "non_streaming_mode": false
-      },
-      "frames": 182400,
-      "gain": 1.1066666666666667,
-      "pcm": "5ed19bea3d8a185ea59005cb94724cf8b828f55a23063e3bad6c3c5ede9858ba",
-      "batch": [
-        "price-stall",
-        "price-return",
-        "price-seller",
-        "price-help",
-        "door-password",
-        "door-shaun",
-        "door-private",
-        "door-knees"
-      ],
-      "batchIndex": 3,
-      "wav_sha256": "598392722a54451847c29ad8881b5c8167bb2cfc9cc59434ae2d031e2668a3bc",
+      "ref": "v_nr_mum_daughter",
+      "refText": "If you see her, she'll have a brass charm on her coat. Tell her I didn't leave.",
+      "refHash": "6a739bbfaae5b7dc0cf519010b9cba6c88cdd32c9764c8950db96baddde3793a",
+      "seed": 9170,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
       "keep": [
-        11540,
-        182400
+        6575,
+        186240
       ],
-      "level": -19.014,
-      "trim": 0.996
+      "level": -23.537,
+      "trim": 0.987
     },
     "v_nr_price_seller": {
-      "id": "price-seller",
-      "base": "lw_coinhunt",
-      "speaker": "seller",
+      "speaker": "passer",
       "text": "They're still rolling. By the cart. Bring them back here, would you?",
-      "ref": "v_lw_sellerCall",
-      "refText": "You there! Lost my change near the cart down the alley. Can you help?",
-      "refHash": "034e63c31744cf8c8648d0a00a96874158a8946b0d0a240386a41d89cf4b7026",
-      "seed": 142,
-      "params": {
-        "temperature": 0.75,
-        "top_p": 0.93,
-        "top_k": 40,
-        "repetition_penalty": 1.052,
-        "subtalker_temperature": 0.79,
-        "subtalker_top_k": 45,
-        "max_new_tokens": 190,
-        "non_streaming_mode": false
-      },
-      "frames": 105600,
-      "gain": 0.8894611209310436,
-      "pcm": "016542439e29c17a167ec32af4022fad12d89da35552f90e93d7bf7fed715087",
-      "batch": [
-        "price-stall",
-        "price-return",
-        "price-seller",
-        "price-help",
-        "door-password",
-        "door-shaun",
-        "door-private",
-        "door-knees"
-      ],
-      "batchIndex": 2,
-      "wav_sha256": "5c603f62e2854a508746453fa99314d8e8aa4b389a1aeedc896cc69025ab2708",
+      "ref": "v_nr_mum_daughter",
+      "refText": "If you see her, she'll have a brass charm on her coat. Tell her I didn't leave.",
+      "refHash": "6a739bbfaae5b7dc0cf519010b9cba6c88cdd32c9764c8950db96baddde3793a",
+      "seed": 9265,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
       "keep": [
-        12670,
-        105600
+        2080,
+        87186
       ],
-      "level": -18.562,
-      "trim": 0.945
+      "level": -20.659,
+      "trim": 0.783
     },
     "v_nr_door_private": {
-      "id": "door-private",
-      "base": "nm_market_door",
-      "speaker": "bnc",
+      "speaker": "sla",
       "text": "Hang on. Members only. You know the password?",
-      "ref": "v_mb3l",
-      "refText": "Slater hasn't got any friends. Password.",
-      "refHash": "2b25d9d36452435864c309fee4690c54fac309316ed5249a67b59b7dab2300d4",
-      "seed": 142,
-      "params": {
-        "temperature": 0.75,
-        "top_p": 0.93,
-        "top_k": 40,
-        "repetition_penalty": 1.052,
-        "subtalker_temperature": 0.79,
-        "subtalker_top_k": 45,
-        "max_new_tokens": 190,
-        "non_streaming_mode": false
-      },
-      "frames": 96000,
-      "gain": 1.0264734299516907,
-      "pcm": "9b544e410e8acfb289eed23968f6f80d19dd0a33b70e7c152f4efab9123af0a9",
-      "batch": [
-        "price-stall",
-        "price-return",
-        "price-seller",
-        "price-help",
-        "door-password",
-        "door-shaun",
-        "door-private",
-        "door-knees"
-      ],
-      "batchIndex": 6,
-      "wav_sha256": "078a4cc2efbeb08ec2b36f3da7a997ec5bc753cbc3f47786ed992b62951177ad",
+      "ref": "v_nr_slater_return",
+      "refText": "All right. You beat me. Come here. The boxes are in the church vault.",
+      "refHash": "85ef5d39b9c3ecc7284792fcf39c1afce5d4beb801b71feda0acc57663f71e92",
+      "seed": 9460,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
       "keep": [
-        7676,
-        96000
+        824,
+        94080
       ],
-      "level": -18.878,
-      "trim": 0.98
+      "level": -17.398,
+      "trim": 0.668
     },
     "v_nr_door_password": {
-      "id": "door-password",
-      "base": "nm_market_password",
-      "speaker": "bnc",
+      "speaker": "sla",
       "text": "Ears. Right. Go on in. Mind the step.",
-      "ref": "v_mb3l",
-      "refText": "Slater hasn't got any friends. Password.",
-      "refHash": "2b25d9d36452435864c309fee4690c54fac309316ed5249a67b59b7dab2300d4",
-      "seed": 142,
-      "params": {
-        "temperature": 0.75,
-        "top_p": 0.93,
-        "top_k": 40,
-        "repetition_penalty": 1.052,
-        "subtalker_temperature": 0.79,
-        "subtalker_top_k": 45,
-        "max_new_tokens": 190,
-        "non_streaming_mode": false
-      },
-      "frames": 103680,
-      "gain": 1.1937078651685393,
-      "pcm": "22101455371bd467fc7ec1db5f82a6bb0fbf37e866c59ce4109be902885c1513",
-      "batch": [
-        "price-stall",
-        "price-return",
-        "price-seller",
-        "price-help",
-        "door-password",
-        "door-shaun",
-        "door-private",
-        "door-knees"
-      ],
-      "batchIndex": 4,
-      "wav_sha256": "76fef9806935392e528299b6007a1491fc2902a5e1cae440efde8854da061bac",
+      "ref": "v_nr_slater_return",
+      "refText": "All right. You beat me. Come here. The boxes are in the church vault.",
+      "refHash": "85ef5d39b9c3ecc7284792fcf39c1afce5d4beb801b71feda0acc57663f71e92",
+      "seed": 9559,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
       "keep": [
-        10366,
-        103680
+        794,
+        92160
       ],
-      "level": -18.112,
-      "trim": 0.898
+      "level": -20.639,
+      "trim": 0.781
     },
     "v_nr_door_shaun": {
       "id": "door-shaun",
@@ -2279,45 +2154,20 @@
       "trim": 1.151
     },
     "v_nr_door_knees": {
-      "id": "door-knees",
-      "base": "mb7",
-      "speaker": "bnc",
-      "text": "Knees was last week. Go on. I'll tell him you got it wrong.",
-      "ref": "v_mb3l",
-      "refText": "Slater hasn't got any friends. Password.",
-      "refHash": "2b25d9d36452435864c309fee4690c54fac309316ed5249a67b59b7dab2300d4",
-      "seed": 142,
-      "params": {
-        "temperature": 0.75,
-        "top_p": 0.93,
-        "top_k": 40,
-        "repetition_penalty": 1.052,
-        "subtalker_temperature": 0.79,
-        "subtalker_top_k": 45,
-        "max_new_tokens": 190,
-        "non_streaming_mode": false
-      },
-      "frames": 103680,
-      "gain": 1.112460732984293,
-      "pcm": "d81d9f0de51dab5c77780eabab2f33381008bb9aa05922079823f0a7fb5191d7",
-      "batch": [
-        "price-stall",
-        "price-return",
-        "price-seller",
-        "price-help",
-        "door-password",
-        "door-shaun",
-        "door-private",
-        "door-knees"
-      ],
-      "batchIndex": 7,
-      "wav_sha256": "088294e087dc4315048bc6d25aeb01378d479acc177f804f7f90271600cfa33c",
+      "speaker": "sla",
+      "text": "Knees was last week. Go on. I'll let you off.",
+      "ref": "v_nr_slater_return",
+      "refText": "All right. You beat me. Come here. The boxes are in the church vault.",
+      "refHash": "85ef5d39b9c3ecc7284792fcf39c1afce5d4beb801b71feda0acc57663f71e92",
+      "seed": 9753,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
       "keep": [
-        9568,
-        103206
+        2171,
+        94080
       ],
-      "level": -19.619,
-      "trim": 1.068
+      "level": -16.739,
+      "trim": 0.668
     },
     "v_nr_stall_tallow": {
       "id": "stall-tallow",
@@ -3222,45 +3072,20 @@
       "trim": 0.965
     },
     "v_nr_owl_question": {
-      "id": "owl-question",
-      "base": "mb6",
-      "speaker": "bnc",
+      "speaker": "sla",
       "text": "Go on, then. The night has what? Left for ears, right for knees.",
-      "ref": "v_mb3l",
-      "refText": "Slater hasn't got any friends. Password.",
-      "refHash": "2b25d9d36452435864c309fee4690c54fac309316ed5249a67b59b7dab2300d4",
-      "seed": 997,
-      "params": {
-        "temperature": 0.71,
-        "top_p": 0.93,
-        "top_k": 40,
-        "repetition_penalty": 1.052,
-        "subtalker_temperature": 0.79,
-        "subtalker_top_k": 45,
-        "max_new_tokens": 149,
-        "non_streaming_mode": false
-      },
-      "frames": 128640,
-      "gain": 0.9070826486522944,
-      "pcm": "0c80fd2949eb6084a90ad6cceeaaba11f32d107d2f1def0e420e5a704a57a68e",
-      "batch": [
-        "market-opens",
-        "market-flood",
-        "market-service",
-        "market-bells",
-        "market-shut",
-        "market-cargo",
-        "owl-front",
-        "owl-question"
-      ],
-      "batchIndex": 7,
-      "wav_sha256": "9daf77c5f4440768d1c7e7a5c9a509e5b87609fd6c65178bb6ded1689e297506",
+      "ref": "v_nr_slater_return",
+      "refText": "All right. You beat me. Come here. The boxes are in the church vault.",
+      "refHash": "85ef5d39b9c3ecc7284792fcf39c1afce5d4beb801b71feda0acc57663f71e92",
+      "seed": 9654,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
       "keep": [
-        2732,
-        128640
+        822,
+        134400
       ],
-      "level": -18.261,
-      "trim": 0.913
+      "level": -18.239,
+      "trim": 0.668
     },
     "v_nr_market_service": {
       "id": "market-service",
@@ -4165,45 +3990,20 @@
       "trim": 1.028
     },
     "v_nr_lamp_word": {
-      "id": "lamp-word",
-      "base": "ml2",
-      "speaker": "lb",
+      "speaker": "courier",
       "text": "Keep it down. The night has ears.",
-      "ref": "v_ml2",
-      "refText": "Keep it down! It's, the night has ears.",
-      "refHash": "00684bd8d8cf99ef16184af6a70dffae68eb72ba32d3807d840c92d77a88c8cc",
-      "seed": 374,
-      "params": {
-        "temperature": 0.71,
-        "top_p": 0.93,
-        "top_k": 40,
-        "repetition_penalty": 1.052,
-        "subtalker_temperature": 0.79,
-        "subtalker_top_k": 45,
-        "max_new_tokens": 165,
-        "non_streaming_mode": false
-      },
-      "frames": 90240,
-      "gain": 0.9989328060125593,
-      "pcm": "0b1fd626c8899005b99f3176c0e0ff70bb0e3ed8d216b7f98da82dc5c89ffe86",
-      "batch": [
-        "lamp-foot",
-        "lamp-word",
-        "lamp-doubt",
-        "lamp-cover",
-        "lamp-arch",
-        "lamp-hint",
-        "lamp-arcade",
-        "lamp-stop"
-      ],
-      "batchIndex": 1,
-      "wav_sha256": "b93af11711a5f7e3a4f2c575404ec11743762cc7dfca51e631ff58422a02dcbc",
+      "ref": "v_na_r06",
+      "refText": "Medicine for a woman on platform four. Her boy's waiting for this tin. Please.",
+      "refHash": "e8079fe6975654809a83fd776c97844e2b106109c7d8578e9b37a6ed05ac9494",
+      "seed": 9365,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
       "keep": [
-        16709,
-        90240
+        1102,
+        61440
       ],
-      "level": -18.441,
-      "trim": 0.932
+      "level": -25.427,
+      "trim": 1.149
     },
     "v_nr_lamp_doubt": {
       "id": "lamp-doubt",
@@ -7521,6 +7321,646 @@
       ],
       "level": -19.779,
       "trim": 0.729
+    },
+    "v_lw_helpChoice": {
+      "speaker": "ear",
+      "text": "Left, help the seller. Right, leave her to it.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 5192,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        13876,
+        88320
+      ],
+      "level": -25.514,
+      "trim": 1.157
+    },
+    "v_lw_courierChoice": {
+      "speaker": "ear",
+      "text": "Two leads. Left, overhear a conversation at the fountain. Right, follow the courier with the jangling keys.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 5287,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        4546,
+        165120
+      ],
+      "level": -22.141,
+      "trim": 0.882
+    },
+    "v_lw_churchBonus": {
+      "speaker": "ear",
+      "text": "The seller’s spare pebble gives you one extra distraction.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 5383,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        21318,
+        92160
+      ],
+      "level": -18.921,
+      "trim": 0.68
+    },
+    "v_lw_churchEmpty": {
+      "speaker": "ear",
+      "text": "No pebbles left. Wait for the bell.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 5483,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        10123,
+        69120
+      ],
+      "level": -21.064,
+      "trim": 0.809
+    },
+    "v_lw_courierOffer": {
+      "speaker": "ear",
+      "text": "Left, keep following the courier. Right, go to the fountain instead.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 5579,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        6609,
+        110592
+      ],
+      "level": -23.907,
+      "trim": 1.017
+    },
+    "v_nm_mid_seller_return": {
+      "speaker": "ear",
+      "text": "You've found the change. Follow the clinking coins back to the seller's stall.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 5675,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        19436,
+        105600
+      ],
+      "level": -20.971,
+      "trim": 0.803
+    },
+    "v_epd12": {
+      "speaker": "ear",
+      "text": "Left if the valve clanks before the water rises. Right if the water rises first. Middle replays it.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 5773,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8066,
+        186240
+      ],
+      "level": -19.974,
+      "trim": 0.741
+    },
+    "v_epd17": {
+      "speaker": "ear",
+      "text": "Left if the footsteps began before the alarm. Right if the alarm came first. Middle replays it.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 5868,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        16183,
+        145920
+      ],
+      "level": -21.934,
+      "trim": 0.867
+    },
+    "v_epd22": {
+      "speaker": "ear",
+      "text": "Left if the valve clanked before the gate shut. Right if the gate shut before the valve. Middle replays it.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 5966,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        16896,
+        165120
+      ],
+      "level": -23.839,
+      "trim": 1.011
+    },
+    "v_epd27": {
+      "speaker": "ear",
+      "text": "Left if the signal sounded before the door slammed. Right if the door slammed first. Middle replays it.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 6064,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        14066,
+        163200
+      ],
+      "level": -25.077,
+      "trim": 1.117
+    },
+    "v_nc_w_alarm": {
+      "speaker": "ear",
+      "text": "Left if the gate shuts before the alarm. Right if the alarm sounds first. Middle replays it.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 6159,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        16080,
+        149960
+      ],
+      "level": -22.135,
+      "trim": 0.882
+    },
+    "v_nc_w_pump": {
+      "speaker": "ear",
+      "text": "Follow the distant pump.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 6257,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        16961,
+        46118
+      ],
+      "level": -21.92,
+      "trim": 0.866
+    },
+    "v_nc_w_here": {
+      "speaker": "ear",
+      "text": "Hold Listen when the sound is directly ahead to examine the station.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 6356,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        15943,
+        100585
+      ],
+      "level": -18.118,
+      "trim": 0.668
+    },
+    "v_nc_w_wrong": {
+      "speaker": "ear",
+      "text": "Listen once more.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 6451,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12118,
+        35837
+      ],
+      "level": -19.867,
+      "trim": 0.734
+    },
+    "v_epd31": {
+      "speaker": "ear",
+      "text": "Left, keep the record so the vanished can be accounted for. Right, destroy it so the names cannot be used against their families.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 6550,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        10515,
+        197760
+      ],
+      "level": -23.181,
+      "trim": 0.959
+    },
+    "v_epd40": {
+      "speaker": "ear",
+      "text": "Left, leave quietly through the hatch. Right, confront the warden.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 6648,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        10929,
+        120888
+      ],
+      "level": -26.173,
+      "trim": 1.22
+    },
+    "v_op_title": {
+      "speaker": "ear",
+      "text": "Pitch Black. Episode Two. The Light Will Know.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 6741,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        10356,
+        105600
+      ],
+      "level": -27.405,
+      "trim": 1.348
+    },
+    "v_c6": {
+      "speaker": "ear",
+      "text": "To be continued. Play again to make the other choice.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 6838,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        10489,
+        84480
+      ],
+      "level": -23.302,
+      "trim": 0.968
+    },
+    "v_nm_post_tune": {
+      "speaker": "ear",
+      "text": "Face the receiver. Hold Listen until the message ends. Then release the Listen button. Press Interact to leave.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 6937,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        9522,
+        172800
+      ],
+      "level": -25.581,
+      "trim": 1.164
+    },
+    "v_navvault": {
+      "speaker": "ear",
+      "text": "Follow the ticking through the openings. Turn towards the sound, then walk. Hold Listen if you need to make it clearer.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 7036,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        4319,
+        168401
+      ],
+      "level": -23.328,
+      "trim": 0.97
+    },
+    "v_da_near": {
+      "speaker": "ear",
+      "text": "There's something here. Press Interact.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 7134,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        10961,
+        82560
+      ],
+      "level": -25.867,
+      "trim": 1.191
+    },
+    "v_lw_nearPerson": {
+      "speaker": "ear",
+      "text": "There's somebody here. Press Interact to talk.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 7228,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        3581,
+        82560
+      ],
+      "level": -26.484,
+      "trim": 1.252
+    },
+    "v_lw_useClue": {
+      "speaker": "ear",
+      "text": "You've got the password. Left, use it now. Right, have a look round first.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 7324,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        18543,
+        128640
+      ],
+      "level": -24.036,
+      "trim": 1.027
+    },
+    "v_lw_churchIntro": {
+      "speaker": "ear",
+      "text": "You've got two pebbles. When it's quiet, throw one left or right. Walk while they go to look. Or wait for the bell.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 7421,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        9375,
+        174441
+      ],
+      "level": -24.321,
+      "trim": 1.051
+    },
+    "v_lw_courierEscape": {
+      "speaker": "ear",
+      "text": "You can press Interact any time to try something else.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 7519,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        12471,
+        77478
+      ],
+      "level": -23.362,
+      "trim": 0.973
+    },
+    "v_lw_tail": {
+      "speaker": "ear",
+      "text": "Follow the jangling keys. Stay a few steps back.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 7618,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        20527,
+        85014
+      ],
+      "level": -21.229,
+      "trim": 0.819
+    },
+    "v_lw_archive": {
+      "speaker": "ear",
+      "text": "This place was sealed off. Something's clinking in here.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 7716,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        15529,
+        84480
+      ],
+      "level": -22.695,
+      "trim": 0.922
+    },
+    "v_epd25": {
+      "speaker": "ear",
+      "text": "The last station's beyond the partition. Hold Listen when you get there.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 7812,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        18711,
+        98850
+      ],
+      "level": -26.21,
+      "trim": 1.224
+    },
+    "v_x0": {
+      "speaker": "ear",
+      "text": "You found all three tapes. There was one more.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 7910,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        17360,
+        80640
+      ],
+      "level": -22.161,
+      "trim": 0.883
+    },
+    "v_qs": {
+      "speaker": "lar",
+      "text": "Left to train again. Right to go straight to the fight.",
+      "ref": "v_nf_lara_stop",
+      "refText": "Make yourself room. You've only got to hear the next move.",
+      "refHash": "c35c04f9bac1e1549496f1cca9ca6d3a1cbbbb1a965281b213c455f0b92ea5cf",
+      "seed": 8004,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        8733,
+        82560
+      ],
+      "level": -25.006,
+      "trim": 1.111
+    },
+    "v_x1": {
+      "speaker": "archivist",
+      "text": "The little one is six today. He asked me what colour the light is. I told him, it is the colour of being good.",
+      "ref": "v_epbc16",
+      "refText": "Instruction record forty-five. The purpose of the exercise is to find a familiar voice without following a physical guide.",
+      "refHash": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+      "seed": 8101,
+      "temperature": 0.72,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        9469,
+        199144
+      ],
+      "level": -25.37,
+      "trim": 1.144
+    },
+    "v_x2": {
+      "speaker": "archivist",
+      "text": "Charlie is nine. He bit the orderly again. He says, nobody touches his brother.",
+      "ref": "v_epbc16",
+      "refText": "Instruction record forty-five. The purpose of the exercise is to find a familiar voice without following a physical guide.",
+      "refHash": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+      "seed": 8197,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        2431,
+        146672
+      ],
+      "level": -24.599,
+      "trim": 1.075
+    },
+    "v_x3": {
+      "speaker": "archivist",
+      "text": "Thirty two children drank the water. Only two can still hear the music. Keep those two.",
+      "ref": "v_epbc16",
+      "refText": "Instruction record forty-five. The purpose of the exercise is to find a familiar voice without following a physical guide.",
+      "refHash": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+      "seed": 8298,
+      "temperature": 0.7,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        2169,
+        157441
+      ],
+      "level": -25.482,
+      "trim": 1.154
+    },
+    "v_x4": {
+      "speaker": "archivist",
+      "text": "Subject three does not know that he is a subject. He thinks he is leading them.",
+      "ref": "v_epbc16",
+      "refText": "Instruction record forty-five. The purpose of the exercise is to find a familiar voice without following a physical guide.",
+      "refHash": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+      "seed": 8394,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        4503,
+        118647
+      ],
+      "level": -26.308,
+      "trim": 1.234
+    },
+    "v_t1": {
+      "speaker": "archivist",
+      "text": "Subject one. The little brother. He drank the water. He always drinks.",
+      "ref": "v_epbc16",
+      "refText": "Instruction record forty-five. The purpose of the exercise is to find a familiar voice without following a physical guide.",
+      "refHash": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+      "seed": 8490,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        0,
+        134400
+      ],
+      "level": -28.728,
+      "trim": 1.5
+    },
+    "v_t2": {
+      "speaker": "archivist",
+      "text": "Subject two. Charlie. He survived the fall. He keeps asking for his brother. We told him, the boy is dead.",
+      "ref": "v_epbc16",
+      "refText": "Instruction record forty-five. The purpose of the exercise is to find a familiar voice without following a physical guide.",
+      "refHash": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+      "seed": 8584,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        4306,
+        212926
+      ],
+      "level": -28.447,
+      "trim": 1.466
+    },
+    "v_nu_v_record": {
+      "speaker": "archivist",
+      "text": "If a child hears the lesson tone, record the response. No names. Keep the original if they ask you to destroy it.",
+      "ref": "v_epbc16",
+      "refText": "Instruction record forty-five. The purpose of the exercise is to find a familiar voice without following a physical guide.",
+      "refHash": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+      "seed": 8682,
+      "temperature": 0.68,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        2430,
+        192000
+      ],
+      "level": -25.645,
+      "trim": 1.17
+    },
+    "v_m1": {
+      "speaker": "archivist",
+      "text": "Citizens of District Five. To steal is to break from the light. The light will know.",
+      "ref": "v_epbc16",
+      "refText": "Instruction record forty-five. The purpose of the exercise is to find a familiar voice without following a physical guide.",
+      "refHash": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+      "seed": 8778,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        0,
+        151680
+      ],
+      "level": -25.383,
+      "trim": 1.145
+    },
+    "v_nb_r09": {
+      "speaker": "archivist",
+      "text": "Original register opened. Copying of personal names is forbidden. Return drawer to closed position.",
+      "ref": "v_epbc16",
+      "refText": "Instruction record forty-five. The purpose of the exercise is to find a familiar voice without following a physical guide.",
+      "refHash": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+      "seed": 8878,
+      "temperature": 0.75,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        4717,
+        190080
+      ],
+      "level": -27.607,
+      "trim": 1.37
+    },
+    "v_epc_b3": {
+      "speaker": "archivist",
+      "text": "Dusklight municipal emergency channel. All households are instructed to listen for the authorized voice.",
+      "ref": "v_epbc16",
+      "refText": "Instruction record forty-five. The purpose of the exercise is to find a familiar voice without following a physical guide.",
+      "refHash": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+      "seed": 8976,
+      "temperature": 0.78,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        2304,
+        170562
+      ],
+      "level": -25.573,
+      "trim": 1.163
     }
   }
 }

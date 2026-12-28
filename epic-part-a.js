@@ -128,9 +128,9 @@ PB.epicParts.push(api=>{
       wired?[[-2,2,-4.5,2],[-6.3,-1.0,-3.8,.4]]:
       [[-5,5,-13.8,3],[-12,-4.5,-8.2,1.1],[4.5,12,-12.1,-3.1],[-12,-8,-13.8,-6.5],[-12,-4.0,-15.2,-11.8]];
     const zones=flood?[
-      {name:'Overflow inspection passage',test:(x,z)=>x<-2&&z<-5.8,stepWet:.56,rate:.81,room:[.77,.60,1850,.10]},
-      {name:'Low service bay',test:(x,z)=>Math.abs(x)>1.53,stepWet:.49,rate:.88,room:[1.0,.54,2500,.12]},
-      {name:'Narrow sluice walkway',test:()=>true,stepWet:.34,rate:.93,room:[1.35,.58,2700,.10]}]:
+      {name:'Overflow inspection passage',test:(x,z)=>x<-2&&z<-5.8,stepWet:.56,rate:.81,room:[1.15,.62,6800,.012]},
+      {name:'Low service bay',test:(x,z)=>Math.abs(x)>1.53,stepWet:.49,rate:.88,room:[.36,.20,1700,.012]},
+      {name:'Narrow sluice walkway',test:()=>true,stepWet:.34,rate:.93,room:[2.5,.62,4600,.07]}]:
       queue?[{name:'The waiting bench',test:x=>x<-1.94,stepWet:.08,room:[.36,.086,3550,.022]},
         {name:'The pass desk',test:()=>true,stepWet:.16,room:[.62,.17,5100,.029]}]:
       wired?[{name:'Lined receiver recess',test:(x,z)=>x<-1.9,stepWet:.07,rate:.86,room:[.38,.09,4100,.025]},

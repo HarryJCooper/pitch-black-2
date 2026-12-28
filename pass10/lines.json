@@ -146,5 +146,205 @@
  "nr_lock_memory": [
   "ear",
   "It only gives you the start. You know the rest."
+ ],
+ "lw_helpChoice": [
+  "ear",
+  "Left, help the seller. Right, leave her to it."
+ ],
+ "lw_courierChoice": [
+  "ear",
+  "Two leads. Left, overhear a conversation at the fountain. Right, follow the courier with the jangling keys."
+ ],
+ "lw_churchBonus": [
+  "ear",
+  "The seller’s spare pebble gives you one extra distraction."
+ ],
+ "lw_churchEmpty": [
+  "ear",
+  "No pebbles left. Wait for the bell."
+ ],
+ "lw_courierOffer": [
+  "ear",
+  "Left, keep following the courier. Right, go to the fountain instead."
+ ],
+ "nm_mid_seller_return": [
+  "ear",
+  "You've found the change. Follow the clinking coins back to the seller's stall."
+ ],
+ "epd12": [
+  "ear",
+  "Left if the valve clanks before the water rises. Right if the water rises first. Middle replays it."
+ ],
+ "epd17": [
+  "ear",
+  "Left if the footsteps began before the alarm. Right if the alarm came first. Middle replays it."
+ ],
+ "epd22": [
+  "ear",
+  "Left if the valve clanked before the gate shut. Right if the gate shut before the valve. Middle replays it."
+ ],
+ "epd27": [
+  "ear",
+  "Left if the signal sounded before the door slammed. Right if the door slammed first. Middle replays it."
+ ],
+ "nc_w_alarm": [
+  "ear",
+  "Left if the gate shuts before the alarm. Right if the alarm sounds first. Middle replays it."
+ ],
+ "nc_w_pump": [
+  "ear",
+  "Follow the distant pump."
+ ],
+ "nc_w_here": [
+  "ear",
+  "Hold Listen when the sound is directly ahead to examine the station."
+ ],
+ "nc_w_wrong": [
+  "ear",
+  "Listen once more."
+ ],
+ "epd31": [
+  "ear",
+  "Left, keep the record so the vanished can be accounted for. Right, destroy it so the names cannot be used against their families."
+ ],
+ "epd40": [
+  "ear",
+  "Left, leave quietly through the hatch. Right, confront the warden."
+ ],
+ "op_title": [
+  "ear",
+  "Pitch Black. Episode Two. The Light Will Know."
+ ],
+ "c6": [
+  "ear",
+  "To be continued. Play again to make the other choice."
+ ],
+ "nm_post_tune": [
+  "ear",
+  "Face the receiver. Hold Listen until the message ends. Then release the Listen button. Press Interact to leave."
+ ],
+ "navvault": [
+  "ear",
+  "Follow the ticking through the openings. Turn towards the sound, then walk. Hold Listen if you need to make it clearer."
+ ],
+ "da_near": [
+  "ear",
+  "There's something here. Press Interact."
+ ],
+ "lw_nearPerson": [
+  "ear",
+  "There's somebody here. Press Interact to talk."
+ ],
+ "lw_useClue": [
+  "ear",
+  "You've got the password. Left, use it now. Right, have a look round first."
+ ],
+ "lw_churchIntro": [
+  "ear",
+  "You've got two pebbles. When it's quiet, throw one left or right. Walk while they go to look. Or wait for the bell."
+ ],
+ "lw_courierEscape": [
+  "ear",
+  "You can press Interact any time to try something else."
+ ],
+ "lw_tail": [
+  "ear",
+  "Follow the jangling keys. Stay a few steps back."
+ ],
+ "lw_archive": [
+  "ear",
+  "This place was sealed off. Something's clinking in here."
+ ],
+ "epd25": [
+  "ear",
+  "The last station's beyond the partition. Hold Listen when you get there."
+ ],
+ "x0": [
+  "ear",
+  "You found all three tapes. There was one more."
+ ],
+ "qs": [
+  "lar",
+  "Left to train again. Right to go straight to the fight."
+ ],
+ "x1": [
+  "archivist",
+  "The little one is six today. He asked me what colour the light is. I told him, it is the colour of being good."
+ ],
+ "x2": [
+  "archivist",
+  "Charlie is nine. He bit the orderly again. He says, nobody touches his brother."
+ ],
+ "x3": [
+  "archivist",
+  "Thirty two children drank the water. Only two can still hear the music. Keep those two."
+ ],
+ "x4": [
+  "archivist",
+  "Subject three does not know that he is a subject. He thinks he is leading them."
+ ],
+ "t1": [
+  "archivist",
+  "Subject one. The little brother. He drank the water. He always drinks."
+ ],
+ "t2": [
+  "archivist",
+  "Subject two. Charlie. He survived the fall. He keeps asking for his brother. We told him, the boy is dead."
+ ],
+ "nu_v_record": [
+  "archivist",
+  "If a child hears the lesson tone, record the response. No names. Keep the original if they ask you to destroy it."
+ ],
+ "m1": [
+  "archivist",
+  "Citizens of District Five. To steal is to break from the light. The light will know."
+ ],
+ "nb_r09": [
+  "archivist",
+  "Original register opened. Copying of personal names is forbidden. Return drawer to closed position."
+ ],
+ "epc_b3": [
+  "archivist",
+  "Dusklight municipal emergency channel. All households are instructed to listen for the authorized voice."
+ ],
+ "nr_price_stall": [
+  "passer",
+  "Could you give me a hand? I've dropped the takings. Under that cart, I think."
+ ],
+ "nr_price_help": [
+  "passer",
+  "You've saved me a shift. Slater's password is the night has ears. Here, take a pebble. Distract the wardens."
+ ],
+ "nr_price_seller": [
+  "passer",
+  "They're still rolling. By the cart. Bring them back here, would you?"
+ ],
+ "nr_lamp_word": [
+  "courier",
+  "Keep it down. The night has ears."
+ ],
+ "nr_door_private": [
+  "sla",
+  "Hang on. Members only. You know the password?"
+ ],
+ "nr_door_password": [
+  "sla",
+  "Ears. Right. Go on in. Mind the step."
+ ],
+ "nr_owl_question": [
+  "sla",
+  "Go on, then. The night has what? Left for ears, right for knees."
+ ],
+ "nr_door_knees": [
+  "sla",
+  "Knees was last week. Go on. I'll let you off."
+ ],
+ "nr_dome_finn": [
+  "ear",
+  "It's a whispering gallery. The wall carries every sound round to him. Keep to the middle."
+ ],
+ "nr_ward_soft": [
+  "ear",
+  "The padding swallows everything. You won't hear him until he's close. Same goes for him."
  ]
 }

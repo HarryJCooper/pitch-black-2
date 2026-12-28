@@ -246,6 +246,15 @@ PB.epicParts.push(api => {
     }
   }
   async function archive(){
+    // The way in is under a dome. Its wall whispers: keep to it and he hears you from the far side.
+    S.world={part:'a',phase:'dome',area:'The rotunda'};const R=12.5,cz=-14;
+    await api.quietCrossing({
+      rects:[[-2,2,-3,2],[-2,2,-28.5,-25],...Array.from({length:12},(_,i)=>{const z0=cz-R+i*R/6,z1=z0+R/6,m=Math.max(Math.abs(z0-cz),Math.abs(z1-cz)),h=Math.max(3,Math.sqrt(Math.max(0,R*R-m*m)));return [-h,h,z0-.05,z1+.05];})],
+      zones:[{name:'The rotunda',test:()=>true,surface:'stone',stepWet:.6,room:[4.2,.62,4200,.045]}],
+      start:{x:0,z:.8},goal:{x:0,z:-27.4},sound:'ep_hatch',soundGain:1.2,
+      posts:Array.from({length:8},(_,i)=>({x:Math.sin(i*Math.PI/4+.4)*10.2,z:cz+Math.cos(i*Math.PI/4+.4)*10.2})),
+      cover:{sound:'ep_factory',x:0,z:cz,on:[4.5,5.6],off:[4,5.4],g:1.7},gallery:{x:0,z:cz,r:R},hearing:8.5,
+      inside:(x,z)=>z<-3&&z>-25.4,hint:'nr_dome_finn'});
     const map=compactMap([
       [-7,7,-8,6],[-25,-5,-5,2],[-18,-13,0,10],[-22,-9,8,15],[-33,-22,-14,5],[-29,-24,-37,-12],[-29,-7,-42,-32],
       [-10,10,-39,-32],[6,11,-39,-9],[6,29,-14,-8],[26,37,-24,-3],[31,35,-33,-20],

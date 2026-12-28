@@ -42,7 +42,7 @@ PB.epicParts.push(api=>{
       enter([[-4.2,4.2,-6,3]],step('Buried schoolroom','wood',[.66,.34,2500,.014]));
       w.phase='wake';w.lesson=0;
       const clock=play('ep_clockwork',{...MACHINE,g:.95,ref:4,wet:.2,loop:true});
-      setConfirmGoal(MACHINE,1.7,'da_near');S.nav={...MACHINE};S.replayAction=guide(map,()=>MACHINE);mode('walk');
+      setConfirmGoal(MACHINE,1.7,'da_near');S.nav={...MACHINE};S.goalCall={name:'ep_clockwork',rate:1,loop:true};S.replayAction=guide(map,()=>MACHINE);mode('walk');
       await until(()=>{if(confirmArrival(MACHINE,1.7,map,'da_near'))return true;take('I');return false;});
       free=false;mode('none');S.goal=null;clock.stop(.4);
       fx('cylinder_set',{...MACHINE,g:.9,ref:3});await wait(1.05);machine=play('cylinder_spin',{...MACHINE,g:.36,ref:3,wet:.15,loop:true,skipMap:true});await wait(.6);
@@ -54,7 +54,7 @@ PB.epicParts.push(api=>{
         const [name,surface,room]=ROOMS[r],clear=Math.random()<.5?-1:1;w.phase='clear';w.round=r+1;w.clear=clear;
         enter([[-4.2,4.2,-5.6,3],[-3.6,-1.4,-11,-5],[1.4,3.6,-11,-5]],step(name,surface,room));
         machine.x=0;machine.z=2.4;machine.g=.16;
-        const door={x:clear*2.5,z:-8.2};S.goal=door;S.nav=door;
+        const door={x:clear*2.5,z:-8.2};S.goal=door;S.nav=null;S.goalCall=null;
         let next=now()+.5,side=-1,heard=0;
         const bells=tick((dt,t)=>{if(S.mode!=='walk'||t<next||PB.focus>.2)return;next=t+1.35;const open=side===clear;heard++;
           const b=fx('ep_bell_air',{x:side*2.5,z:-10,mode:'poi',ref:5,skipMap:true,g:open?1.05:.8,occ:open?0:[.95,.9,.82][r],wet:open?.6:.06,earlyReflections:open?.9:.1,invariant:true});wait(1.1).then(()=>b.stop(.2),()=>{});side=-side;});
@@ -98,7 +98,7 @@ PB.epicParts.push(api=>{
         const [name,surface,room]=HUB[k];w.step=k;machine.x=0;machine.z=2.2;machine.g=.1;
         const notes=[0,1,2].sort(()=>Math.random()-.5),want=notes.indexOf(TUNE[k]);w.want=want;
         enter([[-4,4,-5,2.4],[-7.4,-3.6,-2.7,-.9],[3.6,7.4,-2.7,-.9],[-.9,.9,-8.6,-4.6]],step(name,surface,room,.42));
-        S.goal=DOOR[want];S.nav=DOOR[want];let next=now()+.5,d=0,asked=false;
+        S.goal=DOOR[want];S.nav=null;S.goalCall=null;let next=now()+.5,d=0,asked=false;
         const chimes=tick((dt,t)=>{if(S.mode!=='walk'||t<next||PB.focus>.2)return;next=t+.92;const at=DOOR[d],c=fx('chime'+notes[d],{x:at.x*1.15,z:at.z*1.12,g:1.02,ref:4.6,wet:.35,mode:'poi',invariant:true});wait(.62).then(()=>c.stop(.16),()=>{});d=(d+1)%3;if(d===0)next+=.55;});
         S.replayAction=()=>{asked=true;clearInput();};free=true;mode('walk');
         for(;;){
@@ -175,7 +175,7 @@ PB.epicParts.push(api=>{
     const set=play('ep_comms_static',{x:RADIO.x,z:RADIO.z,g:.34,ref:3,wet:.12,loop:true});
     const finds=[WHEEL,SHAUN,RADIO];S.surveyLandmarks=finds.map(f=>({id:f.id,title:'Something in the ruin',x:f.x,z:f.z,found:false}));
     let free=true,quiet=null,call=null;const offer=proximityHint();
-    const walk=navigateMap(map,{free:()=>free,speed:2.9,stepGain:.34,onZone:z=>{w.area=z.name;PB.setRoom(...z.room);},onStep:()=>{quiet?.step();}});
+    const walk=navigateMap(map,{free:()=>free,speed:2.9,stepGain:.34,onZone:z=>{w.area=z.name;PB.setRoom(...z.room);},onStep:({turn})=>{if(!turn)quiet?.step();}});
     // The building goes on settling. Each of these is somewhere, and none of them is a signal.
     let settle=now()+4,knock=now()+3,drip=now()+2,pair=0;
     const life=tick((dt,t)=>{
@@ -219,7 +219,7 @@ PB.epicParts.push(api=>{
       if(S.saved)await say('nr_ride_saved',beside);
       await say('nr_bike_vault',beside);await say('no_radio',beside);fx('cloth_var1',{fix:true,x:0,z:-.3,g:.5});await wait(.5);
       // Quiet ground. Nothing else is said unless you are heard.
-      quiet=quietGround(map,{posts:[{x:-5,z:-25},{x:9,z:-25}],cover:{sound:'pipe_steam',x:-3,z:-18,on:[5.2,6.4],off:[3,4.2],g:1.7},inside:(x,z)=>z<-15.5&&z>-33,back:{x:2.6,z:-12},free:()=>free});
+      quiet=quietGround(map,{posts:[{x:-5,z:-25},{x:9,z:-25}],cover:{sound:'pipe_steam',low:'ep_waterpump',x:-3,z:-18,on:[5.2,6.4],off:[3,4.2],g:1.7},inside:(x,z)=>z<-15.5&&z>-33,back:{x:2.6,z:-12},free:()=>free});
       await wait(1.3);S.aid='nr_yard_guard';await say('nr_yard_guard',beside);
       w.phase='yard';setConfirmGoal(HATCH,2.1,'da_near');free=true;mode('walk');S.replayAction=guide(map,()=>HATCH,()=>w.near);
       call=callingFrom(map,HATCH,'ns6_hatch_locator',4.6,{g:1.15,after:.8});
@@ -260,7 +260,7 @@ PB.epicParts.push(api=>{
     const stopNav=tick(()=>{S.nav={...LEFT,final:LEFT};});
     try{
       await wait(1.4);S.aid='nr_lake_finn';await say('nr_lake_finn');
-      setConfirmGoal(LEFT,2,'da_near');S.replayAction=guide(map,()=>LEFT,()=>w.near);mode('walk');
+      S.goalCall={name:'lw_creak',rate:1,loop:false};setConfirmGoal(LEFT,2,'da_near');S.replayAction=guide(map,()=>LEFT,()=>w.near);mode('walk');
       for(;;){
         const hit=await until(()=>{
           if(confirmArrival(LEFT,2,map,'da_near'))return 'left';
@@ -289,14 +289,17 @@ PB.epicParts.push(api=>{
      and the whole place roars: that is the cover, and you make it yourself. */
   async function tank(){
     const DARK=[3.4,.8,1900,.07,'endless'];
+    // If you sent the street's water below, this is where it went. It pours in, you wade, and he hears less.
+    const flooded=store.get('epic.waterAllocation','shared')==='lower';
     const lanes=[[-12,-6.4],[-4.4,4.4],[6.4,12]],bays=[[-1,3],[-10,-6],[-20.5,-16],[-32,-27]];
-    const map=acousticMap([...lanes.map(([a,b])=>[a,b,-32,3]),...bays.map(([a,b])=>[-12,12,a,b])],[{name:'The tank',test:()=>true,surface:'metal',stepWet:.75,rate:.9,room:DARK}]);
-    const w=S.world={part:'e',phase:'tank',near:null,found:[],strikes:0};PB.map=map;put(0,2);PB.setRoom(...DARK);
+    const map=acousticMap([...lanes.map(([a,b])=>[a,b,-32,3]),...bays.map(([a,b])=>[-12,12,a,b])],[{name:'The tank',test:()=>true,surface:flooded?'wet':'metal',stepWet:.75,rate:.9,room:DARK}]);
+    const w=S.world={part:'e',phase:'tank',flooded,near:null,found:[],strikes:0};PB.map=map;put(0,2);PB.setRoom(...DARK);
     const PIPES=[{id:'pipe0',x:-10.4,z:-7.6,rate:.82},{id:'pipe1',x:10.4,z:-18,rate:1},{id:'pipe2',x:-10.4,z:-29,rate:.7}],HOOKS={id:'hooks',x:10.4,z:-30},LADDER={x:0,z:-31};
     const drips=PIPES.map((p,i)=>play('lw_drip',{x:p.x,z:p.z,g:.5,ref:4,rate:.8+.12*i,wet:.7,loop:true}));
     let free=true,struck=-99,hooks=now()+4;S.surveyLandmarks=[{id:'hooks',title:'Something hanging',x:HOOKS.x,z:HOOKS.z,found:false}];
-    const quiet=quietGround(map,{posts:[{x:-3,z:-18},{x:3,z:-18},{x:3,z:-29},{x:-3,z:-29}],inside:(x,z)=>z<-4,back:{x:0,z:1.5},free:()=>free,hearing:13});
-    const walk=navigateMap(map,{free:()=>free,speed:2.9,stepGain:.42,onZone:z=>{w.area=z.name;},onStep:()=>{quiet.step();}});
+    const quiet=quietGround(map,{posts:[{x:-3,z:-18},{x:3,z:-18},{x:3,z:-29},{x:-3,z:-29}],inside:(x,z)=>z<-4,back:{x:0,z:1.5},free:()=>free,hearing:flooded?8:13});
+    const inflow=flooded?play('cistern_run',{x:11.5,z:-9,y:3,g:1,ref:4,wet:.6,loop:true}):null;
+    const walk=navigateMap(map,{free:()=>free,speed:2.9,stepGain:.42,onZone:z=>{w.area=z.name;},onStep:({turn})=>{if(!turn)quiet.step();}});
     const offer=proximityHint();
     const life=tick((dt,t)=>{
       if(S.mode!=='walk')return;
@@ -319,7 +322,7 @@ PB.epicParts.push(api=>{
       }
       free=false;mode('none');S.goal=null;w.phase='ladder';for(let i=0;i<4;i++){footstep(i%2?1:-1,{surface:'metal',g:.9,wet:.9});await wait(.6);}
       PB.setRoom(.5,.2,3000,.012);fx('ep_hatch',{fix:true,x:0,y:.6,z:-.7,g:.9,mode:'poi'});await wait(1.6);w.phase='complete';
-    }finally{free=false;call();quiet.stop();walk();life();drips.forEach(s=>s.stop(.5));S.replayAction=null;S.goal=S.nav=S.surveyLandmarks=null;PB.map=null;}
+    }finally{free=false;call();quiet.stop();walk();life();drips.forEach(s=>s.stop(.5));inflow?.stop(.5);S.replayAction=null;S.goal=S.nav=S.surveyLandmarks=null;PB.map=null;}
   }
 
   const QUIET=['bolt_toss','lw_throw','warden_turn','warden_keys0','warden_keys1','warden_keys2','pipe_close','catch_breath','grab','slap0','bump','tick','heart',...BOOTS,...V('nr_cover_stone','nr_watch_listen','nr_watch_there','nr_watch_reset',...HINTS)];
@@ -328,6 +331,6 @@ PB.epicParts.push(api=>{
     chapters:[
       {id:'epE-yard',after:0,name:'After the fall',need:()=>[...V('op_title','nr_yard_call','nr_yard_under','nr_yard_order','nr_yard_guard','nr_bike_vault','nr_ride_saved','no_left','no_radio','lw_nearPerson'),...QUIET,'rattle','mdark','woosh','wind','fire','siren','ep_waterpump','ns5_water_steady','ns3_wheel_ratchet','drip0','drip1','lw_creak','ep_platform_creak','lw_grit','ep_comms_static','radio_open','radio_cut','worker_knock0','worker_knock1','grate_lifting','worker_air','shaun_hand','hatch_rap','ns6_hatch_locator','ep_hatch','pipe_steam','cloth_var1'],go:yard},
       {id:'epE-water',after:1,name:'Across the water',need:()=>[...V(/^nr_lake_/),...QUIET,'ep_flood_amb','ns_wind_shear','lw_creak','chain','memorial_bell','door','key_jam','cart_restart','drip1'],go:water},
-      {id:'epE-tank',after:6,name:'The tank',need:()=>[...V('nr_tank_finn','epbc23'),...QUIET,'lw_drip','clang','boom','chain','ns6_hatch_locator','lesson_door','ep_hatch'],go:tank}
+      {id:'epE-tank',after:6,name:'The tank',need:()=>[...V('nr_tank_finn','epbc23'),...QUIET,'lw_drip','cistern_run','clang','boom','chain','ns6_hatch_locator','lesson_door','ep_hatch'],go:tank}
     ]};
 });

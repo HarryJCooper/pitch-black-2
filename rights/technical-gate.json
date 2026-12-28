@@ -10,8 +10,8 @@
     "original procedural overnight Foley": 8
   },
   "packCount": 153,
-  "maxPackBytes": 4182023,
-  "totalEncodedBytes": 231920470,
+  "maxPackBytes": 4202281,
+  "totalEncodedBytes": 230346629,
   "exactHashCoverage": true,
   "nativeFLAC": true,
   "permissiveLibFLACFallback": true,

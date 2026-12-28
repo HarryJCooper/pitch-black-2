@@ -4,13 +4,13 @@
 const assert=require('node:assert/strict'),phone=require('./phone.cjs');
 const place=+(process.env.PLACE||20);
 phone(place,async({page})=>{
-  await page.addScriptTag({path:require('path').join(__dirname,'epic-a-driver.js')});
+  for(const k of ['a','e'])await page.addScriptTag({path:require('path').join(__dirname,'epic-'+k+'-driver.js')});
   // Reach the ground with the ordinary player, then take over.
   await page.evaluate(()=>{window.auto=setInterval(()=>{const G=PB.state,w=G.world,t=PB.now();if(w?.quiet){clearInterval(auto);for(const k of 'LRFZI')PB.input.press(k,false,'t'+k);return;}
     const tap=k=>{PB.input.press(k,true,'t'+k);PB.input.press(k,false,'t'+k);},set=(k,on)=>PB.input.press(k,on,'t'+k),release=()=>{for(const k of 'LRFZMAB')PB.input.press(k,false,'t'+k);};
     const d=window.epicQADrivers[w?.part];if(G.mode==='skip'){tap('skip');return;}if(G.mode==='choice'){tap('L');return;}
     if(d)d({G,held:PB.held,src:[...PB.srcs],fresh:[],t,tap,set,release,PB,opts:{}});},40);});
-  await page.waitForFunction(()=>PB.state.world?.quiet&&PB.state.mode==='walk');
+  await page.waitForFunction(()=>PB.state.world?.quiet&&PB.state.mode==='walk'&&!PB.isFrozen());
   const at=()=>page.evaluate(()=>{const q=PB.state.world.quiet;return {covered:q.covered,inside:q.inside,heard:q.heard,falls:q.falls,throws:q.throws,looking:q.looking,guard:{x:q.guard.x,z:q.guard.z},me:{x:PB.me.x,z:PB.me.z,h:PB.me.h},mode:PB.state.mode};});
   const put=(dx,dz)=>page.evaluate(([dx,dz])=>{const q=PB.state.world.quiet;PB.me.x=Math.max(-3,Math.min(3,q.guard.x+dx));PB.me.z=q.guard.z+dz;PB.me.h=0;},[dx,dz]);
   // Still, close to him, through a whole quiet spell.
@@ -27,6 +27,17 @@ phone(place,async({page})=>{
   await page.evaluate(()=>{PB.input.press('I',true,'i');PB.input.press('I',false,'i');});
   await page.waitForFunction(()=>PB.state.world.quiet.throws===1);await page.waitForFunction(()=>PB.state.world.quiet.looking);
   await page.waitForTimeout(2500);q=await at();assert(Math.hypot(q.guard.x-before.guard.x,q.guard.z-before.guard.z)>1.5,'he did not go to the stone');
+  // Turning on the spot is not walking.
+  await page.waitForFunction(()=>!PB.state.world.quiet.looking,null,{timeout:20000});
+  await put(1.2,3);let heard=(await at()).heard;await page.evaluate(()=>PB.input.press('R',true,'turn'));await page.waitForTimeout(6000);
+  await page.evaluate(()=>PB.input.press('R',false,'turn'));q=await at();assert.equal(q.heard,heard,'heard while turning on the spot');
+  // Heard first, then a stone: once it lands your steps are covered while he goes to it.
+  await page.waitForFunction(()=>!PB.state.world.quiet.covered&&!PB.state.world.quiet.looking);
+  await put(0,5);await walk(true);await page.waitForFunction(h=>PB.state.world.quiet.heard>h,heard);await walk(false);
+  await page.evaluate(()=>{PB.me.h=Math.PI;PB.input.press('I',true,'i');PB.input.press('I',false,'i');});
+  await page.waitForTimeout(1500);q=await at();assert(q.looking&&q.covered,'a stone did not cover the steps after being heard');
+  await page.evaluate(()=>{PB.me.h=0;});await put(0,5);heard=(await at()).heard;await walk(true);await page.waitForTimeout(1500);await walk(false);
+  q=await at();assert.equal(q.falls,0);assert.equal(q.heard,heard,'heard again while he was at the stone');
   // Walk on and on: caught, put back, and still playing.
   await page.waitForFunction(()=>!PB.state.world.quiet.looking,null,{timeout:20000});
   await page.evaluate(()=>{window.walker=setInterval(()=>{const q=PB.state.world?.quiet;if(!q||q.falls){clearInterval(walker);PB.input.press('F',false,'w');return;}

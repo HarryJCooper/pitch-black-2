@@ -22,6 +22,7 @@
     ['epic.waterAllocation',enumOf(null,'shared','lower')],['epic.chapelPrivate',enumOf(null,true,false)],
     ['epic.chapelKnockMs',v=>v===null||Number.isInteger(v)&&v>=185&&v<=840],
     ['epic.wardRecord',enumOf('keep','destroy')],['epic.wardExit',enumOf('fight','stealth','flee')],
+    ['epic.notes',v=>unique(v,[2,3,7,15,19])],
     ['epic.capsule',enumOf('left','carried')],['epic.escapeRoute',enumOf('hand','run')],
     ['caseNotes',v=>list(v,120,x=>exact(x,['logical','line','scene','text'])&&line(x.logical)&&line(x.line)&&
       scene(x.scene)&&typeof x.text==='string'&&x.text.length<=2300)]

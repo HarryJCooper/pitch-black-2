@@ -74,7 +74,7 @@ PB.progress=(()=>{
   // Scene IDs are not chronological. Unrecognised decisions stay out.
   const legacyOwners=[
     [0,/^saved$/],[11,/^epic\.flood\./],[12,/^epic\.rail\./],
-    [2,/^(market|epic\.market\.)/],[3,/^(arcadeBroadcast|slaterLead|epic\.arcade\.)/],
+    [2,/^(market|epic\.market\.|epic\.notes)/],[3,/^(arcadeBroadcast|slaterLead|epic\.arcade\.)/],
     [13,/^epic\.listening\./],[4,/^epic\.lantern\./],[14,/^epic\.register/],
     [5,/^(freed|epic\.crypt\.)/],[15,/^epic\.(works|waterAllocation)/],
     [0,/^epic\.chapel/],[19,/^epic\.ward/],[7,/^epic\.vault\./],

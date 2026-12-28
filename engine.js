@@ -275,7 +275,7 @@ const exaggerate=(secs,wet,dark,size)=>[
   clamp(apart(dark,3300,1.45),900,13000),
   clamp(apart(size,.026,1.3),.004,.13)];
 function setRoom(secs, wet, dark = 4000, size = .02, kind) {
-  roomSpec=exaggerate(secs,wet,dark,size);if(kind)roomSpec.push(kind);
+  roomSpec=exaggerate(secs,wet,dark,size);if(kind)roomSpec.push(kind);PB.roomNow=roomSpec;
   const b=impulse(ctx,...roomSpec);
   // Crossfade between spaces to preserve the preceding tail through an archway.
   const old=room, oldG=roomG, t=ctx.currentTime;
@@ -594,7 +594,7 @@ class Src {
     let far=this.ref / (this.ref + Math.max(0, d - 1));
     // A line meant for the player still sounds far away (dull, with more room), but never drops below hearing.
     if(this.voiceLane==='script')far=Math.max(far,.46);
-    let g = this.g * this.trim * (this.routeGain??1) * far, f = 20000 / (1 + d * .035);
+    let g = this.g * this.trim * (this.routeGain??1) * (this.placeGain??1) * far, f = 20000 / (1 + d * .035);
     // Over still water at night: falls away at half the usual rate, and keeps its edges.
     if(this.far){far=Math.sqrt(far);f=Math.max(f,9500);}
     const back = clamp((Math.abs(p.a) - 1.5) / 1.4, 0, 1);          // behind you: duller and a touch quieter
@@ -667,7 +667,7 @@ class Src {
     for(const tap of [...(this.routeTaps||[])])tap.cut();
     try{this.s.stop(t);}catch(e){}
   }
-  fade(g, s = .5) { this.g = g; if (!this.pan && this.vol) this.vol.gain.setTargetAtTime(g, ctx.currentTime, s / 3); }
+  fade(g, s = .5) { this.g = g; if (!this.pan && this.vol) this.vol.gain.setTargetAtTime(g*(this.placeGain??1), ctx.currentTime, s / 3); }
   speed(r, s = .1) {
     if(this.routeFrom||!this.s)return;
     const t=now(),cursor=this.cursor(t);

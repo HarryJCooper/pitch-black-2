@@ -611,13 +611,20 @@
     "encoded_sha256": "4c319db8e2d91f2f0cec3f44ae09fc264b17fecbcd7c9a01fef03335d665bc2c"
   },
   "v_m1": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 3,
-    "source_slice_sha256": "c24a4a39a26cc49bca3203029479ec37a4516a64c4a8096a956160c0eb504e27",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 192431,
-    "encoded_sha256": "b0a7ad042d84c5a1e044180655cca4a710b3557f608d671861fcef4ec8e6bb83"
+    "frames": 151680,
+    "speaker": "archivist",
+    "text": "Citizens of District Five. To steal is to break from the light. The light will know.",
+    "reference_clip": "v_epbc16",
+    "reference_sha256": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "549d41bd1dec266057e7672a2ef910268ccb0e13f938655a11ef68a1c982db89",
+    "processedPCM_SHA256": "df844bbe323891974311843a32f9c0faa5f67df5d740be29af9df4bb76bbd24a",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 38
   },
   "v_m1b": {
     "class": "locally generated original Qwen dialogue",
@@ -1309,13 +1316,20 @@
     "encoded_sha256": "9c49da32fc492da6a37db7232de23c412dc8ff844c7ec1733f2a539a948c491d"
   },
   "v_x1": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 3,
-    "source_slice_sha256": "4f78a3b04978dc6bcfc37a62a36732c683546b06c40b09f1bf2946b4d71d38af",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 259247,
-    "encoded_sha256": "fa937a87ca26516d9d2d68b7f9468167216100a870f6d49975c0534677b8740c"
+    "frames": 189675,
+    "speaker": "archivist",
+    "text": "The little one is six today. He asked me what colour the light is. I told him, it is the colour of being good.",
+    "reference_clip": "v_epbc16",
+    "reference_sha256": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "670fd942d896934d17eb1b2d3cf1f0e8f52e088b514355dd43cde2a6f11dcb4c",
+    "processedPCM_SHA256": "9799f4a70eb90eb33c59f13c0afbb8f6c6e7eb00319b36e892a466ebfbe66c06",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 39
   },
   "tapeon": {
     "class": "original composition or procedural / sourced CC0 replacement",
@@ -1748,13 +1762,20 @@
     "encoded_sha256": "902b26e1c193da769194c4fc8650cfb0908984e2935cd02c38e655b49b50fc81"
   },
   "v_x2": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 4,
-    "source_slice_sha256": "4eca5c1973d1f44324a0b3001cef03937a98a1993b74fc2ff329ddf8e288c13a",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 148079,
-    "encoded_sha256": "2e05c6975e6f3fec167cec2f4f2520a45dbe809900ccbfbc0241f22a1b61a218"
+    "frames": 144241,
+    "speaker": "archivist",
+    "text": "Charlie is nine. He bit the orderly again. He says, nobody touches his brother.",
+    "reference_clip": "v_epbc16",
+    "reference_sha256": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "8a563f485e46461ba5c680bb4114970ddcda3f5ac39cf84e7f793bdd141fa656",
+    "processedPCM_SHA256": "9d75927677a6cd52b8906921b4c7f3fb2678bdf1b35a95f568843505366d6e6f",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 56
   },
   "v_l1": {
     "class": "locally generated original Qwen dialogue",
@@ -2274,13 +2295,20 @@
     "encoded_sha256": "10abd7c1e0cf069d2ff1362d989d6c47692fc94a1e4d3d7cb489cf6683dbf874"
   },
   "v_x3": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 6,
-    "source_slice_sha256": "3142fbc25b58f6c182d8c9ec273f4f34f540631d66055aed2feaf1eba1beb039",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 172847,
-    "encoded_sha256": "691116455f29264048bf9b397508c0a8d203bd5f0e26b6913a83c8619316c700"
+    "frames": 155272,
+    "speaker": "archivist",
+    "text": "Thirty two children drank the water. Only two can still hear the music. Keep those two.",
+    "reference_clip": "v_epbc16",
+    "reference_sha256": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "663e514a82034a7bf4adf4f651084583a87cdb7c8048872e1d868bad0927d4f1",
+    "processedPCM_SHA256": "c030549c2618342e60a990be783194fe2ca22580b821924fbe8d2f29cf8add88",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 61
   },
   "husk": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -2870,22 +2898,36 @@
     "encoded_sha256": "8fcccb08230e4132347920208c48f12b6d68fd5a20f96869744476c051e93ecd"
   },
   "v_t1": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 8,
-    "source_slice_sha256": "7922d30c35259d415d64a7e27dc5298fa06571bcb26f387bebb5f9baacd21e91",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 159599,
-    "encoded_sha256": "4ce9f17e9a6fd354560e2b26b25cff971a7c31862552df6dcc6500784c012f7b"
+    "frames": 134400,
+    "speaker": "archivist",
+    "text": "Subject one. The little brother. He drank the water. He always drinks.",
+    "reference_clip": "v_epbc16",
+    "reference_sha256": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "dc1024469881a9a1dd7eb8aa7f2d6d9d7349903f129afdd469c3b4b5226fd1d9",
+    "processedPCM_SHA256": "b02f74e3da28e2b89843ab96c5cec5810f7a1e5b9bd938c0f407683df7d1d108",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 68
   },
   "v_t2": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 8,
-    "source_slice_sha256": "9c28a927a80071e48f7fe911e5ac701d5a1942b80b3caf7ea1c795da523d7b71",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 222959,
-    "encoded_sha256": "7f3f38b49c340d04c21d93916625973f798b9957407036fbd6cd52e5cedcf736"
+    "frames": 208620,
+    "speaker": "archivist",
+    "text": "Subject two. Charlie. He survived the fall. He keeps asking for his brother. We told him, the boy is dead.",
+    "reference_clip": "v_epbc16",
+    "reference_sha256": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "91355f0429894c0377f96a9b2d3aa1142a792dd1fab6f97dc142044320ecd0bd",
+    "processedPCM_SHA256": "97a1a5151fdc2f660bc656162e593f5afe5a78f6dbebe3fddead6bc07066ad27",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 69
   },
   "v_t3": {
     "class": "locally generated original Qwen dialogue",
@@ -2949,13 +2991,20 @@
     "encoded_sha256": "db0bfbf8f8fc37fb6bfe2dfd07a8a10ded15be396373b0bd7118863fd8fd1c5e"
   },
   "v_qs": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 9,
-    "source_slice_sha256": "ff84103a214f33aeeb91182b268fd185ae210b3082f7b43c96527f95f020d42e",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 138287,
-    "encoded_sha256": "0e0506e0b44a3d4dbbeecf990559ac62ba3b72f4fd56693fc450235993b70ec3"
+    "frames": 73827,
+    "speaker": "lar",
+    "text": "Left to train again. Right to go straight to the fight.",
+    "reference_clip": "v_nf_lara_stop",
+    "reference_sha256": "c35c04f9bac1e1549496f1cca9ca6d3a1cbbbb1a965281b213c455f0b92ea5cf",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "7b38d079ed9d38a2bf27b1dd2a1d92ffa583ffe8928d84aa7ca0f218bd552dcd",
+    "processedPCM_SHA256": "1bb0d44551a1c8b536a155dd16d838853ca923b96253ae36a1bf9c9797656fcf",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 72
   },
   "v_q1": {
     "class": "locally generated original Qwen dialogue",
@@ -3969,22 +4018,36 @@
     "encoded_sha256": "d600a04e397d043cd8d502fdb55acb6942bc37374e91476d33c9a2da8ade305d"
   },
   "v_x4": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 11,
-    "source_slice_sha256": "d8a9f561452a107f3ac8dd910d065b3cc73b76f246343c11fde5882fcb54f15d",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 144047,
-    "encoded_sha256": "6a5bf5e6e8ec1596721d60d834f7ec9cea6f9122e2d35d03501415cce1a30f20"
+    "frames": 114144,
+    "speaker": "archivist",
+    "text": "Subject three does not know that he is a subject. He thinks he is leading them.",
+    "reference_clip": "v_epbc16",
+    "reference_sha256": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "517ad73df2253d7a7dd9983976b2c6d322f3b53ff544b98851fbbed5b3d461fa",
+    "processedPCM_SHA256": "b0a76679df44329e1d9cb7bbe082dedd55d8890b99430f3ef696b9309fc20f7a",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 75
   },
   "v_x0": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 11,
-    "source_slice_sha256": "df71685fd9600798a796e2a8fe40ae930f8ce85789e873a3806c043b6445bc9b",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 97967,
-    "encoded_sha256": "fd7fa929749d28f19688282e5e64a9f9be3792cd65b2ad47d1978a686905626a"
+    "frames": 63280,
+    "speaker": "ear",
+    "text": "You found all three tapes. There was one more.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "f9797a28fafbec989cb4ab19347c05307468b97f8f848f25eb5a4d44b4c15c63",
+    "processedPCM_SHA256": "3d8117af2d29e5cf8ec1ac3277f00df1c201bad6577bfec7651881a95b8d2379",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 75
   },
   "v_e1": {
     "class": "locally generated original Qwen dialogue",
@@ -4214,13 +4277,20 @@
     "encoded_sha256": "2d6f45fffa485cabd4a6a385c1f847e4e040d99eaec155fa333ecae8f6b0d903"
   },
   "v_c6": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 11,
-    "source_slice_sha256": "7cc506d7d7584daf1ff4b893d76391a3797d7b5fccb692db9b56d74829f593e3",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 119279,
-    "encoded_sha256": "f706f33076b67cd2f446f72579a7032b2cdc339ff0901ebfe63f88c7b849da4f"
+    "frames": 73991,
+    "speaker": "ear",
+    "text": "To be continued. Play again to make the other choice.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "23ef4217522cfb60fa4eb1ac79467eeba3abf101ac62009e58683db65d10635c",
+    "processedPCM_SHA256": "832b3b9f590ae5ea83d2b84c652a2e2fa139064edbe713b8bdfc04207c3db735",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 75
   },
   "crunch": {
     "class": "inherited CC0 identified waveform",
@@ -4294,13 +4364,20 @@
     "encoded_sha256": "eec6a5ba5b72983d33ced8d0d3620729e883f4faf67a0a4fc7547320b93b1ef1"
   },
   "v_navvault": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 12,
-    "source_slice_sha256": "0788fc7de6b62b03aae35891edc22ab8c21162f328e499eebf226d3ab7e3fd4f",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 290351,
-    "encoded_sha256": "ff62a4ea2265472c45af30836de38ac5c238837978413eb9997fb090fe58be45"
+    "frames": 164082,
+    "speaker": "ear",
+    "text": "Follow the ticking through the openings. Turn towards the sound, then walk. Hold Listen if you need to make it clearer.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "c303306a9b19eb3b145402a9186c8c26b23bbf36e2c2d614f496dba6cb130ee7",
+    "processedPCM_SHA256": "962554d38b4e86826d70e0407d18d36f68c7c3aef4e3c7a95f2ee9792ebd1fe7",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 68
   },
   "v_lw_intro": {
     "class": "locally generated original Qwen dialogue",
@@ -4321,13 +4398,20 @@
     "encoded_sha256": "034e63c31744cf8c8648d0a00a96874158a8946b0d0a240386a41d89cf4b7026"
   },
   "v_lw_helpChoice": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 13,
-    "source_slice_sha256": "46f49cd93429a93802a3554e4f5c3fbb0beab06a1ee78bea1f27d2f1bcc76c85",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 109487,
-    "encoded_sha256": "a85eda7fa30aa8d1f043e26901e49cd175be04a3909a4a18ac9ac99e42d5a567"
+    "frames": 74444,
+    "speaker": "ear",
+    "text": "Left, help the seller. Right, leave her to it.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "009b11a5c0954dc2a64dbde9710bc88f0c6becec893bb62e9e08fd48f0f02e47",
+    "processedPCM_SHA256": "e21a1e85b4f8f4e25f7fd7ae502a2a26afaefab65d3c54f31d09f84559755038",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 39
   },
   "v_lw_coinhunt": {
     "class": "locally generated original Qwen dialogue",
@@ -4366,31 +4450,52 @@
     "encoded_sha256": "c5c42c66c7c7a998d41ab531f39ba7eaa28b3fbeb181e4dc1effebb28d307546"
   },
   "v_lw_courierChoice": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 13,
-    "source_slice_sha256": "8daf5c9d3ded61b10b49e4a651b400d0f80be10f626278b049df2f6a097f08a7",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 213167,
-    "encoded_sha256": "25afdd2c5cd8908b42b7cfac7d43533c5600c8b40dbaa75012d8092849055749"
+    "frames": 160574,
+    "speaker": "ear",
+    "text": "Two leads. Left, overhear a conversation at the fountain. Right, follow the courier with the jangling keys.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "292f634dce7bda3d0a2975ffe43a028c29eeb9ed4b554b3a0b804b3cc8582df9",
+    "processedPCM_SHA256": "60860d826ad60f11cf710529a6bce18985dbb88297c0f5c92c03c4ec4bca16f2",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 39
   },
   "v_lw_useClue": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 13,
-    "source_slice_sha256": "e508e090a8b93f125e768a30e9a1bf062180ff7d88e8ae9f342a06f0fe91c175",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 153839,
-    "encoded_sha256": "cef5b52e4854582af74d62ee2ea4049bd3254b01b1b70de22f729824b4f43eaa"
+    "frames": 110097,
+    "speaker": "ear",
+    "text": "You've got the password. Left, use it now. Right, have a look round first.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "6f8c03092a30d3d7d7ce4ae5f94ee411b2bef0feb58e6f62b8d122ed39a50ae9",
+    "processedPCM_SHA256": "3b43dcea36fb829ea782e4e56ce44d972a087a3189d6ebc629273c9ed6de7ed4",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 39
   },
   "v_lw_tail": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 13,
-    "source_slice_sha256": "80a8ce584c3fafc14bc42591acb18f7fea7494097eeb0fc73785a1ed7ec0e982",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 190127,
-    "encoded_sha256": "466403f47b6ff8f679011a35ad60d7f0e0f7deeba36b87eb4f03362b2a1758a5"
+    "frames": 64487,
+    "speaker": "ear",
+    "text": "Follow the jangling keys. Stay a few steps back.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "62e9cbb86ab58b1be8ae0b5b707f941ed4326caba8312a7f24f33bb029e067c6",
+    "processedPCM_SHA256": "affc45bc3b5ad978196541fa90714a192a99b23d67c526edd47a488ff2ebe0de",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 39
   },
   "v_lw_wait": {
     "class": "locally generated original Qwen dialogue",
@@ -4411,22 +4516,36 @@
     "encoded_sha256": "ff2f6add6804ab559f5ddefc71b6fd218dbf4923d0ad8e0fe28b5434acd6a66a"
   },
   "v_lw_churchIntro": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 13,
-    "source_slice_sha256": "0f5bd49706f09c77a5b219ee7908d2484d4531588d1ad35ef1abb3d21c1068c9",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 330671,
-    "encoded_sha256": "814f64810582506eb5b59b5920b8dc2983951f4e9597458b64bf9356a38d2077"
+    "frames": 165066,
+    "speaker": "ear",
+    "text": "You've got two pebbles. When it's quiet, throw one left or right. Walk while they go to look. Or wait for the bell.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "b61a8b196f013a8f98599b3a0d4327305bd4d99bdc2e7ae4f3e50850adc00e2c",
+    "processedPCM_SHA256": "a7770a4eab946fcefbb9e85f5e8071b249cdf94dae8564d63f15a22ee15f7ff8",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 57
   },
   "v_lw_churchBonus": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 13,
-    "source_slice_sha256": "740b9c3598771a2c841c1c9170b157d479c6952ef188bd9e9c212d2366cbdf07",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 123311,
-    "encoded_sha256": "c8492969402b7b115aeaa3653ab5364a054422df3cde0166ff4ec10fe337b2c4"
+    "frames": 70842,
+    "speaker": "ear",
+    "text": "The seller’s spare pebble gives you one extra distraction.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "e96e9e38630ba877b963f7841c2bdd0ebe215df310c83845ab941beb0a214b51",
+    "processedPCM_SHA256": "2401bbb8343c387fe6f5dbb20166915b47430881428f749b9d58326d437f8295",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 57
   },
   "v_lw_churchThrow": {
     "class": "locally generated original Qwen dialogue",
@@ -4438,22 +4557,36 @@
     "encoded_sha256": "2751e8eab78486b1f1f6e261df16785153f369c270ede1e85ba99108cece0f3f"
   },
   "v_lw_churchEmpty": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 13,
-    "source_slice_sha256": "1ef673c2cb7f7837f70fe24f6f397ba045dcf5cb5477b21157f931955181c323",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 82991,
-    "encoded_sha256": "8bcd03140e6bc0079ace52a276b38b1d1e105956d46d61dbd2e525257ca3bc93"
+    "frames": 58997,
+    "speaker": "ear",
+    "text": "No pebbles left. Wait for the bell.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "e5a215edb6514b30aecd1f8fa7acca63a7c6112840ffd373af6df8431873b226",
+    "processedPCM_SHA256": "3e6608f6a7829a563b121c41ca8ea60de917dcf25b40a67f29f8963ec3767f16",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 57
   },
   "v_lw_archive": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 13,
-    "source_slice_sha256": "645fab5c7a7c6b89b0c4ccf4c117b2715c869336d3cac90a64c6ff268d52ecbe",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 153839,
-    "encoded_sha256": "8fb1bc0a2232c40fe8f46e69083334e3961882f627e47ce2441d1f272e43d196"
+    "frames": 68951,
+    "speaker": "ear",
+    "text": "This place was sealed off. Something's clinking in here.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "7aeb27a46ff760fba7bb4a843ed888cee4060259517d737a846100fc5ed57cbd",
+    "processedPCM_SHA256": "4f4dcc1cb461e53a6e8020fed5c93a3c6a0563898cca9500a7586d1baaae6abc",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 39
   },
   "v_lw_clue": {
     "class": "locally generated original Qwen dialogue",
@@ -4528,13 +4661,20 @@
     "encoded_sha256": "9b244f3bcbbb3b61f9490904af6c659087c6fa129c749bc7bd97623eeed5d792"
   },
   "v_lw_nearPerson": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 13,
-    "source_slice_sha256": "9e93698e7a25e19d23471cb666999cd9088a5527aa81daa75f6670e12773b43a",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 121007,
-    "encoded_sha256": "7dfb7800c625650457539c1450fa91377c0d89e7299be404b06444c84ddaae40"
+    "frames": 78979,
+    "speaker": "ear",
+    "text": "There's somebody here. Press Interact to talk.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "be33c21205974bac6fbb4a0fd19a3d00ad239d645e82325d83c1ad93e8e3a932",
+    "processedPCM_SHA256": "acf29f3f1acfa42ae6eef724dafbd0943dccec9d581325a5df04acf764dcc070",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 78
   },
   "v_lw_courierNear": {
     "class": "locally generated original Qwen dialogue",
@@ -4627,22 +4767,36 @@
     "encoded_sha256": "8707183a4b9df24f0b9d7b0098d856d2a05b879f8732bfe87ea8fd7f184c334e"
   },
   "v_lw_courierEscape": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 13,
-    "source_slice_sha256": "35da2a0e8512f8beaaec92d68fde873a7045db958756f216c9a3f35672256aa1",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 101999,
-    "encoded_sha256": "e9ea04d7124c71e4c74651d1cd4a5c50802da53e431ccde2de529cde1ccc78a8"
+    "frames": 65007,
+    "speaker": "ear",
+    "text": "You can press Interact any time to try something else.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "e339e617503bf62d49eb6b98e9214470f6b9a2cf1e7ba9e2eb44ff93fa81990e",
+    "processedPCM_SHA256": "5d9e2866c60ced0f782e954c40b611f7f01be598495fd91f8a2422f47353933e",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 39
   },
   "v_lw_courierOffer": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 13,
-    "source_slice_sha256": "bedf0ecee6c4d6834f55a02945b89b91303f00aa275cba89a03f4e05e6b61a08",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 163631,
-    "encoded_sha256": "0edfdb6e75118425e09b7a23df4dc013f7f8aab732d7793f0de1f294de341372"
+    "frames": 103983,
+    "speaker": "ear",
+    "text": "Left, keep following the courier. Right, go to the fountain instead.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "2dbdc34fd3258d688191aad9280446715e5f1aa8d0b81d10cadac470c0b817cb",
+    "processedPCM_SHA256": "cd6b547c79ead15a70dba04fd4b922e72f67731c2b5b71b851d5d9c0b73ee9e0",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 39
   },
   "lw_market": {
     "class": "Original environmental effect, Sound, edited and mixed",
@@ -7826,13 +7980,20 @@
     "encoded_sha256": "380395153f0a614af15b5643376f227986c6acba862a1807a642a41cdf528cf1"
   },
   "v_epc_b3": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 19,
-    "source_slice_sha256": "059fc46bd830acb29ee2384a938478e236c0d9dda6e60b34cc75c83cfb011ecf",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 163631,
-    "encoded_sha256": "bf6893687459e311d0fe85563d21de78575f0d4a66250ae695ef449a911962a3"
+    "frames": 168258,
+    "speaker": "archivist",
+    "text": "Dusklight municipal emergency channel. All households are instructed to listen for the authorized voice.",
+    "reference_clip": "v_epbc16",
+    "reference_sha256": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "718f3230ff6c5d1b2950700ddbf085cad112e0cb5c548f25c5a9e3071644ada5",
+    "processedPCM_SHA256": "c9881fe8027b89d4c346d29b092a230304f6e9d822016b9b57189d2627a20d3c",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 101
   },
   "v_epc_b4": {
     "class": "locally generated original Qwen dialogue",
@@ -8575,13 +8736,20 @@
     "text": "Examination two. One worker pulled the valve before the water rose. Compare the witness recording."
   },
   "v_epd12": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 20,
-    "source_slice_sha256": "0ec3018743e79a57307f189f4401fb05ecbfa0931bce22694d375d089fa02e6a",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 186671,
-    "encoded_sha256": "1cbbf8f9685f47fc4a91b8a8119ed66f15a1e434fdc87fadb74231d2df000efc"
+    "frames": 178174,
+    "speaker": "ear",
+    "text": "Left if the valve clanks before the water rises. Right if the water rises first. Middle replays it.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "3722bda857da9930f7eb06d65f026621859506ba8a3c2d16718156d281ab11b6",
+    "processedPCM_SHA256": "367d73db627bb8fb0a84bdc8a97e255dabb7cd0bd1c1ed9bf746ecc933aefd31",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 118
   },
   "v_epd13": {
     "class": "locally generated original Qwen dialogue",
@@ -8624,13 +8792,20 @@
     "text": "Examination three. The official account says the worker fled when the alarm sounded. The recording may establish when the footsteps began."
   },
   "v_epd17": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 20,
-    "source_slice_sha256": "5920d1bd6a1ad6b6168eb773659301458baf087117214eaf3382f821f253d99d",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 218927,
-    "encoded_sha256": "e975033269ed5083b8fc062f25cc95b8a64986ca26d74c3e8499f62faf8b7b37"
+    "frames": 129737,
+    "speaker": "ear",
+    "text": "Left if the footsteps began before the alarm. Right if the alarm came first. Middle replays it.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "0f9fb7ecdd186b2be6c98c73894ae230c9e42945117f1a8dd2dc90b223b93c63",
+    "processedPCM_SHA256": "09da8ca18f2b067beeec422d989972441606d33b1139e161ffe3349a1abb9366",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 118
   },
   "v_epd18": {
     "class": "locally generated original Qwen dialogue",
@@ -8671,13 +8846,20 @@
     "text": "Examination four. We have two accounts of a machinery failure. In one the valve came after the gate. In the other, the valve came before the gate."
   },
   "v_epd22": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 20,
-    "source_slice_sha256": "2182c940501f1e357ef9e8d29c846f24586ba1064423312a5f38e4f07a98e85e",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 195887,
-    "encoded_sha256": "c8c379e9ce329cfeb70b9aee3c0be9d9a044e1b1aef87b68e16750ece37e3d67"
+    "frames": 148224,
+    "speaker": "ear",
+    "text": "Left if the valve clanked before the gate shut. Right if the gate shut before the valve. Middle replays it.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "296c485f7ce14904b1fdc1962c1d703afe96a398e3f84c27a7106a7f97dc9195",
+    "processedPCM_SHA256": "fb7b258bec43633d9834a97fbe49887115ea2498c1ccb31cfdb70ed18f6b345f",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 118
   },
   "v_epd23": {
     "class": "locally generated original Qwen dialogue",
@@ -8698,13 +8880,20 @@
     "encoded_sha256": "fca86e5b767eac387650f374d2f4912208d2eb17b58e0b8b45246917257e3c8a"
   },
   "v_epd25": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 20,
-    "source_slice_sha256": "f08e2fc155a160812a0be11ccd874d849a0624f2463cf5c565fcf58b43c1d973",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 182639,
-    "encoded_sha256": "9cb7a941590ac29f8f1b164d8f440a4200eabc2787d0513ef1f19ba53b2c4fdd"
+    "frames": 80139,
+    "speaker": "ear",
+    "text": "The last station's beyond the partition. Hold Listen when you get there.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "f3eaed100e1df73003292d71125296617bf79dce69724cbf0db09611cbe05e2c",
+    "processedPCM_SHA256": "a84e5a2f8157930b8b479aa2d9ff0d036c6eb84cdbc359637670d1b5f4391c8c",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 118
   },
   "v_epd26": {
     "class": "locally generated original Qwen dialogue",
@@ -8718,13 +8907,20 @@
     "text": "Examination five. A signal from the far side of the ward was heard immediately before a door slammed. Witnesses disagree which came first."
   },
   "v_epd27": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 20,
-    "source_slice_sha256": "a3163de69b380972233f2af037f3bfaae9e5dbac2b33e776785b900ec77b2fab",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 234479,
-    "encoded_sha256": "4ea7c7ac122dc7aa554d7e5efec8f7550ee5dff0b5c3b7ccacd36aaf80bbb202"
+    "frames": 149134,
+    "speaker": "ear",
+    "text": "Left if the signal sounded before the door slammed. Right if the door slammed first. Middle replays it.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "2b50f8fb2bf819a3a43c3f3189f63717f82c12c434c91f909ecee4e8ca5b62c5",
+    "processedPCM_SHA256": "557edb2953b87027fce1d3ed35233c4addd3b8a76e741e0b9eb984602505d272",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 118
   },
   "v_epd28": {
     "class": "locally generated original Qwen dialogue",
@@ -8758,13 +8954,20 @@
     "text": "If I keep the list, the people on it could be traced. If I destroy it, no one will know who was here."
   },
   "v_epd31": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 20,
-    "source_slice_sha256": "9d67a275d06059da84721b1c62c4e9f20d3759a9dfc2c3778c1e0dbb6111d473",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 203951,
-    "encoded_sha256": "de5f1457dc2a58be448be8da166697956f434cf07dbd94ff2fb6937a6dcc2303"
+    "frames": 187245,
+    "speaker": "ear",
+    "text": "Left, keep the record so the vanished can be accounted for. Right, destroy it so the names cannot be used against their families.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "eb0a1de8cbf08b4dffcd750608e641b1f830418e949e35a93b04c84bfb08c7d1",
+    "processedPCM_SHA256": "9d5f7519c4375c90428828550b400aa4b047ca5b1858eb6e8541cc06162e0c7e",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 118
   },
   "v_epd32": {
     "class": "locally generated original Qwen dialogue",
@@ -8845,13 +9048,20 @@
     "encoded_sha256": "a67c1d9b683e638b210e82ac863a685238eba0d8e739489b3f992014197f95fb"
   },
   "v_epd40": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 20,
-    "source_slice_sha256": "603294fbd9c645e3f3d97fbafe70466e3e39c84d0a0c445dc08dc32ac71d12ef",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 153839,
-    "encoded_sha256": "4da787e99af909dd557100f51aea99efdb5b1b6db0af30d545459b0600a8e33c"
+    "frames": 109959,
+    "speaker": "ear",
+    "text": "Left, leave quietly through the hatch. Right, confront the warden.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "2e03f17b1f6a19321ebd72e43ad410a3bcef588e835972224b08e8d187611b9c",
+    "processedPCM_SHA256": "449fc3be52cfc045f890c0ed4b05e5ec7f06db6f5d6271fc004eecd726297fc1",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 118
   },
   "v_epd41": {
     "class": "locally generated original Qwen dialogue",
@@ -10650,18 +10860,20 @@
     "encoded_sha256": "89789524bbfc18a764bf64dc3ccbf891de805cc38d3d8917c5eda14b0944ad90"
   },
   "v_op_title": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 24,
-    "source_slice_sha256": "790d5ba68edca2ae1e440221476004424d3585e76fc77b3f7c99ec17e5f23e44",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 104254,
-    "encoded_sha256": "36f49fcc286b8e4fc60eada625592259c723ed3ae7723d65b40af92441ffd1b1",
-    "speaker": "sys",
+    "frames": 95244,
+    "speaker": "ear",
     "text": "Pitch Black. Episode Two. The Light Will Know.",
-    "direction": "Quiet, grave title reveal; deliberate weight on Pitch Black, a short breath before the final subtitle. Not a list; build to the final phrase.",
-    "model_revision": "5c390979e4b93af5f2932f90742ca99c7dd04687",
-    "source": "opening-authoring/render.py and retake.py (same bespoke synthetic cast)"
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "6dde5a8e0d0bae0646aabfa4028b0f3231fa656aaf7a7df4fd22125d438606a7",
+    "processedPCM_SHA256": "34fa180f75c8160904bcb63004c71be558f409a66014bfe7f9c45dfa209626c0",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 121
   },
   "v_op_choice": {
     "class": "locally generated original Qwen dialogue",
@@ -11046,26 +11258,20 @@
     "processedPCM_SHA256": "f610f2651c93df7d906ac39c399db0c6098b7ac58706a4c381031eda808370e9"
   },
   "v_da_near": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 25,
-    "source_slice_sha256": "c99647ea74b346d9965d5ab1ab41bdab498a14f6eeb88a0e015bd5682a24469c",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 96636,
-    "encoded_sha256": "9e218bc31652def16fbe1005e6f9671d414039e78ee5650c1ba0bbc80af02583",
-    "speaker": "sys",
-    "text": "Something is close. Press Interact to examine it.",
-    "direction": "Neutral concise accessibility hint, calm and clear, not a dramatic character line.",
-    "model_revision": "5c390979e4b93af5f2932f90742ca99c7dd04687",
-    "source": "director-authoring/render.py and exact lines.json, same bespoke original synthetic cast",
-    "quietSpanEdits": [
-      {
-        "sourceStart": 1.8,
-        "quietRemovedSeconds": 0.72
-      }
-    ],
-    "tempo": 1.08,
-    "processedPCM_SHA256": "06650ee353f75304e00420d4ec8960308abafc105a0e07f7c07985d61eaa69fa"
+    "frames": 71599,
+    "speaker": "ear",
+    "text": "There's something here. Press Interact.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "fec82f20e3ff0420a96088b5d0cab6d47487b3adcd5f9f26a849050fad1829ea",
+    "processedPCM_SHA256": "fd0217a25aacd2d5fab1d5690ee119ae266eb7979d44c95664dda40460a41c38",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 122
   },
   "v_db_r01": {
     "class": "locally generated original Qwen dialogue",
@@ -14230,21 +14436,20 @@
     "processedPCM_SHA256": "87e0d3dbf8971c2ef66622b47c8de9ca33a449ce8bfcd5f7e6c544154d93ea28"
   },
   "v_nb_r09": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 43,
-    "source_slice_sha256": "d5501ffaa9b78eab0ed0b6a9912ff3fc69cd25c121baa36d43b0c172e5b41724",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 170445,
-    "encoded_sha256": "83b51ca05869a15abf388622fa8341ae21879cfbfa02ce2fb12c03da137fb161",
-    "speaker": "tan",
+    "frames": 185363,
+    "speaker": "archivist",
     "text": "Original register opened. Copying of personal names is forbidden. Return drawer to closed position.",
-    "direction": "Dead public announcement, slightly threatening without raising the voice.",
-    "model_revision": "5c390979e4b93af5f2932f90742ca99c7dd04687",
-    "source": "overnight/render.py and exact lines.json, same bespoke original synthetic cast",
-    "quietSpanEdits": [],
-    "tempo": 1.0,
-    "processedPCM_SHA256": "997ff127fa2dabfc1d2f407ed8a36202752a112f18919e4acd3f9d9fb133053b"
+    "reference_clip": "v_epbc16",
+    "reference_sha256": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "78c420e76d4715a4aeeda58ef7be87fddbad4e6861beb58575e90dd48b97cb5a",
+    "processedPCM_SHA256": "9658853aa59286777c71e93dec9462f809b35152d255a9de7e519dff7f4c7ab5",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 111
   },
   "v_nb_r10": {
     "class": "locally generated original Qwen dialogue",
@@ -16625,21 +16830,20 @@
     "processedPCM_SHA256": "7a9a9de913586ce6b579fb89e734396283d80b23950103e1cbd8041459a659bd"
   },
   "v_nm_mid_seller_return": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 47,
-    "source_slice_sha256": "8d3d3818ce8c96d710ea54dbcc5cc5a548348d0037859875676110029ec748d6",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 111360,
-    "encoded_sha256": "5572d8cecaac366b258cf88ebfaefc2755cb58733b8b5797df45bd6c9568b765",
-    "speaker": "sys",
+    "frames": 86164,
+    "speaker": "ear",
     "text": "You've found the change. Follow the clinking coins back to the seller's stall.",
-    "direction": "Neutral, clear short accessibility instruction, no acting flourish. The actual return beacon is coins, not a voice.",
-    "model_revision": "5c390979e4b93af5f2932f90742ca99c7dd04687",
-    "source": "overnight/render.py and exact lines.json, same bespoke original synthetic cast",
-    "quietSpanEdits": [],
-    "tempo": 1.0,
-    "processedPCM_SHA256": "dc99fd34887010a1c785032ad7777b62271d8d3de59e1c293fd488c82546caef"
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "d2885991142ce39ab12b1f17b0776207d23c04abdc878b41a16b683e0f0cb063",
+    "processedPCM_SHA256": "4d697e3291421507930936b1542ad5c80581efd4b418ccf4cac6b8a44d2ae86a",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 40
   },
   "v_no_mother": {
     "class": "locally generated original Qwen dialogue",
@@ -17598,21 +17802,20 @@
     "processedPCM_SHA256": "436598ac22cd1f171b6bc5be55446f41730d995667fce2cfbe3f1c66a6ed1161"
   },
   "v_nu_v_record": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 49,
-    "source_slice_sha256": "52c2b707b3ee504289550844a3eb59173d2f884ec7b4e89f34d3b4d6ff81f5a1",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 214453,
-    "encoded_sha256": "027b48a618ca8960a931db3041a1f49d0262e7bb25e82024860ee9626670370c",
-    "speaker": "tape",
+    "frames": 189570,
+    "speaker": "archivist",
     "text": "If a child hears the lesson tone, record the response. No names. Keep the original if they ask you to destroy it.",
-    "direction": "A covert testimony on a very old recording. Quiet and strained, especially the last phrase.",
-    "model_revision": "5c390979e4b93af5f2932f90742ca99c7dd04687",
-    "source": "overnight/render.py and exact lines.json, same bespoke original synthetic cast",
-    "quietSpanEdits": [],
-    "tempo": 1.0,
-    "processedPCM_SHA256": "5d994cf58c33cae54a8a9519924ca37af067af78738ce9e711086076ae99cba5"
+    "reference_clip": "v_epbc16",
+    "reference_sha256": "a0b0faf6f095565482f194ae67172d6417e79771da521eeb0e05043b693c2ebc",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "6862ada71dbcab070ef8279a8ff3f898b91aae3cf634d150c7c74d1acaafcdf9",
+    "processedPCM_SHA256": "c17273ae770429f9ebee5eb0392eddab5e9083262bde6d4b47d1cbd20be34423",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 68
   },
   "v_nu_v_record_reply": {
     "class": "locally generated original Qwen dialogue",
@@ -21779,18 +21982,20 @@
     "source": "overnight/render.py, stage 8 retake, same bespoke original synthetic cast"
   },
   "v_nm_post_tune": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 51,
-    "source_slice_sha256": "696754001ea5ec3e29604289e4260541bd1f9439831509b637a0d2152cd25fdb",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 220541,
-    "encoded_sha256": "29f080cabc6419a4e64a2855bb26e4d908f63722fd38f8dbce3b22f8212427b5",
-    "speaker": "sys",
+    "frames": 163278,
+    "speaker": "ear",
     "text": "Face the receiver. Hold Listen until the message ends. Then release the Listen button. Press Interact to leave.",
-    "direction": "Neutral accessibility voice. Clearly say the control names as labels; flow 'Hold Listen' as one phrase. Distinct release and Interact, no unnecessary gaps.",
-    "model_revision": "5c390979e4b93af5f2932f90742ca99c7dd04687",
-    "source": "overnight/render.py, stage 8 retake, same bespoke original synthetic cast"
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "d0a17678142d5aad6b2108a882135087445b24885a8c6736bd9655043d3a0c6d",
+    "processedPCM_SHA256": "bfa79e000d97e3040c71d4a7e61e0386242739e5c4e9af4f7374b8c9e27474d4",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 40
   },
   "v_no_dodge": {
     "class": "locally generated original Qwen dialogue",
@@ -34552,27 +34757,20 @@
     "quietSpanEdits": []
   },
   "v_nc_w_alarm": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 63,
-    "source_slice_sha256": "735d86949827f3cb39e6082657f1956d0f0e193654c388b5f14e86728eb16a4f",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 207695,
-    "encoded_sha256": "b60bd72a64123df0dae9adb1d22895dadd0d4f28c2e05b7d82e0352193de3cee",
-    "speaker": "sys",
+    "frames": 133880,
+    "speaker": "ear",
     "text": "Left if the gate shuts before the alarm. Right if the alarm sounds first. Middle replays it.",
-    "made_by": "pass9/lines.py",
-    "original_clip": "v_epd08",
-    "original_sha256": "c58f16be1400799025a2fe39a590f2c6aca8fd720ad6dd722dd78f04de815d32",
-    "source_frames": [
-      [
-        74592,
-        282287
-      ]
-    ],
-    "source": "Excerpt from the original supplied performance",
-    "processedPCM_SHA256": "3b4e727e407d74dbcd25c2583a4f83cfc6ebd7fe2df735bd6753765809c2ffad",
-    "quietSpanEdits": []
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "d6d24a907dfb22236b4bf6e36b544fa0b9cfacb7cf2f4910f97520ee08330d83",
+    "processedPCM_SHA256": "b836c064a37e53b1c202567d05fb5a0616e80ead28835f4561da868f0e2bc888",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 119
   },
   "v_nc_w_dates": {
     "class": "locally generated original Qwen dialogue",
@@ -34598,27 +34796,20 @@
     "quietSpanEdits": []
   },
   "v_nc_w_pump": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 63,
-    "source_slice_sha256": "ad8b61369689122063478afb6dbcfa584d92fc1236649f5d30f4baa0d599f013",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 43752,
-    "encoded_sha256": "d9759b864339f84cfe8886a518528569f4bd4f34e1af6622fed8f86361b96f2e",
-    "speaker": "sys",
+    "frames": 29157,
+    "speaker": "ear",
     "text": "Follow the distant pump.",
-    "made_by": "pass9/lines.py",
-    "original_clip": "v_epd15",
-    "original_sha256": "09789e5c728d75df043d995a5a0633fae2b901febad4c920b3b007a03003f33d",
-    "source_frames": [
-      [
-        55608,
-        99360
-      ]
-    ],
-    "source": "Excerpt from the original supplied performance",
-    "processedPCM_SHA256": "6fff987ab5869c86bf5027734574c72332de39cee26a43650c74389638c82db2",
-    "quietSpanEdits": []
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "23f6ed6678a6b7888c0719161bf8fe5a775e2f15b9a9a786e76045e276492d20",
+    "processedPCM_SHA256": "5891e069dd5217e6a3b9cc9a277517b4f6da13a9145826ccdb47839ba465068a",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 119
   },
   "v_nc_w_worker": {
     "class": "locally generated original Qwen dialogue",
@@ -34694,27 +34885,20 @@
     "quietSpanEdits": []
   },
   "v_nc_w_wrong": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 63,
-    "source_slice_sha256": "e17be7142ddb5d0d285bd745500db46ef48324e42bf2c2a86f8eccdd21d2efc3",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 58823,
-    "encoded_sha256": "fbea4c2f486b36499405cd10a5b344281158ab89b2313b663874d763461a3ab3",
-    "speaker": "sys",
+    "frames": 23719,
+    "speaker": "ear",
     "text": "Listen once more.",
-    "made_by": "pass9/lines.py",
-    "original_clip": "v_epd38",
-    "original_sha256": "3f9fcd247f32f73250c906edaf5e24a11dff21de1d7a58deb5ec4d44bb0751b5",
-    "source_frames": [
-      [
-        62184,
-        121007
-      ]
-    ],
-    "source": "Excerpt from the original supplied performance",
-    "processedPCM_SHA256": "4735c795e0b1daa6611db824555dcda0ec2feb23b00cd4f39252646698e3c983",
-    "quietSpanEdits": []
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "7d64a6d46536afbfa8d71b4650241b0080bc1eb3aba39b40f85230af98423ffb",
+    "processedPCM_SHA256": "12155a820bb35d271cce106caec99708161a142d35b77abaaf517e536f029175",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 119
   },
   "v_nc_w_machinery": {
     "class": "locally generated original Qwen dialogue",
@@ -34790,27 +34974,20 @@
     "quietSpanEdits": []
   },
   "v_nc_w_here": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 63,
-    "source_slice_sha256": "e503c108e69a7db122a4d709a1441778d7fb4e4bb394f92c2299604626178e22",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 122975,
-    "encoded_sha256": "77adc98b692daa2882934ca255acf5b00b4e744e5c67d1b0a1ec8c786554161e",
-    "speaker": "sys",
+    "frames": 84642,
+    "speaker": "ear",
     "text": "Hold Listen when the sound is directly ahead to examine the station.",
-    "made_by": "pass9/lines.py",
-    "original_clip": "v_epd06",
-    "original_sha256": "2d03ba753bd2ed146b0615ab97445e0ca2e757d5b052f130d8040ab47839d882",
-    "source_frames": [
-      [
-        75216,
-        198191
-      ]
-    ],
-    "source": "Excerpt from the original supplied performance",
-    "processedPCM_SHA256": "853a78b7bb100db89f5cab042456def670e5ca016aa9758d07ce961e81dc577a",
-    "quietSpanEdits": []
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "1e56dced39c43e27125b6dbeb5ad5cb5853f724f4e7df43601a397be452a8024",
+    "processedPCM_SHA256": "c3c904ae36ca9adf125afe2db3f613912237b2d3d3357ad8935b1e0f976d0f79",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 120
   },
   "v_nu_v_pins": {
     "class": "locally generated original Qwen dialogue",
@@ -38483,84 +38660,84 @@
     "class": "locally generated original Qwen dialogue"
   },
   "v_nr_price_stall": {
-    "source_pack": 76,
-    "made_by": "pass9/retakes.py",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 116715,
-    "speaker": "seller",
+    "frames": 107637,
+    "speaker": "passer",
     "text": "Could you give me a hand? I've dropped the takings. Under that cart, I think.",
-    "reference_clip": "v_lw_sellerCall",
-    "reference_sha256": "034e63c31744cf8c8648d0a00a96874158a8946b0d0a240386a41d89cf4b7026",
+    "reference_clip": "v_nr_mum_daughter",
+    "reference_sha256": "6a739bbfaae5b7dc0cf519010b9cba6c88cdd32c9764c8950db96baddde3793a",
     "manifest": "rights/retakes.json",
     "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-    "encoded_sha256": "bd814dcb3cb100c931fdb9b35d32b7e6e3e0107f1c591b12c33a5d5e06328a8c",
-    "processedPCM_SHA256": "ff9fa01304b449aa0bf07bcf5c8ea6826e00b44604c9795f529d59f05ff27167",
-    "class": "locally generated original Qwen dialogue"
+    "encoded_sha256": "32fc1fb22cc981896ad64cbf9ea85c206e324aa3e26154fe2181d8e6cfb53fe9",
+    "processedPCM_SHA256": "c63ab61f86efb6e910a3373d52c6ca1c2a2d7d1be7941f2e70698e63f7b56f7f",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 40
   },
   "v_nr_price_help": {
-    "source_pack": 76,
-    "made_by": "pass9/retakes.py",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 170860,
-    "speaker": "seller",
+    "frames": 179665,
+    "speaker": "passer",
     "text": "You've saved me a shift. Slater's password is the night has ears. Here, take a pebble. Distract the wardens.",
-    "reference_clip": "v_lw_sellerCall",
-    "reference_sha256": "034e63c31744cf8c8648d0a00a96874158a8946b0d0a240386a41d89cf4b7026",
+    "reference_clip": "v_nr_mum_daughter",
+    "reference_sha256": "6a739bbfaae5b7dc0cf519010b9cba6c88cdd32c9764c8950db96baddde3793a",
     "manifest": "rights/retakes.json",
     "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-    "encoded_sha256": "06e6647b0d0c71e3754dd78c7a89d573bf3b9fb338b543df1260c0e0acddbfd8",
-    "processedPCM_SHA256": "00617a35e25b069447fd99d65dd5bbc68c3d86a0cd02be04204774e5d38ac8e2",
-    "class": "locally generated original Qwen dialogue"
+    "encoded_sha256": "31168f6f36154fe805e1eeeb412a3b404cdc70513f360935ede41de8da902eef",
+    "processedPCM_SHA256": "d4c33ae8acecb315ec8e009de00634824d3e90427116ce66bb1aaf59c63ce42e",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 40
   },
   "v_nr_price_seller": {
-    "source_pack": 76,
-    "made_by": "pass9/retakes.py",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 92930,
-    "speaker": "seller",
+    "frames": 85106,
+    "speaker": "passer",
     "text": "They're still rolling. By the cart. Bring them back here, would you?",
-    "reference_clip": "v_lw_sellerCall",
-    "reference_sha256": "034e63c31744cf8c8648d0a00a96874158a8946b0d0a240386a41d89cf4b7026",
+    "reference_clip": "v_nr_mum_daughter",
+    "reference_sha256": "6a739bbfaae5b7dc0cf519010b9cba6c88cdd32c9764c8950db96baddde3793a",
     "manifest": "rights/retakes.json",
     "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-    "encoded_sha256": "8a8c2383e60a3c3246b82cb25cf51cf257231f64df2103ce4be4c4fec495059d",
-    "processedPCM_SHA256": "d2b89867be41b165c6c3c04db14b0625afb2d9e009913afa41f859005d989351",
-    "class": "locally generated original Qwen dialogue"
+    "encoded_sha256": "710b910dec68bb580942884bbada76bed5a3ebf3bc55305279161c751712056c",
+    "processedPCM_SHA256": "cca3fb7c95fe25319c367de7adb61bdcc791731b62897cbb668ac5cd34fe3422",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 40
   },
   "v_nr_door_private": {
-    "source_pack": 76,
-    "made_by": "pass9/retakes.py",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 88324,
-    "speaker": "bnc",
+    "frames": 93256,
+    "speaker": "sla",
     "text": "Hang on. Members only. You know the password?",
-    "reference_clip": "v_mb3l",
-    "reference_sha256": "2b25d9d36452435864c309fee4690c54fac309316ed5249a67b59b7dab2300d4",
+    "reference_clip": "v_nr_slater_return",
+    "reference_sha256": "85ef5d39b9c3ecc7284792fcf39c1afce5d4beb801b71feda0acc57663f71e92",
     "manifest": "rights/retakes.json",
     "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-    "encoded_sha256": "b3fe80539bf86280d0a0651bc60f8883edc139068b485425c478fe7c24b77a99",
-    "processedPCM_SHA256": "345c3bb10861b933fd6edd35e3541fd47f39fbd4d103a2713de854b94871e6b0",
-    "class": "locally generated original Qwen dialogue"
+    "encoded_sha256": "14f81352797193d4865de78369e3fa251345c499b1dd66bead9241ec3358a7d5",
+    "processedPCM_SHA256": "c00b9dd6e8c4d73d67913eb4349cdb574bad2639e354c3682d3ec4bfa1ce4850",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 40
   },
   "v_nr_door_password": {
-    "source_pack": 76,
-    "made_by": "pass9/retakes.py",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 93314,
-    "speaker": "bnc",
+    "frames": 91366,
+    "speaker": "sla",
     "text": "Ears. Right. Go on in. Mind the step.",
-    "reference_clip": "v_mb3l",
-    "reference_sha256": "2b25d9d36452435864c309fee4690c54fac309316ed5249a67b59b7dab2300d4",
+    "reference_clip": "v_nr_slater_return",
+    "reference_sha256": "85ef5d39b9c3ecc7284792fcf39c1afce5d4beb801b71feda0acc57663f71e92",
     "manifest": "rights/retakes.json",
     "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-    "encoded_sha256": "8233dbe9bb19c7e2628769dea44c442cd97edd23f89dfee1f181edd95b060e0b",
-    "processedPCM_SHA256": "b379c3d9fffc10087f8bd63c77ec74cee8708a2b1c0d7711807d9d89b0f8993f",
-    "class": "locally generated original Qwen dialogue"
+    "encoded_sha256": "3a3211d805edb8b63905afdc150dd88a0a4b2b2ee74501e0a881205267179eab",
+    "processedPCM_SHA256": "8ab7f0db55c5f51a9ee3b86c383bc359c447c7cffcd57713ed0d028561b6da27",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 40
   },
   "v_nr_door_shaun": {
     "source_pack": 76,
@@ -38579,20 +38756,20 @@
     "class": "locally generated original Qwen dialogue"
   },
   "v_nr_door_knees": {
-    "source_pack": 76,
-    "made_by": "pass9/retakes.py",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 93638,
-    "speaker": "bnc",
-    "text": "Knees was last week. Go on. I'll tell him you got it wrong.",
-    "reference_clip": "v_mb3l",
-    "reference_sha256": "2b25d9d36452435864c309fee4690c54fac309316ed5249a67b59b7dab2300d4",
+    "frames": 91909,
+    "speaker": "sla",
+    "text": "Knees was last week. Go on. I'll let you off.",
+    "reference_clip": "v_nr_slater_return",
+    "reference_sha256": "85ef5d39b9c3ecc7284792fcf39c1afce5d4beb801b71feda0acc57663f71e92",
     "manifest": "rights/retakes.json",
     "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-    "encoded_sha256": "81c4bd188f5d2a9dea6f8cfc1a02a4d003edb631ba14987ffd1bbd4b64e2c922",
-    "processedPCM_SHA256": "4d08dced3bd241edf7bbacccf5f396c9ecd1d16ad910d4e37ebdd2e453c2bc1f",
-    "class": "locally generated original Qwen dialogue"
+    "encoded_sha256": "5d4665bde76ed0021ae446ed34d2b253b8e3a520e8903ab48e02bab6bfaf0da3",
+    "processedPCM_SHA256": "d761046b6ad3b83e1a97185c3190afb51ec402ad547fc6ea18fc5b5ad19c063b",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 40
   },
   "v_nr_stall_tallow": {
     "source_pack": 76,
@@ -38947,20 +39124,20 @@
     "class": "locally generated original Qwen dialogue"
   },
   "v_nr_owl_question": {
-    "source_pack": 76,
-    "made_by": "pass9/retakes.py",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 125908,
-    "speaker": "bnc",
+    "frames": 133578,
+    "speaker": "sla",
     "text": "Go on, then. The night has what? Left for ears, right for knees.",
-    "reference_clip": "v_mb3l",
-    "reference_sha256": "2b25d9d36452435864c309fee4690c54fac309316ed5249a67b59b7dab2300d4",
+    "reference_clip": "v_nr_slater_return",
+    "reference_sha256": "85ef5d39b9c3ecc7284792fcf39c1afce5d4beb801b71feda0acc57663f71e92",
     "manifest": "rights/retakes.json",
     "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-    "encoded_sha256": "08a4cf3a80cff4fbac3396f4f118914cb2f5fe2657ce8b043e87aa6d8c106372",
-    "processedPCM_SHA256": "4304f0b5e8d6d003ce37cc0cbd2ed80f982b50b2b72a9bec260c699592a390af",
-    "class": "locally generated original Qwen dialogue"
+    "encoded_sha256": "ac5702b4912761f3874d19716dcb551e65d0fc8cc667c2ddb20973d916eb6ca3",
+    "processedPCM_SHA256": "53c918b20aedab387fbef497aed5f85b68f39ffd7f44b75b0913245837f2f40a",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 41
   },
   "v_nr_market_service": {
     "source_pack": 76,
@@ -39315,20 +39492,20 @@
     "class": "locally generated original Qwen dialogue"
   },
   "v_nr_lamp_word": {
-    "source_pack": 76,
-    "made_by": "pass9/retakes.py",
+    "made_by": "pass10/voices.py",
     "rate": 24000,
     "channels": 1,
-    "frames": 73531,
-    "speaker": "lb",
+    "frames": 60338,
+    "speaker": "courier",
     "text": "Keep it down. The night has ears.",
-    "reference_clip": "v_ml2",
-    "reference_sha256": "00684bd8d8cf99ef16184af6a70dffae68eb72ba32d3807d840c92d77a88c8cc",
+    "reference_clip": "v_na_r06",
+    "reference_sha256": "e8079fe6975654809a83fd776c97844e2b106109c7d8578e9b37a6ed05ac9494",
     "manifest": "rights/retakes.json",
     "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-    "encoded_sha256": "eeb2d6ab84871b09982b3d26c598793ebcad53a338d0aab34c87adf3d324b2e0",
-    "processedPCM_SHA256": "5192ef1176682c8d3af8aea3706f20aa48522d0962eeb996226e08fddfe9aa7e",
-    "class": "locally generated original Qwen dialogue"
+    "encoded_sha256": "2d5308489462ac25b3664fc27db8f7184797f3971a81b78ddf992a90ef04a97a",
+    "processedPCM_SHA256": "3cbcab7d7b833dab7733817e96338b9709a0b707df111bea212514b3a7a5a247",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 41
   },
   "v_nr_lamp_doubt": {
     "source_pack": 76,
