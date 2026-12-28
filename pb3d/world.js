@@ -15,12 +15,14 @@ const PBSpace=(()=>{
     books:{soak:[.3,.5,.6],stop:[9,20,34]},        water:{soak:[.01,.015,.03],stop:[20,40,60]},   sky:{soak:[1,1,1],stop:[0,0,0]}};
   /* The late sound is worked out in nine octaves, 63 Hz to 16 kHz. Materials are given at three of them and spread over the rest the way measured walls behave: a little more lost in the deep bass, more and more towards the top.
      AIR9: decibels lost per metre by the air itself, 15 degrees and 60% damp (ISO 9613-1). It is why nothing above 8 kHz rings for much over a second in any real place, however hard the walls. */
-  const OCT=[63,125,250,500,1000,2000,4000,8000,16000], AIR9=[.0001,.0004,.0012,.0023,.0042,.0097,.031,.109,.33],
+  const OCT=[63,125,250,500,1000,2000,4000,8000,16000], AIR9=[.00012,.00042,.0012,.0023,.0041,.0095,.0306,.11,.367],
     spread=a=>a.length===9?a:[a[0]*1.15,a[0]*1.05,a[0],Math.sqrt(a[0]*a[1]),a[1],Math.sqrt(a[1]*a[2]),a[2],a[2]*1.4,a[2]*1.7].map(v=>Math.min(.98,v)),
     /* the longest each octave may last next to 1 kHz, whatever the walls are said to be. In measured rooms treble never outlasts the middle, and when it does it is heard as hiss, not as a room */
-    MOST=[1.2,1.3,1.35,1.2,1,1,.9,.8,.7],
-    /* a mouth or a boot sends its treble forwards, so less of it goes into the room than you hear from in front (decibels) */
-    OUT=[-1,1,1,.5,0,-1,-2.5,-4,-6];
+    MOST=[2.2,2.1,1.9,1.4,1,1,.9,.8,.7],
+    /* and how much of push's stretching each octave takes. Bigger than life is longer, not brighter */
+    HOLD=[1,1,1,1,1,.8,.4,.2,.2],
+    /* a mouth sends its treble forwards, so less of it goes into the room than you hear from in front, and our sounds were all recorded close and from in front. Between six measured talkers (Leishman 2021) and a studio loudspeaker, decibels next to 1 kHz */
+    OUT=[1.5,1,-1,-.5,0,-2.7,-4,-6,-8];
   const mat=m=>typeof m==='object'&&m?m:materials[m]||materials.stone, AIR=[.0003,.0011,.006], F=[250,1000,4000];
 
   class Space{
@@ -49,16 +51,17 @@ const PBSpace=(()=>{
     /* how a room answers: how long it rings, and how loud that is next to the sound itself at one metre. push drives each room away from an ordinary one */
     #sound(r){const p=this.push,X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],H=r.high,V=X*Z*H,walls=2*(X+Z)*H,fl=X*Z,S=walls+2*fl,w=mat(r.open?(r.wall_open??'sky'):r.wall).soak,f=mat(r.floor).soak,c=mat(r.open?'sky':r.roof??r.wall).soak,full=r.full??.03;
       const T=[],E=[];for(let i=0;i<3;i++){const A=walls*w[i]+fl*f[i]+fl*c[i]+S*full,a=Math.min(.95,A/S),t=.161*V/(-S*Math.log(1-a)+4*AIR[i]*V);T[i]=t;E[i]=16*Math.PI/(A/(1-a)+4*AIR[i]*V)}
-      const mid=r.secs??T[1],long=clamp(.7*Math.pow(mid/.7,1+.42*p),.12,5.5),live=.13*clamp(Math.pow(long/.7,.42*p),.12,2.6)   /* kept under what a real empty room would do, so you can still tell where things are */
-     ;
-      r.T=T.map(t=>clamp(t/T[1]*long,.08,7));r.E=E.map(e=>Math.min(e,1.4)*live*(r.wet??1)**2);if(r.open){r.T=[.5,.45,.3];r.E=[.004,.004,.002]}
+      const mid=r.secs??T[1],long=clamp(.7*Math.pow(mid/.7,1+.42*p),.12,5.5),real=1-Math.min(1,p),live=Math.pow(.13,1-real)*clamp(Math.pow(long/.7,.42*p),.12,2.6);   /* at push 1, kept under what a real empty room would do, so you can still tell where things are. At push 0, as loud as life */
+      r.T=T.map(t=>clamp(t/T[1]*long,.08,7));r.E=E.map(e=>Math.min(e,1.4+40*real)*live*(r.wet??1)**2);if(r.open){r.T=[.5,.45,.3];r.E=[.004,.004,.002]}
       if(r.dead){r.T=[.06,.05,.05];r.E=[1e-7,1e-7,1e-7]}          /* no echo at all */
       if(r.tank){r.T=(Array.isArray(r.tank)?r.tank:[24,15,3.5]).map(t=>t*(.7+.3*p));r.E=[.8,.8,.8].map(e=>e*(r.wet??1)**2)}
       /* the same answer in nine octaves, for the ear. Walls are stretched with push; the air is not */
       const flat=(q,u,o)=>OCT.map((_,i)=>{const A=(walls*q[i]+fl*u[i]+fl*o[i])/S+full;return -.161*V/(S*Math.log(1-Math.min(.95,A)))}),raw=flat(spread(w),spread(f),spread(c)),k=long/raw[4];
-      r.tone=r.open||r.dead||r.tank?OCT.map((_,i)=>i<4?r.T[0]:i<6?r.T[1]:r.T[2]*[1,.7,.5][i-6]):raw.map((t,i)=>{const m=long*MOST[i],w=t*k;return Math.max(.05,1/(1/Math.min(w,m)+343*AIR9[i]/60))});
+      r.tone=r.open||r.dead||r.tank?OCT.map((_,i)=>i<4?r.T[0]:i<6?r.T[1]:r.T[2]*[1,.7,.5][i-6]):raw.map((t,i)=>{const m=long*MOST[i],w=t*Math.pow(k,k>1?HOLD[i]:1);return Math.max(.05,1/(1/Math.min(w,m)+343*AIR9[i]/60))});
+      /* or give the decay as measured in a real room: lasts, nine numbers in seconds */
+      if(r.lasts)r.tone=[...r.lasts];
       if(!r.open&&!r.dead&&!r.tank)r.T=[r.tone[2],r.tone[4],r.tone[6]];
-      r.out=OUT;
+      r.out??=OUT;r.real=p<=0;
       r.free=4*V/S;r.V=V;r.back=(m,k)=>Math.sqrt(1-Math.min(1,mat(m).soak[1]+full*.5))*k}
     /* Places where sound can turn a corner: both sides of every opening, the corners of things that block it, and where rooms run into each other */
     #nodes(){const N=[],add=(x,z,door)=>N.push({x,z,door});
@@ -129,7 +132,8 @@ const PBSpace=(()=>{
     /* everything that arrives. Gains are for a sound of 1 at one metre, before its own loudness */
     arrive(t,q){q=this.#inside(q);const home=this.at(q.x,q.z),here=t.room,air=this.route(t,q),wall=air?.seen&&!air.loss.some(l=>l>20)?null:this.wall(t,q);let into=0;
       if(home!==here&&air){const d=air.last,S=d?d.w*d.high:4;into=Math.min(1,Math.sqrt(S/(2*Math.PI))*Math.sqrt(1/Math.max(.8,air.rest)**2+home.E[1]*.4))}
-      const far=home===here&&here.open?Math.min(1,5/Math.max(1,air?.len||1)):1;
+      /* the further off a sound is, the more of the room's answer is already over when it reaches you (Barron and Lee 1988) */
+      const long=air?.len||1,far=home!==here?1:here.open?Math.min(1,5/Math.max(1,long)):here.tank?1:Math.exp(-6.91*long/343/here.T[1]);
       return this.#strange(t,q,{home,here,air,wall,into,far})}
     /* one number for how much gets there, for guards. ref: how much an echoing room gives a sound away */
     level(t,q,rooms=.5){const a=this.arrive(t,q);let e=0,from=null;if(a.air){const g=(db(a.air.loss[1])/Math.max(.5,a.air.gain??a.air.len))**2;e+=g;from=a.air.corner||{x:q.x,z:q.z}}if(a.wall){const g=(db(a.wall.loss[1])/Math.max(.5,a.wall.len))**2;if(!a.air||g>e*2)from={x:q.x,z:q.z};e+=g}
@@ -148,12 +152,16 @@ globalThis.PBSpace=PBSpace;
 const PBWorld=(()=>{
   const {Space,db,EAR,hum}=PBSpace,base=new URL('.',document.currentScript?.src||location.href),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),QUIET=8e-4;
   /* three losses as one volume and one low-pass */
+  /* Bass, middle and treble each lose what the sums say: a shelf takes the middle down, and a low-pass the rest. Going round a corner loses 3 dB an octave, not a cliff, so words stay words */
+  const middle=loss=>-clamp(loss[1]-loss[0],0,40),above=loss=>cutoff([0,0,Math.max(0,loss[2]-loss[1])]);
   const cutoff=loss=>{const r=Math.max(0,loss[2]-loss[0]);return r<.15?20000:clamp(4000/Math.pow(Math.pow(10,r/10)-1,.25),90,20000)};
   /* A room's late sound. The same room always sounds the same.
      How long each pitch lasts comes from the walls and the air (Space.tone), smoothly from the deep bass to 16 kHz.
      The start is shaped by the room: the third and later reflections of a box this size arrive one by one, blurred by rough walls, and close up into an even wash (pb3d plays the first two, from their true places).
      The two ears agree in the bass and not at all above about 600 Hz, as measured on a dummy head in real halls.
      Below the pitch where a small room's own notes run together, those notes are played one by one. */
+  /* the gap before a room answers: this share is in the room's own sound, the rest is added for things close by. Something far off has none */
+  const WAIT=.4;
   const AGREE=[[63,.96],[125,.92],[250,.7],[500,.12],[1000,0]];
   const curve=(pts,f)=>{if(f<=pts[0][0])return pts[0][1];for(let i=1;i<pts.length;i++)if(f<=pts[i][0]){const [a,u]=pts[i-1],[b,v]=pts[i];return u+(v-u)*Math.log(f/a)/Math.log(b/a)}return pts.at(-1)[1]};
   /* inverse Fourier transform in place, 1024 points: two real signals at once, one in each part */
@@ -165,15 +173,15 @@ const PBWorld=(()=>{
     let seed=2166136261;for(const c of T.map(t=>t.toFixed(4)).join()+r.free)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;const rnd=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/2147483648-1};
     const bell=()=>{let u=0;for(let i=0;i<4;i++)u+=rnd();return u*.866}; /* near enough a bell curve, spread 1 */
     const X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],H=r.high,size=[X,H,Z],shut=!r.open&&!r.dead&&!r.tank,hard=['metal','tile','glass'].includes(r.wall);
-    const start=1.12*Math.exp(Math.min(.5,5*r.free/343/T[4]))*Math.sqrt(r.E[1]*13.8/(T[4]*sr)),lasts=f=>Math.exp(curve(PBSpace.OCT.map((o,i)=>[o,Math.log(T[i])]),f)),loud=f=>start*db(-curve(PBSpace.OCT.map((o,i)=>[o,r.out[i]]),f)),own=T[4];
-    const join=shut&&r.V<300?Math.min(420,2000*Math.sqrt(T[3]/r.V)):0; /* Schroeder's limit: below it a room has separate notes */
+    const start=(r.real?.8:1.12*Math.exp(Math.min(.5,5*r.free/343/T[4])))*Math.sqrt(r.E[1]*13.8/(T[4]*sr)),lasts=f=>Math.exp(curve(PBSpace.OCT.map((o,i)=>[o,Math.log(T[i])]),f)),loud=f=>start*db(-curve(PBSpace.OCT.map((o,i)=>[o,r.out[i]]),f)),own=T[4];
+    const join=shut&&r.V<150?Math.min(300,2000*Math.sqrt(T[3]/r.V)):0; /* Schroeder's limit: below it a room has separate notes */
     /* the wash: noise made a fortieth of a second at a time, every pitch fading at its own rate */
     const half=FN/2,amp=new Float64Array(half),keep=new Float64Array(half),same=new Float64Array(half),rest=new Float64Array(half),re=new Float64Array(FN),im=new Float64Array(FN);
     for(let k=1;k<half;k++){const f=k*sr/FN;amp[k]=loud(f)*Math.sqrt(.5/FN)*(join?1/Math.sqrt(1+(join/f)**8):1);keep[k]=Math.exp(-6.91*(half/sr)*(1/lasts(f)-1/own));same[k]=curve(AGREE,f);rest[k]=Math.sqrt(1-same[k]**2)}
     for(let at=-half;at<n;at+=half){re.fill(0);im.fill(0);for(let k=1;k<half;k++){const g=amp[k];if(g<1e-9)continue;const a=bell()*g,c=bell()*g,d=same[k]*a+rest[k]*bell()*g,e=same[k]*c+rest[k]*bell()*g;re[k]=a-e;im[k]=c+d;re[FN-k]=a+e;im[FN-k]=d-c;amp[k]*=keep[k]}
       wave(re,im);for(let i=Math.max(0,-at);i<FN&&at+i<n;i++){L[at+i]+=re[i]*FW[i];R[at+i]+=im[i]*FW[i]}}
     /* how it begins. rough: the share scattered evenly by broken surfaces; the rest comes in with each reflection */
-    const pre=clamp(r.free/343,.002,.05),early=Math.min(n,Math.ceil(sr*clamp(Math.sqrt(r.V)*.0022,.02,.16)));
+    const pre=WAIT*clamp(r.free/343,.002,.05),early=Math.min(n,Math.ceil(sr*clamp(Math.sqrt(r.V)*.0022,.02,.16)));
     if(shut){const l=new Float64Array(early),h=new Float64Array(early),ear=[X*.41,Math.min(1.6,H*.6),Z*.37],src=[X*.62,Math.min(1.5,H*.55),Z*.66],far=early/sr*343,N=size.map(d=>Math.ceil(far/(2*d))),share=r.V/(4*Math.PI*343);
       for(let i=-N[0];i<=N[0];i++)for(let j=-N[1];j<=N[1];j++)for(let k=-N[2];k<=N[2];k++)for(let u=0;u<8;u++){const p=[i,j,k].map((m,a)=>2*m*size[a]+((u>>a)&1?-src[a]:src[a])-ear[a]),order=[i,j,k].reduce((o,m,a)=>o+Math.abs(2*m-((u>>a)&1)),0);if(order<3)continue;
         const d=Math.hypot(...p);if(d>far)continue;const t=d/343*sr,e=share/(d*d)*sr,side=p[0]/d,w=Math.max(20,sr*.0009*order),wide=Math.min(early,Math.ceil(t+w*5));
@@ -191,7 +199,7 @@ const PBWorld=(()=>{
     /* two hard walls facing each other: a clap goes back and forth between them, each pass duller and more blurred than the last */
     const near=Math.min(X,Z),flat=r.flutter??(shut&&Math.max(...PBSpace.materials[r.wall]?.soak||[1])<.12&&near>1.6&&near<6&&Math.max(X,Z)>near*2.5?.62:0);
     if(flat){const gap=2*near/343*sr,ks=r.wall==='tile'||r.wall==='metal'?1:.8,grain=new Float64Array(400);for(let j=0;j<400;j++)grain[j]=j?rnd():1.5;
-      for(let h=1;h*gap<n-400&&Math.pow(flat,h)>.002;h++){const i=Math.floor(h*gap),long=Math.min(80,5+h*2.5),k=1-Math.exp(-2*Math.PI*5500/Math.sqrt(1+h*.35)/sr),a=.42*ks*Math.pow(flat,h)/Math.sqrt(long*.35)/Math.sqrt(k);let l1=0,l2=0;for(let j=0;j<400;j++){l1+=k*(grain[j]*Math.exp(-j/long)-l1);l2+=k*(l1-l2);const y=a*l2;L[i+j]+=y*(h&1?1:.45);R[i+j]+=y*(h&1?.45:1)}}}
+      for(let h=1;h*gap<n-400&&Math.pow(flat,h)>.002;h++){const i=Math.floor(h*gap),long=Math.min(80,5+h*2.5),t=h*gap/sr,gone=20*h*Math.log10(1/flat),dull=o=>PBSpace.OCT[o]/Math.pow(10,Math.max(0,60*t/T[o]-gone)/40),k=1-Math.exp(-2*Math.PI*Math.min(4500,dull(6),dull(7))/sr) /* no pitch outlasts what the room itself allows */,a=.42*ks*Math.pow(flat,h)/Math.sqrt(long*.35)/Math.sqrt(k);let l1=0,l2=0;for(let j=0;j<400;j++){l1+=k*(grain[j]*Math.exp(-j/long)-l1);l2+=k*(l1-l2);const y=a*l2;L[i+j]+=y*(h&1?1:.45);R[i+j]+=y*(h&1?.45:1)}}}
     return b}
   /* things that answer back with a sound of their own. Each is worked out once, for a clap of 1 at its mouth */
   function reply(ctx,a){const sr=ctx.sampleRate,pipe=a.kind==='pipe',far=pipe?2*(a.block??a.length??30)/343:2*(a.far??0)/343,secs=pipe?far*3+.35:a.kind==='stairs'?.3:far*2+.1,n=Math.ceil(secs*sr),b=ctx.createBuffer(1,n,sr),d=b.getChannelData(0);
@@ -215,7 +223,7 @@ const PBWorld=(()=>{
     wake(on){if(on===this.on)return;this.on=on;if(on)this.conv.connect(this.here);else this.conv.disconnect(this.here)}
     hear(share,spill){const w=this.w;w.glide(this.here.gain,share);const amp=spill?spill.amp*db(spill.loss[0])*(1-share):0;
       if(amp>QUIET*2&&!this.door){this.door=w.voice();this.conv.connect(this.door.lp)}
-      if(this.door)w.aim(this.door,spill,amp,spill?.loss,.9),this.quiet=amp>QUIET*2?0:(this.quiet||0)+1;if(this.door&&this.quiet>60){w.drop(this.door);try{this.conv.disconnect(this.door.lp)}catch(e){}this.door=null}}
+      if(this.door)w.aim(this.door,spill,amp,spill?.loss,.9),spill&&this.door.pan.width&&w.glide(this.door.pan.width,clamp(.9*Math.atan(spill.door.w/2/Math.max(.3,spill.len))/1.2,0,.9)) /* close to, an opening is all round one side of you; far off it is a point */,this.quiet=amp>QUIET*2?0:(this.quiet||0)+1;if(this.door&&this.quiet>60){w.drop(this.door);try{this.conv.disconnect(this.door.lp)}catch(e){}this.door=null}}
     end(){const {bus,conv,here}=this;conv.port?.postMessage(1);if(this.door)this.w.drop(this.door);setTimeout(()=>{for(const n of [bus,conv,here])n.disconnect()},300)}
   }
 
@@ -228,9 +236,11 @@ const PBWorld=(()=>{
       v.used=this.age;w.aim(v,m,g,m.loss,0,v.fresh||snap,this.y);if(!v.fresh)w.set(v.d.delayTime,m.late||0,false);v.fresh=false}
     volume(g,secs=.1){this.g=g;this.level.gain.setTargetAtTime(g,this.w.ctx.currentTime,Math.max(.005,secs/3))}
     ask(n,g){let s=this.asks?.get(n);if(!s){if(g<.03||this.loop&&!this.answered)return;s=this.w.ctx.createGain();s.gain.value=g;this.level.connect(s);s.connect(n.bus);(this.asks||=new Map).set(n,s);s.gain.want=g}else this.w.glide(s.gain,g)}
-    send(room,g){let s=this.sends.get(room);if(!s){if(g<QUIET)return;s=this.w.ctx.createGain();s.gain.value=0;s.lp=this.w.ctx.createBiquadFilter();s.lp.type='lowpass';s.lp.Q.value=-3;s.lp.frequency.value=20000;this.level.connect(s.lp);s.lp.connect(s);s.connect(this.w.room(room).bus);this.sends.set(room,s);s.fresh=true}if(this.fresh||s.fresh&&this.age<2){s.gain.value=g;s.fresh=false}else this.w.glide(s.gain,g)}
+    send(room,g,gap=0){let s=this.sends.get(room);if(!s){if(g<QUIET)return;s=this.w.ctx.createGain();s.wait=this.w.ctx.createDelay(.06);s.wait.delayTime.value=gap;s.wait.want=gap;s.gain.value=0;s.lp=this.w.ctx.createBiquadFilter();s.lp.type='lowpass';s.lp.Q.value=-3;s.lp.frequency.value=20000;this.level.connect(s.lp);s.lp.connect(s);s.connect(s.wait);s.wait.connect(this.w.room(room).bus);this.sends.set(room,s);s.fresh=true}if(this.fresh||s.fresh&&this.age<2){s.gain.value=g;s.fresh=false}else this.w.glide(s.gain,g);if(gap||s.wait.want)this.w.set(s.wait.delayTime,gap,this.fresh)}
+    /* how long the room waits before answering something this far off */
+    gap(r,far){return r.open||r.dead||r.tank?0:(1-WAIT)*clamp(r.free/343,.002,.05)*Math.max(0,1-far/r.free)}
     update(snap){if(this.ended)return;const w=this.w,f=this.follow;if(f){this.x=f.x;this.z=f.z}this.fresh=snap;this.age++;
-      if(this.mine){const p=this.mine;if(!this.air){this.air=w.voice();this.level.connect(this.air.lp)}const n=this.air;w.set(n.pan.positionX,p.x,snap);w.set(n.pan.positionY,p.y,snap);w.set(n.pan.positionZ,p.z,snap);w.set(n.g.gain,1/Math.max(.5,Math.hypot(p.x,p.y,p.z)),snap);w.set(n.pan.echo,this.echo,snap);this.send(w.here,this.wet*(1+.7*w.push)); /* you hear a room best by what it does to you */ for(const r of this.sends.keys())if(r!==w.here)this.send(r,0);for(const n of w.answers.values())this.ask(n,n.at?db(n.at.loss[1])/Math.max(1,n.at.len):0);return}
+      if(this.mine){const p=this.mine;if(!this.air){this.air=w.voice();this.level.connect(this.air.lp)}const n=this.air;w.set(n.pan.positionX,p.x,snap);w.set(n.pan.positionY,p.y,snap);w.set(n.pan.positionZ,p.z,snap);w.set(n.g.gain,1/Math.max(.5,Math.hypot(p.x,p.y,p.z)),snap);w.set(n.pan.echo,this.echo,snap);this.send(w.here,this.wet*(1+.7*w.push),this.gap(w.here,0)); /* you hear a room best by what it does to you */ for(const r of this.sends.keys())if(r!==w.here)this.send(r,0);for(const n of w.answers.values())this.ask(n,n.at?db(n.at.loss[1])/Math.max(1,n.at.len):0);return}
       const a=this.now=w.space.arrive(w.tree,this),loss=a.air&&[...a.air.loss];
       /* a voice or a lamp facing away is duller */
       if(loss&&this.facing!=null){const to=Math.atan2(w.ear.x-this.x,-(w.ear.z-this.z)),k=(1-Math.cos(to-this.facing))/2;loss[0]+=2*k;loss[1]+=5*k*(1+.3*w.push);loss[2]+=11*k*(1+.3*w.push)}
@@ -239,12 +249,12 @@ const PBWorld=(()=>{
       this.air=this.way(this.air,a.air,ga,loss,this.echo*(a.home===a.here?1:.35),snap);this.through=this.way(this.through,a.wall,gt>ga*.3?gt:0,a.wall?.loss,.12,snap&&!this.air);
       for(const m of a.more)this.extra(m,near(m.gain)*db(m.loss[0]),snap);if(this.extras)for(const [k,v] of this.extras)if(v.used!==this.age){w.glide(v.g.gain,0);if(this.age-v.used>40){this.extras.delete(k);this.level.disconnect(v.hp);w.drop(v)}}
       for(const n of w.answers.values())this.ask(n,n.v?1/Math.max(1,Math.hypot(this.x-n.a.x,this.z-n.a.z))*(a.home===w.space.at(n.a.x,n.a.z)?1:a.into*db(Math.max(0,a.air?.loss[1]||0)))*this.ref:0);
-      const wet=this.wet*this.ref*a.far*still*db(26*Math.abs((this.under||0)-(w.ear.under||0)));const out=a.home===a.here||w.shares.get(a.home)>0||w.spill(a.home);this.send(a.home,out?wet:0);if(a.home!==a.here){this.send(a.here,wet*a.into*(loss?db(Math.max(0,loss[0])):0));const f=this.sends.get(a.here)?.lp;if(f)w.set(f.frequency,cutoff(loss),snap)} /* the room rings with what got through the door, not with what was said */
+      const wet=this.wet*this.ref*a.far*still*db(26*Math.abs((this.under||0)-(w.ear.under||0)));const out=a.home===a.here||w.shares.get(a.home)>0||w.spill(a.home);this.send(a.home,out?wet:0,a.home===a.here?this.gap(a.home,a.air?.len||0):0);if(a.home!==a.here){this.send(a.here,wet*a.into*(loss?db(Math.max(0,loss[0])):0));const f=this.sends.get(a.here)?.lp;if(f)w.set(f.frequency,cutoff(loss),snap)} /* the room rings with what got through the door, not with what was said */
       const back=this.sends.get(a.home)?.lp;if(back)w.set(back.frequency,20000,snap);for(const r of this.sends.keys())if(r!==a.home&&r!==a.here)this.send(r,0)}
     way(v,at,g,loss,echo,snap){const w=this.w,on=g*this.g>QUIET*(v?.6:1)&&!this.cull;if(on&&!v){v=w.voice();v.g.gain.value=snap?g:0;this.level.connect(v.lp);v.new=true}if(!v)return null;if(!on){v.idle=(v.idle||0)+1;w.glide(v.g.gain,0);if(v.idle>30){this.level.disconnect(v.lp);w.drop(v);return null}return v}
       v.idle=0;const s=v.new;v.new=false;w.aim(v,at,g,loss,echo,s,this.y,snap);if(s){v.pan.width.value=this.width;v.pan.travel.value=this.travel}return v}
     stop(fade=.05){if(this.ended||this.going)return;this.going=true;const t=this.w.ctx.currentTime;this.level.gain.cancelScheduledValues(t);this.level.gain.setTargetAtTime(0,t,Math.max(.003,fade/4));if(this.node.stop)this.node.stop(t+Math.max(.02,fade*1.4));else setTimeout(()=>this.end(),fade*1500)}
-    end(){if(this.ended)return;this.ended=true;this.w.sources.delete(this);for(const v of [this.air,this.through,...(this.extras?.values()||[])])if(v){if(v.loop)setTimeout(()=>{for(const n of [v.hp,v.d,v.loop,v.keep])n.disconnect()},1500);this.w.drop(v,v.loop?1500:0)}for(const s of this.asks?.values()||[])s.disconnect();for(const s of this.sends.values())try{s.disconnect()}catch(e){}try{this.level.disconnect();this.node.disconnect()}catch(e){}this.onend?.()}
+    end(){if(this.ended)return;this.ended=true;this.w.sources.delete(this);for(const v of [this.air,this.through,...(this.extras?.values()||[])])if(v){if(v.loop)setTimeout(()=>{for(const n of [v.hp,v.d,v.loop,v.keep])n.disconnect()},1500);this.w.drop(v,v.loop?1500:0)}for(const s of this.asks?.values()||[])s.disconnect();for(const s of this.sends.values())try{s.disconnect();setTimeout(()=>s.wait.disconnect(),100)}catch(e){}try{this.level.disconnect();this.node.disconnect()}catch(e){}this.onend?.()}
   }
 
   class World{
@@ -263,9 +273,9 @@ const PBWorld=(()=>{
     near(){return true}
     glide(p,v){this.set(p,v,false)}
     set(p,v,snap){if(!snap&&p.want!==undefined&&Math.abs(p.want-v)<=Math.abs(v)*.004+1e-5)return;const t=this.ctx.currentTime;if(snap||p.want===undefined){p.cancelScheduledValues(t);p.setValueAtTime(v,t)}else p.setTargetAtTime(v,t,.028);p.want=v}
-    voice(){const c=this.ctx,lp=c.createBiquadFilter(),g=c.createGain(),pan=PB3D.create(c);if(!pan)throw new Error('Load the 3D sound first');lp.type='lowpass';lp.Q.value=-3;lp.frequency.value=20000;lp.connect(g);g.connect(pan.input);pan.connect(this.out);this.voices++;return{lp,g,pan}}
-    drop(v,wait=0){this.voices--;if(wait)setTimeout(()=>v.pan.disconnect(),wait);else v.pan.disconnect();setTimeout(()=>{v.lp.disconnect();v.g.disconnect()},wait+260)}
-    aim(v,at,g,loss,echo,first,y=1.6){if(!at)return this.glide(v.g.gain,0);const e=this.ear,dx=at.x-e.x,dz=at.z-e.z,c=Math.cos(e.h),s=Math.sin(e.h),P=v.pan;let X=c*dx+s*dz,Z=-s*dx+c*dz;if(e.under){const d=Math.hypot(X,Z)||1,k=1-.8*e.under;X*=k;Z=Z*k-Math.sqrt(1-k*k)*d}/* under water both ears hear nearly the same */this.set(P.positionX,X,first);this.set(P.positionZ,Z,first);this.set(P.positionY,y-e.y,first);this.set(v.g.gain,g,false);this.set(v.lp.frequency,cutoff(loss),first);this.set(P.echo,echo,first)}
+    voice(){const c=this.ctx,lp=c.createBiquadFilter(),mid=c.createBiquadFilter(),g=c.createGain(),pan=PB3D.create(c);mid.type='highshelf';mid.frequency.value=600;if(!pan)throw new Error('Load the 3D sound first');lp.type='lowpass';lp.Q.value=-3;lp.frequency.value=20000;lp.connect(mid);mid.connect(g);g.connect(pan.input);pan.connect(this.out);this.voices++;return{lp,mid,g,pan}}
+    drop(v,wait=0){this.voices--;if(wait)setTimeout(()=>v.pan.disconnect(),wait);else v.pan.disconnect();setTimeout(()=>{v.lp.disconnect();v.mid?.disconnect();v.g.disconnect()},wait+260)}
+    aim(v,at,g,loss,echo,first,y=1.6){if(!at)return this.glide(v.g.gain,0);const e=this.ear,dx=at.x-e.x,dz=at.z-e.z,c=Math.cos(e.h),s=Math.sin(e.h),P=v.pan;let X=c*dx+s*dz,Z=-s*dx+c*dz;if(e.under){const d=Math.hypot(X,Z)||1,k=1-.8*e.under;X*=k;Z=Z*k-Math.sqrt(1-k*k)*d}/* under water both ears hear nearly the same */this.set(P.positionX,X,first);this.set(P.positionZ,Z,first);this.set(P.positionY,y-e.y,first);this.set(v.g.gain,g,false);this.set(v.mid.gain,middle(loss),first);this.set(v.lp.frequency,above(loss),first);this.set(P.echo,echo,first)}
     buffer(b){if(typeof b!=='string')return b;const v=this.bank?.(b);if(!v)throw new Error('No sound called '+b);return v}
     /* the one way to make a sound in the world */
     play(sound,o={}){if(o.flat)return this.outside(sound,o);if(!this.tree)throw new Error('Call load and listener before play');const s=new Source(this,this.buffer(sound),o);this.sources.add(s);return s}
@@ -315,6 +325,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);return new World(ctx,o)}
-  return{create,World,ring,reply,wire,cutoff};
+  return{create,World,ring,reply,wire,cutoff,version:'2.1'};
 })();
 globalThis.PBWorld=PBWorld;

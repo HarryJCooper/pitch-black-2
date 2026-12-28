@@ -1,0 +1,51 @@
+"""How close is the engine to real rooms?   python realism/score.py [ENGINE_ROOT] [--out DIR] [--note TEXT]
+Puts one click through a model of each measured room at push 0 (as in life) and compares what comes out with the recording.
+Every difference is counted in steps a listener could just notice, so 1 is the edge of hearing and 0 is perfect. Lower is better.
+Then the rooms as the games use them (push 1) are held against what real rooms of the same length do."""
+import sys,os,json,subprocess,numpy as np,soundfile as sf
+H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H)
+from measure import look,band,B
+# one step: 10% of a decay, 1.5 dB of direct against reverberant, .1 of agreement between the ears, .1 of echo thickness, 1 dB of clarity
+STEP=dict(decay=.1,direct=1.5,ears=.1,thick=.1,clear=1.);USE=slice(1,8)  # 125 Hz to 8 kHz: the loudspeakers and microphones used are not to be trusted outside that
+CAP=8                                                                      # nothing counts for more than this, so one bad number cannot hide the rest
+def steps(m,r):
+    o={};a=np.array(m['T'],float)[USE];b=np.array(r['T'],float)[USE];o['decay']=np.abs(np.log(a/b))/np.log(1+STEP['decay'])
+    a=np.array(m['drr'])[USE];b=np.array(r['drr'])[USE];o['direct']=np.abs(a-b)/STEP['direct']
+    if m.get('iacc') and r.get('iacc'):o['ears']=np.abs(np.array(m['iacc'])-np.array(r['iacc']))[USE]/STEP['ears']
+    o['thick']=np.abs(np.array(m['dens'])-np.array(r['dens']))[1:]/STEP['thick'];o['clear']=np.array([abs(m['C50']-r['C50'])/STEP['clear']])
+    return {k:float(np.nanmean(np.minimum(v,CAP))) for k,v in o.items()}
+def heads(d,k):
+    # the simulation always has a head; most recordings were made with a plain microphone
+    x,sr=sf.read(os.path.join(d,k+'.wav'));i=int(np.argmax((x**2).sum(1)));p=np.zeros(sr);p[sr//2]=1;o=[]
+    for f in B:o.append(10*np.log10((band(np.pad(x[:sr//2],((sr//4,0),(0,0))),f,sr)**2).sum()/(band(p,f,sr)**2).sum()))
+    return [v-np.mean(o[1:4]) for v in o]
+def run(places,root,out,name,ref=None):
+    f=os.path.join(out,name+'.json');json.dump(places,open(f,'w'));d=os.path.join(out,name)
+    subprocess.run(['node',os.path.join(H,'ir.cjs'),f,d],check=True,env={**os.environ,'ROOT':root},stdout=subprocess.DEVNULL)
+    head={}
+    if ref:
+        plain={k:dict(v,part='straight',secs=1) for k,v in places.items() if not ref[v['ref']].get('iacc')};json.dump(plain,open(f,'w'));e=d+'-straight'
+        subprocess.run(['node',os.path.join(H,'ir.cjs'),f,e],check=True,env={**os.environ,'ROOT':root},stdout=subprocess.DEVNULL);head={k:heads(e,k) for k in plain}
+    json.dump(head,open(os.path.join(out,name+'-head.json'),'w'));return {k:look(*sf.read(os.path.join(d,k+'.wav')),head.get(k)) for k in places}
+def main():
+    a=sys.argv[1:];out='/tmp/realism'
+    if '--out' in a:i=a.index('--out');out=a[i+1];del a[i:i+2]
+    root=os.path.abspath(a[0]) if a else os.path.dirname(H);os.makedirs(out,exist_ok=True)
+    R=json.load(open(H+'/measured.json'));S=json.load(open(H+'/rooms.json'));got=run(S,root,out,'rooms',R);all_=[]
+    print(f"{'':34s}"+''.join(f'{k:>8s}' for k in STEP))
+    for k,v in S.items():
+        o=steps(got[k],R[v['ref']])
+        if v['size']=='guessed':o.pop('direct');o.pop('clear')  # how loud a room is depends on its size, and nobody has published this one's
+        all_.append(o);print(f'{k:34s}'+''.join(f'{o[j]:8.1f}' if j in o else '       -' for j in STEP))
+    mean={j:float(np.mean([o[j] for o in all_ if j in o])) for j in STEP}
+    # treble against middle, as rooms of every length really are
+    P=json.load(open(H+'/game-rooms.json'));game=run(P,root,out,'games');X=[(r['T'][4],r['T'][6],r['T'][7],r['T'][8]) for r in R.values() if None not in r['T']];X=np.array(X);print();g=[]
+    fit=[np.polyfit(1/X[:,0],1/X[:,i],1) for i in(1,2,3)]
+    print(f"{'the games, push 1':34s}{'1 kHz':>8s}{'4 kHz':>8s}{'real':>8s}{'8 kHz':>8s}{'real':>8s}{'16 kHz':>8s}{'real':>8s}")
+    for k,r in game.items():
+        want=[1/np.polyval(q,1/r['T'][4]) for q in fit];e=[abs(np.log(r['T'][6+i]/want[i]))/np.log(1.1) for i in range(3)];g.append(np.nanmean(np.minimum(e,CAP)))
+        print(f"{k:34s}{r['T'][4]:8.2f}"+''.join(f"{r['T'][6+i]:8.2f}{want[i]:8.2f}" for i in range(3)))
+    mean['treble']=float(np.mean(g));total=float(np.mean(list(mean.values())))
+    print('\nsteps away from real: '+'  '.join(f'{k} {v:.2f}' for k,v in mean.items())+f'\nSCORE {total:.2f}   (0 is real, lower is better)')
+    json.dump(dict(mean,score=total),open(out+'/score.json','w'))
+main()

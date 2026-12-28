@@ -1,9 +1,9 @@
 /* One click through any place in pb3d/world.js, as a wav, so it can be put beside a real room.
-     node tests/world-ir.cjs PLACES.json OUTDIR
-   PLACES: {"name": {"world": {rooms, doors...}, "from": {x,z,y}, "ear": {x,z,h}, "part": "all" | "wet" | "late", "push": 1, "secs": 6}}
-   wet leaves out what comes straight from the source. late is the room's long reverberation alone, without the first echoes. */
+     node realism/ir.cjs PLACES.json OUTDIR
+   PLACES: {"name": {"world": {rooms, doors...}, "from": {x,z,y}, "ear": {x,z,h}, "part": "all" | "straight" | "wet" | "late", "push": 1, "secs": 6}}
+   straight is the sound itself with no room. wet leaves that out. late is the room's long reverberation alone, without the first echoes. */
 'use strict';
-const http=require('http'),fs=require('fs'),path=require('path'),root=process.env.ROOT||path.join(__dirname,'..'),{chromium}=require('./pw.cjs');
+const http=require('http'),fs=require('fs'),path=require('path'),root=process.env.ROOT||path.join(__dirname,'..'),{chromium}=require('../tests/pw.cjs');
 const [,,file,out='.']=process.argv,types={'.html':'text/html','.js':'text/javascript','.wasm':'application/wasm'};
 const srv=http.createServer((q,r)=>{const p=q.url.split('?')[0];if(p==='/')return r.writeHead(200,{'content-type':'text/html'}),r.end('<script src="/pb3d/pb3d.js"></script><script src="/pb3d/world.js"></script>');
   fs.readFile(path.join(root,path.normalize(p)),(e,b)=>{r.writeHead(e?404:200,{'content-type':types[path.extname(p)]||'application/octet-stream'});r.end(b)})});

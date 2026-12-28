@@ -1,0 +1,746 @@
+{
+"chapel_aachen_3m": {
+"ref": "chapel_aachen_3m",
+"size": "measured",
+"known": "volume, distances and measured wall absorption published; nothing copied from the recording",
+"world": {
+"rooms": {
+"r": {
+"x": [
+0,
+12.5
+],
+"z": [
+0,
+17
+],
+"high": 14.4,
+"wall": {
+"soak": [
+0.0887,
+0.0588,
+0.057,
+0.0547,
+0.057,
+0.0563,
+0.0721,
+0.1003,
+0.145
+],
+"stop": [
+12,
+25,
+44
+]
+},
+"floor": {
+"soak": [
+0.0887,
+0.0588,
+0.057,
+0.0547,
+0.057,
+0.0563,
+0.0721,
+0.1003,
+0.145
+],
+"stop": [
+12,
+25,
+44
+]
+},
+"full": 0,
+"out": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+}
+},
+"push": 0,
+"secs": 7,
+"from": {
+"x": 5,
+"z": 2.2,
+"y": 1.5
+},
+"ear": {
+"x": 6,
+"z": 4.5566077314648705,
+"h": 0
+}
+},
+"chapel_aachen_9m": {
+"ref": "chapel_aachen_9m",
+"size": "measured",
+"known": "volume, distances and measured wall absorption published; nothing copied from the recording",
+"world": {
+"rooms": {
+"r": {
+"x": [
+0,
+12.5
+],
+"z": [
+0,
+17
+],
+"high": 14.4,
+"wall": {
+"soak": [
+0.0887,
+0.0588,
+0.057,
+0.0547,
+0.057,
+0.0563,
+0.0721,
+0.1003,
+0.145
+],
+"stop": [
+12,
+25,
+44
+]
+},
+"floor": {
+"soak": [
+0.0887,
+0.0588,
+0.057,
+0.0547,
+0.057,
+0.0563,
+0.0721,
+0.1003,
+0.145
+],
+"stop": [
+12,
+25,
+44
+]
+},
+"full": 0,
+"out": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+}
+},
+"push": 0,
+"secs": 7,
+"from": {
+"x": 5,
+"z": 2.2,
+"y": 1.5
+},
+"ear": {
+"x": 6,
+"z": 10.781934513849428,
+"h": 0
+}
+},
+"chapel_aachen_12m": {
+"ref": "chapel_aachen_12m",
+"size": "measured",
+"known": "volume, distances and measured wall absorption published; nothing copied from the recording",
+"world": {
+"rooms": {
+"r": {
+"x": [
+0,
+12.5
+],
+"z": [
+0,
+17
+],
+"high": 14.4,
+"wall": {
+"soak": [
+0.0887,
+0.0588,
+0.057,
+0.0547,
+0.057,
+0.0563,
+0.0721,
+0.1003,
+0.145
+],
+"stop": [
+12,
+25,
+44
+]
+},
+"floor": {
+"soak": [
+0.0887,
+0.0588,
+0.057,
+0.0547,
+0.057,
+0.0563,
+0.0721,
+0.1003,
+0.145
+],
+"stop": [
+12,
+25,
+44
+]
+},
+"full": 0,
+"out": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+]
+}
+}
+},
+"push": 0,
+"secs": 7,
+"from": {
+"x": 5,
+"z": 2.2,
+"y": 1.5
+},
+"ear": {
+"x": 6,
+"z": 14.459282197584002,
+"h": 0
+}
+},
+"brahmssaal_near": {
+"ref": "ears_brahmssaal_near",
+"size": "measured",
+"known": "length and width measured, height guessed; decay copied",
+"world": {
+"rooms": {
+"r": {
+"x": [
+0,
+7.7
+],
+"z": [
+0,
+18.3
+],
+"high": 5.5,
+"wall": "plaster",
+"floor": "wood",
+"out": [
+0,
+-1,
+-2,
+-3.5,
+-4.5,
+-5.5,
+-7,
+-8.5,
+-10.5
+],
+"lasts": [
+0.916,
+1.367,
+1.775,
+1.369,
+1.16,
+1.113,
+1.031,
+0.751,
+0.532
+]
+}
+}
+},
+"push": 0,
+"secs": 7,
+"from": {
+"x": 4,
+"z": 5.1,
+"y": 1.5
+},
+"ear": {
+"x": 4.5,
+"z": 10,
+"h": 0
+}
+},
+"brahmssaal_far": {
+"ref": "ears_brahmssaal_far",
+"size": "measured",
+"known": "as above",
+"world": {
+"rooms": {
+"r": {
+"x": [
+0,
+7.7
+],
+"z": [
+0,
+18.3
+],
+"high": 5.5,
+"wall": "plaster",
+"floor": "wood",
+"out": [
+0,
+-1,
+-2,
+-3.5,
+-4.5,
+-5.5,
+-7,
+-8.5,
+-10.5
+],
+"lasts": [
+0.95,
+1.465,
+1.669,
+1.437,
+1.177,
+1.065,
+1.014,
+0.756,
+0.463
+]
+}
+}
+},
+"push": 0,
+"secs": 7,
+"from": {
+"x": 4,
+"z": 5.1,
+"y": 1.5
+},
+"ear": {
+"x": 3,
+"z": 15.5,
+"h": 0
+}
+},
+"building_corridor_second_floor": {
+"ref": "building_corridor_second_floor",
+"size": "guessed",
+"known": "size guessed from the kind of room; decay copied",
+"world": {
+"rooms": {
+"r": {
+"x": [
+0,
+2.2
+],
+"z": [
+0,
+30
+],
+"high": 2.7,
+"wall": "plaster",
+"floor": "concrete",
+"out": [
+0,
+-1,
+-2,
+-3.5,
+-4.5,
+-5.5,
+-7,
+-8.5,
+-10.5
+],
+"lasts": [
+1.833,
+1.243,
+1.599,
+1.391,
+1.603,
+1.325,
+1.005,
+0.632,
+0.379
+]
+}
+}
+},
+"push": 0,
+"secs": 7,
+"from": {
+"x": 1,
+"z": 12,
+"y": 1.5
+},
+"ear": {
+"x": 1.2,
+"z": 14,
+"h": 0
+}
+},
+"building_corridor_second_floor_2": {
+"ref": "building_corridor_second_floor_2",
+"size": "guessed",
+"known": "size guessed from the kind of room; decay copied",
+"world": {
+"rooms": {
+"r": {
+"x": [
+0,
+2.2
+],
+"z": [
+0,
+30
+],
+"high": 2.7,
+"wall": "plaster",
+"floor": "concrete",
+"out": [
+0,
+-1,
+-2,
+-3.5,
+-4.5,
+-5.5,
+-7,
+-8.5,
+-10.5
+],
+"lasts": [
+2.087,
+1.677,
+1.408,
+1.378,
+1.435,
+1.403,
+1.05,
+0.576,
+0.33
+]
+}
+}
+},
+"push": 0,
+"secs": 7,
+"from": {
+"x": 1,
+"z": 12,
+"y": 1.5
+},
+"ear": {
+"x": 1.2,
+"z": 14,
+"h": 0
+}
+},
+"toilet": {
+"ref": "building_toilet_second_floor",
+"size": "guessed",
+"known": "size guessed; decay copied",
+"world": {
+"rooms": {
+"r": {
+"x": [
+0,
+2
+],
+"z": [
+0,
+2.4
+],
+"high": 2.7,
+"wall": "tile",
+"floor": "tile",
+"out": [
+0,
+-1,
+-2,
+-3.5,
+-4.5,
+-5.5,
+-7,
+-8.5,
+-10.5
+],
+"lasts": [
+1.957,
+0.995,
+0.685,
+0.835,
+0.975,
+1.104,
+0.834,
+0.546,
+0.297
+]
+}
+}
+},
+"push": 0,
+"secs": 7,
+"from": {
+"x": 0.8,
+"z": 0.4,
+"y": 1.5
+},
+"ear": {
+"x": 1.1,
+"z": 1.87,
+"h": 0
+}
+},
+"stairway": {
+"ref": "building_stairway_second_floor",
+"size": "guessed",
+"known": "size guessed; decay copied",
+"world": {
+"rooms": {
+"r": {
+"x": [
+0,
+3.5
+],
+"z": [
+0,
+6
+],
+"high": 12,
+"wall": "concrete",
+"floor": "concrete",
+"out": [
+0,
+-1,
+-2,
+-3.5,
+-4.5,
+-5.5,
+-7,
+-8.5,
+-10.5
+],
+"lasts": [
+3.523,
+2.764,
+2.574,
+3.269,
+2.927,
+2.371,
+1.366,
+0.57,
+0.281
+]
+}
+}
+},
+"push": 0,
+"secs": 7,
+"from": {
+"x": 1.5,
+"z": 2,
+"y": 1.5
+},
+"ear": {
+"x": 1.9,
+"z": 4,
+"h": 0
+}
+},
+"stairway_aku": {
+"ref": "building_stairway_aku_third_floor",
+"size": "guessed",
+"known": "size guessed; decay copied",
+"world": {
+"rooms": {
+"r": {
+"x": [
+0,
+3
+],
+"z": [
+0,
+6
+],
+"high": 9,
+"wall": "concrete",
+"floor": "concrete",
+"out": [
+0,
+-1,
+-2,
+-3.5,
+-4.5,
+-5.5,
+-7,
+-8.5,
+-10.5
+],
+"lasts": [
+2.47,
+1.79,
+1.413,
+1.103,
+0.96,
+0.935,
+0.728,
+0.448,
+0.243
+]
+}
+}
+},
+"push": 0,
+"secs": 7,
+"from": {
+"x": 1.3,
+"z": 2,
+"y": 1.5
+},
+"ear": {
+"x": 1.6,
+"z": 4,
+"h": 0
+}
+},
+"office": {
+"ref": "building_office_second_floor",
+"size": "guessed",
+"known": "size guessed; decay copied",
+"world": {
+"rooms": {
+"r": {
+"x": [
+0,
+3
+],
+"z": [
+0,
+4.5
+],
+"high": 2.7,
+"wall": "plaster",
+"floor": "carpet",
+"out": [
+0,
+-1,
+-2,
+-3.5,
+-4.5,
+-5.5,
+-7,
+-8.5,
+-10.5
+],
+"lasts": [
+0.665,
+0.847,
+0.596,
+0.347,
+0.349,
+0.564,
+0.466,
+0.337,
+0.19
+]
+}
+}
+},
+"push": 0,
+"secs": 7,
+"from": {
+"x": 1.3,
+"z": 1,
+"y": 1.4
+},
+"ear": {
+"x": 1.6,
+"z": 3,
+"h": 0
+}
+},
+"meeting": {
+"ref": "building_cyclops_meeting_room",
+"size": "guessed",
+"known": "size guessed; decay copied",
+"world": {
+"rooms": {
+"r": {
+"x": [
+0,
+4
+],
+"z": [
+0,
+5
+],
+"high": 2.7,
+"wall": "plaster",
+"floor": "carpet",
+"out": [
+0,
+-1,
+-2,
+-3.5,
+-4.5,
+-5.5,
+-7,
+-8.5,
+-10.5
+],
+"lasts": [
+1.961,
+1.392,
+0.78,
+0.391,
+0.428,
+0.5,
+0.545,
+0.386,
+0.228
+]
+}
+}
+},
+"push": 0,
+"secs": 7,
+"from": {
+"x": 1.7,
+"z": 1.2,
+"y": 1.4
+},
+"ear": {
+"x": 2,
+"z": 3.2,
+"h": 0
+}
+}
+}
