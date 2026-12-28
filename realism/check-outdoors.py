@@ -1,7 +1,7 @@
 """Check outdoor places (courtyard, street canyon, wood, open ground) before vs after.
     python realism/check-outdoors.py [ENGINE_ROOT]
 Renders all places in realism/outdoors.json through realism/ir.cjs using one browser per
-engine (original-world.js before and pb3d/world.js after, side by side) and compares decay
+engine (the one before this change and pb3d/world.js after, side by side) and compares decay
 and level against the published measurements."""
 import concurrent.futures
 import json
@@ -36,7 +36,7 @@ def head_curve(wav_path):
 
 
 def make_before_root(root, tmpdir):
-    """Build a temporary ROOT where pb3d/world.js points to original-world.js."""
+    """Build a temporary ROOT with the engine as it was before this change."""
     broot = os.path.join(tmpdir, "before_root")
     bpb = os.path.join(broot, "pb3d")
     os.makedirs(bpb, exist_ok=True)
@@ -45,10 +45,10 @@ def make_before_root(root, tmpdir):
         if entry == "world.js":
             continue
         os.symlink(os.path.join(src_pb, entry), os.path.join(bpb, entry))
-    orig = os.path.join(root, "original-world.js")
-    if not os.path.exists(orig):
-        raise FileNotFoundError(f"Missing baseline engine: {orig}")
-    os.symlink(orig, os.path.join(bpb, "world.js"))
+    import subprocess as sp  # the engine before this change: BEFORE names a commit
+    old = sp.run(["git", "-C", root, "show", os.environ.get("BEFORE", "2322d99") + ":pb3d/world.js"], check=True, capture_output=True).stdout
+    with open(os.path.join(bpb, "world.js"), "wb") as f:
+        f.write(old)
     return broot
 
 
