@@ -338,3 +338,48 @@ select{max-width:100%}
 #pad.m-epc-catch .kZ,#pad.m-epc-rail .kB{grid-column:1/-1}
 #pad.m-epb-echo{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 #pad.m-epb-echo .kZ{grid-column:1/-1}
+
+/* Streamer mode. The picture sits behind everything; the controls keep their places in the page. */
+#stage,#eyesClosed,#stageNote{display:none}
+.streamer-switch{align-items:flex-start;margin:16px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#171013;font-weight:700}
+.streamer-switch input{margin-top:3px;flex:none}
+.streamer-switch small{display:block;font-weight:400;color:var(--dim);font-size:15px;line-height:1.35}
+.streaming #eyesClosed{
+  display:flex;align-items:center;justify-content:center;gap:9px;position:fixed;z-index:30;pointer-events:none;margin:0;
+  left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 20px);
+  padding:7px 16px;border-radius:99px;background:#120b0e;color:#ffcf9c;border:1px solid #ff704466;font-weight:700;font-size:16px;line-height:1.2;text-align:center
+}
+#eyesClosed svg{width:26px;flex:none}
+.streaming #home{padding-bottom:78px}
+.streaming body:has(#game:not([hidden])) #eyesClosed{bottom:auto;top:calc(env(safe-area-inset-top) + 9px)}
+.streaming #game{grid-template-rows:auto minmax(0,1fr) auto auto!important;background:#060509}
+.streaming #stage{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.streaming #game>:not(#stage):not(#menu){position:relative;z-index:1}
+.streaming #game #menu{z-index:5;padding-top:max(64px,calc(env(safe-area-inset-top) + 58px))}
+.streaming #top{grid-row:1;width:100%}
+.streaming #top button{color:var(--ink);text-shadow:0 1px 4px #000,0 0 10px #000}
+.streaming #cap{grid-row:2;align-self:end;margin:0 auto 4px}
+.streaming #cap:not(:empty){width:fit-content;max-width:min(66ch,100%);padding:7px 16px;border-radius:10px;background:#0c080bd9;color:var(--ink);font-size:clamp(17px,2.1vw,25px);line-height:1.28}
+.streaming #stageNote:not([hidden]){display:block;grid-row:3;justify-self:center;margin:0;padding:3px 14px 7px;max-width:min(96ch,96%);text-align:center;color:#ffcf9c;font-size:clamp(15px,1.5vw,19px);line-height:1.25;text-shadow:0 1px 3px #000,0 0 8px #000,0 0 8px #000}
+.streaming #game #pad{grid-row:4;display:flex;width:min(860px,100%);height:58px;gap:8px;padding:4px 10px 8px}
+.streaming #game #pad button{flex:1 1 0;width:auto;height:auto;min-height:0;flex-direction:row;gap:8px;padding:2px 6px;background:#120b0ec4;border-color:#8c55459c;border-radius:9px;font-size:clamp(13px,1.6vw,17px);line-height:1.1}
+.streaming #game #pad.m-skip button{flex:0 1 300px;margin:auto;height:100%}
+.streaming #game #pad button.on{background:#7a2c18}
+.streaming #game #pad .kL{order:-1}
+.streaming #game #pad .kR{order:1}
+.streaming #game #pad button[data-key]::before{padding:3px 7px;min-width:26px;font-size:14px}
+.streaming #game #pad button::after{display:none}
+@media(max-width:760px){
+  .streaming #eyesClosed{font-size:14px;padding:5px 12px}
+  .streaming body:has(#game:not([hidden])) #eyesClosed{top:calc(env(safe-area-inset-top) + 56px)}
+  .streaming #game #menu{padding-top:calc(env(safe-area-inset-top) + 104px)}
+}
+@media(max-width:760px) and (orientation:portrait){.streaming :is(#settings,#controls,#collection){scroll-margin-top:96px}.streaming #eyesClosed{bottom:auto;top:calc(env(safe-area-inset-top) + 48px)}}
+@media(max-height:480px){.streaming #eyesClosed{left:auto;right:max(12px,env(safe-area-inset-right));transform:none}.streaming body:has(#game:not([hidden])) #eyesClosed{left:50%;right:auto;transform:translateX(-50%)}}
+/* By touch the whole screen is the control. Nothing to find, so nothing is drawn over the picture. */
+@media(pointer:coarse){
+  .streaming #game:not([data-touch=buttons]) #pad{opacity:0;height:40px}
+  .streaming #game #touch-say{display:none!important}
+  .streaming #game[data-touch=buttons] #pad{height:auto;min-height:104px;flex-wrap:wrap}
+  .streaming #game[data-touch=buttons] #pad button{flex:1 1 28%;min-height:46px}
+}
