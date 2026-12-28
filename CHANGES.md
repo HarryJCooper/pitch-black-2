@@ -1,3 +1,15 @@
+# Next version
+
+**More to do between the talking**
+- Six new stretches with nobody speaking. A causeway after **Across the water**, where the men on the far bank can hear you too. The walk out of **Slater's**, with his last warning called after you. A bone store after **The crypt**: one more of them stands between you and the ticking of the vault. If you left the last one's door unlocked he hears you less well, and less again if you opened the sluice. The archive after **The vault**, past the man who whistles. The landing at the end of the **Ward**. The way out with Charlie, who goes ahead and knocks.
+- They use the quiet ground from 1.9.0, with no hint unless you are caught twice. `quietCrossing` takes `hint:null`, and `feet`, `tell`, `turns` and `voice` for a listener who isn't a guard. `walkTo` is the same without a listener.
+- Seven lines are cut and six directions wait until you seem stuck (`CUT` and `LATER` in `game.js`).
+- `python3 soundcheck/script-pace.py . OUT` says how much of each chapter is talk, line by line, from a `record-main.sh` recording.
+
+**Echo**
+- In the chapters outside the acoustic world, every pitch used to ring for the same time, which sounds like hiss. Now each fades as it does in 37 measured rooms (`realism/measured.json`): in the largest, 8 kHz goes in about a third of the time of 1 kHz. Early echoes are blurred by the wall instead of being clicks.
+- The crypt, the Lantern House and Under the bells use acoustic engine 2.2. See `realism/`.
+
 # Version 1.10.0 (28 December 2026)
 
 **The game's own voice**

@@ -1,7 +1,7 @@
 'use strict';
 PB.epicParts ||= [];
 PB.epicParts.push(api=>{
- const {PB,quietCrossing,S,store,proximityHint,mode,held,take,registerMode,clearInput,releaseLatch,say,bark,caption,play,fx,me_,strides,put,tick,wait,until,rel,acousticMap,navigateMap,routeCue,choose,chosen,V,arena,FIGHTFX}=api;
+ const {PB,walkTo,quietCrossing,S,store,proximityHint,mode,held,take,registerMode,clearInput,releaseLatch,say,bark,caption,play,fx,me_,strides,put,tick,wait,until,rel,acousticMap,navigateMap,routeCue,choose,chosen,V,arena,FIGHTFX}=api;
  const line=n=>'epd'+String(n).padStart(2,'0');
  const {listenHere}=api;
  // A child in an adult chair, her bag where his feet couldn't reach
@@ -332,6 +332,11 @@ PB.epicParts.push(api=>{
     fx('paper_fare0',{...foot,g:.61,rate:.92});
     await wait(.65);await nc('norecord');
   }
+  // The way out is yours to find. The hatch taps in its frame at the far end, and something is standing near it.
+  const part=S.world.part;S.world.part='a';
+  await walkTo({rects:[[-2.5,2.5,-10,2],[-10,2.5,-14,-8],[-10,-6,-25,-12]],zones:[{name:'Records corridor',test:(x,z)=>z>-8,surface:'soft',stepWet:.06,room:[.28,.07,4600,.012]},{name:'Tiled landing',test:()=>true,surface:'stone',stepWet:.4,room:[1.3,.4,4700,.022]}],
+    start:{x:0,z:.8},goal:{x:-8,z:-23.4},sound:'ep_hatch',every:3.3,soundGain:1.15});
+  S.world.part=part;PB.setRoom(.28,.07,4600,.012);
   await talk(39);
   const exit=await decide(40,'ward-exit',['Slip through the hatch','Confront the warden']);
  let fought=false;

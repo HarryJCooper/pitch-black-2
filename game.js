@@ -356,7 +356,7 @@ let speechEnded=-99;
 const CUT=new Set(`n3a_f_relief nr_flood_wall nr_flood_lung nr_shift_train na_r02 na_r04 n3a_r_wire n3a_r_wire_unknown na_r_tin na_r10 da_f_chart2
  nr_stall_cart nr_door_shaun mb2s na_l04 nr_finn_guard nr_mum_bells epal21 nr_mum_wait na_l_out na_l_bench nr_works_two epbw28 nb_w04
  nc_w_dates epd19 epd23 nr_drawer_down nr_steam_hear epc_t15 epc_t25 nc_p_still epc_b8 epc_b14 epc_b25 epc_b4 nc_b_noise nb_r_desk
- s2 s3 nu_v_safe nu_c_after_creep nu_c_tradeoff_pro nc_w_stamp nf_learn_breathe`.split(/\s+/));
+ s2 s3 nu_v_safe nu_c_after_creep nu_c_tradeoff_pro nc_w_stamp nf_learn_breathe epc_b3`.split(/\s+/));
 /* Directions a listener may not need. They wait. If the same thing is still being done after a
    while they are spoken once, and Repeat gives them at any time. */
 const LATER=new Set(`nr_flood_hiss nr_flood_again na_f15 na_f_chart_use na_r_island nm_mid_seller_return mb5 nr_lamp_stop nb_r_chain epbr12 nb_r11
@@ -1928,11 +1928,11 @@ SC.push({ name: "Slater's arcade", need: () => ['ep_bell_air',...V('da_near',/^h
   }else if(you<N){
     fx('cabinet_jog',{...pocket,g:.74});await wait(.824);
   }
-  await say('nm_arcade_vault',aside,{gap:.09});
   // You leave by yourself, towards the church bell outside. He calls after you when you reach the door.
   await walkTo({rects:[[-3,3,-9,2],[-1.5,8,-13,-8],[5,8,-21,-12]],zones:[
       {name:'Arcade stairs',test:(x,z)=>z<-12,surface:'metal',stepWet:.3,room:[.9,.36,4800,.012]},{name:"Slater's back room",test:()=>true,surface:'wood',stepWet:.15,room:[.5,.2,3200,.016]}],
     start:{x:0,z:.8},goal:{x:6.5,z:-19.4},sound:'ep_bell_air',every:4.2,soundGain:1.2});
+  await say('nm_arcade_vault',{x:-1.4,z:2.6,g:1.45,wet:.2},{gap:.3});
   PB.duck(.25,.45);cab.fade(.08,.25);bar.fade(.12,.40);patrons.fade(.025,.25);await wait(.43);
   await say('a6',{x:-1.4,z:3.2,g:1.5,wet:.2},{gap:.36});
   fx('cloth',{...pocket,g:.48});await wait(.234);silence(.6);PB.duck(1);await wait(.62);
@@ -4049,7 +4049,7 @@ SC.push({name:'Little brother',need:()=>[...BOOTS,...V(/^e[1-57]$/,'h1','h2','h5
 const EPIC_ORDER=[]; const epicByAnchor=new Map();let epicFinalEscape=null,epicFinalEscapeNeed=null,epicWardCoda=null,epicWardCodaNeed=null;
 // Everything a listening guard is made of, for a chapter's list of sounds.
 const LISTENER=['bolt_toss','lw_throw','warden_turn','warden_keys0','warden_keys1','warden_keys2','pipe_close','catch_breath','grab','slap0','slap1','slap2','bump','ep_hatch',...BOOTS,...V('nr_cover_stone','nr_dome_finn','nr_ward_soft','nr_watch_listen','nr_watch_there','nr_watch_reset','hl','hr','hf','hb','da_near')];
-const epicAPI={LISTENER,PB,SC,S,quietGround,quietCrossing,callingFrom,listenHere,releaseLatch,proximityHint,store,mode,held,take,registerMode,clearInput,say,bark,caption,uncap,play,fx,footstep,strides,me_,put,tick,wait,until,rel,acousticMap,navigateMap,routeCue,choose,chosen,clamp,rnd,pick,soft,pace,BOOTS,V,arena,FIGHTFX,combatSay,setConfirmGoal,confirmArrival};
+const epicAPI={walkTo,LISTENER,PB,SC,S,quietGround,quietCrossing,callingFrom,listenHere,releaseLatch,proximityHint,store,mode,held,take,registerMode,clearInput,say,bark,caption,uncap,play,fx,footstep,strides,me_,put,tick,wait,until,rel,acousticMap,navigateMap,routeCue,choose,chosen,clamp,rnd,pick,soft,pace,BOOTS,V,arena,FIGHTFX,combatSay,setConfirmGoal,confirmArrival};
 for(const make of PB.epicParts||[]){const part=make(epicAPI);for(const ch of part.chapters||[]){if(!(ch.after>=0&&ch.after<=9)||typeof ch.go!=='function')throw Error('Invalid epic chapter '+ch.id);const id=SC.length;SC.push(ch);const list=epicByAnchor.get(ch.after)||[];list.push(id);epicByAnchor.set(ch.after,list);}
   if(part.opening)SC[0]=part.opening;
   if(part.finalEscape){epicFinalEscape=part.finalEscape;epicFinalEscapeNeed=part.finalEscapeNeed;}if(part.wardCoda){epicWardCoda=part.wardCoda;epicWardCodaNeed=part.wardCodaNeed;}}

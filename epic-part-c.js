@@ -460,7 +460,7 @@ PB.epicParts.push(({LISTENER,quietCrossing,PB,S,store,listenHere,releaseLatch,pr
    let bell=null,nextBell=PB.now()+3.5;const bellTick=tick((dt,t)=>{if(S.mode!=='walk'){bell?.stop(.18);bell=null;return;}if(t>=nextBell&&PB.focus<.18){bell?.stop(.15);bell=play('ep_bell_air',{x:17,z:-18,y:-14,g:.32,ref:9,wet:.035});nextBell=t+rnd(10,14);}});
    const hint='nl_tower_route';
    setConfirmGoal(goal,1.9,'nc_b_enter');S.aid=hint;mode('walk');
-   let guide=bark('nc_b_deck');
+   let guide=await say('nc_b_deck');
    S.replayAction=()=>{
      if(S.mode!=='walk')return;
      const p=map.route(goal),a=rel(p.x,p.z).a;
