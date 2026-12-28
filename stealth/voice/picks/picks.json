@@ -223,6 +223,22 @@
   "seconds": 1.24,
   "similar": 0.972
  },
+ "c5_a": {
+  "speaker": "charlie",
+  "text": "There's a child on it. Crying.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 2.26,
+  "similar": 0.988
+ },
+ "c5_b": {
+  "speaker": "charlie",
+  "text": "Then who am I hearing?",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 1.62,
+  "similar": 0.975
+ },
  "d5_post": {
   "speaker": "dunn",
   "text": "Guard the door, Dunn. Don't move, Dunn. Don't touch the round room, Dunn. It carries.",
@@ -270,6 +286,54 @@
   "engine": "voxcpm",
   "seconds": 1.84,
   "similar": 0.978
+ },
+ "c6_a": {
+  "speaker": "charlie",
+  "text": "Three clicks, and I know the shape of a room.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 2.76,
+  "similar": 0.985
+ },
+ "c6_b": {
+  "speaker": "charlie",
+  "text": "Shelf. Shelf. Door.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 3.02,
+  "similar": 0.979
+ },
+ "c6_c": {
+  "speaker": "charlie",
+  "text": "There's one shape too many.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 1.63,
+  "similar": 0.987
+ },
+ "c6_d": {
+  "speaker": "charlie",
+  "text": "You're holding your breath. I can hear you not breathing.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 3.09,
+  "similar": 0.983
+ },
+ "c6_e": {
+  "speaker": "charlie",
+  "text": "Nothing. Just the building.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 1.86,
+  "similar": 0.981
+ },
+ "c6_got": {
+  "speaker": "charlie",
+  "text": "There you are.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 0.86,
+  "similar": 0.965
  },
  "f6_in": {
   "speaker": "finn",
@@ -351,6 +415,14 @@
   "seconds": 5.62,
   "similar": 0.992
  },
+ "c8_rats": {
+  "speaker": "charlie",
+  "text": "Rats. Only rats. Try the loft.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 3.3,
+  "similar": 0.985
+ },
  "d8_loft": {
   "speaker": "dunn",
   "text": "Rats. Oh, good. In the loft. Oh, good.",
@@ -358,6 +430,30 @@
   "engine": "voxcpm",
   "seconds": 2.75,
   "similar": 0.985
+ },
+ "c8_walk": {
+  "speaker": "charlie",
+  "text": "Walk when I walk. Stop when I stop.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 2.68,
+  "similar": 0.984
+ },
+ "c8_loud": {
+  "speaker": "charlie",
+  "text": "You always were loud, little brother.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 2.1,
+  "similar": 0.986
+ },
+ "c8_none": {
+  "speaker": "charlie",
+  "text": "Nobody. Just the building.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 2.01,
+  "similar": 0.979
  },
  "f8_both": {
   "speaker": "finn",
@@ -594,10 +690,10 @@
  "lk_d2": {
   "speaker": "dunn",
   "text": "And the record, ma'am?",
-  "take": 0,
+  "take": 2,
   "engine": "voxcpm",
-  "seconds": 1.03,
-  "similar": 0.973
+  "seconds": 1.05,
+  "similar": 0.972
  },
  "f_lake_under": {
   "speaker": "finn",
@@ -630,6 +726,30 @@
   "engine": "voxcpm",
   "seconds": 4.57,
   "similar": 0.991
+ },
+ "c_d1": {
+  "speaker": "charlie",
+  "text": "Your watch. Your left shoe. You've had it mended twice, and it still squeaks.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 5.35,
+  "similar": 0.987
+ },
+ "c_d2": {
+  "speaker": "charlie",
+  "text": "The lamp on the wall. It's singing to itself. One high note, and a little one underneath, like a child copying its mother.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 8.12,
+  "similar": 0.989
+ },
+ "c_d3": {
+  "speaker": "charlie",
+  "text": "There isn't any further off. You've built a room without one. That's why I like it. It's the only place I get any sleep.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 8.03,
+  "similar": 0.978
  },
  "f_dead_out": {
   "speaker": "finn",
