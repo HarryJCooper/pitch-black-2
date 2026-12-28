@@ -185,11 +185,11 @@ class Game{
     const m=w.me,live=!this.ended&&!this.busy&&!this.frozen;
     if(live){
       // turning goes an eighth of a circle at a time, so a room can be kept in mind
-      if(!this.turning&&(k.L||k.R)&&this.t>(this.turnAt||0)){this.turning=(k.R?1:-1)*Math.PI/4;this.turnAt=this.t+.42;this.own(this.any('st_soft_turn',2),.22,{wet:.4});}
       for(const p of this.taps.splice(0)){
-        if(p==='turnL'||p==='turnR'){if(!this.turning)this.turning=(p==='turnR'?1:-1)*Math.PI/4,this.own(this.any('st_soft_turn',2),.22,{wet:.4});}
+        if(p==='turnL'||p==='turnR'){this.turning=clamp(this.turning+(p==='turnR'?1:-1)*Math.PI/4,-Math.PI,Math.PI);this.turnAt=this.t+.5;this.own(this.any('st_soft_turn',2),.22,{wet:.4});}
         else if(p==='C')this.click();else if(p==='Q')this.throwStone('L');else if(p==='E')this.throwStone('R');else if(p==='T')this.throwStone('F');else if(p==='I')this.use();
       }
+      if(!this.turning&&(k.L||k.R)&&this.t>(this.turnAt||0)){this.turning=(k.R?1:-1)*Math.PI/4;this.turnAt=this.t+.42;this.own(this.any('st_soft_turn',2),.22,{wet:.4});}
       if(this.turning){const s=clamp(this.turning,-dt*3.6,dt*3.6);m.h+=s;this.turning-=s;if(Math.abs(this.turning)<1e-3){this.turning=0;const q=Math.PI/4;m.h=Math.round(m.h/q)*q;}}
       // holding your breath
       if(m.under&&w.floorAt(m.x,m.z,m.room)!=='deep')this.duck(false);
@@ -210,6 +210,8 @@ class Game{
       this.breathT-=dt;if(this.breathT<=0&&!hold&&!m.under){this.breathT=rnd(3,3.6);if(m.still>.8||this.L.breath){this.own('breath',this.L.breath?.17:.05,{rate:rnd(.95,1.05),wet:this.L.breath?.5:.1});if(this.L.breath)w.noise(m.x,m.z,3.4,'breath');}}
       if(this.stone&&this.t>=this.stone.at)this.land();
       for(const it of this.items)if(it.auto&&!it.gone&&hyp(it.x-m.x,it.z-m.z)<(it.r||1.1)){it.gone=true;it.src?.stop(.2);it.use(this,it);this.note('found',{id:it.id});}
+      // Loose stones shift and settle, so they can be found by anyone who strays near.
+      if((this.settle=(this.settle||2)-dt)<0){this.settle=rnd(3,5);for(const it of this.items)if(it.stones&&!it.gone&&hyp(it.x-m.x,it.z-m.z)<7)this.fx('pebble_pouch',{x:it.x,z:it.z,y:-1.4,g:.5,ref:2.2,rate:rnd(.85,1.05)});}
       let near=null;for(const it of this.items)if(!it.auto&&!it.gone&&!it.locked&&hyp(it.x-m.x,it.z-m.z)<2)near=it;
       if(near&&near!==this.near){this.fx(near.touch||'docket_touch',{x:near.x,z:near.z,y:-.4,g:.5,wet:.3});}this.near=near;
       for(let i=this.check+1;i<this.checks.length;i++){const c=this.checks[i];if((c[3]||(()=>false))(m,this)){this.check=i;this.failsHere=0;this.note('check',{i});}}

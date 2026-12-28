@@ -6,8 +6,8 @@ let save={};try{save=JSON.parse(localStorage.getItem(KEY)||'{}');}catch{}
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(save));}catch{}};
 let ctx,mixer,game,clips={},loading,raf,last,playing=false,paused=false,token=0;
 const names={finn:'Finn',dunn:'Dunn',charlie:'The Listener',examiner:'The Examiner',washer:'Woman at the sinks',ringer:'The bell ringer',brute:'Warden'};
-const phrases={walk:'Slide a finger up to walk, and further up to hurry. Slide it left or right to turn. Lift it to stop. Keep it still to hold your breath and listen. Flick down to click your tongue. Flick left, right or up to throw a stone. Tap to use something, or to open and close a door. Two fingers together pause.'};
-const KEYS=[['Walk','W or the up arrow. Hold Shift to hurry, which is louder.'],['Turn','A and D, or the left and right arrows. Each press is an eighth of a circle.'],['Hold your breath and listen','Space. What you face gets clearer.'],['Click your tongue','C. The sooner the echo, the closer the wall.'],['Throw a stone','Q to the left, R to the right, T ahead.'],['Use, or open and close a door','E or Enter.'],['Pause','Escape or P.']];
+const phrases={walk:'Slide a finger up to walk, and further up to hurry. Slide it left or right to turn. Lift it to stop. Keep it still to hold your breath and listen. Flick down to click your tongue, and listen for three knocks. They are the way on. Flick left, right or up to throw a stone. Tap to use something, to open and close a door, or to duck under deep water. Two fingers together pause.'};
+const KEYS=[['Walk','W or the up arrow. Hold Shift to hurry, which is louder.'],['Turn','A and D, or the left and right arrows. Each press is an eighth of a circle.'],['Hold your breath and listen','Space. What you face gets clearer.'],['Click your tongue','C. The sooner the echo, the closer the wall. Then listen for three knocks. They are the way on.'],['Throw a stone','Q to the left, R to the right, T ahead.'],['Use, open and close a door, or duck under deep water','E or Enter.'],['Pause','Escape or P.']];
 $('howto').innerHTML='<p>'+phrases.walk+'</p><dl>'+KEYS.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>';
 
 // ---- sound files
@@ -81,7 +81,7 @@ addEventListener('keydown',e=>{
   if(!playing||$('game').hidden)return;const k=e.key.toLowerCase();
   if(paused){if(k==='escape'||k==='p')pause(false);return;}
   if(k==='escape'||k==='p'){pause(true);e.preventDefault();return;}
-  if(MAP[k]){game.keys[MAP[k]]=true;e.preventDefault();}else if(TAP[k]&&!e.repeat){if(e.target.closest?.('button')&&k==='enter')return;game.taps.push(TAP[k]);e.preventDefault();}
+  if(MAP[k]){if(!e.repeat&&/[LR]/.test(MAP[k])&&!game.keys[MAP[k]])game.taps.push('turn'+MAP[k]);game.keys[MAP[k]]=true;e.preventDefault();}else if(TAP[k]&&!e.repeat){if(e.target.closest?.('button')&&k==='enter')return;game.taps.push(TAP[k]);e.preventDefault();}
 });
 addEventListener('keyup',e=>{const k=MAP[e.key.toLowerCase()];if(k&&game)game.keys[k]=false;});
 addEventListener('blur',()=>{if(game)game.keys={};});
@@ -113,7 +113,7 @@ addEventListener('pagehide',()=>EF.hush());
 // ---- the cover: a sound leaving you, and the shapes it finds
 const c=$('art'),x=c.getContext('2d');
 function draw(){
-  const r=Math.min(2,devicePixelRatio||1),w=c.width=innerWidth*r,h=c.height=innerHeight*r,wide=innerWidth>800,cx=w*(wide?.74:.62),cy=h*(wide?.5:.27),R=Math.max(w,h);
+  const r=Math.min(2,devicePixelRatio||1),w=c.width=innerWidth*r,h=c.height=innerHeight*r,wide=innerWidth>800,cx=w*(wide?.74:.5),cy=h*(wide?.5:.19),R=wide?Math.max(w,h):h*.62;
   x.fillStyle='#17101f';x.fillRect(0,0,w,h);
   for(let i=15;i>0;i--){x.beginPath();x.arc(cx,cy,R*.036*i*(1+i*.028),0,7);x.fillStyle=i%2?`rgba(255,106,61,${.20-.011*i})`:'#17101f';x.fill();}
   // three people standing in it, each breaking the rings behind them

@@ -8,9 +8,11 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 /* How far one careful step can be heard, in metres, in a plain room with nothing else going on. */
 const FLOORS={stone:7,grit:7.5,wet:10,metal:11,wood:7.5,tile:9,glass:16,soft:1.8,mud:2.6,deep:6,mesh:7};
 /* How each kind of place is built. secs is how long it rings before the acoustic world pushes it further. */
-const REV={rubble:{high:1.9,secs:.32,full:.2},hall:{high:6,secs:1.45},stair:{high:5,secs:1.1},tunnel:{high:2.6,secs:1.4},cistern:{high:7,secs:2.5,wet:1.15},pipe:{high:2.2,secs:1.05,wet:1.2},
-  tile:{high:3.2,secs:1.5,wet:1.2},cloth:{high:2.4,secs:.2,full:.3},boiler:{high:4,secs:.75},nave:{high:18,secs:3,wet:1.3},chapel:{high:2.8,secs:.4},dome:{high:16,secs:2.4,wet:1.1},
-  archive:{high:3.2,secs:.27,full:.3},works:{high:7,secs:1.1},marble:{high:8,secs:2.4,wet:1.25},street:{open:true},lake:{open:true,carry:1},tank:{high:12,tank:true},dead:{high:4,dead:true}};
+/* A ceiling that eats bass, or treble, gives a place its colour. */
+const BRIGHT={soak:[.75,.09,.01],stop:[14,28,46]},DARK={soak:[.01,.12,.95],stop:[14,28,46]},BOOM={soak:[.005,.4,.98],stop:[14,28,46]};
+const REV={rubble:{high:1.9,secs:.13,full:.2,wet:.7},hall:{high:6,secs:1.9,wet:1.35,roof:DARK},stair:{high:5,secs:.62,wet:1.35,roof:BRIGHT,flutter:.8},tunnel:{high:2.6,secs:1.5,wet:1.25,roof:DARK,flutter:.86},cistern:{high:7,secs:3,wet:1.4,roof:BOOM},pipe:{high:2.2,secs:.85,wet:1.6,flutter:.9},
+  tile:{high:3.2,secs:1.15,wet:1.6,roof:BRIGHT},cloth:{high:2.4,secs:.15,full:.3},boiler:{high:4,secs:.72,wet:1.3,roof:BOOM},nave:{high:18,secs:3,wet:1.5},chapel:{high:2.8,secs:.3,roof:DARK},dome:{high:16,secs:2.2,wet:1.6,roof:BRIGHT},
+  archive:{high:3.2,secs:.2,full:.3},works:{high:7,secs:1.05,wet:1.5,roof:BRIGHT,flutter:.88},marble:{high:8,secs:2.1,wet:1.5,roof:BRIGHT},street:{open:true},lake:{open:true,carry:1},tank:{high:12,tank:true},dead:{high:4,dead:true}};
 const MATS={soft:'carpet',wet:'water',mud:'earth',paper:'books',iron:'metal',deep:'water',mesh:'cloth'};
 /* What a thrown stone does when it lands. */
 const RING={stone:15,grit:12,wet:9,metal:20,wood:15,tile:19,glass:22,soft:2.5,mud:3,deep:10,mesh:6};
