@@ -52,13 +52,15 @@ function words(text,x,y,px,col=CREAM,{plain,align='center',edge='#050407'}={}){
 }
 // A plain statement of how things stand: cover or hush, go or wait.
 const signPx=()=>clamp(Math.min(w*.032,h*.05),20,40),signY=()=>(w<=760?142:84)+signPx()*.75,underSign=()=>signY()+signPx()*1.05;
+let later=null;                             // words wait until the people are drawn, so nobody walks across them
 function sign(text,good,y=signY()){
+  if(later){later.push(()=>sign(text,good,y));return;}
   const px=signPx();g.font=`800 ${px}px "Big Shoulders Display",Impact,sans-serif`;
   const a=g.measureText(text).width+px*1.5;
   box(cx-a/2,y-px*.75,a,px*1.5,px*.2,good?'#ffbf6b':'#1b1013',good?null:EMBER,2);
   words(text,cx,y+px*.04,px,good?'#1b0d08':'#ffb79c',{edge:null});
 }
-const meter=(x,y,a,b,v,col,back='#2a1c20')=>{box(x,y,a,b,b/2,back);if(v>.01)box(x,y,Math.max(b,a*clamp(v,0,1)),b,b/2,col);};
+const meter=(x,y,a,b,v,col,back='#2a1c20')=>{if(later){later.push(()=>meter(x,y,a,b,v,col,back));return;}box(x,y,a,b,b/2,back);if(v>.01)box(x,y,Math.max(b,a*clamp(v,0,1)),b,b/2,col);};
 const on=k=>!!PB.held[k]||!!$('k'+k)?.classList.contains('on')||now-(pressed[k]||-9)<.22;
 const label=k=>{const b=$('k'+k);return (b?.dataset.label||b?.textContent||'').replace(/[‹›<>←→]/g,'').trim();};
 let now=0;const pressed={};
@@ -595,9 +597,10 @@ ST.draw=dt=>{
   if(!run)aim(PB.map?7.2:5.6,PB.map?4.4:3,PB.map?.46:.36,.43);
   if(!PB.map&&!run){const z=Math.round(me.z),x=Math.round(me.x),k='open'+x+','+z;if(planKey!==k){planKey=k;plan={walls:[],floor:[]};for(let a=-11;a<=11;a++)for(let b=-11;b<=11;b++)if(a*a+b*b<122)plan.floor.push(x+a,z+b);}}
   // A mechanic with a place in the room is drawn with the room. One held in the hands goes on top.
-  if(run&&!flat)run();
+  later=run&&!flat?[]:null;if(run&&!flat)run();const waiting=later||[];later=null;
   room();drawRings();trailMarks();wayfinding();
   if(!flat&&W?.charlieLoad===undefined)cast();
+  for(const show of waiting)show();
   if(run&&flat)run();
   else if(m==='none'&&/^(call|listen|step|accepted)$/.test(W?.phase)&&W.pattern?.length)over=true,notes(null,W.heard||0,W.pattern.length,'LISTEN');
   else if((m==='none'||m==='skip')&&W?.phase==='listen'&&W.round&&W.latches!==undefined)over=true,MECHANIC.bells();
