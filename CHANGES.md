@@ -4,7 +4,10 @@
 - **Little brother:** find Charlie at the vault door by his knock, and follow it out from under the bell frame to the water.
 - **Pressure Tunnels:** find the iron stair by the chain swinging on it.
 - You can hear which way a guard is facing. A voice turned away is quieter and duller, and gets clearer as he turns towards you (`facing` on any sound, in `engine.js`).
-- Acoustic engine 2.7: a first echo from each wall, and sound that bends round corners and pillars.
+- Acoustic engine 2.9: a first echo from each wall, sound that bends round corners and through doorways, and treble that fades as it does in 55 real places. The five shared files in `pb3d` are copied from the `real-rooms` branch unchanged.
+- Nearly every `quietCrossing` and `walkTo` now runs inside the engine. `ground-map` in `pb3d/world-ep2.js` turns their rectangles and zones into rooms with openings, so nothing has to be described twice. The listener hears your steps by the same path you hear him. Pass `world:false` to keep the old sound, as the causeway does. The rotunda does too, because its whispering wall is made by hand.
+- The crypt, the vault and Little brother: the newest places have backgrounds of their own (`AIR`), and the chapter's own sound stays up while someone is listening for you.
+- The crypt's cistern is darker. Eight lines are clearer.
 - Two more lines cut and two more directions wait. The test player now follows Lara instead of standing still.
 
 # 1.11.0

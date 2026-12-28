@@ -4177,11 +4177,11 @@ for(const [i,places] of Object.entries(AIR)){const prior=SC[i].need,names=Object
 for(const id of ['nr_door_private','nr_price_help','nr_les_two','nr_les_four','nr_les_finn','nr_yard_call','nr_slater_match','nr_slater_estimate','nr_slater_sharp','dr_crypt_gate','nr_flood_blood','dc_tower_testimony','nm_church_exit','l3','epc_b16','nu_c_mother','nc_w_door','epd03','seal_mark','n3c_tower_flag','nb_r05','nb_r09','da_f_chart1','nr_flood_stuck','nr_les_finn','dc_tower_testimony','nr_slater_nobody','nb_r06','nb_w09','nr_shaft_hatch','d1','nc_w_keep','nf_cap_tune','nf_learn_done'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.4);
 /* One steady sound under each part of the story, made by pass10/airs.py and used nowhere else. It never stops, so a few
    seconds of any chapter say which one it is. [sound, level]; the rooms above change what is laid over it. */
-const GROUND={0:['school',.5],2:['street',.5],5:['tombs',.6],20:['rubble',.5],11:['sluice',.5],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.55],4:['organ',.32],14:['clerks',.5],15:['turbine',.65],
+const GROUND={0:['school',.5],2:['street',.5],5:['tombs',.6],20:['rubble',.5],11:['sluice',.5],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.55],4:['organ',.42],14:['clerks',.5],15:['turbine',.65],
   6:['gears',.35],22:['groan',.55],19:['breath',.6],7:['locks',.8],17:['howl',.38],18:['wires',.62],8:['rain',.4],10:['alarm',.5]},SHARED=.55;
 /* Where wardens patrol the Lantern House the organ drops to four tenths. Louder, it hid their footsteps. */
 /* Where the chapter's own sound is shut out, or nearly. Everywhere else it carries on. */
-const HUSH={'Entrance gallery':.4,'Great nave':.4,'Side chapel':.4,'Stair gallery':.4,'Dry service conduit':.08,'Padded hall':.1,'Punishment room':.12,'Linen store':.15,'Cloakroom':.25,'Listening booth':.3,'Safe chamber':.75,'Lined receiver recess':.4,'Dry registry':.7};
+const HUSH={'Entrance gallery':.46,'Great nave':.46,'Side chapel':.46,'Stair gallery':.46,'Dry service conduit':.08,'Padded hall':.1,'Punishment room':.12,'Linen store':.15,'Cloakroom':.25,'Listening booth':.3,'Safe chamber':.75,'Lined receiver recess':.4,'Dry registry':.7};
 for(const [i,[n]] of Object.entries(GROUND)){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),'air_'+n])];}
 function airOf(i){
   const table=AIR[i]||{},ground=GROUND[i];if(!AIR[i]&&!ground)return;let key=null,own=null,left=ground?SHARED:1,base=null,hush=1,level=-1,next=0,listening=false,talk=0;const drift=rnd(0,90);
