@@ -31,6 +31,8 @@ python3 soundcheck/check.py RECORDING_OR_FOLDER     # prints the fixes, worst fi
 | Pace | Talk, action and background, second by second | 30 seconds of talk with no gap to act, over 70% talk in a minute, never 12 seconds free |
 | Voices | Quality from 1 to 5, words a transcriber catches, likeness between characters | under 2.8, 40% of words lost, 0.93 of being the same person |
 
+`python3 soundcheck/loops.py OUT` lists which steady background sounds each episode 2 place has to itself, and which it shares. A place with none of its own is hard to know by ear.
+
 ## Can it be trusted?
 
 `python3 soundcheck/selftest.py` builds rooms, voices and mixes with known answers and checks that it finds them. Name parts to run only those: `selftest.py . spaces`, `mix`, `talk`, `aim`, `voice`; side by side they take about a minute. The stealth rooms are a second check: measured echo follows the game's own settings.
