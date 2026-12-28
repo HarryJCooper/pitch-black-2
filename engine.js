@@ -216,7 +216,8 @@ function character(b,secs,dark,size){
   const sr=b.sampleRate,L=b.getChannelData(0),R=b.getChannelData(1),n=L.length;
   let peak=0;for(let i=0;i<n;i+=3)peak=Math.max(peak,Math.abs(L[i]),Math.abs(R[i]));
   if(!peak||secs<.12)return b;
-  const hit=(t,g,balance)=>{const i=Math.floor(t*sr);for(let k=0;k<9&&i+k<n;k++){const v=peak*g*Math.sin(Math.PI*(k+1)/10)*(k%2&&dark>4200?-.6:1);L[i+k]+=v*(1-balance);R[i+k]+=v*(1+balance);}};
+  const w=blunt(sr,dark);
+  const hit=(t,g,balance)=>{const i=Math.floor(t*sr);for(let k=0;k<w&&i+k<n;k++){const v=peak*g*Math.sqrt(9/w)*Math.sin(Math.PI*(k+1)/(w+1));L[i+k]+=v*(1-balance);R[i+k]+=v*(1+balance);}};
   // A small room has no tail to hear, so its walls have to do the work: a few hard early echoes at its own
   // spacing, and the boxy hum of its own size, an octave or more apart between a cupboard and a workshop.
   if(secs<1.25&&size<=.05){
@@ -240,16 +241,26 @@ function character(b,secs,dark,size){
 function endless(ctx){
   const sr=ctx.sampleRate,n=Math.floor(12*sr),b=ctx.createBuffer(2,n,sr);
   for(let c=0;c<2;c++){
-    const d=b.getChannelData(c);let rs=(c?77:31)>>>0,a=0,m=0;
-    const ka=1-Math.exp(-2*Math.PI*230/sr),km=1-Math.exp(-2*Math.PI*1500/sr);
+    const d=b.getChannelData(c);let rs=(c?77:31)>>>0,a=0,m=0,u=0;
+    const ka=1-Math.exp(-2*Math.PI*230/sr),km=1-Math.exp(-2*Math.PI*1500/sr),ku=1-Math.exp(-2*Math.PI*5000/sr);
     for(let i=0;i<n;i++){
       rs=(Math.imul(1664525,rs)+1013904223)>>>0;const x=rs/2147483648-1,t=i/sr;
-      a+=(x-a)*ka;m+=(x-m)*km;
-      d[i]=(a*2.6*Math.exp(-6.9*t/24)+(m-a)*.62*Math.exp(-6.9*t/9)+(x-m)*.14*Math.exp(-6.9*t/3.4))*Math.min(1,t/.07)*Math.min(1,(12-t)/3);
+      a+=(x-a)*ka;m+=(x-m)*km;u+=(x-u)*ku;
+      d[i]=(a*2.6*Math.exp(-6.9*t/24)+(m-a)*.62*Math.exp(-6.9*t/9)+(u-m)*.14*Math.exp(-6.9*t/3.2)+(x-u)*.09*Math.exp(-6.9*t/1.1))*Math.min(1,t/.07)*Math.min(1,(12-t)/3);
     }
   }
   return b;
 }
+/* How a room lets go of each pitch. Five bands, split at SPLIT; the middle one keeps the time the chapter asked for.
+   Bass hangs on a little longer. Treble goes sooner: sooner still where `dark` says the walls are soft, and never later than
+   the air allows (ISO 9613-1, 15 degrees, 60% damp). */
+const SPLIT=[350,1400,4000,8000], CENTRE=[200,800,2400,5600,11000], AIR=[.0008,.0035,.013,.052,.17],
+  THROWN=[1.05,1,.85,.7,.5];                           // a mouth or a boot sends its treble forwards, so less of it reaches the room
+function fades(secs,dark){                              // extra loss for each band, in nepers a second
+  const own=6.91/Math.max(.12,secs*.62);                // what the shared envelope already does
+  return CENTRE.map((f,i)=>i===0?own*(1/1.22-1):i===1?0:own*Math.min(3,.12*(i-1)+Math.pow(f/Math.max(2200,dark*1.5),1.2)*.55)+6.91*343*AIR[i]/60);
+}
+const blunt=(sr,dark)=>Math.round(clamp(sr/Math.min(dark,5000)*.9,9,46));
 function impulse(ctx,secs,wet,dark,size,kind){
   if(kind==='endless')return endless(ctx);
   const custom=PBHRTF.room?.(ctx,secs,wet,dark,size);
@@ -261,16 +272,25 @@ function impulse(ctx,secs,wet,dark,size,kind){
   // No extra retained impulse buffers on the phone.
   let rs=2166136261;for(const c of [sr,secs,dark,size].join('|'))rs=Math.imul(rs^c.charCodeAt(0),16777619)>>>0;
   const roomRandom=()=>{rs=(Math.imul(1664525,rs)+1013904223)>>>0;return rs/4294967296};
-  let l = 0, r = 0;
-  for (let i = 0; i < n; i++) {
-    const e = Math.pow(1 - i / n, 2) * Math.exp(-4.6 * i / n) * Math.min(1, i / (size * sr * 2));
-    l = l * a + (1 - a) * (roomRandom() * 2 - 1); r = r * a + (1 - a) * (roomRandom() * 2 - 1);
-    L[i] = l * e; R[i] = r * e;
+  // Walls and air take the treble first, so each pitch dies at its own rate. A single rate for all of them is heard as hiss.
+  const fall=fades(secs,dark), bands=fall.length, cut=SPLIT.map(f=>1-Math.exp(-2*Math.PI*f/sr)), keep=fall.map(k=>Math.exp(-k/sr));
+  for(const D of [L,R]){
+    const g=THROWN.slice(), p=new Float64Array(bands), q=new Float64Array(bands); let v=0,c=1,s1=0,s2=0;
+    for(let i=0;i<n;i++){
+      const e=Math.pow(1-i/n,2)*Math.exp(-4.6*i/n)*Math.min(1,i/(size*sr*2));
+      v=v*a+(1-a)*(roomRandom()*2-1); let rest=v, y=0;
+      for(let k=0;k<bands-1;k++){p[k]+=(rest-p[k])*cut[k];q[k]+=(p[k]-q[k])*cut[k];y+=q[k]*g[k];rest-=q[k];g[k]*=keep[k];}
+      y+=rest*g[bands-1]; g[bands-1]*=keep[bands-1];
+      // the further a sound has come the more of its top the air has kept, so the whole tail closes down as it goes
+      if(!(i&255))c=1-Math.exp(-2*Math.PI*Math.min(18000,3600/Math.sqrt(i/sr+.02))/sr);
+      s1+=(y-s1)*c; s2+=(s1-s2)*c; D[i]=s2*e;
+    }
   }
   for (let k = 0; k < 7; k++) {
     const t = size * (1 + k * .8 + roomRandom() * .5), side = k % 2 ? 1 : -1, itd = .0005 * side, g = .5 * Math.pow(.72, k);
-    const i = Math.floor(t * sr), j = Math.floor((t + itd) * sr);
-    if (i < n) L[i] += g * (side < 0 ? 1 : .6); if (j < n && j > 0) R[j] += g * (side > 0 ? 1 : .6);
+    const i = Math.floor(t * sr), j = Math.floor((t + itd) * sr), w = blunt(sr, dark), one = g * 1.4 / Math.sqrt(w);
+    // a wall blurs what it sends back; a single sample would be a click with every pitch in it
+    for (let m = 0; m < w; m++) { const v = one * Math.sin(Math.PI * (m + 1) / (w + 1)); if (i + m < n) L[i + m] += v * (side < 0 ? 1 : .6); if (j + m < n && j > 0) R[j + m] += v * (side > 0 ? 1 : .6); }
   }
   return character(b,secs,dark,size);
 }
