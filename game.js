@@ -1011,16 +1011,18 @@ function navigateMap(map,{free=()=>true,speed=3,stepGain=.48,onStep,onZone=()=>{
      gallery {x,z,r} a round room whose wall carries sound: by the wall you hear him beside you, and he hears you
      inside  where it matters; back is where you are taken if you are caught
      feet, tell, turns   what he sounds like walking, standing still, and turning to listen */
+// A person turns; they don't snap round. Headings are 0 for north, clockwise, like the player's.
+function turnTo(who,want,dt,rate=5){const d=Math.atan2(Math.sin(want-who.facing),Math.cos(want-who.facing));who.facing+=clamp(d,-rate*dt,rate*dt);}
 function quietGround(map,{posts,cover,inside,back,free=()=>true,hearing=11,gallery=null,stoneLine='nr_cover_stone',voice={who:['nr_watch_listen','nr_watch_there'],calm:'nr_watch_reset'},
   feet=BOOTS,tell=['warden_keys0','warden_keys1','warden_keys2'],turns='warden_turn'}){
-  const w=S.world,at={x:posts[0].x,z:posts[0].z};
+  const w=S.world,at={x:posts[0].x,z:posts[0].z,facing:0};
   let post=1%posts.length,pause=0,stepIn=.4,keys=now()+2,target=null,until_=0,react=0;
   let covered=false,nextChange=cover?now()+1.2:Infinity,roar=null,under=null,coverEnds=0,hidden=0;
   let wary=0,heardAt=-99,stone=null,throwAt=0,busy=false,falls=0,closed=false,loose=0,looseAt=-99;
   const q=w.quiet={reach:hearing,masked:!!cover,covered:false,inside:false,looking:false,guard:at,throws:0,heard:0,falls:0};
   const span=v=>Array.isArray(v)?rnd(...v):v;
   const near=(b,a=me)=>Math.hypot(a.x-b.x,a.z-b.z);
-  const speak=(id,g=1.7)=>{const s=bark(id,{x:at.x,z:at.z,g,ref:7,wet:.2,priority:'critical'});q.voice=s;return s;};
+  const speak=(id,g=1.7)=>{const s=bark(id,{x:at.x,z:at.z,g,ref:7,wet:.2,priority:'critical',facing:at});q.voice=s;return s;};
   // A whispering gallery. Sound clings to the curve, so two people by the wall are side by side wherever they stand.
   const atWall=p=>gallery&&Math.hypot(p.x-gallery.x,p.z-gallery.z)>gallery.r-3.2,carried=()=>!!(atWall(me)&&atWall(at));
   const his=(n,o)=>{const s=fx(n,{x:at.x,z:at.z,mode:'poi',...o});
@@ -1040,6 +1042,7 @@ function quietGround(map,{posts,cover,inside,back,free=()=>true,hearing=11,galle
     // The listener. Standing still, he makes no sound but his keys.
     let moved=0;
     const go=(p,v)=>{const dx=p.x-at.x,dz=p.z-at.z,d=Math.hypot(dx,dz);if(d<.15)return true;const k=Math.min(d,v*dt)/d;at.x+=dx*k;at.z+=dz*k;moved=v*dt;return false;};
+    const look=target||posts[post];if(Math.hypot(look.x-at.x,look.z-at.z)>.3&&!(pause>t&&!target))turnTo(at,Math.atan2(look.x-at.x,at.z-look.z),dt);
     if(stone&&t>=stone.at){target=stone.to;until_=t+6.2*soft();fx('lw_throw',{...stone.to,y:-1.2,g:1.35,ref:9,wet:.35,mode:'poi',skipMap:true});stone=null;react=t+.3;wary=0;loose=0;q.suspect=false;}   // he has something better to look at than you
     if(react&&t>=react){react=0;turn();}
     if(target&&!react){
@@ -2095,7 +2098,7 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
     {z:-29,x:5,v:-1.4,r:6,stride:.791,phase:.49,rate:.965},
     {z:-47,x:7,v:1.1,r:8,stride:.725,phase:.25,rate:.91}
   ].map((w,i)=>({...w,id:i,baseZ:w.z,startX:w.x,startV:w.v,state:'patrol',
-    target:null,until:0,step:w.phase,plant:0,keys:1.33+i*.57}));
+    target:null,until:0,step:w.phase,plant:0,keys:1.33+i*.57,facing:w.v>0?Math.PI/2:-Math.PI/2}));
   let ringing=false,loud=0,warned=false,caught=false,warnT=0,busy=false;
   let throws=(store.get('marketAid',false)?3:2)+(world.cache?1:0);
   let distraction=0,throwAt=0,creakAt=5,suspectUntil=0,emptySpoken=false,helping=false,stone=null;
@@ -2110,7 +2113,7 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
   // just because the player overtook one of them. A reply, a warning
   // and a scuff should all come from the same moving body.
   function guardCall(w,line,opts){
-    const voice=bark(line,{x:w.x,z:w.z,...opts});
+    const voice=bark(line,{x:w.x,z:w.z,facing:w,...opts});
     if(!voice.dead&&voice.dur)w.voice=voice;
     return voice;
   }
@@ -2152,6 +2155,7 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
       else{w.voice.x=w.x;w.voice.z=w.z;}
     }
     const travel=Math.hypot(w.x-px,w.z-pz);
+    if(w.react&&w.target)turnTo(w,Math.atan2(w.target.x-w.x,w.z-w.target.z),dt);else if(travel>.0005)turnTo(w,Math.atan2(w.x-px,pz-w.z),dt);
     w.step-=travel;
     // A guard at rest makes no footsteps. Stagger the three gaits by
     // distance, leave the quiet patrol further away than the pursuit.

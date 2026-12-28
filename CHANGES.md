@@ -3,6 +3,8 @@
 - **Lara's lesson:** she walks off into the dark and you stay close enough to hear her breathe. It ends with a bout where nobody says what is coming.
 - **Little brother:** find Charlie at the vault door by his knock, and follow it out from under the bell frame to the water.
 - **Pressure Tunnels:** find the iron stair by the chain swinging on it.
+- You can hear which way a guard is facing. A voice turned away is quieter and duller, and gets clearer as he turns towards you (`facing` on any sound, in `engine.js`).
+- Acoustic engine 2.7: a first echo from each wall, and sound that bends round corners and pillars.
 - Two more lines cut and two more directions wait. The test player now follows Lara instead of standing still.
 
 # 1.11.0

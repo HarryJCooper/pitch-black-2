@@ -699,6 +699,14 @@ class Src {
       const beam = Math.exp(-Math.pow(p.a / .32, 2)); this.beam = beam;
       const z = PB.zoom; g *= (1 - z) + z * (.12 + 3.2 * beam); if (this.secret) g *= z * beam;
     }
+    // Which way a person is facing: a heading, or something that has one. Turned away, a voice is quieter and duller,
+    // while the room keeps all of it. Measured talkers (pb3d/world.js), and as clear as words the player needs allow.
+    if(this.facing!=null&&!this.fix){
+      const h=typeof this.facing==='object'?this.facing.facing:this.facing;
+      if(Number.isFinite(h)){const dx=PB.me.x-this.x,dz=PB.me.z-this.z,l=Math.hypot(dx,dz)||1,q=Math.acos(clamp((dx*Math.sin(h)-dz*Math.cos(h))/l,-1,1))/Math.PI*4,i=Math.min(3,Math.floor(q)),at=a=>a[i]+(a[i+1]-a[i])*(q-i);
+        const need=this.voiceLane==='script'||this.voiceLane==='hint'?.5:1;
+        g*=Math.pow(10,-at([0,.2,0,6.2,6.2])*need/20);f=Math.min(f,20000*Math.pow(2,-at([0,2.1,5.8,13.2,15.4])*need/5));}
+    }
     if(this.voiceLane==='ambient')g*=1-.83*PB.focus;
     if (this.loop && !(this.mode==='poi'&&CRITICAL.has(this.n)) && this.priority!=='critical') g *= 1 - .74 * PB.focus;
     else if(this.loop&&!this.voiceRole&&!S_quiet())g*=1-.45*PB.focus;   // even what you are looking for makes room for words                           // ambience steps back while someone speaks

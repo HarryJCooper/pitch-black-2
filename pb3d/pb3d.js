@@ -33,6 +33,8 @@ const PB3D=(()=>{
   let fits=0;async function fit(ctx,f){const s=at.get(ctx);if(!s)return;Object.assign(s.fit,f);const n=++fits;await s.ready;const t=await table(ctx.sampleRate,s.fit);if(n===fits)s.host.port.postMessage({table:t,head:s.fit.head},[t.buffer])}
   /* the room round the listener: metres to each surface, how much walls and floor give back (0 none, .8 stone), treble kept in Hz. Outdoors: walls 0, floor .5 */
   function room(ctx,{half=3,left=half,right=half,front=half*1.18,back=half*1.18,up=2.4,down=1.6,walls=.5,floor=walls,hz=7000}={}){say(ctx,{room:[left,right,front,back,up,down,walls,floor,hz]})}
+  /* the same, surface by surface: 6 distances (left, right, front, back, up, down), then for each what it gives back in bass, middle and treble (250 Hz, 1 kHz, 4 kHz), 0 to 1 */
+  function walls(ctx,a){say(ctx,{walls:a,room:null})}
   const heading=(ctx,h)=>say(ctx,{heading:h}),look=(ctx,yaw,pitch=0,roll=0)=>say(ctx,{look:[yaw,pitch,roll]}),echoes=(ctx,n)=>say(ctx,{order:n});
   /* echoes and width leave by a shared path. It follows the first place a sound is connected to, so volume and muffling there still apply */
   function group(st,ctx,d){let g=st.dest.findIndex(e=>e.d===d);if(g<0){if(st.dest.length>3)return 3;g=st.dest.length;const v=ctx.createGain();v.gain.value=LEVEL;st.host.connect(v,g);v.connect(d);st.dest.push({d,v})}return g}
@@ -41,6 +43,7 @@ const PB3D=(()=>{
     for(const k of ['positionX','positionY','positionZ','echo','width','travel'])n[k]=w.parameters.get(k);out.gain.value=LEVEL;w.connect(out);let dead=false,routed=false;
     w.addEventListener('processorerror',()=>{if(!dead)fail(ctx,st);},{once:true});
     n.connect=(d,...a)=>{if(!routed){routed=true;w.port.postMessage({group:group(st,ctx,d)})}return out.connect(d,...a)};
+    n.sides=v=>w.port.postMessage({sides:v}); // 18 numbers: what this sound sends to each surface in bass, middle and treble, next to what it sends to you. 0 where there is nothing to bounce off
     n.disconnect=()=>{if(dead)return;dead=true;setTimeout(()=>{try{w.port.postMessage({end:1});w.disconnect();out.disconnect()}catch(e){}},220)}; // let the last echoes land
     return n}
   /* the late part of a room, one ConvolverNode for everything: bass lasts longest, treble goes first, and the two ears agree only in the bass, as in real rooms. The same room always sounds the same */
@@ -51,6 +54,6 @@ const PB3D=(()=>{
       for(let c=0;c<2;c++){const x=rnd();let lo=0,y=0;for(let j=0;j<3;j++){const z=lp[c*3+j]+=k[j]*(x-lp[c*3+j]);y+=(z-lo)*e[j];lo=z}if(c)s=y;else m=y}
       q+=coh*(s-q);const d=s-q;L[i]=(m+d)*on*end;R[i]=(m-d)*on*end}
     return b}
-  return {use,load,ready,fit,create,room,heading,look,echoes,tail};
+  return {use,load,ready,fit,create,room,walls,heading,look,echoes,tail};
 })();
 globalThis.PB3D=PB3D;
