@@ -157,7 +157,7 @@
     const {path,loss}=best,e=world.ear,dx=path.x-e.x,dz=path.z-e.z,c=Math.cos(e.h),n=Math.sin(e.h);
     const r=dx*c+dz*n,f=dx*n-dz*c;
     /* anything that never stops, breath and running feet included, gives way to words */
-    const way=s.loop&&!s.voiceRole?1-.6*PB.focus:1;
+    const way=(s.loop||s.hangs)&&!s.voiceRole?1-.6*PB.focus:1;
     return {r,f,d:Math.hypot(r,f),a:Math.atan2(r,f),len:path.gain??path.len,g:way*db(Math.max(0,loss[0])),
       /* open air dulls a sound gently, the way the rest of the game has it. Corners, doors and walls do the rest */
       cut:Math.min(20000/(1+path.len*.05),cutoff([loss[0],0,Math.max(loss[0],loss[2]-.17*path.len)])),
@@ -242,8 +242,8 @@
       domes:[{x:7.6,z:-8.6,r:4.5,spot:.8}]}}),
     /* the wardens' patrol: four rooms in a row, with pillars down the nave */
     'nave-patrol':()=>({
-      /* the hum high in the roof hangs over the whole building, walls or not */
-      direct:s=>s.n==='lw_church',
+      /* the hum and the bell's frame high in the roof hang over the whole building, walls or not */
+      direct:s=>s.n==='lw_church'||s.hangs,
       world:{
       rooms:{
         gallery:{x:[-7,7],z:[-14,5],high:3.4,wall:'wood',floor:'stone',full:.05},

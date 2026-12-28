@@ -1939,6 +1939,13 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
     {id:'lantern-chapel-confession',title:'A little bell off the entrance',...CHAPEL,get found(){return world.chapel;}}
   ];S.surveyLandmarks=[];
   const vestibuleBed=play('nave',{mode:'bed',loop:true,g:.12});
+  // The great bell's frame, swaying high in the roof. No other place has it, so it says where you are
+  // with nobody speaking. One slow groan each way, too low and too high up to be taken for a warden.
+  const frame={x:0,z:-15,g:.85};let swayAt=now()+.4,swing=1;
+  tick((dt,t)=>{
+    if(t<swayAt||world.phase==='exit')return;swayAt=t+2.3;swing=-swing;
+    play('lw_creak',{hangs:true,x:frame.x+swing*3.5,z:frame.z,y:10,rate:swing>0?.5:.44,g:frame.g,ref:26,wet:.4,invariant:true});
+  });
   const hum=play('lw_church',{...GATE,y:9,loop:true,mode:'poi',g:.91,ref:6,wet:.78});
   const stairAir=play('lw_vault',{...STAIR,loop:true,g:.42,ref:3.5,wet:.45,rate:.88});
   const chapelWind=play('wind',{...CHAPEL,loop:true,g:.3,ref:4,wet:.8,rate:.93});
@@ -2049,7 +2056,7 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
     }
   }
   entry=false;free=false;S.surveyLandmarks=[];move();S.goal=null;S.nav=null;S.replayAction=null;PB.map=null;hum.stop(.27);stairAir.stop(.22);chapelWind.stop(.24);landingAir?.stop(.22);for(const src of PB.srcs)if(/^bell[012]$/.test(src.n))src.stop(.14);
-  put(0,world.serviceUsed?-14.2:0);PB.acoustics?.enter('nave-patrol');world.phase='threshold';world.near=null;S.area=world.area=world.serviceUsed?'Great nave':'Entrance gallery';
+  put(0,world.serviceUsed?-14.2:0);PB.acoustics?.enter('nave-patrol');world.phase='threshold';frame.z=-26;world.near=null;S.area=world.area=world.serviceUsed?'Great nave':'Entrance gallery';
   PB.setRoom(4.2,.85,2600,.06);vestibuleBed.fade(.20,.45);play('lw_church',{x:4,z:-17,y:9,loop:true,g:.24,ref:9,wet:.9});play('lw_church',{x:-6,z:-43,y:7,loop:true,g:.19,ref:7,wet:.8,rate:.94});
   fx('chain',{x:0,z:-2,g:.52,wet:.53});await wait(.72);
   await say('nm_church_threshold',null,{gap:.11});await say('lw_churchIntro',null,{gap:.04});
@@ -2314,7 +2321,7 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
       i++;
     }
   }finally{off();S.replayAction=null;world.repeating=false;}
-  busy=true;ringing=false;world.phase='exit';S.replayAction=null;mode('none');for(const src of PB.srcs)if(/^bell[012]$/.test(src.n))src.stop(.16);await wait(.46);me_('good',.2);await say('nm_church_exit',null,{gap:.19});fx('doorc', { x: 0, z: me.z - 1, g: .8 }); await wait(.54);silence(.8);await wait(.52);PB.acoustics?.leave();
+  busy=true;ringing=false;world.phase='exit';S.replayAction=null;mode('none');for(const src of PB.srcs)if(/^bell[012]$/.test(src.n))src.stop(.16);await wait(.85);me_('good',.2);await say('nm_church_exit',null,{gap:.19});fx('doorc', { x: 0, z: me.z - 1, g: .8 }); await wait(.54);silence(.8);await wait(.52);PB.acoustics?.leave();
 } });
 
 // ------------------------------------------------------------------ 5. the crypt
