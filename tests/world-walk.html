@@ -25,7 +25,7 @@ async function load(ctx){const kept={},bank={};await Promise.all(Object.entries(
 async function walk(ctx,out,push=1){
   const bank=await load(ctx),w=await PBWorld.create(ctx,{out,bank:n=>bank[n],push});w.load(map);let k=0,last=0,foot=1;const p1={...along(one,0)},p2={...along(two,0)},seq=[];
   const at=(t,f)=>seq.push([t,f]),pick=(n,c)=>n+(k++*5%c),say=(t,who,line,g=2)=>at(t,()=>{const s=w.play('v_'+line,{x:who.x,z:who.z,y:1.65,follow:who,g});Object.defineProperty(s,'facing',{get:()=>who.h});});
-  at(0,()=>{w.play('fire',{x:-1.4,z:.7,y:.4,g:.35,loop:true});w.play('fire',{x:12.6,z:-20,y:.5,g:.5,loop:true});w.play('wind',{x:-6,z:-58,y:3,g:.7,ref:4,loop:true,width:.6});w.play('wind',{x:9,z:-50,y:3,g:.5,ref:4,loop:true,offset:5,width:.6})});
+  at(0,()=>{w.play('fire',{x:-1.4,z:.7,y:.4,g:.35,loop:true});w.play('fire',{x:12.6,z:-20,y:.5,g:.25,loop:true});w.play('wind',{x:-6,z:-58,y:3,g:.3,ref:4,loop:true,width:.6});w.play('wind',{x:9,z:-50,y:3,g:.22,ref:4,loop:true,offset:5,width:.6})});
   for(const t of [3,12.5,16.2,19.4,22])at(t,()=>w.play(pick('drip',2),{x:t%2?1:-.9,z:-4-t*.35,y:.1,g:.7}));
   at(8.6,()=>{w.play('creak',{x:0,z:.1,y:1,g:.8});w.door('store',1,1.5)});
   say(28,p1,'l3');say(32.2,p2,'l4');say(35.2,p1,'l5');say(37.4,p2,'l6');at(41,()=>w.play('warden_keys0',{follow:p1,x:p1.x,z:p1.z,y:1,g:.7}));

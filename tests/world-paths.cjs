@@ -19,5 +19,9 @@ let prev=null,worst=0,far=0;for(let x=-1.8;x<=1.8;x+=.03){const r=s.route(s.from
 console.log('walking past a doorway, every 3 cm: largest change',worst.toFixed(1),'dB at 4 kHz,',(far*57.3).toFixed(1),'degrees');assert(worst<3&&far*57.3<8);
 /* push */
 for(const p of [0,1,2]){s.set(p);const t=s.from(P(1.5,2));const r=s.route(t,P(-6,-1.5));console.log('push',p,'corner',r.loss.map(v=>v.toFixed(0)).join(' '),'nave',s.byId.nave.T[1].toFixed(1)+'s','cell',s.byId.cell.T[1].toFixed(2)+'s')}
+{const treble=[0,1,2].map(p=>{s.set(p);s.door('c',0);const l=s.route(s.from(P(9.5,-4)),P(2,-4)).loss;return l[2]-l[0]});console.log('treble lost through a shut door, beyond the bass',treble.map(v=>v.toFixed(0)).join(' '));assert(treble[0]<treble[1]&&treble[1]<treble[2])}
+/* strange places: guards are fooled the same way */
+{const g=new Space({rooms:{g:{x:[-17,17],z:[-17,17],round:true}},curves:[{x:0,z:0,r:16.8}]},1),l=z=>g.level(g.from(P(0,z)),P(0,-16.2)).e;assert(l(16.2)>l(12.5)*6);
+ const k=new Space({rooms:{l:{x:[-60,60],z:[-240,5],open:true,floor:'water'}}},1),c=v=>{k.byId.l.carry=v;return k.level(k.from(P(0,0)),P(0,-200)).e};assert(c(1)>c(0)*10&&c(0)>c(-1)*10)}
 s.set(1);let t0=process.hrtime.bigint();for(let i=0;i<300;i++){const t=s.from(P(-1+i*.003,2));for(let j=0;j<16;j++)s.arrive(t,P(-6+j*.5,-6))}console.log('one frame with 16 sounds',(Number(process.hrtime.bigint()-t0)/3e8).toFixed(3),'ms');
 assert(s.clear(0,0)&&!s.clear(3,0)&&!s.clear(-4,-10));console.log(s.around(0,-5));console.log('ok');
