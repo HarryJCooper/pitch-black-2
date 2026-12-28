@@ -63,10 +63,6 @@
   "pro",
   "It's Shaun. Left, pull him out. Right, leave him."
  ],
- "nr_yard_box": [
-  "pro",
-  "My mother's music box. It still plays."
- ],
  "nr_yard_guard": [
   "finn",
   "There's a hatch across the yard. Force Nine have left a man on it. Move while the steam blows. Stop when it stops."
@@ -86,5 +82,69 @@
  "nr_cover_stone": [
   "ear",
   "He heard you. Face away from him. Then press Interact to throw a stone."
+ ],
+ "nr_les_one": [
+  "archivist",
+  "Lesson one. There are two doors. Go towards the one you can hear clearly."
+ ],
+ "nr_les_two": [
+  "archivist",
+  "Lesson two. Listen to the notes. Then play them back."
+ ],
+ "nr_les_three": [
+  "archivist",
+  "Lesson three. Every door has a note. Follow the tune from door to door."
+ ],
+ "nr_les_four": [
+  "archivist",
+  "Lesson four. Turn until the voice is in front of you."
+ ],
+ "nr_les_last": [
+  "archivist",
+  "End of lesson. The door release is operated from outside."
+ ],
+ "nr_les_school": [
+  "pro",
+  "It's a school. Under the pumping station."
+ ],
+ "nr_les_song": [
+  "pro",
+  "I know that tune. My mother used to hum it."
+ ],
+ "nr_les_finn": [
+  "finn",
+  "Agent? Was that you knocking? Stand back from the door."
+ ],
+ "nr_yard_order": [
+  "w1",
+  "One man stays in the yard. The rest of you, back to the gates."
+ ],
+ "nr_lake_finn": [
+  "ear",
+  "That's the reservoir. Hold Listen. You can hear right across the water at night."
+ ],
+ "nr_lake_gate": [
+  "w1",
+  "The left gate won't lock. I've leaned a crate on it."
+ ],
+ "nr_lake_leave": [
+  "w2",
+  "Leave it. Nobody comes along here at night."
+ ],
+ "nr_lake_bell": [
+  "w2",
+  "Who's ringing that bell?"
+ ],
+ "nr_lake_wind": [
+  "w1",
+  "It's only the wind."
+ ],
+ "nr_tank_finn": [
+  "ear",
+  "Every sound stays in here. Hit something loud, and walk while it lasts."
+ ],
+ "nr_lock_memory": [
+  "ear",
+  "It only gives you the start. You know the rest."
  ]
 }

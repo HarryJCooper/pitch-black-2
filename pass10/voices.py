@@ -17,6 +17,7 @@ REF={'cha':('v_h1','Quietly, now. Like when we snuck past Mother.'),
      'ear':('v_no_radio',"Here, take my earpiece. Slater's got the arcade. I'll stay on the other end."),
      'finn':('v_no_radio',"Here, take my earpiece. Slater's got the arcade. I'll stay on the other end."),
      'pro':('v_a3','I need what Force Nine took from the pumping station.'),
+     'archivist':('v_epbc16','Instruction record forty-five. The purpose of the exercise is to find a familiar voice without following a physical guide.'),
      'w1':('v_l3','Do you ever wonder what the light looks like?'),
      'w2':('v_lh2',"Who's there? Is that you, Kevin?"),
      'mum':('v_e7',"All you've got in this world are choices. Left, take your brother's hand. Right, take the tape, and run.")}

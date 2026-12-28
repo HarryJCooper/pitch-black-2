@@ -77,7 +77,7 @@ PB.progress=(()=>{
     [2,/^(market|epic\.market\.)/],[3,/^(arcadeBroadcast|slaterLead|epic\.arcade\.)/],
     [13,/^epic\.listening\./],[4,/^epic\.lantern\./],[14,/^epic\.register/],
     [5,/^(freed|epic\.crypt\.)/],[15,/^epic\.(works|waterAllocation)/],
-    [16,/^epic\.chapel/],[19,/^epic\.ward/],[7,/^epic\.vault\./],
+    [0,/^epic\.chapel/],[19,/^epic\.ward/],[7,/^epic\.vault\./],
     [17,/^epic\.(pressure|capsule$|tunnelsComplete)/],
     [18,/^epic\.(tower|finnExposed|capsuleDecoded)/],
     [10,/^epic\.(finnYardHold|charlieSharedLoad|escapeRoute)/]
@@ -96,7 +96,10 @@ PB.progress=(()=>{
       row.values&&typeof row.values==='object'&&!Array.isArray(row.values);
   }
   function at(){
-    const current=read('checkpoint',null);
+    let current=read('checkpoint',null);
+    // A game saved in a chapter that has left the story carries on at the one after it.
+    const next=PB.epicMoved?.[current?.scene];
+    if(next!==undefined&&current?.version===1&&current.values){current={...current,scene:next};write('checkpoint',current);write('at',next);write('visited',[...new Set([...read('visited',[]),next])]);}
     if(valid(current))return current.scene;
     if(current?.complete===true)return null;
     const old=read('at',0);

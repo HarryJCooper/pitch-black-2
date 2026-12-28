@@ -11,7 +11,7 @@ Open http://127.0.0.1:8771/. Do not open `index.html` directly: sounds load over
 ## Where things are
 | Path | What |
 |---|---|
-| `game.js`, `epic-part-a.js` to `epic-part-d.js` | The story and every chapter |
+| `game.js`, `epic-part-a.js` to `epic-part-e.js` | The story and every chapter |
 | `engine.js`, `hrtf*`, `pb3d/` | Sound engine and the three kinds of 3D sound |
 | `data.js`, `audio/` | The script, and the sounds packed as FLAC |
 | `rights/` | Where every sound came from, and the release check |

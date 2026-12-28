@@ -762,6 +762,7 @@ PB.epicParts.push(api => {
       fx('chapel_slide1',{...origin,g:.92,wet:.26});await wait(.85);
     }
   }
+  api.bearing=bearing;   // the opening lesson uses the same exercise
   async function chapel(){
     const map=compactMap([
       [-8,8,-10,7],[-25,-6,-5,2],[-33,-22,-13,4],[-30,-26,-35,-10],

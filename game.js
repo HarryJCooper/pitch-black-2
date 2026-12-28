@@ -506,114 +506,11 @@ const put = (x, z, h = 0) => { me.x = x; me.z = z; me.h = h; };
 const V = (...p) => Object.keys(L).filter(k => p.some(q => typeof q === 'string' ? k === q : q.test(k))).map(k => 'v_' + k);
 const tick = f => { ticks.add(f); return () => ticks.delete(f); };
 
-// ------------------------------------------------------------------ 0. after the fall
-/* The pumping station has just come down. Nothing is asked for a while: there is a
-   ruin to walk round, and four places in it that sound different from each other.
-   It teaches the whole game by being the whole game in small. Arrive, wander,
-   listen, change something, then cross ground where someone else is listening.
-     A burst main roars in the hall and hides a knocking. The wheel that shuts it
-     is in the boiler house. With the water off you can hear who is under the wall. */
+// ------------------------------------------------------------------ 0. the lesson
+// The opening is in epic-part-e.js with the other places made for 1.8. It keeps
+// index 0, so a new story still starts here.
 const SC = [];
-SC.push({ name: 'After the fall', need: () => [...V('no_you','op_title','nr_yard_call','nr_yard_under','nr_yard_box','nr_yard_guard','nr_cover_stone','nr_bike_vault','nr_ride_saved','no_left','no_radio','lw_nearPerson','da_near','nr_watch_listen','nr_watch_there','nr_watch_reset','hf','hl','hr','hb'),
-  'boom','crash','glass','rattle','clang','heart','breath','catch_breath','mdark','woosh','wind','fire','siren','ep_waterpump','ns5_water_steady','ns3_wheel_ratchet','drip0','drip1','lw_creak','ep_platform_creak','mbox','worker_knock0','worker_knock1','grate_lifting','worker_air','shaun_hand','hatch_rap','ns6_hatch_locator','ep_hatch','pipe_steam','pipe_close','bolt_toss','lw_throw','warden_turn','warden_keys0','warden_keys1','warden_keys2','grab','slap0','bump','tick','lw_grit','cloth_var1',...BOOTS], async go() {
-  const HALL=[2.9,.56,2300,.055],BOILER=[1.15,.5,5200,.012],OFFICE=[.34,.13,3400,.014],TUNNEL=[.24,.07,1500,.008],LOBBY=[.8,.4,2600,.022],YARD=[.36,.05,8000,.006];
-  const map=acousticMap([
-    [-7,7,-8,4],[-11.5,-6,-4.5,-1.5],[-18,-10.5,-9,1.5],
-    [-7.5,-3,-13,-7.4],
-    [6.2,11.5,-6.5,-3.5],[10.5,17,-12,-1.5],
-    [1,4.2,-14.2,-7.4],
-    [-9,13,-33,-13.6],[6,12,-37,-32.5]
-  ],[
-    {name:'Boiler house',test:(x,z)=>x<-8.5&&z>-10,surface:'metal',stepWet:.42,rate:.94,room:BOILER},
-    {name:'Site office',test:(x,z)=>x<-2.5&&z<-7.6&&z>-13.7,surface:'wood',stepWet:.12,room:OFFICE},
-    {name:'Fallen passage',test:(x,z)=>x>8.6&&z>-13,surface:'grit',stepWet:.05,rate:.92,room:TUNNEL},
-    {name:'Way out',test:(x,z)=>z<-7.6&&z>-13.8,surface:'stone',stepWet:.3,room:LOBBY},
-    {name:'Yard',test:(x,z)=>z<=-13.8,surface:'grit',stepWet:.05,room:YARD},
-    {name:'Fallen pump hall',test:()=>true,surface:'stone',stepWet:.5,room:HALL}]);
-  PB.map=map;const w=S.world={part:'yard',phase:'wake',near:null,found:[],water:true};
-  S.saved=false;store.set('saved',false);put(0,0);PB.setRoom(...HALL);PB.tone(20000,.01);
-  // It comes down round you. Then your ears ring shut, and slowly open.
-  fx('crash',{x:-5,y:4,z:-3,g:1.5,ref:6,wet:.5});await wait(.35);fx('boom',{x:3,y:3,z:-5,g:1.7,ref:6,wet:.6});await wait(.5);
-  fx('clang',{x:6,y:1,z:3,g:1.0,ref:5,wet:.5});fx('glass',{x:-4,y:2,z:4,g:.7,ref:5,wet:.5});PB.tone(260,.08);await wait(.6);
-  const main=play('ns5_water_steady',{x:5.6,z:-6.6,g:1.5,ref:4.2,wet:.4,loop:true}),spray=play('ep_waterpump',{x:5.6,z:-6.6,y:-.6,g:.45,ref:4,wet:.35,loop:true});
-  const fire=play('fire',{x:-6,z:-20,g:.7,ref:5,wet:.12,loop:true}),sky=play('wind',{x:2,z:-30,y:6,g:.5,ref:9,wet:.05,loop:true}),alarm=play('siren',{x:30,z:-70,y:8,g:.8,ref:12,wet:.5,loop:true});
-  const box=play('mbox',{x:-6,z:-11.8,g:.42,ref:3,wet:.12,loop:true,rate:.94});
-  me_('heart',.34);await wait(1.0);me_('heart',.28);await wait(.9);me_('breath',.4);PB.tone(20000,3.2);await wait(2.2);
-  await say('no_you');
-  const BOX={id:'box',x:-6,z:-11.8},WHEEL={id:'wheel',x:-16.4,z:-6.6},SHAUN={id:'shaun',x:15,z:-10},FINN={x:2.6,z:-12},HATCH={x:9,z:-35.4};
-  const finds=[WHEEL,SHAUN,BOX];
-  S.surveyLandmarks=finds.map(f=>({id:f.id,title:'Something in the ruin',x:f.x,z:f.z,found:false}));
-  let free=true,quiet=null,done=null,choosing=false;
-  const offer=proximityHint();
-  const walk=navigateMap(map,{free:()=>free,speed:2.9,stepGain:.34,onZone:z=>{w.area=z.name;PB.setRoom(...z.room);},onStep:()=>{quiet?.step();}});
-  // The building goes on settling. Each of these is somewhere, and none of them is a signal.
-  let settle=now()+4,knock=now()+3,drip=now()+2,pair=0;
-  const life=tick((dt,t)=>{
-    if(S.mode!=='walk')return;
-    if(t>settle){settle=t+rnd(5,10);const s=pick([['lw_creak',-4,-6,4],['ep_platform_creak',4,2,3],['lw_grit',-13,-3,3],['rattle',-2,3,2]]);fx(s[0],{x:s[1],z:s[2],y:s[3],g:.5,ref:5,wet:.5});}
-    if(t>drip){drip=t+rnd(1.7,3.4);fx(pick(['drip0','drip1']),{x:-13,z:-7,y:-1,g:.6,ref:4,wet:.6});}
-    // He is always there to be heard. The water makes it hard.
-    if(!w.found.includes('shaun')&&t>knock){knock=t+rnd(3.6,5.2);const p=map.route(SHAUN),open=map.sight(me,SHAUN);
-      fx('worker_knock'+(pair++%2),{x:open?SHAUN.x:p.x,z:open?SHAUN.z:p.z,y:open?-1:-.4,g:(w.water&&!open?.34:1.15),ref:5,wet:open?.05:.3,skipMap:true});}
-    const f=finds.find(f=>!w.found.includes(f.id)&&rel(f.x,f.z).d<2.1&&map.sight(me,f));w.near=f?.id||null;
-    if(offer(w.near))bark('da_near');
-  });
-  const found=async id=>{
-    free=false;mode('none');w.found.push(id);w.near=null;const s=S.surveyLandmarks.find(x=>x.id===id);if(s)s.found=true;
-    if(id==='wheel'){
-      for(let i=0;i<3;i++){fx('ns3_wheel_ratchet',{x:WHEEL.x,z:WHEEL.z,g:1,ref:3,wet:.3,rate:1-.05*i});main.fade(1.5-.45*(i+1),.4);main.speed(1-.18*(i+1),.3);await wait(.72);}
-      w.water=false;main.stop(.6);spray.stop(.9);await wait(.5);knock=now()+1.6;
-    }else if(id==='box'){
-      fx('cloth_var1',{fix:true,x:0,z:-.5,g:.5});box.speed(.8,.8);box.fade(.7,.4);await say('nr_yard_box');box.speed(.45,.9);await wait(.9);box.stop(.5);
-      const j=store.get('discoveries',[]);if(!j.some(x=>x.id==='yard-box'))store.set('discoveries',[...j,{id:'yard-box',title:'The music box',line:'nr_yard_box'}]);
-    }else{
-      choosing=true;fx('worker_knock0',{x:SHAUN.x,z:SHAUN.z,y:-1,g:1.2,ref:5,wet:.05});await wait(.9);
-      await say('nr_yard_under',null,{answer:{after:.6,labels:['Pull him out','Leave him']}});
-      const p=await chosen();mode('none');choosing=false;S.saved=p.k==='L';store.set('saved',S.saved);
-      if(S.saved){fx('grate_lifting',{x:SHAUN.x,z:SHAUN.z,y:-.8,g:1.15,ref:4,wet:.06});await wait(1.7);fx('shaun_hand',{fix:true,x:-.1,y:-.28,z:-.45,g:1.1,wet:.03});await wait(.7);fx('worker_air',{x:SHAUN.x-1,z:SHAUN.z+.8,y:-.6,g:1,ref:4,wet:.04});await wait(1.5);}
-      else await wait(.5);
-    }
-    free=true;mode('walk');
-  };
-  const explore=async(goal,radius,line)=>{
-    for(;;){
-      const hit=await until(()=>{
-        if(confirmArrival(goal,radius,map,line))return 'there';
-        if(!take('I'))return false;
-        if(w.near)return w.near;
-        quiet?.toss();return false;
-      });
-      if(hit==='there')return;await found(hit);
-    }
-  };
-  const guide=goal=>()=>{if(w.near){bark('da_near');return;}const p=map.route(goal),a=rel(p.x,p.z).a;bark(Math.abs(a)<.45?'hf':Math.abs(a)>2.2?'hb':a<0?'hl':'hr');};
-  let call=null;
-  try{
-    // Time to find your feet. Finn calls once you have had it, and once more only if you are lost.
-    w.phase='explore';setConfirmGoal(FINN,2,'lw_nearPerson');mode('walk');S.replayAction=guide(FINN);
-    call=callingFrom(map,FINN,'hatch_rap',6.5,{g:.8,after:14});
-    let called=0,callAt=now()+11;
-    const finn=tick((dt,t)=>{if(S.mode!=='walk'||t<callAt||called>1||PB.focus>.15||w.near||rel(FINN.x,FINN.z).d<3)return;
-      const p=map.route(FINN),v=bark('nr_yard_call',{x:p.x,z:p.z,g:1.7,ref:7,wet:.35,skipMap:true});if(v.dur>0){called++;callAt=t+75;}});
-    await explore(FINN,2,'lw_nearPerson');finn();call();
-    free=false;mode('none');S.goal=null;w.phase='finn';
-    const beside={x:FINN.x,z:FINN.z-.9,g:1.3,ref:4,wet:.12};
-    if(S.saved)await say('nr_ride_saved',beside);
-    await say('nr_bike_vault',beside);await say('no_radio',beside);fx('cloth_var1',{fix:true,x:0,z:-.3,g:.5});await wait(.5);
-    // Quiet ground. Nothing else is said unless you are heard.
-    quiet=quietGround(map,{posts:[{x:-5,z:-25},{x:9,z:-25}],cover:{sound:'pipe_steam',x:-3,z:-18,on:[5.2,6.4],off:[3,4.2],g:1.7},inside:(x,z)=>z<-15.5&&z>-33,back:{x:2.6,z:-12},free:()=>free});
-    await wait(1.3);S.aid='nr_yard_guard';await say('nr_yard_guard',beside);
-    w.phase='yard';setConfirmGoal(HATCH,2.1,'da_near');free=true;mode('walk');S.replayAction=guide(HATCH);
-    call=callingFrom(map,HATCH,'ns6_hatch_locator',4.6,{g:1.15,after:.8});
-    await explore(HATCH,2.1,'da_near');
-    free=false;mode('none');S.goal=null;w.phase='hatch';
-  }finally{call?.();quiet?.stop();walk();life();S.replayAction=null;S.nav=null;S.surveyLandmarks=null;}
-  if(!w.found.includes('shaun')||!S.saved){await say('no_left');}
-  for(const s of [main,spray,fire,box])s.stop(.4);
-  fx('ep_hatch',{x:HATCH.x,z:HATCH.z,g:1.1,ref:4,wet:.2});sky.stop(1);alarm.stop(1);await wait(1.2);PB.map=null;
-  const theme=play('mdark',{mode:'music',g:.48,loop:false});
-  await wait(1.1);await say('op_title');await wait(.4);theme.stop(.6);me_('woosh',.3);await wait(.6);silence(.35);
-} });
+SC.push({name:'The lesson',need:()=>[],async go(){}});
 
 // ------------------------------------------------------------------ 1. the ride
 /* A single vehicle. The pulse rates of the recorded quad are the
@@ -1062,7 +959,7 @@ function navigateMap(map,{free=()=>true,speed=3,stepGain=.48,onStep,onZone=()=>{
 function quietGround(map,{posts,cover,inside,back,free=()=>true,hearing=11,stoneLine='nr_cover_stone',voice={who:['nr_watch_listen','nr_watch_there'],calm:'nr_watch_reset'}}){
   const w=S.world,at={x:posts[0].x,z:posts[0].z};
   let post=1%posts.length,pause=0,stepIn=.4,keys=now()+2,target=null,until_=0,react=0;
-  let covered=false,nextChange=now()+1.2,roar=null,coverEnds=0;
+  let covered=false,nextChange=cover?now()+1.2:Infinity,roar=null,coverEnds=0,hidden=0;
   let wary=0,heardAt=-99,stone=null,throwAt=0,busy=false,falls=0,closed=false;
   const q=w.quiet={covered:false,inside:false,looking:false,guard:at,throws:0,heard:0,falls:0};
   const span=v=>Array.isArray(v)?rnd(...v):v;
@@ -1094,7 +991,8 @@ function quietGround(map,{posts,cover,inside,back,free=()=>true,hearing=11,stone
     if(moved&&stepIn<=0){stepIn=rnd(.72,.80);fx(pick(BOOTS),{x:at.x,z:at.z,y:-1.3,g:target?1.05:.82,ref:4.6,wet:.24,mode:'poi',rate:rnd(.98,1.02)});}
     if(t>keys){keys=t+rnd(2.4,4.1);fx('warden_keys'+pick([0,1,2]),{x:at.x,z:at.z,y:-.35,g:.5,ref:4.2,wet:.2,mode:'poi'});}
     if(wary&&t-heardAt>5.5)wary=0;
-    Object.assign(q,{covered:covered||!!stone||!!target&&!q.suspect,inside:inside(me.x,me.z),looking:!!target,wary});
+    if(hidden&&t>hidden){hidden=0;me_('heart',.3);}
+    Object.assign(q,{covered:covered||t<hidden||!!stone||!!target&&!q.suspect,inside:inside(me.x,me.z),looking:!!target,wary});
     if(!target)q.suspect=false;
   });
   // Called for every footfall. Two uncovered steps in his hearing make him ask; carrying on gives you away.
@@ -1118,7 +1016,7 @@ function quietGround(map,{posts,cover,inside,back,free=()=>true,hearing=11,stone
     PB.tone(20000,.9);await wait(.5);
     // The words come back on the second and every other time after that, not every time.
     if(falls%2===0&&S.aid&&!closed)await say(S.aid);
-    nextChange=now()+.6;busy=false;if(!closed)mode('walk');
+    nextChange=cover?now()+.6:Infinity;hidden=0;busy=false;if(!closed)mode('walk');
   }
   // One control: face a direction and throw. It lands where that direction is clear.
   function toss(){
@@ -1129,7 +1027,9 @@ function quietGround(map,{posts,cover,inside,back,free=()=>true,hearing=11,stone
     stone={at:t+.28+r*.035,to:{x:me.x+Math.sin(me.h)*r,z:me.z-Math.cos(me.h)*r}};
     return true;
   }
-  return {step,toss,state:q,stop(){closed=true;stop();roar?.stop(.4);w.quiet=null;}};
+  // Cover you made yourself. He goes to where it came from.
+  const hide=(seconds,place)=>{hidden=now()+seconds*soft();wary=0;q.covered=true;if(place){target={...place};until_=now()+seconds*.8;react=now()+.7;q.suspect=false;}};
+  return {step,toss,hide,state:q,stop(){closed=true;stop();roar?.stop(.4);w.quiet=null;}};
 }
 /* One room to cross with someone listening in it. Stones and cover, no lines but the first hint. */
 async function quietCrossing({rects,zones,start,goal,sound,every=4.4,soundGain=1.15,posts,cover,inside,back=start,hint,radius=2.1,speed=2.9,hearing=11}){
@@ -2801,7 +2701,7 @@ SC.push({ name: 'The crypt', need: () => [...V('u4b','u4c','u6','u7','u8b','u10'
 } });
 
 // ------------------------------------------------------------------ 6. the tune lock
-SC.push({ name: 'The tune lock', need: () => [...V('kb',/^nu_k_/,/^n3u_k_/), 'nave','lw_church','ep_shutter','chime0','chime1','chime2','key_touch0','key_touch1','key_touch2',
+SC.push({ name: 'The tune lock', need: () => [...V('kb','nr_lock_memory',/^nu_k_/,/^n3u_k_/), 'nave','lw_church','ep_shutter','chime0','chime1','chime2','key_touch0','key_touch1','key_touch2',
   'key_jam','key_bar0','key_bar1','key_bar2','clunk','lesson_door', 'boot0', 'boot1', 'boot2', 'boot3', 'boot4'], async go() {
   PB.setRoom(1.65,.36,2400,.026);put(0,0);
   // After the pumps and pursuit, this lock is an almost silent human-sized
@@ -2884,13 +2784,16 @@ SC.push({ name: 'The tune lock', need: () => [...V('kb',/^nu_k_/,/^n3u_k_/), 'na
   // Preserve the learned dispatch call and the supplied closing pattern.
   const a=Math.floor(rnd(0,3)),b=(a+pick([1,2]))%3,learned=!!store.get('epic.listening.dispatch',false);
   world.knownCall=learned;
+  // The last bar is the tune from the schoolroom. It gives the first two notes and waits.
+  const taught=!!store.get('epic.chapelLessonClue',false);
   const rounds=[learned?[2,0,1]:[a,b,3-a-b],learned?[2,1,0]:[b,b,a,3-a-b],[0,1,2,1,0]];
   for(let r=0;r<rounds.length;r++){
-    const seq=rounds[r];world.round=r+1;world.misses=0;world.guided=false;
+    const seq=rounds[r],memory=taught&&r===2;world.round=r+1;world.misses=0;world.guided=false;world.memory=memory?seq:null;
+    if(memory)await say('nr_lock_memory');
     listen=true;bed.fade(.008,.16);air.fade(.01,.16);
     let slow=false;
     for(;;){
-      await hear(seq,r,slow);
+      await hear(memory&&world.misses<2&&!world.replays?seq.slice(0,2):seq,r,slow);
       const outcome=await answer(seq);
       if(outcome==='done')break;
       activeRing?.stop(.09);world.phase='retry';slow=true;
@@ -4031,12 +3934,16 @@ SC.push({name:'Little brother',need:()=>[...V(/^e[1-57]$/,'h1','h2','h5',/^n[1-7
 const EPIC_ORDER=[]; const epicByAnchor=new Map();let epicFinalEscape=null,epicFinalEscapeNeed=null,epicWardCoda=null,epicWardCodaNeed=null;
 const epicAPI={PB,SC,S,quietGround,quietCrossing,callingFrom,listenHere,releaseLatch,proximityHint,store,mode,held,take,registerMode,clearInput,say,bark,caption,uncap,play,fx,footstep,strides,me_,put,tick,wait,until,rel,acousticMap,navigateMap,routeCue,choose,chosen,clamp,rnd,pick,soft,pace,BOOTS,V,arena,FIGHTFX,combatSay,setConfirmGoal,confirmArrival};
 for(const make of PB.epicParts||[]){const part=make(epicAPI);for(const ch of part.chapters||[]){if(!(ch.after>=0&&ch.after<=9)||typeof ch.go!=='function')throw Error('Invalid epic chapter '+ch.id);const id=SC.length;SC.push(ch);const list=epicByAnchor.get(ch.after)||[];list.push(id);epicByAnchor.set(ch.after,list);}
+  if(part.opening)SC[0]=part.opening;
   if(part.finalEscape){epicFinalEscape=part.finalEscape;epicFinalEscapeNeed=part.finalEscapeNeed;}if(part.wardCoda){epicWardCoda=part.wardCoda;epicWardCodaNeed=part.wardCodaNeed;}}
 if(epicFinalEscapeNeed||epicWardCodaNeed){const original=SC[10].need;SC[10].need=()=>[...original(),...(epicFinalEscapeNeed?.()||[]),...(epicWardCodaNeed?.()||[])];}
-for(let i=0;i<11;i++)EPIC_ORDER.push(i,...(epicByAnchor.get(i)||[]));
-// The quad ride is out of the story. Its scene and its sounds are kept, so it can
-// come back: remove this line. A game saved during it carries on at the Floodline.
-EPIC_ORDER.splice(EPIC_ORDER.indexOf(1),1);
+/* The story in playing order. Left out, with their code and sounds kept so they can
+   come back by adding them here: 'The ride' (1) and 'The Listening Chapel' (epb-chapel),
+   whose lessons are now the opening. MOVED says where a game saved in one carries on. */
+const byId=id=>typeof id==='number'?id:SC.findIndex(v=>v.id===id);
+EPIC_ORDER.push(...[0,'epE-yard','epA-flood','epE-water','epA-rail',2,3,'epA-listen',4,'epb-register',5,'epb-works',6,'epE-tank','epD-ward',7,'pressure-tunnels','broken-signal-tower',8,9,10].map(byId));
+if(EPIC_ORDER.includes(-1))throw Error('A chapter in the running order does not exist');
+PB.epicMoved={1:byId('epA-flood'),[byId('epb-chapel')]:byId('epE-tank')};
 const extraFoley={1:['ns_wind_shear'],2:['ns_relay_chatter'],5:['ns_pipe_drip'],15:['ns_pump_cavitation'],10:['ns_rope_tension']};
 const surveySounds=['ns_survey_knock0','ns_survey_knock1','v_no_survey_hint','v_no_survey_empty','v_n5o_bearing_ahead','v_n5o_bearing_behind','v_n5o_bearing_left','v_n5o_bearing_right'];
 for(const [i,sc] of SC.entries()){
@@ -4050,7 +3957,7 @@ for(const [i,sc] of SC.entries()){
 const stroll=(...floors)=>floors.flatMap(s=>[s,s+'_turn']);
 const allGaits=(...floors)=>[...stroll(...floors),...floors.map(s=>s+'_run')];
 const chapterFeet={
-  0:stroll('stone','metal','wood','grit'),1:['grit_run','grit','stone'],
+  0:stroll('stone','wood','soft','wet'),1:['grit_run','grit','stone'],
   2:stroll('stone','wood','grit'),
   3:stroll('stone','wood','metal','soft'),
   4:[...stroll('stone','wet'),'wood'],
@@ -4061,9 +3968,11 @@ const chapterFeet={
   13:stroll('stone','wood','soft'),14:stroll('stone','wood','soft'),
   15:stroll('metal','wet'),16:stroll('stone','wood'),
   17:['metal','stone','wet'],18:stroll('metal','wood','stone'),
-  19:[...stroll('metal','stone','soft','wood'),'stone_run']
+  19:[...stroll('metal','stone','soft','wood'),'stone_run'],
+  'epE-yard':stroll('stone','metal','wood','grit'),'epE-water':stroll('grit','wood'),'epE-tank':stroll('metal')
 };
-for(const [i,stems] of Object.entries(chapterFeet)){
+for(const [key,stems] of Object.entries(chapterFeet)){
+  const i=/^\d/.test(key)?+key:byId(key);
   const names=stems.flatMap(s=>STEP_SETS['st_'+s]);
   if(stems.includes('wet'))names.push(...soleSounds);
   if(stems.length)names.push('heart','cloth');
