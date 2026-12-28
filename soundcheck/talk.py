@@ -8,6 +8,8 @@ def clear(b,a,z,on):
     f=np.arange(max(0,a),min(b.n,z));near=np.arange(max(0,a-200),min(b.n,z+200));near=near[~on[near]]
     if len(f)<10:return None
     S=b.m[f].mean(0);N=np.percentile(b.m[near],60,axis=0) if len(near)>25 else np.percentile(b.m[f],6,axis=0)
+    if len(f)>60 and len(near)>25:               # the gaps between syllables show a background that dips under the voice
+        q=np.percentile(b.m[near],25,axis=0);N=np.minimum(N,np.percentile(b.m[f],25,axis=0)*N/np.maximum(q,1e-9))
     N=np.maximum(N,1e-8);sn=10*np.log10(np.maximum(S-N,1e-9)/N);return float((np.clip((sn+15)/30,0,1)*IMP).sum())
 def pacing(p):
     b=p.b;talk=p.talk;dur=p.dur;on=np.zeros(b.n,bool)

@@ -88,6 +88,12 @@ def mix():
         it=[(3+i*8,x) for i,(k,x) in enumerate(L[:8])];p=place(f'snr{snr}',put(70,it,-22-snr,(150,7000)))
         V[snr]=float(np.median([K.clear(p.b,int(t*FPS),int((t+len(x)/R)*FPS),near(p,it)) for t,x in it]))
     ok('speech gets less clear as noise rises','falling',[round(v,2) for v in V.values()],all(a>b for a,b in zip(V.values(),list(V.values())[1:])));ok('clear speech passes, buried speech fails','over and under 0.45',f'{V[8]:.2f} and {V[-8]:.2f}',V[8]>.45>V[-8])
+    it=[(3+i*8,x) for i,(k,x) in enumerate(L[:8])];duck=[]
+    for depth in (0,18):                                                  # a loud background that dips under each line, or doesn't
+        y=put(70,[],-14,(150,7000));v=put(70,it,-90)
+        for t,x in it:a,b=int((t-.1)*R),int((t+len(x)/R+.1)*R);y[a:b]*=10**(-depth/20)
+        p=place('dip',v+y);duck.append(float(np.median([K.clear(p.b,int(t*FPS),int((t+len(x)/R)*FPS),near(p,it)) for t,x in it])))
+    ok('a background that dips under the voice is given credit','under 0.45, then over',[round(v,2) for v in duck],duck[0]<.45<duck[1])
     k=sound(pick(r'st_stone\d')[0]);hits=np.arange(3,60,2.9)
     for g,want in ((.5,0),(.012,1)):
         p=place('cue',put(64,[(t,k*g) for t in hits],-34,(100,9000)));p.cues=[(t,'tap') for t in hits]+[(t,'tap2') for t in ()];K.cues(p);c=p.cue['tap'];ok('a loud knock is heard' if not want else 'a faint knock under noise is caught',f'{want:.0%} lost',f"{c['lost']/c['n']:.0%} lost",abs(c['lost']/c['n']-want)<.2)
