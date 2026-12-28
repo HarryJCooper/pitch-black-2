@@ -1,4 +1,4 @@
-# Next version
+# Version 1.10.0 (28 December 2026)
 
 **The game's own voice**
 - From Play until the title page, Finn reads the controls, the choices and the pause page. The device's voice only says what has no recording. The lines are the `rd_` ones in `pass10/lines.json`, and the game finds them by their words, so change a sentence in `touch.js` and there together. `node tests/voices.cjs` lists any that are missing.
