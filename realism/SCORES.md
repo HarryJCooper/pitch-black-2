@@ -4,6 +4,8 @@ From 2.2 on the score has two more columns and four more rooms: thin (bass that 
 
 From 2.3 on there are two more columns, both found after Harry heard a strange short flutter in Hush. repeat: an echo that comes back at an even spacing, which no real corridor or stairway here does. walk: a steady note heard while walking, and how much of it the moving echoes spoil. 2.2 was scored again with them; 2.1 and older were not.
 
+2.3.1 only changes the tank (`tank`): what is left of its repeat is half as strong, with the same decay. The other rooms are untouched, so it was not scored again.
+
 | version | date | score | decay | direct | ears | thickness | clarity | treble | thin | air | repeat | walk | what changed |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2.3 | 28 Dec 2026 | 0.81 | 0.72 | 1.34 | 0.36 | 0.66 | 1.39 | 2.44 | 0.05 | 0.04 | 0.00 | 1.05 | no repeat between hard walls unless a place asks; first echoes glide as you walk instead of stepping; none from a wall that is between you and the sound; the tank no longer repeats itself |
