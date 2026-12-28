@@ -48,13 +48,15 @@ def against(r,R,k=5):
     """The real spaces nearest in ring, by ratio. past: dB beyond the brightest of them, 0 when inside what they do."""
     q=sorted(spaces(R),key=lambda o:abs(np.log(o['ring']/r['ring'])))[:k];past=np.maximum(r['tilt']-np.nanmax([o['tilt'] for o in q],0),0);h=np.nanmedian([o['highs'] for o in q],0);t=np.nanmedian([o['tilt'] for o in q],0);far=abs(np.log(q[k//2]['ring']/r['ring']))>np.log(1.6)
     return dict(highs=h,over=r['tilt']-t,past=past,near=[o['name'] for o in q],far=far)
-def places(o):
-    """A busy computer drops moments of the recording, so each click is looked for from just after the last one."""
+def cuts(o):
+    """Each place's click and what follows. A busy computer drops moments of the recording, so each click is looked for from just after the last one."""
     x=np.fromfile(o+'.f32',np.float32).reshape(-1,2).astype(float);a=abs(x).max(1);R=json.loads(Path(o+'.json').read_text());last=-SR
     for k,r in enumerate(R):
         i=max(last+int(1.2*SR),int((r['at']-4)*SR),0);j=int((r['at']+.4)*SR);w=a[i:j]
         if len(w)<SR//4 or w.max()<1e-5:yield r['name'],None;continue
-        at=i+int(np.argmax(w>.3*w.max()));last=at;y=x[max(0,at-480):at+int((r['secs']-.3)*SR)];yield r['name'],dict(look(y),click=float(w.max()),late=round(at/SR-r['at'],2))
+        at=i+int(np.argmax(w>.3*w.max()));last=at;y=x[max(0,at-480):at+int((r['secs']-.3)*SR)];yield r['name'],(y,float(w.max()),round(at/SR-r['at'],2))
+def places(o):
+    for n,c in cuts(o):yield n,c and dict(look(c[0]),click=c[1],late=c[2])
 def test(folder):
     rng=np.random.default_rng(3);bad=0
     for name,T in(('stone hall',[3.4,3.2,3,2.8,2.2,1.5,.8]),('same at every pitch',[2]*7),('small room',[.7,.6,.5,.5,.45,.4,.3]),('highs last longest',[1,1,1,1,1.5,2,2.5])):

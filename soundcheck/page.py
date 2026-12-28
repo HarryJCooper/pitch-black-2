@@ -2,7 +2,7 @@
 import json,sys
 from pathlib import Path
 from html import escape as h
-KIND={'space':'Where am I?','size':'How big is it?','side':'Left and right','words':'Can you hear the words?','cue':'Can you hear what matters?','pace':'Pace','voice':'Voices'}
+KIND={'brrr':'flutter','space':'Where am I?','size':'How big is it?','side':'Left and right','words':'Can you hear the words?','cue':'Can you hear what matters?','pace':'Pace','voice':'Voices'}
 mm=lambda s:f'{int(s//60)}:{int(s%60):02}'
 CSS='''
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0d);--ink:light-dark(#111,#f1f1ef);--soft:light-dark(#5b5b5b,#a5a5a2);--line:light-dark(#dcdcda,#2e2e30);--talk:light-dark(#f47230,#e76624);--do:light-dark(#257de0,#338ced);--rest:light-dark(#e6e6e3,#29292b);--hot:light-dark(#b3261e,#ff8a80)}
