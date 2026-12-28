@@ -19,3 +19,8 @@ w=np.zeros(sr*4)
 for i in range(20):
     k=click(3300 if i%2 else 2700,0,.0022,1.4,3)[:2400];a=int(i*sr*.2);w[a:a+len(k)]+=k*(1 if i%2 else .75)
 write(O/'watch.wav',sr,(w/abs(w).max()*.6*32767).astype('<i2'))
+# Wind in a telegraph wire: a note made of noise, rising and falling with the gusts.
+n=sr*12;t=np.arange(n)/sr;hz=np.fft.rfftfreq(n,1/sr);wire=0
+for f,a,w in((392,1,1/12),(588,.5,2/12),(784,.4,3/12)):
+    y=np.fft.irfft(np.fft.rfft(r.standard_normal(n))*np.exp(-((hz-f)/5)**2),n);wire+=a*y/abs(y).max()*(.55+.45*np.sin(2*np.pi*w*t+f))
+write(O/'wire.wav',sr,(wire/abs(wire).max()*.6*32767).astype('<i2'))
