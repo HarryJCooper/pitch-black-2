@@ -128,7 +128,23 @@ def groan():      # tons of iron, thinking about it
     for a,f,p in ((.5,86,-.7),(3.4,61,.6),(6.2,104,-.2),(8.8,73,.8),(10.6,92,-.8)):
         n=int(3.2*R);q=np.arange(n)/n;c=np.cumsum(f*(1+.22*np.sin(np.pi*q*1.5)))/R;around(y,a,sum(np.sin(2*np.pi*c*k)*g for k,g in ((1,1),(2.31,.6),(3.87,.45),(5.9,.3)))*np.sin(np.pi*q)**1.5,p)
     return y
-MAKE=dict(school=school,rubble=rubble,sluice=sluice,night=night,rail=rail,arcade=arcade,radio=radio,organ=organ,clerks=clerks,turbine=turbine,breath=breath,locks=locks,howl=howl,wires=wires,rain=rain,alarm=alarm,gears=gears,groan=groan)
+def tombs():      # stone bottles under the floor, each blown across at its own depth, and drops landing in them
+    y=both(lambda:.25*noise(35,90))
+    for f,p in ((131,-.8),(98,.7),(165,.1)):
+        x=noise(f*.98,f*1.02,0,.03)*slow(.08,.3,1)**1.5+.35*noise(f*1.5,f*6,-3)*slow(.08,.3,1)**2;y+=x[:,None]*np.array([np.sqrt((1-p)/2),np.sqrt((1+p)/2)])
+    for a,f,p in ((.7,720,-.6),(2.9,540,.7),(4.1,860,.2),(6.6,610,-.9),(8.3,930,.9),(9.4,540,.7),(11.2,720,-.6)):
+        n=int(.5*R);q=np.arange(n)/R;around(y,a,3*np.sin(2*np.pi*np.cumsum(f*(1+.6*np.exp(-q/.02)*0+.25*np.minimum(1,q/.05)))/R)*np.exp(-q/.07)*np.minimum(1,q/.002),p)
+    return y
+def street():     # awnings slapping overhead, and strings of little shop bells in the same wind
+    y=np.zeros((N,2));g=slow(.12,.4,.85)
+    for f,pan in ((2.6,-.7),(3.4,.75),(2.1,0)):
+        a=rng.uniform(0,.4)
+        while a<T:
+            around(y,a,g[int(a*R)%N]*1.3*burst(120,1100,.045),pan);a+=rng.normal(1/f,.07)
+    for _ in range(46):
+        a=rng.uniform(0,T);around(y,a,.8*g[int(a*R)]*ping(rng.choice([2093,2349,2637,3136,3520]),.22,((1,1),(2.76,.4))),rng.uniform(-1,1))
+    return y+both(lambda:.10*noise(400,2500))*g[:,None]
+MAKE=dict(school=school,rubble=rubble,sluice=sluice,night=night,rail=rail,arcade=arcade,radio=radio,organ=organ,clerks=clerks,turbine=turbine,breath=breath,locks=locks,howl=howl,wires=wires,rain=rain,alarm=alarm,gears=gears,groan=groan,tombs=tombs,street=street)
 if __name__=='__main__':
     f=np.maximum(hz,1)**2;A=1.2589*12194**2*f**2/((f+20.6**2)*np.sqrt((f+107.7**2)*(f+737.9**2))*(f+12194**2));A[0]=0;rows=[]
     for i,(k,fn) in enumerate(MAKE.items()):
