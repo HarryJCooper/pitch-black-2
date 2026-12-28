@@ -5,14 +5,14 @@
     "original composition or procedural / sourced CC0 replacement": 32,
     "CC0 recorded Foley, edited and mixed": 415,
     "inherited CC0 identified waveform": 17,
-    "Original environmental effect, Sound, edited and mixed": 143,
+    "Original environmental effect, Sound, edited and mixed": 142,
     "locally generated original procedural nonmusical SFX": 11,
-    "original procedural overnight Foley": 8,
-    "original composition or procedural nonmusical SFX": 20
+    "original composition or procedural nonmusical SFX": 21,
+    "original procedural overnight Foley": 8
   },
   "packCount": 177,
   "maxPackBytes": 4202281,
-  "totalEncodedBytes": 251850643,
+  "totalEncodedBytes": 251398391,
   "exactHashCoverage": true,
   "nativeFLAC": true,
   "permissiveLibFLACFallback": true,

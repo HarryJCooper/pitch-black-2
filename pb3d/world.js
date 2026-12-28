@@ -143,7 +143,7 @@ const PBSpace=(()=>{
       const k=rooms*rooms*db(25*Math.abs((t.start.under||0)-(q.under||0)))**2;if(a.home===a.here)e+=a.here.E[1]*a.far**2*k;else{e+=(a.into*db(Math.max(0,a.air?.loss[1]||0)))**2*a.here.E[1]*k;const s=this.spill(t,a.home);if(s)e+=(s.amp*db(s.loss[1]))**2*a.home.E[1]*k}
       return{e,from:from||{x:q.x,z:q.z},a}}
     /* metres to the first surface on each side, looking through open doorways */
-    around(x,z){const step=(dx,dz)=>{let d=0;const a={x,z};while(d<28){const n=d+.5;const s=this.see(a,{x:x+dx*n,z:z+dz*n});if(!s||s.doors.some(o=>o.open<.5))break;d=n}let lo=d,hi=d+.5;for(let i=0;i<4;i++){const m=(lo+hi)/2,s=this.see(a,{x:x+dx*m,z:z+dz*m});if(s&&!s.doors.some(o=>o.open<.5))lo=m;else hi=m}return Math.max(.3,lo)};return{left:step(-1,0),right:step(1,0),front:step(0,-1),back:step(0,1)}}
+    around(x,z){const step=(dx,dz)=>{let d=0;const a={x,z};while(d<28){const n=d+.5;const s=this.see(a,{x:x+dx*n,z:z+dz*n});if(!s||s.doors.some(o=>o.open<.5))break;d=n}let lo=d,hi=d+.5;for(let i=0;i<8;i++){const m=(lo+hi)/2,s=this.see(a,{x:x+dx*m,z:z+dz*m});if(s&&!s.doors.some(o=>o.open<.5))lo=m;else hi=m}return Math.max(.3,lo)};return{left:step(-1,0),right:step(1,0),front:step(0,-1),back:step(0,1)}}
   }
   /* a steady note between two walls has loud and silent places, half a wavelength apart: hum {hz, along:'x' or 'z', from: where the wall is} */
   const hum=(h,p)=>h?Math.max(.05,Math.abs(Math.cos(2*Math.PI*h.hz/343*(p[h.along||'x']-(h.from||0))))):1;
@@ -198,8 +198,8 @@ const PBWorld=(()=>{
         const a=clamp(shape,-2.2,2.2)*2*loud(f)*boom/Math.sqrt(sr*many)/Math.sqrt(1+(f/join)**8),d=Math.exp(-6.91*8/(lasts(f)*sr)),w=2*Math.PI*f*8/sr,c=2*Math.cos(w)*d,turn=.25*rnd()*f/250;let y1=0,y2=-a*Math.sin(w)/d,z1=a*Math.sin(turn),z2=a*Math.sin(turn-w)/d;
         for(let q=0;q<few;q++){const y=c*y1-d*d*y2,z=c*z1-d*d*z2;l[q]+=y1;h[q]+=z1;y2=y1;y1=y;z2=z1;z1=z}}
       for(const [slow,out] of [[l,L],[h,R]])for(let q=0,i=0;q<few-3;q++){const p=q?slow[q-1]:0,a=slow[q],b=slow[q+1],e=slow[q+2];for(let j=0;j<8&&i<n;j++,i++){const u=j/8;out[i]+=a+.5*u*(b-p+u*(2*p-5*a+4*b-e+u*(3*(a-b)+e-p)))}}}
-    /* two hard walls facing each other: a clap goes back and forth between them, each pass duller and more blurred than the last */
-    const near=Math.min(X,Z),flat=r.flutter??(shut&&Math.max(...PBSpace.materials[r.wall]?.soak||[1])<.12&&near>1.6&&near<6&&Math.max(X,Z)>near*2.5?.62:0);
+    /* only where a place asks for it: a clap going back and forth between two hard walls, each pass duller and more blurred than the last. An even repeat is heard as a buzz on every voice and footstep, and the real corridors and stairs we have recordings of show none, so no room gets it by itself */
+    const near=Math.min(X,Z),flat=r.flutter||0;
     if(flat){const gap=2*near/343*sr,ks=r.wall==='tile'||r.wall==='metal'?1:.8,grain=new Float64Array(400);for(let j=0;j<400;j++)grain[j]=j?rnd():1.5;
       for(let h=1;h*gap<n-400&&Math.pow(flat,h)>.002;h++){const i=Math.floor(h*gap),long=Math.min(80,5+h*2.5),t=h*gap/sr,gone=20*h*Math.log10(1/flat),dull=o=>PBSpace.OCT[o]/Math.pow(10,Math.max(0,60*t/T[o]-gone)/40),k=1-Math.exp(-2*Math.PI*Math.min(4500,dull(6),dull(7))/sr) /* no pitch outlasts what the room itself allows */,a=.42*ks*Math.pow(flat,h)/Math.sqrt(long*.35)/Math.sqrt(k);let l1=0,l2=0;for(let j=0;j<400;j++){l1+=k*(grain[j]*Math.exp(-j/long)-l1);l2+=k*(l1-l2);const y=a*l2;L[i+j]+=y*(h&1?1:.45);R[i+j]+=y*(h&1?.45:1)}}}
     return b}
@@ -308,7 +308,7 @@ const PBWorld=(()=>{
     /* what is round the listener: the walls near by, and how much of the next room is already here */
     around(){const e=this.ear,sp=this.space,L=this.here;
       if(this.near()&&(this.turn%4===1||this.turn<3)){ /* the nearest surfaces, for the first echoes */
-        const a=sp.around(e.x,e.z),p=this.push,fl=sp.ground(e.x,e.z),k=.62+.17*p,key=[a.left,a.right,a.front,a.back,L.id,fl,p].map(v=>typeof v==='number'?v.toFixed(1):v).join();
+        const a=sp.around(e.x,e.z),p=this.push,fl=sp.ground(e.x,e.z),k=.62+.17*p,key=[a.left,a.right,a.front,a.back,L.id,fl,p].map(v=>typeof v==='number'?v.toFixed(2):v).join();
         if(key!==this.box){this.box=key;const soak=PBSpace.materials[L.wall]?.soak[2]??.1;this.walls({...a,up:Math.max(.4,L.high-e.y),down:e.y,walls:L.open||L.dead?0:Math.min(.94,L.back(L.wall,k)),floor:L.dead?0:Math.min(.9,L.back(fl,.62)),hz:clamp(9000*(1-soak)**2,1200,8000)})}}
       /* near an open doorway you begin to hear the next room as if you were in it */
       const share=new Map([[L,1]]);for(const d of sp.doors){const o=d.a===L.id?d.b:d.b===L.id?d.a:null;if(!o)continue;const n=d.across==='x'?'z':'x',away=Math.abs(e[n]-d.at[n]),side=Math.max(0,Math.abs(e[d.across]-d.at[d.across])-d.w*.3);const s=.5*d.open*clamp(1-Math.hypot(away,side*1.5)/1.1,0,1),r=sp.byId[o];if(s>0){share.set(r,Math.max(share.get(r)||0,s));share.set(L,Math.min(share.get(L),1-s))}}
@@ -327,6 +327,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);return new World(ctx,o)}
-  return{create,World,ring,reply,wire,cutoff,version:'2.2'};
+  return{create,World,ring,reply,wire,cutoff,version:'2.3.1'};
 })();
 globalThis.PBWorld=PBWorld;

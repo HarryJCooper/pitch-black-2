@@ -6,10 +6,14 @@
 - Fifteen lines are cut and eight directions wait until you stop making progress (`CUT` and `LATER` in `game.js`).
 - `python3 soundcheck/script-pace.py . OUT` says how much of each chapter is talk, line by line, from a `record-main.sh` recording.
 
+**iPhone**
+- iOS can stop a game's audio clock while still calling it running, which leaves everything waiting in silence. The app now notices within a second and starts it again (`ios/Shared/GameView.swift`). Found in Hush, on a phone, after going back to the title.
+
 **Echo**
 - In the chapters outside the acoustic world, every pitch used to ring for the same time, which sounds like hiss. Now each fades as it does in 37 measured rooms (`realism/measured.json`): in the largest, 8 kHz goes in about a third of the time of 1 kHz. Early echoes are blurred by the wall instead of being clicks.
 - Room echoes no longer come back at an even beat, which could be heard as a flutter behind footsteps and taps. `node soundcheck/flutter.cjs` checks every room: 20 of 126 repeated in 1.10.0, and now only three almost silent ones do. Voices across the water lost their short second copy, and no room in the acoustic chapters adds a flutter of its own.
-- The crypt, the Lantern House and Under the bells use acoustic engine 2.2. See `realism/`.
+- The market murmur and the tower wind each had a faint beat of their own, ten times a second. `pass10/unbeat.py` takes it out of the murmur and makes the wind again.
+- The crypt, the Lantern House and Under the bells use acoustic engine 2.3.1, whose echoes glide as you walk and whose tank doesn't repeat itself. See `realism/`.
 
 # Version 1.10.0 (28 December 2026)
 

@@ -4824,7 +4824,6 @@
         "channel": 0
       }
     ],
-    "source_pack": 14,
     "made_by": "pass9/district.py",
     "manifest": "rights/original-effects.json",
     "description": "Side queue under the arch. A few small clacks over the background murmur.",
@@ -4833,8 +4832,10 @@
     "rate": 48000,
     "channels": 1,
     "frames": 569294,
-    "encoded_sha256": "c65419b8691745b5828505bf7a11e412a22b16b75cf11b6dbf503a2c554adf75",
-    "processedPCM_SHA256": "9bbf45ced64ade7b855fe41c61d611f535a916c3792bf39222aab43751a606cd"
+    "encoded_sha256": "b86dbb7b39b37c46665b59747c7e03fbb7b6d9486489b4b94527cb6755c2c634",
+    "processedPCM_SHA256": "43453dda389e389536ec5c56f4bab717ea097cef02d6d000aed5e855f26e6012",
+    "edited_by": "pass10/unbeat.py",
+    "source_pack": 80
   },
   "lw_market_rustle": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -5897,27 +5898,9 @@
     "processedPCM_SHA256": "746accdd1b16092d230026329a6fa212202004db02e85276089775e0d75302db"
   },
   "ep_wind_tower": {
-    "class": "Original environmental effect, Sound, edited and mixed",
-    "source": [
-      {
-        "id": "studio-skywind",
-        "sha256": "4847263c65de3d8830f688f1e7da26039bf1a910a99ec7d215f2a8d8eb6b87d9",
-        "provider": "Sound",
-        "start_seconds": 1.63,
-        "end_seconds": 18.83,
-        "channel": 1
-      },
-      {
-        "id": "wmc-16918997",
-        "sha256": "cc585200603027ca808ab68ab4b381d1a828c55d58f010222f5ff687929d084d",
-        "license": "CC0-1.0",
-        "start_seconds": 87.81,
-        "end_seconds": 105.01,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 16,
-    "made_by": "pass9/gantry.py",
+    "class": "original composition or procedural nonmusical SFX",
+    "source": "Original synthesis from noise; no recording used",
+    "made_by": "pass10/unbeat.py",
     "manifest": "rights/original-effects.json",
     "description": "Wind directly across the exposed footbridge, to the side that needs bracing.",
     "duration": 17.094916666666666,
@@ -5925,8 +5908,11 @@
     "rate": 48000,
     "channels": 1,
     "frames": 820556,
-    "encoded_sha256": "e8be05e9660b498353bbaf96374bc7d6ddfa539a52f7ecca2eaffec1f311c9bf",
-    "processedPCM_SHA256": "ac71cbac4f4ba8637e8eea702579d0d9c8de3374f657303bc4d5e6e8c769ff7e"
+    "encoded_sha256": "b9d26e7e7a3c9cb21acbe3eb6bb61f7b788fadd1ed81c10763543fbb3d35c79e",
+    "processedPCM_SHA256": "af96247d8584d1ee29076f4923182295a68d71892cd4d88d0081d602b189ba1a",
+    "edited_by": "pass10/unbeat.py",
+    "license": "Original work",
+    "source_pack": 101
   },
   "ep_platform_creak": {
     "class": "CC0 recorded Foley, edited and mixed",
