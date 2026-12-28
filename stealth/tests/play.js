@@ -37,6 +37,12 @@ class Player{
       const all=this.goals();this.plan=all.filter((x,i)=>!x.extra);let best=0,bd=1e9;this.plan.forEach((x,i)=>{if(x.p){const r=w.route(m,{x:x.p[0],z:x.p[1]});if(!r.length)return;let l=0,a=m;for(const q of r){l+=hyp(q.x-a.x,q.z-a.z);a=q;}if(l<bd-.5){bd=l;best=i;}}});this.plan=this.plan.slice(best);this.used=0;}
     const D=this.danger(),L=g.L;
     if(g.i===8&&!g.G.charlie.off){const C=g.G.charlie,cd=hyp(C.x-m.x,C.z-m.z);if(cd<4.4&&m.air>.12&&(this.hold=(this.hold||0)+dt)>.5){if(!(this.dodge>0)){k.Z=true;if(!this.exposed())return;}}else if(cd>5)this.hold=0;}
+    if(g.i===8&&g.G.charlie.sure>0&&!this.o.deaf){ // he has an idea where you are: get something solid in between
+      const C=g.G.charlie;if(!this.exposed()){k.Z=m.air>.3;return;}
+      if(!this.nook||w.free(this.nook.x,this.nook.z)&&!w.blocked(C,this.nook)){let b=null,bl=99;for(let r=1;r<6;r+=.7)for(let a=0;a<6.28;a+=.4){const q={x:m.x+Math.cos(a)*r,z:m.z+Math.sin(a)*r};if(!w.free(q.x,q.z)||w.roomAt(q.x,q.z)!==m.room||!w.blocked(C,q)||hyp(q.x-C.x,q.z-C.z)<2)continue;const l=w.route(m,q);if(!l.length)continue;let n=0,p=m;for(const x of l){n+=hyp(x.x-p.x,x.z-p.z);p=x;}if(n<bl){bl=n;b=q;}}this.nook=b;this.way=null;}
+      if(this.nook){this.going=true;this.judge=.3;this.walk(this.nook,dt,k,true);}return;}
+    if(this.nook){this.nook=null;this.way=null;}
+    if(this.o.deaf)D.alert=false;
     if(D.alert&&g.i!==5){this.calm=0;this.still=1;if(D.near<6&&m.air>.2)k.Z=g.t%9<5;this.waitT=Math.max(this.waitT,1);if(g.i!==8)return;}
     if(this.aim){const a=((this.aim.h-m.h)%6.2832+9.4248)%6.2832-3.1416;if(Math.abs(a)>.4){if(!g.turning)k[a<0?'L':'R']=true;return;}if(g.turning)return;g.taps.push('T');this.aim=null;this.waitT=1.6;return;}
     if(this.waitT>0){this.waitT-=dt;if(this.z===undefined)this.z=world.rand()<.4;if(this.z&&m.air>.45&&this.waitT>.4)k.Z=true;return;}this.z=undefined;
@@ -73,6 +79,7 @@ class Player{
       if(g.i===2&&w.masks[0].on===false&&a>.85&&!this.slipped)go=false;
       if(g.i===8&&!g.G.charlie.off){const C=g.G.charlie,d=hyp(C.x-m.x,C.z-m.z);go=a<1||d>7.5||this.exposed()&&d>3;}
       if(bold&&g.i===11)go=true;
+      if(this.o.deaf)go=true;
       if(!go&&this.going)this.waitT=0;
       this.going=go;if(!go)this.idle=(this.idle||0);
     }

@@ -85,7 +85,7 @@ class World{
   cover(at){ // how much louder noises hide a small one, at this pair of ears
     let m=0;for(const k of this.masks)if(k.level){const c=k.ref*this.carries(k,at,.8);m+=k.level*c/(c+1);}return m;
   }
-  reach(at,g,loud){return loud*(g.ears||1)*this.carries(at,g)/(1+7*this.cover(g));} // above 1: heard. The number says how clearly
+  reach(at,g,loud){return loud*W.keen*(g.ears||1)*this.carries(at,g)/(1+7*this.cover(g));} // above 1: heard. The number says how clearly
   noise(x,z,loud,kind='step',o={}){
     const mine=x===this.me.x&&z===this.me.z,at={x,z,room:this.roomAt(x,z,this.me.room),under:mine?this.me.under||0:0};
     this.noiseLog.push({t:this.t,x,z,loud,kind});if(this.noiseLog.length>40)this.noiseLog.shift();
@@ -232,6 +232,6 @@ class Guard{
   back(){this.state='return';this.sus=.15;const p=this.route.length>1?this.route[this.i]:this.home;this.way=w_route(this,p);}
 }
 const w_route=(g,p)=>g.w.route(g,p);
-Object.assign(W,{World,Guard,FLOORS,REV,RING,clamp,hyp,rnd,pick,rand,seed:s=>{seed=s>>>0;}});
+Object.assign(W,{keen:1.2,World,Guard,FLOORS,REV,RING,clamp,hyp,rnd,pick,rand,seed:s=>{seed=s>>>0;}});
 }
 if(typeof module!=='undefined')module.exports=W;
