@@ -11,6 +11,7 @@ python3 soundcheck/check.py RECORDING_OR_FOLDER     # prints the fixes, worst fi
 |---|---|---|
 | Episode 2 | `soundcheck/record-main.sh OUT` (12 minutes; `OUT 5 14` for only those chapters) | `check.py OUT` |
 | Episode 2, every room on its own | `node soundcheck/probe-main.cjs . OUT/probe` (2 minutes) | `probe.py OUT/probe` |
+| How bright each echo is, against real rooms | `node soundcheck/bright-probe.cjs ep2\|pong\|hush REPO OUT` (full paths; needs `PLAYWRIGHT_MODULE`) | `bright.py ROOMS OUT` (`--test ROOMS` proves it; ROOMS = a folder of real room recordings) |
 | Stealth version | `sh stealth/tests/all.sh OUT 1` (4 minutes) | `check.py OUT` |
 | Stealth, every room on its own | `TOUR=1 node stealth/tests/record.js OUT/t5.wav 5`, for each place | `rooms.py OUT` |
 | Any recording with chapters | | `check.py FILE.m4a` |
