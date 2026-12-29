@@ -102,6 +102,18 @@ Set levels by ear or by loudness against the sound replaced: peaks are all near 
 | `old_dog0-4` | `snuffle` for a dog | 0 deep breaths, 1 breathing and sniffing about, 2 a sniff, 3 groaning and breathing, 4 one low grumble. Cut from four different dogs, slowed to 0.87 so they sound bigger. Not loops: play 0, 1 and 3 in turn, with 2 and 4 now and then. |
 | `ear_rub0-1` | wax or fingers at the ear | A microphone being touched, and being scratched. Play in the head, not in the room. |
 
+## Seven more
+
+| New | Replaces | Notes |
+|---|---|---|
+| `cart_pass0`, `cart_pass1` | `cart_passing`, `lw_cart` | Wooden wagons rolling, 6.0 and 5.8 s, moving the whole time. They have no halt and last creak at the end, so either let the cart roll on out of hearing or fade as it stops. The sound tools' list has no word for a cart: add "a wooden cart rolling over cobblestones" and both come first. |
+| `lost_whistle0-2` | `whistle` where one is dropped or lost | Real pea whistles, one short blast each, 0.46 to 0.74 s. Let the whole blast play; do not cut it at 0.32 s. |
+| `valve_pull0-3` | `valve_turn0-2` | 0.58 s, one squeaking pull each: 0 to 2 from one garden hose tap, 3 from a sink tap. Play in turn. |
+| `wheel_ratchet0-1` | `ns3_wheel_ratchet` | Real ratchets slowed so they sound bigger, 1.1 and 0.9 s. Read as a winch or a ratchet. No chain in them: add `chain_*` if it should be heard. |
+| `safe_click0-4` | `safe_tooth0-5` | Single clicks of one real ratchet, 0.16 s. Tested in rows 0.12, 0.2 and 0.3 s apart: always read as a ratchet, never as a safe's dial. A real safe's dial was tried first and read as a tape recorder's button or hammering. Play quietly and never the same one twice running. |
+| `timber_strain0-3` | `timber0-2`, `ep_platform_creak` | 1.4 to 2.8 s. Old wood creaking under load; 2 is a pier. |
+| `hand_shoulder0-2` | `hand_pat` | A hand taking hold of cloth, 0.8 to 0.9 s, soft start. Read as cloth, then a thud, then a hand on a jacket, with no slap. Longer than the old one (0.62 s), so leave 0.95 s before the next sound. Play quieter than speech. |
+
 ## Music for a small radio
 
 Rights and proof for every piece are in `radio.json`. Three second options (`rad_warm_b`, `rad_uneasy_b`, `rad_church_b`) have an arranger still to confirm: see `not_settled` there before release. All are 48 kHz, mono, equally loud, dry, with no radio speaker sound added, and loop without a gap.
