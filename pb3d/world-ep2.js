@@ -1,0 +1,332 @@
+/* Episode 2 inside the acoustic world of world.js. Load it after engine.js and pb3d-ep2.js.
+   A chapter that has moved over calls PB.acoustics.enter('nave') and describes its place below. From then on every
+   sound that is out in the world is heard along the way it really travels, through doorways, round corners and through
+   walls, and sets off the reverberation of the room it is in. Chapters that have not moved over are untouched.
+
+   Back to the old sound, one chapter at a time:
+     for good        change CHAPTERS below
+     on one device   PB.acoustics.use('crypt', false) in the console, or open the game with ?oldsound=crypt,nave
+   If anything here fails, the chapter carries on with the old sound by itself. */
+'use strict';
+(()=>{
+  const CHAPTERS={nave:true,crypt:true,bells:true};
+  const KEY='pbcommercial.oldsound',{db}=PBSpace,{cutoff}=PBWorld,clamp=PB.clamp;
+  const old=new Set((new URLSearchParams(location.search).get('oldsound')||(()=>{try{return localStorage.getItem(KEY)}catch{return ''}})()||'').split(',').filter(Boolean));
+  let speed=2; /* 2 all of it, 1 lighter, 0 this phone can't: the old sound until the game is opened again */
+  const allowed=chapter=>speed>0&&CHAPTERS[chapter]&&!old.has(chapter)&&!old.has('all');
+  /* How loud rooms are next to the sounds in them. Set by measuring both engines on the same scenes. */
+  const ROOM=.62, BODY=1.5;
+  /* The most rooms that may ring at once, and the same once the phone has fallen behind. Set from an estimate, not from a
+     real iPhone SE: WORLD.md says how it was made. If one room is still too much, the old sound comes back. */
+  const RINGING=2, RINGING_LIGHT=1, LONGEST=3.2;
+
+  let world=null,place=null,states=new WeakMap(),level={ambience:1,focus:1,clarity:0};
+  const joined=new Set(),worklets=new WeakMap();
+
+  /* world.js draws its sounds with pb3d. Here they keep whichever 3D sound the player has chosen. */
+  class Place extends PBWorld.World{
+    constructor(ctx,out,push){super(ctx,{out,push});this.fps=30;this.light=speed<2;}
+    pb3d(){return PBHRTF.selected==='pb3d'&&PB3D.ready(this.ctx);}
+    near(){return this.pb3d();}
+    face(h){if(this.pb3d())PB3D.heading(this.ctx,h);}
+    walls(o){if(this.pb3d())PB3D.walls(this.ctx,o);}
+    setLight(on){this.light=on;if(this.pb3d())PB3D.echoes(this.ctx,on?6:18);}
+    /* the audio clock falling behind the real one means the phone can't keep up */
+    keepUp(){
+      const c=this.ctx,t=performance.now()/1000,a=c.currentTime,m=this.clock;
+      if(!m||c.state!=='running'||t-m.last>.4){this.clock={t,a,last:t,late:0};return;}
+      m.last=t;if(t-m.t<2)return;
+      m.late=t-m.t-(a-m.a)>.06?m.late+1:0;m.t=t;m.a=a;
+      if(m.late<2)return;
+      m.late=0;speed--;
+      if(speed)this.setLight(true);else throw new Error('this device cannot keep up');
+    }
+    voice(){
+      const c=this.ctx,lp=c.createBiquadFilter(),g=c.createGain(),pan=PBHRTF.create(c,{n:'room'})||PB.standardPanner(c);
+      lp.type='lowpass';lp.Q.value=-3;g.gain.value=0;
+      lp.connect(g);g.connect(pan.input||pan);pan.connect(this.out);this.voices++;
+      return {lp,g,pan};
+    }
+    aim(v,at,g,loss,echo,first,y=1.6){
+      if(!at){this.glide(v.g.gain,0);return;}
+      const e=this.ear,dx=at.x-e.x,dz=at.z-e.z,c=Math.cos(e.h),s=Math.sin(e.h),pan=v.pan;
+      let x=c*dx+s*dz,z=-s*dx+c*dz;const d=Math.hypot(x,z);
+      if(d<1){const k=1/Math.max(d,.05);x*=k;z=d<.05?-1:z*k;}
+      if(pan.positionX){this.set(pan.positionX,x,first);this.set(pan.positionY,y-e.y,first);this.set(pan.positionZ,z,first);}
+      else pan.setPosition(x,y-e.y,z);
+      this.set(v.g.gain,g,false);this.set(v.lp.frequency,cutoff(loss),first);
+    }
+    /* in the light version only the room you are in is heard */
+    spill(r){return this.light?null:super.spill(r);}
+    /* the few rooms that matter most ring; the rest are unplugged */
+    ringing(){
+      const busy=new Map();
+      for(const s of joined)for(const [room,send] of states.get(s)?.sends||[])if(send.gain.want>1e-4)busy.set(room,(busy.get(room)||0)+send.gain.want*(room===this.here?100:1));
+      const most=this.light?RINGING_LIGHT:RINGING;
+      return new Set([...busy].sort((a,b)=>b[1]-a[1]).slice(0,most).map(b=>b[0]));
+    }
+    tick(){
+      const e=place.ear?place.ear():PB.me;
+      this.keepUp();
+      for(const [id,m] of this.moving){let o=m.d.open+m.rate*.033;if(!m.rate||(m.to-o)*m.rate<=0){o=m.to;this.moving.delete(id);}this.space.door(id,o);}
+      this.listener(e.x,e.z,e.h||0);this.turn++;this.around();this.rings(this.ringing(),true);
+      /* rooms step back while someone speaks */
+      this.glide(this.out.gain,1-.6*PB.focus);
+    }
+    end(){this.load({});setTimeout(()=>{this.late.disconnect();this.out.disconnect();},400);}
+  }
+
+  const failed=error=>{console.warn('Acoustic world:',error);PB.acoustics.failed=String(error?.message||error);leave();};
+  const guard=fn=>(...a)=>{if(!world)return null;try{return fn(...a);}catch(error){failed(error);return null;}};
+
+  /* the tank reverb runs in a worklet. Without it a tank is an ordinary long room */
+  function prepare(ctx){
+    if(!worklets.has(ctx)){
+      const state={up:false};worklets.set(ctx,state);
+      const url=new URL('pb3d/world-worklet.js',document.baseURI);
+      state.ready=(async()=>{
+        try{await ctx.audioWorklet.addModule(url);}
+        catch{
+          const text=await (await fetch(url)).text(),blob=URL.createObjectURL(new Blob([text],{type:'text/javascript'}));
+          try{await ctx.audioWorklet.addModule(blob);}finally{URL.revokeObjectURL(blob);}
+        }
+        state.up=true;
+      })().catch(()=>{});
+    }
+    return worklets.get(ctx);
+  }
+  function build(){
+    const spec=place.world,ready=prepare(PB.ctx).up;
+    /* a tail is most of what a room costs, so none is drawn out past LONGEST seconds. It fades out rather than stopping */
+    const rooms=Object.fromEntries(Object.entries(spec.rooms).map(([k,r])=>[k,{longest:LONGEST,...r,...(r.tank&&!ready?{tank:null,secs:3}:{})}]));
+    states=new WeakMap();joined.clear();
+    world=new Place(PB.ctx,PB.mixer.master,1);
+    const e=place.ear?place.ear():PB.me;
+    world.load({...spec,rooms,listener:{x:e.x,z:e.z,h:e.h||0}});world.tick();
+    for(const s of PB.srcs)join(s,PB.ctx);
+  }
+  /* go into a place, or move to the next part of the same chapter. Says whether the new sound is on */
+  function enter(name,options){
+    const make=PLACES[name];
+    if(!make||!allowed(name.split('-')[0])){leave();return false;}
+    try{
+      const was=world;
+      if(was){part(was);was.end();}
+      place={name,...make(options)};build();
+      if(!was)PB.classicRoom(false);
+      return true;
+    }catch(error){failed(error);return false;}
+  }
+  function part(from){for(const s of [...joined])end(s);world=from===world?null:world;}
+  function leave(){
+    if(!world&&!place)return;
+    const was=world;world=null;place=null;
+    for(const s of [...joined])end(s);
+    try{was?.end();}catch{}
+    PB.classicRoom(true);
+    for(const s of PB.srcs)s.params?.delete(s.send?.gain);
+  }
+
+  /* Where a sound is in the world. Things fixed to the player's head are placed from the ears */
+  function where(s){
+    if(!s.fix)return s;
+    if(place.where)return place.where(s);
+    const e=world.ear,c=Math.cos(e.h),n=Math.sin(e.h);
+    return {x:e.x+s.x*c-s.z*n,z:e.z+s.x*n+s.z*c,y:s.y};
+  }
+  const own=s=>s.mode==='self'||s.mode==='bed'||s.ownFoot||s.footResidue||s.fix&&Math.hypot(s.x,s.z)<1.2;
+  const phone=s=>s.radio||s.voiceRole==='ear'||s.voiceRole==='tape';
+  /* the way in for one sound: where it seems to come from, how far it came, what was lost */
+  const hear=guard(s=>{
+    if(own(s)||phone(s)||place.direct?.(s))return null;
+    const q=where(s),a=world.space.arrive(world.tree,{x:q.x,z:q.z,y:1.6});
+    const plain=s.voiceLane==='script'||s.voiceLane==='hint'||s.priority==='critical'||s.guided>0;
+    const near=len=>s.ref/(s.ref+Math.max(0,len-1)),st=state(s);
+    let best=null,most=0;
+    for(const [kind,path] of [['air',a.air],['wall',a.wall],...a.more.map(m=>['more',m])]){
+      if(!path)continue;
+      const loss=[...path.loss];
+      if(plain){loss[0]*=.5;loss[2]=Math.min(loss[2],loss[0]+12);}
+      const g=db(Math.max(0,(loss[0]+loss[1])/2))*near(path.gain??path.len)*(st.kind===kind?1.35:1);
+      if(!best||g>most){best={kind,path,loss};most=g;}
+    }
+    if(!best)return null;
+    st.kind=best.kind;st.at=a;st.loss=best.loss;
+    /* the wardens' talk and anything meant for the player carries a little further than it should */
+    if(plain&&s.voiceLane)best.path.len=1+Math.max(0,best.path.len-1)*.7;
+    const {path,loss}=best,e=world.ear,dx=path.x-e.x,dz=path.z-e.z,c=Math.cos(e.h),n=Math.sin(e.h);
+    const r=dx*c+dz*n,f=dx*n-dz*c;
+    /* anything that never stops, breath and running feet included, gives way to words */
+    const way=s.loop&&!s.voiceRole?1-.6*PB.focus:1;
+    return {r,f,d:Math.hypot(r,f),a:Math.atan2(r,f),len:path.gain??path.len,g:way*db(Math.max(0,loss[0])),
+      /* open air dulls a sound gently, the way the rest of the game has it. Corners, doors and walls do the rest */
+      cut:Math.min(20000/(1+path.len*.05),cutoff([loss[0],0,Math.max(loss[0],loss[2]-.17*path.len)])),
+      y:s.y*(path.seen===false?.4:1)};
+  });
+
+  function state(s){
+    let st=states.get(s);
+    if(!st||st.input!==s.input){if(st)end(s);st={input:s.input,sends:new Map()};states.set(s,st);}
+    return st;
+  }
+  function feed(s,st,room,g,cut,snap){
+    let send=st.sends.get(room);
+    if(!send){
+      if(g<8e-4)return;
+      send=world.ctx.createGain();send.gain.value=0;
+      const lp=send.lp=world.ctx.createBiquadFilter();lp.type='lowpass';lp.Q.value=-3;lp.frequency.value=20000;
+      s.input.connect(lp);lp.connect(send);send.connect(world.room(room).bus);
+      st.sends.set(room,send);joined.add(s);snap=true;
+    }
+    world.set(send.gain,g,snap);world.set(send.lp.frequency,cut,snap);
+  }
+  /* how loudly a sound sets off the rooms. Stands in for the engine's single shared reverb */
+  function send(s,device,snap=false){
+    if(!world||device!==world.ctx||s.dead||s.stopping||s.routeFrom)return !!world;
+    try{
+      if(s.mode==='music'||!s.input)return true;
+      const st=state(s),here=world.here;
+      let g=s.g*s.trim*clamp(Math.sqrt(s.ref/2.5),.7,1.6)*ROOM;
+      if(phone(s))g*=.04;
+      else if(s.voiceLane&&s.voiceLane!=='ambient')g*=1-.42*level.clarity;
+      if(s.mode==='world'||s.mode==='bed'||s.voiceLane==='ambient')g*=level.ambience*level.focus;
+      if(own(s)||phone(s)||place.direct?.(s)||!st.at){
+        feed(s,st,here,g*(s.ownFoot||s.footResidue?BODY:s.mode==='self'||s.mode==='bed'?.35:.6),20000,snap);
+        for(const room of st.sends.keys())if(room!==here)feed(s,st,room,0,20000);
+        return true;
+      }
+      const a=st.at,home=a.home;
+      const inside=home===a.here||world.shares.get(home)>0||world.spill(home);
+      feed(s,st,home,inside?g*a.far:0,20000,snap);
+      /* the room you are in rings with what got through to it, not with what was said */
+      if(home!==a.here)feed(s,st,a.here,g*a.into*db(Math.max(0,a.air?.loss[0]||0)),cutoff(a.air?.loss||[0,0,0]),snap);
+      for(const room of st.sends.keys())if(room!==home&&room!==a.here)feed(s,st,room,0,20000);
+    }catch(error){failed(error);}
+    return !!world;
+  }
+  const join=(s,device)=>{if(world)send(s,device,true);};
+  function end(s){
+    const st=states.get(s);joined.delete(s);if(!st)return;states.delete(s);
+    for(const gain of st.sends.values()){try{st.input.disconnect(gain.lp);}catch{}gain.lp.disconnect();gain.disconnect();}
+  }
+  function quiet(s,secs){
+    if(!world)return;
+    for(const gain of states.get(s)?.sends.values()||[]){const t=world.ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setTargetAtTime(0,t,Math.max(.003,secs/3));gain.gain.want=0;}
+  }
+  /* 30 times a second, before the sounds are placed */
+  const frame=guard(mix=>{
+    level=mix;world.tick();
+    for(const s of PB.srcs)if(s.mode==='self'||s.mode==='bed')send(s,world.ctx);
+    return true;
+  });
+  /* the phone gave the game a new audio device: build the same place on it */
+  const rebuild=()=>{if(!place)return;try{world=null;build();}catch(error){failed(error);}};
+
+  /* ---- the places. Metres, as the chapters use them: x right, north is -z ---- */
+  /* How long a room rings, in seconds, as it is heard. world.js stretches long rooms and shortens short ones, so this
+     works backwards from the answer. Keep the sizes well apart: nobody can tell 5 seconds from 6. */
+  const rings=t=>.7*Math.pow(t/.7,1/1.42);
+  const across=(a,b,x,z,w,way='x',more={})=>({a,b,x,z,w,across:way,...more});
+  const PLACES={
+    /* the Lantern House before the gate: rects is the chapter's own walkable map */
+    'nave-porch':({rects})=>({world:{cover:rects,
+      rooms:{
+        lower:{test:(x,z)=>x<-7&&z<-10,x:[-15,-8],z:[-26,-10],high:2,wall:'brick',floor:'wood'},
+        stair:{test:x=>x<-4,x:[-13,-4],z:[-10,-4],high:3.2,wall:'wood',floor:'wood',full:.1},
+        /* a small domed chapel. What is said at the grille lands across the middle of it */
+        chapel:{test:(x,z)=>x>4&&z>-12.2,x:[4,13],z:[-12,-5],high:9,wall:'stone',floor:'stone',secs:rings(2.7)},
+        gate:{test:(x,z)=>z<-10.5,x:[-7,7],z:[-19,-10.5],high:15,wall:'stone',floor:'stone',secs:rings(4),wet:1.25},
+        vestibule:{test:()=>true,x:[-4,4],z:[-10.5,5],high:5,wall:'stone',floor:'stone',secs:rings(1.6)}},
+      doors:[across('gate','vestibule',0,-10.5,8),across('chapel','vestibule',4,-8,5,'z'),across('stair','vestibule',-4,-7,6,'z'),
+        across('lower','stair',-10,-10,4),across('gate','chapel',5.5,-12.2,3)],
+      domes:[{x:7.6,z:-8.6,r:4.5,spot:.8}]}}),
+    /* the wardens' patrol: four rooms in a row, with pillars down the nave */
+    'nave-patrol':()=>({
+      /* the hum high in the roof hangs over the whole building, walls or not */
+      direct:s=>s.n==='lw_church',
+      world:{
+      rooms:{
+        gallery:{x:[-7,7],z:[-14,5],high:3.4,wall:'wood',floor:'stone',full:.05},
+        nave:{x:[-9,9],z:[-35,-14],high:17,wall:'stone',floor:'stone',secs:rings(5.5),wet:2,longest:4.4},
+        side:{x:[-9,13],z:[-49,-35],high:7,wall:'stone',floor:'stone',secs:rings(2.5)},
+        stair:{x:[-10,7],z:[-62,-49],high:3,wall:'wood',floor:'wood',full:.12}},
+      doors:[{id:'gallery',a:'gallery',b:'nave',x:0,z:-14,w:3},{id:'side',a:'nave',b:'side',x:1.2,z:-35,w:3.4},{id:'stair',a:'side',b:'stair',x:4,z:-49,w:3}],
+      props:[-18,-23,-28,-33].flatMap(z=>[{x:-3.3,z,w:1.2,high:16,mat:'stone'},{x:3.3,z,w:1.2,high:16,mat:'stone'}])}}),
+
+    /* the crypt's upper gallery. The dry conduit behind the sluice has no echo at all */
+    'crypt-gallery':({rects})=>({world:{cover:rects,
+      rooms:{
+        conduit:{test:(x,z)=>x<-4.8&&z<-6.2,x:[-19.7,-4.8],z:[-12.5,-9],high:1.7,wall:'earth',floor:'grit',dead:true},
+        sluice:{test:x=>x<-15.8,x:[-20,-15.8],z:[-4.8,3],high:3,wall:'metal',floor:'metal',secs:1.1},
+        alcove:{test:x=>x<-7,x:[-14,-8],z:[-3.5,4],high:2,wall:'cloth',floor:'earth',roof:'brick'},
+        drain:{test:(x,z)=>x>7&&z<-5.8,x:[7,11],z:[-11,-5.8],high:3.4,wall:'tile',floor:'water',secs:rings(1.5),wet:1.2},
+        names:{test:x=>x>8,x:[8,14],z:[-5.8,3],high:8,wall:'stone',floor:'water',secs:rings(2.4)},
+        water:{test:()=>true,x:[-4.5,4.5],z:[-12,5],high:3,wall:'brick',floor:'water',secs:.85}},
+      doors:[across('alcove','water',-7,.2,4,'z'),across('sluice','alcove',-15.8,.2,4,'z'),across('names','water',8,-2,4,'z'),
+        across('drain','names',10.5,-5.8,3),across('drain','water',7,-9,3,'z'),across('conduit','water',-4.8,-10.5,2.9,'z'),across('conduit','sluice',-18,-6.2,3.4)]}}),
+    /* the step lesson, at the foot of the gallery */
+    'crypt-steps':()=>({world:{rooms:{landing:{x:[-4.5,4.5],z:[-9,5],high:3,wall:'brick',floor:'water',secs:.85}}}}),
+    /* the cistern: a drowned tank that keeps every sound for seconds. The player moves through it, so the ears do too */
+    'crypt-cistern':({moved})=>({ear:()=>({x:0,z:-moved(),h:0}),world:{
+      rooms:{cistern:{x:[-8,8],z:[-26,6],high:7,wall:'stone',floor:'water',tank:[7,4.6,1.5],wet:.42}}}}),
+    /* the run: five stretches joined at corners, laid out from the turns this playthrough picked */
+    'crypt-chase':({sides,lengths,leg,step})=>{
+      const kinds=[
+        {wide:7,high:7,wall:'stone',floor:'water',secs:rings(1.9)},
+        {wide:2.4,high:2,wall:'brick',floor:'water'},
+        {wide:8,high:8,wall:'tile',floor:'water',secs:rings(3)},
+        {wide:2.4,high:1.9,wall:'metal',floor:'metal'},
+        {wide:3.4,high:3,wall:'stone',floor:'stone'}];
+      const rooms={},doors=[],legs=[];let x=0,z=0,h=0;
+      lengths.forEach((count,i)=>{
+        const long=count*STRIDE+(i?0:14),k=kinds[i],dx=Math.round(Math.sin(h)),dz=-Math.round(Math.cos(h)),half=k.wide/2;
+        const start={x:x-dx*(i?0:14),z:z-dz*(i?0:14)},end={x:start.x+dx*long,z:start.z+dz*long};
+        legs.push({x,z,h,dx,dz,long:count*STRIDE});
+        /* each stretch runs on past its corner by half the width of the next, so the opening is in the side wall */
+        const over=i<4?Math.min(1.4,kinds[i+1].wide/2+.2):1.5;
+        const tip={x:end.x+dx*over,z:end.z+dz*over};
+        rooms['leg'+i]={x:dx?[start.x,tip.x]:[x-half,x+half],z:dz?[start.z,tip.z]:[z-half,z+half],high:k.high,wall:k.wall,floor:k.floor,secs:k.secs};
+        if(i<4){
+          const side=sides[i],nx=-dz*side,nz=dx*side; /* right of (dx,dz) is (-dz,dx) */
+          const mouth={x:end.x+nx*half,z:end.z+nz*half};
+          doors.push({id:'corner'+i,a:'leg'+i,b:'leg'+(i+1),x:mouth.x,z:mouth.z,w:Math.min(2,kinds[i+1].wide-.2)});
+          x=mouth.x+nx*.2;z=mouth.z+nz*.2;h+=side*Math.PI/2;
+        }
+      });
+      const at=(i,m)=>({x:legs[i].x+legs[i].dx*m,z:legs[i].z+legs[i].dz*m});
+      return {legs,at,ear:()=>({...at(leg(),step()*STRIDE+.2),h:legs[leg()].h}),world:{rooms,doors},
+        /* the draught is the way out, and the one thing that must never be in doubt */
+        direct:s=>s.n==='draft',
+        /* whoever is behind you is behind you along the way you came, so a corner hides them */
+        where(s){
+          const i=leg(),m=step()*STRIDE+.2-s.z;
+          const [n,far]=m<0&&i?[i-1,legs[i-1].long+m]:[i,m],p=at(n,far),l=legs[n];
+          return {x:p.x-l.dz*s.x,z:p.z+l.dx*s.x,y:s.y};
+        }};
+    },
+    /* the door at the end, between you and him */
+    'crypt-door':()=>({world:{
+      rooms:{exit:{x:[-1.7,1.7],z:[-8,1.1],high:3,wall:'stone',floor:'stone'},behind:{x:[-1.7,1.7],z:[1.25,16],high:3,wall:'stone',floor:'water',secs:1.6}},
+      doors:[{id:'cell',a:'exit',b:'behind',x:0,z:1.18,w:1.2,kind:'door',open:0,mat:'wood'}]}}),
+
+    /* the bell passage: a low passage, then the foot of the bell shaft, then low again */
+    'bells-passage':()=>({world:{
+      rooms:{
+        near:{x:[-1.5,1.5],z:[-8.2,2.5],high:2.1,wall:'brick',floor:'stone'},
+        shaft:{x:[-4.2,4.2],z:[-14,-8.35],high:20,wall:'metal',floor:'stone',secs:rings(3.8),wet:1.4},
+        far:{x:[-1.5,1.5],z:[-22,-14.15],high:2.1,wall:'brick',floor:'stone'}},
+      doors:[{a:'near',b:'shaft',x:-.2,z:-8.3,w:1.7},{a:'shaft',b:'far',x:-.2,z:-14.1,w:1.7}]}}),
+    'bells-weight':()=>({world:{rooms:{well:{x:[-1.5,1.3],z:[-2,1.6],high:7,wall:'metal',floor:'metal'}}}}),
+    'bells-rail':({far,len})=>({world:{rooms:{hall:far?
+      {x:[-9,9],z:[-len-7,4],high:22,wall:'stone',floor:'water',secs:rings(4.8),wet:1.7,longest:4}:
+      {x:[-4,4],z:[-len-2,2.5],high:6,wall:'metal',floor:'metal',secs:rings(1.8),wet:1.2}}}})
+  };
+  const STRIDE=.85;
+
+  PB.acoustics={enter,leave,hear,send,join,end,quiet,frame,rebuild,prepare,
+    get active(){return !!world;},get place(){return place;},get world(){return world;},
+    chapters:CHAPTERS,allowed,places:PLACES,
+    door(id,open,secs=.4){if(world)guard(()=>world.door(id,open,secs))();},
+    use(chapter,on){on?old.delete(chapter):old.add(chapter);try{localStorage.setItem(KEY,[...old].join());}catch{}},
+    status:()=>({place:place?.name||null,room:world?.here?.id||null,ringing:world?[...world.rooms.values()].filter(r=>r.on).length:0,light:speed<2,speed,sounds:joined.size})};
+})();

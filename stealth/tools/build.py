@@ -30,5 +30,5 @@ for f in site.glob('sounds-*.flac'):f.unlink()
 for j in range(0,len(blob),part):
     n=f'sounds-{j//part}.flac';(site/n).write_bytes(blob[j:j+part]);parts.append(n)
 (site/'data.js').write_text("'use strict';\nconst HUSH_DATA="+json.dumps(dict(parts=parts,part=part,size=len(blob),index=out,lines=lines),separators=(',',':'),ensure_ascii=False)+";\nif(typeof module!=='undefined')module.exports=HUSH_DATA;\n")
-import shutil;shutil.copytree(R/'pb3d',site/'pb3d',dirs_exist_ok=True,ignore=shutil.ignore_patterns('*.md','pb3d-ep2.js'))
+import shutil;shutil.rmtree(site/'pb3d',ignore_errors=True);shutil.copytree(R/'pb3d',site/'pb3d',ignore=shutil.ignore_patterns('*.md','*-ep2.js','ears.js','src','D2.bin','H5.bin','H7.bin','H1?.bin','H20.bin')) # two heads: the first one, and a person's
 print(len(out),'sounds,',have,'of',len(lines),'voices,',round(len(blob)/1e6,1),'MB in',len(parts),'parts')

@@ -102,6 +102,7 @@ Real effects, exaggerated by `push` like everything else. Guards are fooled by t
 - A room's late sound is worked out in nine octaves from its walls and from the air. Treble never outlasts the middle, whatever the materials say, and `push` makes big rooms longer, not brighter.
 - `lasts: [nine seconds]` on a room, 63 Hz to 16 kHz, copies the decay of a real place. `out: [nine decibels]` says how much of each octave goes into the room; leave it alone for voices and steps.
 - Close sounds have a gap before the room answers, far ones none, and the room's answer falls slowly with distance.
+- Since 2.16 a room's own sound grows fuller in the bass within about a metre of a wall, and more so in a corner, as in life. Blind people find walls by it. It works on whatever is ringing, so give a room some steady sound of its own (`play` with `loop`) and the walls can be heard while standing still. Nothing to switch on.
 - `push: 0` is as in life, loudness of rooms included. Games use 1, where rooms are longer but quieter than life so that you can still tell where things are.
 - `PBWorld.version` names the engine. `realism/` scores it against measured rooms and lists what to do next. Take a new version only if its score is better.
 
@@ -110,3 +111,19 @@ Real effects, exaggerated by `push` like everything else. Guards are fooled by t
 ## Small fast things
 
 A ball, an arrow, a bat. Move it every frame and pass `frame(dt)` the same time you moved it by: the engine aims a moving sound at where it is about to be, so it is heard where it is. Just after a bounce it is out for a frame or two, so play the bounce as a sound of its own, at the point of contact. `travel: 1` adds the rise and fall in pitch of something passing.
+
+## Finding the player's ears
+
+Everybody tells front from behind, and up from down, by the shape of their own ears. Since 2.16 the engine starts with a real person's, H3, in place of a dummy head: in two separate models people mix up front and behind less with it, by 8 to 11 in 100. A game that lacks `heads/H3.bin` falls back to the dummy. `PB3D.load(ctx, {profile: 0})` keeps the old sound, and `PB3D.fit(ctx, {profile: 0})` or `{profile: 8}` changes over while playing, so the two can be compared. `ears.js` lets a player choose between the best three by sound alone. The game does the talking, so it needs no screen. A game that asks for a head by number gets that head: 0 is the old dummy, 8 is H3, and only a game that names none gets the new one by itself.
+
+```js
+await PB3D.load(ctx, PBEars.saved());        // starts with what they chose last time
+const t = await PBEars.find(ctx, {out});     // three rounds, each pair against each. Fetches two more heads, 1.4 MB
+t.play(0); t.play(1);                        // footsteps go once round you to the right, then over your head, 9.6 s a lap
+t.choose(1);                                 // which put them outside your head and in the right place? 0, 1, or null for can't tell
+t.done; t.fit; t.cancel();                   // the answer is remembered and in use straight away
+const q = PBEars.check(ctx, {out});          // in front or behind? Eight goes
+q.play(); q.answer('front'); q.right; q.done;
+```
+
+Run `check` before and after `find`: if the score doesn't go up, say so, and let the player keep what they had. Copy `ears.js` and the whole `heads` folder as well as the usual five files. Not tried on people yet. In a model of 136 people these three do nearly as well between them as all twenty measured heads. A game that leaves all this out sounds the same as before.

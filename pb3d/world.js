@@ -42,9 +42,10 @@ const PBSpace=(()=>{
     let raw,E,thin=()=>1,o={kind,soft:w[4],rough:wm.rough??.2};r.out=out;r.V=X*Z*H;
     if(kind==='courtyard'){const walls=2*(X+Z)*H,fl=X*Z,S=walls+2*fl,a=OCT.map((_,i)=>Math.min(.95,(walls*w[i]+fl*f[i]+fl)/S+full));raw=a.map((a,i)=>13.8155/(-S*Math.log(1-a)*343/(4*r.V)+air(i)));
       E=i=>walls/(walls+fl)*16*Math.PI/(S*a[i]/(1-a[i])+4*AIR9[i]/4.343*r.V);r.free=4*r.V/S;o.walls=['x','z']}
-    else if(kind==='street'){const W=Math.min(X,Z),L=Math.max(X,Z),loose=2*o.rough*(H+W-hyp(W,H))/(2*H),S=2*(H*L+W*L+W*H),V=r.V,free=2*W*H/(W+H),D=free*343/3,t0=Math.max(.005,free/343),near=Math.max(2,W/2);
-      const a=OCT.map((_,i)=>Math.min(.95,(2*H*L*Math.min(.95,w[i]+loose)+W*L*f[i]+W*L+2*W*H)/S+full)),g=a.map((a,i)=>-S*Math.log(1-a)*343/(4*V)+air(i));raw=g.map(v=>13.8155/v);thin=t=>1/Math.sqrt(1+t/t0);
-      E=i=>2/Math.PI*Math.atan(2*H/W)*4*Math.PI*343*(1-a[i])/(W*H)/(2*Math.sqrt(D*g[i]))*Math.exp(-near*Math.sqrt(g[i]/D));r.free=free;o.t0=t0;o.walls=[X<=Z?'x':'z']}
+    /* how fast a street empties and how it fades along its length: fitted to 524 made-up streets traced ray by ray (realism/street.py), then held against rue Kervegan in Nantes. Sound that flies low and along the street stays far longer than if it flew every way alike */
+    else if(kind==='street'){const W=Math.min(X,Z),L=Math.max(X,Z),D=2*W*H/(W+H)*343/3,t0=Math.max(.005,3*D/343/343),ln=q=>-Math.log(1-Math.min(.95,q+full));
+      const g=OCT.map((_,i)=>343*(.898*ln(w[i])/W+.085*ln(f[i])/H+.285*o.rough**.367*(H/W)**.343/H+.639/L)+air(i));raw=g.map(v=>13.8155/v);thin=t=>1/Math.sqrt(1+t/t0);
+      E=i=>1.23*2/Math.PI*Math.atan(2*H/W)*4*Math.PI*343*(1-Math.min(.95,w[i]+full))/(W*H)/(2*Math.sqrt(D*g[i]));o.reach=1.5*Math.sqrt(D/g[4]);r.free=3*D/343;o.t0=t0;o.walls=[X<=Z?'x':'z']}
     else{const N=r.trees??.18,D=r.trunk??.18,R=Math.sqrt(X*Z/Math.PI),near=1/Math.sqrt(Math.PI*N),t0=Math.max(.004,2*near/343),t1=Math.max(.01,(2-f[4])*H/686),bark=spread(mat(r.wall==='stone'?'wood':r.wall).soak),sig=OCT.map(q=>trunk(Math.PI*q*D/343)*D);
       /* .007 a metre at 4 kHz, four times that an octave up: twigs and needles. Set so that 4 kHz rings as it does in the Koli forest */
       raw=OCT.map((q,i)=>13.8155/(1/(R/(6.91*343)+R*R*N*sig[i]/(2.8915*343))+343*(N*sig[i]*bark[i]+.007*(q/4000)**2)+air(i)));thin=t=>1/((1+t/t0)*(1+t/t1));E=i=>Math.PI*N*sig[i]/(4*near);r.out=out.map((v,i)=>v+Math.max(-24,10*Math.log10(sig[i]/sig[4])));r.free=2*near;Object.assign(o,{t0,t1,N,near})}
@@ -124,7 +125,7 @@ const PBSpace=(()=>{
       return{doors,walls,len}}
     /* What is left of a sound that has to squeeze through an opening or bend round something, from the wave sum for an edge (Fresnel's integrals), checked against realism/corners.py.
        The same sum counts just before you lose sight of a thing, so nothing jumps as you step round a corner. */
-    #bend(a,o,b){const p=this.push,out=[0,0,0],dx=b.x-a.x,dz=b.z-a.z,d=hyp(dx,dz)||1e-6;let ay=a.y??EAR,by=b.y??EAR,e,u=.5,door=o.span;
+    #bend(a,o,b,on){const p=this.push,out=[0,0,0],dx=b.x-a.x,dz=b.z-a.z,d=hyp(dx,dz)||1e-6;let ay=a.y??EAR,by=b.y??EAR,e,u=.5,door=o.span;
       if(door){const x=o.across==='x',m=o.mid,qa=x?a.z:a.x,qb=x?b.z:b.x;if((qa-m)*(qb-m)>=0)return out;u=(m-qa)/(qb-qa);
         /* nobody goes through a low hatch standing up: whoever is in one has ducked under its top */
         const duck=(y,c,q)=>y-clamp(1-Math.abs(q-m),0,1)*clamp(1-(Math.abs(c-o.at[o.across])-o.w/2)/.5,0,1)*Math.max(0,y-(o.high-.2));ay=duck(ay,x?a.x:a.z,qa);by=duck(by,x?b.x:b.z,qb);e=o.span.map(v=>x?{x:v,z:m}:{x:m,z:v})}
@@ -132,7 +133,7 @@ const PBSpace=(()=>{
       else{if(!this.#between(a,o,b))return out;const E=this.#facing(a,o,b);if(!E)return out;e=E;u=clamp((((o.x[0]+o.x[1])/2-a.x)*dx+((o.z[0]+o.z[1])/2-a.z)*dz)/d/d,.02,.98)}
       /* how far round each edge is, in the measure the sum uses. Less than nothing on the other side of the straight line */
       const v=e.map(c=>{const k=dx*(c.z-a.z)-dz*(c.x-a.x);return Math.sign(k||1)*Math.sqrt(Math.max(0,hyp(c.x-a.x,c.z-a.z)+hyp(c.x-b.x,c.z-b.z)-d))});
-      if(o.wall){const side=dx*o.wall.z-dz*o.wall.x>0;v[1]=side?99:-99}if(v[0]>v[1])v.reverse();if(!door&&!o.wall&&(v[0]>1.5||v[1]<-1.5))return out;
+      if(o.wall){const side=dx*o.wall.z-dz*o.wall.x>0;v[1]=side?99:-99}/* a door leaf hangs on the wall, so nothing gets round that end of it */if(o.leaf?.across){const n=o.leaf.across==='x'?'z':'x',i=Math.abs(e[0][n]-o.leaf.mid)<Math.abs(e[1][n]-o.leaf.mid)?0:1,t=v[1-i];if(v[i]*t>0&&Math.abs(v[i])<Math.abs(t)&&!on)return out;v[i]=v[i]<t?-99:99}if(v[0]>v[1])v.reverse();if(!door&&!o.wall&&(v[0]>1.5||v[1]<-1.5))return out;
       const top=o.high??99,A=u*d,B=d-A,up=top-(ay+(by-ay)*u),h=top>50?99:Math.sign(up)*Math.sqrt(Math.max(0,hyp(A,top-ay)+hyp(B,top-by)-hyp(d,ay-by)));
       /* a solid right-angled corner passes on more than a thin edge would, because sound also slides along its two faces (the wedge term of Kouyoumjian and Pathak) */
       let more=1;if(o.wall){const t=q=>{const g=Math.atan2(-o.wall.z*(q.z-o.z),-o.wall.x*(q.x-o.x))+Math.PI/2;return clamp(g<0?g+2*Math.PI:g,0,1.5*Math.PI)},g=t(a),k=t(b),w=Math.abs(g-k);if(w>Math.PI+.02){const W=q=>.5774/(-.5-Math.cos(q/1.5));more=((W(w)+W(g+k))*2*Math.sin((w-Math.PI)/2))**2}}
@@ -156,7 +157,7 @@ const PBSpace=(()=>{
        links: {o: the thing, a: where the path meets it, b: where it leaves it}. odd: the path goes a silly way round, so use it only if there is no other */
     #along(a,links,b){const L=[...links],only=[];let odd=0,far=null;
       for(let i=0;i<L.length;i++){const o=L[i].o;if(o.span)continue;const p=L[i-1]?.b||a,n=L[i+1]?.a||b;if(this.#needs(p,o,n))continue;odd+=8;if(!this.see(p,n)){odd+=50;far=[p,L[i].a,n]}only.push(L.splice(i,1)[0]);i=-1}
-      const loss=far?this.#astray(...far):[0,0,0];L.forEach((l,i)=>{const c=this.#bend(L[i-1]?.b||a,l.o,L[i+1]?.a||b);for(let k=0;k<3;k++)loss[k]+=c[k]+(l.o.loss?.[k]||0)});
+      const loss=far?this.#astray(...far):[0,0,0];L.forEach((l,i)=>{const c=this.#bend(L[i-1]?.b||a,l.o,L[i+1]?.a||b,true);for(let k=0;k<3;k++)loss[k]+=c[k]+(l.o.loss?.[k]||0)});
       if(!far)for(const l of only){let i=0;const at=q=>hyp(q.x-a.x,q.z-a.z);while(i<L.length&&at(L[i].a)<at(l.a))i++;const c=this.#bend(L[i-1]?.b||a,l.o,L[i]?.a||b);for(let k=0;k<3;k++)loss[k]+=c[k]}return{loss,odd}}
     #passed(a,seen,skip,also){return seen.doors.filter(d=>d!==skip&&d!==also).sort((p,q)=>hyp(p.at.x-a.x,p.at.z-a.z)-hyp(q.at.x-a.x,q.at.z-a.z)).map(d=>({o:d,a:d.at,b:d.at}))}
     /* For two points in plain sight. A corner of the walls that would cross the line between them if it ran on for ever can only do so past one end, or they would not be in sight. So it is not in the way at all */
@@ -229,7 +230,7 @@ const PBSpace=(()=>{
       /* what gets into each room on the way: through a door comes some of the sound itself and some of the room before it, so a room two doors off rings less than the one next door */
       if(home!==here&&air){let cur=home,I=0;const D=air.doors.length?[...air.doors].reverse():[null];D.forEach((d,i)=>{I=i?this.leak(I,cur,d,hyp(d.at.x-q.x,d.at.z-q.z)):this.leak(1,home,d,air.rest);if(d&&(d.a===cur.id||d.b===cur.id))cur=this.byId[d.a===cur.id?d.b:d.a];rung.set(cur,I)});into=I}
       /* the further off a sound is, the more of the room's answer is already over when it reaches you (Barron and Lee 1988) */
-      const long=air?.len||1,far=home!==here?1:here.open&&!here.outdoor?Math.min(1,5/Math.max(1,long)):here.tank?1:this.#carry(here,long);
+      const long=air?.len||1,far=home!==here?1:here.open&&!here.outdoor?Math.min(1,5/Math.max(1,long)):here.tank?1:here.outdoor?.reach?(1+long/here.outdoor.reach)**-1.2:this.#carry(here,long);
       return this.#strange(t,q,{home,here,air,wall,into,far,rung})}
     /* how much of a sound that rings I in a room gets through one of its doors, for a sound this far from the door */
     leak(I,r,d,far){const k=Math.min(1,this.push);return Math.min(1,I,Math.sqrt((d?d.w*d.high:4)*(1+k)/(4*Math.PI)*(1/Math.max(.8,far)**2+I*I*r.E[1]*(.25+.15*k))))}
@@ -401,7 +402,7 @@ const PBWorld=(()=>{
   }
 
   class World{
-    constructor(ctx,{out=ctx.destination,flat=out,bank,push=1}={}){this.ctx=ctx;this.dest=out;this.flat=flat;this.bank=bank;this.push=push;this.out=ctx.createGain();this.out.connect(out);this.late=ctx.createBiquadFilter();this.late.type='lowpass';this.late.frequency.value=20000;this.late.Q.value=-3;this.late.connect(this.out);this.answers=new Map;this.sources=new Set;this.rooms=new Map;this.moving=new Map;this.voices=0;this.ear={x:0,z:0,h:0,y:EAR};this.space=new Space({},push);this.turn=0;this.spills=new Map;this.shares=new Map;this.beside=new Map;this.sill=1}
+    constructor(ctx,{out=ctx.destination,flat=out,bank,push=1}={}){this.ctx=ctx;this.dest=out;this.flat=flat;this.bank=bank;this.push=push;this.out=ctx.createGain();this.out.connect(out);this.late=ctx.createBiquadFilter();this.late.type='lowpass';this.late.frequency.value=20000;this.late.Q.value=-3;this.swell=[0,1].map(()=>{const f=ctx.createBiquadFilter();f.type='lowshelf';f.frequency.value=20;f.gain.value=0;return f});this.late.connect(this.swell[0]);this.swell[0].connect(this.swell[1]);this.swell[1].connect(this.out);this.answers=new Map;this.sources=new Set;this.rooms=new Map;this.moving=new Map;this.voices=0;this.ear={x:0,z:0,h:0,y:EAR};this.space=new Space({},push);this.turn=0;this.spills=new Map;this.shares=new Map;this.beside=new Map;this.sill=1}
     /* go somewhere. Rooms are worked out now, so nothing is slow later */
     load(world){for(const s of [...this.sources])s.stop(.15);for(const r of this.rooms.values())r.end();for(const a of this.answers.values())a.end();this.answers.clear();this.rooms.clear();this.moving.clear();this.space=new Space(world,this.push);for(const r of this.space.rooms)this.room(r);for(const a of this.space.answers)this.answers.set(a.id,new Answer(this,a));if(world.listener)this.listener(world.listener.x,world.listener.z,world.listener.h??0);return this}
     /* how a room is heard from here, worked out once a frame. nothing if it is too faint to matter */
@@ -461,7 +462,10 @@ const PBWorld=(()=>{
       const share=new Map([[L,1]]),beside=this.beside=new Map;for(const d of sp.doors){const o=d.a===L.id?d.b:d.b===L.id?d.a:null;if(!o)continue;const n=d.across==='x'?'z':'x',away=Math.abs(e[n]-d.at[n]),side=Math.max(0,Math.abs(e[d.across]-d.at[d.across])-d.w*.3);const s=.5*d.open*clamp(1-Math.hypot(away,side*1.5)/1.1,0,1),r=sp.byId[o];if(s>0){beside.set(r,d);share.set(r,Math.max(share.get(r)||0,s));share.set(L,Math.min(share.get(L),1-s))}}
       this.shares=share;
       /* in the doorway itself there are no walls close on either side to send anything back. They come in over the first step into a room, so the echoes of a narrow place don't start all at once */
-      this.sill=Math.max(.1,Math.min(1,2*share.get(L)-1))}
+      this.sill=Math.max(.1,Math.min(1,2*share.get(L)-1));this.press()}
+    /* Against a wall the bass of a room swells, because what arrives and what the wall sends back are still in step there: 3 dB at a wall, 6 where two meet (Waterhouse 1955, JASA 27, 247). The closer you are the higher up it reaches. Blind people find walls by it within about a metre (Ashmead and Wall 1999).
+       Direct sounds do this already, by way of their first echoes. This is for the room's own sound */
+    press(){const S=this.sides,p=Math.min(2,this.push),L=this.here;this.swell.forEach((f,i)=>{const d=S&&!L.dead&&!L.open?Math.min(S[2*i].d,S[2*i+1].d):99;this.glide(f.frequency,clamp(57/Math.max(.15,d),10,400));this.glide(f.gain,d<4?3*(1+.7*p)*this.sill:0)})}
     /* play each room's late sound: here, through a doorway, or not at all */
     rings(busy,any){const L=this.here,share=this.shares;
       for(const [r,o] of this.rooms){if(busy.has(r))o.last=this.turn;const awake=!(this.light&&r!==L&&this.fps)&&o.last!==undefined&&this.turn-o.last<(Math.max(...r.T)+.5)*(this.fps||60);o.wake(awake||r===L&&any);o.hear(Math.sqrt(share.get(r)||0),awake&&r!==L?this.spill(r):null)}}
@@ -476,6 +480,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);return new World(ctx,o)}
-  return{create,World,ring,reply,wire,cutoff,version:'2.13.1'};
+  return{create,World,ring,reply,wire,cutoff,version:'2.16'};
 })();
 globalThis.PBWorld=PBWorld;

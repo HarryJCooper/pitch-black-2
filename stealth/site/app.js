@@ -28,6 +28,7 @@ async function ready(){
   if(!ctx){try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch{}
     ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});}
   ctx.resume();await decode(await bytes);
+  if(!mixer)await PB3D.load(ctx,save.oldears?{profile:0}:{});
   if(!mixer){mixer=await Snd.create(ctx,clips,{volume:$('volume').value/100});}
   if(ctx.state!=='running')await ctx.resume();
 }
@@ -67,6 +68,9 @@ $('again').onclick=()=>{const i=game.i;token++;game.cancel();paused=playing=fals
 $('controls').onclick=()=>EF.say(EF.touched?phrases.walk:KEYS.map(k=>k.join(': ')).join(' '));
 $('volume').oninput=()=>{save.volume=+$('volume').value;keep();if(mixer)mixer.master.gain.setTargetAtTime(save.volume/100,ctx.currentTime,.05);};
 if(save.volume)$('volume').value=save.volume;$('caps').checked=save.caps!==false;$('caps').onchange=()=>{save.caps=$('caps').checked;keep();if(!save.caps)$('cap').textContent='';};
+// Whose ears you hear with: a real person's, or the dummy head the game first had. It changes over while you play.
+const ears=()=>({profile:save.oldears?0:PB3D.first});
+$('oldears').checked=!!save.oldears;$('oldears').onchange=()=>{save.oldears=$('oldears').checked;keep();if(mixer)PB3D.fit(ctx,ears());};
 $('spoken').checked=EF.spoken;$('spoken').onchange=()=>EF.set('spoken',$('spoken').checked);
 function title(){
   $('cont').hidden=!(save.level>0);if(save.level>0)$('cont').textContent='Continue: '+Hush.levels[save.level].title;
