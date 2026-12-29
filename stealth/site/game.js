@@ -210,8 +210,11 @@ class Game{
     if(d.ajar>=.6){d.open=true;this.queue=this.queue.filter(q=>q.k!=='d_lean'||q.ok(false));/* they have worked it out */d.tight=0;this.note('door',{open:true,eased:true});}
   }
   // ---- a level
+  make(i){const def=Hush.levels[i],L=def.make();L.def=def;return{i,L,w:new World(L)};}
+  // Work out how the next place rings a little at a time, so that arriving in it holds nothing up.
+  async prepare(i){const p=this.made=this.make(i);await this.M.prepare(p.w);}
   load(i){
-    this.cancel();const def=Hush.levels[i],L=def.make();this.i=i;this.L=L;L.def=def;const w=this.w=new World(L);this.ended=false;this.clicks=0;this.breathT=1.5;this.near=null;this.dist=0;this.throwAt=0;this.stone=null;this.held=null;const gd=L.guide;this.guide=gd?{next:0,way:[],clicks:false,quiet:true,facing:Math.PI,x:gd[0],z:gd[1],room:w.roomAt(gd[0],gd[1])}:null;this.stuck=0;this.failsHere=0;this.din=0;this.later=[];this.idle=this.roam=this.helped=0;
+    this.cancel();const {L,w}=this.made?.i===i?this.made:this.make(i);this.made=null;this.i=i;this.L=L;this.w=w;this.ended=false;this.clicks=0;this.breathT=1.5;this.near=null;this.dist=0;this.throwAt=0;this.stone=null;this.held=null;const gd=L.guide;this.guide=gd?{next:0,way:[],clicks:false,quiet:true,facing:Math.PI,x:gd[0],z:gd[1],room:w.roomAt(gd[0],gd[1])}:null;this.stuck=0;this.failsHere=0;this.din=0;this.later=[];this.idle=this.roam=this.helped=0;
     w.stones=L.stones??this.store.stones??0;w.boots=this.store.boots||1;if(L.stones===undefined)w.stones=Math.max(w.stones,L.least||0);
     w.put(...L.start);this.items=(L.items||[]).map(o=>({...o}));
     for(const g of L.guards||[]){const G=new Guard(w,{stride:[.74,.63,.82,.69][w.guards.length%4],...g}); /* no two people walk in step: that sounds like an echo */ G.off=G.startOff=!!g.off;w.guards.push(G);}
