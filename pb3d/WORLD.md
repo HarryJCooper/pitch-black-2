@@ -27,6 +27,10 @@ world.load({
   listener: {x: 0, z: 2, h: 0}});
 ```
 
+A shut wooden door is quiet but crisp, and a wall is dull, so the two can be told apart by tone alone. From the first crack a door lets more by, and every step of easing it open is heard. In numbers, a voice through a wooden door at push 1 loses about this much at 250 Hz, 1 kHz and 4 kHz: shut 16, 18, 25; a tenth open 8, 9, 11; a third open 4, 3, 4; wide open 3, 0, 1.
+
+Coming from 2.26 or before: guards hear by the same sums. The player is about 3 dB safer behind a shut door, and up to 5 dB easier to hear through one that is ajar, so run the guard tests again.
+
 A door with `swing: 'nave'` opens into that room (one of its two), and past half open its leaf stands out from the wall and hides what is behind it, more the wider it is open. `hinge: 0` hangs it on the lower end of the opening (west or north), `hinge: 1` on the other. It is heard, not bumped into: `clear` lets a body through. Guards hear by it too, so an open door is somewhere to stand.
 
 ## Outdoors
@@ -108,6 +112,10 @@ You hear one click, whose sound changes because of what is around you, and never
 | `dip` | 0 dB | everything else quieter around 4 kHz until the last answer is in |
 
 A wall beside the player is brought up towards one they face, which in life is easier to hear. In a small room, where answers add up, all of them together are held under the click, and so are those of somebody else's click. The direction is never touched.
+
+The later an answer comes, the quieter it has to be to stay part of the click. So each is held to a line, both measured by their loudest thousandth of a second: 3 dB under the click up to 6 thousandths late, 7 at 9, 11 at 12, 14 at 15, 20 at 20, 25 at 30, 36 from 60 on. None is ever turned down below what it is in life. That means a wall more than about 3 metres off can hardly be heard in a click, as for most people in life, so don't build a lesson on one. `tests/apart.cjs` checks it.
+
+Somebody else's click is as loud whichever way they face, at `easy: 1`. In life it would be drowned by its own echoes when they face away, which is no use to follow.
 
 `skill` is how good the clicker is: 1 is a blind expert's click, sharp and high, 0 a beginner's, longer, lower and 10 dB quieter. The player starts at 0, everybody else at 1. `sound` puts a recording in its place. `PBWorld.tongue(ctx, skill)` gives the click by itself.
 
