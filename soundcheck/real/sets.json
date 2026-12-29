@@ -126,6 +126,13 @@
   "link": "https://zenodo.org/records/20162598",
   "checked": "the record on Zenodo, 28 Dec 2026"
  },
+ "starss": {
+  "title": "STARSS23: Sony-TAu Realistic Spatial Soundscapes 2023, development set",
+  "by": "Politis, Shimada, Sudarsanam, Hakala, Takahashi, Krause, Takahashi, Adavanne, Koyama, Uchida, Mitsufuji, Virtanen",
+  "licence": "MIT",
+  "link": "https://zenodo.org/records/23735039",
+  "checked": "the LICENSE file and the record on Zenodo, 29 Dec 2026"
+ },
  "left_out": {
   "4040994 and 5150020": "York Minster Chapter House and Ely Lady Chapel: Zenodo's tag says CC BY, their own text says non-commercial",
   "15564430, 7389996, 13987509, 8096639, 206860, 6408611": "non-commercial",

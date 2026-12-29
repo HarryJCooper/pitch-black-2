@@ -63,4 +63,7 @@ for j in J:
     try:j()
     except Exception as e:print('ERR',repr(e)[:300],flush=True)
 O=O[:-2]+'c/';zipget('3630471','dev.zip',r'task[345]/recording\d+/dummy/(audio_array_dummy\.wav|audio_source_talker\d\.wav|position_.*txt|required_time\.txt|audio_array_timestamps.*txt)')
+O=O[:-2]+'d/';os.makedirs(O,exist_ok=True)
+from zipfile import ZipFile
+ZipFile(Z('23735039','metadata_dev.zip','d')).extractall(O+'meta');zipget('23735039','foa_dev.zip',r'wav$')
 print('ALLDONE')

@@ -192,9 +192,38 @@ def facing():
             if not f:continue
             x,sr=wav(f);n+=1;scene('facing_'+f.stem,x,sr,None,None,set='facing',what='one person speaking Spanish',talker=r['class'],side=float(r['DoA (deg)']),turned=float(r['angle_source']),distance=float(r['distance (m)']),made='microphones in a real person\'s ears',back=r['class'].endswith('3'))
     print('facing',n,flush=True)
+def starss():
+    """Every moment in STARSS23 when one footstep, door, clap or knock could be heard and nothing else that was labelled."""
+    import hashlib,collections
+    K={2:'clapping',6:'footsteps',7:'a door',12:'knocking'};n=0
+    for f in sorted(glob.glob(str(D/'d/meta/**/*.csv'),recursive=True)):
+        w=glob.glob(str(D/'d/23735039/foa_dev/*'/Path(Path(f).stem+'.wav')))
+        if not w:continue
+        A=np.loadtxt(f,delimiter=',',dtype=int,ndmin=2);by=collections.defaultdict(list);room=re.search(r'room(\d+)',f)[1];x=None
+        for r in A:by[r[0]].append(r)
+        t=0;end=A[:,0].max()+1
+        while t<end:
+            q=by.get(t,[])
+            if len(q)!=1 or q[0][1] not in K:t+=1;continue
+            c,src=q[0][1:3];u=t
+            while len(by.get(u,[]))==1 and by[u][0][1]==c and by[u][0][2]==src:u+=1
+            if u-t>=(8 if c==6 else 3):
+                if x is None:x,sr=wav(w[0])
+                tail=0
+                while tail<8 and not by.get(u+tail):tail+=1     # let it ring on while nothing else starts
+                a=max(0,int((t*.1-.1)*sr));y=x[a:int((u+tail)*.1*sr)];P=[]
+                if len(y)<sr//5:t=u;continue
+                for i in range(t,u):az,el,d=np.radians(by[i][0][3]),np.radians(by[i][0][4]),by[i][0][5]/100;P.append(dict(x=round(-d*np.sin(az)*np.cos(el),2),z=round(-d*np.cos(az)*np.cos(el),2),y=round(d*np.sin(el),2),distance=round(d,2)))
+                scene(f'starss_{Path(f).stem}_{t}',np.stack([y[:,0]+y[:,1],y[:,0]-y[:,1]],1)*.5,sr,None,dict(step=.1,begins=round(min(.1,t*.1),2),ears=dict(x=0,z=0,y=0,h=0),source=P),set='starss',what=K[c],space='starss_room'+room,made='two opposite cardioids, left and right, from a sphere of 32 microphones; heights are from the microphone, 24 kHz original',back=int(hashlib.sha1(('starss_room'+room).encode()).hexdigest(),16)%3==0);n+=1
+            t=u
+    print('starss',n,flush=True)
 def finish():
     # About a third of the spaces is kept back, chosen by a fixed rule, never by how the engine does on them. Once chosen a space never moves.
     import hashlib
+    def scenes():
+        for u in('tuning','kept-back'):
+            if (O/'scenes'/u).exists():(O/'scenes'/u/'index.json').write_text(json.dumps([r for r in SC if f'/{u}/' in r['file']],indent=0))
+    if not X:return scenes()
     F=Path(__file__).parent/'halves.json';H=json.loads(F.read_text())
     for r in X:H.setdefault(r['space'],'kept-back' if int(hashlib.sha1(r['space'].encode()).hexdigest(),16)%3==0 else 'tuning')
     back={k for k,v in H.items() if v=='kept-back'}
@@ -210,12 +239,10 @@ def finish():
     for u,n in(('tuning','tuning'),('kept back','kept-back')):(O/n/'index.json').write_text(json.dumps([r for r in X if r['use']==u],indent=0))
     for r in X:H[r['space']]='kept-back' if r['use']=='kept back' else 'tuning'
     F.write_text(json.dumps(H,indent=1,sort_keys=True))
-    for u in('tuning','kept-back'):
-        if (O/'scenes'/u).exists():(O/'scenes'/u/'index.json').write_text(json.dumps([r for r in SC if f'/{u}/' in r['file']],indent=0))
-    print(len(X),'clips',len({r['space'] for r in X}),'spaces;',sum(r['use']=='kept back' for r in X),'kept back')
+    scenes();print(len(X),'clips',len({r['space'] for r in X}),'spaces;',sum(r['use']=='kept back' for r in X),'kept back')
 if __name__=='__main__':
     only=sys.argv[3:]
-    for f in(openair,tyndaris,aachen,ecirs,commons,ilmenau_turn,flair,berlin,mrtd,huddersfield,arvedi,adream,diffrir,inout,maida,ilmenau_rooms,locata,facing):
+    for f in(openair,tyndaris,aachen,ecirs,commons,ilmenau_turn,flair,berlin,mrtd,huddersfield,arvedi,adream,diffrir,inout,maida,ilmenau_rooms,locata,facing,starss):
         if only and f.__name__ not in only:continue
         try:f()
         except Exception as e:print('ERR',f.__name__,repr(e)[:300],flush=True)
