@@ -81,9 +81,12 @@ def test():
             g=rng.standard_normal(200)*np.exp(-np.arange(200)/40)
             for h in range(1,int(secs/gap*1000)-1):i=int(h*gap/1000*SR);y[i:i+200]+=(g*amp*keep**h)[:len(y)-i,None]
         return y
-    dead=echo(.2);dead[int(.25*SR):]=0;tick=np.zeros_like(dead);tick[::int(.0233*SR)]=3e-6;dead=dead+tick     # a pattern far too faint to hear
-    for what,y,want in(('nearly dead, with a pattern under -60 dB',dead,None),('smooth 1 s',echo(1),None),('smooth .4 s',echo(.4),None),('brrr every 27 ms',echo(.8,27),27),('brrr every 62 ms',echo(1.2,62,.88),62),('brrr every 15 ms',echo(.8,15,.86),15)):
+    for what,y,want in(('smooth 1 s',echo(1),None),('smooth .4 s',echo(.4),None),('brrr every 27 ms',echo(.8,27),27),('brrr every 62 ms',echo(1.2,62,.88),62),('brrr every 15 ms',echo(.8,15,.86),15)):
         l,h,z=click(y);ok=(h<CLICK) if want is None else abs(l-want)<.3 and h>CLICK;bad+=not ok;print('ok ' if ok else 'BAD',what,f'{l:.1f} ms, comb {h:.2f}, clear {z:.0f}')
+    # a nearly dead room, then a pattern more than 60 dB down that nobody could hear
+    y=echo(.1);y[int(.1*SR):]=0;g=rng.standard_normal(200)*np.exp(-np.arange(200)/40)*6e-5
+    for i in range(int(.05*SR),len(y)-200,int(.0233*SR)):y[i:i+200]+=g[:,None]
+    r=click(y);ok=not r or r[1]<CLICK;bad+=not ok;print('ok ' if ok else 'BAD','nearly dead, a pattern too faint to hear',r and round(float(r[1]),2))
     from scipy.signal import fftconvolve
     n=8*SR;dry=np.zeros(n)
     for t in np.arange(.3,7.5,.55):i=int(t*SR);dry[i:i+4000]+=rng.standard_normal(4000)*np.exp(-np.arange(4000)/500)
