@@ -1,0 +1,10 @@
+<script src="pb3d/pb3d.js"></script><script src="pb3d/world.js"></script><script>
+window.go=async(secs)=>{const c=new AudioContext();const w=await PBWorld.create(c,{push:1});const out={state:c.state};
+ w.load({rooms:{a:{x:[-6,6],z:[-8,8],high:4,wall:'stone',floor:'stone'},b:{x:[-6,6],z:[-20,-8.2],high:3,wall:'plaster',floor:'wood'}},doors:[{id:'d',a:'a',b:'b',x:0,w:1.2,kind:'door',open:.4}],props:[{x:2,z:0,w:1,d:1,high:3,mat:'stone'}]});
+ const P=AudioParam.prototype,hard={},names=new Map,soft={n:0};let first=true;const os=P.setValueAtTime,ot=P.setTargetAtTime;
+ const seen=new WeakSet;const set=w.set.bind(w);let count=0,jumps=0,calls=0;w.set=function(p,v,snap,...r){calls++;if(!snap&&p.want===undefined)jumps++;return set(p,v,snap,...r)};
+ const buf=c.createBuffer(1,c.sampleRate*4,c.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()-.5)*.1;
+ w.listener(0,4,0);w.frame(1/60);const S=[];for(let i=0;i<10;i++)S.push(w.play(buf,{x:Math.sin(i)*4,z:Math.cos(i)*6-6,loop:true}));let q=0;
+ for(let i=0;i<secs*60;i++){const t=i/60;w.listener(Math.sin(t)*3,2+Math.cos(t)*4,t*.5);S.forEach((s,k)=>{s.x=Math.sin(k+t*.4)*4;s.z=Math.cos(k+t*.3)*6-6});w.frame(1/60);if(i===5)out.early=jumps;if(i%2===0)await new Promise(r=>setTimeout(r,8))}
+ return Object.assign(out,{calls,jumps,time:c.currentTime,voices:w.voices,ua:navigator.userAgent.slice(-60)})};
+</script>
