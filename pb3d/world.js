@@ -64,7 +64,7 @@ const PBSpace=(()=>{
       if(r.tank){r.T=(Array.isArray(r.tank)?r.tank:[24,15,3.5]).map(t=>t*(.7+.3*p));r.E=[.8,.8,.8].map(e=>e*(r.wet??1)**2)}
       /* the same answer in nine octaves, for the ear. Walls are stretched with push; the air is not */
       const flat=(q,u,o)=>OCT.map((_,i)=>{const A=(walls*q[i]+fl*u[i]+fl*o[i])/S+full;return -.161*V/(S*Math.log(1-Math.min(.95,A)))}),raw=flat(spread(w),spread(f),spread(c)),k=long/raw[4];
-      r.tone=r.open||r.dead||r.tank?OCT.map((_,i)=>i<4?r.T[0]:i<6?r.T[1]:r.T[2]*[1,.7,.5][i-6]):raw.map((t,i)=>{const m=long*MOST[i],w=t*Math.pow(k,k>1?HOLD[i]:1),q=REAL[i-5],near=v=>q?v*Math.pow(1/(q[0]/long+q[1])/v,.65*Math.min(1,p)):v;return near(Math.max(.05,Math.min(long*LEAST[i]*(i<5?1:clamp((long-.3)/.4,0,1)),.8*60/343/AIR9[i]),1/(1/Math.min(w,m)+343*AIR9[i]/60)))});
+      r.tone=r.open||r.dead||r.tank?OCT.map((_,i)=>i<4?r.T[0]:i<6?r.T[1]:r.T[2]*[1,.7,.5][i-6]):raw.map((t,i)=>{const m=long*MOST[i],w=t*Math.pow(k,k>1?HOLD[i]:1),q=REAL[i-5],like=long>mid?mid*Math.pow(long/mid,HOLD[i]):long,near=v=>q?v*Math.pow(1/(q[0]/like+q[1])/v,.65*Math.min(1,p)):v; return near(Math.max(.05,Math.min(long*LEAST[i]*(i<5?1:clamp((long-.3)/.4,0,1)),.8*60/343/AIR9[i]),1/(1/Math.min(w,m)+343*AIR9[i]/60)))});
       /* or give the decay as measured in a real room: lasts, nine numbers in seconds */
       if(r.lasts)r.tone=[...r.lasts];
       if(!r.open&&!r.dead&&!r.tank)r.T=[r.tone[2],r.tone[4],r.tone[6]];
@@ -212,7 +212,11 @@ const PBWorld=(()=>{
      The two ears agree in the bass and not at all above about 600 Hz, as measured on a dummy head in real halls.
      Below the pitch where a small room's own notes run together, those notes are played one by one. */
   /* the gap before a room answers: this share is in the room's own sound, the rest is added for things close by. Something far off has none */
-  const WAIT=.4;
+  /* no wall is the same all over: a door, a shelf, a window, a notice board. So what it throws back changes as the place it bounces off moves along it, more so for treble, as it does in every room measured at several places. Decibels for bass, middle and treble at a place on one surface, the same each time */
+  const PATCH=[1,2,3],lot=(a,b,c)=>{let h=Math.imul(a,374761393)^Math.imul(b,668265263)^Math.imul(c,2147483629);h=Math.imul(h^h>>>13,1274126177);h=Math.imul(h^h>>>16,2246822519);return((h^h>>>15)>>>0)/2147483648-1},
+    lay=(u,v,k)=>{const i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,s=a*a*(3-2*a),t=b*b*(3-2*b);return((lot(i,j,k)*(1-s)+lot(i+1,j,k)*s)*(1-t)+(lot(i,j+1,k)*(1-s)+lot(i+1,j+1,k)*s)*t)*2.3},
+    patch=(key,u,v,much)=>{const all=lay(u/1.3,v/1.3,key);return PATCH.map((d,c)=>much*d*(.6*all+.8*lay(u/(1.3-.3*c),v/(1.3-.3*c),key+c+1)-.115*d))};
+  const WAIT=.4,GAP=.2,BEND=[0,1.6],CLUMP=.45,PROUD=.6;
   const AGREE=[[63,.96],[125,.92],[250,.7],[500,.12],[1000,0]];
   const curve=(pts,f)=>{if(f<=pts[0][0])return pts[0][1];for(let i=1;i<pts.length;i++)if(f<=pts[i][0]){const [a,u]=pts[i-1],[b,v]=pts[i];return u+(v-u)*Math.log(f/a)/Math.log(b/a)}return pts.at(-1)[1]};
   /* inverse Fourier transform in place, 1024 points: two real signals at once, one in each part */
@@ -224,12 +228,15 @@ const PBWorld=(()=>{
     let seed=2166136261;for(const c of T.map(t=>t.toFixed(4)).join()+r.free)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;const rnd=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/2147483648-1};
     const bell=()=>{let u=0;for(let i=0;i<4;i++)u+=rnd();return u*.866}; /* near enough a bell curve, spread 1 */
     const X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],H=r.high,size=[X,H,Z],shut=!r.open&&!r.dead&&!r.tank,hard=['metal','tile','glass'].includes(r.wall);
+    /* what makes this room itself and no other, worked out from its shape: how unevenly each pitch starts to fade, how clumped its echoes are, and how many stand out. Real rooms are never perfectly even, and an even one is heard as a machine */
+    const own2=((q)=>()=>{q=(Math.imul(1664525,q)+1013904223)>>>0;return q/2147483648-1})((Math.round(r.V*7)*2654435761^Math.round(r.free*1000)*40503)>>>0);for(let i=0;i<4;i++)own2();
+    const odd=()=>(own2()+own2()+own2()),char=shut?1:0,all=odd(),first=PBSpace.OCT.map((o,i)=>char*clamp([.3,.3,.4,.5,.5,.8,1,1,1][i]*BEND[0]+BEND[1]*(.5*all+.85*odd()),-3.5,3.5)),clump=char*CLUMP*Math.exp(.35*odd()),proud=char*PROUD*Math.exp(.5*odd());
     const start=(r.real?.8:1.12*Math.exp(Math.min(.5,5*r.free/343/T[4])))*Math.sqrt(r.E[1]*13.8/(T[4]*sr)),lasts=f=>Math.exp(curve(PBSpace.OCT.map((o,i)=>[o,Math.log(T[i])]),f)),loud=f=>start*db(-curve(PBSpace.OCT.map((o,i)=>[o,r.out[i]]),f)),own=T[4];
     const join=shut&&r.V<150?Math.min(300,2000*Math.sqrt(T[3]/r.V)):0; /* Schroeder's limit: below it a room has separate notes */
     /* the wash: noise made a fortieth of a second at a time, every pitch fading at its own rate */
-    const half=FN/2,amp=new Float64Array(half),keep=new Float64Array(half),same=new Float64Array(half),rest=new Float64Array(half),re=new Float64Array(FN),im=new Float64Array(FN);
-    for(let k=1;k<half;k++){const f=k*sr/FN;amp[k]=loud(f)*Math.sqrt(.5/FN)*(join?1/Math.sqrt(1+(join/f)**8):1);keep[k]=Math.exp(-6.91*(half/sr)*(1/lasts(f)-1/own));same[k]=curve(AGREE,f);rest[k]=Math.sqrt(1-same[k]**2)}
-    for(let at=-half;at<n;at+=half){re.fill(0);im.fill(0);for(let k=1;k<half;k++){const g=amp[k];if(g<1e-9)continue;const a=bell()*g,c=bell()*g,d=same[k]*a+rest[k]*bell()*g,e=same[k]*c+rest[k]*bell()*g;re[k]=a-e;im[k]=c+d;re[FN-k]=a+e;im[FN-k]=d-c;amp[k]*=keep[k]}
+    const half=FN/2,amp=new Float64Array(half),keep=new Float64Array(half),same=new Float64Array(half),rest=new Float64Array(half),re=new Float64Array(FN),im=new Float64Array(FN),hump=new Float64Array(half),sink=new Float64Array(half);
+    for(let k=1;k<half;k++){const f=k*sr/FN;amp[k]=loud(f)*Math.sqrt(.5/FN)*(join?1/Math.sqrt(1+(join/f)**8):1);keep[k]=Math.exp(-6.91*(half/sr)*(1/lasts(f)-1/own));hump[k]=curve(PBSpace.OCT.map((o,i)=>[o,first[i]]),f);sink[k]=Math.exp(-(half/sr)/Math.max(.012,.08*lasts(f)));same[k]=curve(AGREE,f);rest[k]=Math.sqrt(1-same[k]**2)}
+    for(let at=-half;at<n;at+=half){re.fill(0);im.fill(0);for(let k=1;k<half;k++){let g=amp[k];if(g<1e-9)continue;if(char&&at>=0&&Math.abs(hump[k])>.02){g*=Math.pow(10,hump[k]/20);hump[k]*=sink[k]}const a=bell()*g,c=bell()*g,d=same[k]*a+rest[k]*bell()*g,e=same[k]*c+rest[k]*bell()*g;re[k]=a-e;im[k]=c+d;re[FN-k]=a+e;im[FN-k]=d-c;amp[k]*=keep[k]}
       wave(re,im);for(let i=Math.max(0,-at);i<FN&&at+i<n;i++){L[at+i]+=re[i]*FW[i];R[at+i]+=im[i]*FW[i]}}
     /* how it begins. rough: the share scattered evenly by broken surfaces; the rest comes in with each reflection */
     const pre=WAIT*clamp(r.free/343,.002,.05),early=Math.min(n,Math.ceil(sr*clamp(Math.sqrt(r.V)*.0022,.02,.16)));
@@ -237,9 +244,12 @@ const PBWorld=(()=>{
       for(let i=-N[0];i<=N[0];i++)for(let j=-N[1];j<=N[1];j++)for(let k=-N[2];k<=N[2];k++)for(let u=0;u<8;u++){const p=[i,j,k].map((m,a)=>2*m*size[a]+((u>>a)&1?-src[a]:src[a])-ear[a]),order=[i,j,k].reduce((o,m,a)=>o+Math.abs(2*m-((u>>a)&1)),0);if(order<3)continue;
         const d=Math.hypot(...p);if(d>far)continue;const t=d/343*sr,e=share/(d*d)*sr,side=p[0]/d,w=Math.max(20,sr*.0009*order),wide=Math.min(early,Math.ceil(t+w*5));
         for(let q=Math.ceil(t);q<wide;q++){const v=e/w*Math.exp(-(q-t)/w);l[q]+=v*(1-.6*side);h[q]+=v*(1+.6*side)}}
-      for(let i=0;i<early;i++){const u=i/sr/pre,rough=.75*(1-Math.exp(-u*u)),mix=(i/early)**2,fill=rough+(1-rough)*mix;L[i]*=Math.sqrt(fill+(1-fill)*Math.min(12,l[i]));R[i]*=Math.sqrt(fill+(1-fill)*Math.min(12,h[i]))}}
+      for(let i=0;i<early;i++){const u=i/sr/pre,rough=.75*(1-Math.exp(-u*u)),mix=(i/early)**2,fill=rough+(1-rough)*mix;L[i]*=Math.sqrt(fill+(1-fill)*Math.min(3,l[i]));R[i]*=Math.sqrt(fill+(1-fill)*Math.min(3,h[i]))}}
     else for(let i=0;i<early;i++){const on=clamp(i/sr/pre-.5,0,1);L[i]*=on;R[i]*=on}
     for(let i=0;i<n;i++){const e=Math.exp(-6.91*i/(own*sr))*Math.min(1,(n-i)/(.3*n));L[i]*=e;R[i]*=e}
+    if(char){let u=0,w=0;const a=1-Math.exp(-2*Math.PI*90/sr),scale=clump/Math.sqrt(a/2)/2*.115*1.4;for(let i=0;i<n;i++){u+=a*(rnd()*1.732-u);w+=a*(u-w);const g=Math.exp(scale*w);L[i]*=g;R[i]*=g}
+      /* and the few that stand out: a flat surface somewhere throws one back whole. Fewer and weaker as it goes on */
+      for(let t=.006;t<.16;t+=.0011+.006*(1+rnd())*(1+t*12)){const i=Math.round(t*sr),w=Math.round(sr*(.0004+.0005*(1+rnd()))),g=proud*(1+rnd())*Math.exp(-t/.12),side=rnd();for(let j=-w;j<=w&&i+j<n;j++)if(i+j>0){const v=.5+.5*Math.cos(Math.PI*j/w);L[i+j]*=1+g*v*(1-.7*side);R[i+j]*=1+g*v*(1+.7*side)}}}
     /* a small room's own notes, each as loud as the wash it stands in for. Hard little rooms boom on them */
     if(join){const S=2*(X*Z+X*H+Z*H),edge=4*(X+Z+H),ear=[.41,Math.min(.8,1.6/H),.37],src=[.23,Math.min(.7,1.1/H),.81],M=size.map(d=>Math.ceil(join*1.4*2*d/343)),boom=hard?1.5:1,few=Math.ceil(n/8)+4,l=new Float64Array(few),h=new Float64Array(few); /* worked out at an eighth of the rate, then filled in: they are all low */
       for(let i=0;i<=M[0];i++)for(let j=0;j<=M[1];j++)for(let k=0;k<=M[2];k++){const f=343/2*Math.hypot(i/X,j/H,k/Z);if(f<28||f>join*1.4)continue;const many=4*Math.PI*r.V*f*f/343**3+Math.PI*S*f/(2*343**2)+edge/(8*343);
@@ -292,12 +302,14 @@ const PBWorld=(()=>{
     bounce(v,q){const w=this.w;if(!v?.pan.sides)return;if(!w.sides){if(v.sent){v.pan.sides(Array(18).fill(1));v.sent=v.where=null}return}
       const e=w.ear,f=q===this?this.face():null,k=[e.x,e.z,q.x,q.z,f??9].map(n=>n.toFixed(1)).join()+w.space.version;if(k===v.where)return;v.where=k;
       const b=w.space.bounce(w.sides,e,q),o=[],me=f==null?null:mouth(e.x-q.x,(e.y??EAR)-(q.y??EAR),e.z-q.z,f);
-      for(let i=0;i<6;i++){const g=b[i]??1;let t=null;if(me&&g){const s=w.sides[i],p={x:e.x,y:e.y??EAR,z:e.z};if(s)p[s.ax]=2*s.at-e[s.ax];else p.y=i===4?2*w.here.high-p.y:-p.y;t=mouth(p.x-q.x,p.y-(q.y??EAR),p.z-q.z,f)}for(let c=0;c<3;c++)o.push(+(t?g*db(clamp(t[c]-me[c],-20,20)):g).toFixed(2))}
+      for(let i=0;i<6;i++){const g=b[i]??1;let t=null;if(me&&g){const s=w.sides[i],p={x:e.x,y:e.y??EAR,z:e.z};if(s)p[s.ax]=2*s.at-e[s.ax];else p.y=i===4?2*w.here.high-p.y:-p.y;t=mouth(p.x-q.x,p.y-(q.y??EAR),p.z-q.z,f)}const r=w.here,much=r.uneven??1,s=w.sides[i];let h=null;if(g&&much&&!(q===w.ear&&i<4)){const key=i*7+Math.round(r.x[0]*31+r.z[0]*57+r.free*101),ya=e.y??EAR,yb=q.y??EAR;
+          if(s){const o=s.ax==='x'?'z':'x',a=Math.abs(s.at-e[s.ax]),b=Math.abs(s.at-q[s.ax]),u=a/(a+b+1e-6);h=patch(key,e[o]+(q[o]-e[o])*u,ya+(yb-ya)*u,much)}else{const a=i===4?r.high-ya:ya,b=i===4?r.high-yb:yb,u=clamp(a/(a+b+1e-6),0,1);h=patch(key,e.x+(q.x-e.x)*u,e.z+(q.z-e.z)*u,much)}}
+        for(let c=0;c<3;c++)o.push(+(g*db((t?clamp(t[c]-me[c],-20,20):0)+(h?h[c]:0))).toFixed(2))}
       const s=o.join();if(s!==v.sent){v.sent=s;v.pan.sides(o)}}
     /* which way it faces: a heading, or 'follow' for wherever the thing it follows is facing */
     face(){return this.facing==='follow'?this.follow?.facing??null:this.facing??null}
     /* how long the room waits before answering something this far off */
-    gap(r,far){return r.open||r.dead||r.tank?0:(1-WAIT)*clamp(r.free/343,.002,.05)*Math.max(0,1-far/r.free)}
+    gap(r,far){return r.open||r.dead||r.tank?0:GAP*clamp(r.free/343,.002,.05)*Math.max(0,1-far/r.free)}
     update(snap){if(this.ended)return;const w=this.w,f=this.follow;if(f){this.x=f.x;this.z=f.z}this.fresh=snap;this.age++;
       if(this.mine){const p=this.mine;if(!this.air){this.air=w.voice();this.level.connect(this.air.lp)}const n=this.air;w.set(n.pan.positionX,p.x,snap);w.set(n.pan.positionY,p.y,snap);w.set(n.pan.positionZ,p.z,snap);w.set(n.g.gain,1/Math.max(.5,Math.hypot(p.x,p.y,p.z)),snap);w.set(n.pan.echo,this.echo,snap);this.bounce(n,w.ear);this.send(w.here,this.wet*(1+.7*w.push),this.gap(w.here,0)); /* you hear a room best by what it does to you */ for(const r of this.sends.keys())if(r!==w.here)this.send(r,0);for(const n of w.answers.values())this.ask(n,n.at?db(n.at.loss[1])/Math.max(1,n.at.len):0);return}
       const a=this.now=w.space.arrive(w.tree,this),loss=a.air&&[...a.air.loss];
@@ -390,6 +402,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);return new World(ctx,o)}
-  return{create,World,ring,reply,wire,cutoff,version:'2.9'};
+  return{create,World,ring,reply,wire,cutoff,version:'2.10'};
 })();
 globalThis.PBWorld=PBWorld;
