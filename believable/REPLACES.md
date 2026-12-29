@@ -1,6 +1,6 @@
 # What each new sound replaces
 
-Drop-in: same names, mono, 48 kHz, close and dry (outdoors, no room on them), so the engine's rooms can do the rest. Sources are in `credits.json`; all are CC0.
+Drop-in: same names, mono, 48 kHz, close and dry (outdoors, no room on them), so the engine's rooms can do the rest. Sources are in `credits.json`; all are CC0. The radio music at the end is public domain, with its proof in `radio.json`.
 
 ## Bells (approved by ear)
 
@@ -101,3 +101,20 @@ Set levels by ear or by loudness against the sound replaced: peaks are all near 
 | `sleeper0`, `sleeper1` | `snuffle` for people | Two people asleep, breathing slowly, loops of 20 and 12 s. Do not play them at other speeds: 0 is a man in deep sleep, 1 is lighter. |
 | `old_dog0-4` | `snuffle` for a dog | 0 deep breaths, 1 breathing and sniffing about, 2 a sniff, 3 groaning and breathing, 4 one low grumble. Cut from four different dogs, slowed to 0.87 so they sound bigger. Not loops: play 0, 1 and 3 in turn, with 2 and 4 now and then. |
 | `ear_rub0-1` | wax or fingers at the ear | A microphone being touched, and being scratched. Play in the head, not in the room. |
+
+## Music for a small radio
+
+Rights and proof for every piece are in `radio.json`. All are 48 kHz, mono, equally loud, dry, with no radio speaker sound added, and loop without a gap.
+
+| File | Length | What it is |
+|---|---|---|
+| `rad_warm`, `rad_warm_b` | 82, 88 s | Light orchestra, 1909. Accordion jigs. |
+| `rad_wistful`, `rad_wistful_b` | 88, 87 s | Slow orchestra, 1913. A slow show tune, 1909; it has a real pause of 0.6 s at 67 s. |
+| `rad_uneasy`, `rad_uneasy_b` | 97, 84 s | Low saxophone over a steady pulse. Dark solo piano. |
+| `rad_hopeful`, `rad_hopeful_b` | 79, 87 s | A swelling show tune, 1911. A lively dance band, 1915. |
+| `rad_church`, `rad_church_b` | 75, 91 s | Full orchestra, broad and grand. Slow solo piano. |
+| `rad_static` | 8 s loop | A real radio between stations. |
+| `rad_dial0-2` | 1.2 to 1.4 s | Turns of the dial, with no voices or music found in them. |
+| `rad_switch_on`, `rad_switch_off` | 0.4 s | A real valve radio's switch. |
+
+To sound like a small speaker: pass 260 to 5200 Hz, lift 1100 and 2700 Hz by 4 dB, squash gently, and keep the static 30 dB under. For a weak station: pass 650 to 2500 Hz, let the level wander by up to 13 dB over 3 to 14 seconds, and bring the static up to 15 dB under.
