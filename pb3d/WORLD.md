@@ -27,6 +27,8 @@ world.load({
   listener: {x: 0, z: 2, h: 0}});
 ```
 
+A door with `swing: 'nave'` opens into that room (one of its two), and past half open its leaf stands out from the wall and hides what is behind it, more the wider it is open. `hinge: 0` hangs it on the lower end of the opening (west or north), `hinge: 1` on the other. It is heard, not bumped into: `clear` lets a body through. Guards hear by it too, so an open door is somewhere to stand.
+
 Metres. x is right, z is towards you, north is -z. Heading 0 faces north and positive turns right. Rooms that share a side need a door to join them; rooms that overlap are one space, which is how to make an L.
 
 Materials: stone, brick, concrete, tile, metal, glass, wood, plaster, earth, grit, cloth, carpet, books, water, or your own `{soak: [bass, middle, treble], stop: [dB, dB, dB], rough: 0 to 1}`. A room can also take `secs` (how long it rings) and `wet` (how loudly) to overrule the sums.
