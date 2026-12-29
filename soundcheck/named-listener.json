@@ -32,4 +32,16 @@
 ["breath", 1, 1, 0, ["breath"], "you, breathing"],
 ["heart", 1, 4, 0.9, ["heart"], "a heartbeat"],
 ["pebble_pouch", 1, 1, 0, ["stone", "rubble"], "picking up stones"],
-["lw_throw", 1, 1, 0, ["stone"], "a stone landing"]]
+["lw_throw", 1, 1, 0, ["stone"], "a stone landing"],
+["rad_warm", 1, 1, 0, ["music"], "his radio, warm"],
+["rad_hopeful", 1, 1, 0, ["music"], "his radio, hopeful"],
+["rad_uneasy", 1, 1, 0, ["music"], "his radio, uneasy"],
+["rad_wistful", 1, 1, 0, ["music"], "his radio, wistful"],
+["rad_church", 1, 1, 0, ["music","organ"], "his radio, church"],
+["rad_static", 1, 1, 0, ["radio"], "his radio, no station"],
+["rad_dial0", 1, 1, 0, ["radio"], "turning the dial"],
+["rad_dial1", 1, 1, 0, ["radio"], "turning the dial"],
+["rad_dial2", 1, 1, 0, ["radio"], "turning the dial"],
+["radio_sw", 1, 1, 0, ["latch","click","tape"], "the radio's switch"],
+["radio_wind", 1, 1, 0, ["ratchet","winch","clockwork"], "winding the radio"],
+["hand_pat", 1, 1, 0, ["thud","cloth"], "his hand on your shoulder"]]
