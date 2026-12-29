@@ -185,7 +185,7 @@ const PBSpace=(()=>{
           /* what comes round the sides, and what comes over the top, each as strong as its corners make it. Then the two beat against each other, which an octave evens out only once the ways are far apart */
           const X=1-x,Y=-y,near=way?Math.min(Math.abs(v0),Math.abs(v1)):0,/* a loss is told for the whole length of the way it belongs to. Over the top is often much shorter than round the side, so each is given back what it did not have to go */own=e=>way?way.len/(way.rest+Math.sqrt((d+e)*(d+e/2))):1,m=(both?Math.sqrt(M):1)*own(v0<0&&v1>0?near*near:0);let tx=0,ty=0,even=1;if(h<99){fres(k*h);const s=fC+.5,t=fS-.5,c=(s-t)/2,g=(s+t)/2,w=(lid!==1||flat?Math.sqrt(lid/(1+DEEP[i]*flat)):1)*own(h>0?h*h:0);tx=w*(x-x*c+y*g);ty=w*(y-x*g-y*c);const u=h>0?h*h:0,v=v0<0&&v1>0?Math.min(v0*v0,v1*v1):0,turn=Math.PI/2*k*k*(u-v);even=1/(1+Math.pow(turn/8,4))}
           sum+=Math.max(0,m*m*(X*X+Y*Y+ex)+tx*tx+ty*ty+2*m*even*(X*tx+Y*ty))}
-        res[i]=clamp(-10*Math.log10(more*sum/EDGE.length+1e-4),way?-20*Math.log10(way.len/(way.rest+d)):0,34)*(i===0?1:i===1?1+.05*p:1+.15*p)*part}return res}
+        res[i]=clamp(-10*Math.log10(more*sum/EDGE.length+1e-4*(way?Math.min(1,((way.rest+d)/way.len)**2):1)),way?-20*Math.log10(way.len/(way.rest+d)):0,34)*(i===0?1:i===1?1+.05*p:1+.15*p)*part}return res}
     /* the two outermost points of a thing as seen along a line, one each side. Only the stretch beside the line counts: what reaches past either end of it is not in the way */
     #facing(a,o,b,far){const dx=b.x-a.x,dz=b.z-a.z,d=hyp(dx,dz)||1e-6;for(let n=0;n<4;n++){const x=CX[n]=o.x[n===1||n===2?1:0],z=CZ[n]=o.z[n>1?1:0];CU[n]=((x-a.x)*dx+(z-a.z)*dz)/d;CK[n]=(dx*(z-a.z)-dz*(x-a.x))/d}let lo=null,hi=null;
       /* far: outermost by how far sound has to go out of its way for it, so nothing jumps when one corner takes over from another */const take=(x,z,k)=>{const f=far?Math.sign(k)*Math.sqrt(Math.max(0,hyp(x-a.x,z-a.z)+hyp(x-b.x,z-b.z)-d)):k,l=!lo||f<lo.far,m=!hi||f>hi.far;if(l||m){const c={x,z,k,far:f};if(l)lo=c;if(m)hi=c}};for(let i=0;i<4;i++){const j=(i+1)&3,u=CU[i],w=CU[j];if(u>=0&&u<=d)take(CX[i],CZ[i],CK[i]);for(let n=0;n<2;n++){const at=n?d:0;if((u-at)*(w-at)<0){const t=(at-u)/(w-u);take(CX[i]+(CX[j]-CX[i])*t,CZ[i]+(CZ[j]-CZ[i])*t,CK[i]+(CK[j]-CK[i])*t)}}}return lo?[lo,hi]:null}
@@ -749,6 +749,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);/* the clicks are made now, so that the first one in play costs no more than the rest */for(const k of [0,1]){const b=tongue(ctx,k);for(let i=0;i<3;i++)spreadOut(ctx,b,i)}return new World(ctx,o)}
-  return{create,World,ring,reply,wire,tongue,cutoff,version:'2.35'};
+  return{create,World,ring,reply,wire,tongue,cutoff,version:'2.36'};
 })();
 globalThis.PBWorld=PBWorld;

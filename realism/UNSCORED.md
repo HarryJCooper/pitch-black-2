@@ -39,3 +39,13 @@ Recordings: Schneiderwind, Neidhardt, Fichna and Klein, DAGA 2019 (zenodo 259371
 A door ajar now lets by what its gap does. The average miss over both angles and both places falls from 5.3 dB to 2.3. It is not an independent check: at middle and treble the amount is the width of the gap, but how much less the bass is held back (.27 against .45 and .5) was chosen after seeing these recordings. It is now slightly too loud, mostly far from the door, where the real rooms lose up to 4 dB and ours almost nothing.
 
 The turned talker is about .4 dB further off than 2.12 at 1 to 4 kHz with the loudspeaker's own figures, because rooms with a copied decay are louder. An all-round loudspeaker in another room (Arni, 110 clips) says they should be.
+
+## EDGE, model streets and houses (29 December 2026)
+
+Zenodo 21264202, CC BY-SA 4.0, for checking only. Hard board in an echo-free chamber at a twelfth, a fifth or a third of full size.
+
+- In plain sight (UE23) what comes straight across the open floor reads within .8 dB of what it should at 250 Hz full size. At 1 kHz full size the Bruel & Kjaer microphones read 6 dB high and the G.R.A.S. ones 2 to 3, so take that off.
+- Round a street corner (UE22, and UE21 the same): ours within 1 to 1.5 dB. See streetcorner.py.
+- Round a house (UE16): ours lets 2 to 6 dB less through at 250 Hz and 1 to 6 at 1 kHz. Everything there lies on the ground, where what comes over the roof is doubled a second time; ears in a game are not on the ground.
+- Over a long truck (UE10) and a row of houses (UE08): ours lets 3 to 5 dB more through on average at 250 Hz and 1 kHz, 2.6 to 4.7 either side of that. In plain sight the same sessions (UE11, UE09) read about 3.5 dB low at 1 kHz, so most of that is the recordings' own scale. The 250 Hz figures there hang on a dip from the floor under the loudspeaker and are not to be trusted.
+- The order of the microphones in UE10 and UE08 does not match the positions given in the files. By when the sound arrives, UE10 has the third and fourth swapped, and UE08 is first, third, fourth, second.
