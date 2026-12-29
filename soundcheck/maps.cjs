@@ -11,7 +11,11 @@ else if(game==='pong'){engine('site/pb3d/world.js');const a=rd('site/arena.js');
 else{ // episode 2: every stretch of plain rectangles in the source, and the named places that need nothing from play
   engine('pb3d/world.js');const w=rd('pb3d/world-ep2.js'),lit=(t,i)=>{let d=0,q=null;for(let k=i;k<t.length;k++){const c=t[k];if(q){if(c==='\\')k++;else if(c===q)q=null}else if('\'"`'.includes(c))q=c;else if('[{('.includes(c))d++;else if(']})'.includes(c)&&--d===0)return t.slice(i,k+1)}};
   const a=w.indexOf('const rings='),b=w.indexOf('\n  };',w.indexOf('const PLACES='))+5,P=vm.runInContext('(()=>{const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),STRIDE=1;'+w.slice(a,b)+';return PLACES})()',ctx),miss=[];
-  const keep=(n,spec)=>{const t={};for(const [k,r] of Object.entries(spec.rooms))if(r.test)t[k]=r.test.toString();out[n]={...clean(spec),test:t}};
+  const keep=(n,spec)=>{const t={};for(const [k,r] of Object.entries(spec.rooms))if(r.test){t[k]=r.test.toString();
+    if(/\bcell\(/.test(t[k])){ // worked out from a grid only the game has: written down as a grid of its own, a step of .1 m
+      const R=Object.values(spec.rooms),c=spec.cover||[],x0=Math.min(...R.map(q=>q.x[0]),...c.map(q=>q[0]))-1,x1=Math.max(...R.map(q=>q.x[1]),...c.map(q=>q[1]))+1,z0=Math.min(...R.map(q=>q.z[0]),...c.map(q=>q[2]))-1,z1=Math.max(...R.map(q=>q.z[1]),...c.map(q=>q[3]))+1,nx=Math.round((x1-x0)*10),nz=Math.round((z1-z0)*10),runs=[];let was=false;
+      for(let i=0;i<nx*nz;i++){const v=!!r.test(x0+((i/nz|0)+.5)/10,z0+(i%nz+.5)/10);if(v!==was){runs.push(i);was=v}}
+      t[k]=`(()=>{const R=${JSON.stringify(runs)};return(x,z)=>{const i=Math.floor((x-(${x0}))*10),j=Math.floor((z-(${z0}))*10);if(i<0||j<0||i>=${nx}||j>=${nz})return false;const n=i*${nz}+j;let a=0,b=R.length;while(a<b){const m=a+b>>1;R[m]<=n?a=m+1:b=m}return a%2===1}})()`}}out[n]={...clean(spec),test:t}};
   // names that a few maps use, with the values they have in play
   vm.runInContext('var cz=-14,HALL=[2.9,.56,2300,.055],BOILER=[1.15,.5,5200,.012],OFFICE=[.34,.13,3400,.014],TUNNEL=[.24,.07,1500,.008],LOBBY=[.8,.4,2600,.022],YARD=[.36,.05,8000,.006],R=12.5,world={sluiceOpened:false},S={freed:false},nobody={name:"Causeway",test:()=>true,surface:"wood",stepWet:.02,room:[.22,.022,9500,.005]}',ctx);
   {const m=rd('game.js').match(/const entryRects=(\[\[.*?\]\]),/);if(m)vm.runInContext('var entryRects='+m[1],ctx)}
