@@ -1147,7 +1147,7 @@ async function easeDoor({near,far,posts,cover,beyond,hint=null,aid='nr_door_hing
   };
   const off=tick((dt,t)=>{
     if(busy)return;
-    if(t>=ring){
+    if(t>=ring&&(roar||PB.focus<.3)){   // nothing starts to cover the hinges while someone is speaking
       if(cover.every){fx(cover.sound,{x:cover.x||0,z:cover.z,y:cover.y||0,g:cover.g||1.5,ref:cover.ref||9,wet:.4,mode:'poi',skipMap:true,priority:'critical',invariant:true});over=t+cover.ring;ring=t+span(cover.every);}
       else if(!roar){over=t+span(cover.on);ring=over;roar=play(cover.sound,{x:cover.x||0,z:cover.z,g:cover.g||1.6,ref:cover.ref||8,wet:.24,loop:true,mode:'poi',priority:'critical',skipMap:true});}
       else{roar.stop(.35);roar=null;fx('pipe_close',{x:cover.x||0,z:cover.z,g:1.2,ref:8,wet:.2,mode:'poi',skipMap:true});ring=t+span(cover.off);}
@@ -4326,6 +4326,7 @@ const AIR={
 for(const [i,places] of Object.entries(AIR)){const prior=SC[i].need,names=Object.values(places).map(p=>p[0]).filter(Boolean);SC[i].need=()=>[...new Set([...prior(),...names])];}
 /* Lines the sound report could not make out over what is going on around them. */
 for(const id of ['nr_door_private','nr_price_help','nr_les_two','nr_les_four','nr_les_finn','nr_yard_call','nr_slater_match','nr_slater_estimate','nr_slater_sharp','dr_crypt_gate','nr_flood_blood','dc_tower_testimony','nm_church_exit','l3','epc_b16','nu_c_mother','nc_w_door','epd03','seal_mark','n3c_tower_flag','nb_r05','nb_r09','da_f_chart1','nr_flood_stuck','nr_les_finn','dc_tower_testimony','nr_slater_nobody','nb_r06','nb_w09','nr_shaft_hatch','d1','nc_w_keep','nf_cap_tune','nf_learn_done','nu_v_enter','nu_k_entry','nu_c_husk_pro','nr_hand_back','epc_t11','av_epc_t11_1','av_epc_t11_2','epc_t19','l4','m1','e2','epc_h2','nf_hand_water','nc_w_false_one'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.4);
+for(const id of ['da_near','nr_cover_train','nb_c_tap','nb_w10','nu_c_run','nr_shaft_echo','nr_shaft_hatch','epc_b27','nb_r05','nr_yard_guard'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.25);
 /* One steady sound under each part of the story, made by pass10/airs.py and used nowhere else. It never stops, so a few
    seconds of any chapter say which one it is. [sound, level]; the rooms above change what is laid over it. */
 const GROUND={0:['school',.5],2:['street',.5],5:['tombs',.6],20:['rubble',.5],11:['sluice',.5],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.7],4:['organ',.42],14:['clerks',.5],15:['turbine',.65],
