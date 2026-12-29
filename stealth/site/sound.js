@@ -22,6 +22,8 @@ class Mixer{
     for(const q of sp.rooms){if(!q.open){if(q.top)on.add(q.top);continue;}if(q.dry)continue;if(q.open==='wood')on.add('leaves');for(let x=q.x[0]+.25;x<q.x[1];x+=.5)for(let z=q.z[0]+.25;z<q.z[1];z+=.5)on.add(sp.ground(x,z));}
     for(const p of sp.props)if(!p.dry)on.add(p.top||p.mat);
     for(const m of on){await new Promise(ok=>setTimeout(ok,0));PBRain.patter(this.pb.ctx,m,thick);}}
+  // Out of one place, on the way to the next.
+  async leave(f=.6){const on=[...this.srcs].filter(s=>s.loop);if(!on.length)return;for(const s of on)s.stop(f);this.rain?.stop(f);await new Promise(ok=>setTimeout(ok,f*600));}
   enter(world){
     for(const s of [...this.srcs])s.stop(.3);
     this.world=world;const S=this.scene(world),m=world.me;

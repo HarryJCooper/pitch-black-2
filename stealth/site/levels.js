@@ -197,7 +197,7 @@ S.push({title:'The wool room',id:4,make(){
 
 // ------------------------------------------------------------ 6. The long way out: through to the sea, and the last of it he follows you
 S.push({title:'The long way out',id:5,make(){
-  const L={start:[0,1,0],guide:[0,-3],radio:'uneasy',from:'hopeful',end:{x:2,z:-126,room:'shore'},stones:3,least:2,
+  const L={hushed:true,start:[0,1,0],guide:[0,-3],radio:'uneasy',from:'hopeful',end:{x:2,z:-126,room:'shore'},stones:3,least:2,
     rooms:{step:room(box(-2.4,2.4,-6,2),'cell','stone'),drain:room(box(-3,3,-48,-6),'tunnel','stone'),well:room(box(-9,9,-68,-48),'cistern','stone'),bore:room(box(-2.4,2.4,-96,-68),'tunnel','stone'),shore:room(box(-24,24,-132,-96),'lake','grit')},
     doors:[{a:'step',b:'drain',x:0,z:-6,dir:'ns',w:1.8},{a:'drain',b:'well',x:0,z:-48,dir:'ns',w:2},{a:'well',b:'bore',x:0,z:-68,dir:'ns',w:2},{a:'bore',b:'shore',x:0,z:-96,dir:'ns',w:3}],
     props:[{...box(-3,-1.4,-20,-17),mat:'stone',high:9},{...box(1.4,3,-33,-30),mat:'stone',high:9},{...box(-5,-2.6,-60,-55),mat:'stone',high:9},{...box(2.6,5,-62,-57),mat:'stone',high:9}],

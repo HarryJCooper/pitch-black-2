@@ -228,7 +228,7 @@ class Game{
     this.note('level',{i});
     return new Promise((ok,no)=>{this.finish=ok;(async()=>{try{await L.script(this);}catch(e){if(!(e instanceof Stop)){this.crash=e;no(e);}}})();});
   }
-  done(){if(this.ended)return;this.ended=true;this.store.stones=this.w.stones;this.store.boots=this.w.boots;this.store.heard=[...this.heard];const f=this.finish;for(const s of [...this.M.srcs])s.stop(1.6);this.note('done',{falls:this.falls});f?.();}
+  done(){if(this.ended)return;this.ended=true;this.store.stones=this.w.stones;this.store.boots=this.w.boots;this.store.heard=[...this.heard];const f=this.finish,on=this.carry&&!this.L.hushed;/* what goes on sounding goes on until the next place is ready, so that a wait is never silence */for(const s of [...this.M.srcs])if(!on||!s.loop)s.stop(this.L.hushed?.1:1.6);this.note('done',{falls:this.falls});f?.();}
   async caught(g){
     if(this.busy)return;this.busy=true;this.falls++;this.failsHere++;this.note('caught',{by:g.id});
     const w=this.w;this.stone?.src.stop(.05);this.stone=null;this.queue=this.queue.filter(q=>q.urgent);

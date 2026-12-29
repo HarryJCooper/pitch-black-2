@@ -35,7 +35,7 @@ async function ready(){
 }
 
 // ---- playing
-let capT;
+let capT,between=false;// between: on the way from one place to the next, where nobody moves and what you could hear goes on
 function caption(who,text,dur){if($('caps').checked){$('cap').innerHTML='';const b=document.createElement('b');b.textContent=names[who]||who;$('cap').append(b,text);clearTimeout(capT);capT=setTimeout(()=>$('cap').textContent='',dur*1000+900);}}
 async function start(i){
   if(playing)return;playing=true;const mine=++token;$('begin').disabled=$('cont').disabled=true;
@@ -45,14 +45,14 @@ async function start(i){
   for(;i<Hush.levels.length;i++){
     const s=save.at?.[i]||{stones:0,boots:1,heard:[]};game.store={...s};game.heard=new Set(s.heard);game.falls=0;save.level=i;(save.at||={})[i]=s;keep();
     $('place').textContent=(i+1)+'. '+Hush.levels[i].title;$('where').textContent=$('place').textContent;$('say').textContent=$('place').textContent;
-    mixer.fader.gain.setTargetAtTime(1,ctx.currentTime,.1);if(!save.taught)await teach(mine);if(mine!==token)return;await game.prepare(i);if(mine!==token)return;const p=game.load(i);loop();
+    mixer.fader.gain.setTargetAtTime(1,ctx.currentTime,.1);if(!save.taught)await teach(mine);if(mine!==token)return;between=true;await game.prepare(i);if(mine!==token)return;await mixer.leave();if(mine!==token)return;between=false;game.carry=i+1<Hush.levels.length;const p=game.load(i);loop();
     await p;if(mine!==token)return;
     save.at[i+1]={stones:game.store.stones,boots:game.store.boots,heard:game.store.heard};keep();
   }
   save.level=0;save.ending=game.store.ending;keep();cancelAnimationFrame(raf);
   $('game').hidden=true;$('end').hidden=false;$('ending').textContent='Somebody else can hear now.';EF.playing(false);if(EF.touched)EF.page.open(true);else $('home2').focus();playing=false;
 }
-function loop(){cancelAnimationFrame(raf);last=ctx.currentTime;const f=()=>{raf=requestAnimationFrame(f);if(paused||ctx.state!=='running')return;const t=ctx.currentTime;let dt=Math.min(.1,t-last);last=t;while(dt>1e-4){const s=Math.min(.034,dt);game.frame(s);dt-=s;}};f();}
+function loop(){cancelAnimationFrame(raf);last=ctx.currentTime;const f=()=>{raf=requestAnimationFrame(f);if(paused||between||ctx.state!=='running')return;const t=ctx.currentTime;let dt=Math.min(.1,t-last);last=t;while(dt>1e-4){const s=Math.min(.034,dt);game.frame(s);dt-=s;}};f();}
 // The controls, in the game's own recorded voice. A tap skips it.
 let telling;
 function tell(k,words){hushed();const b=clips['v:'+k];if(!b||ctx.state==='closed')return EF.say(words);
