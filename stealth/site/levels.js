@@ -24,7 +24,7 @@ S.push({title:'The undercroft',id:0,make(){
     patches:[{...box(8,13,-100,-64),floor:'wet'}],
     // One or two things to hear in each room, and in some of them nothing but him.
     sounds:[/* the drain in the corner by the beds: running water, close enough to know it by, a minute before you have to */{n:'water_run',x:-4.5,z:-15.5,y:-1.4,g:.5,ref:1.8,wet:1},{n:'sleeper0',x:-3.8,z:-5,y:-1,g:.55,ref:2},{n:'sleeper1',x:3.8,z:-8.5,y:-1,g:.5,ref:2},{n:'drip',x:12.6,z:-40.2,y:-.4,g:.7,ref:3},
-      {n:'water_run',x:11,z:-88,y:-1.2,g:.72,ref:5,wet:.9},{n:'gust',x:-48,z:-78,y:2.4,g:.42,ref:5},
+      {n:'water_run',x:11,z:-88,y:-1.2,g:.4,ref:5,wet:.9},{n:'gust',x:-48,z:-78,y:2.4,g:.42,ref:5},
       /* the ringers live by the clock: one on the wall wherever they sleep, eat and work, and the great slow one that drives the bell, whose weights hang down through the vault */
       {n:'clock',x:-4.7,z:-12,y:.3,g:.5,ref:2.2,wet:1},{n:'clock',x:20.7,z:-23,y:.5,g:.6,ref:3,wet:1},{n:'clock',x:13.7,z:-46,y:.4,g:.55,ref:2.4,wet:1},{n:'clock',x:1.5,z:-88,y:4,g:.75,ref:7,wet:1.1,rate:.5,cut:3200},
       /* and the river goes by under every floor. Through that much stone only the deep of it comes up */
@@ -48,8 +48,9 @@ S.push({title:'The undercroft',id:0,make(){
     mark(0,-7,0);g.go(7,-18);await g.meet();
     // ---- a wall in the way of him. He says what to do while you can still hear him, and then the wall shows you what he meant
     await g.wait(1);await g.say('b_edge');await g.wait(1);
-    G.plain=true;g.go(11.5,-32.6,1.6);await settle('refectory',7);await g.until(()=>!G.way.length);
-    if(!g.open())await g.say('b_wall');
+    G.plain=true;g.go(11.5,-32.6,1.6);await g.until(()=>m.room==='refectory'&&G.way.length<=2);
+    // said as he goes behind it, so that you hear the change happen, with the start of it still in the clear
+    if(G.way.length||!g.open()){G.v=.45;G.next=g.t+9;await g.say('b_wall',{gap:0});G.v=1.6;}await g.until(()=>!G.way.length);
     for(;;){await g.until(()=>g.open());await g.wait(.8);if(g.open())break;}/* a glimpse in passing isn't it */G.plain=false;await g.say('b_clear');mark(18.4,-30.5,-PI/2);
     await g.meet();await g.wait(1.5);await g.say('k_find',{low:true});
     // ---- the same again, twice over, and no help

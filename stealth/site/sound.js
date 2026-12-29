@@ -16,7 +16,12 @@ class Mixer{
     const own=S.rule;S.rule=(a,q,e)=>{own?.(a,q,e);const z=this.zoom;if(!z||!a.air||q.voice)return;const t=Math.atan2(q.x-m.x,-(q.z-m.z))-m.h,off=Math.abs(Math.atan2(Math.sin(t),Math.cos(t))),k=Math.exp(-Math.pow(off/.55,2));a.air.loss=a.air.loss.map(l=>l+z*(7-13*k));if(a.wall)a.wall.loss=a.wall.loss.map(l=>l+z*(7-11*k));};
     return world.asked={...S};
   }
-  prepare(world){return this.pb.prepare?.(this.scene(world));}
+  async prepare(world){const S=this.scene(world),r=world.L.rain;await this.pb.prepare?.(S);if(!r)return;
+    // The rain on each thing it can fall on is made here too, one at a time, and not on the first step out of doors.
+    const sp=new PBSpace.Space(S,1),on=new Set(),hard=r.hard??.5,thick=hard<.3?0:hard<.7?1:2;
+    for(const q of sp.rooms){if(!q.open){if(q.top)on.add(q.top);continue;}if(q.dry)continue;if(q.open==='wood')on.add('leaves');for(let x=q.x[0]+.25;x<q.x[1];x+=.5)for(let z=q.z[0]+.25;z<q.z[1];z+=.5)on.add(sp.ground(x,z));}
+    for(const p of sp.props)if(!p.dry)on.add(p.top||p.mat);
+    for(const m of on){await new Promise(ok=>setTimeout(ok,0));PBRain.patter(this.pb.ctx,m,thick);}}
   enter(world){
     for(const s of [...this.srcs])s.stop(.3);
     this.world=world;const S=this.scene(world),m=world.me;
@@ -60,7 +65,7 @@ class Mixer{
     const w=this.world;if(!w)return;const t=this.ctx.currentTime,m=w.me;
     this.zoom+=clamp((this.zoomOn?1:0)-this.zoom,-dt*4,dt*3);this.focus+=clamp(+talking-this.focus,-dt*1.6,dt*6);
     // While people talk to each other, everything that drones gives them room.
-    const room=(this.room??1)+clamp((others?.42:1)-(this.room??1),-dt*2,dt*.8);if(room!==this.room){this.room=room;if(this.rain)this.rain.g=this.rainG*room;for(const s of this.srcs)if(s.loop&&!s.flat)s.level=s.level;}
+    const room=(this.room??1)+clamp((others===2?.2:others?.42:1)-(this.room??1),-dt*2,dt*.8);if(room!==this.room){this.room=room;if(this.rain)this.rain.g=this.rainG*room;for(const s of this.srcs)if(s.loop&&!s.flat)s.level=s.level;}
     const duck=1-.76*this.focus;if(Math.abs(duck-(this.ducked??1))>.005){this.ducked=duck;this.sum.gain.setTargetAtTime(duck,t,.05);}
     w.doors.forEach((d,i)=>{if(d.kind!=='curtain'&&d.ajar!==this.doors[i]&&(Math.abs(d.ajar-this.doors[i])>.04||d.ajar===0||d.ajar===1)){const far=Math.abs(d.ajar-this.doors[i]);this.doors[i]=d.ajar;this.pb.door('d'+i,d.ajar,far>.5?.5:.12);}});
     if((m.under||0)!==this.under){this.under=m.under||0;this.pb.dive(this.under);}
