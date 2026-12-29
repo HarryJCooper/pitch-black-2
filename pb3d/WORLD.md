@@ -5,9 +5,9 @@
 What it works out, for each sound:
 
 - **Straight there**: direction, distance, and duller air further off.
-- **Round corners and through doorways**: the shortest way round, how much each turn takes off, and where it seems to come from. A voice in the next room comes from the doorway, and slides to its true place as you come level with it.
+- **Round corners and through doorways**: the shortest way round (worked out with wave theory, so a narrow gap passes less bass than a wide one, a slim pillar hides little of a deep voice, and a low shelf leaks over its top), how much each turn takes off, and where it seems to come from. A voice in the next room comes from the doorway, and slides to its true place as you come level with it.
 - **Through walls and shut doors**: what the material lets past, mostly bass.
-- **First echoes**: from the real walls round you. An open doorway is a gap in them.
+- **First echoes**: from the real walls round you, each with its own material, worked out for every sound. An open doorway is a gap in them, a pillar in the way hides them, and a broad pillar or counter sends back its own.
 - **The room**: size and materials decide how long bass, middle and treble ring on. Small tiled or metal rooms ring at a note. You hear the room you are in all round you, and other rooms through their doors. A sound from next door also sets off the room you are in.
 
 ```html
@@ -27,9 +27,27 @@ world.load({
   listener: {x: 0, z: 2, h: 0}});
 ```
 
+A door with `swing: 'nave'` opens into that room (one of its two), and past half open its leaf stands out from the wall and hides what is behind it, more the wider it is open. `hinge: 0` hangs it on the lower end of the opening (west or north), `hinge: 1` on the other. It is heard, not bumped into: `clear` lets a body through. Guards hear by it too, so an open door is somewhere to stand.
+
+## Outdoors
+
+`open: true` is a field: nothing comes back but what the other rooms and props send. Three places have a sound of their own, taken from recordings and measurements of real ones:
+
+- `open: 'courtyard'`: walls all round and no roof. The wall echoes come from each side, and it rings a little, less than a room as large.
+- `open: 'street'`: walls along the two long sides, open at the ends. Echoes come from left and right as you walk down it.
+- `open: 'wood'`: a soft wash from the trunks and leaves, no walls. `trees` is how many stand in a square metre (.18), `trunk` how thick they are in metres (.18).
+
+```js
+yard: {x: [-10, 10], z: [4, 24], high: 12, open: 'courtyard', wall: 'brick', floor: 'grit'}
+```
+
+`high` is how tall the walls are, and matters. `secs` and `wet` work as they do indoors.
+
+A place at least 7 times as long as it is wide and high carries sound along its walls, so somebody far down a tunnel is louder than they would be in a hall.
+
 Metres. x is right, z is towards you, north is -z. Heading 0 faces north and positive turns right. Rooms that share a side need a door to join them; rooms that overlap are one space, which is how to make an L.
 
-Materials: stone, brick, concrete, tile, metal, glass, wood, plaster, earth, grit, cloth, carpet, books, water, or your own `{soak: [bass, middle, treble], stop: [dB, dB, dB]}`. A room can also take `secs` (how long it rings) and `wet` (how loudly) to overrule the sums.
+Materials: stone, brick, concrete, tile, metal, glass, wood, plaster, earth, grit, cloth, carpet, books, water, or your own `{soak: [bass, middle, treble], stop: [dB, dB, dB], rough: 0 to 1}`. A room can also take `secs` (how long it rings) and `wet` (how loudly) to overrule the sums.
 
 | Call | What it does |
 |---|---|
@@ -47,7 +65,7 @@ Materials: stone, brick, concrete, tile, metal, glass, wood, plaster, earth, gri
 
 - `g` is loudness at one metre (`ref: 3` moves that to three metres, for big things).
 - `loud` is the distance in metres at which a sound can only just be heard outdoors in quiet. A careful step is about 2, a dropped tray 25. `masks: true` makes a playing sound cover for others.
-- `facing` is a heading. A voice turned away from you is duller. `plain: true` keeps enough treble for words you must follow, and still says which way and how far.
+- `facing` is a heading, or `'follow'` for whatever way the thing it follows is `facing`. Use it for voices. A voice turned away from you is quieter and duller, and the wall it faces answers more brightly than the voice itself. That can cost a line 6 dB. If the player must catch the words, `turned: .5` halves it, and 0 leaves only the walls. `plain: true` keeps enough treble for words you must follow, and still says which way and how far.
 - An echoing room gives you away: a step on stone in a big church carries further than the same step in a carpeted cell.
 - Record without playing in real time: use an OfflineAudioContext and call `frame` from `ctx.suspend(t)`. `tests/world.html` does it.
 
@@ -67,7 +85,7 @@ Real effects, exaggerated by `push` like everything else. Guards are fooled by t
 | `answers: [{kind: 'stairs', x, z, steps}]` | A clap comes back as a chirp |
 | `answers: [{kind: 'cliff', x, z, far}]` | A plain, separate echo, `far` metres beyond that point |
 | `world.dive(1)` | Head under water: no left or right, and the air is a murmur. Sounds with `under: 1` are clear. `dive(0)` comes up |
-| room `flutter: .9` | The metallic brrr of a clap between two hard walls. Narrow hard passages do it by themselves. 0 turns it off |
+| room `flutter: .9` | The metallic brrr of a clap between two hard walls. Off unless you ask. It lands on every voice and footstep in the room as an even buzz, so keep it for a place that is about that sound |
 | `play(…, {hum: {hz: 110, along: 'x', from: 0}})` | A steady note with quiet lines in it, half a wavelength apart, to walk along |
 | `PBWorld.wire(ctx, 400)` | A looped sound of wind in a wire. 130 is a bottle |
 | `rule: (arrival, source, ear) => {}` | Your own rule. Change `arrival.air.loss` (dB in three bands), `.gain` (as if this many metres away), or push to `.more` |
@@ -78,3 +96,17 @@ Real effects, exaggerated by `push` like everything else. Guards are fooled by t
 - For guards, pass `from: world.ear` when the sound is the player's, so being under water counts.
 
 `PBSpace.Space` is the same sums with no sound, for tests: `node tests/world-paths.cjs`.
+
+## How rooms sound, since version 2
+
+- A room's late sound is worked out in nine octaves from its walls and from the air. Treble never outlasts the middle, whatever the materials say, and `push` makes big rooms longer, not brighter.
+- `lasts: [nine seconds]` on a room, 63 Hz to 16 kHz, copies the decay of a real place. `out: [nine decibels]` says how much of each octave goes into the room; leave it alone for voices and steps.
+- Close sounds have a gap before the room answers, far ones none, and the room's answer falls slowly with distance.
+- `push: 0` is as in life, loudness of rooms included. Games use 1, where rooms are longer but quieter than life so that you can still tell where things are.
+- `PBWorld.version` names the engine. `realism/` scores it against measured rooms and lists what to do next. Take a new version only if its score is better.
+
+- Since 2.10 no wall is the same all over: what it throws back changes as you move along it, and every room fades a little unevenly in its own way, worked out from its shape. `uneven` on a room says how much, 1 as it comes, 0 for bare concrete that is the same everywhere, 2 for a cluttered store.
+
+## Small fast things
+
+A ball, an arrow, a bat. Move it every frame and pass `frame(dt)` the same time you moved it by: the engine aims a moving sound at where it is about to be, so it is heard where it is. Just after a bounce it is out for a frame or two, so play the bounce as a sound of its own, at the point of contact. `travel: 1` adds the rise and fall in pitch of something passing.

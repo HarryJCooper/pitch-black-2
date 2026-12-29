@@ -161,7 +161,7 @@ S.push({title:'The overflow',make(){
 S.push({title:'The wash house',make(){
   const sheets=[];for(let i=0;i<3;i++)sheets.push({...box(-18.6+i*2.8,-17.6+i*2.8,i%2?-18:-14.6,i%2?-11.4:-8),mat:'cloth',occ:.5});
   const L={least:2,way:{x:13.6,z:-20,room:'yard'},start:[0,1,0],hint:'h_stone',
-    rooms:{lobby:room(box(-3,3,-4,2),'stair','stone'),wash:room(box(-8,8,-18,-4),'tile','tile','tile'),sheets:room(box(-20,-8,-18,-8),'cloth','soft','cloth'),boiler:room(box(-22,-12,-28,-18),'boiler','grit','metal'),passage:room(box(-12,9,-22,-18),'stair','wood'),yard:room(box(9,15,-24,-16),'street','stone')},
+    rooms:{lobby:room(box(-3,3,-4,2),'stair','stone'),wash:room(box(-8,8,-18,-4),'tile','tile','tile'),sheets:room(box(-20,-8,-18,-8),'cloth','soft','cloth'),boiler:room(box(-22,-12,-28,-18),'boiler','grit','metal'),passage:room(box(-12,9,-22,-18),'stair','wood'),yard:{...room(box(9,15,-24,-16),'street','stone'),air:{open:'courtyard',high:7}}},
     doors:[{a:'lobby',b:'wash',x:0,z:-4,dir:'ns',w:1.6,kind:'door'},{a:'wash',b:'sheets',x:-8,z:-13,dir:'ew',w:1.6,kind:'curtain',open:true},{a:'sheets',b:'boiler',x:-17,z:-18,dir:'ns',w:1.5,kind:'door',open:false,mat:'metal',swing:'boiler',hinge:1},{a:'boiler',b:'passage',x:-12,z:-20,dir:'ew',w:1.5,kind:'door',open:false,mat:'metal',swing:'passage',hinge:0},{a:'wash',b:'passage',x:4.5,z:-18,dir:'ns',w:1.6,kind:'door'},{a:'passage',b:'yard',x:9,z:-20,dir:'ew',w:1.6}],
     props:[...sheets,{...box(2.6,4.6,-11.5,-10.3),mat:'tile',low:true}],
     patches:[{...box(-4,2,-16,-6.5),floor:'wet'}],
@@ -407,10 +407,13 @@ S.push({title:'Make some noise',make(){
     checks:[[0,3.5,0],[5,-15.6,0,m=>m.room==='engine'],[-5,-32.4,0,m=>m.room==='loft']]};
   L.tick=(g,dt)=>{
     const D=g.G.dunn;
+    // "Shut every door." So he does: any he walks through, once he is through it. It takes away whatever the open door was hiding.
+    const m=g.w.me;for(const d of g.w.doors){if(!d.swing)continue;const far=hyp(D.x-d.x,D.z-d.z);if(d.open&&far<.7&&g.failsHere<2)d.his=true;
+      if(d.his&&far>1.1){d.his=false;if(d.open&&D.state!=='alert'&&D.state!=='caught'&&hyp(m.x-d.x,m.z-d.z)>1){g.shut(d,false,D);g.note('shutBy',{by:'dunn'});}}}
     // The shaft along the roof never stops: one slow iron tooth after another, whatever else is running.
     if((L.shaft=(L.shaft??.5)-dt)<0){L.shaft=.95;L.cog=!L.cog;const R=g.w.me.room;if(R!=='out')g.fx(L.cog?'works_tooth1':'works_tooth2',{x:0,z:clamp(g.w.me.z-2,-45,-1),room:R==='cell'?'press':R,y:3.6,g:g.now?.22:.5,ref:5,rate:.62});}
     for(const id of ['press','engine','wheel']){const k=g.masks[id];if(!k.level)continue;
-      if(hyp(D.x-k.x,D.z-k.z)<1.7&&D.state!=='alert'){k.fix=(k.fix||0)+dt;if(k.fix>4.5){k.level=0;k.fix=0;}}
+      if(hyp(D.x-k.x,D.z-k.z)<1.7&&D.state!=='alert'){k.fix=(k.fix||0)+dt;/* he gets quicker at it */if(k.fix>[4.5,3,2][Math.min(2,L.fixed||0)]){k.level=0;k.fix=0;L.fixed=(L.fixed||0)+1;}}
       if(g.t>k.until)k.level=0;
       if(!k.level){k.fix=0;g.fx('works_tooth0',{x:k.x,z:k.z,room:k.room,g:1.3,ref:7});}}
     // Whichever is running, he goes to turn it off.
@@ -421,7 +424,7 @@ S.push({title:'Make some noise',make(){
       if(b.room===k.room){if(b.state!=='search')b.go('search',{x:k.x+(k.x<0?1:-1),z:k.z+(id==='gate2'?.9:2)},'decoy');else if(!b.way.length)b.timer=Math.min(b.timer,3);}
       else if(b.state==='search'&&b.why==='decoy'){b.state='post';b.way=[];}}
   };
-  L.onReset=g=>{for(const id of ['press','engine','wheel'])g.masks[id].level=0;};
+  L.onReset=g=>{for(const id of ['press','engine','wheel'])g.masks[id].level=0;/* he starts by walking away from where you are put back */const D=g.G.dunn;D.i=1;L.fixed=0;for(const d of g.w.doors)d.his=false;};
   L.script=async g=>{
     const m=g.w.me,D=g.G.dunn;let n=0;
     D.bark=k=>k==='stone'?(g.masks.press.level||g.masks.engine.level||g.masks.wheel.level?['d7_a',0,'d7_b',0,'d7_c'][n++%5]:undefined):undefined;
