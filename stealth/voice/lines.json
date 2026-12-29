@@ -548,5 +548,8 @@
   "Hear that? You clicked, and somebody knocked. Three knocks. That'll be the way on."
  ],
  "f_ease": ["finn", "That's a shut door. Walk into it, slowly, and it'll give. When the hinge starts to climb, stop. Let it settle, then push on."],
- "h_ease": ["finn", "Face the door and keep walking. When the hinge complains, wait a second, then push again."]
+ "h_ease": ["finn", "Face the door and keep walking. When the hinge complains, wait a second, then push again."],
+ "h_go": ["finn", "You can't wait this one out. Go while he's walking away from you."],
+ "h_soft": ["finn", "There's carpet down the middle. Find it, and keep to it. If your boots ring, step back."],
+ "h_clicks": ["finn", "When his clicking goes dull, there's something in between. Go then."]
 }

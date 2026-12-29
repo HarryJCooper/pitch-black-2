@@ -1110,5 +1110,29 @@
   "engine": "voxcpm",
   "seconds": 5.31,
   "similar": 0.993
+ },
+ "h_go": {
+  "speaker": "finn",
+  "text": "You can't wait this one out. Go while he's walking away from you.",
+  "take": 1,
+  "engine": "voxcpm",
+  "seconds": 3.56,
+  "similar": 0.99
+ },
+ "h_soft": {
+  "speaker": "finn",
+  "text": "There's carpet down the middle. Find it, and keep to it. If your boots ring, step back.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 5.65,
+  "similar": 0.992
+ },
+ "h_clicks": {
+  "speaker": "finn",
+  "text": "When his clicking goes dull, there's something in between. Go then.",
+  "take": 0,
+  "engine": "voxcpm",
+  "seconds": 3.72,
+  "similar": 0.992
  }
 }
