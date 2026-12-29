@@ -631,7 +631,7 @@ const PBWorld=(()=>{
     return{starts,end,late,length}}
   function make(sr,r,whole,n,nth){
     const T=r.tone,L=new Float32Array(n),R=new Float32Array(n),spot=SPOTS[nth];
-    let seed=2166136261+nth*7919;for(const c of T.map(t=>t.toFixed(4)).join()+r.free)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;const rnd=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/2147483648-1};
+    let seed=2166136261+nth*7919;for(const c of T.map(t=>t.toFixed(4)).join()+r.free)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;const at=Int32Array.of(seed),rnd=()=>((at[0]=Math.imul(1664525,at[0])+1013904223)>>>0)/2147483648-1; /* kept in an array because a browser makes a new object of every large number held any other way, a million times a room */
     const bell=()=>{let u=0;for(let i=0;i<4;i++)u+=rnd();return u*.866}; /* near enough a bell curve, spread 1 */
     const X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],H=r.high,size=[X,H,Z],shut=!r.open&&!r.dead&&!r.tank,hard=['metal','tile','glass'].includes(r.wall);
     /* what makes this room itself and no other, worked out from its shape: how unevenly each pitch starts to fade, how clumped its echoes are, and how many stand out. Real rooms are never perfectly even, and an even one is heard as a machine */
