@@ -25,14 +25,16 @@
 #define PI 3.14159265358979f
 #define PI_D 3.14159265358979323846
 typedef struct { float d[2]; int from, n; } Dl;
-typedef struct { float dl, w[NV], r[3]; } Echo;
+#define MV 12            /* max active shared directions per echo (dot > 0.72 on 30-pt sphere is <= 6) */
+typedef struct { float dl, r[3], vw[MV]; unsigned int vmask; unsigned char vi[MV], nw; } Echo;
 #define N 256
 typedef float f4 __attribute__((vector_size(16)));
+typedef int i4 __attribute__((vector_size(16)));
 typedef struct { f4 a[N/4],b[N/4],p[N/4],q[N/4]; } Pz; /* the two ears' filters of one sound, as pitches */
 typedef struct { int on, fresh, wr, idle, ver; float far, vel; int still, glide; int held; float vis[6][3], see[6][3]; float ring[3][2*RING], lp1, lp2, p[5], sh[2][2], shz[2], dl[2], h[2][N]; Pz c; Echo e[NE]; } Src;
 typedef struct { float itd[EL][AZ], h[EL][AZ][T]; } Head;
 static Src S[NS]; static float sinc[SQ+1][SP];
-static float V[NV][3]; static float vf[2][NV][R]; static int vd[2][NV]; static float bus[2][NG][NV][B], rtail[NG][2*B]; static int used[2][NG][NV];
+static float V[NV][3]; static f4 Vx[8],Vy[8],Vz[8]; static float vf[2][NV][R]; static int vd[2][NV]; static float bus[2][NG][NV][B], rtail[NG][2*B]; static int used[2][NG][NV];
 static int deep=24; static float upto[B]; /* 1 to 128 */ static float fs=48000, wall[6]={3,3,3,3,1.8f,1.6f}, goal[6]={3,3,3,3,1.8f,1.6f}, way[6]={3,3,3,3,1.8f,1.6f}, back[6][3], keepA=.09f, keepB=.3f, cy=1, sy=0, M[9]={1,0,0,0,1,0,0,0,1}, headsize=1; static int ver=1, order=18;
 API Head table[1]; API short pack[EL*AZ*T]; API float packitd[EL*AZ], in[B], out[2*B], gout[NG][2*B];
 API int tablesize(void){ return sizeof(Head)/4; }
@@ -125,6 +127,8 @@ static void again64(f4*a,f4*b){
 static void plan2(void);
 static void shared(void){  /* filters for the 30 shared directions */
   int k=0; for(int i=0;i<12;i++,k++){ float a=i*PI/6; V[k][0]=sinf(a);V[k][1]=0;V[k][2]=-cosf(a); } for(int s=-1;s<2;s+=2) for(int i=0;i<8;i++,k++){ float a=(i+.5f)*PI/4,c=.70710678f; V[k][0]=sinf(a)*c;V[k][1]=s*c;V[k][2]=-cosf(a)*c; } V[28][1]=1;V[29][1]=-1;
+  memset(Vx,0,sizeof Vx); memset(Vy,0,sizeof Vy); memset(Vz,0,sizeof Vz);
+  for(int v=0;v<NV;v++){ Vx[v>>2][v&3]=V[v][0]; Vy[v>>2][v&3]=V[v][1]; Vz[v>>2][v&3]=V[v][2]; }
   for(int v=0;v<NV;v++){ float l[T],r[T],d=aim(V[v][0],V[v][1],V[v][2]?V[v][2]:-1e-6f,T,l,r); vd[0][v]=(int)(deep+d*.5f+.5f); vd[1][v]=(int)(deep-d*.5f+.5f); for(int n=0;n<R;n++){ float w=n<R-16?1:.5f+.5f*cosf(PI*(n-(R-16))/16); vf[0][v][n]=l[n]*w; vf[1][v][n]=r[n]*w; } }
   plan(); plan2(); for(int p=0;p<NP;p++){ static Fq g[2]; memset(g,0,sizeof g); for(int v=p*8;v<p*8+8&&v<NV;v++) for(int n=0;n<R;n++){ int a=vd[0][v]+n,b=vd[1][v]+n; if(a>=0&&a<=N/2) g[v&1].re[a][(v&7)>>1]+=vf[0][v][n]; if(b>=0&&b<=N/2) g[v&1].im[b][(v&7)>>1]+=vf[1][v][n]; }
     there(g); there(g+1); const float k=.5f/N;
@@ -331,6 +335,57 @@ static void mix(Src*s,Echo*e,float from,float to,const float*r,float*o){ float f
     o[n]=s0*(a0+u0*nn)+s1*(a1+u1*nn)+s2*(a2+u2*nn);
   }
 }
+static void spread_const(float (*bg)[B],int *ug,const float*tmp,const unsigned char*vi,const float*vw,int nw){
+  int j=0;
+  for(;j+3<nw;j+=4){
+    int v0=vi[j],v1=vi[j+1],v2=vi[j+2],v3=vi[j+3];
+    ug[v0]=ug[v1]=ug[v2]=ug[v3]=1;
+    float*o0=bg[v0],*o1=bg[v1],*o2=bg[v2],*o3=bg[v3];
+    float a0=vw[j],a1=vw[j+1],a2=vw[j+2],a3=vw[j+3];
+    for(int n=0;n<B;n+=4){
+      f4 t=L4(tmp+n);
+      *(f4u*)(o0+n)+=t*a0; *(f4u*)(o1+n)+=t*a1; *(f4u*)(o2+n)+=t*a2; *(f4u*)(o3+n)+=t*a3;
+    }
+  }
+  for(;j<nw;j++){
+    int v=vi[j]; ug[v]=1; float*o=bg[v],a=vw[j];
+    for(int n=0;n<B;n+=4) *(f4u*)(o+n)+=L4(tmp+n)*a;
+  }
+}
+static void spread_fade_same(float (*bg)[B],int *ug,const float*tmp,const unsigned char*vi,const float*ow,const float*nw_w,int nw){
+  int j=0;
+  for(;j+3<nw;j+=4){
+    int v0=vi[j],v1=vi[j+1],v2=vi[j+2],v3=vi[j+3];
+    ug[v0]=ug[v1]=ug[v2]=ug[v3]=1;
+    float*o0=bg[v0],*o1=bg[v1],*o2=bg[v2],*o3=bg[v3];
+    float a0=ow[j],s0=(nw_w[j]-a0)*(1.f/B),a1=ow[j+1],s1=(nw_w[j+1]-a1)*(1.f/B);
+    float a2=ow[j+2],s2=(nw_w[j+2]-a2)*(1.f/B),a3=ow[j+3],s3=(nw_w[j+3]-a3)*(1.f/B);
+    for(int n=0;n<B;n+=4){
+      f4 t=L4(tmp+n), u=L4(upto+n);
+      *(f4u*)(o0+n)+=t*(a0+s0*u); *(f4u*)(o1+n)+=t*(a1+s1*u);
+      *(f4u*)(o2+n)+=t*(a2+s2*u); *(f4u*)(o3+n)+=t*(a3+s3*u);
+    }
+  }
+  for(;j<nw;j++){
+    int v=vi[j]; ug[v]=1; float*o=bg[v],a=ow[j],st=(nw_w[j]-a)*(1.f/B);
+    for(int n=0;n<B;n+=4) *(f4u*)(o+n)+=L4(tmp+n)*(a+st*L4(upto+n));
+  }
+}
+static void spread_fade(float (*bg)[B],int *ug,const float*tmp,const unsigned char*oi,const float*ow,int onw,const unsigned char*ni,const float*nw_w,int nnw){
+  int ia=0,ib=0;
+  while(ia<onw||ib<nnw){
+    int v; float a,b;
+    if(ia<onw&&(ib>=nnw||oi[ia]<ni[ib])){ v=oi[ia]; a=ow[ia]; b=0; ia++; }
+    else if(ib<nnw&&(ia>=onw||ni[ib]<oi[ia])){ v=ni[ib]; a=0; b=nw_w[ib]; ib++; }
+    else { v=oi[ia]; a=ow[ia]; b=nw_w[ib]; ia++; ib++; }
+    ug[v]=1; float*o=bg[v], st=(b-a)*(1.f/B);
+    if(st==0){
+      for(int n=0;n<B;n+=4) *(f4u*)(o+n)+=L4(tmp+n)*a;
+    } else {
+      for(int n=0;n<B;n+=4) *(f4u*)(o+n)+=L4(tmp+n)*(a+st*L4(upto+n));
+    }
+  }
+}
 static void put(float*ring,int wr,const float*x){ memcpy(ring+wr,x,B*4); memcpy(ring+wr+RING,x,B*4); }
 /* in -> out[0..B) left, out[B..2B) right; echoes and width -> shared directions of this group. half: which of two buffers to fill, alternating
    every block; the host plays the other. Returns 0 once the sound has rung out. */
@@ -354,19 +409,51 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
   if(!still){ /* where every echo and copy is now */
     float q[3]={cy*x-sy*z,y,sy*x+cy*z}, dn=d<.5f?.5f:d;   /* into the room's frame: facing right by h turns the room left by h */
     static const signed char pair[18][2]={{0,-1},{1,-1},{2,-1},{3,-1},{4,-1},{5,-1},{0,2},{0,3},{1,2},{1,3},{0,5},{1,5},{2,5},{3,5},{0,4},{1,4},{2,4},{3,4}};
-    for(int i=0;i<NE;i++){ Echo*e=&s->e[i]; float p[3],g,to,w[NV]={0},c3[3]={0},rr[3]; 
+    float (*bg)[B]=bus[half][group]; int *ug=used[half][group];
+    for(int i=0;i<NE;i++){ Echo*e=&s->e[i]; float p[3],g,to,c3[3]={0},rr[3];
+      unsigned char wi[MV]; float ww[MV]; unsigned int nmask=0; int nw=0, same_w=0;
       if(i<18){ memcpy(p,q,sizeof p); g=i<order?echo:0; for(int j=0;j<3;j++) c3[j]=1; for(int j=0;j<2;j++){ int k=pair[i][j]; if(k<0)break; /* a wall between you and the sound has nothing to send back to you */ int ax=k<2?0:k<4?2:1, sg=(k==0||k==2||k==5)?-1:1; float a=sg*q[ax],m=wall[k]; if(a>m){ g*=a<m+.5f?1-2*(a-m):0; } if(m<a+.1f)m=a+.1f; p[ax]=sg*(2*m-a); for(int c=0;c<3;c++) c3[c]*=back[k][c]*s->vis[k][c]; }
         if(pair[i][1]>=0) for(int c=0;c<3;c++) if(c3[c]>0){ float a=s->vis[(int)pair[i][0]][c], b=s->vis[(int)pair[i][1]][c], m=a>b?a:b; if(m>1) c3[c]/=sqrtf(a>1?a:1)*sqrtf(b>1?b:1); } /* it left the mouth once, not twice */
         float r=sqrtf(p[0]*p[0]+p[1]*p[1]+p[2]*p[2]); g*=dn/(r>dn?r:dn); c3[1]*=1-.0005f*(r-d); c3[2]*=r-d<200?expf(-.0035f*(r-d)):0; to=base+fly+(r-d)/343*fs; float a=p[0],b=p[2]; p[0]=cy*a+sy*b; p[2]=-sy*a+cy*b; }
       else { static const float off[6][3]={{.5f,0,113},{-.5f,0,197},{1,0,331},{-1,0,263},{0,.8f,419},{0,-.8f,157}}; const float*f=off[i-18]; float az=atan2f(x,-z)+f[0]*width*1.5f, el=atan2f(y,sqrtf(x*x+z*z))+f[1]*width; p[0]=sinf(az)*cosf(el); p[1]=sinf(el); p[2]=-cosf(az)*cosf(el);
         c3[0]=c3[1]=c3[2]=1; g=width>0?sinf(width*PI*.4f)*.42f*(i&1?-1:1):0; to=base+fly+f[2]*fs/48000; }
-      to-=B+deep; if(to<1)to=1; if(to>RING-2*B)to=RING-2*B; /* the shared directions run a block behind and 24 samples deep, or more at the highest rates */ if(g&&hold) memcpy(w,e->w,sizeof w); else if(g){ turn(p); float l=1/sqrtf(p[0]*p[0]+p[1]*p[1]+p[2]*p[2]+1e-12f), sum=0; for(int v=0;v<NV;v++){ float c=(p[0]*V[v][0]+p[1]*V[v][1]+p[2]*V[v][2])*l-.72f; if(c>0){ w[v]=c*c; sum+=w[v]*w[v]; } } sum=1/sqrtf(sum+1e-20f); for(int v=0;v<NV;v++) w[v]*=sum; }
+      to-=B+deep; if(to<1)to=1; if(to>RING-2*B)to=RING-2*B; /* the shared directions run a block behind and 24 samples deep, or more at the highest rates */
+      if(!g||hold){ same_w=1; }
+      else {
+        turn(p); float l=1/sqrtf(p[0]*p[0]+p[1]*p[1]+p[2]*p[2]+1e-12f);
+        float px=p[0]*l, py=p[1]*l, pz=p[2]*l;
+        f4 z4={0,0,0,0}, vsum=z4, wv[8];
+        const i4 bits={1,2,4,8};
+        for(int k=0;k<8;k++){
+          f4 c=px*Vx[k]+py*Vy[k]+pz*Vz[k]-.72f;
+          i4 gt=(c>z4);
+          f4 pos=(f4)((i4)c & gt);
+          f4 w2=pos*pos;
+          wv[k]=w2; vsum+=w2*w2;
+          i4 bm=gt & bits;
+          nmask |= (unsigned int)((bm[0]|bm[1]|bm[2]|bm[3])<<(k<<2));
+        }
+        float sum=(vsum[0]+vsum[1])+(vsum[2]+vsum[3]);
+        float inv=1/sqrtf(sum+1e-20f);
+        const float*wb=(const float*)wv;
+        unsigned int m=nmask;
+        while(m){ int v=__builtin_ctz(m); m&=m-1; wi[nw]=v; ww[nw++]=wb[v]*inv; }
+      }
       rr[0]=g*c3[2]; rr[1]=g*(c3[1]-c3[2]); rr[2]=g*(c3[0]-c3[1]); /* the whole sound at treble strength, plus what the middle and the bass have over it */
       if(first) memcpy(e->r,rr,sizeof rr);
-      if(!g) memcpy(w,e->w,sizeof w);
-      if(g||e->r[0]||e->r[1]||e->r[2]){ float tmp[B]; mix(s,e,(first||e->dl==0)?to:e->dl,to,rr,tmp); for(int v=0;v<NV;v++) if(w[v]!=0||e->w[v]!=0){ float a=first?w[v]:e->w[v], st=(w[v]-a)/B,*o=bus[half][group][v]; if(st==0) for(int n=0;n<B;n++) o[n]+=tmp[n]*a; else for(int n=0;n<B;n++) o[n]+=tmp[n]*(a+st*upto[n]); used[half][group][v]=1; } }
-      memcpy(e->w,w,sizeof w); memcpy(e->r,rr,sizeof rr); e->dl=to; } }
-  else for(int i=0;i<NE;i++){ Echo*e=&s->e[i]; if(!e->r[0]&&!e->r[1]&&!e->r[2]) continue; float tmp[B]; mix(s,e,e->dl,e->dl,e->r,tmp); for(int v=0;v<NV;v++) if(e->w[v]!=0){ float a=e->w[v],*o=bus[half][group][v]; for(int n=0;n<B;n++) o[n]+=tmp[n]*a; used[half][group][v]=1; } }
+      if(g||e->r[0]||e->r[1]||e->r[2]){
+        float tmp[B]; mix(s,e,(first||e->dl==0)?to:e->dl,to,rr,tmp);
+        if(same_w) spread_const(bg,ug,tmp,e->vi,e->vw,e->nw);
+        else if(first) spread_const(bg,ug,tmp,wi,ww,nw);
+        else if(e->vmask==nmask) spread_fade_same(bg,ug,tmp,wi,e->vw,ww,nw);
+        else spread_fade(bg,ug,tmp,e->vi,e->vw,e->nw,wi,ww,nw);
+      }
+      if(!same_w){ e->vmask=nmask; e->nw=nw; memcpy(e->vi,wi,nw); memcpy(e->vw,ww,nw*4); }
+      memcpy(e->r,rr,sizeof rr); e->dl=to; } }
+  else {
+    float (*bg)[B]=bus[half][group]; int *ug=used[half][group];
+    for(int i=0;i<NE;i++){ Echo*e=&s->e[i]; if(!e->r[0]&&!e->r[1]&&!e->r[2]) continue; float tmp[B]; mix(s,e,e->dl,e->dl,e->r,tmp); spread_const(bg,ug,tmp,e->vi,e->vw,e->nw); }
+  }
   s->wr=(s->wr+B)&(RING-1); return 1;
 }
 /* once per block: the shared directions filled during the previous block -> gout[group] */
