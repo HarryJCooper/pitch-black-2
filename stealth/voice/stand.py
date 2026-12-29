@@ -3,7 +3,7 @@ from pathlib import Path
 from kokoro_onnx import Kokoro
 V=Path('/home/user/w/pitch-black-2/stealth/voice');L=json.loads((V/'lines.json').read_text());H=json.loads((V/'how.json').read_text())
 (V/'stand').mkdir(exist_ok=True);n,m=int(sys.argv[1]),int(sys.argv[2])
-k=Kokoro('/tmp/kk/k.onnx','/tmp/kk/v.bin');VO=dict(li=('bm_george',.88),pike=('bm_fable',1.05),sister=('bf_emma',1),moss=('bm_lewis',.85),nun=('bf_isabella',1))
+k=Kokoro('/tmp/kk/k.onnx','/tmp/kk/v.bin');VO=dict(li=('bm_george',.88),pike=('bm_fable',1.05),sister=('bf_emma',1),moss=('bm_lewis',.85),nun=('bf_isabella',1),sys=('bf_lily',1))
 for i,key in enumerate(H):
     if i%m!=n:continue
     w,t=L[key]

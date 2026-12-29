@@ -89,22 +89,22 @@ Sixties, precise, only ever heard over a walkie-talkie.
 | y_moss | Listener | There's a man on the chapel door. With a dog. | A whisper, in rain. Certain, he knew it already. |
 | y_stone | Listener | There's gravel by the wall. Pick some up, and throw it at something that isn't you. | A whisper, in rain, dry. |
 | y_nice | Listener | Lovely throw. Come on. | A whisper, delighted. |
-| ms_1 | moss | Filthy night, Bishop. | A huge slow man talking to his old dog, in rain. Tender. |
-| ms_2 | moss | You had your dinner. Don't look at me. | To his dog. Everyone here is blind, so it is a joke he always makes. |
-| ms_3 | moss | Sit. Sit. ...Have it your own way. | To his dog, giving up. |
-| ms_huh | moss | What's that, boy? | Alert, to the dog. |
-| ms_no | moss | Rats. Leave it. | To the dog, letting it go. |
-| ms_got | moss | Gotcha. Good boy, Bishop. | Catching somebody, gently pleased with the dog. |
+| ms_1 | Moss | Filthy night, Bishop. | A huge slow man talking to his old dog, in rain. Tender. |
+| ms_2 | Moss | You had your dinner. Don't look at me. | To his dog. Everyone here is blind, so it is a joke he always makes. |
+| ms_3 | Moss | Sit. Sit. ...Have it your own way. | To his dog, giving up. |
+| ms_huh | Moss | What's that, boy? | Alert, to the dog. |
+| ms_no | Moss | Rats. Leave it. | To the dog, letting it go. |
+| ms_got | Moss | Gotcha. Good boy, Bishop. | Catching somebody, gently pleased with the dog. |
 | n_rope | Listener | You know this place. You've pulled that rope every night of your life. You've just never heard it. | At the door of an enormous church. Quiet, moved. |
 | n_bell | Listener | Nobody can hear you under the bell. Walk while it rings. Be still before it dies. | A whisper, precise. |
 | n_two | Listener | There's a sister praying by the pillar, and one who walks. I'll be at the far door. | A whisper, leaving. |
 | n_over | Listener | Has it stopped? ...Yes. Yes, it has. | A whisper. He could not tell. The first time it is plain. |
-| pr_1 | nun | Keep us from the quiet. | Whispered prayer, a woman, quick and dry. |
-| pr_2 | nun | Keep the bell in our bones. | Whispered prayer. |
-| pr_3 | nun | Forgive the ones who listen. | Whispered prayer. |
-| pr_huh | nun | Who is walking? | A sharp whisper. |
-| pr_no | nun | Forgive me. | A whisper, going back to prayer. |
-| pr_got | nun | Here! Here, by the pew! | A whisper that breaks into a shout. |
+| pr_1 | Nun | Keep us from the quiet. | Whispered prayer, a woman, quick and dry. |
+| pr_2 | Nun | Keep the bell in our bones. | Whispered prayer. |
+| pr_3 | Nun | Forgive the ones who listen. | Whispered prayer. |
+| pr_huh | Nun | Who is walking? | A sharp whisper. |
+| pr_no | Nun | Forgive me. | A whisper, going back to prayer. |
+| pr_got | Nun | Here! Here, by the pew! | A whisper that breaks into a shout. |
 | w_room | Listener | This next room is where they teach people not to listen. It gives you nothing back. Don't stop in there. | Low, at a door. He hates this room. |
 | w_lost | Listener | Where's the wall gone? ...I had a wall. | In a room with no echo at all. Trying to sound calm. |
 | w_there | Listener | Are you there? Click for me. | In a room with no echo. Small. |
@@ -126,3 +126,5 @@ Sixties, precise, only ever heard over a walkie-talkie.
 | x_end | Listener | There. Feel that? No walls. | In the open, by the sea. Out of breath, happy. |
 | x_last | Listener | There were other beds in that room. | By the sea, after a silence. Gently. It is a question. |
 | z_1 | Listener | Go on, then. They'll follow you. | In the dormitory again, from the door, a whisper. |
+| c_touch | Controls | Slide a finger up to walk, and further up to hurry. Slide it left or right to turn. Lift it to stop. Keep it still to hold your breath and listen. Flick down to click your tongue. The nearer a wall is, the more it changes the click. Flick left, right or up to throw a stone, when you have some. Walk gently into a shut door to ease it open, and stop when the hinge winds up. Tap to use something. Two fingers together pause. | The game's own voice, reading the controls. Clear, friendly, unhurried. |
+| c_keys | Controls | W walks, and Shift makes you hurry, which is louder. A and D turn you. Hold Space to hold your breath and listen. C clicks your tongue. The nearer a wall is, the more it changes the click. Q, R and T throw a stone left, right and ahead, when you have some. Walk gently into a shut door to ease it open, and stop when the hinge winds up. E uses something. Escape pauses. | As above. |

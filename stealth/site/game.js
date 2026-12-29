@@ -161,7 +161,7 @@ class Game{
     const w=this.w,hide=w.audible(w.stepLoud())>=1||w.guards.some(g=>!g.off&&!g.deaf&&(g.state==='alert'||g.state==='search'));
     this.idle=(this.idle||0)+(hide?dt/3:dt);if(this.idle<30*(1+(this.helped||0)*.5)||this.keys.Z)return;
     // Never "stand still" to somebody who already is.
-    const k=typeof this.L.hint==='function'?this.L.hint(this,hide):hide?'h_wait':this.L.hint||'h_dull';if(!k||this.guide?.quiet){this.idle=0;return;}
+    const k=typeof this.L.hint==='function'?this.L.hint(this,hide):hide?'h_wait':this.L.hint||'h_dull';if(!k){this.idle=0;return;}if(this.guide?.quiet&&this.idle<50)return;
     this.idle=0;this.helped=(this.helped||0)+1;this.note('lull',{k,hide});
     this.tell(k,{once:false,within:12}).then(said=>{if(!said){this.helped--;this.idle=20;}},()=>{});
   }

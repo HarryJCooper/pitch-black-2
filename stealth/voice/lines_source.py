@@ -92,4 +92,6 @@ L+=[ # 2 boards
 ('x_end','li',"There. Feel that? No walls.","In the open, by the sea. Out of breath, happy."),
 ('x_last','li',"There were other beds in that room.","By the sea, after a silence. Gently. It is a question."),
 ('z_1','li',"Go on, then. They'll follow you.","In the dormitory again, from the door, a whisper."),
+("c_touch","sys","Slide a finger up to walk, and further up to hurry. Slide it left or right to turn. Lift it to stop. Keep it still to hold your breath and listen. Flick down to click your tongue. The nearer a wall is, the more it changes the click. Flick left, right or up to throw a stone, when you have some. Walk gently into a shut door to ease it open, and stop when the hinge winds up. Tap to use something. Two fingers together pause.","The game's own voice, reading the controls. Clear, friendly, unhurried."),
+("c_keys","sys","W walks, and Shift makes you hurry, which is louder. A and D turn you. Hold Space to hold your breath and listen. C clicks your tongue. The nearer a wall is, the more it changes the click. Q, R and T throw a stone left, right and ahead, when you have some. Walk gently into a shut door to ease it open, and stop when the hinge winds up. E uses something. Escape pauses.","As above."),
 ]

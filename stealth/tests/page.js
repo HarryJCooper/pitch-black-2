@@ -6,7 +6,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function keys(b,url){
   const p=await b.newPage({viewport:{width:1280,height:800}}),bad=[];p.on('pageerror',e=>bad.push(e.stack));p.on('console',m=>m.type()==='error'&&!/Failed to load resource/.test(m.text())&&bad.push(m.text()));
   await p.goto(url);await wait(1500);await p.screenshot({path:'/tmp/page-title.png'});
-  await p.click('#begin');await p.waitForFunction(()=>window.HUSH?.w,null,{timeout:40000});await wait(9000);
+  await p.click('#begin');await p.waitForFunction(()=>window.HUSH?.w,null,{timeout:40000});await p.waitForFunction(()=>!HUSH.L.pinned,null,{timeout:120000});await wait(1500);
   const at=()=>p.evaluate(()=>({x:HUSH.w.me.x,z:HUSH.w.me.z,h:HUSH.w.me.h,air:HUSH.w.me.air,clicks:HUSH.clicks,t:HUSH.t,i:HUSH.i}));
   const a=await at();await p.keyboard.press('d');await p.keyboard.press('d');await wait(900);await p.keyboard.down('w');await wait(1500);await p.keyboard.up('w');const c=await at();assert(Math.hypot(c.x-a.x,c.z-a.z)>1,'walks');assert(c.h>1,'turns');
   await p.keyboard.down(' ');await wait(700);assert((await at()).air<.99,'holds breath');await p.keyboard.up(' ');await p.keyboard.press('c');await wait(300);assert((await at()).clicks>0,'clicks');await p.screenshot({path:'/tmp/page-play.png'});
@@ -19,7 +19,7 @@ async function touch(b,url){
   await p.goto(url);await wait(900);await p.screenshot({path:'/tmp/page-phone.png'});const c=await x.newCDPSession(p),ev=(type,pts)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:pts.map(([x,y],id)=>({x,y,id}))});
   const drag=async(a,b,ms,hold=0)=>{await ev('touchStart',[a]);const n=ms<100?2:Math.round(ms/16);for(let i=1;i<=n;i++){await ev('touchMove',[[a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n]]);await wait(16);}if(hold)await wait(hold);await ev('touchEnd',[]);};
   await p.tap('#begin');await p.waitForFunction(()=>window.HUSH?.w,null,{timeout:40000});await wait(1500);
-  await p.waitForFunction(()=>!HUSH.L.pinned&&!HUSH.frozen,null,{timeout:20000});await wait(500);
+  await p.waitForFunction(()=>!HUSH.L.pinned&&!HUSH.frozen,null,{timeout:150000});await wait(500);
   const at=()=>p.evaluate(()=>({x:HUSH.w.me.x,z:HUSH.w.me.z,h:HUSH.w.me.h,air:HUSH.w.me.air,clicks:HUSH.clicks,t:HUSH.t,log:HUSH.log.slice(-6).map(e=>e.e)}));
   let a=await at();await drag([180,400],[270,400],120,900);let d=await at();assert(d.h>a.h+.5,'slide right turns');a=d;await drag([180,400],[180,300],120,1400);d=await at();assert(Math.hypot(d.x-a.x,d.z-a.z)>.8,'slide up walks '+JSON.stringify([a,d]));
   await ev('touchStart',[[180,400]]);await wait(1200);assert((await at()).air<.99,'stillness holds breath');await ev('touchEnd',[]);const n=(await at()).clicks||0;await drag([180,300],[180,440],70);await wait(300);assert((await at()).clicks>n,'flick down clicks');
