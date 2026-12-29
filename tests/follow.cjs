@@ -1,0 +1,14 @@
+/* Can you find somebody by walking towards their voice, and nothing else?   node tests/follow.cjs [WORLD.JS]
+   A walker who can't see turns to where the voice seems to come from, wrong by up to 20 degrees each time, takes a step, and slides along whatever is in the way. */
+const fs=require('fs'),path=require('path'),{fork}=require('child_process'),PARTS=4;
+if(process.env.PART===undefined){const all={plain:[0,0,0],lead:[0,0,0]},lost=[];let left=PARTS;for(let i=0;i<PARTS;i++){const c=fork(__filename,process.argv.slice(2),{env:{...process.env,PART:i}});c.on('message',m=>{for(const k in all)all[k]=all[k].map((v,j)=>v+m.all[k][j]);lost.push(...m.lost)});c.on('exit',code=>{if(code)process.exitCode=1;if(!--left)done(all,lost)})}
+function done(all,lost){for(const k in all)if(all[k][0])console.log(k==='lead'?'a voice with guide: true':'an ordinary voice     ',all[k][1]+' of '+all[k][0]+' found ('+(100*all[k][1]/all[k][0]).toFixed(0)+'%), '+(all[k][2]/all[k][1]).toFixed(0)+' m on average');for(const l of lost.slice(0,+process.env.V||0))console.log(l);
+if(all.lead[0]&&all.lead[1]<all.lead[0]*.95){console.log('too many lost');process.exitCode=1}else console.log('ok')}
+}else{global.document={currentScript:{src:'file:///x/a.js'}};global.location={href:'file:///x/'};
+const Space=new Function(fs.readFileSync(process.argv[2]||path.join(__dirname,'../pb3d/world.js'),'utf8')+';return PBSpace.Space')(),all={plain:[0,0,0],lead:[0,0,0]},lost=[];
+const places=JSON.parse(fs.readFileSync(path.join(__dirname,'places.json')));places.forEach((w,pl)=>{if(pl%PARTS!==+process.env.PART)return;const s=new Space({...w,doors:w.doors.map(d=>({...d,open:1}))},1);/* whoever comes to a shut door opens it */let sd=pl+11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,spot=()=>{for(;;){const r=s.rooms[Math.floor(rnd()*s.rooms.length)],p={x:r.x[0]+.4+rnd()*(r.x[1]-r.x[0]-.8),z:r.z[0]+.4+rnd()*(r.z[1]-r.z[0]-.8)};if(s.clear(p.x,p.z))return p}};
+ for(let k=0;k<9;k++){const e=spot(),q=spot();if(s.see(e,q)){continue}for(const how of ['plain','lead']){if(!s.lead&&how==='lead')continue;const p={...e};let n=0,ok=false,gone=0,off=0,rs=k+1;const rr=()=>(rs=rs*16807%2147483647)/2147483647;const limit=900;
+  for(;n<limit;n++){if(Math.hypot(p.x-q.x,p.z-q.z)<1.6){ok=true;break}const t=s.from({x:p.x,z:p.z});let a=s.arrive(t,q);if(how==='lead')a=s.lead(t,q,a);const A=v=>v?10**(-v.loss[1]/10)/Math.max(.5,v.gain??v.len)**2:0,at=A(a.wall)>A(a.air)?a.wall:a.air;if(!at)break;if(n%4===0)off=(rr()-.5)*.7;const h=Math.atan2(at.x-p.x,at.z-p.z)+off,d=.18;
+   const go=(x,z)=>s.clear(x,z)&&(p.x=x,p.z=z,true);if(!go(p.x+Math.sin(h)*d,p.z+Math.cos(h)*d)&&!go(p.x+Math.sin(h)*d,p.z)&&!go(p.x,p.z+Math.cos(h)*d))gone++}
+  const S=all[how];S[0]++;if(ok){S[1]++;S[2]+=n*.18}else if(how==='lead')lost.push([pl,e.x.toFixed(1),e.z.toFixed(1),q.x.toFixed(1),q.z.toFixed(1),'stuck at',p.x.toFixed(1),p.z.toFixed(1)].join(' '))}}});
+process.send({all,lost})}

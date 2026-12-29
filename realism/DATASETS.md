@@ -1,5 +1,9 @@
 # Commercially Usable Measured Impulse Response Datasets
 
+> **Not checked at the source unless listed here. Don't tune to anything else on this page.** Antigravity agents wrote it, and one of them later made up part of a table (see the end). From now on every number needs its page or figure, and nothing is used until a person or Claude has read it there or matched it to a second source.
+>
+> Read at the source: the wide, low places at the end of this page. The numbers our own checks use have their own list in LONG.md, SIZES.md and UNSCORED.md. Everything else here (licences, sizes, distances, microphones) is an agent's word: open the dataset's page before using it.
+
 Research survey of measured acoustic impulse response (IR / RIR / BRIR / SRIR) datasets whose licence permits commercial use (CC BY, CC BY-SA, CC0, MIT, Apache 2.0). Non-commercial (`NC`), unclear, and simulated-only datasets are excluded (see the [Excluded and Unverifiable Candidates](#excluded-and-unverifiable-candidates) section at the bottom).
 
 Every dataset below was checked by opening its own canonical web page (and, where hosted on Zenodo/Figshare/GitHub, its metadata endpoint) without downloading any audio. Fields that could not be confirmed from the dataset's own page or linked documentation/papers are marked **Could not confirm**.
@@ -318,7 +322,7 @@ Checked directly and **excluded** under the licence, availability, or measured-d
 - **OpenAIR Library (`https://www.openairlib.net/` / `https://www.openair.hosted.york.ac.uk/`)** — Both HTTPS endpoints returned HTTP 502 due to an expired TLS certificate (`x509: certificate has expired` for `cpanel.openair.hosted.york.ac.uk`), and HTTP redirects to HTTPS. The York Pure record (`https://doi.org/10.15124/d0483441-24cb-4f34-9e48-8e651781cad3`) returned a JavaScript/cookie challenge (`Just a moment...`). Because OpenAIR assigns licences per space (a mix of CC BY and CC BY-NC), individual OpenAIR spaces (such as *Innocent Railway Tunnel*, *Alcuin College Courtyard*, *Koli National Park*, *Wheldrake Wood*, *R1 Nuclear Reactor Hall*, *York Minster*) could not be verified from their canonical pages and are therefore not listed above.
 
 ### Excluded — Non-Commercial (`NC`), Commercial-by-Contact, or Unclear Licence
-- **TU Ilmenau — A Robot's Journey Through Coupled Rooms (`https://zenodo.org/records/13987509`) & The Office (`https://zenodo.org/records/22702503`):** `CC BY-NC-SA 4.0`.
+- **TU Ilmenau — A Robot's Journey Through Coupled Rooms (`https://zenodo.org/records/13987509`) & The Office (`https://zenodo.org/records/22702503`):** `CC BY-NC-SA 4.0`. The first version of the Robot's Journey (`https://zenodo.org/records/10708306`) is marked `CC BY 4.0`, and has a 40 m corridor with two 90 degree turns measured every 25 cm. Left out on purpose, and not downloaded: its authors moved the next version to a non-commercial licence, so using the old one would go against what they seem to want.
 - **MusicSphere — St. Jakobus Church Ilmenau Parts 1 & 2 (`https://zenodo.org/records/19496982`, `19497219`):** `CC BY-NC-SA 4.0`.
 - **MYRiAD (`https://zenodo.org/records/7389996`):** `CC BY-NC-SA 4.0` on Zenodo (despite secondary web summaries claiming CC0).
 - **REVERBDATA (`https://reverbdata.ipl.pt/`):** Site footer states `CC BY-NC-SA 4.0`.
@@ -343,3 +347,14 @@ Checked directly and **excluded** under the licence, availability, or measured-d
 - **PhD Thesis Data (`https://zenodo.org/records/3923081`) & Singing in Virtual Spaces (`https://zenodo.org/records/25213820`):** Simulated BRIRs/RIRs.
 - **Freesound `Tim_Verberne` pack `30310` (`IR_ST_Courtyard_02`, `IR_ST_Street_03`, `IR_ST_Tunnel_02`):** Explicitly described on Freesound as *"A digitally modelled impulse response of a location."*
 - **OpenSLR SLR28 (`https://www.openslr.org/28/`):** Listed as Apache 2.0 on OpenSLR, but mixes simulated RIRs with repackaged third-party corpora (RWCP, REVERB Challenge, AIR) whose individual upstream licences were not all independently cleared here (AIR itself is listed directly under MIT in #5).
+
+## Wide, low open places
+
+An agent looked for a real road, yard or square about 30 m across with walls about 9 m high. Nothing fits closely. No open recordings with sizes were found, and the well-known papers on wide streets are behind paywalls.
+
+- **Palace of Charles V, Granada.** Round court, 30 m across, open part 13.7 m high on average, two storeys of galleries. T30 2.25 s at 500 Hz and 2.24 s at 1 kHz (Almagro-Pastor et al. 2022, Acoustics 4, 800, CC BY 4.0). Best of what was found; check-round.py uses it.
+- **Ronda bullring.** Ring 60 m across. T30 1.99 s at 500 Hz and 1.96 s at 1 kHz (Buildings 2024, 14, 298, table 3). The wall height is not published.
+- **Shenyang palace courtyards.** 105 by 25 m with 2.7 m walls, 115 by 21 m with 3.8 m walls, 69 by 68 m with 2.5 m walls. Early decay about .8 to 1.2 s at 500 Hz and 1 kHz, with a wide spread (Applied Sciences 2020, 10, 1279, figure 4, by eye). Taller halls stand round them, so the walls alone don't describe them.
+- **Korean flats, zone Z2-3.** Two short blocks 12 m high, about 17 m apart on the paper's plan, open at both ends. Decay about .96, 1.07, .92 and .79 s at 500 Hz to 4 kHz (Yang, Kang and Kim 2017, figure 8, by eye). Not wide and low.
+
+Only the numbers above were checked against the papers. **The agent's report can't be trusted without the paper:** its table of levels for the Granada court has nothing in common with the printed one, some of its other rows aren't in the paper at all, and it quoted captions that don't exist. Check every number an agent copies.

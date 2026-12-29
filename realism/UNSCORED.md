@@ -1,5 +1,7 @@
 # A talker turned away, and a door between two rooms
 
+> **Measured here from the recordings themselves:** every level in the tables below. **Not checked at the source:** the volumes of the two rooms with a door between them (104 and 122 m3), which set their walls' positions, and the turned talker's loudspeaker model and 2.5 m distance. Treat the door results as right to a few dB at best, and don't fit to them.
+
 `python realism/unscored.py RECORDINGS` compares the engine with recordings score.py has no place for. The files, sizes, checksums and licences are in unscored-files.json. Engine 2.12:
 
 ```
