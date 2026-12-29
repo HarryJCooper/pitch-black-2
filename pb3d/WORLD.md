@@ -75,10 +75,10 @@ world.play('clicks', {follow: listener, guide: true, clear: true});
 - Each corner between you still takes something off, so you hear it open up as you round one. It is never lost, however far off it is.
 - When you can see each other it is an ordinary voice, at its true place.
 - It leads through shut doors too, so the player hears which one to open. `pass: false` on a door or a gap says nobody can go that way.
-- With `storey` on the sound it leads to the stairs first.
+- With `storey` on the sound it leads to the foot of the nearest way up, then up the flight, then on. While the player is climbing, set the sound's `storey` to how much of the climb is left; the maps can change over anywhere on the stairs. It gets some dB quieter or louder as you step off, when the walls up there start to count.
 - Guards don't follow it. `hears` still gives them the truth.
 
-In `tests/follow.cjs` a walker who can't see goes towards the voice and does nothing else, wrong by up to 20 degrees each time. They reach an ordinary voice from 26 of 75 hidden places, and one with `guide` from all 75.
+In `tests/follow.cjs` a walker who can't see goes towards the voice and does nothing else, wrong by up to 20 degrees each time. They reach an ordinary voice from 26 of 75 hidden places, and one with `guide` from all 75. In `tests/climb.cjs` they start a floor below, and find it 60 times out of 60.
 
 ## Clicks that show you the room
 
@@ -92,6 +92,7 @@ One click brings back one answer from each surface in plain view: from where it 
 - An open doorway is not silent. The wall on either side still answers, about 14 dB weaker and duller, and whatever is through it answers later. A door easing open goes from one to the other.
 - Cloth sends back about 13 dB less than plaster. A room with `dead: true` sends back nothing.
 - The player's click goes where they face, so turning to a wall makes it louder.
+- A `round` room gathers its answers: up to 10 dB louder in the middle, from both sides at once. Under the middle of one of the `domes` a click comes straight back down.
 - What the room does afterwards is still there, underneath, and tells its size.
 
 `easy` is one setting for the whole thing: 1, where it starts, for somebody new, 0 for as in life, and anything between as they learn. In life a wall you could touch answers after 6 thousandths of a second and some 20 dB under your own click, and beginners hear next to nothing in it. Each part can be set by itself:
