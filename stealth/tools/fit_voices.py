@@ -5,11 +5,11 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 V=Path(__file__).resolve().parents[1]/'voice';O=V/'ready';O.mkdir(exist_ok=True);sr=48000;lines=json.loads((V/'lines.json').read_text())
 STAND=set(json.loads((V/'standins.json').read_text())) if (V/'standins.json').exists() else set() # lines still waiting for their real voice
-WANT={'brute':-19,'charlie':-22}
+WANT={}
 def do(k):
     f=V/f"{'stand' if k in STAND else 'picks'}/{k}.flac"
     if not f.exists():return k,None
-    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(sr),'-af','aresample=48000,'+('asetrate=48000*.86,aresample=48000,atempo=1.08,' if lines[k][0]=='brute' else '')+'highpass=f=65','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
+    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(sr),'-af','aresample=48000,'+('asetrate=48000*.86,aresample=48000,atempo=1.08,' if lines[k][0]=='brute' else '')+('highpass=f=120,equalizer=f=250:t=q:w=1:g=-4,highshelf=f=1800:g=5,' if k in STAND else '')+'highpass=f=65','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
     h=480;e=np.sqrt((x[:len(x)//h*h].reshape(-1,h)**2).mean(1));top=np.percentile(e,95);on=np.where(e>top*.03)[0]
     a=max(0,on[0]*h-int(.03*sr));b=min(len(x),(on[-1]+1)*h+int(.12*sr));x=x[a:b]
     # Pauses longer than .55 s are shortened, so nobody trails off for ever.

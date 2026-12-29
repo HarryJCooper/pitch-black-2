@@ -1,396 +1,42 @@
 {
  "places": [
   {
-   "what": "cellars of the pumping station, minutes after it fell",
-   "in": "you were at work when the roof came down",
-   "out": "up the iron stair, to Finn",
-   "why": "Finn is alive and shouting for you",
-   "end": {
-    "x": -41.4,
-    "z": -21
-   },
+   "what": "cellars under the Church's bell house, where the ringers sleep and are fed",
+   "in": "asleep in the dormitory, wax in your ears",
+   "out": "up the old wooden stair to the ground floor",
+   "why": "the Listener has come down for you",
    "rooms": {
-    "pocket": "the gap under a fallen slab where you wake",
-    "fork": "pump men's passage",
-    "crawl": "the great main, burst and dry",
-    "three": "wet inspection tunnel",
-    "coats": "workers' cloakroom",
-    "slabs": "boiler hall, roof down in slabs",
-    "out": "landing between the halls",
-    "gallery": "the long gallery, the public front of the station",
-    "climb": "iron stair to the turbine floor, where Finn is pinned"
+    "dorm": "ringers' dormitory",
+    "lobby": "lobby outside it, two doors",
+    "refectory": "where the ringers eat",
+    "kitchen": "kitchen",
+    "neck": "cold passage cut through the foundations",
+    "vault": "the old cistern vault that holds the tower up, a culvert along the east side",
+    "stores": "candle and wax stores",
+    "walk": "undercroft walk, where the warden has his beat",
+    "stairs": "foot of the old stair",
+    "servery": "serving side, behind the wall",
+    "scullery": "scullery",
+    "wash": "wash-up, bare tiles"
    },
    "people": {
-    "dunn": "told to search the wreck for anyone alive, reports by radio, whistles so he knows where the walls are"
-   }
-  },
-  {
-   "what": "turbine hall and the offices over it",
-   "in": "up the iron stair and through a gap in the rubble",
-   "out": "through the offices upstairs, down the coal ramp to the drains",
-   "why": "the front is guarded, so you leave by the back",
-   "rooms": {
-    "pocket": "the gap you climb out of",
-    "hall": "turbine hall",
-    "office": "foreman's office",
-    "store": "tiled chemical store",
-    "stair": "stair that doubles back over the hall",
-    "desks": "records office, over the hall",
-    "ramp": "coal ramp, open to the night"
+    "pike": "night warden: cells, stores, cells"
    },
-   "people": {
-    "dunn": "sent to dig where voices were heard",
-    "listener": "Charlie, brought to listen for survivors. Hears you and says nothing",
-    "night": "night warden guarding the station's records upstairs"
-   }
-  },
-  {
-   "what": "storm drains under the city",
-   "in": "a manhole at the foot of the coal ramp",
-   "out": "ladder up into the wash house",
-   "why": "the streets have patrols, the drains have two men",
-   "rooms": {
-    "landing": "foot of the steps",
-    "drain": "feeder drain",
-    "basin": "the overflow basin and its pump",
-    "nook": "dry store with rags in it",
-    "pipe": "the pipe that goes on",
-    "stub": "the pipe that was never finished",
-    "turbine": "fan and settling hall",
-    "shaft": "ladder shaft"
-   },
-   "people": {
-    "runner": "late for his shift, answering his radio",
-    "keeper": "minds the pump, carries a pail",
-    "oiler": "oils the fan, hums"
-   }
-  },
-  {
-   "what": "laundry for the Lantern House",
-   "in": "the ladder from the drains",
-   "out": "the walled yard and the lake gate",
-   "why": "it is the one building with a door on the lake",
-   "rooms": {
-    "lobby": "back door and ladder head",
-    "wash": "wash room",
-    "sheets": "drying room",
-    "boiler": "boiler and mangle",
-    "passage": "service passage",
-    "yard": "walled yard, open to the rain"
-   },
-   "people": {
-    "dunn": "off shift, having his tea, then called to the boathouse",
-    "washer": "washes all night, knows everybody's business",
-    "gate": "guards the yard door, hums"
-   }
-  },
-  {
-   "what": "the lake round the Lantern House",
-   "in": "the laundry's lake gate",
-   "out": "the water gate under the Lantern House",
-   "why": "the causeway is guarded, the water isn't",
-   "rooms": {
-    "arch": "lake gate",
-    "lake": "open water",
-    "gate": "water gate",
-    "steps": "steps up into the porch"
-   },
-   "people": {
-    "bank": "walks the near bank",
-    "boat": "rowing patrol",
-    "boat2": "second rowing patrol, whistles",
-    "post": "stands on the landing stage",
-    "dunn": "rowed over from the boathouse to report",
-    "examiner": "walking the causeway home, talking business where she thinks nobody can hear"
-   }
-  },
-  {
-   "what": "the Church's great nave",
-   "in": "steps from the water gate",
-   "out": "gallery behind the altar",
-   "why": "the record is kept beyond it",
-   "rooms": {
-    "porch": "porch",
-    "nave": "nave",
-    "chapel": "side chapel, where the bell rope comes down",
-    "gallery": "gallery to the domed hall"
-   },
-   "people": {
-    "south": "carries coal to the chapel stove in a pail",
-    "dunn": "moved here to guard the nave",
-    "north": "walks the altar end, humming",
-    "ringer": "rings so nobody hears the questions"
-   }
-  },
-  {
-   "what": "the domed listening hall",
-   "in": "gallery from the nave",
-   "out": "cloister to the quiet room",
-   "why": "the only way through to the archive",
-   "rooms": {
-    "hall": "carpeted way in",
-    "dome": "listening hall, where records are played",
-    "side": "the Examiner's private passage",
-    "north": "passage",
-    "cloister": "cloister",
-    "end": "lobby of the quiet room"
-   },
-   "locked": {
-    "side": "hers alone, and she has the key"
-   },
-   "people": {
-    "dunn": "told to guard the hall when she leaves",
-    "examiner": "playing the record to Charlie",
-    "listener": "Charlie, made to listen",
-    "near": "wheels records to the archive on a trolley",
-    "far": "walks the far side, whistling"
-   }
-  },
-  {
-   "what": "the room with no echo",
-   "in": "lobby of the quiet room",
-   "out": "back stair to the archive",
-   "why": "it is between you and the archive",
-   "end": {
-    "x": 0,
-    "z": -51
-   },
-   "rooms": {
-    "lobby": "padded lobby",
-    "quiet": "where Charlie sleeps and is questioned",
-    "back": "back stair down to the archive"
-   },
-   "people": {
-    "examiner": "questioning Charlie",
-    "charlie": "being questioned, then sent to guard the record",
-    "left": "guards the prisoner",
-    "mid": "guards the prisoner",
-    "door": "guards the back stair"
-   }
-  },
-  {
-   "what": "the archive",
-   "in": "back stair from the quiet room",
-   "out": "a hatch in the vault floor",
-   "why": "the record is in the vault",
-   "end": {
-    "x": 0,
-    "z": -39.4
-   },
-   "rooms": {
-    "lobby": "foot of the back stair",
-    "stacks": "shelves of boxed recordings",
-    "vault": "vault, with a drain hatch in the floor"
-   },
-   "people": {
-    "charlie": "put back here to guard the record, because nothing gets past him"
-   }
-  },
-  {
-   "what": "old oil tank under the archive",
-   "in": "the hatch in the vault floor",
-   "out": "padded inspection door to the machine rooms",
-   "why": "every other way out is shut",
-   "rooms": {
-    "hatch": "pipe down from the vault",
-    "tank": "the tank",
-    "out": "lagged passage to the machine rooms"
-   },
-   "people": {
-    "one": "ordered to search the tank",
-    "two": "ordered to search the tank"
-   }
-  },
-  {
-   "what": "machine rooms: heat, water and organ wind for the Lantern House",
-   "in": "from the tank, through a gap in the wall",
-   "out": "stone lobby behind the great hall",
-   "why": "the machine rooms join the tank to the front of the building",
-   "rooms": {
-    "cell": "coal hole",
-    "press": "press room",
-    "engine": "engine room",
-    "loft": "belt loft",
-    "out": "stone lobby"
-   },
-   "people": {
-    "dunn": "told to shut every door and keep the machines off",
-    "gate1": "holds the engine room door",
-    "gate2": "walks the loft, whistling",
-    "gate3": "holds the way out, humming"
-   }
-  },
-  {
-   "what": "the front hall",
-   "in": "stone lobby",
-   "out": "the front door and the street",
-   "why": "it is the last way out",
-   "end": {
-    "x": 0,
-    "z": -44
-   },
-   "rooms": {
-    "door": "cloaks",
-    "great": "front hall, with a glass roof",
-    "street": "the street"
-   },
-   "people": {
-    "examiner": "has everyone stand still so Charlie can hear you",
-    "dunn": "standing still",
-    "gate": "holds the front door",
-    "charlie": "made to listen for you. Chooses"
+   "sounds": {
+    "snuffle": "a ringer asleep",
+    "drip_real": "scullery tap over the stone sink",
+    "stream_real": "the culvert",
+    "gust": "air down the grating"
    }
   }
  ],
- "sounds": {
-  "settle": "the wreck still settling",
-  "ns_pipe_drip": "dripping joint",
-  "ns5_water_steady": "water running",
-  "draft": "air from the way out",
-  "gust": "wind outside",
-  "plughole": "everything draining one way",
-  "washdrum": "the great drums, turning on belts",
-  "ward_clock": "wall clock",
-  "pipe_steam": "leaking steam pipe",
-  "chapel_drops": "slow leak",
-  "weir": "water going over a sill",
-  "ns_pump_cavitation": "pump or engine",
-  "ep_factory": "mangle or press",
-  "ep_alarm_distant": "alarm bell, for the missing record",
-  "fire": "stove",
-  "drip0": "drip",
-  "gutter": "water in a brick gutter",
-  "wire": "telegraph wire in the wind",
-  "watch": "the Examiner's pocket watch",
-  "talk": "the questioning",
-  "skylight": "rain on the glass roof",
-  "skylight2": "rain on the glass roof",
-  "roller_0": "belt roller",
-  "ring": "the tank ringing",
-  "pump": "the overflow pump",
-  "ns_wind_shear": "wind over open water",
-  "ns4_chain_tension": "hoist chain",
-  "nave": "the size of the nave",
-  "lw_crypt": "deep water",
-  "lamp": "gas pipe feeding the heater",
-  "grind": "belt wheel",
-  "ep_clockwork": "the clockwork that turns the records",
-  "ep_bell_air": "the last of the bell in the dome",
-  "ep_archive_paper": "paper",
-  "dig": "Dunn's shovel",
-  "crowd": "the city",
-  "cistern_run": "cistern filling",
-  "chain": "water gate chain, moving with the current",
-  "censer": "the Church's lamp on its chain, kept lit by habit and swung by the draught",
-  "bell": "the bell"
- },
- "items": {
-  "coat": "gravel in a coat pocket",
-  "tin": "tin of ballast stones",
-  "gravel": "loose gravel",
-  "silt": "stones in the silt",
-  "cloth": "rags for your boots",
-  "mangle": "the mangle",
-  "soap": "lumps of soda",
-  "peg": "loose cobbles",
-  "wax": "stones holding a door",
-  "tile": "broken tiles",
-  "pin": "loose bricks",
-  "record": "the record",
-  "bar0": "loose iron bar",
-  "bar1": "loose iron bar",
-  "bar2": "loose iron bar",
-  "press": "the press",
-  "engine": "the engine",
-  "wheel": "belt wheel",
-  "bolt": "spare bolts",
-  "nut": "spare nuts",
-  "earpiece": "Finn's earpiece"
- },
+ "sounds": {},
+ "items": {},
  "world": [
   {
-   "x": 120,
-   "y": 560,
-   "level": -12,
-   "note": "cellars",
-   "next": "iron stair up"
-  },
-  {
-   "x": 120,
-   "y": 430,
-   "level": 0,
-   "note": "the station, on the river side",
-   "next": "coal ramp and manhole"
-  },
-  {
-   "x": 330,
-   "y": 560,
-   "level": -9,
-   "note": "under the streets, to the lake",
-   "next": "ladder up"
-  },
-  {
-   "x": 560,
-   "y": 470,
-   "level": 0,
-   "note": "on the lake shore",
-   "next": "lake gate"
-  },
-  {
-   "x": 700,
-   "y": 560,
-   "level": -1,
-   "note": "200 m of water",
-   "next": "water gate, steps up"
-  },
-  {
-   "x": 850,
-   "y": 440,
-   "level": 4,
-   "note": "on its island, joined by a causeway",
-   "next": "gallery"
-  },
-  {
-   "x": 980,
-   "y": 340,
-   "level": 4,
-   "note": "behind the nave",
-   "next": "cloister"
-  },
-  {
-   "x": 1100,
-   "y": 240,
-   "level": 4,
-   "note": "behind the dome",
-   "next": "back stair down"
-  },
-  {
-   "x": 1100,
-   "y": 420,
-   "level": -3,
-   "note": "under the quiet room",
-   "next": "floor hatch"
-  },
-  {
-   "x": 1000,
-   "y": 600,
-   "level": -9,
-   "note": "under the archive",
-   "next": "through the lagging"
-  },
-  {
-   "x": 860,
-   "y": 740,
-   "level": -6,
-   "note": "under the nave",
-   "next": "up to the lobby"
-  },
-  {
-   "x": 680,
-   "y": 760,
-   "level": 0,
-   "note": "front of the Lantern House, end of the causeway",
-   "next": ""
+   "x": 300,
+   "y": 200,
+   "name": "The undercroft"
   }
  ]
 }

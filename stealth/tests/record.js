@@ -3,8 +3,8 @@
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),cp=require('child_process');
 const [,,out='/tmp/hush.wav',which='0',seed='1']=process.argv,site=path.join(__dirname,'../site');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.wasm':'application/wasm'};
-const srv=http.createServer((q,r)=>{const p=q.url.split('?')[0],f=p==='/play.js'?path.join(__dirname,'play.js'):p.startsWith('/pb3d/')?path.join(__dirname,'../..',p):path.join(site,p==='/'?'index.html':path.basename(p));
-  if(p==='/blank'){r.writeHead(200,{'content-type':'text/html'});return r.end('<title>rec</title>'+['pb3d/pb3d.js','pb3d/world.js','pb3d/rain.js','world.js','sound.js','data.js','game.js','levels.js','play.js'].map(x=>`<script src="/${x}"></script>`).join(''));}
+const srv=http.createServer((q,r)=>{const p=q.url.split('?')[0],f=p==='/extra.js'?process.env.EXTRA||path.join(site,'none.js'):p==='/play.js'?path.join(__dirname,'play.js'):p.startsWith('/pb3d/')?path.join(__dirname,'../..',p):path.join(site,p==='/'?'index.html':path.basename(p));
+  if(p==='/blank'){r.writeHead(200,{'content-type':'text/html'});return r.end('<title>rec</title>'+['pb3d/pb3d.js','pb3d/world.js','pb3d/rain.js','world.js','sound.js','data.js','game.js','levels.js','play.js',...(process.env.EXTRA?['extra.js']:[])].map(x=>`<script src="/${x}"></script>`).join(''));}
   fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':types[path.extname(f)]||'application/octet-stream'});r.end(b);});});
 srv.listen(0,async()=>{
   const b=await chromium.launch({args:['--js-flags=--max-old-space-size=4096']}),page=await b.newPage();page.on('console',m=>console.log(m.text()));page.on('pageerror',e=>{console.log('PAGE',e.stack);process.exit(1);});
@@ -18,9 +18,9 @@ srv.listen(0,async()=>{
         Hush.levels.push({title:i+'.'+r,make(){const L=levels[i].make();let x=(R.x[0]+R.x[1])/2,z=(R.z[0]+R.z[1])/2;if(R.z[1]-R.z[0]>40)z=R.z[1]-9;const w=new W.World(L);while(!w.free(x,z)){x+=.4;z+=.3;}
           L.start=[x,z+.8>R.z[1]?z:z+.8,0];if(!w.free(L.start[0],L.start[1]))L.start=[x,z,0];L.guards=[];L.items=[];L.tick=null;L.way=null;for(const m of L.masks||[]){m.level=0;m.update=null;}L.script=async g=>{await g.wait(.6);g.keys.F=true;await g.wait(2.2);g.keys.F=false;await g.wait(.5);g.click();await g.wait(3);g.done();};return L;}});}});
       list=Hush.levels.map((_,i)=>i);}
-    let store={stones:list[0]>1?2:0,boots:list[0]>2?.6:1},heard=[...(list[0]>0?['f_stones']:[]),...(list[0]>3?['f_ease']:[]),...(list[0]>8?['h_again']:[])],logs=[],base=0;
+    let store={},heard=[...(list[0]>0?['d_lean','h_again']:[])],logs=[],base=0;
     for(const i of list){
-      const max=tour?12:560,ctx=new OfflineAudioContext(2,48000*max,48000),M=await Snd.create(ctx,clips);W.seed(seed*7919+i);
+      const max=tour?12:900,ctx=new OfflineAudioContext(2,48000*max,48000),M=await Snd.create(ctx,clips);W.seed(seed*7919+i);
       const g=new Hush.Game({mixer:M,lines:D.lines,store:{...store,heard},caption:(who,text)=>logs.push({t:base+g.t,cap:who+': '+text})}),bot0=new Player(g,bot);let end=0,err=null;
       g.load(i).then(()=>end=g.t+1.7,e=>{err=e;end=g.t;});
       const dt=1536/48000,t0=performance.now();let stopAt;

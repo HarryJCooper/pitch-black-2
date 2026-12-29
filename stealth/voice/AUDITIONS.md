@@ -30,7 +30,6 @@ Sixties, precise, only ever heard over a walkie-talkie.
 | b_wall | Listener | Now there's a wall between us. Hear how dull I've gone? | Calling from round a corner. |
 | b_edge | Listener | Don't walk at my voice. Walk to where it gets clear. | Calling, unhurried. |
 | b_clear | Listener | There. Hear that? That's the way open. | Satisfied. |
-| c_this | Listener | When it isn't safe to talk, I'll do this. | Then he clicks his tongue, twice. |
 | c_small | Listener | Listen to what comes back. This is a small room. | Leaves a gap after the clicks. |
 | c_big | Listener | And this is a big one. | From further off, in a great vault. Enjoying it. |
 | c_you | Listener | Now you. Click. | Inviting. |
@@ -61,3 +60,15 @@ Sixties, precise, only ever heard over a walkie-talkie.
 | pk_no1 | Pike | No. Pipes. | Giving up, moving on. |
 | pk_no2 | Pike | Hearing things now. | To himself, moving on. |
 | pk_got | Pike | Got you! Sister, there's one out of bed! | Grabbing somebody, as startled as they are. |
+| o_sleep | Listener | Don't mind the others. They've all got wax in. You could drop a bell in here. | Dry, at normal volume, in a dormitory of sleepers. |
+| k_find | Listener | I'll say nothing about this one. Find the way round. | A room further on, amused. |
+| v_water | Listener | Follow the clicks. If they go dull, there's a pillar between us. | From across the great vault. |
+| g_on | Listener | I'll go on. Come when I click. | A whisper, already leaving. |
+| sr_4 | Sister | Pike. There's a bed empty. | Over a walkie-talkie. Very quiet. The most worrying thing she has said. |
+| pk_4 | Pike | Which one? | Into a walkie-talkie. All the boredom gone out of him. |
+| c_this | Listener | When it isn't safe to talk, I'll do this. | Close. Then he clicks his tongue, twice. |
+| w_wall | Listener | That was at a wall. Now away from it. | Close, unhurried. Clicks come before it and after it. |
+| w_you | Listener | You try. Click, and turn, and click again. When it comes back hard and quick, walk at it till you touch it. | Close, encouraging. |
+| w_touch | Listener | Stone. Soon you'll hear it before you feel it. | Close, pleased for them. |
+| w_gap | Listener | There's a doorway along here. Click your way down the wall. Where it goes hollow, that's the gap. | Close, setting them a small puzzle, then moving off. |
+| w_found | Listener | That's it. Hollow. A wall answers. A doorway hardly bothers. | From inside a narrow passage, pleased. |

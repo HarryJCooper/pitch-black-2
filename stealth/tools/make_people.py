@@ -68,3 +68,18 @@ n=int(2.6*sr);u=np.arange(n)/sr;h=np.fft.rfftfreq(n,1/sr);e=np.sin(np.pi*np.clip
 for c,w,g in((410,14,1),(620,18,.55),(1010,30,.3)):
     v=np.fft.irfft(np.fft.rfft(r.standard_normal(n))*np.exp(-((h-c)/w)**2),n);y+=v/v.std()*g*e**1.5
 save('air',y)
+
+# A walkie-talkie: a rush of static as the other end opens up, a click when it is let go.
+def static(secs,env):n=int(secs*sr);u=np.arange(n)/sr;return u,(band(n,900,3600,3)*(1+.5*np.sign(band(n,30,240)))*env(u))
+u,y=static(.42,lambda u:np.minimum(1,u/.004)*(.35+.65*np.exp(-u/.07))*np.clip((.42-u)/.03,0,1));y[:240]+=np.sin(2*np.pi*1800*u[:240])*np.exp(-u[:240]/.0012)*5;save('sq_on',y,.5)
+u,y=static(.30,lambda u:np.exp(-((u-.05)/.05)**2)*1.0+.8*np.exp(-u/.03));k=int(.17*sr);v=np.arange(len(y)-k)/sr;y[k:]+=np.sin(2*np.pi*1500*v)*np.exp(-v/.0016)*4;save('sq_off',y,.5)
+
+# Wax coming out of an ear: a sticky rub, then the pop as the air gets in.
+n=int(.9*sr);u=np.arange(n)/sr;y=band(n,250,2200,3)*.35*np.exp(-((u-.3)/.17)**2)*(1+.8*np.sign(np.sin(2*np.pi*(23+30*u)*u)));k=int(.55*sr);v=np.arange(n-k)/sr
+y[k:]+=np.sin(2*np.pi*(190+520*np.exp(-v/.016))*v)*np.exp(-v/.022)*3+band(n-k,1500,6000,3)*np.exp(-v/.006)*.7;save('unwax',y,.6)
+# Clicks of the tongue. His is an expert's, short and bright and always the same. Yours starts long and dull and sharpens with use.
+def tut(f,ms,noise,seed):
+    q=np.random.default_rng(seed);n=int(.06*sr);u=np.arange(n)/sr;e=np.minimum(1,u/.0003)*np.exp(-u/(ms/1000/2.6));h=np.fft.rfftfreq(n,1/sr)
+    z=np.fft.irfft(np.fft.rfft(q.standard_normal(n))*np.exp(-((h-f)/(.55*f))**2),n);y=(np.sin(2*np.pi*f*u*(1-1.5*u))+.45*np.sin(2*np.pi*f*1.62*u)+noise*z/z.std())*e;y[-300:]*=np.linspace(1,0,300);return y
+save('click_li',tut(3500,3,.5,1),.75)
+for i,(f,ms,g) in enumerate(((1800,9,.5),(2300,6,.6),(2900,4,.7))):save(f'click{i}',tut(f,ms,.6,2),g)

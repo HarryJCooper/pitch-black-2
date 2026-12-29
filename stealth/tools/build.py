@@ -9,7 +9,7 @@ for m in re.findall(r'Object\.assign\(PB\.loops,\s*(\{.*?\})\)',data):loops.upda
 src=''.join((site/f).read_text() for f in('game.js','levels.js'));names=set()
 for q in re.findall(r"'([A-Za-z_0-9]+)'",src):
     if q in idx and not q.startswith('v_'):names.add(q)
-fam={f'st_{k}':10 for k in'stone grit wet metal wood soft wrapped'.split()}|{'st_soft_turn':2,'boot':10,'slap':8,'bolt_strike':2,'warden_keys':3,'bell':3,'platform_step':4}
+fam={f'st_{k}':10 for k in'stone grit wet metal wood soft wrapped'.split()}|{'st_soft_turn':2,'slap':8,'bolt_strike':2,'warden_keys':3,'bell':3,'platform_step':4}
 for k,n in fam.items():names|={f'{k}{i}' for i in range(n) if f'{k}{i}' in idx}
 blob=bytearray();out={}
 def add(n,b,loop=None):out[n]=[len(blob),len(b)]+([loop] if loop else []);blob.extend(b)
@@ -20,6 +20,7 @@ with tempfile.TemporaryDirectory() as T:
     for t in('make_sounds','make_people'):subprocess.run([sys.executable,S/f'tools/{t}.py',T],check=True)
     for w in sorted(Path(T).glob('*.wav')):
         f=w.with_suffix('.flac');subprocess.run(['ffmpeg','-v','error','-y','-i',w,'-c:a','flac',f],check=True);add(w.stem,f.read_bytes())
+for f in sorted((S/'samples').glob('*.flac')):add(f.stem,f.read_bytes())
 lines=json.loads((S/'voice/lines.json').read_text());have=0
 for k in lines:
     f=S/f'voice/ready/{k}.flac'

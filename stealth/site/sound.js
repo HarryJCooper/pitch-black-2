@@ -26,6 +26,13 @@ class Mixer{
       const s=new Src(this,n,{...o,upper:0}),t=new Src(this,n,{...o,x:q.x,z:q.z,follow:g||undefined,storey:q.storey,upper:1});s.twin=t;t.from=at;return s;}
     return new Src(this,n,o);
   }
+  /* Wax in your ears: everything reaches you, and nothing gets in. It comes out one ear at a time. */
+  wax(on,ear){
+    const c=this.ctx,t=c.currentTime;
+    if(on){const sp=c.createChannelSplitter(2),mg=c.createChannelMerger(2);this.plug=[0,1].map(i=>{const a=c.createBiquadFilter(),b=c.createBiquadFilter(),g=this.G(.62);for(const q of[a,b]){q.type='lowpass';q.frequency.value=230;q.Q.value=.4;}sp.connect(a,i);a.connect(b);b.connect(g);g.connect(mg,0,i);return{a,b,g};});this.fader.disconnect();this.fader.connect(sp);mg.connect(this.lim);return;}
+    const p=this.plug?.[ear];if(!p)return;for(const q of[p.a,p.b]){q.frequency.setValueAtTime(230,t);q.frequency.exponentialRampToValueAtTime(21000,t+.5);q.Q.setTargetAtTime(-3,t,.1);}p.g.gain.setTargetAtTime(1,t,.15);
+  }
+  unplug(){if(this.plug){this.plug=null;this.fader.disconnect();this.fader.connect(this.lim);}}
   frame(dt,talking,others){
     const w=this.world;if(!w)return;const t=this.ctx.currentTime,m=w.me;
     this.zoom+=clamp((this.zoomOn?1:0)-this.zoom,-dt*4,dt*3);this.focus+=clamp(+talking-this.focus,-dt*1.6,dt*6);
@@ -47,7 +54,7 @@ class Src{
     const at=ctx.currentTime+(o.delay||0),off=this.loop?W.rand()*(b.loop||b.duration)*.9:(o.offset||0);
     if(this.flat){this.vol=M.G(this.g,M.direct);node.connect(this.vol);}
     else{
-      const near=Math.max(1,this.ref*.55),say=!!o.voice,p={x:this.x,z:this.z,y:EAR+this.y,g:this.g*.8*this._level*sh,ref:near,wet:this.wet*1.15,plain:say&&(o.maxOcc??.8)<.85&&o.plain!==false,voice:say,under:o.under,echo:o.echo??1,hum:o.hum,answered:o.answered,width:o.width||0,travel:o.travel||0,...(o.storey?{storey:o.storey,impact:o.impact}:{})};
+      const near=Math.max(1,this.ref*.55),say=!!o.voice,p={x:this.x,z:this.z,y:EAR+this.y,g:this.g*.8*this._level*sh,ref:near,wet:this.wet*1.15,plain:say&&(o.maxOcc??.8)<.85&&o.plain!==false,voice:say,under:o.under,echo:o.echo??1,hum:o.hum,answered:o.answered,guide:!!o.guide,width:o.width||0,travel:o.travel||0,...(o.storey?{storey:o.storey,impact:o.impact}:{})};
       const tap=M.G(1);node.connect(tap);node=tap;
       if(this.fix)this.e=M.pb.mine(node,{...p,ref:1,x:this.x,y:this.y,z:this.z,g:this.g*.62});
       else{if(this.follow){p.x=this.follow.x;p.z=this.follow.z;if((say||this.facing)&&this.follow.facing!=null){p.follow=this.follow;p.facing='follow';p.turned=this.turned??(say?.35:1);}}this.e=M.pb.play(node,p);}
@@ -69,7 +76,7 @@ async function create(ctx,clips,o={}){
   const g=(v,to)=>{const n=ctx.createGain();n.gain.value=v;n.connect(to);return n;};
   lim.connect(o.to||ctx.destination);const fader=g(1,lim),master=g(o.volume??.9,fader);c.connect(master);const sum=g(1,c),direct=g(1,c),world=g(o.gain??1,sum);
   const pb=await PBWorld.create(ctx,{out:world,flat:direct,push:1});
-  return new Mixer(ctx,clips,pb,{sum,direct,master,fader});
+  return new Mixer(ctx,clips,pb,{sum,direct,master,fader,lim});
 }
 Object.assign(Snd,{create,Mixer,Src});
 }

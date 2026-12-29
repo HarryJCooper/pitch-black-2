@@ -33,7 +33,7 @@ A door with `swing: 'nave'` opens into that room (one of its two), and past half
 
 `open: true` is a field: nothing comes back but what the other rooms and props send. Three places have a sound of their own, taken from recordings and measurements of real ones:
 
-- `open: 'courtyard'`: walls all round and no roof. The wall echoes come from each side, and it rings a little, less than a room as large.
+- `open: 'courtyard'`: walls all round and no roof. The wall echoes come from each side. A deep, narrow yard rings a little, less than a room as large. A wide one rings longer, because sound flies low from wall to wall, but faintly: since 2.21 a hard yard 30 m across rings for about two seconds. `secs` holds it to a length of your own.
 - `open: 'street'`: walls along the two long sides, open at the ends. Echoes come from left and right as you walk down it.
 - `open: 'wood'`: a soft wash from the trunks and leaves, no walls. `trees` is how many stand in a square metre (.18), `trunk` how thick they are in metres (.18).
 
@@ -63,6 +63,22 @@ world.load({rooms: {hall: {…, above: 'wood'}}, stairs: [{x: -3, z: -4, w: 1.2,
 - Put footsteps and the voice of one person in separate sounds, as only the feet are `impact`.
 
 A bare timber floor stops speech by about 45 dB and a concrete one by about 53 in a laboratory, which would leave a game with silence, so ours let more through. How a footstep comes through is drawn from the ratings of such floors, not from a recording, and nobody has judged it by ear.
+
+## Somebody to follow
+
+`guide: true` on a sound makes it something to walk towards. It comes from the way you would go on foot to reach it, a couple of metres ahead: down the middle of the next doorway, round the pillar, to the foot of the stairs. It never comes from the wall it happens to be behind.
+
+```js
+world.play('clicks', {follow: listener, guide: true, clear: true});
+```
+
+- Each corner between you still takes something off, so you hear it open up as you round one. It is never lost, however far off it is.
+- When you can see each other it is an ordinary voice, at its true place.
+- It leads through shut doors too, so the player hears which one to open. `pass: false` on a door or a gap says nobody can go that way.
+- With `storey` on the sound it leads to the stairs first.
+- Guards don't follow it. `hears` still gives them the truth.
+
+In `tests/follow.cjs` a walker who can't see goes towards the voice and does nothing else, wrong by up to 20 degrees each time. They reach an ordinary voice from 26 of 75 hidden places, and one with `guide` from all 75.
 
 ## Rain
 

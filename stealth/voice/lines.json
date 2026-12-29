@@ -1,666 +1,222 @@
 {
- "f_click": [
-  "finn",
-  "Click your tongue. Walls answer. Gaps don't."
- ],
- "f_wind": [
-  "finn",
-  "There's a draught. Find it. That's the way out."
- ],
- "f_stones": [
-  "finn",
-  "Stones. Keep those."
- ],
- "f_still": [
-  "finn",
-  "Stand still. Don't move."
- ],
- "f_dig": [
-  "finn",
-  "He's digging. Go, while it's loud."
- ],
- "f_stairs": [
-  "finn",
-  "There's someone on the stairs. He's not moving."
- ],
- "f_out1": [
-  "finn",
-  "He heard you. And he never said a word."
- ],
- "d1_a": [
-  "dunn",
-  "Mind the step, Dunn. Half of it's missing. Which half? They never say."
- ],
- "d1_b": [
-  "dunn",
-  "Hello? Anyone alive? Say no if you're not."
- ],
- "d1_c": [
-  "dunn",
-  "Listen for breathing, she says. All I can hear is me."
- ],
- "d1_d": [
-  "dunn",
-  "Right. Shovel. Dig, Dunn. It's always dig, Dunn."
- ],
- "d1_e": [
-  "dunn",
-  "Oh. Sorry, sir. Didn't hear you there. Nobody ever does."
- ],
- "f2_in": [
-  "finn",
-  "When the pump's loud, nobody can hear you. When it stops, you stop."
- ],
- "f2_rag": [
-  "finn",
-  "Cloth. Tie it round your boots."
- ],
- "f2_edge": [
-  "finn",
-  "The water's loud. Keep to the edges."
- ],
- "f3_stone": [
-  "finn",
-  "Throw a stone. They'll go to the sound. You go the other way."
- ],
- "d3_a": [
-  "dunn",
-  "So where've they put this record, then?"
- ],
- "w3_a": [
-  "washer",
-  "Lantern House, love. Under the big dome. She wants it played to him."
- ],
- "d3_b": [
-  "dunn",
-  "The Listener? I stood next to him once. He told me what I'd had for breakfast."
- ],
- "w3_b": [
-  "washer",
-  "They say he can hear a heart stop."
- ],
- "d3_c": [
-  "dunn",
-  "I heard he can hear one start."
- ],
- "w3_c": [
-  "washer",
-  "Drink your tea, Dunn."
- ],
- "d3_run": [
-  "dunn",
-  "Who left that running? Was that me? I bet that was me."
- ],
- "d3_off": [
-  "dunn",
-  "There. Off. Lovely and quiet. I hate it."
- ],
- "f4_in": [
-  "finn",
-  "The bell covers you. The quiet doesn't."
- ],
- "r4_a": [
-  "ringer",
-  "I used to ring for weddings. Now I ring so nobody can hear them ask their questions."
- ],
- "r4_b": [
-  "ringer",
-  "I know you're there. I'll give you a long one. Go on."
- ],
- "d4_a": [
-  "dunn",
-  "Big, isn't it? You can hear how big it is. Hello. Hello. Hello."
- ],
- "d4_b": [
-  "dunn",
-  "Oh, I made it do it again."
- ],
- "e5_a": [
-  "examiner",
-  "Again. Play it until he remembers something."
- ],
- "c5_a": [
-  "charlie",
-  "There's a child on it. Crying."
- ],
- "e5_b": [
-  "examiner",
-  "There is no child on it."
- ],
- "c5_b": [
-  "charlie",
-  "Then who am I hearing?"
- ],
- "d5_post": [
-  "dunn",
-  "Guard the door, Dunn. Don't move, Dunn. Don't touch the round room, Dunn. It carries."
- ],
- "f5_in": [
-  "finn",
-  "That room's round. A whisper goes all the way along the wall."
- ],
- "f5_focus": [
-  "finn",
-  "Find where the far side sounds close. Then click."
- ],
- "d5_a": [
-  "dunn",
-  "Who's that? You're right behind me."
- ],
- "d5_b": [
-  "dunn",
-  "I'm turning round. I'm turning round now."
- ],
- "d5_c": [
-  "dunn",
-  "Nobody. There's nobody. That's worse."
- ],
- "c6_a": [
-  "charlie",
-  "Three clicks, and I know the shape of a room."
- ],
- "c6_b": [
-  "charlie",
-  "Shelf. Shelf. Door."
- ],
- "c6_c": [
-  "charlie",
-  "There's one shape too many."
- ],
- "c6_d": [
-  "charlie",
-  "You're holding your breath. I can hear you not breathing."
- ],
- "c6_e": [
-  "charlie",
-  "Nothing. Just the building."
- ],
- "c6_got": [
-  "charlie",
-  "There you are."
- ],
- "f6_in": [
-  "finn",
-  "That's him. The Listener. Keep something solid between you."
- ],
- "f6_breath": [
-  "finn",
-  "He can hear you breathe. Hold it."
- ],
- "f6_tape": [
-  "finn",
-  "That's the record. Hold it to your ear, and keep it low. I have to know."
- ],
- "e6_tape": [
-  "examiner",
-  "Subject two. Charlie. He survived the fall. He keeps asking for his brother. We told him the boy is dead."
- ],
- "f6_after": [
-  "finn",
-  "That's your brother. That's him out there now."
- ],
- "e7_a": [
-  "examiner",
-  "Shut every door. Nobody leaves this building."
- ],
- "f7_in": [
-  "finn",
-  "The whole place is awake. Start a machine, then get away from it."
- ],
- "d7_a": [
-  "dunn",
-  "Who turned that on?"
- ],
- "d7_b": [
-  "dunn",
-  "I can't hear a thing with that going. Off. Off. How do you turn it off?"
- ],
- "d7_c": [
-  "dunn",
-  "And now that one. They're doing it on purpose. The machines are doing it on purpose."
- ],
- "f8_in": [
-  "finn",
-  "They've stopped everything. I can hear your boots from here."
- ],
- "e8_a": [
-  "examiner",
-  "Nobody move. Nobody breathe. Let him listen."
- ],
- "e8_b": [
-  "examiner",
-  "Well? Is there anyone?"
- ],
- "f8_choice": [
-  "finn",
-  "He's clicking at you. Click back, or keep walking. It's up to you."
- ],
- "c8_rats": [
-  "charlie",
-  "Rats. Only rats. Try the loft."
- ],
- "d8_loft": [
-  "dunn",
-  "Rats. Oh, good. In the loft. Oh, good."
- ],
- "c8_walk": [
-  "charlie",
-  "Walk when I walk. Stop when I stop."
- ],
- "c8_loud": [
-  "charlie",
-  "You always were loud, little brother."
- ],
- "c8_none": [
-  "charlie",
-  "Nobody. Just the building."
- ],
- "f8_both": [
-  "finn",
-  "I can hear two of you."
- ],
- "f8_one": [
-  "finn",
-  "You're out. Just you, then."
- ],
- "f8_end": [
-  "finn",
-  "Come home. Quick."
- ],
- "h_cover": [
-  "finn",
-  "Wait for the noise. Then move."
- ],
- "h_stop": [
-  "finn",
-  "When he goes quiet, he's listening. So stand still."
- ],
- "h_stone": [
-  "finn",
-  "Throw a stone. Then go the other way."
- ],
- "h_solid": [
-  "finn",
-  "Keep something solid between you and the clicking."
- ],
- "h_machine": [
-  "finn",
-  "Start the machine, then get away from it."
- ],
- "h_step": [
-  "finn",
-  "Only move while he's moving."
- ],
- "h_lost": [
-  "finn",
-  "Click, and listen for moving air. That's the way on."
- ],
- "h_again": [
-  "finn",
-  "He heard you. Try again."
- ],
- "d_huh1": [
-  "dunn",
-  "Hello?"
- ],
- "d_huh2": [
-  "dunn",
-  "What was that?"
- ],
- "d_huh3": [
-  "dunn",
-  "I heard that. I definitely heard that."
- ],
- "d_near": [
-  "dunn",
-  "There's someone here, isn't there. Don't say yes."
- ],
- "d_no1": [
-  "dunn",
-  "Nothing. It's always nothing."
- ],
- "d_no2": [
-  "dunn",
-  "Just the pipes, Dunn. Just the pipes."
- ],
- "d_got": [
-  "dunn",
-  "Got you! Oh, I've got you. I've actually got you."
- ],
- "d_stone": [
-  "dunn",
-  "What's that over there?"
- ],
- "b_huh": [
-  "brute",
-  "Oi."
- ],
- "b_huh2": [
-  "brute",
-  "Who's there?"
- ],
- "b_got": [
-  "brute",
-  "Got you."
- ],
- "b_no": [
-  "brute",
-  "Nothing."
+ "o_still": [
+  "li",
+  "Keep still. This will hurt a little."
+ ],
+ "o_wax": [
+  "li",
+  "There. That was wax. You've had it in your ears since you were small."
+ ],
+ "o_world": [
+  "li",
+  "And that is what the world sounds like."
+ ],
+ "o_i_am": [
+  "li",
+  "I am the Listener. Follow my voice, and I will teach you to find your way."
+ ],
+ "o_turn": [
+  "li",
+  "Turn until I'm straight in front of you. Then walk to me."
+ ],
+ "o_here": [
+  "li",
+  "Over here."
+ ],
+ "o_here2": [
+  "li",
+  "This way. To me."
+ ],
+ "o_here3": [
+  "li",
+  "Come on. I'm still here."
+ ],
+ "o_good": [
+  "li",
+  "Good. That's all it is. Somebody calls, and you go."
+ ],
+ "o_first": [
+  "li",
+  "I'll always go first. One pair of feet is a mouse. Two is a search party."
+ ],
+ "b_wall": [
+  "li",
+  "Now there's a wall between us. Hear how dull I've gone?"
+ ],
+ "b_edge": [
+  "li",
+  "Don't walk at my voice. Walk to where it gets clear."
+ ],
+ "b_clear": [
+  "li",
+  "There. Hear that? That's the way open."
+ ],
+ "c_small": [
+  "li",
+  "Listen to what comes back. This is a small room."
+ ],
+ "c_big": [
+  "li",
+  "And this is a big one."
+ ],
+ "c_you": [
+  "li",
+  "Now you. Click."
+ ],
+ "c_trade": [
+  "li",
+  "That's the whole trade. Click, and a place tells you its size."
+ ],
+ "d_crack": [
+  "li",
+  "There's a door between us, open a crack. I'm coming round the edge of it."
+ ],
+ "d_lean": [
+  "li",
+  "Lean on it. Slowly. If it complains, stop."
+ ],
+ "e_hear": [
+  "li",
+  "Stop there. Is somebody whistling?"
+ ],
+ "e_pike": [
+  "li",
+  "That'll be Pike. He walks this floor all night."
+ ],
+ "e_still": [
+  "li",
+  "He's as blind as we are. He goes by noise. Keep still, and you're a wall."
+ ],
+ "e_quiet": [
+  "li",
+  "No more talking. Follow the clicks."
+ ],
+ "f_close": [
+  "li",
+  "How close was he? I lost him."
+ ],
+ "f_stair": [
+  "li",
+  "Up here. There's a stair. Mind, it's old."
  ],
  "h_dull": [
-  "finn",
-  "If it's dull, there's something in the way."
- ],
- "f2_pipes": [
-  "finn",
-  "Two pipes. Click into each. A long echo goes somewhere."
- ],
- "f_lake_in": [
-  "finn",
-  "That's the far bank you're hearing. If we can hear them, they can hear you."
- ],
- "lk_d1": [
-  "dunn",
-  "They've put the Listener in the quiet room, ma'am. He asked for it."
- ],
- "lk_e1": [
-  "examiner",
-  "He did not ask. He begged. There is a difference."
- ],
- "lk_d2": [
-  "dunn",
-  "And the record, ma'am?"
- ],
- "lk_e2": [
-  "examiner",
-  "In the archive, behind him. Where nobody with a pulse could reach it."
- ],
- "lk_d3": [
-  "dunn",
-  "I've got a pulse, ma'am. Is that all right?"
- ],
- "f_lake_two": [
-  "finn",
-  "Wade in, then duck right under."
- ],
- "h_water": [
-  "finn",
-  "Duck under where it's deep. Come up before your air runs out."
- ],
- "b_fish": [
-  "brute",
-  "Fish."
- ],
- "f_dead_in": [
-  "finn",
-  "Nothing comes back in here. Only move while they're talking."
- ],
- "e_d1": [
-  "examiner",
-  "What do you hear?"
- ],
- "c_d1": [
-  "charlie",
-  "Your watch. Your left shoe. You've had it mended twice, and it still squeaks."
- ],
- "e_d2": [
-  "examiner",
-  "Go on. Everything."
- ],
- "c_d2": [
-  "charlie",
-  "The gas pipe in the wall. It's singing to itself. One high note, and a little one underneath, like a child copying its mother."
- ],
- "e_d3": [
-  "examiner",
-  "And further off?"
- ],
- "c_d3": [
-  "charlie",
-  "There isn't any further off. You've built a room without one. That's why I like it. It's the only place I get any sleep."
- ],
- "e_d4": [
-  "examiner",
-  "Is there anyone else in this room?"
- ],
- "c_d4": [
-  "charlie",
-  "There's a heart going too fast. I've been listening to it for a while now. It sounds like somebody I used to know."
- ],
- "e_d5": [
-  "examiner",
-  "Whose heart?"
- ],
- "c_d5": [
-  "charlie",
-  "Mine. I expect it's mine. Everybody's frightened in here. You should hear yours."
- ],
- "e_d6": [
-  "examiner",
-  "Then we shall be here all night."
- ],
- "c_d6": [
-  "charlie",
-  "Then I'll tell you about the sea. I went once, with my brother. He shouted at it, and it shouted back, and he laughed so much he fell over."
- ],
- "e_d7": [
-  "examiner",
-  "Enough about the sea."
- ],
- "c_d7": [
-  "charlie",
-  "He was always loud. We had a game. Whoever made a noise first, lost. He never won. Not once."
- ],
- "f_dead_out": [
-  "finn",
-  "He knew you were there. He just kept talking."
- ],
- "f_tank_in": [
-  "finn",
-  "The way out's through that oil tank. Hit it, and it rings for ages. Move while it rings."
- ],
- "f_tank_more": [
-  "finn",
-  "It's dying away. Hit it again."
- ],
- "b_tank": [
-  "brute",
-  "Where's that coming from?"
- ],
- "b_tank2": [
-  "brute",
-  "It's all round me."
- ],
- "h_tank": [
-  "finn",
-  "Bang on the tank, and go while it's loud."
- ],
- "f_knock": [
-  "finn",
-  "Hear that? That's moving air. Follow it."
- ],
- "f_ease": [
-  "finn",
-  "That door's shut. Lean on it, slowly. When the hinge cries, stop, then push again."
- ],
- "h_ease": [
-  "finn",
-  "Walk into the door. When the hinge cries, stop, then push again."
- ],
- "h_go": [
-  "finn",
-  "You can't wait this out. Go while he's walking away."
- ],
- "h_soft": [
-  "finn",
-  "There's carpet down the middle. Keep to it."
- ],
- "h_clicks": [
-  "finn",
-  "When his clicking goes dull, move."
- ],
- "fa_hello": [
-  "finn",
-  "Hello? Are you alive? Come to my voice! Come on!"
- ],
- "fa_dull": [
-  "finn",
-  "If I go muffled, there's rock between us! Move till I'm clear!"
- ],
- "fa_over": [
-  "finn",
-  "Over here! Keep coming!"
- ],
- "fa_come": [
-  "finn",
-  "This way! Quick as you can!"
- ],
- "fa_where": [
-  "finn",
-  "Come on, come on. Where are you?"
- ],
- "fa_hush": [
-  "finn",
-  "Quiet! There's a warden. When he comes close, stand still."
- ],
- "fa_psst": [
-  "finn",
-  "Here. Over here."
- ],
- "fa_psst2": [
-  "finn",
-  "This way. Quick."
- ],
- "fa_got": [
-  "finn",
-  "There you are. Oh, thank God. There you are."
- ],
- "fa_ear": [
-  "finn",
-  "My leg's broken. I can't go, so it has to be you. Put this in your ear."
- ],
- "fa_rec": [
-  "finn",
-  "Don't answer me, they'll hear you. They've got the record. Everything they know about us is on it."
- ],
- "ra_1": [
-  "examiner",
-  "Dunn. Report."
- ],
- "da_1": [
-  "dunn",
-  "All quiet, ma'am. Just me and the rubble."
- ],
- "ra_2": [
-  "examiner",
-  "Then who is whistling?"
- ],
- "da_2": [
-  "dunn",
-  "That's me, ma'am. So I know where I am."
- ],
- "ra_3": [
-  "examiner",
-  "Dunn. Check the long gallery."
- ],
- "da_3": [
-  "dunn",
-  "Long gallery. On my way, ma'am. Coming through."
- ],
- "ra_4": [
-  "examiner",
-  "Anything?"
- ],
- "da_4": [
-  "dunn",
-  "It's very long, ma'am."
- ],
- "dm_1": [
-  "dunn",
-  "Nobody here. Nobody here. Lovely."
- ],
- "dm_2": [
-  "dunn",
-  "Mind the hole, Dunn."
- ],
- "dm_3": [
-  "dunn",
-  "Was that me? That was me."
- ],
- "dm_4": [
-  "dunn",
-  "I should've stayed in the laundry."
- ],
- "bm_1": [
-  "brute",
-  "Same wall. Every night, same wall."
- ],
- "bm_2": [
-  "brute",
-  "My feet are killing me."
- ],
- "bm_3": [
-  "brute",
-  "Cold. Always cold."
- ],
- "bm_4": [
-  "brute",
-  "Post four. Nothing here."
- ],
- "ra_5": [
-  "examiner",
-  "The record is gone. Search the tanks."
- ],
- "bm_5": [
-  "brute",
-  "All right, all right. I'm coming."
- ],
- "e_box": [
-  "examiner",
-  "Wind the musical box. It makes him talk."
- ],
- "e_back": [
-  "examiner",
-  "Enough. Put him back with the record. Nothing gets past him."
- ],
- "ra_6": [
-  "examiner",
-  "Dunn. The boathouse. Now."
- ],
- "da_6": [
-  "dunn",
-  "Boathouse. I've not finished my tea, ma'am."
- ],
- "fa_keep": [
-  "finn",
-  "Keep hold of my voice!"
- ],
- "fa_heard": [
-  "finn",
-  "I can hear you moving! That's it! Come on!"
- ],
- "fa_up": [
-  "finn",
-  "That's you, isn't it? I'm right above you. Find the stairs."
- ],
- "fa_stone": [
-  "finn",
-  "He's sat on the stairs. Throw a stone. Send him off."
- ],
- "fa_go": [
-  "finn",
-  "There's a ladder behind me, down to the drains. Go. I'm with you."
- ],
- "ra_7": [
-  "examiner",
-  "Dunn. Turbine hall. Then you may sit down."
- ],
- "da_7": [
-  "dunn",
-  "Sit down. Yes, ma'am. Thank you, ma'am."
- ],
- "dm_5": [
-  "dunn",
-  "Oh, that's better."
+  "li",
+  "Too dull. There's something in the way. Try along the wall."
+ ],
+ "h_wait": [
+  "li",
+  "Let him get past you first."
+ ],
+ "h_again": [
+  "li",
+  "I've got you. Back here. We go again."
+ ],
+ "pk_m1": [
+  "pike",
+  "Cells. Then the stores. Then the cells."
+ ],
+ "pk_m2": [
+  "pike",
+  "My feet."
+ ],
+ "pk_m3": [
+  "pike",
+  "Whoever puts wax in the soup, I'll have them."
+ ],
+ "pk_m4": [
+  "pike",
+  "Four hours. Four hours and a sausage."
+ ],
+ "sr_1": [
+  "sister",
+  "Pike. You haven't reported."
+ ],
+ "pk_1": [
+  "pike",
+  "There's nothing to report, Sister."
+ ],
+ "sr_2": [
+  "sister",
+  "Then report that."
+ ],
+ "pk_2": [
+  "pike",
+  "Nothing to report, Sister."
+ ],
+ "sr_3": [
+  "sister",
+  "Go round again. Slowly."
+ ],
+ "pk_3": [
+  "pike",
+  "I am going round again. Slowly."
+ ],
+ "pk_huh1": [
+  "pike",
+  "Hm?"
+ ],
+ "pk_huh2": [
+  "pike",
+  "Is that you, Cook?"
+ ],
+ "pk_no1": [
+  "pike",
+  "No. Pipes."
+ ],
+ "pk_no2": [
+  "pike",
+  "Hearing things now."
+ ],
+ "pk_got": [
+  "pike",
+  "Got you! Sister, there's one out of bed!"
+ ],
+ "o_sleep": [
+  "li",
+  "Don't mind the others. They've all got wax in. You could drop a bell in here."
+ ],
+ "k_find": [
+  "li",
+  "I'll say nothing about this one. Find the way round."
+ ],
+ "v_water": [
+  "li",
+  "Follow the clicks. If they go dull, there's a pillar between us."
+ ],
+ "g_on": [
+  "li",
+  "I'll go on. Come when I click."
+ ],
+ "sr_4": [
+  "sister",
+  "Pike. There's a bed empty."
+ ],
+ "pk_4": [
+  "pike",
+  "Which one?"
+ ],
+ "c_this": [
+  "li",
+  "When it isn't safe to talk, I'll do this."
+ ],
+ "w_wall": [
+  "li",
+  "That was at a wall. Now away from it."
+ ],
+ "w_you": [
+  "li",
+  "You try. Click, and turn, and click again. When it comes back hard and quick, walk at it till you touch it."
+ ],
+ "w_touch": [
+  "li",
+  "Stone. Soon you'll hear it before you feel it."
+ ],
+ "w_gap": [
+  "li",
+  "There's a doorway along here. Click your way down the wall. Where it goes hollow, that's the gap."
+ ],
+ "w_found": [
+  "li",
+  "That's it. Hollow. A wall answers. A doorway hardly bothers."
  ]
 }
