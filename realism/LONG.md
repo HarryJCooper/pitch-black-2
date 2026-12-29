@@ -15,3 +15,14 @@ Typical miss over 125 Hz to 4 kHz:
 - **What it changes.** Nothing in score.py's twelve indoor rooms, nor in corridors of 20 and 30 m. A bare 60 m corridor gains about 1 dB close to, and a 400 m road tunnel 2 to 5 dB. The corridor above comes out the same either way.
 - **The first tunnel work should not be used.** It assumed sound spreads by scattering. In these places the walls are smooth and sound runs along them.
 - Two tunnels and one corridor, all smooth. A rough cave or mine could behave differently.
+
+## Bass in a small tunnel
+
+`python realism/check-bass.py ENGINE_ROOT` sets the engine against a fourth place: a smooth concrete tunnel in Kyushu, 2.3 m across, measured from 25 to 200 m by Imaizumi and colleagues (1997). The figures were read off their graphs 2, 4 and 5, to about 0.7 dB and 0.1 s, and checked against what their text says.
+
+- **Ours fades by the same amount at every pitch. The real one does not.** From 25 to 150 m it loses 4.5 dB at 125 Hz, 16 at 500 Hz and 35 at 2 kHz. Engine 2.20 loses 12 at all of them.
+- **Up to 500 Hz it falls about as its own decay says**: 60 dB in the distance sound covers in that pitch's decay time, within 0.6 to 1.7 dB.
+- **Above that it falls much faster, probably because the tunnel bends** (a radius of about 200 m), so there is no straight line past about 40 m. Do not tune a straight tunnel to its treble.
+- `tunnel-rules.py` tries simple rules on this, Hong Kong and Sydney. One decay per pitch, and the louder of the mirror images and a wave filling the tunnel, does no worse than mirror images alone in all three, but gains only 0.3 to 0.6 dB. **Hong Kong stays about 6 dB too quiet up to 500 Hz, and we do not know why.**
+
+A rough cross-check, not in long.json: Yanagawa, Ukai and Nakamura (Trans. Architectural Institute of Japan 102, 1964, table 2, p 49) recorded a car driving through road tunnels. Their losses at 50 and 100 m are from the car's loudest moment, whose distance they do not give, so only the step from 50 to 100 m is fair to use. At 125 Hz to 4 kHz it is 1, 3, 1, 1, 5 and 5 dB in Sasago, and 1, 1, 0, 1 and 1 dB from 250 Hz in Shiodome, both bare and ringing for 10 s or more. Own decay at 10 s gives 0.9. They round to 1 dB.
