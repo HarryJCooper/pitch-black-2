@@ -8,6 +8,7 @@ From 2.3 on there are two more columns, both found after Harry heard a strange s
 
 | version | date | score | decay | direct | ears | thickness | clarity | treble | thin | air | repeat | walk | what changed |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2.12 | 29 Dec 2026 | 0.67 | 0.74 | 1.75 | 0.39 | 0.68 | 0.77 | 1.17 | 0.14 | 0.15 | 0.00 | 0.91 | on the corrected rooms below, where 2.11 is 0.68, 2.9 0.65 and 2.8 0.80. Doors that swing, with a leaf in the way. Rooms two doors off ring less than the one next door. No jump on a threshold: nothing over 10 dB in 12 minutes of walking, from .16 a minute. doors.py 3.16 out of sight, 2.71 in sight (from 3.32 and 2.26). levels.py: clarity of 15 real rooms missed by 0.7 dB, from 1.2 |
 | 2.11 | 29 Dec 2026 | 0.66 | 0.72 | 1.50 | 0.37 | 0.72 | 0.90 | 1.16 | 0.14 | 0.15 | 0.00 | 0.91 | loudness no longer jumps as you walk (tests/jumps.cjs): jumps over 8 dB fall from 1.14 to 0.10 in every 1000 steps of 4 cm, over 4 dB from 2.29 to 0.57. doors.py 3.32 dB out of sight, 2.26 in sight |
 | 2.10 | 29 Dec 2026 | 0.66 | 0.72 | 1.50 | 0.37 | 0.72 | 0.90 | 1.17 | 0.14 | 0.15 | 0.00 | 0.91 | told apart from real rooms 80 times in 100 on the tuning places, from 89. Echoes start sooner, come in clumps, a few stand out, walls are not the same all over. Stretched rooms keep the treble of the real room they stand for, on purpose, which costs a little in treble here |
 | 2.9 | 28 Dec 2026 | 0.67 | 0.72 | 1.33 | 0.36 | 0.64 | 1.54 | 1.00 | 0.06 | 0.22 | 0.00 | 0.81 | on a longer ruler, see below, where 2.8 is 0.82. Treble lasts as long as it does in 55 real places; a tank starts as dull as a real mausoleum |
@@ -34,3 +35,9 @@ The walks in sight were set aside until 2.8. They showed up the fault in 2.7, wh
 From 2.9 the treble column is judged against 55 places instead of 37 (places.json holds the 18 new ones). The first 37 had hardly anything that rings over 3 seconds, so the old curve was a guess there. On the new ruler 2.8 scores 0.82 with 2.70 for treble; on the old one 2.9 scores 0.79, the same as 2.8. The engine's own curve was fitted to the same 55, so treble is not an unseen test. The sound tools thread keeps places back for that.
 
 2.10 was told apart from real rooms 83 times in 100 on the places it was tuned on (88 for 2.9), and 87 on places never looked at (88 for 2.9). So most of what 2.10 gained is on the places it was tuned on.
+
+From 2.12 the rooms are different, so scores before and after don't compare. Antigravity found the published sizes of both corridors, the toilet and the meeting room (SIZES.md, sizes.json), which had been guessed. Those four now count towards loudness and clarity as well. The renders also wait for the engine's settings to land before the click, because until then the same version could score .05 apart from one run to the next. Two runs now agree within .01.
+
+On this steadier ruler 2.10 and 2.11 are a little behind 2.9 (0.68 against 0.65), though they are harder to tell from real rooms. The loss is in thickness and direct level.
+
+A room with `lasts` (a decay copied from life) is now as loud as that decay and its size say it must be, instead of what its walls were guessed to be. That made the doorway walks in sight score worse, 2.26 to 2.71, and nobody knows why yet. No game uses `lasts`.

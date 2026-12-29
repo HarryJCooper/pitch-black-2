@@ -1,0 +1,1353 @@
+{
+  "_meta": {
+    "dataset": "OK5: Spatial Room Impulse Responses from 25 Spaces in our Work Environment",
+    "dataset_doi": "10.5281/zenodo.18622201",
+    "dataset_url": "https://zenodo.org/records/18622201",
+    "building": "Otakaari 5 (OK5 / A Grid / Aalto Acoustics Lab), 02150 Espoo, Finland",
+    "building_code": "R004",
+    "policy": "Published figures only. No heights, volumes, or surface finishes were estimated from photographs or reverberation times. Fields that are not published are set to null. Two-dimensional room dimensions come from (a) explicit centimetre dimension chains printed in floor_plan.pdf, (b) interior wall-to-wall measurements from the AutoCAD vector geometry of floor_plan.pdf using its embedded PDF viewport scale (/VP /Measure /X /C 31.53975 mm/pt, verified to 0-7 mm against the printed chains), (c) published room geometry drawings for the same Otakaari 5 rooms in McKenzie, Schlecht and Pulkki (2021, Zenodo 7848561), and (d) A Grid's published event-space listing (agrid.fi) for Jeti.",
+    "sources": {
+      "ok5_zenodo": {
+        "title": "OK5: Spatial Room Impulse Responses from 25 Spaces in our Work Environment",
+        "authors": ["Sergio de las Heras", "Nils Meyer-Kahlen", "Tapio Lokki", "Johannes M. Arend"],
+        "url": "https://zenodo.org/records/18622201",
+        "doi": "10.5281/zenodo.18622201",
+        "license": "CC BY 4.0"
+      },
+      "ok5_floor_plan": {
+        "title": "floor_plan.pdf (supplementary AutoCAD 2D floor plan with printed cm dimensions and embedded /VP /Measure scale 31.53975 mm/pt)",
+        "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf"
+      },
+      "ok5_daga2026": {
+        "title": "OK5: Spatial Room Impulse Responses from 25 Spaces in Our Work Environment (DAGA 2026 Dresden, pp. 1660-1663)",
+        "authors": ["Sergio de las Heras", "Nils Meyer-Kahlen", "Tapio Lokki", "Johannes M. Arend"],
+        "doi": "10.71568/daga2026.517",
+        "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+        "landing_url": "https://pub.dega-akustik.de/DAGA_2026/konferenz-2237.html"
+      },
+      "mckenzie2021_zenodo": {
+        "title": "A dataset of measured spatial room impulse responses for the transition between coupled rooms (PLOTS.zip: Room Geometry and Source Positions PDFs)",
+        "authors": ["Thomas McKenzie", "Sebastian J. Schlecht", "Ville Pulkki"],
+        "doi": "10.5281/zenodo.7848561",
+        "url": "https://zenodo.org/records/7848561",
+        "plots_url": "https://zenodo.org/api/records/7848561/files/Dataset%20of%20Room%20Impulse%20Responses%20for%20the%20Transition%20between%20Coupled%20Rooms%20PLOTS.zip/content"
+      },
+      "agrid_events": {
+        "title": "Host an event | A Grid (Otakaari 5)",
+        "url": "https://agrid.fi/en/host-an-event"
+      },
+      "aalto_spacecatalog": {
+        "title": "Aalto University Space Catalog (building R004: A Grid / Otakaari 5)",
+        "url": "https://spacecatalog.aalto.fi/onlinekalenteri/aaltospacecatalog/guest.php?page=browse&ss_lang=eng"
+      },
+      "aalto_acoustics_facilities": {
+        "title": "Aalto Acoustics Lab facilities",
+        "url": "https://www.aalto.fi/en/aalto-acoustics-lab/aalto-acoustics-lab-facilities"
+      }
+    }
+  },
+  "rooms": {
+    "building_corridor_second_floor": {
+      "in_rooms_json": true,
+      "rooms_json_key": "building_corridor_second_floor",
+      "ok5_no": 5,
+      "ok5_filename": "corridor_second_floor",
+      "ok5_type": "Hallway/Corridor",
+      "room_code": null,
+      "shape": "rectangular",
+      "length_m": 18.36,
+      "width_m": 4.52,
+      "height_m": 2.8,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "length_ew": 18.36,
+        "width_ns": 4.52,
+        "chain": "length = 1161 + 300 + 375 = 1836 cm; width = 220 + 232 = 452 cm"
+      },
+      "floor_plan_cad_m": {
+        "length_ew": 18.36,
+        "width_ns": 4.52,
+        "area_m2": 83.0
+      },
+      "mckenzie2021_m": {
+        "room_label": "Hallway (in Meeting Room to Hallway)",
+        "length": 18.0,
+        "width": 4.5,
+        "height": 2.8
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published. DAGA 2026 p. 1661 notes the dataset includes 'more reflective corridors'; floor_plan.pdf shows a full-length exterior window wall on the north side, four structural columns along the north side, and interior walls/doors on the south side.",
+      "source_receiver_distances_m": [1.5, 2.0, 3.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_east_doors": 375,
+        "source_to_north_wall": 220,
+        "mic_3m_to_west_doors": 1161,
+        "mic_3m_to_south_wall": 232
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'corridor_second_floor': printed chains 1161 cm + 300 cm + 375 cm = 1836 cm (E-W), 220 cm + 232 cm = 452 cm (N-S); CAD wall-to-wall 18.36 m x 4.52 m at embedded /VP /Measure scale 31.53975 mm/pt."
+        },
+        {
+          "source": "mckenzie2021_zenodo",
+          "url": "https://zenodo.org/records/7848561",
+          "evidence": "PLOTS.zip -> 'Room Geometry and Source Positions - Meeting Room to Hallway.pdf': 'Hallway', '18 m', '4.5 m', 'Height = 2.8 m' (matched by geometry and outward-opening door into morso_meeting_room 6.6 x 4.6 m)."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 5 ('corridor_second_floor', 'Hallway/Corridor', '1.5, 2, 3'); p. 1660 ('The height was set to 170 cm'); Fig. 2 shows layout."
+        }
+      ]
+    },
+    "building_corridor_second_floor_2": {
+      "in_rooms_json": true,
+      "rooms_json_key": "building_corridor_second_floor_2",
+      "ok5_no": 6,
+      "ok5_filename": "corridor_second_floor_2",
+      "ok5_type": "Hallway/Corridor",
+      "room_code": null,
+      "shape": "rectangular_with_se_recess",
+      "length_m": 13.62,
+      "width_m": 3.05,
+      "height_m": null,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "length_ew": 13.62,
+        "width_ns": 3.05,
+        "chain": "length = 515 + 300 + 547 = 1362 cm; width = 160 + 145 = 305 cm"
+      },
+      "floor_plan_cad_m": {
+        "length_ew": 13.62,
+        "width_ns": 3.04,
+        "main_corridor_area_m2": 41.4
+      },
+      "surfaces": "Window on north exterior wall and wall on south side (DAGA 2026 p. 1662); floor/ceiling/wall finishes not published.",
+      "source_receiver_distances_m": [1.5, 2.0, 3.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_west_doors": 515,
+        "source_to_north_wall": 160,
+        "source_to_south_wall": 145,
+        "mic_3m_to_east_doors": 547,
+        "mic_3m_to_south_wall": 145
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'corridor_second_floor_2': printed chains 515 cm + 300 cm + 547 cm = 1362 cm (E-W), 160 cm + 145 cm = 305 cm (N-S); CAD wall-to-wall 13.62 m x 3.04 m (opens at SE into recess outside Doppelganger/Cerberus doors)."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 6 ('corridor_second_floor_2', 'Hallway/Corridor', '1.5, 2, 3'); p. 1662 Fig. 5 and text: 'In this example, the distribution of early reflections from the window on the right and the wall on the left can clearly be seen.'"
+        }
+      ]
+    },
+    "building_toilet_second_floor": {
+      "in_rooms_json": true,
+      "rooms_json_key": "toilet",
+      "ok5_no": 25,
+      "ok5_filename": "toilet_second_floor",
+      "ok5_type": "Toilet",
+      "room_code": null,
+      "shape": "rectangular_with_window_recess",
+      "length_m": 2.61,
+      "width_m": 2.23,
+      "height_m": null,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "length_ns": 2.61,
+        "width_ew_from_triangle": 2.21,
+        "chain": "length = 168 + 93 = 261 cm; source-to-west = 52 cm, mic-to-east = 70 cm, mic-to-north = 55 cm, d = 150 cm (dx = sqrt(150^2 - 113^2) = 98.6 cm -> 52 + 98.6 + 70 = 220.6 cm)"
+      },
+      "floor_plan_cad_m": {
+        "length_ns": 2.61,
+        "width_ew_south_half": 2.23,
+        "width_ew_north_window_recess": 2.31,
+        "area_m2": 5.9
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published. floor_plan.pdf shows washroom vestibule with two washbasins on the east wall, two closed stall doors on the north wall, an exterior window on the upper-west wall, and an entrance door on the south wall.",
+      "source_receiver_distances_m": [1.5],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_north_stall_wall": 168,
+        "source_to_south_wall": 93,
+        "source_to_west_wall": 52,
+        "mic_1_5m_to_north_stall_wall": 55,
+        "mic_1_5m_to_east_wall": 70
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Unlabelled washroom directly north of 'hallway_second_floor': printed chains 168 cm + 93 cm = 261 cm (N-S), 52 cm (source-to-west), 55 cm (mic-to-north), 70 cm (mic-to-east), 150 cm (source-to-mic); CAD interior 2.61 m x 2.23 m (2.31 m in upper window bay)."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 25 ('toilet_second_floor', 'Toilet', '1.5'); p. 1660 ('The height was set to 170 cm')."
+        }
+      ]
+    },
+    "building_stairway_second_floor": {
+      "in_rooms_json": true,
+      "rooms_json_key": "stairway",
+      "ok5_no": 23,
+      "ok5_filename": "stairway_second_floor",
+      "ok5_type": "Hallway/Corridor",
+      "room_code": null,
+      "shape": "rectangular_stairwell_3_floors",
+      "length_m": 7.11,
+      "width_m": 4.63,
+      "height_m": null,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floors_spanned": 3,
+      "floor_plan_printed_m": {
+        "width_ns": 4.63,
+        "length_ew_chain_across_stairs": 6.93,
+        "chain": "width = 379 + 84 = 463 cm; source-to-west = 170 cm, 3m-mic-to-east = 226 cm, d = 300 cm (dy = 245 - 200 = 45 cm -> dx = 296.6 cm -> ~693 cm across stairs)"
+      },
+      "floor_plan_cad_m": {
+        "length_ew": 7.11,
+        "width_ns": 4.63,
+        "footprint_area_m2": 32.9
+      },
+      "surfaces": "Mostly reflective surfaces such as concrete and glass (DAGA 2026 p. 1661).",
+      "source_receiver_distances_m": [1.5, 2.0, 3.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_west_wall": 170,
+        "source_to_south_wall": 200,
+        "mic_1_5m_to_west_wall": 165,
+        "mic_1_5m_to_north_column": 72,
+        "mic_2m_to_north_wall": 84,
+        "mic_2m_to_south_wall": 379,
+        "mic_3m_to_east_wall": 226,
+        "mic_3m_to_south_wall": 245
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'stairway_second_floor': printed chain 379 cm + 84 cm = 463 cm (N-S); CAD stairwell interior 7.11 m (E-W) x 4.63 m (N-S)."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 23 ('stairway_second_floor', 'Hallway/Corridor', '1.5, 2, 3'); p. 1661: 'This is a large space with a staircase spanning three floors and a landing, with mostly reflective surfaces such as concrete and glass.'"
+        }
+      ]
+    },
+    "building_stairway_aku_third_floor": {
+      "in_rooms_json": true,
+      "rooms_json_key": "stairway_aku",
+      "ok5_no": 22,
+      "ok5_filename": "stairway_aku_third_floor",
+      "ok5_type": "Hallway/Corridor",
+      "room_code": null,
+      "shape": "rectangular_stairwell_shaft",
+      "length_m": 6.24,
+      "width_m": 3.3,
+      "height_m": 14.4,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "depth_ns_between_doors": 3.85,
+        "chain": "door-to-door N-S = 138 + 247 = 385 cm (includes north and south recessed door thresholds)"
+      },
+      "floor_plan_cad_m": {
+        "length_ew": 6.24,
+        "width_ns_main_shaft": 3.3,
+        "width_ns_door_recesses": 3.85,
+        "footprint_area_m2": 21.3
+      },
+      "mckenzie2021_m": {
+        "room_label": "Stairwell (in Office to Stairwell)",
+        "length": 6.3,
+        "width": 3.3,
+        "height": 14.4,
+        "note": "Full vertical height of the E-wing Acoustics Lab stairwell shaft (6.3 x 3.3 m in plan, door ~1.4 m from west wall); McKenzie et al. entered from an adjacent 3.6 m-high office on a lower floor."
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published. floor_plan.pdf shows exterior windows on both west and east walls and a U-shaped staircase on the east side.",
+      "source_receiver_distances_m": [1.5, 2.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_west_window_wall": 100,
+        "source_to_north_doors": 138,
+        "source_to_south_doors": 247,
+        "mic_1_5m_to_south_doors": 135,
+        "mic_2m_to_south_doors": 90
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'stairway_aku_third_floor': printed door-to-door chain 138 cm + 247 cm = 385 cm; CAD main stairwell shaft 6.24 m (E-W) x 3.30 m (N-S)."
+        },
+        {
+          "source": "mckenzie2021_zenodo",
+          "url": "https://zenodo.org/records/7848561",
+          "evidence": "PLOTS.zip -> 'Room Geometry and Source Positions - Office to Stairwell.pdf': 'Stairwell', '6.3 m', '3.3 m', 'Height = 14.4 m'."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 22 ('stairway_aku_third_floor', 'Hallway/Corridor', '1.5, 2'); p. 1660 ('The height was set to 170 cm')."
+        }
+      ]
+    },
+    "building_office_second_floor": {
+      "in_rooms_json": true,
+      "rooms_json_key": "office",
+      "ok5_no": 18,
+      "ok5_filename": "office_second_floor",
+      "ok5_type": "Office",
+      "room_code": null,
+      "shape": "L_shaped_open_plan",
+      "length_m": 13.82,
+      "width_m": 13.41,
+      "height_m": null,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "width_ew_south_bay": 13.82,
+        "chain": "south bay E-W width = 588 + 794 = 1382 cm"
+      },
+      "floor_plan_cad_m": {
+        "bounding_ew": 13.82,
+        "bounding_ns": 13.41,
+        "south_bay_ew_x_ns": [13.82, 6.58],
+        "mid_bay_ew_x_ns": [9.1, 2.26],
+        "east_arm_ew_x_ns": [4.15, 4.57],
+        "total_area_m2": 130.4
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published. DAGA 2026 p. 1660 identifies it as 'an open-plan office'; floor_plan.pdf shows exterior windows on both east and west walls and two interior columns.",
+      "source_receiver_distances_m": [1.5, 2.0, 3.0, 4.0, 5.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_west_door_wall": 115,
+        "mic_4m_to_west_column": 130,
+        "mic_axis_to_west_window_wall": 588,
+        "mic_axis_to_east_window_wall": 794
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'office_second_floor': printed chain 588 cm + 794 cm = 1382 cm (E-W); CAD L-shaped open-plan footprint: south bay 13.82 m x 6.58 m + mid bay 9.10 m x 2.26 m + east arm 4.15 m x 4.57 m = 130.4 m^2 (bounding box 13.82 m x 13.41 m)."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 18 ('office_second_floor', 'Office', '1.5, 2, 3, 4, 5'); p. 1660: 'up to 5 m in an open-plan office'."
+        }
+      ]
+    },
+    "building_cyclops_meeting_room": {
+      "in_rooms_json": true,
+      "rooms_json_key": "meeting",
+      "ok5_no": 7,
+      "ok5_filename": "cyclops_meeting_room",
+      "ok5_type": "Meeting room",
+      "room_code": "F210c",
+      "capacity_people": 8,
+      "shape": "rectangular",
+      "length_m": 4.68,
+      "width_m": 4.64,
+      "height_m": null,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "length_ns": 4.68,
+        "width_ew": 4.64,
+        "chain": "N-S = 175 + 293 = 468 cm (also 255 + 213 = 468 cm); E-W = 354 + 110 = 464 cm"
+      },
+      "floor_plan_cad_m": {
+        "length_ns": 4.68,
+        "width_ew": 4.64,
+        "area_m2": 21.7
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published. Space Catalog lists F210c ('Cyclops') as a meeting room for 8 people in A Grid; floor_plan.pdf shows a full-width exterior window wall on the south side.",
+      "source_receiver_distances_m": [1.5, 2.0, 3.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_north_wall": 175,
+        "source_to_south_wall": 293,
+        "source_to_east_wall": 110,
+        "source_to_west_wall": 354,
+        "mic_1_5m_to_south_wall": 223,
+        "mic_2m_to_south_wall": 218,
+        "mic_3m_to_west_wall": 65,
+        "mic_3m_to_north_wall": 255,
+        "mic_3m_to_south_wall": 213
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'cyclops_meeting_room': printed chains 175 cm + 293 cm = 468 cm (also 255 cm + 213 cm = 468 cm) N-S, and 354 cm + 110 cm = 464 cm E-W; CAD wall-to-wall 4.68 m x 4.64 m."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 7 ('cyclops_meeting_room', 'Meeting room', '1.5, 2, 3')."
+        },
+        {
+          "source": "aalto_spacecatalog",
+          "url": "https://spacecatalog.aalto.fi/onlinekalenteri/aaltospacecatalog/guest.php?page=resource&id=31736&ss_lang=eng",
+          "evidence": "Room code F210c ('Cyclops'), 'Capacity 8 people', 'Meeting spaces', A Grid / Otakaari 5."
+        }
+      ]
+    },
+    "building_E207d_meeting_room": {
+      "in_rooms_json": false,
+      "rooms_json_key": null,
+      "ok5_no": 1,
+      "ok5_filename": "E207d_meeting_room",
+      "ok5_type": "Meeting room",
+      "room_code": "E207d",
+      "shape": "L_shaped",
+      "length_m": 3.34,
+      "width_m": 2.69,
+      "height_m": null,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "length_ns": 3.34,
+        "width_ew": 2.69,
+        "chain": "N-S = 239 + 95 = 334 cm; E-W = 50 + 219 = 269 cm"
+      },
+      "floor_plan_cad_m": {
+        "bounding_ns": 3.34,
+        "bounding_ew": 2.68,
+        "south_bay_ew_x_ns": [2.68, 2.13],
+        "north_alcove_ew_x_ns": [1.5, 1.21],
+        "total_area_m2": 7.5
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published.",
+      "source_receiver_distances_m": [1.5],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_east_wall": 75,
+        "source_to_south_wall": 95,
+        "source_to_north_partition": 239,
+        "mic_1_5m_to_west_wall": 50,
+        "mic_1_5m_to_east_wall": 219,
+        "mic_1_5m_to_south_column": 128
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'E207d_meeting_room': printed chains 239 cm + 95 cm = 334 cm (N-S) and 50 cm + 219 cm = 269 cm (E-W); CAD L-shaped footprint 2.68 m x 2.13 m + 1.50 m x 1.21 m = 7.5 m^2."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 1 ('E207d_meeting_room', 'Meeting room', '1.5')."
+        }
+      ]
+    },
+    "building_E306a_meeting_room": {
+      "in_rooms_json": false,
+      "rooms_json_key": null,
+      "ok5_no": 2,
+      "ok5_filename": "E306a_meeting_room",
+      "ok5_type": "Meeting room",
+      "room_code": "E306a",
+      "shape": "rectangular",
+      "length_m": 2.7,
+      "width_m": 2.11,
+      "height_m": null,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "width_ns": 2.11,
+        "chain": "N-S = 146 + 65 = 211 cm (also 120 + 90 = 210 cm); same E-W structural bay as E306b (270 cm)"
+      },
+      "floor_plan_cad_m": {
+        "length_ew": 2.7,
+        "width_ns": 2.11,
+        "area_m2": 5.7
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published.",
+      "source_receiver_distances_m": [1.5],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_north_wall": 146,
+        "source_to_south_wall": 65,
+        "mic_1_5m_to_north_wall": 120,
+        "mic_1_5m_to_south_wall": 90
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'E306a_meeting_room': printed chains 146 cm + 65 cm = 211 cm and 120 cm + 90 cm = 210 cm (N-S); CAD interior 2.70 m (E-W) x 2.11 m (N-S)."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 2 ('E306a_meeting_room', 'Meeting room', '1.5')."
+        }
+      ]
+    },
+    "building_E306b_meeting_room": {
+      "in_rooms_json": false,
+      "rooms_json_key": null,
+      "ok5_no": 3,
+      "ok5_filename": "E306b_meeting_room",
+      "ok5_type": "Meeting room",
+      "room_code": "E306b",
+      "shape": "rectangular",
+      "length_m": 2.7,
+      "width_m": 2.11,
+      "height_m": null,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "length_ew": 2.7,
+        "width_ns": 2.11,
+        "chain": "E-W = 65 + 205 = 270 cm; N-S = 65 + 146 = 211 cm"
+      },
+      "floor_plan_cad_m": {
+        "length_ew": 2.7,
+        "width_ns": 2.1,
+        "area_m2": 5.7
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published.",
+      "source_receiver_distances_m": [1.5],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_west_wall": 65,
+        "source_to_east_wall": 205,
+        "source_to_north_wall": 65,
+        "source_to_south_wall": 146,
+        "mic_1_5m_to_east_wall": 65,
+        "mic_1_5m_to_south_wall": 91
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'E306b_meeting_room': printed chains 65 cm + 205 cm = 270 cm (E-W) and 65 cm + 146 cm = 211 cm (N-S); CAD interior 2.70 m x 2.10 m."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 3 ('E306b_meeting_room', 'Meeting room', '1.5')."
+        }
+      ]
+    },
+    "building_cerberus_meeting_room": {
+      "in_rooms_json": false,
+      "rooms_json_key": null,
+      "ok5_no": 4,
+      "ok5_filename": "cerberus_meeting_room",
+      "ok5_type": "Meeting room",
+      "room_code": "F210a",
+      "capacity_people": 15,
+      "shape": "rectangular",
+      "length_m": 8.62,
+      "width_m": 5.97,
+      "height_m": null,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "length_ew": 8.62,
+        "width_ns": 5.97,
+        "chain": "E-W = 170 + 692 = 862 cm; N-S = 240 + 200 + 157 = 597 cm"
+      },
+      "floor_plan_cad_m": {
+        "length_ew": 8.62,
+        "width_ns": 5.97,
+        "area_m2": 51.4
+      },
+      "surfaces": null,
+      "surfaces_notes": "Wall/floor/ceiling finishes not published. Space Catalog (F210a) lists furnishings: '4 tables, 15 chairs, 2 sofas, as well as armchairs and low tables'. floor_plan.pdf shows a full-length south exterior window wall and one interior structural column.",
+      "source_receiver_distances_m": [1.5, 2.0, 3.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_west_wall": 170,
+        "source_to_east_wall": 692,
+        "source_to_north_wall": 240,
+        "mic_2m_to_west_wall": 200,
+        "mic_2m_to_south_wall": 157,
+        "mic_3m_to_west_wall": 354,
+        "mic_3m_to_south_wall": 100
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'cerberus_meeting_room': printed chains 170 cm + 692 cm = 862 cm (E-W) and 240 cm + 200 cm + 157 cm = 597 cm (N-S); CAD interior 8.62 m x 5.97 m."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 4 ('cerberus_meeting_room', 'Meeting room', '1.5, 2, 3')."
+        },
+        {
+          "source": "aalto_spacecatalog",
+          "url": "https://spacecatalog.aalto.fi/onlinekalenteri/aaltospacecatalog/guest.php?page=resource&id=32850&ss_lang=eng",
+          "evidence": "Room code F210a ('Cerberus'), 'Capacity 15 people', 'It features 4 tables, 15 chairs, 2 sofas, as well as armchairs and low tables'."
+        }
+      ]
+    },
+    "building_doppelganger_meeting_room": {
+      "in_rooms_json": false,
+      "rooms_json_key": null,
+      "ok5_no": 8,
+      "ok5_filename": "doppelganger_meeting_room",
+      "ok5_type": "Meeting room",
+      "room_code": "F210b",
+      "capacity_people": 8,
+      "shape": "rectangular",
+      "length_m": 4.68,
+      "width_m": 4.45,
+      "height_m": null,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "length_ns": 4.68,
+        "width_ew": 4.45,
+        "chain": "N-S = 177 + 291 = 468 cm; E-W = 380 + 65 = 445 cm (also 295 + 150 = 445 cm)"
+      },
+      "floor_plan_cad_m": {
+        "length_ns": 4.68,
+        "width_ew": 4.45,
+        "area_m2": 20.8
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published. Space Catalog lists F210b ('Doppelganger') as a bright meeting room for 8 people; floor_plan.pdf shows a south exterior window wall.",
+      "source_receiver_distances_m": [1.5, 2.0, 3.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_east_wall": 65,
+        "source_to_west_wall": 380,
+        "source_to_south_wall": 140,
+        "mic_1_5m_to_east_wall": 150,
+        "mic_1_5m_to_west_wall": 295,
+        "mic_2m_to_east_wall": 175,
+        "mic_3m_to_west_wall": 121,
+        "mic_3m_to_north_wall": 177,
+        "mic_3m_to_south_wall": 291
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'doppelganger_meeting_room': printed chains 177 cm + 291 cm = 468 cm (N-S) and 380 cm + 65 cm = 445 cm (also 295 cm + 150 cm = 445 cm) E-W; CAD interior 4.68 m x 4.45 m."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 8 ('doppelganger_meeting_room', 'Meeting room', '1.5, 2, 3')."
+        },
+        {
+          "source": "aalto_spacecatalog",
+          "url": "https://spacecatalog.aalto.fi/onlinekalenteri/aaltospacecatalog/guest.php?page=resource&id=31735&ss_lang=eng",
+          "evidence": "Room code F210b ('Doppelganger'), 'Capacity 8 people', 'Meeting spaces'."
+        }
+      ]
+    },
+    "building_hallway_second_floor": {
+      "in_rooms_json": false,
+      "rooms_json_key": null,
+      "ok5_no": 9,
+      "ok5_filename": "hallway_second_floor",
+      "ok5_type": "Hallway/Corridor",
+      "room_code": null,
+      "shape": "L_shaped_with_open_north_foyer",
+      "length_m": 7.02,
+      "width_m": 4.22,
+      "height_m": null,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "main_bay_ew": 7.02,
+        "main_bay_ns": 4.22,
+        "chain": "main bay E-W = 145 + 300 + 257 = 702 cm; N-S = 202 + 220 = 422 cm"
+      },
+      "floor_plan_cad_m": {
+        "main_bay_ew": 7.02,
+        "main_bay_ns": 4.23,
+        "main_bay_area_m2": 29.7,
+        "connected_north_foyer_ew_x_ns": [9.4, 3.95],
+        "combined_open_area_m2": 67.9
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published. floor_plan.pdf shows the main 7.02 x 4.22 m bay opens without a door on its NE side into a 9.40 x 3.95 m north foyer.",
+      "source_receiver_distances_m": [1.5, 2.0, 3.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_west_doors": 145,
+        "mic_3m_to_east_wall": 257,
+        "mic_3m_to_north_wall": 202,
+        "mic_3m_to_south_wall": 220
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'hallway_second_floor': printed chains 145 cm + 300 cm + 257 cm = 702 cm (E-W) and 202 cm + 220 cm = 422 cm (N-S); CAD main bay 7.02 m x 4.23 m, open on NE into 9.40 m x 3.95 m foyer."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 9 ('hallway_second_floor', 'Hallway/Corridor', '1.5, 2, 3')."
+        }
+      ]
+    },
+    "building_jeti_lecture_hall": {
+      "in_rooms_json": false,
+      "rooms_json_key": null,
+      "ok5_no": 10,
+      "ok5_filename": "jeti_lecture_hall",
+      "ok5_type": "Lecture Hall",
+      "room_code": "A208d",
+      "capacity_people": 200,
+      "capacity_note": "Space Catalog lists 200 people; agrid.fi/en/host-an-event lists 'Fits 270 people' and '340 sqm'.",
+      "shape": "annular_sector_60deg_tiered",
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "floor_area_m2": 340,
+      "volume_m3": null,
+      "floor_plan_cad_m": {
+        "radial_depth": 16.8,
+        "inner_radius": 11.0,
+        "outer_radius": 27.8,
+        "sector_angle_deg": 60,
+        "front_chord_width": 11.5,
+        "rear_chord_width": 28.0,
+        "area_m2": 345.0
+      },
+      "surfaces": null,
+      "surfaces_notes": "Wall/floor/ceiling finishes not published. floor_plan.pdf shows curved tiered rows of fixed auditorium seats; agrid.fi notes 'projector & silver screen, 2 blackboards'.",
+      "source_receiver_distances_m": [1.5, 2.0, 3.0, 4.0, 6.0, 8.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_front_curved_wall": 147
+      },
+      "citations": [
+        {
+          "source": "agrid_events",
+          "url": "https://agrid.fi/en/host-an-event",
+          "evidence": "Section 'Jeti': 'The auditorium on our second floor offers comfortable seating for up to 270 people... 340 sqm'."
+        },
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'jeti_lecture_hall': fan-shaped ~60 deg annular sector (CAD R_in ~11.0 m, R_out ~27.8 m, radial depth ~16.8 m, CAD area ~345 m^2); printed source-to-front-wall = 147 cm and distances 150, 200, 300, 400, 600, 800 cm."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 10 ('jeti_lecture_hall', 'Lecture Hall', '1.5, 2, 3, 4, 6, 8'); p. 1660: 'up to 8 m in the big lecture hall'."
+        },
+        {
+          "source": "aalto_spacecatalog",
+          "url": "https://spacecatalog.aalto.fi/onlinekalenteri/aaltospacecatalog/guest.php?page=resource&id=28816&ss_lang=eng",
+          "evidence": "Room code A208d ('Jeti'), 'Capacity 200 people', 'Auditoriums'."
+        }
+      ]
+    },
+    "building_karjalainen_lecture_room": {
+      "in_rooms_json": false,
+      "rooms_json_key": null,
+      "ok5_no": 11,
+      "ok5_filename": "karjalainen_lecture_room",
+      "ok5_type": "Lecture Hall",
+      "room_code": null,
+      "shape": "rectangular_with_west_door_recess",
+      "length_m": 8.77,
+      "width_m": 6.34,
+      "height_m": null,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "length_ns": 8.77,
+        "width_ew": 6.34,
+        "chain": "N-S = 687 + 190 = 877 cm; E-W = 502 + 132 = 634 cm"
+      },
+      "floor_plan_cad_m": {
+        "length_ns": 8.77,
+        "width_ew_main": 6.34,
+        "width_ew_with_door_recess": 6.94,
+        "main_area_m2": 55.6,
+        "total_area_m2": 59.0
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published. floor_plan.pdf shows full-length east exterior window wall.",
+      "source_receiver_distances_m": [1.5, 2.0, 3.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_east_window_wall": 132,
+        "source_to_west_wall": 502,
+        "source_to_south_wall": 190,
+        "source_to_north_wall": 687,
+        "mic_1_5m_to_west_wall": 400,
+        "mic_2m_to_west_wall": 432,
+        "mic_3m_to_west_wall": 447,
+        "mic_3m_to_north_wall": 392
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'karjalainen_lecture_room': printed chains 687 cm + 190 cm = 877 cm (N-S) and 502 cm + 132 cm = 634 cm (E-W); CAD interior 8.77 m x 6.34 m (6.94 m into west entrance recess)."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 11 ('karjalainen_lecture_room', 'Lecture Hall', '1.5, 2, 3')."
+        },
+        {
+          "source": "aalto_acoustics_facilities",
+          "url": "https://www.aalto.fi/en/aalto-acoustics-lab/aalto-acoustics-lab-facilities",
+          "evidence": "'The seminar room of the Aalto Acoustics Lab is called Karjalainen'."
+        }
+      ]
+    },
+    "building_kitchen_akulab": {
+      "in_rooms_json": false,
+      "rooms_json_key": null,
+      "ok5_no": 12,
+      "ok5_filename": "kitchen_akulab",
+      "ok5_type": "Kitchen",
+      "room_code": null,
+      "shape": "rectangular",
+      "length_m": 13.9,
+      "width_m": 4.35,
+      "height_m": 2.9,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "length_ew": 13.9,
+        "width_ns": 4.35,
+        "chain": "E-W = 640 + 300 + 450 = 1390 cm; N-S = 275 + 160 = 435 cm"
+      },
+      "floor_plan_cad_m": {
+        "length_ew": 13.9,
+        "width_ns": 4.36,
+        "area_m2": 60.5
+      },
+      "mckenzie2021_m": {
+        "room_label": "Kitchen (in Office to Kitchen)",
+        "length": 13.7,
+        "width": 4.4,
+        "height": 2.9
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published. floor_plan.pdf shows exterior windows on both west and east ends and kitchenette fixtures/sink/stove in the NW corner.",
+      "source_receiver_distances_m": [1.5, 2.0, 3.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_west_wall": 640,
+        "mic_3m_to_east_wall": 450,
+        "mic_3m_to_north_wall": 275,
+        "mic_3m_to_south_wall": 160
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'kitchen_akulab': printed chains 640 cm + 300 cm + 450 cm = 1390 cm (E-W) and 275 cm + 160 cm = 435 cm (N-S); CAD wall-to-wall 13.90 m x 4.36 m."
+        },
+        {
+          "source": "mckenzie2021_zenodo",
+          "url": "https://zenodo.org/records/7848561",
+          "evidence": "PLOTS.zip -> 'Room Geometry and Source Positions - Office to Kitchen.pdf': 'Kitchen', '13.7 m', '4.4 m', 'Height = 2.9 m'."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 12 ('kitchen_akulab', 'Kitchen', '1.5, 2, 3')."
+        }
+      ]
+    },
+    "building_lounge_second_floor": {
+      "in_rooms_json": false,
+      "rooms_json_key": null,
+      "ok5_no": 13,
+      "ok5_filename": "lounge_second_floor",
+      "ok5_type": "Hallway/Corridor",
+      "room_code": null,
+      "shape": "open_zone_coupled_to_main_stairway",
+      "length_m": 11.65,
+      "width_m": 5.08,
+      "height_m": null,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "width_ew_at_source": 11.65,
+        "source_to_north_wall": 4.62,
+        "chain": "E-W along source line = 875 + 290 = 1165 cm; source to north wall = 300 + 162 = 462 cm (south side is open into main_stairway_second_floor)"
+      },
+      "floor_plan_cad_m": {
+        "lounge_zone_ew": 11.65,
+        "lounge_zone_ns_to_column_line": 5.08,
+        "lounge_zone_area_m2": 57.0,
+        "combined_with_main_stairway_ns": 14.3
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published. floor_plan.pdf shows a north exterior window wall, curved auditorium-backing west wall, and open south boundary directly into main_stairway_second_floor.",
+      "source_receiver_distances_m": [1.5, 2.0, 3.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_curved_west_wall": 875,
+        "source_to_east_wall": 290,
+        "mic_3m_to_north_wall": 162
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'lounge_second_floor': printed chains 875 cm + 290 cm = 1165 cm (E-W) and 300 cm + 162 cm = 462 cm (source to north wall); CAD lounge zone 11.65 m x 5.08 m (open south into main_stairway_second_floor)."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 13 ('lounge_second_floor', 'Hallway/Corridor', '1.5, 2, 3')."
+        }
+      ]
+    },
+    "building_main_stairway_second_floor": {
+      "in_rooms_json": false,
+      "rooms_json_key": null,
+      "ok5_no": 14,
+      "ok5_filename": "main_stairway_second_floor",
+      "ok5_type": "Hallway/Corridor",
+      "room_code": null,
+      "shape": "open_multi_floor_stair_atrium",
+      "length_m": 22.16,
+      "width_m": 9.22,
+      "height_m": null,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "length_ew": 22.16,
+        "chain": "E-W along source/mic line = 795 + 300 + 1121 = 2216 cm"
+      },
+      "floor_plan_cad_m": {
+        "length_ew": 22.16,
+        "width_ns_east_bay": 9.22,
+        "width_ns_west_bay_including_lounge": 14.3,
+        "combined_atrium_plan_area_m2": 255.0
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published. floor_plan.pdf shows a central double staircase spanning multiple floors, a full-length south exterior window wall, curved west auditorium wall, and open connection north into lounge_second_floor.",
+      "source_receiver_distances_m": [1.5, 2.0, 3.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_curved_west_wall": 795,
+        "mic_3m_to_east_doors": 1121,
+        "mic_3m_to_stair_opening": 45
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'main_stairway_second_floor': printed chain 795 cm + 300 cm + 1121 cm = 2216 cm (E-W); CAD N-S width 9.22 m (east bay) / 14.30 m (west bay including open lounge_second_floor)."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 14 ('main_stairway_second_floor', 'Hallway/Corridor', '1.5, 2, 3')."
+        }
+      ]
+    },
+    "building_martikainen_meeting_room": {
+      "in_rooms_json": false,
+      "rooms_json_key": null,
+      "ok5_no": 15,
+      "ok5_filename": "martikainen_meeting_room",
+      "ok5_type": "Meeting room",
+      "room_code": null,
+      "shape": "rectangular",
+      "length_m": 4.63,
+      "width_m": 4.35,
+      "height_m": null,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "length_ew": 4.63,
+        "width_ns": 4.35,
+        "chain": "E-W = 263 + 200 = 463 cm; N-S = 220 + 215 = 435 cm"
+      },
+      "floor_plan_cad_m": {
+        "length_ew": 4.63,
+        "width_ns": 4.36,
+        "area_m2": 20.2
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published. floor_plan.pdf shows a west exterior window wall.",
+      "source_receiver_distances_m": [1.5, 2.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_west_window_wall": 263,
+        "source_to_east_wall": 200,
+        "source_to_south_wall": 130,
+        "mic_1_5m_to_west_wall": 140,
+        "mic_1_5m_to_north_wall": 220,
+        "mic_1_5m_to_south_wall": 215,
+        "mic_2m_to_north_wall": 110
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'martikainen_meeting_room': printed chains 263 cm + 200 cm = 463 cm (E-W) and 220 cm + 215 cm = 435 cm (N-S); CAD interior 4.63 m x 4.36 m."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 15 ('martikainen_meeting_room', 'Meeting room', '1.5, 2')."
+        },
+        {
+          "source": "aalto_acoustics_facilities",
+          "url": "https://www.aalto.fi/en/aalto-acoustics-lab/aalto-acoustics-lab-facilities",
+          "evidence": "'the meeting room Martikainen'."
+        }
+      ]
+    },
+    "building_mermaid_meeting_room": {
+      "in_rooms_json": false,
+      "rooms_json_key": null,
+      "ok5_no": 16,
+      "ok5_filename": "mermaid_meeting_room",
+      "ok5_type": "Meeting room",
+      "room_code": "D209a",
+      "capacity_people": 7,
+      "shape": "rectangular",
+      "length_m": 4.87,
+      "width_m": 4.5,
+      "height_m": null,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "length_ew": 4.87,
+        "width_ns": 4.5,
+        "chain": "E-W = 97 + 128 + 132 + 130 = 487 cm; N-S = 140 + 150 + 160 = 450 cm (to south window sill/radiator line)"
+      },
+      "floor_plan_cad_m": {
+        "length_ew": 4.87,
+        "width_ns_wall_to_wall": 4.58,
+        "area_m2": 22.3
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published. Space Catalog lists D209a ('Mermaid') as a bright space for 7 people; floor_plan.pdf shows a south exterior window wall.",
+      "source_receiver_distances_m": [1.5, 2.0, 3.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_north_wall": 140,
+        "source_to_east_wall": 130,
+        "mic_1_5m_to_south_sill": 160,
+        "mic_1_5m_to_east_wall": 130,
+        "mic_2m_to_south_sill": 160,
+        "mic_3m_to_south_sill": 160,
+        "mic_3m_to_west_wall": 97
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'mermaid_meeting_room': printed chains 97 + 128 + 132 + 130 = 487 cm (E-W) and 140 + 150 + 160 = 450 cm (N-S); CAD wall-to-wall 4.87 m x 4.58 m."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 16 ('mermaid_meeting_room', 'Meeting room', '1.5, 2, 3'); Fig. 2 shows layout."
+        },
+        {
+          "source": "aalto_spacecatalog",
+          "url": "https://spacecatalog.aalto.fi/onlinekalenteri/aaltospacecatalog/guest.php?page=resource&id=28818&ss_lang=eng",
+          "evidence": "Room code D209a ('Mermaid'), 'Capacity 7 people', 'Meeting spaces'."
+        }
+      ]
+    },
+    "building_morso_meeting_room": {
+      "in_rooms_json": false,
+      "rooms_json_key": null,
+      "ok5_no": 17,
+      "ok5_filename": "morso_meeting_room",
+      "ok5_type": "Meeting room",
+      "room_code": "D209b",
+      "capacity_people": 14,
+      "shape": "rectangular",
+      "length_m": 6.51,
+      "width_m": 4.57,
+      "height_m": 2.8,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "length_ew": 6.51,
+        "width_ns": 4.57,
+        "chain": "E-W = 151 + 128 + 132 + 240 = 651 cm; N-S = 170 + 150 + 137 = 457 cm (450 cm to radiator/sill line under 130 cm arrows)"
+      },
+      "floor_plan_cad_m": {
+        "length_ew": 6.51,
+        "width_ns": 4.58,
+        "area_m2": 29.8
+      },
+      "mckenzie2021_m": {
+        "room_label": "Meeting Room (in Meeting Room to Hallway)",
+        "length": 6.6,
+        "width": 4.6,
+        "height": 2.8
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published. Space Catalog lists D209b ('Morso') as a spacious meeting room for 14 people; floor_plan.pdf shows a south exterior window wall.",
+      "source_receiver_distances_m": [1.5, 2.0, 3.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_north_wall": 170,
+        "source_to_east_wall": 240,
+        "mic_1_5m_to_south_wall": 137,
+        "mic_1_5m_to_east_wall": 240,
+        "mic_2m_to_south_sill": 130,
+        "mic_3m_to_south_sill": 130,
+        "mic_3m_to_west_wall": 151
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'morso_meeting_room': printed chains 151 + 128 + 132 + 240 = 651 cm (E-W) and 170 + 150 + 137 = 457 cm (N-S); CAD wall-to-wall 6.51 m x 4.58 m."
+        },
+        {
+          "source": "mckenzie2021_zenodo",
+          "url": "https://zenodo.org/records/7848561",
+          "evidence": "PLOTS.zip -> 'Room Geometry and Source Positions - Meeting Room to Hallway.pdf': 'Meeting Room', '6.6 m', '4.6 m', 'Height = 2.8 m'."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 17 ('morso_meeting_room', 'Meeting room', '1.5, 2, 3'); Fig. 2 shows layout."
+        },
+        {
+          "source": "aalto_spacecatalog",
+          "url": "https://spacecatalog.aalto.fi/onlinekalenteri/aaltospacecatalog/guest.php?page=resource&id=28819&ss_lang=eng",
+          "evidence": "Room code D209b ('Morso'), 'Capacity 14 people', 'Meeting spaces'."
+        }
+      ]
+    },
+    "building_office_third_floor": {
+      "in_rooms_json": false,
+      "rooms_json_key": null,
+      "ok5_no": 19,
+      "ok5_filename": "office_third_floor",
+      "ok5_type": "Office",
+      "room_code": null,
+      "shape": "rectangular_open_to_central_passage",
+      "length_m": 13.9,
+      "width_m": 4.35,
+      "height_m": 2.9,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "length_ew": 13.9,
+        "chain": "E-W = 560 + 830 = 1390 cm"
+      },
+      "floor_plan_cad_m": {
+        "length_ew": 13.9,
+        "width_ns": 4.35,
+        "main_bay_area_net_of_shaft_m2": 57.6,
+        "note": "Main bay (13.90 x 4.35 m minus ~1.27 x 2.26 m shaft) connects openly via a 2.01 m x 4.36 m central N-S passage to office_third_floor_2."
+      },
+      "mckenzie2021_m": {
+        "room_label": "Office (in Office to Kitchen)",
+        "length": 9.1,
+        "width": 3.5,
+        "height": 2.9,
+        "note": "Directly south of kitchen_akulab (13.7 x 4.4 x 2.9 m) across the same doorway; McKenzie's 2020 drawing shows a smaller 9.1 x 3.5 m partitioned footprint, while sharing the 2.9 m ceiling height."
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published. floor_plan.pdf shows exterior windows on both west and east ends.",
+      "source_receiver_distances_m": [1.5, 2.0, 3.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_north_wall": 170,
+        "source_to_elevator_shaft": 115,
+        "mic_axis_to_west_wall": 560,
+        "mic_axis_to_east_wall": 830
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'office_third_floor': printed chain 560 cm + 830 cm = 1390 cm (E-W); CAD bay 13.90 m x 4.35 m (open south through 2.01 m passage to office_third_floor_2)."
+        },
+        {
+          "source": "mckenzie2021_zenodo",
+          "url": "https://zenodo.org/records/7848561",
+          "evidence": "PLOTS.zip -> 'Room Geometry and Source Positions - Office to Kitchen.pdf': 'Office', 'Height = 2.9 m' (directly south of Kitchen)."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 19 ('office_third_floor', 'Office', '1.5, 2, 3')."
+        }
+      ]
+    },
+    "building_office_third_floor_2": {
+      "in_rooms_json": false,
+      "rooms_json_key": null,
+      "ok5_no": 20,
+      "ok5_filename": "office_third_floor_2",
+      "ok5_type": "Office",
+      "room_code": null,
+      "shape": "rectangular_open_to_central_passage",
+      "length_m": 13.9,
+      "width_m": 4.33,
+      "height_m": null,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "length_ew": 13.9,
+        "width_ns": 4.33,
+        "chain": "E-W = 808 + 300 + 282 = 1390 cm; N-S = 140 + 293 = 433 cm"
+      },
+      "floor_plan_cad_m": {
+        "length_ew": 13.9,
+        "width_ns": 4.33,
+        "main_bay_area_m2": 60.1
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published. floor_plan.pdf shows exterior windows on both west and east ends.",
+      "source_receiver_distances_m": [1.5, 2.0, 3.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_west_wall": 808,
+        "source_to_north_wall": 140,
+        "source_to_south_wall": 293,
+        "mic_3m_to_east_wall": 282
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'office_third_floor2': printed chains 808 cm + 300 cm + 282 cm = 1390 cm (E-W) and 140 cm + 293 cm = 433 cm (N-S); CAD wall-to-wall 13.90 m x 4.33 m."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 20 ('office_third_floor_2', 'Office', '1.5, 2, 3')."
+        }
+      ]
+    },
+    "building_science_lounge_second_floor": {
+      "in_rooms_json": false,
+      "rooms_json_key": null,
+      "ok5_no": 21,
+      "ok5_filename": "science_lounge_second_floor",
+      "ok5_type": "Office",
+      "room_code": null,
+      "shape": "rectangular",
+      "length_m": 6.75,
+      "width_m": 4.36,
+      "height_m": null,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "length_ew": 6.75,
+        "width_ns": 4.36,
+        "chain": "E-W = 277 + 398 = 675 cm; N-S = 115 + 321 = 436 cm"
+      },
+      "floor_plan_cad_m": {
+        "length_ew": 6.75,
+        "width_ns": 4.36,
+        "area_m2": 29.4
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published. floor_plan.pdf shows a west exterior window wall.",
+      "source_receiver_distances_m": [1.5, 2.0, 3.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_west_window_wall": 140,
+        "source_to_north_wall": 115,
+        "source_to_south_wall": 321,
+        "mic_1_5m_to_north_wall": 146,
+        "mic_2m_to_west_wall": 277,
+        "mic_2m_to_east_wall": 398,
+        "mic_3m_to_east_wall": 293
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'science_lounge_second_floor': printed chains 277 cm + 398 cm = 675 cm (E-W) and 115 cm + 321 cm = 436 cm (N-S); CAD wall-to-wall 6.75 m x 4.36 m."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 21 ('science_lounge_second_floor', 'Office', '1.5, 2, 3')."
+        }
+      ]
+    },
+    "building_stairway_second_floor_2": {
+      "in_rooms_json": false,
+      "rooms_json_key": null,
+      "ok5_no": 24,
+      "ok5_filename": "stairway_second_floor_2",
+      "ok5_type": "Hallway/Corridor",
+      "room_code": null,
+      "shape": "L_shaped_corridor_and_stair_hall",
+      "length_m": 18.88,
+      "width_m": 8.72,
+      "height_m": null,
+      "floor_area_m2": null,
+      "volume_m3": null,
+      "floor_plan_printed_m": {
+        "stair_hall_ns": 8.72,
+        "corridor_approach_ns": 4.22,
+        "chain": "stair hall N-S = 665 + 207 = 872 cm; corridor approach N-S = 215 + 207 = 422 cm; source-to-west-doors = 950 cm"
+      },
+      "floor_plan_cad_m": {
+        "total_ew": 18.88,
+        "corridor_approach_ew_x_ns": [9.78, 4.22],
+        "stair_hall_ew_x_ns": [9.1, 8.72],
+        "combined_area_m2": 129.0
+      },
+      "surfaces": null,
+      "surfaces_notes": "Room-specific surface materials not published. floor_plan.pdf shows a corridor approach opening into a multi-floor stair landing hall with exterior windows/doors on the east and north sides.",
+      "source_receiver_distances_m": [1.5, 2.0, 3.0],
+      "transducer_height_m": 1.7,
+      "wall_offsets_cm": {
+        "source_to_west_doors": 950,
+        "source_to_north_corridor_wall": 215,
+        "mic_3m_to_north_hall_wall": 665,
+        "mic_3m_to_south_wall": 207
+      },
+      "citations": [
+        {
+          "source": "ok5_floor_plan",
+          "url": "https://zenodo.org/records/18622201/files/floor_plan.pdf",
+          "evidence": "Label 'stairway_second_floor_2': printed chains 665 cm + 207 cm = 872 cm (stair hall N-S), 215 cm + 207 cm = 422 cm (approach N-S), 950 cm (source to west doors); CAD total E-W 18.88 m (approach 9.78 x 4.22 m + stair hall 9.10 x 8.72 m)."
+        },
+        {
+          "source": "ok5_daga2026",
+          "url": "https://pub.dega-akustik.de/DAGA_2026/files/upload/paper/517.pdf",
+          "evidence": "Table 1 row 24 ('stairway_second_floor_2', 'Hallway/Corridor', '1.5, 2, 3')."
+        }
+      ]
+    }
+  }
+}
