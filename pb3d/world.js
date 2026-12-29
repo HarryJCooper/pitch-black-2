@@ -12,7 +12,7 @@ const PBSpace=(()=>{
     stone:{rough:0.2,soak:[.045,.055,.09],stop:[12,25,44]},  brick:{rough:0.25,soak:[.05,.07,.1],stop:[12,25,42]},     concrete:{rough:0.1,soak:[.03,.04,.06],stop:[14,30,48]},
     tile:{rough:0.1,soak:[.02,.025,.04],stop:[12,25,42]},    metal:{rough:0.15,soak:[.05,.035,.04],stop:[8,20,34]},    glass:{rough:0.05,soak:[.12,.06,.04],stop:[6,14,25]},
     wood:{rough:0.2,soak:[.16,.12,.14],stop:[6,13,27]},      plaster:{rough:0.1,soak:[.12,.09,.1],stop:[20,34,45]},    earth:{rough:0.5,soak:[.25,.5,.65],stop:[15,34,54]},
-    grit:{rough:0.5,soak:[.2,.4,.55],stop:[14,30,48]},       cloth:{rough:0.5,soak:[.3,.65,.8],stop:[1.5,5,12]},      carpet:{rough:0.3,soak:[.15,.45,.7],stop:[3,8,16]},
+    leaves:{rough:0.9,soak:[.1,.25,.45],stop:[1,3,9]}, grit:{rough:0.5,soak:[.2,.4,.55],stop:[14,30,48]},       cloth:{rough:0.5,soak:[.3,.65,.8],stop:[1.5,5,12]},      carpet:{rough:0.3,soak:[.15,.45,.7],stop:[3,8,16]},
     books:{rough:0.6,soak:[.3,.5,.6],stop:[9,20,34]},        water:{rough:0.05,soak:[.01,.015,.03],stop:[20,40,60]},   sky:{soak:[1,1,1],stop:[0,0,0]}};
   /* The late sound is worked out in nine octaves, 63 Hz to 16 kHz. Materials are given at three of them and spread over the rest the way measured walls behave: a little more lost in the deep bass, more and more towards the top.
      AIR9: decibels lost per metre by the air itself, 15 degrees and 60% damp (ISO 9613-1). It is why nothing above 8 kHz rings for much over a second in any real place, however hard the walls. */
@@ -259,6 +259,8 @@ const PBSpace=(()=>{
 globalThis.PBSpace=PBSpace;
 
 const PBWorld=(()=>{
+  /* a filter that works itself out once a block, every 2.7 thousandths of a second, and not at every sample while something moves. That was a tenth of the whole cost */
+  const slow=f=>{for(const p of [f.frequency,f.detune,f.Q,f.gain])try{p.automationRate='k-rate'}catch(e){}return f};
   const {Space,db,EAR,hum}=PBSpace,base=new URL('.',document.currentScript?.src||location.href),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),QUIET=8e-4;
   /* three losses as one volume and one low-pass */
   /* Bass, middle and treble each lose what the sums say: a shelf takes the middle down, and a low-pass the rest. Going round a corner loses 3 dB an octave, not a cliff, so words stay words */
@@ -275,7 +277,7 @@ const PBWorld=(()=>{
   /* no wall is the same all over: a door, a shelf, a window, a notice board. So what it throws back changes as the place it bounces off moves along it, more so for treble, as it does in every room measured at several places. Decibels for bass, middle and treble at a place on one surface, the same each time */
   const PATCH=[1,2,3],lot=(a,b,c)=>{let h=Math.imul(a,374761393)^Math.imul(b,668265263)^Math.imul(c,2147483629);h=Math.imul(h^h>>>13,1274126177);h=Math.imul(h^h>>>16,2246822519);return((h^h>>>15)>>>0)/2147483648-1},
     lay=(u,v,k)=>{const i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,s=a*a*(3-2*a),t=b*b*(3-2*b);return((lot(i,j,k)*(1-s)+lot(i+1,j,k)*s)*(1-t)+(lot(i,j+1,k)*(1-s)+lot(i+1,j+1,k)*s)*t)*2.3},
-    patch=(key,u,v,much)=>{const all=lay(u/1.3,v/1.3,key);return PATCH.map((d,c)=>much*d*(.6*all+.8*lay(u/(1.3-.3*c),v/(1.3-.3*c),key+c+1)-.115*d))};
+    patch=(key,u,v,much)=>{const all=lay(u/1.3,v/1.3,key);return PATCH.map((d,c)=>much*d*(.6*all+.8*lay(u/(1.3-.3*c),v/(1.3-.3*c),key+c+1)-.115*d*much))};
   const WAIT=.4,GAP=.2,BEND=[0,1.6],CLUMP=.45,PROUD=.6;
   const AGREE=[[63,.96],[125,.92],[250,.57],[500,.18],[1000,.04],[2000,0]];
   const curve=(pts,f)=>{if(f<=pts[0][0])return pts[0][1];for(let i=1;i<pts.length;i++)if(f<=pts[i][0]){const [a,u]=pts[i-1],[b,v]=pts[i];return u+(v-u)*Math.log(f/a)/Math.log(b/a)}return pts.at(-1)[1]};
@@ -357,16 +359,21 @@ const PBWorld=(()=>{
     end(){const {bus,conv,here}=this;conv.port?.postMessage(1);if(this.door)this.w.drop(this.door);setTimeout(()=>{for(const n of [bus,conv,here])n.disconnect()},300)}
   }
 
+  /* how loud a sound is where speech is, 500 Hz to 4 kHz, every twentieth of a second. A fifth of it is listened to, so a long one takes a few thousandths of a second, once */
+  const HOP=.05,known=new WeakMap(),clipOf=s=>s.clip||s.node.buffer;
+  function loudness(b){let v=known.get(b);if(v)return v;const sr=b.sampleRate,d=b.getChannelData(0),h=Math.round(HOP*sr),n=Math.max(1,Math.ceil(d.length/h)),few=Math.round(.01*sr),lead=Math.round(.002*sr),kl=1-Math.exp(-2*Math.PI*4000/sr),kh=1-Math.exp(-2*Math.PI*500/sr),e=new Float32Array(n);let top=0;
+    for(let i=0;i<n;i++){let l=0,q=0,u=0,m=0;const a=i*h+Math.max(0,(h-few-lead)>>1),z=Math.min(d.length,a+few+lead);for(let j=a;j<z;j++){l+=kl*(d[j]-l);q+=kh*(l-q);if(j>=a+lead){u+=(l-q)**2;m++}}e[i]=m?u/m:0;top=Math.max(top,e[i])}
+    let u=0,m=0;for(const x of e)if(x>top*.02){u+=x;m++}v={e,usual:m?u/m:0,secs:b.duration};known.set(b,v);return v}
   class Source{
     constructor(w,buffer,o){Object.assign(this,{x:0,y:1.2,z:0,g:1,ref:1,wet:1,echo:1,width:0,travel:0,delay:0,loud:0},o);this.w=w;this.ended=false;const c=w.ctx,b=this.node=buffer.connect?buffer:c.createBufferSource();this.level=c.createGain();this.level.gain.value=this.g;
-      if(b.buffer===null){b.buffer=buffer;b.loop=!!o.loop;b.playbackRate.value=o.rate??1;b.onended=()=>this.end()}b.connect(this.level);this.sends=new Map;this.air=this.through=null;this.age=0;
+      if(b.buffer===null){b.buffer=buffer;b.loop=!!o.loop;b.playbackRate.value=o.rate??1;b.onended=()=>this.end()}this.give=c.createGain();b.connect(this.give);this.give.connect(this.level);this.from=c.currentTime+this.delay;this.sends=new Map;this.air=this.through=null;this.age=0;
       this.update(true);if(b.start)b.start(c.currentTime+this.delay,o.offset??(o.loop&&o.anywhere?Math.random()*buffer.duration:0));if(o.fade){this.level.gain.setValueAtTime(0,c.currentTime);this.level.gain.setTargetAtTime(this.g,c.currentTime,o.fade/3)}}
     /* a path of its own that arrives late: along a curved wall, or from a dome */
-    extra(m,g,snap){const w=this.w,c=w.ctx;let v=this.extras?.get(m.key);if(!v){if(g*this.g<QUIET)return;v=w.voice();v.hp=c.createBiquadFilter();v.hp.type='highpass';v.hp.frequency.value=m.thin||20;v.d=c.createDelay(1);v.d.delayTime.value=m.late||0;this.level.connect(v.hp);v.hp.connect(v.d);v.d.connect(v.lp);if(m.again){v.loop=c.createDelay(2);v.loop.delayTime.value=m.again;v.keep=c.createGain();v.keep.gain.value=.42;v.d.connect(v.loop);v.loop.connect(v.keep);v.keep.connect(v.loop);v.keep.connect(v.lp)}(this.extras||=new Map).set(m.key,v);v.fresh=true}
+    extra(m,g,snap){const w=this.w,c=w.ctx;let v=this.extras?.get(m.key);if(!v){if(g*this.g<QUIET)return;v=w.voice();v.hp=slow(c.createBiquadFilter());v.hp.type='highpass';v.hp.frequency.value=m.thin||20;v.d=c.createDelay(1);v.d.delayTime.value=m.late||0;this.level.connect(v.hp);v.hp.connect(v.d);v.d.connect(v.lp);if(m.again){v.loop=c.createDelay(2);v.loop.delayTime.value=m.again;v.keep=c.createGain();v.keep.gain.value=.42;v.d.connect(v.loop);v.loop.connect(v.keep);v.keep.connect(v.loop);v.keep.connect(v.lp)}(this.extras||=new Map).set(m.key,v);v.fresh=true}
       v.used=this.age;w.aim(v,m,g,m.loss,0,v.fresh||snap,this.y);if(!v.fresh)w.set(v.d.delayTime,m.late||0,false);v.fresh=false}
     volume(g,secs=.1){this.g=g;this.level.gain.setTargetAtTime(g,this.w.ctx.currentTime,Math.max(.005,secs/3))}
     ask(n,g){let s=this.asks?.get(n);if(!s){if(g<.03||this.loop&&!this.answered)return;s=this.w.ctx.createGain();s.gain.value=g;this.level.connect(s);s.connect(n.bus);(this.asks||=new Map).set(n,s);s.gain.want=g}else this.w.glide(s.gain,g)}
-    send(room,g,gap=0){let s=this.sends.get(room);if(!s){if(g<QUIET)return;s=this.w.ctx.createGain();s.wait=this.w.ctx.createDelay(.06);s.wait.delayTime.value=gap;s.wait.want=gap;s.gain.value=0;s.lp=this.w.ctx.createBiquadFilter();s.lp.type='lowpass';s.lp.Q.value=-3;s.lp.frequency.value=20000;this.level.connect(s.lp);s.lp.connect(s);s.connect(s.wait);s.wait.connect(this.w.room(room).bus);this.sends.set(room,s);s.fresh=true}if(this.fresh||s.fresh&&this.age<2){s.gain.value=g;s.fresh=false}else this.w.glide(s.gain,g);if(gap||s.wait.want)this.w.set(s.wait.delayTime,gap,this.fresh)}
+    send(room,g,gap=0){let s=this.sends.get(room);if(!s){if(g<QUIET)return;s=this.w.ctx.createGain();s.wait=this.w.ctx.createDelay(.06);s.wait.delayTime.value=gap;s.wait.want=gap;s.gain.value=0;s.lp=slow(this.w.ctx.createBiquadFilter());s.lp.type='lowpass';s.lp.Q.value=-3;s.lp.frequency.value=20000;this.level.connect(s.lp);s.lp.connect(s);s.connect(s.wait);s.wait.connect(this.w.room(room).bus);this.sends.set(room,s);s.fresh=true}if(this.fresh||s.fresh&&this.age<2){s.gain.value=g;s.fresh=false}else this.w.glide(s.gain,g);if(gap||s.wait.want)this.w.set(s.wait.delayTime,gap,this.fresh)}
     /* tell a voice what it sends to each wall, when that has changed: nothing where there is no wall, and the most to the wall it faces */
     bounce(v,q){const w=this.w;if(!v?.pan.sides)return;if(!w.sides){if(v.sent){v.pan.sides(Array(18).fill(1));v.sent=v.where=null}return}
       const e=w.ear,f=q===this?this.face():null,k=[e.x,e.z,q.x,q.z,f??9].map(n=>n.toFixed(1)).join()+w.space.version;if(k===v.where)return;v.where=k;
@@ -381,11 +388,11 @@ const PBWorld=(()=>{
     gap(r,far){return r.open||r.dead||r.tank?0:GAP*clamp(r.free/343,.002,.05)*Math.max(0,1-far/r.free)}
     update(snap){if(this.ended)return;const w=this.w,f=this.follow;if(f){this.x=f.x;this.z=f.z}this.fresh=snap;this.age++;
       if(this.mine){const p=this.mine;if(!this.air){this.air=w.voice();this.level.connect(this.air.lp)}const n=this.air;w.set(n.pan.positionX,p.x,snap);w.set(n.pan.positionY,p.y,snap);w.set(n.pan.positionZ,p.z,snap);w.set(n.g.gain,1/Math.max(.5,Math.hypot(p.x,p.y,p.z)),snap);w.set(n.pan.echo,this.echo*w.sill,snap);this.bounce(n,w.ear);this.send(w.here,this.wet*(1+.7*w.push),this.gap(w.here,0)); /* you hear a room best by what it does to you */ for(const r of this.sends.keys())if(r!==w.here)this.send(r,0);for(const n of w.answers.values())this.ask(n,n.at?db(n.at.loss[1])/Math.max(1,n.at.len):0);return}
-      const a=this.now=w.space.arrive(w.tree,this),loss=a.air&&[...a.air.loss];
+      const a=this.now=w.space.arrive(w.tree,this);this.home=a.home;const loss=a.air&&[...a.air.loss];
       /* a voice turned away is quieter and duller, and more so when pushed. Not round a corner: there it is the corner they face, or not */
       const turned=loss?this.face():null;if(turned!=null){const to=a.air.corner&&!a.air.seen?a.air.corner:w.ear,m=mouth(to.x-this.x,(to===w.ear?w.ear.y??EAR:this.y)-this.y,to.z-this.z,turned);for(let i=0;i<3;i++)loss[i]+=Math.max(0,m[i])*(1+[0,.2,.3][i]*w.push)*(this.turned??1)}
       if(loss&&this.plain){loss[0]*=.7;loss[2]=Math.min(loss[2],loss[0]+15)}
-      const near=len=>this.ref/Math.max(.45,this.ref*.35,len),still=hum(this.hum,w.ear),ga=a.air?near(a.air.gain??a.air.len)*db(loss[0])*still:0,gt=a.wall?near(a.wall.len)*db(a.wall.loss[0]):0;this.heard=Math.max(ga,gt)*this.g;
+      const near=len=>this.ref/Math.max(.45,this.ref*.35,len),still=hum(this.hum,w.ear),ga=a.air?near(a.air.gain??a.air.len)*db(loss[0])*still:0,gt=a.wall?near(a.wall.len)*db(a.wall.loss[0]):0;this.heard=Math.max(ga,gt)*this.g;this.plainly=Math.max(loss?ga*db(loss[1]-loss[0]):0,gt?gt*db(a.wall.loss[1]-a.wall.loss[0]):0);
       this.air=this.way(this.air,a.air,ga,loss,this.echo,snap);if(this.air&&a.air)this.bounce(this.air,a.home===a.here&&a.air.seen?this:a.air);this.through=this.way(this.through,a.wall,gt>ga*.3?gt:0,a.wall?.loss,.12,snap&&!this.air);
       for(const m of a.more)this.extra(m,near(m.gain)*db(m.loss[0]),snap);if(this.extras)for(const [k,v] of this.extras)if(v.used!==this.age){w.glide(v.g.gain,0);if(this.age-v.used>40){this.extras.delete(k);this.level.disconnect(v.hp);w.drop(v)}}
       for(const n of w.answers.values())this.ask(n,n.v?1/Math.max(1,Math.hypot(this.x-n.a.x,this.z-n.a.z))*(a.home===w.space.at(n.a.x,n.a.z)?1:a.into*db(Math.max(0,a.air?.loss[1]||0)))*this.ref:0);
@@ -398,11 +405,11 @@ const PBWorld=(()=>{
     way(v,at,g,loss,echo,snap){const w=this.w,on=g*this.g>QUIET*(v?.6:1)&&!this.cull;if(on&&!v){v=w.voice();v.g.gain.value=snap?g:0;this.level.connect(v.lp);v.new=true}if(!v)return null;if(!on){v.idle=(v.idle||0)+1;w.glide(v.g.gain,0);if(v.idle>30){this.level.disconnect(v.lp);w.drop(v);return null}return v}
       v.idle=0;const s=v.new;v.new=false;w.aim(v,at,g,loss,echo,s,this.y,snap);if(s){v.pan.width.value=this.width;v.pan.travel.value=this.travel}return v}
     stop(fade=.05){if(this.ended||this.going)return;this.going=true;const t=this.w.ctx.currentTime;this.level.gain.cancelScheduledValues(t);this.level.gain.setTargetAtTime(0,t,Math.max(.003,fade/4));if(this.node.stop)this.node.stop(t+Math.max(.02,fade*1.4));else setTimeout(()=>this.end(),fade*1500)}
-    end(){if(this.ended)return;this.ended=true;this.w.sources.delete(this);for(const v of [this.air,this.through,...(this.extras?.values()||[])])if(v){if(v.loop)setTimeout(()=>{for(const n of [v.hp,v.d,v.loop,v.keep])n.disconnect()},1500);this.w.drop(v,v.loop?1500:0)}for(const s of this.asks?.values()||[])s.disconnect();for(const s of this.sends.values())try{s.disconnect();setTimeout(()=>s.wait.disconnect(),100)}catch(e){}try{this.level.disconnect();this.node.disconnect()}catch(e){}this.onend?.()}
+    end(){if(this.ended)return;this.ended=true;this.w.sources.delete(this);for(const v of [this.air,this.through,...(this.extras?.values()||[])])if(v){if(v.loop)setTimeout(()=>{for(const n of [v.hp,v.d,v.loop,v.keep])n.disconnect()},1500);this.w.drop(v,v.loop?1500:0)}for(const s of this.asks?.values()||[])s.disconnect();for(const s of this.sends.values())try{s.disconnect();setTimeout(()=>s.wait.disconnect(),100)}catch(e){}try{this.level.disconnect();this.give.disconnect();this.node.disconnect()}catch(e){}this.onend?.()}
   }
 
   class World{
-    constructor(ctx,{out=ctx.destination,flat=out,bank,push=1}={}){this.ctx=ctx;this.dest=out;this.flat=flat;this.bank=bank;this.push=push;this.out=ctx.createGain();this.out.connect(out);this.late=ctx.createBiquadFilter();this.late.type='lowpass';this.late.frequency.value=20000;this.late.Q.value=-3;this.swell=[0,1].map(()=>{const f=ctx.createBiquadFilter();f.type='lowshelf';f.frequency.value=20;f.gain.value=0;return f});this.late.connect(this.swell[0]);this.swell[0].connect(this.swell[1]);this.swell[1].connect(this.out);this.answers=new Map;this.sources=new Set;this.rooms=new Map;this.moving=new Map;this.voices=0;this.ear={x:0,z:0,h:0,y:EAR};this.space=new Space({},push);this.turn=0;this.spills=new Map;this.shares=new Map;this.beside=new Map;this.sill=1}
+    constructor(ctx,{out=ctx.destination,flat=out,bank,push=1}={}){this.ctx=ctx;this.dest=out;this.flat=flat;this.bank=bank;this.push=push;this.out=ctx.createGain();this.out.connect(out);this.late=slow(ctx.createBiquadFilter());this.late.type='lowpass';this.late.frequency.value=20000;this.late.Q.value=-3;this.swell=[0,1].map(()=>{const f=slow(ctx.createBiquadFilter());f.type='lowshelf';f.frequency.value=20;f.gain.value=0;return f});this.late.connect(this.swell[0]);this.swell[0].connect(this.swell[1]);this.swell[1].connect(this.out);this.answers=new Map;this.sources=new Set;this.rooms=new Map;this.moving=new Map;this.voices=0;this.ear={x:0,z:0,h:0,y:EAR};this.space=new Space({},push);this.turn=0;this.spills=new Map;this.shares=new Map;this.beside=new Map;this.sill=1;this.said=new Set}
     /* go somewhere. Rooms are worked out now, so nothing is slow later */
     load(world){for(const s of [...this.sources])s.stop(.15);for(const r of this.rooms.values())r.end();for(const a of this.answers.values())a.end();this.answers.clear();this.rooms.clear();this.moving.clear();this.space=new Space(world,this.push);for(const r of this.space.rooms)this.room(r);for(const a of this.space.answers)this.answers.set(a.id,new Answer(this,a));if(world.listener)this.listener(world.listener.x,world.listener.z,world.listener.h??0);return this}
     /* how a room is heard from here, worked out once a frame. nothing if it is too faint to matter */
@@ -417,7 +424,7 @@ const PBWorld=(()=>{
     near(){return true}
     glide(p,v){this.set(p,v,false)}
     set(p,v,snap){if(!snap&&p.want!==undefined&&Math.abs(p.want-v)<=Math.abs(v)*.004+1e-5)return;const t=this.ctx.currentTime;if(snap||p.want===undefined){p.cancelScheduledValues(t);p.setValueAtTime(v,t)}else p.setTargetAtTime(v,t,.028);p.want=v}
-    voice(){const c=this.ctx,lp=c.createBiquadFilter(),mid=c.createBiquadFilter(),g=c.createGain(),pan=PB3D.create(c);mid.type='highshelf';mid.frequency.value=600;if(!pan)throw new Error('Load the 3D sound first');lp.type='lowpass';lp.Q.value=-3;lp.frequency.value=20000;lp.connect(mid);mid.connect(g);g.connect(pan.input);pan.connect(this.out);this.voices++;return{lp,mid,g,pan}}
+    voice(){const c=this.ctx,lp=slow(c.createBiquadFilter()),mid=slow(c.createBiquadFilter()),g=c.createGain(),pan=PB3D.create(c);mid.type='highshelf';mid.frequency.value=600;if(!pan)throw new Error('Load the 3D sound first');lp.type='lowpass';lp.Q.value=-3;lp.frequency.value=20000;lp.connect(mid);mid.connect(g);g.connect(pan.input);pan.connect(this.out);this.voices++;return{lp,mid,g,pan}}
     drop(v,wait=0){this.voices--;if(wait)setTimeout(()=>v.pan.disconnect(),wait);else v.pan.disconnect();setTimeout(()=>{v.lp.disconnect();v.mid?.disconnect();v.g.disconnect()},wait+260)}
     /* Everything glides to where it should be, so nothing clicks, and a glide always runs a little late: 36 thousandths of a second, which is half a metre for a fast ball. So a thing on the move is aimed at where it is about to be, and is heard where it is */
     lead(v,X,Z,first){const dt=this.dt,o=v.was;v.was={X,Z,x:0,z:0,n:this.count};if(first||!o||o.n!==this.count-1)return[X,Z];const w=v.was;w.x=(X-o.X)/dt;w.z=(Z-o.Z)/dt;const sp=Math.hypot(w.x,w.z);if(sp>50){w.x=w.z=0;return[X,Z]}
@@ -436,7 +443,7 @@ const PBWorld=(()=>{
     mine(sound,{x=0,y=-.2,z=-.12,...o}={}){return this.play(sound,{...o,mine:{x,y,z},follow:this.ear})}
     step(side,sound,o={}){return this.mine(sound,{x:side*.13,y:-1.55,z:-.1,...o,g:(o.g??1)*1.5})}
     /* only for what is outside the world: music, a narrator, menus, something in the player's own ear */
-    outside(sound,{g=1,loop,rate=1,delay=0,onend}={}){const c=this.ctx,b=c.createBufferSource(),v=c.createGain();b.buffer=this.buffer(sound);b.loop=!!loop;b.playbackRate.value=rate;v.gain.value=g;b.connect(v);v.connect(this.flat);const s={ended:false,node:b,volume:(g,secs=.1)=>v.gain.setTargetAtTime(g,c.currentTime,secs/3),stop:(f=.05)=>{const t=c.currentTime;v.gain.setTargetAtTime(0,t,f/4);b.stop(t+f*1.4)}};b.onended=()=>{s.ended=true;v.disconnect();onend?.()};b.start(c.currentTime+delay);return s}
+    outside(sound,{clear,g=1,loop,rate=1,delay=0,onend}={}){const c=this.ctx,b=c.createBufferSource(),v=c.createGain();b.buffer=this.buffer(sound);b.loop=!!loop;b.playbackRate.value=rate;v.gain.value=g;b.connect(v);v.connect(this.flat);const s={ended:false,node:b,volume:(g,secs=.1)=>v.gain.setTargetAtTime(g,c.currentTime,secs/3),stop:(f=.05)=>{const t=c.currentTime;v.gain.setTargetAtTime(0,t,f/4);b.stop(t+f*1.4)}};b.onended=()=>{s.ended=true;this.said.delete(s);v.disconnect();onend?.()};b.start(c.currentTime+delay);if(clear){Object.assign(s,{clear,g,plainly:1,from:c.currentTime+delay});this.said.add(s)}return s}
     door(id,open,secs=.6){const d=this.space.doors.find(d=>d.id===id);if(!d)throw new Error('No door called '+id);this.moving.set(id,{d,to:open,rate:(open-d.open)/Math.max(.01,secs)});return d}
     at(x=this.ear.x,z=this.ear.z){return this.space.at(x,z)}
     ground(x=this.ear.x,z=this.ear.z){return this.space.ground(x,z)}
@@ -444,7 +451,7 @@ const PBWorld=(()=>{
     /* how it is between two points: d metres round, x/z where it seems to come from, occ 0 clear to 1 all but gone, shut 0 to 1 */
     path(q,p=this.ear){const t=this.space.from(p),r=this.space.route(t,q);if(!r)return{d:Infinity,x:q.x,z:q.z,occ:1,shut:1};const c=r.corner||q;return{d:r.len,x:c.x,z:c.z,occ:clamp(r.loss[1]/30,0,1),shut:r.last?1-r.last.open:0,seen:r.seen}}
     /* can someone at this point hear it? loud: metres at which it can only just be heard in the open. Anything playing with masks:true covers for it, as it sounds from there */
-    hears(p,{from,loud=5,rooms=.5}){const t=this.space.from(p),v=this.space.level(t,from,rooms);let n=0;for(const s of this.sources)if(s.masks&&!s.going){const l=(s.loud||s.g*20)*hum(s.hum,p);n+=this.space.level(t,s,.9).e*l*l}
+    hears(p,{from,loud=5,rooms=.5}){const t=this.space.from(p),v=this.space.level(t,from,rooms);let n=0;for(const s of this.sources)if(s.masks&&!s.going){const l=(s.loud||s.g*20)*hum(s.hum,p);n+=this.space.level(t,s,.9).e*l*l}n+=this.weather?.covers(p)||0;
       const level=10*Math.log10(v.e*loud*loud+1e-9),noise=10*Math.log10(1+n);return{level,noise,heard:level>noise,from:v.from}}
     /* if the phone can't keep up, the audio clock falls behind the real one. Then the second echoes go and fewer sounds play at once */
     keepUp(){const c=this.ctx;if(this.light||!c.resume||c.startRendering)return;const t=performance.now()/1000,a=c.currentTime,m=this.clock;if(!m||c.state!=='running'||t-m.t>3||t-m.last>.25){this.clock={t,a,last:t,late:c.state==='running'?m?.late||0:0};return}m.last=t;
@@ -469,17 +476,27 @@ const PBWorld=(()=>{
     /* play each room's late sound: here, through a doorway, or not at all */
     rings(busy,any){const L=this.here,share=this.shares;
       for(const [r,o] of this.rooms){if(busy.has(r))o.last=this.turn;const awake=!(this.light&&r!==L&&this.fps)&&o.last!==undefined&&this.turn-o.last<(Math.max(...r.T)+.5)*(this.fps||60);o.wake(awake||r===L&&any);o.hear(Math.sqrt(share.get(r)||0),awake&&r!==L?this.spill(r):null)}}
+    /* a line with clear:true is given room. While it lasts, everything else in the world is turned down by as much as it takes for the line to stand 6 dB above it where speech is, and never by more than 10 dB, or 4 for the player's own feet. clear: 9 asks for 9 dB.
+       What is far off or behind a wall stays as faint as it is. Sounds with keep:true are left alone. If you play a node of your own, not a clip, say which clip is behind it with clip: (and its delay, offset, rate and loop). Guards hear what they always did */
+    makeRoom(){const t=this.ctx.currentTime,lines=[...this.said];for(const s of this.sources)if(s.clear)lines.push(s);const on=lines.filter(s=>!s.ended&&!s.going&&clipOf(s)&&t>s.from-.1);if(!on.length&&!this.giving)return;
+      let want=Infinity;const E=this.here.E[1],wet=s=>s.sends&&(s.mine||s.home===this.here)?(s.wet*s.ref)**2*E:0;/* half of what the room does to a line helps it, the rest blurs it */
+      for(const s of on)want=Math.min(want,loudness(clipOf(s)).usual*s.g**2*((s.plainly||0)**2+.5*wet(s))*db(typeof s.clear==='number'?s.clear:6)**2);
+      let all=0,fixed=0,fresh=0;const least=s=>s.mine?.63:.316;if(on.length)for(const s of this.sources){const b=clipOf(s);if(s.clear||!b){s.much=0;continue}if(!known.has(b)&&fresh++>1){s.much=0;continue}
+        const v=loudness(b),at=(s.offset||0)+Math.max(0,t-s.from)*(s.rate||1),i=Math.floor(at/HOP),p=s.mine?1/Math.max(.5,Math.hypot(s.mine.x,s.mine.y,s.mine.z)):s.plainly||0;
+        s.much=(s.loop?v.usual:Math.max(v.e[i]||0,v.e[i+1]||0,v.e[i+2]||0))*s.g**2*(p*p+wet(s));if(s.keep)fixed+=s.much;else all+=s.much}
+      const k=on.length&&all+fixed>want?Math.sqrt(Math.max(0,want-fixed)/Math.max(1e-12,all)):1;this.giving=on.length>0;
+      for(const s of this.sources){const g=s.clear||s.keep?1:Math.max(least(s),Math.min(1,k)),q=s.give.gain,was=q.want??1;if(Math.abs(g-was)>.02||g===1&&was!==1){q.want=g;q.setTargetAtTime(g,t,g<was?.06:.3);if(g<1)this.giving=true}}}
     /* once a frame. dt in seconds */
     frame(dt=1/60){if(!this.tree)return;this.dt=Math.max(dt,1/250);this.count=(this.count||0)+1;this.keepUp();for(const [id,m] of this.moving){let o=m.d.open+m.rate*dt;if(!m.rate||(m.to-o)*m.rate<=0){o=m.to;this.moving.delete(id)}this.space.door(id,o);m.d.onmove?.(o)}
-      const e=this.ear;this.listener(e.x,e.z,e.h);this.turn++;
+      const e=this.ear;this.listener(e.x,e.z,e.h);this.turn++;this.weather?.frame(dt);
       this.around();const busy=new Set;for(const s of this.sources)for(const [r,g] of s.sends)if(g.gain.want>0)busy.add(r);this.rings(busy,this.sources.size>0);
       /* far more sounds than a phone needs at once: the faintest give way */
-      const MOST=this.light?12:22;if(this.sources.size>MOST){const l=[...this.sources].sort((a,b)=>(b.heard||0)-(a.heard||0));l.forEach((s,i)=>s.cull=i>=MOST&&!s.mine)}else for(const s of this.sources)s.cull=false;
+      const MOST=this.light?12:22;if(this.sources.size>MOST){const l=[...this.sources].filter(s=>!s.rain).sort((a,b)=>(b.heard||0)-(a.heard||0));l.forEach((s,i)=>s.cull=i>=MOST&&!s.mine)}else for(const s of this.sources)s.cull=false;
       for(const a of this.answers.values())a.hear();
-      let i=0;for(const s of this.sources)if(!s.done||s.x!==s.lx||s.z!==s.lz||(this.turn+i++)%3===0){s.update(false);s.done=true;s.lx=s.x;s.lz=s.z}}
+      let i=0;for(const s of this.sources)if(!s.done||s.x!==s.lx||s.z!==s.lz||(this.turn+i++)%3===0){s.update(false);s.done=true;s.lx=s.x;s.lz=s.z}this.makeRoom()}
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);return new World(ctx,o)}
-  return{create,World,ring,reply,wire,cutoff,version:'2.16'};
+  return{create,World,ring,reply,wire,cutoff,version:'2.18'};
 })();
 globalThis.PBWorld=PBWorld;
