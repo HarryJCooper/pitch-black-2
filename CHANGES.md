@@ -1,8 +1,9 @@
-# After 1.13.0
+# Version 1.14.0 (29 December 2026)
 
 - **A hint for anyone standing still.** When the game waits for you and you press nothing for 30 seconds, it says what Repeat would say. If you still do nothing it tries again after one, two and four minutes. Where someone is listening for you, the hint about them comes first. `STILL=1` on `tests/night-playthrough.cjs` stands still in every place and says what it heard.
 - **Walls you can hear.** The steady sound of a place fills out in the last metre before a wall, and more in a corner (`wallsNear` in `game.js`).
-- Acoustic engine 2.16. The patrol road rings like a street. "Our own 3D sound" can be heard through a real person's ears, which is new, or the studio head it had. Both are under Headphone sound; Standard is still what the game starts with.
+- **Fixed:** a sound exactly in line with you and the edge of a wall could drop by 10 dB or more in plain sight, the market crowd most of all.
+- Acoustic engine 2.18.2, without its rain. The patrol road rings like a street. "Our own 3D sound" can be heard through a real person's ears, which is new, or the studio head it had. Both are under Headphone sound; Standard is still what the game starts with.
 - `--perfcheck --profile=heads` times Standard against both heads on a phone.
 - **Places in the open air**: the market square, the high courtyard behind it, the workers' memorial, the patrol road, the yard after the fall and the church yard have no roof now. The two streets and squares give back what their walls do; the memorial and the church yard give back almost nothing.
 - The crypt's own sound is louder in the chase, where feet and water buried it, and the door at the end of it is a place of its own.
