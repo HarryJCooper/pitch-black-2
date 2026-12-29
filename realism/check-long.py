@@ -13,6 +13,8 @@ t,c=D['tunnel'],D['corridor'];edt={int(k):octaves(v) for k,v in t['edt'].items()
 def place(size,wall,floor,lasts,frm,ear,secs):
     w,h,l=size;return {'world':{'rooms':{'r':{'x':[0,w],'z':[0,l],'high':h,'wall':wall,'floor':floor,'lasts':lasts}}},'from':{'x':w/2,'z':frm,'y':1},'ear':{'x':w/2,'z':ear,'h':0},'push':0,'secs':secs}
 P={f't{d}':place(t['size'],'concrete','concrete',nine(np.mean(list(edt.values()),0)),1000,1000+d,8) for d in(10,*edt,*lev)}
+Y=D['sydney'];drop={float(k):np.array(v) for k,v in Y['drop_from_5m'].items()};far={k:drop[15.6]-v for k,v in drop.items() if k>16}
+P|={f's{d}':place(Y['size'],'concrete','concrete',nine(np.mean(list(Y['t60'].values()),0)),1150,1150+d,12) for d in drop}
 P|={f'c{d}':place(c['size'],'plaster','carpet',nine(np.mean(list(rt.values()),0)),4,4+d,3) for d in rt}
 def at(d,k):
     x,sr=sf.read(os.path.join(d,k+'.wav'));p=(x**2).sum(1);i=int(np.argmax(p>.1*p.max()));return x,sr,i
@@ -24,6 +26,9 @@ for root in sys.argv[1:]:
     for k,r in edt.items():o=fall(d,f't{k}',-.01,-10);e.append(o-r);print(f'  tunnel {k:3d} m, early decay, s      real {say(r)}   ours {say(o)}')
     print(f'    typical miss {say(np.nanmean(np.abs(e),0))}   all {np.nanmean(np.abs(e)):.2f} s');e=[];z=loud(d,'t10')
     for k,r in lev.items():o=loud(d,f't{k}')-z;e.append(o-r);print(f'  tunnel {k:3d} m, level from 10 m, dB real {say(r)}   ours {say(o)}')
+    print(f'    typical miss {say(np.abs(e).mean(0))}   all {np.abs(e).mean():.1f} dB');e=[]
+    z=loud(d,'s15.6')
+    for k,r in far.items():o=loud(d,f's{k}')-z;e.append(o-r);print(f'  Sydney {k:5.1f} m, level from 15.6, dB  real {say(r)}   ours {say(o)}')
     print(f'    typical miss {say(np.abs(e).mean(0))}   all {np.abs(e).mean():.1f} dB');e=[]
     for k,r in rt.items():o=fall(d,f'c{k}',-5,-25);e.append(o-r);print(f'  corridor {k:2d} m, reverberation, s  real {say(r)}   ours {say(o)}')
     print(f'    typical miss {say(np.nanmean(np.abs(e),0))}   all {np.nanmean(np.abs(e)):.2f} s')
