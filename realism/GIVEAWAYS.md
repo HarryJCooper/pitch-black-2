@@ -2,6 +2,8 @@
 
 soundcheck/real/tell.py (branch sound-report) tells our rooms from real ones. This is why, worked out on its tuning places only: 226 recordings, 70 places, engine 2.13.1. 50 is a guess, and about 1 either way is noise between repeats of the same renders; the sound tools thread puts it nearer 4 between engines.
 
+> **Less even walls, ranked first below, did not hold up.** The engine thread tried `uneven` 1.4 as the default. On the tuning places the whole score was 83 against 82, and on the places kept back it was 92 against 90, so it was dropped (SCORES.md, 2.17). The gain below was in the early marks on tuning places only. Read the ranking as what separates ours from real rooms there, not as a list of fixes.
+
 ## What it goes by
 
 | Marks used | told apart |
@@ -29,7 +31,7 @@ The averages are right: early shares are within 0.6 dB of the real ones from 500
 
 Each was tried in a private copy of the engine, all 226 rooms rendered again. Early means the 3 to 60 ms marks.
 
-1. **First wall echoes too alike. Best supported.** `r.uneven` 1.8 instead of 1: early 77 to 71, 4 kHz 74 to 68, all marks 84, no real change. The same gain came in all three versions that had it. In life each surface has its own soak, furniture and edges, so each bounce has its own strength and colour.
+1. **First wall echoes too alike. Best supported on the tuning places, since dropped.** `r.uneven` 1.8 instead of 1: early 77 to 71, 4 kHz 74 to 68, all marks 84, no real change. The same gain came in all three versions that had it. In life each surface has its own soak, furniture and edges, so each bounce has its own strength and colour.
    Five strengths on engine 2.15:
 
    | `uneven` | all marks | early | 4 kHz | all four middling (real 44%) |
