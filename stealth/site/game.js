@@ -5,7 +5,7 @@ const Hush={levels:[]};
 {
 const {World,Guard,RING,clamp,hyp,rnd,pick}=W;
 // Lines of Finn's that land on top of something loud.
-const LIFT={};
+const LIFT={k_find:1.6,c_big:1.2,f_stair:1.2,v_water:1.2,b_edge:1.6,b_clear:1.6,x_last:1.6};// lines nobody can do without, 4 dB up
 class Stop extends Error{}
 /* What tells one warden from another, and from you. Nobody in this city can see, so people on their rounds make a noise of their own, to know where the walls are and not walk into each other.
    When it stops, they are listening. [how many phrases, shortest gap, longest gap, loudness] */
@@ -28,7 +28,7 @@ class Game{
   // ---- speech. One voice at a time. Finn never talks over anybody.
   length(k){const b=this.M.clips['v:'+k];return b?b.duration:.5+(this.lines[k]?.[1].length||20)*.062;}
   speak(k,o={}){
-    const [who,text]=this.lines[k]||['?',k],R=this.guide,up=R?.on&&(R.lv||0)>.05&&this.t>=(R.down||0),delay=up?.38:0,dur=this.length(k)+delay,b=this.M.clips['v:'+k];let src=null;if(R)R.down=this.t+dur+1; // his radio goes right down first, whoever is about to talk
+    const [who,text]=this.lines[k]||['?',k],R=this.guide,up=R?.on&&(R.lv||0)>.05&&this.t>=(R.down||0),delay=up?.38:0,dur=this.length(k)+delay,b=this.M.clips['v:'+k];let src=null;if(R)R.down=this.t+dur+1.7; // his radio goes right down first, whoever is about to talk
     const F=who==='li'&&!o.at&&this.guide;if(F)o={at:F,guide:!F.plain,ref:2,wet:.6,maxOcc:.9,...o,g:(o.g||1)*this.loud(F)*(o.low?.95:1.3),clear:true};
     if(b)src=this.M.play('v:'+k,{follow:o.at,guide:o.guide,x:o.x,z:o.z,room:o.room,y:.1,g:2.35*(o.g||1)*(LIFT[k]||1),ref:o.ref||5,wet:o.wet??.55,voice:true,...(o.clear?{clear:true}:{}),...(delay?{delay}:{}),maxOcc:o.maxOcc??.8,...(o.travel!==undefined?{travel:o.travel}:{})});
     this.caption(who,text,dur);this.note('say',{k,dur:+dur.toFixed(2)});

@@ -36,7 +36,7 @@ class Mixer{
     const loop=(n,to,g=1)=>{const b=M.clips[n];if(!b)return null;const s=c.createBufferSource(),v=M.G(0,to);s.buffer=b;s.loop=true;s.connect(v);s.start(c.currentTime,W.rand()*b.duration*.8);v.gain.setTargetAtTime(g,c.currentTime,.12);return{s,v,end(){const t=c.currentTime;v.gain.setTargetAtTime(0,t,.08);s.stop(t+.6);}};};
     const st=loop('rad_static',hiss);let now=null,due=0,piece='',fine=1,wob=0;const R={
       connect(n){out.connect(n);},playbackRate:{value:1},start(){},stop(at){for(const q of[now,st])try{q?.s.stop(at);}catch{}},
-      to(n){if(n===piece)return;const first=!piece;piece=n;now?.end();if(!first){const d=M.clips['rad_dial'+Math.floor(W.rand()*3)];if(d){const s=c.createBufferSource(),v=M.G(.9,mix);s.buffer=d;s.connect(v);s.start();}}
+      to(n){if(n===piece)return;const first=!piece;piece=n;now?.end();if(!first){const d=M.clips['rad_dial'+(W.rand()<.5?0:2)];if(d){const s=c.createBufferSource(),v=M.G(.9,mix);s.buffer=d;s.connect(v);s.start();}}
         now=null;if(first)now=loop('rad_'+n,tone);else due=c.currentTime+.75;},
       get fine(){return fine;},set fine(v){fine=v;},
       tick(dt){wob+=dt;const t=c.currentTime;if(due&&t>=due){due=0;now=loop('rad_'+piece,tone);}const bad=1-fine;tone.frequency.setTargetAtTime(700*Math.pow(6.6,Math.min(1,fine*1.15)),t,.3);floor.frequency.setTargetAtTime(120+420*bad,t,.3);
