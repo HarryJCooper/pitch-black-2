@@ -87,6 +87,8 @@ Real effects, exaggerated by `push` like everything else. Guards are fooled by t
 - `push: 0` is as in life, loudness of rooms included. Games use 1, where rooms are longer but quieter than life so that you can still tell where things are.
 - `PBWorld.version` names the engine. `realism/` scores it against measured rooms and lists what to do next. Take a new version only if its score is better.
 
+- Since 2.10 no wall is the same all over: what it throws back changes as you move along it, and every room fades a little unevenly in its own way, worked out from its shape. `uneven` on a room says how much, 1 as it comes, 0 for bare concrete that is the same everywhere, 2 for a cluttered store.
+
 ## Small fast things
 
 A ball, an arrow, a bat. Move it every frame and pass `frame(dt)` the same time you moved it by: the engine aims a moving sound at where it is about to be, so it is heard where it is. Just after a bounce it is out for a frame or two, so play the bounce as a sound of its own, at the point of contact. `travel: 1` adds the rise and fall in pitch of something passing.

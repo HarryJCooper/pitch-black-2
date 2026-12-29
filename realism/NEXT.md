@@ -2,7 +2,7 @@
 
 Harry's own remarks after listening go above everything here.
 
-1. **Told apart from real rooms.** A small model can tell our rooms from real ones 86 to 90 times in 100 (50 is guessing; real sets against each other are about 70). What gives ours away: too smooth late on, too much between 30 and 60 ms, too little between 3 and 8 ms, always fading in a straight line, and all alike. Real talkers walking about lose 2 to 3 dB more of their own rise and fall at 2 kHz than ours do.
+1. **Told apart from real rooms.** soundcheck/real/tell.py can still tell our rooms from real ones about 80 times in 100 (50 is guessing). What is left: too much between 15 and 60 ms from 1 kHz up, and early echoes that vary less from seat to seat than real ones. How loud a room should be next to a voice is open: a chapel measured with an all-round loudspeaker says ours is 3 dB too quiet, rooms measured with ordinary loudspeakers say it is right.
 2. **Room sound with a direction.** The tail is even all round. In a corridor it should be stronger along it.
 3. **Doorways, further.** doors.py is 3.3 dB off on average. The worst is a door leaf standing open between you and the talker (hallway from two): real rooms are 9 dB quieter in the bass there. Two things in a row are added up, not solved together, and a step of 5 dB is left where one thing takes over from another.
 4. **Score more of what isn't scored.** Corridors with turns, a talker turned away, and rooms next door through a closed door. Same rule: a licence that allows commercial use.
