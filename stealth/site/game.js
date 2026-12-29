@@ -5,7 +5,7 @@ const Hush={levels:[]};
 {
 const {World,Guard,RING,clamp,hyp,rnd,pick}=W;
 // Lines of Finn's that land on top of something loud.
-const LIFT={h_go:1.3,h_soft:1.3,h_clicks:1.3,f_ease:1.3,h_ease:1.3,f3_stone:2.6,b_huh2:1.6,d8_loft:1.7,d1_d:8,c6_a:3.6,c6_b:5,r4_b:7,r4_a:1.8,d4_b:1.5,d5_a:1.4,d_stone:1.3,f6_tape:2.6,f2_edge:4.2,f2_pipes:1.9,f2_in:2.2,d3_a:1.6,d3_c:2.6,w3_c:2.6,f0_good:1.45,f_stones:1.55,f_found:1.7,f5_focus:1.4,c_d3:8,e_d3:1.6,b_tank:1.8,b_tank2:1.8,d7_b:2.2,d7_c:2.4,d_no2:2.4,d7_a:2.2,c8_walk:1.5,lk_d3:3,lk_d2:1.9,lk_e2:1.9,h_again:1.6,b_no:1.9,b_huh:1.35,f6_after:1.6,f_tank_in:1.4,e7_a:1.7};
+const LIFT={h_go:1.3,h_soft:1.3,h_clicks:1.3,f_ease:1.3,h_ease:1.3,f3_stone:2.6,b_huh2:1.6,d8_loft:1.7,d1_d:8,c6_a:3.6,c6_b:5,r4_b:7,r4_a:1.8,d4_b:1.5,d5_a:1.4,d_stone:1.3,f6_tape:2.6,f2_edge:4.2,f2_pipes:1.9,f2_in:2.2,d3_a:1.6,d3_c:2.6,w3_c:2.6,f0_good:1.45,f_stones:1.55,f_found:1.7,f5_focus:1.4,c_d3:8,e_d3:1.6,b_tank:1.8,b_tank2:1.8,d7_b:2.2,d7_c:2.4,d_no2:2.4,d_no1:2.2,d7_a:2.2,c8_walk:1.5,lk_d3:3,lk_d2:1.9,lk_e2:1.9,h_again:1.6,b_no:1.9,b_huh:1.35,f6_after:1.6,f_tank_in:1.4,e7_a:1.7};
 class Stop extends Error{}
 const OUTSIDE=new Set(['heart','ring','woosh','radio_open','radio_cut']);
 const STEP={stone:['st_stone',10],grit:['st_grit',10],wet:['st_wet',10],metal:['st_metal',10],wood:['st_wood',10],tile:['st_stone',10],glass:['st_grit',10],soft:['st_soft',10],deep:['slap',8],mesh:['st_metal',10],mud:['st_soft',10],wrapped:['st_wrapped',10]};
