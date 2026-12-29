@@ -516,6 +516,10 @@ const PBWorld=(()=>{
   function tongue(ctx,skill=1){skill=clamp(skill,0,1);const key=Math.round(skill*20);let m=tongues.get(ctx);if(!m)tongues.set(ctx,m=new Map);if(m.has(key))return m.get(key);const sr=ctx.sampleRate,u=1-skill,n=Math.ceil(.02*sr),b=ctx.createBuffer(1,n,sr),d=b.getChannelData(0),down=Math.pow(1807/3505,u),fall=1570*Math.pow(560/1570,u);let top=0;
     [[3540,6.58,1.59],[5300,2.68,1.60],[6930,2.49,1.65],[9970,.868,1.72],[11880,1,1.39]].forEach(([f,g,p],i)=>{for(let j=0;j<n;j++)d[j]+=g*Math.cos(2*Math.PI*f*down*j/sr+p)*Math.exp(-(i?1570:fall)*j/sr)});
     for(let j=0;j<n;j++){d[j]*=Math.min(1,(j+1)/4)*Math.min(1,(n-j)/60);top=Math.max(top,Math.abs(d[j]))}for(let j=0;j<n;j++)d[j]*=.8*db(10*u)/top;m.set(key,b);return b}
+  /* A wall doesn't hand a click back as it was. Rough and never quite flat, it spreads it over a few thousandths of a second, so the answer changes the click you hear instead of repeating it. Three of them, so that two walls are never the same. Warmer than the click, as the top scatters away */
+  const spreads=new WeakMap();
+  function spreadOut(ctx,b,i){let l=spreads.get(b);if(!l)spreads.set(b,l=[]);if(l[i])return l[i];const sr=b.sampleRate,x=b.getChannelData(0),K=Math.round(.012*sr),n=x.length+K,o=ctx.createBuffer(1,n,sr),y=o.getChannelData(0),h=new Float32Array(K);let s=17+i*71,low=0,deep=0,a=0,z=0;for(let j=0;j<K;j++){s=(Math.imul(1664525,s)+1013904223)>>>0;h[j]=(s/2147483648-1)*Math.exp(-j/(.0028*sr))*Math.min(1,j/(.0008*sr))}h[0]=.8;
+    for(let j=0;j<x.length;j++)if(x[j])for(let k=0;k<K;k++)y[j+k]+=x[j]*h[k];const c=1-Math.exp(-2*Math.PI*800/sr);for(let j=0;j<n;j++){low+=c*(y[j]-low);deep+=c*(low-deep);y[j]=y[j]*.5+deep*6;z+=y[j]*y[j]}for(const v of x)a+=v*v;const g=Math.sqrt(a/(z||1));for(let j=0;j<n;j++)y[j]*=g;return l[i]=o}
   /* how a click is thrown: even within 30 degrees of straight ahead, some 6 dB down at the side, 15 behind */
   const thrown=(x,z,h)=>{const d=Math.hypot(x,z);if(d<.05)return 0;const t=Math.acos(clamp((x*Math.sin(h)-z*Math.cos(h))/d,-1,1))*180/Math.PI;return t<30?0:t<90?(t-30)/10:6+(t-90)/10};
   class World{
@@ -550,15 +554,15 @@ const PBWorld=(()=>{
     /* change something that answers: a pipe blocked at 12 metres, world.answer('culvert', {block: 12}) */
     answer(id,o){this.answers.get(id).set(o)}
     /* A click, and what comes back. One answer from each surface in plain view, from where it really is.
-       easy: 1 for a beginner, 0 as in life. It stretches the wait, lifts the answers, turns the click itself down and quietens everything else around the answers' pitch for a moment. Never which way they come from. Each can be set by itself */
-    click(o={}){if(!this.tree)throw new Error('Call load and listener before click');const c=this.ctx,e=this.ear,easy=clamp(o.easy??1,0,1),mine=o.x===undefined&&!o.follow,q=mine?e:{x:o.follow?.x??o.x,z:o.follow?.z??o.z},{stretch=1+3*easy,lift=(mine?17:6)*easy,self=8*easy,dip=9*easy,most=6,skill=mine?0:1,g=1,sound,easy:_,...rest}=o;
+       You hear one click, changed by what is around it, and not a click and then another: each answer is spread out, comes at its real time and stays under the click. easy: 0 as in life, 1 as clear as it gets without falling apart into an echo. Each part can be set by itself, never which way they come from */
+    click(o={}){if(!this.tree)throw new Error('Call load and listener before click');const c=this.ctx,e=this.ear,easy=clamp(o.easy??.6,0,1),mine=o.x===undefined&&!o.follow,q=mine?e:{x:o.follow?.x??o.x,z:o.follow?.z??o.z},{stretch=1,lift=(mine?14:4)*easy,self=3*easy,dip=0,ring=1+1.5*easy,most=6,skill=mine?0:1,g=1,sound,easy:_,...rest}=o;
       const b=sound?this.buffer(sound):tongue(c,skill),face=mine?e.h:rest.facing==='follow'?o.follow?.facing:rest.facing,sees=mine||this.space.see({x:e.x,z:e.z},q),direct=mine?0:Math.hypot(q.x-e.x,q.z-e.z),L=this.here.dead||!sees?[]:this.space.clicked(e,mine?e:q,easy);
-      const s=mine?this.mine(b,{echo:0,wet:.35/db(self),...rest,g:g*db(self)}):this.play(b,{ref:1,...rest,g,echo:L.length?0:1});
-      const out=[];let last=0,loudest=0;for(const a of L){const to=thrown(a.x-q.x,a.z-q.z,face??0),amp=g*(mine?.4:o.ref??1)*db(a.loss[0]-lift+(face==null||a.y>3?0:to))/Math.hypot(1.5,a.len)/* in life your own click is some 20 dB louder at your ears than the answer of a wall in reach */,plain=amp*db(Math.max(a.loss[1],a.loss[2]*.5+a.loss[1]*.5)-a.loss[0]);loudest=Math.max(loudest,plain);if(out.length>=most||plain<QUIET*2||plain<loudest*.03)continue;
+      const s=mine?this.mine(b,{echo:0,wet:.35*ring/db(self),...rest,g:g*db(self)}):this.play(b,{ref:1,...rest,g,echo:L.length?0:1});
+      const out=[];let last=0,loudest=0;for(const a of L){const at=thrown(a.x-q.x,a.z-q.z,face??0),to=mine&&at>0&&at<=6?at*(1-1.6*easy):at,/* a wall beside you is hardest to hear, and matters as much as one ahead, so it is brought up to it */late=(a.len-direct)/343*stretch,amp=g*(mine?.4:o.ref??1)*db(a.loss[0]-lift*clamp(1.6-late/.02,0,1)/* the ones that come late enough to stand apart are left as they are in life */+(face==null||a.y>3?0:to))/Math.hypot(1.5,a.len)/* in life your own click is some 20 dB louder at your ears than the answer of a wall in reach */,plain=amp*db(Math.max(a.loss[1],a.loss[2]*.5+a.loss[1]*.5)-a.loss[0]);loudest=Math.max(loudest,plain);if(out.length>=most||plain<QUIET*2||plain<loudest*.03)continue;
         const wait=Math.min(1.5,(a.len-direct)/343*stretch);last=Math.max(last,wait);out.push({...a,wait,g:amp,plain})}
       if(!out.length)return{sound:s,answers:[]};
-      const at=c.currentTime+(o.delay||0),n=c.createBufferSource();n.buffer=b;const V=out.map(a=>{const v=this.voice(this.clean()),d=c.createDelay(1.6);d.delayTime.value=a.wait;v.d=d;n.connect(d);d.connect(v.lp);v.g.gain.value=a.g;v.g.gain.want=a.g;this.aim(v,{x:a.x,z:a.z,seen:false},a.g,a.loss,0,true,a.y);v.pan.width.value=0;return v});
-      n.start(at);const over=Math.max(.02,at-c.currentTime+last+b.duration+.15);setTimeout(()=>{for(const v of V){v.d.disconnect();this.drop(v)}n.disconnect()},over*1000);
+      const at=c.currentTime+(o.delay||0),N=[0,1,2].slice(0,out.length).map(i=>{const n=c.createBufferSource();n.buffer=b.duration<.5?spreadOut(c,b,i):b;return n});const V=out.map((a,i)=>{const n=N[i%3];const v=this.voice(this.clean()),d=c.createDelay(1.6);d.delayTime.value=a.wait;v.d=d;n.connect(d);d.connect(v.lp);v.g.gain.value=a.g;v.g.gain.want=a.g;this.aim(v,{x:a.x,z:a.z,seen:false},a.g,a.loss,0,true,a.y);v.pan.width.value=0;return v});
+      for(const n of N)n.start(at);const over=Math.max(.02,at-c.currentTime+last+b.duration+.15);setTimeout(()=>{for(const v of V){v.d.disconnect();this.drop(v)}for(const n of N)n.disconnect()},over*1000);
       if(dip){const f=this.bell.gain,t=at+(mine?.004:direct/343);f.cancelScheduledValues(c.currentTime);f.setTargetAtTime(-dip,t,.004);f.setTargetAtTime(0,at+last+.03,.06)}
       return{sound:s,answers:out}}
     /* the answers go round the dip that makes room for them */
@@ -621,6 +625,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);return new World(ctx,o)}
-  return{create,World,ring,reply,wire,tongue,cutoff,version:'2.24'};
+  return{create,World,ring,reply,wire,tongue,cutoff,version:'2.25'};
 })();
 globalThis.PBWorld=PBWorld;

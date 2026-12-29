@@ -95,16 +95,19 @@ One click brings back one answer from each surface in plain view: from where it 
 - A `round` room gathers its answers: up to 10 dB louder in the middle, from both sides at once. Under the middle of one of the `domes` a click comes straight back down.
 - What the room does afterwards is still there, underneath, and tells its size.
 
-`easy` is one setting for the whole thing: 1, where it starts, for somebody new, 0 for as in life, and anything between as they learn. In life a wall you could touch answers after 6 thousandths of a second and some 20 dB under your own click, and beginners hear next to nothing in it. Each part can be set by itself:
+You hear one click, whose sound changes because of what is around you, and never a click and then a copy of it. (The first version made the answers later and louder than life. Harry: "it sounds like a bad delay effect".) So each answer comes at its real time, a few thousandths of a second for a wall in reach, is spread out as a rough wall spreads it, is warmer than the click, and stays under it. A wall close by makes the click fuller and firmer, a doorway hollow, open space thin.
 
-| | at `easy: 1` | what it does |
+`easy` is one setting for the whole thing: 0 as in life, .6 where it starts, 1 as clear as it gets while staying one click. Each part can be set by itself:
+
+| | at .6 | what it does |
 |---|---|---|
-| `stretch` | 4 | every answer waits this many times longer. One number for all, so nearer is always sooner |
-| `lift` | 17 dB (6 for somebody else's click) | answers louder |
-| `self` | 8 dB | the player's own click quieter |
-| `dip` | 9 dB | everything else quieter around 4 kHz until the last answer is in, a tenth of a second or two |
+| `lift` | 8 dB (2 for somebody else's click) | answers louder. Only those within about 30 thousandths of a second: walls further off, which could stand apart, stay as in life |
+| `self` | 2 dB | the player's own click quieter |
+| `ring` | 1.9 | how much of the click goes into the room, which is what tells its size |
+| `stretch` | 1 | times longer that every answer waits. Leave it at 1: anything more pulls them loose |
+| `dip` | 0 dB | everything else quieter around 4 kHz until the last answer is in |
 
-The direction is never touched, because that is the lesson.
+A wall beside the player is brought up towards one they face, which in life is easier to hear. The direction is never touched.
 
 `skill` is how good the clicker is: 1 is a blind expert's click, sharp and high, 0 a beginner's, longer, lower and 10 dB quieter. The player starts at 0, everybody else at 1. `sound` puts a recording in its place. `PBWorld.tongue(ctx, skill)` gives the click by itself.
 
