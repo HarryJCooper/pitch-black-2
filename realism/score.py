@@ -1,9 +1,9 @@
-"""How close is the engine to real rooms?   python realism/score.py [ENGINE_ROOT] [--out DIR] [--note TEXT]
+"""How close is the engine to real rooms?   python realism/score.py [ENGINE_ROOT] [--out DIR] [--quick]
 Puts one click through a model of each measured room at push 0 (as in life) and compares what comes out with the recording.
 Every difference is counted in steps a listener could just notice, so 1 is the edge of hearing and 0 is perfect. Lower is better.
 Then the rooms as the games use them (push 1) are held against what real rooms of the same length do."""
 import os;os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
-import sys,json,subprocess,multiprocessing,numpy as np,soundfile as sf
+import sys,re,json,subprocess,multiprocessing,numpy as np,soundfile as sf
 from concurrent.futures import ProcessPoolExecutor,ThreadPoolExecutor
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H)
 from measure import look,band,repeat,smear,B
@@ -40,10 +40,14 @@ def run(places,root,out,name,ref=None):
             plain={k:dict(v,part='straight',secs=1) for k,v in places.items() if not ref[v['ref']].get('iacc')};e=d+'-straight';click(plain,root,f,e);head=dict(zip(plain,t.map(apart,[(e,k) for k in plain])))
         json.dump(head,open(os.path.join(out,name+'-head.json'),'w'));return dict(zip(places,t.map(seen,[(d,k,head.get(k)) for k in places])))
 def main():
-    a=sys.argv[1:];out='/tmp/realism'
+    a=sys.argv[1:];out='/tmp/realism';quick='--quick' in a;a=[x for x in a if x!='--quick']
     if '--out' in a:i=a.index('--out');out=a[i+1];del a[i:i+2]
     root=os.path.abspath(a[0]) if a else os.path.dirname(H);os.makedirs(out,exist_ok=True)
-    R=json.load(open(H+'/measured.json'));S=json.load(open(H+'/rooms.json'));got=run(S,root,out,'rooms',R);all_=[]
+    R=json.load(open(H+'/measured.json'));S=json.load(open(H+'/rooms.json'))
+    # one particular room is held against the typical one of its size, not against a guess at its quirks. Whether the quirks are lifelike is for tell.py to say
+    for v in S.values():
+        for q in v['world']['rooms'].values():q['uneven']=0
+    got=run(S,root,out,'rooms',R);all_=[]
     print(f"{'':34s}"+''.join(f'{k:>8s}' for k in STEP))
     for k,v in S.items():
         o=steps(got[k],R[v['ref']])
@@ -69,7 +73,16 @@ def main():
     M=json.load(open(H+'/moving.json'));f=os.path.join(out,'moving.json');json.dump(M,open(f,'w'));d=os.path.join(out,'moving');subprocess.run(['node',os.path.join(H,'ir.cjs'),f,d],check=True,env={**os.environ,'ROOT':root},stdout=subprocess.DEVNULL)
     E={k:repeat(*sf.read(os.path.join(out,'games',k+'.wav'))) for k in P};E['tank']=repeat(*sf.read(d+'/tank.wav'),a=.2,b=1.4);jump=smear(*sf.read(d+'/walk.wav'))
     print('\nrepeats (real rooms .05 to .17): '+'  '.join(f'{k} {v:.2f}'+(f' every {t:.0f} ms' if v>.17 else '') for k,(v,t) in E.items())+f'\nwalking past a steady note: {jump:.0f} dB of something else')
-    mean['treble']=float(np.mean(g));mean['thin']=float(np.mean(thin));mean['air']=float(np.mean(over));mean['repeat']=float(np.mean([min(CAP,max(0,v-.17)/.05) for v,_ in E.values()]));mean['walk']=min(CAP,max(0,jump+36)/3);total=float(np.mean(list(mean.values())))
+    mean['treble']=float(np.mean(g));mean['thin']=float(np.mean(thin));mean['air']=float(np.mean(over));mean['repeat']=float(np.mean([min(CAP,max(0,v-.17)/.05) for v,_ in E.values()]));mean['walk']=min(CAP,max(0,jump+36)/3)
+    # the way sound gets about: round corners (against exact answers) and through doorways (against measured walks), 1 and 1.5 dB a step, and jumps of over 4 dB as you walk, one a minute being a step. And how long outdoor places ring
+    if quick:print('without corners, doorways and jumps')
+    else:
+        say=lambda *c:subprocess.run(c,capture_output=True,text=True).stdout
+        mean['corner']=float(re.search(r'typical miss, dB ([\d.]+)',say(sys.executable,H+'/corners.py',root+'/pb3d/world.js'))[1])
+        mean['door']=float(np.mean([float(x) for x in re.findall(r'overall ([\d.]+)',say(sys.executable,H+'/doors.py',root,'--out',out))]))/1.5
+        mean['outdoors']=float(re.search(r'outdoors ([\d.]+)',say(sys.executable,H+'/outdoors.py',root,'--out',out))[1])
+        mean['jump']=min(CAP,float(re.search(r'4 dB ([\d.]+)',say('node',H+'/../tests/jumps.cjs',root))[1])*1.5)
+    total=float(np.mean(list(mean.values())))
     print('\nsteps away from real: '+'  '.join(f'{k} {v:.2f}' for k,v in mean.items())+f'\nSCORE {total:.2f}   (0 is real, lower is better)')
     json.dump(dict(mean,score=total),open(out+'/score.json','w'))
 if __name__=='__main__':main()

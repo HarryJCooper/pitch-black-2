@@ -23,6 +23,7 @@ def main():
     all_ = [[], []]; t = pool()
     for k, w in D['walks'].items():
         m = np.array(w['levels']); s = np.array(list(t.map(heard, [f'{out}/doors/{k} {i}.wav' for i in range(len(w['z']))]))); z = np.array(w['z']); one = ' one' in k; home = z < -.4 if one else z > .4; away = z > .4 if one else z < -.4
+        home = home & (np.hypot(w['src'][0], z - w['src'][1]) > 1)  # right up against a loudspeaker the two can't be compared, and everything else is measured from here
         m = m - m[home].mean(0); s = s - s[home].mean(0); d = (s - m)[away]; all_[k.endswith('sight')].append(d)
         print(f'{k:26}', '   '.join(f'{SPANS[j]}: ' + ' '.join(f'{d[:, i, j].mean():+5.1f}' for i in range(3)) for j in range(3)))
         if v:

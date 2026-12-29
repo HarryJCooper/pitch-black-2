@@ -1,0 +1,269 @@
+{
+ "courtyard_corral": {
+  "kind": "courtyard",
+  "source": "Garcia-Quesada et al. 2026, Acoustics 8(4), 82 (Corral del Carbon, Granada, 15x15x10 m)",
+  "url": "https://doi.org/10.3390/acoustics8040082",
+  "ref": {
+   "T_oct": [
+    1.6,
+    1.28,
+    1.26,
+    1.1,
+    1.1,
+    1.01,
+    0.81,
+    0.66
+   ],
+   "T_1k": [
+    1.0,
+    1.2
+   ],
+   "C50": [
+    1.0,
+    2.5
+   ],
+   "C80": [
+    3.5,
+    5.5
+   ],
+   "G": [
+    8.5,
+    11.5
+   ],
+   "note": "T30 63 Hz to 8 kHz: 1.60, 1.28, 1.26, 1.10, 1.10, 1.01, 0.81, 0.66 s (measured, table 6). D50 59%, C80 4.37 dB (measured, tables 8 and 11). C50 1.71 dB and G 10.08 dB are from the authors' simulation. The real place has three storeys of galleries round a 15 m square opening, 21 m across and 4300 m3 in all; this plain box of 2250 m3 stands in for it, so the match is partly luck. check-yards.py is the better test. Other roofless places in table 6 do not ring longer at 63 Hz."
+  },
+  "world": {
+   "rooms": {
+    "r": {
+     "x": [
+      0,
+      15
+     ],
+     "z": [
+      0,
+      15
+     ],
+     "high": 10,
+     "open": "courtyard",
+     "wall": "brick",
+     "floor": "stone",
+     "full": 0,
+     "out": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "push": 0,
+  "secs": 3.5,
+  "from": {
+   "x": 7.5,
+   "z": 4.5,
+   "y": 1.5
+  },
+  "ear": {
+   "x": 7.5,
+   "z": 10.5,
+   "h": 0
+  }
+ },
+ "street_kervegan": {
+  "kind": "street",
+  "source": "Picaut et al. 2005, Appl. Acoust. 66(2) (Rue Kervegan, Nantes, 7.9x18 m); Lee & Kang 2015, Acta Acustica 101(1); Kang 2000, JASA 107(3)",
+  "url": "https://doi.org/10.1016/j.apacoust.2004.07.014",
+  "ref": {
+   "T_1k": [
+    0.9,
+    1.4
+   ],
+   "dSPL": [
+    2.0,
+    6.0
+   ],
+   "note": "7.90 m wide, 18 m high, 105 m long. T30 at 2.5 kHz goes from 1.23 s at 6 m to 1.36 s at 48 m, with the air's share taken out (Billon and Picaut, Acoustique et Techniques no. 62, no year on the copy read, figure 4e, read off the graph). The 2005 paper and the level range of +2 to +6 dB have not been read in full."
+  },
+  "world": {
+   "rooms": {
+    "r": {
+     "x": [
+      0,
+      7.9
+     ],
+     "z": [
+      0,
+      100
+     ],
+     "high": 18,
+     "open": "street",
+     "wall": "stone",
+     "floor": "stone",
+     "full": 0,
+     "out": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "push": 0,
+  "secs": 3.5,
+  "from": {
+   "x": 3.95,
+   "z": 45,
+   "y": 1.5
+  },
+  "ear": {
+   "x": 3.95,
+   "z": 55,
+   "h": 0
+  },
+  "url2": "https://www.bruit.fr/revues/78_13185.PDF"
+ },
+ "wood_koli": {
+  "kind": "wood",
+  "source": "Shelley, Murphy & Chadwick 2013, DAFx-13 (Koli National Park, Finland); Huisman & Attenborough 1991, JASA 90(5); Kaneko & Gamper 2021, IEEE MMSP",
+  "url": "https://eprints.whiterose.ac.uk/id/eprint/78001/",
+  "ref": {
+   "T30_1k": [
+    1.3,
+    1.7
+   ],
+   "T20_1k": [
+    0.5,
+    1.2
+   ],
+   "dSPL": [
+    0.5,
+    4.0
+   ],
+   "note": "Snow-covered birch and spruce, trunks 10 to 60 cm, 7 to 11 m from loudspeaker to microphone. T30 at 1 kHz 1.3 to 1.7 s, C50 highest at 125 Hz and lowest at 1 kHz (text, section 4). T30_oct and C50_oct: mean of the three sites read off figure 4, all-round source. Trees per square metre are not published: 0.18 is a guess.",
+   "T30_oct": [
+    0.12,
+    0.23,
+    0.52,
+    0.97,
+    1.52,
+    1.0,
+    0.49,
+    0.38
+   ],
+   "C50_oct": [
+    24,
+    32,
+    25.5,
+    22,
+    13,
+    14,
+    19,
+    20.5
+   ]
+  },
+  "world": {
+   "rooms": {
+    "r": {
+     "x": [
+      -80,
+      80
+     ],
+     "z": [
+      -80,
+      80
+     ],
+     "high": 18,
+     "open": "wood",
+     "trees": 0.18,
+     "trunk": 0.18,
+     "floor": "cloth",
+     "full": 0,
+     "out": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "push": 0,
+  "secs": 3.5,
+  "from": {
+   "x": 0,
+   "z": -5,
+   "y": 1.5
+  },
+  "ear": {
+   "x": 0,
+   "z": 5,
+   "h": 0
+  }
+ },
+ "open_ground": {
+  "kind": "open",
+  "source": "Free field over flat earth (control: open:true with nothing near must stay almost silent)",
+  "url": "",
+  "ref": {
+   "DRR_1k_min": 8.0,
+   "dSPL_max": 1.5,
+   "note": "Almost silent tail (unchanged from original-world.js)"
+  },
+  "world": {
+   "rooms": {
+    "r": {
+     "x": [
+      -30,
+      30
+     ],
+     "z": [
+      -30,
+      30
+     ],
+     "open": true,
+     "floor": "earth",
+     "out": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "push": 0,
+  "secs": 2.0,
+  "from": {
+   "x": 0,
+   "z": 0,
+   "y": 1.5
+  },
+  "ear": {
+   "x": 0,
+   "z": 6,
+   "h": 0
+  }
+ }
+}

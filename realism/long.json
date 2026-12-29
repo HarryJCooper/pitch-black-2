@@ -1,0 +1,25 @@
+{
+ "about": "Measured in real long places, read off the authors' graphs by eye: about 0.1 s for decay in the tunnel, 0.02 s in the corridor, 0.5 dB for level.",
+ "tunnel": {
+  "where": "Western Harbour Crossing, Hong Kong: road tunnel, concrete, closed at night",
+  "size": [12.5, 5.8, 2000],
+  "from": "Lam Pou-man, MPhil thesis, Hong Kong Polytechnic University 2005, figure 2.9 (EDT, listener on the centre line). Li and Iu, J. Acoust. Soc. Am. 117, 1138 (2005), figures 7 and 8 (level)",
+  "thirds": [100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000],
+  "edt": {
+   "15": [5.0, 4.2, 4.15, 4.5, 4.1, 3.8, 4.05, 3.8, 3.7, 3.0, 3.2, 3.6, 3.7, 3.6, 3.0, 2.4, 2.6],
+   "50": [4.75, 4.15, 3.6, 4.05, 3.8, 4.25, 4.2, 4.0, 3.35, 3.7, 3.2, 3.9, 3.9, 3.95, 3.6, 3.0, 2.75],
+   "75": [4.45, 4.35, 3.2, 3.2, 4.0, 4.4, 5.15, 4.3, 3.45, 3.45, 3.1, 2.95, 3.6, 4.0, 3.7, 3.05, 2.95],
+   "150": [4.5, 4.6, 4.8, 3.35, 3.9, 4.0, 4.3, 4.35, 4.15, 3.75, 3.2, 3.2, 2.95, 2.75, 3.05, 3.0, 2.8]},
+  "level_from_10m": {
+   "250": [-4, -6, -11.5, -9.5, -8.5, -7.7, -7.3, -7, -6.5, -7.5, -8.7, -11, -13.5, -13.8, -14.3, -18, -17.3],
+   "350": [-6.3, -8.5, -12, -11, -10, -9.2, -10.2, -9.3, -9, -9.7, -12.3, -14.8, -17.5, -18, -16.8, -21.2, -20]}},
+ "corridor": {
+  "where": "corridor, Department of Mechanical Engineering, Hong Kong Polytechnic University: hard walls, carpet, metal ceiling",
+  "size": [1.53, 2.45, 35.6],
+  "from": "the same thesis, figure 2.13 (RT30, loudspeaker 4 m from one end)",
+  "thirds": [100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000],
+  "rt30": {
+   "16": [0.48, 0.45, 0.29, 0.5, 0.61, 0.52, 0.48, 0.56, 0.45, 0.41, 0.54, 0.53, 0.61, 0.46, 0.43, 0.42, 0.39],
+   "24": [0.61, 0.73, 0.55, 0.59, 0.75, 0.58, 0.54, 0.52, 0.48, 0.46, 0.43, 0.55, 0.49, 0.46, 0.38, 0.43, 0.43],
+   "28": [0.65, 0.71, 0.55, 0.54, 0.73, 0.63, 0.68, 0.54, 0.52, 0.49, 0.5, 0.66, 0.4, 0.45, 0.41, 0.39, 0.34]}},
+ "sydney": {"where": "Sydney Harbour Tunnel: road tunnel, asphalt, painted concrete and glazed panels, closed at night", "size": [8.35, 4.98, 2300], "from": "Ridley and Spearritt, Evaluation of speech transmission in a road tunnel, Proceedings of ACOUSTICS 2011, paper 137, tables 7 and 8 (printed figures). Back to back loudspeakers, model and height not given", "octaves": [125, 250, 500, 1000, 2000, 4000], "drop_from_5m": {"15.6": [7.6, 6.8, 5.3, 6.3, 6.9, 8.1], "23.6": [7.7, 7.5, 6.8, 7.5, 7.4, 9.1], "68": [11.1, 9.9, 10.0, 10.2, 11.2, 13.2], "118": [12.3, 11.1, 11.6, 11.8, 13.5, 17.6]}, "t60": {"15.6": [9.1, 7.6, 5.6, 5.6, 4.3, 2.7], "23.6": [10.2, 6.8, 5.7, 5.5, 4.1, 2.6], "68": [9.8, 7.1, 5.9, 5.5, 4.3, 2.7], "118": [8.9, 6.5, 5.8, 5.7, 4.3, 2.7]}}}

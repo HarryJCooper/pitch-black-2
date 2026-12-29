@@ -31,4 +31,9 @@ s.set(1);let t0=process.hrtime.bigint();for(let i=0;i<300;i++){const t=s.from(P(
 /* a door that swings into a room hides what stands behind its leaf, bit by bit as it opens, and is not bumped into */
 {const w=new Space({rooms:{a:{x:[-4,4],z:[-5,0]},b:{x:[-6,6],z:[0,5]}},doors:[{id:'d',a:'a',b:'b',x:0,z:0,w:.9,kind:'door',open:0,swing:'b',hinge:0}]},1),l=o=>{w.door('d',o);return w.route(w.from(P(.6,.5)),P(-1.6,.5)).loss[1]},v=[0,.5,.6,.8,1].map(l);
  console.log('behind a door leaf as it opens',v.map(x=>x.toFixed(1)).join(' '));assert(v[1]-v[0]<.5&&v[4]>4&&v.every((x,i)=>!i||x>=v[i-1]-.01)&&w.clear(-.47,.5));assert.throws(()=>new Space({rooms:{a:{x:[-4,4],z:[-5,0]},b:{x:[-6,6],z:[0,5]}},doors:[{a:'a',b:'b',x:0,z:0,kind:'door',swing:'c'}]}))}
+/* outdoors: more walls ring longer, a field has none of it, and sound carries down a tunnel */
+{const O=open=>new Space({rooms:{r:{x:[-8,8],z:[-30,30],high:12,wall:'brick',floor:'stone',open}}},1).byId.r,yard=O('courtyard'),street=O('street'),wood=O('wood');
+ console.log('courtyard, street, wood ring',[yard,street,wood].map(r=>r.T[1].toFixed(2)).join(' '));assert(yard.T[1]>street.T[1]&&[yard,street,wood].every(r=>r.T.concat(r.E,r.tone).every(v=>Number.isFinite(v)&&v>0)));
+ const far=len=>{const g=new Space({rooms:{t:{x:[-3,3],z:[-len,0],high:5,wall:'concrete',floor:'concrete',secs:4}}},0),t=g.from(P(0,-1));return g.arrive(t,P(0,-29)).far};assert(far(400)>far(30));
+ const d=new Space({rooms:{a:{x:[-4,4],z:[-5,0]},b:{x:[-4,4],z:[0,5]}},doors:[{id:'d',a:'a',b:'b',x:0,z:0,w:1,kind:'door',open:.33}]},0).doors[0].loss[1];assert(d>1&&d<6,'a door a third open')}
 assert(s.clear(0,0)&&!s.clear(3,0)&&!s.clear(-4,-10));console.log(s.around(0,-5));console.log('ok');
