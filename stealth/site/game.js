@@ -95,23 +95,43 @@ class Game{
   /* The Listener. He is a man in the room like anyone else: his voice and his clicks go through the same air as everything, so a wall dulls him and a hall carries him.
      He speaks up with distance, the way people do, and a little more when there is a wall between you, but never enough to hide it. */
   loud(G,least=.45){const w=this.w,m=w.me,d=hyp(G.x-m.x,G.z-m.z),c=w.floors(G,m)?w.boards(G,m):w.carries(G,m);return clamp(Math.max(least,.095*d,G.plain?0:Math.min(.15*d,.035/Math.max(1e-4,c))),least,30);}
-  async say(k,o={}){const {gap=.35,...q}=o;await this.until(()=>!this.now&&!this.onAir&&!this.busy,25);const s=this.now=this.speak(k,q);await this.until(()=>this.now!==s||this.t>=s.end);if(this.now===s)this.now=null;this.quietAt=this.t;if(this.guide)this.guide.next=Math.max(this.guide.next,this.t+3);await this.wait(gap);}
+  async say(k,o={}){const {gap=.35,...q}=o;await this.until(()=>!this.now&&!this.onAir&&!this.busy,25);const s=this.now=this.speak(k,q);await this.until(()=>this.now!==s||this.t>=s.end);if(this.now===s)this.now=null;this.quietAt=this.t;if(this.guide){this.guide.next=Math.max(this.guide.next,this.t+3);if(s.who==='li')this.guide.told=this.t;}await this.wait(gap);}
   // His click, always the same one. The walls round him answer it too.
   tongue(n=1,at=this.guide,g=1){for(let i=0;i<n;i++)this.wait(i*1.15).then(()=>this.M.click({follow:at,x:at.x,z:at.z,facing:Math.atan2(this.w.me.x-at.x,-(this.w.me.z-at.z)),guide:!at.plain,ref:2,g:1.25*g*this.loud(at,.6),wet:1}),()=>{});this.note('tongue',{n});}
-  // Goes on ahead. You can hear him go: cloth, and a click every so often once he has shown you those.
-  go(x,z,v=1.5){const G=this.guide;G.way=this.w.route(G,{x,z});if(!G.way.length)G.way=[{x,z}];G.v=v;return this.until(()=>!G.way.length);}
-  meet(r=2.7){const G=this.guide;return this.until(()=>{const m=this.w.me;return !G.way.length&&hyp(G.x-m.x,G.z-m.z)<r&&this.open()&&!this.busy;});}
+  /* Goes on ahead. He never just leaves: he has always either said where he is off to, or says so now, and if it isn't safe to talk he gives two clicks. Then you hear him go:
+     his feet, and his radio going with him. */
+  go(x,z,v=1.35,o={}){
+    const G=this.guide,m=this.w.me;G.way=this.w.route(G,{x,z});if(!G.way.length)G.way=[{x,z}];G.v=v;
+    let len=0,a=G;for(const p of G.way){len+=hyp(p.x-a.x,p.z-a.z);a=p;}if(len>3)G.away=true;
+    if(len>3&&!o.told&&!this.L.alone&&hyp(G.x-m.x,G.z-m.z)<6&&this.t-(G.told??-9)>6){G.told=this.t;if(G.on&&!this.now){this.say(this.cycle(['mv_1','mv_2']),{low:true}).catch(()=>{});G.hold=this.t+1.5;}else{this.tongue(2);G.hold=this.t+1.7;}}
+    return this.until(()=>!G.way.length);}
+  async meet(r=2.3){const G=this.guide;await this.until(()=>{const m=this.w.me;return !G.way.length&&hyp(G.x-m.x,G.z-m.z)<Math.min(r,2.4)&&this.open()&&!this.busy;});if(G.away)await this.found();}
+  /* You have reached him. Always the same: his hand on your shoulder, twice, and then he winds his radio, and it comes up bright beside you. A word with it, if it is safe to talk. */
+  async found(){
+    const G=this.guide;G.away=false;this.note('found',{who:'li'});this.own('hand_pat',.95,{x:.12,z:.05,y:-.2,wet:.3});await this.wait(.75);if(G.dead)return;this.fx('radio_wind',{follow:G,y:-.3,g:G.on?1.5:.8,ref:2.4,wet:.4});
+    G.bright=this.t+3.2;await this.wait(1.35);G.finds=(G.finds||0)+1;if(G.on&&!G.dumb&&(G.finds<5||G.finds%2)){await this.say(this.cycle(['fd_1','fd_2']),{low:true,gap:.5});G.told=this.t;}}
+  /* His radio. A small one, on his belt, and it is on whenever nobody who minds could hear it: so while it plays, come. He hears a warden before you do, and turns it off. When the music stops, you stop.
+     What a warden could hear is worked out like everything else, so a bell hides it too. */
+  tune(dt){
+    const G=this.guide,w=this.w,L=this.L;if(!G||L.noRadio)return;
+    if(!G.src){G.on=!L.radioOff;G.lv=G.on?1:0;G.src=this.fx('radio_music',{follow:G,y:-.45,g:1,ref:2.2,wet:.7,loop:true,guide:true,level:0,bus:'amb'});}
+    if((G.ear=(G.ear||0)-dt)<0){G.ear=.2;let n=0;for(const q of w.guards)if(!q.off&&!q.deaf)n=Math.max(n,w.reach(G,q,2.6,'click'));
+      const want=G.dead||G.mute?false:n<(G.on?1:.6);if(!want)G.safe=0;else G.safe=(G.safe||0)+.2;
+      if(G.on&&!want&&!G.dead||!G.on&&want&&G.safe>(w.masks.some(k=>k.level>.3)?.15:3.2)){G.on=!G.on;this.fx('radio_sw',{follow:G,y:-.4,g:1*Math.min(2,this.loud(G)),ref:2.4,wet:.5});this.note('radio',{on:G.on});}}
+    const near=this.t<(G.bright||0)?1.7:1,far=clamp(.09*hyp(G.x-w.me.x,G.z-w.me.z),.62,1.9),to=G.on?(G.low?.22:1)*near*far*(L.radioG||1):0;
+    G.lv+=clamp(to-G.lv,-dt*(G.dead?.16:G.on?1.2:9),dt*2.2);if(G.src.e)G.src.e.guide=!G.plain;if(G.src.twin?.e)G.src.twin.e.guide=!G.plain;G.src.level=G.lv<.004?0:G.lv;
+  }
   open(){const m=this.w.me,G=this.guide;return this.w.line(G,m,.08);} // nothing solid between you
   lead(dt){
     const G=this.guide,w=this.w,m=w.me;if(!G||this.busy)return;G.room=w.roomAt(G.x,G.z,G.room);
-    if(G.way.length){let d=G.v*dt;while(d>0&&G.way.length){const p=G.way[0],r=hyp(p.x-G.x,p.z-G.z);if(r<=d){G.x=p.x;G.z=p.z;d-=r;G.way.shift();}else{G.facing=Math.atan2(p.x-G.x,-(p.z-G.z));G.x+=(p.x-G.x)/r*d;G.z+=(p.z-G.z)/r*d;d=0;}}
-      if((G.rub=(G.rub??0)-dt)<0){G.rub=rnd(.7,.95);this.fx('cloth',{follow:G,y:-.5,g:.5*this.loud(G),ref:2,wet:.6,rate:rnd(.8,1)});}}
+    if(G.way.length&&this.t>=(G.hold||0)){let d=G.v*dt;while(d>0&&G.way.length){const p=G.way[0],r=hyp(p.x-G.x,p.z-G.z);if(r<=d){G.x=p.x;G.z=p.z;d-=r;G.way.shift();}else{G.facing=Math.atan2(p.x-G.x,-(p.z-G.z));G.x+=(p.x-G.x)/r*d;G.z+=(p.z-G.z)/r*d;d=0;}}
+      if((G.rub=(G.rub??0)-dt)<0){G.rub=.72/G.v*rnd(.96,1.04);this.fx(this.any('st_soft',10),{x:G.x,z:G.z,room:G.room,y:-1.4,g:1.1*Math.min(3,this.loud(G)),ref:2.4,wet:.8,rate:rnd(.9,.96)});if((G.rubs=(G.rubs||0)+1)%2)this.fx('cloth',{follow:G,y:-.5,g:.45*this.loud(G),ref:2,wet:.6,rate:rnd(.8,1)});}}
     else{const a=Math.atan2(m.x-G.x,-(m.z-G.z))-(G.facing||0);G.facing=(G.facing||0)+clamp(Math.atan2(Math.sin(a),Math.cos(a)),-dt*4,dt*4);}
-    if(G.quiet||this.now||this.onAir)return;
+    if(G.quiet||this.now||this.onAir||this.t<(G.hold||0))return;
     if(G.answer&&this.t>G.answer){G.answer=0;if(G.clicks){this.tongue();G.next=this.t+2.3;}return;}
     if(this.t<G.next)return;const d=hyp(G.x-m.x,G.z-m.z);
-    if(G.clicks){this.tongue();G.next=this.t+(d<2.7?6:G.way.length?1.7:2.4);if(!G.calls||(G.n=(G.n||0)+1)%6)return;}
-    if(G.way.length||d<3||this.queue.length)return;const k=this.cycle(G.calls||['o_here','o_here2','o_here3']);this.now=this.speak(k);if(!G.clicks)G.next=this.now.end+rnd(5.5,8);
+    if(G.clicks){this.tongue();G.next=this.t+(G.on?(d<2.7?14:9):d<2.7?6:G.way.length?1.7:2.4);if(!G.calls||(G.n=(G.n||0)+1)%6)return;}
+    if(G.way.length||d<3||this.queue.length)return;const k=this.cycle(G.calls||['o_here','o_here2','o_here3']);this.now=this.speak(k);if(!G.clicks)G.next=this.now.end+(G.on?rnd(13,17):rnd(5.5,8));
   }
   throwStone(side){
     const w=this.w,m=w.me;if(this.t<(this.throwAt||0)||this.stone)return;
@@ -257,6 +277,7 @@ class Game{
       this.heartT=(this.heartT||0)-dt;if(danger>.1&&this.heartT<=0){this.heartT=1.15-.5*danger;this.own('heart',.10+.26*danger,{wet:0});}
     }else for(const mk of w.masks)mk.update?.(dt,w);
     for(const mk of w.masks){if(mk.src)mk.src.level=mk.level;}
+    if(!this.ended)this.tune(dt);
     for(const g of w.guards)if(g.air)this.air(g,dt);
     for(const e of w.events.splice(0))this.event(e);
     this.lead(dt);this.voices();this.L.tick?.(this,dt);

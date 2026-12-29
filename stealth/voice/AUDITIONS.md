@@ -132,3 +132,10 @@ Sixties, precise, only ever heard over a walkie-talkie.
 | z_1 | Listener | Go on, then. They'll follow you. | In the dormitory again, from the door, a whisper. |
 | c_touch | Controls | Slide a finger up to walk, and further up to hurry. Slide it left or right to turn. Lift it to stop. Keep it still to hold your breath and listen. Flick down to click your tongue. The nearer a wall is, the more it changes the click. Flick left, right or up to throw a stone, when you have some. Walk gently into a shut door to ease it open, and stop when the hinge winds up. Tap to use something. Two fingers together pause. | The game's own voice, reading the controls. Clear, friendly, unhurried. |
 | c_keys | Controls | W walks, and Shift makes you hurry, which is louder. A and D turn you. Hold Space to hold your breath and listen. C clicks your tongue. The nearer a wall is, the more it changes the click. Q, R and T throw a stone left, right and ahead, when you have some. Walk gently into a shut door to ease it open, and stop when the hinge winds up. E uses something. Escape pauses. | As above. |
+| fd_1 | Listener | You found me. | Close, a hand on your shoulder. Warm, short, pleased every time. |
+| fd_2 | Listener | Here I am. | Close, a hand on your shoulder. Warm, easy. |
+| mv_1 | Listener | On we go. Stay on the music. | Close, low, already turning to leave. |
+| mv_2 | Listener | Next one. Come on. | Close, low, already turning to leave. |
+| rd_1 | Listener | That's my radio. Wherever it is, I am. | Close. Fond of the thing, a bit proud. |
+| rd_2 | Listener | I turn it off when there's one near. So when the music stops, you stop. | A whisper. The most useful thing he will ever tell you. |
+| rd_dead | Listener | Did the music stop? ...I never heard it stop. | Very quiet. He has only just understood it himself. |
