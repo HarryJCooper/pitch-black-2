@@ -1,5 +1,7 @@
 # Along a tunnel and a corridor
 
+> **Checked at the source.** Hong Kong decay and corridor: read against the thesis's figures 2.9 and 2.13. Hong Kong levels: Li and Iu's figures 7 and 8. Sydney: tables 7 and 8, every number. The graphs are read by eye, to about 0.1 s in the tunnel, 0.02 s in the corridor and 0.5 dB.
+
 `python realism/check-long.py ENGINE_ROOT` compares the engine with measurements at known distances in three real places (long.json): a 2 km concrete road tunnel in Hong Kong, 15 to 350 m from the source, the Sydney Harbour Tunnel, 15.6 to 118 m, and a 36 m corridor, 16 to 28 m. The Sydney values are printed in tables; the others are read off published graphs. No sound recording with a usable licence has been found.
 
 Typical miss over 125 Hz to 4 kHz:

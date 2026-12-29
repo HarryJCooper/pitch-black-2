@@ -1,5 +1,9 @@
 # Published Room Sizes for the Aalto University OK5 Dataset (`zenodo.org/records/18622201`)
 
+> **Checked at the source:** distances for all 25 rooms (DAGA 2026, table 1) and the heights 2.8, 2.9 and 14.4 m (the drawings in Zenodo 7848561). Lengths and widths were measured again on the floor plan and agree within about 5%, except E306a and E306b, which are too small on the plan to measure that closely, and stairway_second_floor_2, whose shape is irregular.
+>
+> **Not checked:** the lecture hall's floor area and seats, room codes, furniture, and which older drawing belongs to which room.
+
 All 25 `building_*` rooms in [`realism/measured.json`](measured.json) (including the 7 rooms marked `"size": "guessed"` in [`realism/rooms.json`](rooms.json)) come from the **OK5** dataset, recorded inside **Otakaari 5 (OK5 / A Grid / Aalto Acoustics Lab, building code `R004`), 02150 Espoo, Finland**.
 
 Machine-readable published-only data is stored in [`realism/sizes.json`](sizes.json).

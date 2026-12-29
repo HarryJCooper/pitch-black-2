@@ -1,5 +1,9 @@
 # Commercially Usable Measured Impulse Response Datasets
 
+> **Not checked at the source unless listed here. Don't tune to anything else on this page.** Antigravity agents wrote it, and one of them later made up part of a table (see the end). From now on every number needs its page or figure, and nothing is used until a person or Claude has read it there or matched it to a second source.
+>
+> Read at the source: the wide, low places at the end of this page. The numbers our own checks use have their own list in LONG.md, SIZES.md and UNSCORED.md. Everything else here (licences, sizes, distances, microphones) is an agent's word: open the dataset's page before using it.
+
 Research survey of measured acoustic impulse response (IR / RIR / BRIR / SRIR) datasets whose licence permits commercial use (CC BY, CC BY-SA, CC0, MIT, Apache 2.0). Non-commercial (`NC`), unclear, and simulated-only datasets are excluded (see the [Excluded and Unverifiable Candidates](#excluded-and-unverifiable-candidates) section at the bottom).
 
 Every dataset below was checked by opening its own canonical web page (and, where hosted on Zenodo/Figshare/GitHub, its metadata endpoint) without downloading any audio. Fields that could not be confirmed from the dataset's own page or linked documentation/papers are marked **Could not confirm**.
