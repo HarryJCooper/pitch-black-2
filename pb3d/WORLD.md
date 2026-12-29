@@ -113,7 +113,7 @@ You hear one click, whose sound changes because of what is around you, and never
 
 A wall beside the player is brought up towards one they face, which in life is easier to hear. In a small room, where answers add up, all of them together are held under the click, and so are those of somebody else's click. The direction is never touched.
 
-The later an answer comes, the quieter it has to be to stay part of the click. So each is held to a line, both measured by their loudest thousandth of a second: 3 dB under the click up to 6 thousandths late, 7 at 9, 11 at 12, 14 at 15, 20 at 20, 25 at 30, 36 from 60 on. None is ever turned down below what it is in life. That means a wall more than about 3 metres off can hardly be heard in a click, as for most people in life, so don't build a lesson on one. `tests/apart.cjs` checks it.
+The later an answer comes, the quieter it has to be to stay part of the click. So each is held to a line, both measured by their loudest thousandth of a second: 3 dB under the click up to 6 thousandths late, 7 at 9, 11 at 12, 14 at 15, 20 at 20, 25 at 30, 36 from 60 on. None of the player's own is ever turned down below what it is in life. That means a wall more than about 3 metres off can hardly be heard in a click, as for most people in life, so don't build a lesson on one. `tests/apart.cjs` checks it.
 
 Somebody else's click is as loud whichever way they face, at `easy: 1`. In life it would be drowned by its own echoes when they face away, which is no use to follow.
 

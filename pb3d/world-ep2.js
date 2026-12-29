@@ -9,6 +9,8 @@
    If anything here fails, the chapter carries on with the old sound by itself. */
 'use strict';
 (()=>{
+  /* the same as in world.js: Safari's engine forgets where a volume is heading unless the node points to it */
+  const held=n=>{n.held=[n.gain,n.frequency,n.positionX,n.positionY,n.positionZ];return n;};
   const CHAPTERS={nave:true,crypt:true,bells:true};
   const KEY='pbcommercial.oldsound',{db}=PBSpace,{cutoff}=PBWorld,clamp=PB.clamp;
   const old=new Set((new URLSearchParams(location.search).get('oldsound')||(()=>{try{return localStorage.getItem(KEY)}catch{return ''}})()||'').split(',').filter(Boolean));
@@ -42,7 +44,7 @@
       if(speed)this.setLight(true);else throw new Error('this device cannot keep up');
     }
     voice(){
-      const c=this.ctx,lp=c.createBiquadFilter(),g=c.createGain(),pan=PBHRTF.create(c,{n:'room'})||PB.standardPanner(c);
+      const c=this.ctx,lp=held(c.createBiquadFilter()),g=held(c.createGain()),pan=held(PBHRTF.create(c,{n:'room'})||PB.standardPanner(c));
       lp.type='lowpass';lp.Q.value=-3;g.gain.value=0;
       lp.connect(g);g.connect(pan.input||pan);pan.connect(this.out);this.voices++;
       return {lp,g,pan};
@@ -173,8 +175,8 @@
     let send=st.sends.get(room);
     if(!send){
       if(g<8e-4)return;
-      send=world.ctx.createGain();send.gain.value=0;
-      const lp=send.lp=world.ctx.createBiquadFilter();lp.type='lowpass';lp.Q.value=-3;lp.frequency.value=20000;
+      send=held(world.ctx.createGain());send.gain.value=0;
+      const lp=send.lp=held(world.ctx.createBiquadFilter());lp.type='lowpass';lp.Q.value=-3;lp.frequency.value=20000;
       s.input.connect(lp);lp.connect(send);send.connect(world.room(room).bus);
       st.sends.set(room,send);joined.add(s);snap=true;
     }

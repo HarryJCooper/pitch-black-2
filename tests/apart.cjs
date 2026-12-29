@@ -13,9 +13,10 @@ const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','
  for(const d of [1,1.5,2,2.6,3.4,5])seen.push(await go('wall '+d,board(d),[0,0,0]));for(const d of [1,1.5,2,3])seen.push(await go('side '+d,board(d),[0,0,Math.PI/2]));
  for(const z of [-3,-2,-1,0])seen.push(await go('6x8 '+(z+4)+' m from the end',{rooms:{a:room(6,8)}},[0,z,0]));seen.push(await go('4x5',{rooms:{a:room(4,5)}},[0,0,0]));seen.push(await go('real 6x8',{rooms:{a:room(6,8)}},[0,-2,0],{easy:0}));
  for(const facing of [0,Math.PI])for(const easy of [1,0])seen.push(await go('him 6x12 facing '+(facing?'me':'away')+' easy '+easy,{rooms:{a:room(6,12)}},[0,4,0],{x:0,z:0,facing,easy}));
+ /* and where the Antigravity thread found late ones */
+ for(const [me,him,facing] of [[3,-1,0],[5,1,0],[5,-3,0],[1,-3,Math.PI]])seen.push(await go('him 6x12, '+me+' and '+him+', facing '+(facing?'me':'away'),{rooms:{a:room(6,12)}},[0,me,0],{x:0,z:him,facing}));
  /* the most each may be, by how late it is, from studies of when an echo comes apart from its sound; and a little over, for what the two ears add */
  const LINE=[[6,-3],[9,-7],[12,-11],[15,-14],[20,-20],[30,-25],[40,-30],[60,-36]],line=t=>{if(t<=6)return -3;for(let i=1;i<8;i++)if(t<=LINE[i][0]){const [a,u]=LINE[i-1],[b,v]=LINE[i];return u+(v-u)*(t-a)/(b-a)}return -36};
- let bad=0;for(const {n,g} of seen){const real=/easy 0|real/.test(n),him=n.startsWith('him');console.log((n+(real?' (not held to it)':'')).padEnd(44),g.map(x=>x.ms.toFixed(0)+' ms '+x.level.toFixed(1)).join('  '));
-  /* the wall somebody faces as they click is never turned down below life, so theirs gets more room */
-  if(!real)for(const x of g)if(x.level>line(x.ms)+(him?10:2.5)&&x.level>-30){bad++;console.log('  too loud: '+x.ms.toFixed(0)+' ms, '+x.level.toFixed(1)+' dB, should be '+line(x.ms).toFixed(1))}}
+ let bad=0;for(const {n,g} of seen){const real=/easy 0|real/.test(n);console.log((n+(real?' (not held to it)':'')).padEnd(44),g.map(x=>x.ms.toFixed(0)+' ms '+x.level.toFixed(1)).join('  '));
+  if(!real)for(const x of g)if(x.level>line(x.ms)+2.5&&x.level>-30){bad++;console.log('  too loud: '+x.ms.toFixed(0)+' ms, '+x.level.toFixed(1)+' dB, should be '+line(x.ms).toFixed(1))}}
  console.log(bad?bad+' wrong':'ok');process.exitCode=bad?1:0;await b.close();srv.close()});
