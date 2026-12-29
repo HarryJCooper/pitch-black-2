@@ -131,7 +131,7 @@ Sixties, precise, only ever heard over a walkie-talkie.
 
 ## Recorded
 
-**Pike's 13 lines and the Sister's 4** are done, in `picks/`. Both are designed voices, copied from no real person, made with models released under Apache 2.0: Pike with VoxCPM2, a warden in his forties from Birmingham; the Sister designed with Qwen3-TTS and spoken with VoxCPM2. Each is the take, of five, that a speech checker heard word for word and that sounded most like its own speaker. For `pk_huh1`, which has no words, it is the likeliest one heard as "Hmm?".
+**All 20 of Pike's lines and all 6 of the Sister's** are done, in `picks/`. Both are designed voices, copied from no real person, made with models released under Apache 2.0: Pike with VoxCPM2, a warden in his forties from Birmingham; the Sister designed with Qwen3-TTS and spoken with VoxCPM2. Each is the take, of five, that a speech checker heard word for word and that sounded most like its own speaker. For `pk_huh1`, which has no words, it is the likeliest one heard as "Hmm?".
 
 The Sister's lines are dry in `picks/dry/` and have been through the walkie-talkie in `picks/` with `over_radio.py`, which takes its speaker and hiss from a real one (Motorola GP3688 by stondi, Freesound 235431, CC0). The game still adds the button and the squelch.
 
