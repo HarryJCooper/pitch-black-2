@@ -340,7 +340,7 @@ PB.epicParts.push(api=>{
     const PIPES=[{id:'pipe0',x:-10.4,z:-7.6,rate:.82},{id:'pipe1',x:10.4,z:-18,rate:1},{id:'pipe2',x:-10.4,z:-29,rate:.7}],HOOKS={id:'hooks',x:10.4,z:-30},LADDER={x:0,z:-31};
     const drips=PIPES.map((p,i)=>play('lw_drip',{x:p.x,z:p.z,g:.5,ref:4,rate:.8+.12*i,wet:.7,loop:true}));
     let free=true,struck=-99,hooks=now()+4;S.surveyLandmarks=[{id:'hooks',title:'Something hanging',x:HOOKS.x,z:HOOKS.z,found:false}];
-    const quiet=quietGround(map,{posts:[{x:-3,z:-18},{x:3,z:-18},{x:3,z:-29},{x:-3,z:-29}],manners:['hum_b'],inside:(x,z)=>z<-4,back:{x:0,z:1.5},free:()=>free,hearing:flooded?8:13});
+    const quiet=quietGround(map,{posts:[{x:-3,z:-18},{x:3,z:-18},{x:3,z:-29},{x:-3,z:-29}],manners:['mutter_b','hum_b','radio_b'],inside:(x,z)=>z<-4,back:{x:0,z:1.5},free:()=>free,hearing:flooded?8:13});
     const inflow=flooded?play('cistern_run',{x:11.5,z:-9,y:3,g:1,ref:4,wet:.6,loop:true}):null;
     const walk=navigateMap(map,{free:()=>free,speed:2.9,stepGain:.42,onZone:z=>{w.area=z.name;},onStep:({turn})=>{if(!turn)quiet.step();}});
     const offer=proximityHint();
@@ -374,6 +374,6 @@ PB.epicParts.push(api=>{
     chapters:[
       {id:'epE-yard',after:0,name:'After the fall',need:()=>['cloth','cloth_var1','cloth_var2','tower_scrape0','tower_scrape1','tower_scrape2','tower_scrape3',...V('op_title','yd_pull','nr_yard_under','nr_yard_order','no_left',/^fn_(?!up|out)/),...mannerClips('whistle_g','radio_yard'),...QUIET,'slap1','crash','timber0','timber1','timber2','tin_jostle0','tin_jostle1','tin_jostle2','tin_close','rattle','mdark','woosh','wind','fire','siren','ep_waterpump','ns5_water_steady','ns3_wheel_ratchet','drip0','drip1','lw_creak','ep_platform_creak','lw_grit','ep_comms_static','radio_open','radio_cut','grate_lifting','worker_air','shaun_hand','ns6_hatch_locator','ep_hatch','cloth_var1'],go:yard},
       {id:'epE-water',after:1,name:'Across the water',need:()=>[...V(/^nr_lake_/),...mannerClips('mutter_b','hum_b'),...QUIET,'ep_waterpump','ep_flood_amb','ns_wind_shear','lw_creak','chain','memorial_bell','door','key_jam','cart_restart','drip1'],go:water},
-      {id:'epE-tank',after:6,name:'The tank',need:()=>[...V('nr_tank_finn','epbc23'),...mannerClips('hum_b'),...QUIET,'lw_drip','cistern_run','clang','boom','chain','ns6_hatch_locator','lesson_door','ep_hatch'],go:tank}
+      {id:'epE-tank',after:6,name:'The tank',need:()=>[...V('nr_tank_finn','epbc23'),...mannerClips('mutter_b','hum_b','radio_b'),...QUIET,'lw_drip','cistern_run','clang','boom','chain','ns6_hatch_locator','lesson_door','ep_hatch'],go:tank}
     ]};
 });
