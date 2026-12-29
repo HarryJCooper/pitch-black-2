@@ -1,0 +1,48 @@
+{
+ "*": {
+  "e1": "Names the speaker or titles a note; never played from there",
+  "e2": "Names the speaker or titles a note; never played from there",
+  "nr_les_song": "Names the speaker or titles a note; never played from there"
+ },
+ "The Floodline": {
+  "n3a_l_intro": "The shared walk picks this line for another chapter",
+  "na_l_pass_offer": "The shared walk picks this line for another chapter",
+  "na_r_island": "The shared walk picks this line for another chapter",
+  "n3a_l_main_gate": "The shared walk picks this line for another chapter",
+  "lw_nearPerson": "The shared walk picks this line for another chapter",
+  "dr_rail_gate": "The shared walk picks this line for another chapter"
+ },
+ "The last train": {
+  "na_f03": "The shared walk picks this line for another chapter",
+  "n3a_l_intro": "The shared walk picks this line for another chapter",
+  "na_l_pass_offer": "The shared walk picks this line for another chapter",
+  "dr_flood_gate": "The shared walk picks this line for another chapter",
+  "n3a_l_main_gate": "The shared walk picks this line for another chapter",
+  "lw_nearPerson": "The shared walk picks this line for another chapter"
+ },
+ "The listening post": {
+  "na_f03": "The shared walk picks this line for another chapter",
+  "na_r_island": "The shared walk picks this line for another chapter",
+  "dr_flood_gate": "The shared walk picks this line for another chapter",
+  "dr_rail_gate": "The shared walk picks this line for another chapter"
+ },
+ "The tune lock": {
+  "no_survey_hint": "Nothing to search for in this chapter, so the search never runs",
+  "no_survey_empty": "Nothing to search for in this chapter, so the search never runs"
+ },
+ "Lara's lesson": {
+  "no_survey_hint": "Nothing to search for in this chapter, so the search never runs",
+  "no_survey_empty": "Nothing to search for in this chapter, so the search never runs"
+ },
+ "The captain": {
+  "no_survey_hint": "Nothing to search for in this chapter, so the search never runs",
+  "no_survey_empty": "Nothing to search for in this chapter, so the search never runs"
+ },
+ "Little brother": {
+  "no_survey_hint": "Nothing to search for in this chapter, so the search never runs",
+  "no_survey_empty": "Nothing to search for in this chapter, so the search never runs"
+ },
+ "Pressure Tunnels": {
+  "nb_r05": "Looks up a note from an earlier chapter; not played"
+ }
+}
