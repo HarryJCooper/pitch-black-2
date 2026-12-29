@@ -1,4 +1,4 @@
-"""Cuts each real whistler into phrases. One person per guard. Rumble under the whistle goes; the breath stays."""
+"""Cuts each real whistler into phrases. Rumble under the whistle goes; the breath stays."""
 import numpy as np,soundfile as sf,json,sys,os
 from scipy.signal import butter,sosfiltfilt
 from bellcheck import load

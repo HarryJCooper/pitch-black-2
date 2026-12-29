@@ -1,6 +1,6 @@
 # Believable sounds
 
-Harry, 29 Dec 2026: the samples "need to sound really believable and real", and we need a way to verify it.
+Replacements for sounds that did not sound real, and the check that found them.
 
 - `sounds/`: replacements, all cut from real recordings. `REPLACES.md` says what each replaces and how to play it. `credits.json` has every source; all are CC0.
 - `tools/`: how they were checked and made. They expect a working folder with the recordings in it, which is too big to keep here.

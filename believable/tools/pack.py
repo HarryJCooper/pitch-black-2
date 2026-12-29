@@ -1,6 +1,6 @@
 """Copies every finished sound into the repo as FLAC with its credit."""
 import json,glob,os,subprocess,pickle,re
-D=pickle.load(open('big/ix.pkl','rb'));F=json.load(open('meta/fsd.json'));O='/home/user/pb-believable/believable/'
+D=pickle.load(open('big/ix.pkl','rb'));F=json.load(open('meta/fsd.json'));O='../pb-believable/believable/'
 W={}
 for f in('loops','loops2'):
     for n,r in json.load(open(f'new/final/{f}.json')).items():W[n]=(r['id'],f"{r['secs']:.0f} seconds from {r['at']:.0f} s, joined end to end")

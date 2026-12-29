@@ -2,32 +2,32 @@
 
 Drop-in: same names, mono, 48 kHz, close and dry (outdoors, no room on them), so the engine's rooms can do the rest. Sources are in `credits.json`; all are CC0.
 
-## Bells (Harry, 29 Dec 2026: "Bells much better now")
+## Bells (approved by ear)
 
 | New | Replaces | Where |
 |---|---|---|
-| `sounds/bell0.flac`, `bell1.flac`, `bell2.flac` | `bell0`, `bell1`, `bell2` | Follow the Listener, Hush, episode 2 |
-| any one of them, faded early if it must be short | `memorial_bell` (episode 2, 1.7 s, fails the check) and `bell` (Audio Pong 2) | only if a big church bell is what is meant there |
-| `sounds/bell_run.flac` | nothing yet: the second option Harry heard, seven strikes in one take | kept in case it is wanted |
+| `sounds/bell0.flac`, `bell1.flac`, `bell2.flac` | `bell0`, `bell1`, `bell2` | wherever they are used |
+| any one of them, faded early if it must be short | `memorial_bell` (1.7 s, fails the check) and `bell` | only if a big church bell is what is meant there |
+| `sounds/bell_run.flac` | nothing yet: a second option, seven strikes in one take | kept in case it is wanted |
 
 Changing the files alone will not fix it. The ringing has to change too, or the new bells get cut off like the old ones:
 
-- Leave 2.1 to 2.4 seconds between strikes, a little uneven, not exactly 0.93. That spacing is what Harry heard and liked.
+- Leave 2.1 to 2.4 seconds between strikes, a little uneven, not exactly 0.93. That spacing is the one approved.
 - Vary the loudness of each strike by 1 to 2 dB. Play at the normal rate: do not change the pitch, because each bell is its own real bell.
 - Never stop a bell that is ringing (`s.stop(.35)` in `levels.js`). Let each die by itself, about 11 seconds. If a peal must end on a cue, stop striking and make the sound of the catch, but leave the ring.
 - Cover should follow the ring: full for about 2 seconds after a strike, then falling as the bell dies, gone about 5 seconds after the last one. Fewer strikes, further apart, cover the same time as before. Set the number of strikes from the time wanted: two or three where there were five.
 - `bell2` is about 2 dB quieter than the other two: turn it up if it matters.
 
-## Sent to Harry 29 Dec 2026, 07:49, not judged yet
+## Whistling, radio, steps and keys (not judged by ear yet)
 
 | New | Replaces | How to use |
 |---|---|---|
-| `whistle_f0-4`, `g0-9`, `h0-9` | `wha*`, `whb*`, `whistle` (all made in code) | Three real people. One letter per guard, never shared, so a guard is known by who is whistling. Do not change the pitch. Mix the phrases with pauses of 2 to 8 seconds. **Letters a to e are withdrawn: do not use them, see below.** |
+| `whistle_f0-4`, `g0-9`, `h0-9` | `wha*`, `whb*`, `whistle` (all made in code) | Three real people. One letter per character, never shared, so each is known by who is whistling. Do not change the pitch. Mix the phrases with pauses of 2 to 8 seconds. **Letters a to e are withdrawn: do not use them, see below.** |
 | `radio_open0-2`, `radio_cut0-2`, `radio_hiss` (loops), `talk_button0-2` | `radio_open`, `radio_cut`, `chatter0-3` | Real button and real hiss from a handheld radio. For a caller's voice, record the line dry, then `python3 tools/walkie.py line.wav out.wav`: it opens, speaks and closes. Real words are better than the old babble. |
-| `guard_leather0-9` | `boot0-9` on stone | Leather soles on concrete. Differs from your steps by 5.2 dB in tone; two of your own steps differ by about 2.6. Still not enough to tell a guard by alone: whistling, talk and radio do that. |
-| `guard_boots0-9` | a second guard's steps | Closer to yours (3.2 dB), so only with another cue. |
+| `guard_leather0-9` | `boot0-9` on stone | Leather soles on concrete. Differs from your steps by 5.2 dB in tone; two of your own steps differ by about 2.6. Still not enough to tell somebody else by alone. |
+| `guard_boots0-9` | another walker's steps | Closer to yours (3.2 dB), so only with another cue. |
 | `you_stone0-9` | `st_stone0-9` (these passed; swap only if you want softer steps) | Light shoes on concrete. |
-| `keys_jangle0-3` | `warden_keys*`, `courier_keys*`, `room_keys` (Pong) | 1.5 to 3 s each. Now and then, not on every step. |
+| `keys_jangle0-3` | `warden_keys*`, `courier_keys*`, `room_keys` | 1.5 to 3 s each. Now and then, not on every step. |
 
 ## Water, weather and machines (all loops, joined end to end)
 
@@ -61,7 +61,7 @@ Set levels by ear or by loudness against the sound replaced: peaks are all near 
   - Withdrawn: `a` (457967), `b` (369296, "random whistling tunes", tagged "songs"), `c` (561051), `d` (532754, a regular melody), `e` (594635, "weird whistling song"). None was matched to a song; nothing rules one out.
   - `tools/tunes.py` compared every kept phrase with about 60 well-known tunes, any key and speed. None came closer than its own notes in a shuffled order do. That is a short list written from memory, so it cannot prove a phrase is clear. Somebody should still listen before release.
 
-## Doors, hatches, locks, chains, knocks and rubble (single events; sent to Harry 29 Dec, doors, hatches and chains only)
+## Doors, hatches, locks, chains, knocks and rubble (single events)
 
 | New | Replaces | Notes |
 |---|---|---|
@@ -72,7 +72,7 @@ Set levels by ear or by loudness against the sound replaced: peaks are all near 
 | `gate_metal0-1` | `ward_gate` | |
 | `lock_key`, `latch_lever`, `bolt0-3` | `chapel_key`, latches | |
 | `chain_handle0-4`, `chain_drag0-3`, `chain_rattle` | `chain`, `censer` (its links) | |
-| `knock_door0-5` | `worker_knock0-1`, `cistern_knock0-1`, `room_knock` (Pong), `hatch_rap` | Knuckles on wood, all one person. Not for pipes. |
+| `knock_door0-5` | `worker_knock0-1`, `cistern_knock0-1`, `room_knock`, `hatch_rap` | Knuckles on wood, all one person. Not for pipes. |
 | `bricks_fall`, `brick_tumble0-3`, `rocks_fall0-3`, `stone_debris0-1` | `settle`, `air_rubble`, `crash` | Play singly, at random times, instead of one looping bed. |
 | `pail_creak`, `pail_set0-3` | `pail` | |
 | `pour_sink` | `pour`, `last_water` | |
@@ -85,7 +85,7 @@ Set levels by ear or by loudness against the sound replaced: peaks are all near 
 | `siren0-2` | `siren`, `air_alarm` | A Swedish civil defence siren, distant, 13 s each. |
 | `train_pass0-1` | `air_rail` | 12 and 15 s. |
 | `wire_howl0-1` | `wire`, `air_wires` | Wind in a real barbed wire fence, 14 s loops. The check calls 1 of the 2 made; both are real field recordings, so this is the check's weakness with steady tones. |
-| `coin_wood`, `coin_metal`, `coins_drop`, `coin_pouch` | `coin` (Pong), `coins`, `coin_roll0` | |
+| `coin_wood`, `coin_metal`, `coins_drop`, `coin_pouch` | `coin`, `coins`, `coin_roll0` | |
 | `desk_bell`, `desk_bell_angry0-3` | `clerk_bell0-1`, `ping` | |
 | `cloth_move0-4`, `jacket0-4` | `cloth_var1-2`, `coat_up` | |
 
