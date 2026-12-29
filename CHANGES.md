@@ -1,3 +1,7 @@
+# Version 1.16.1 (29 December 2026)
+
+- **Finn's voice in After the Fall comes from where Finn is.** Its position was read as metres from the player's head, not as a place in the yard, so it came from the wrong side and his lines beside you were about 20 dB too quiet. `fix:false` on those five lines puts it right.
+
 # Version 1.16.0 (29 December 2026)
 
 - **Repeat always answers.** A hint the story does without (`CUT` in `game.js`) was refused even when you pressed Repeat or stood still, so in some places nothing was said at all. Anyone who asks, or is stuck, now gets it. `tests/hints.py` checks that each hint plays once, and that somebody standing still is told something at every place that waits for them.

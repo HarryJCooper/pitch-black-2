@@ -213,18 +213,18 @@ PB.epicParts.push(api=>{
       w.phase='explore';S.nav=null;setConfirmGoal(FINN,2.2,'da_near');mode('walk');S.replayAction=()=>guide(map,()=>S.goal||FINN,()=>w.near)();
       const CALLS=['fn_call1','fn_call2','fn_call3'];let callAt=now()+5,said=-1,told=false,calls=0;
       const finn=tick((dt,t)=>{if(S.mode!=='walk'||t<callAt||PB.focus>.15||rel(FINN.x,FINN.z).d<4)return;
-        const line=told?CALLS[said=(said+1)%3]:'fn_beam',v=bark(line,{x:FINN.x,z:FINN.z,g:2.1,ref:7,wet:.4,guide:true});if(v.dur>0){told=true;callAt=t+v.dur+(++calls>4?rnd(15,20):rnd(7,10));}});
+        const line=told?CALLS[said=(said+1)%3]:'fn_beam',v=bark(line,{fix:false,x:FINN.x,z:FINN.z,g:2.1,ref:7,wet:.4,guide:true});if(v.dur>0){told=true;callAt=t+v.dur+(++calls>4?rnd(15,20):rnd(7,10));}});
       try{
         while(w.water){
           const hit=await until(()=>w.stopped&&!w.sent?'sent':w.sent&&confirmArrival(WHEEL,2.1,map,'da_near')?'wheel':take('I')&&w.near);
-          if(hit==='sent'){w.sent=true;free=false;mode('none');if(!told){told=true;await say('fn_beam',{x:FINN.x,z:FINN.z,g:2.1,ref:7,wet:.4});await wait(1);}await say('fn_water',{x:FINN.x,z:FINN.z,g:2.1,ref:7,wet:.4});setConfirmGoal(WHEEL,2.1,'da_near');free=true;mode('walk');callAt=now()+14;continue;}
+          if(hit==='sent'){w.sent=true;free=false;mode('none');if(!told){told=true;await say('fn_beam',{fix:false,x:FINN.x,z:FINN.z,g:2.1,ref:7,wet:.4});await wait(1);}await say('fn_water',{fix:false,x:FINN.x,z:FINN.z,g:2.1,ref:7,wet:.4});setConfirmGoal(WHEEL,2.1,'da_near');free=true;mode('walk');callAt=now()+14;continue;}
           await found(hit);
         }
-        await say('fn_off',{x:FINN.x,z:FINN.z,g:2,ref:7,wet:.45,guide:true});callAt=now()+7;
+        await say('fn_off',{fix:false,x:FINN.x,z:FINN.z,g:2,ref:7,wet:.45,guide:true});callAt=now()+7;
         setConfirmGoal(FINN,2.2,'da_near');await explore(FINN,2.2,'da_near');
       }finally{finn();}
       // You found him.
-      free=false;mode('none');S.goal=null;w.phase='finn';holding=false;const beside={x:FINN.x+.4,z:FINN.z-.6,g:1.35,ref:4,wet:.1},under={x:SHAUN.x,z:SHAUN.z};
+      free=false;mode('none');S.goal=null;w.phase='finn';holding=false;const beside={fix:false,x:FINN.x+.4,z:FINN.z-.6,g:1.35,ref:4,wet:.1},under={x:SHAUN.x,z:SHAUN.z};
       reached({x:FINN.x,z:FINN.z});await wait(.8);await say('fn_there',beside);
       fx('worker_air',{...under,y:-1.1,g:1.2,ref:4,wet:.05});await wait(.7);await say('fn_choice',beside);
       await say('nr_yard_under',null,{answer:{after:.5,labels:['Pull him out','Leave him']}});
