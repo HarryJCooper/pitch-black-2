@@ -70,7 +70,7 @@ $('volume').oninput=()=>{save.volume=+$('volume').value;keep();if(mixer)mixer.ma
 if(save.volume)$('volume').value=save.volume;$('caps').checked=save.caps!==false;$('caps').onchange=()=>{save.caps=$('caps').checked;keep();if(!save.caps)$('cap').textContent='';};
 // Whose ears you hear with: a real person's, or the dummy head the game first had. It changes over while you play.
 const ears=()=>({profile:save.oldears?0:PB3D.first});
-$('oldears').checked=!!save.oldears;$('oldears').onchange=()=>{save.oldears=$('oldears').checked;keep();if(mixer)PB3D.fit(ctx,ears());};
+for(const n of ['oldears','oldears2']){$(n).checked=!!save.oldears;$(n).onchange=()=>{save.oldears=$(n).checked;$('oldears').checked=$('oldears2').checked=save.oldears;keep();if(mixer)PB3D.fit(ctx,ears());};}
 $('spoken').checked=EF.spoken;$('spoken').onchange=()=>EF.set('spoken',$('spoken').checked);
 function title(){
   $('cont').hidden=!(save.level>0);if(save.level>0)$('cont').textContent='Continue: '+Hush.levels[save.level].title;

@@ -137,5 +137,8 @@
 "h_tank": 3.89,
 "f_knock": 4.84,
 "f_ease": 8.11,
-"h_ease": 4.99
+"h_ease": 4.99,
+"h_go": 3.46,
+"h_soft": 5.32,
+"h_clicks": 3.67
 }
