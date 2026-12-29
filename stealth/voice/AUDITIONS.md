@@ -149,4 +149,7 @@ the closest clean take was kept (likeness 0.959 to 0.992, where the same speaker
 "You found me." has four takes that differ a little: `fd_1` is the one in use, and `fd_1b` (quick), `fd_1c` (slow) and `fd_1d` (light) are
 beside it in `picks/`. To use them, give each its own entry in `lines.json` and run `tools/fit_voices.py`.
 
-Still stand-ins: Moss, the nun and the controls.
+Moss (10 lines), the nun (6) and the controls (2) are recorded too, each in a designed voice of its own that copies no real person, and every
+line was checked the same way. Moss is higher and brighter than the Listener, the nun is a woman with an accent of her own, and the controls
+are a calm woman who is nobody in the story. The two controls lines were read in parts and joined, so a change to one sentence needs only that part.
+No stand-ins are left.
