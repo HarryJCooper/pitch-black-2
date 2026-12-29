@@ -6,11 +6,12 @@
      The tank        an iron cistern where every sound joins the last one */
 PB.epicParts ||= [];
 PB.epicParts.push(api=>{
-  const {PB,S,store,bearing,quietGround,quietCrossing,callingFrom,proximityHint,manner,mannerClips,reached,mode,held,take,clearInput,say,bark,caption,uncap,play,fx,footstep,me_,put,tick,wait,until,rel,acousticMap,navigateMap,clamp,rnd,pick,V,BOOTS,setConfirmGoal,confirmArrival}=api;
+  const {PB,S,store,bearing,quietGround,quietCrossing,callingFrom,proximityHint,manner,mannerClips,reached,mode,held,take,registerMode,clearInput,say,bark,caption,uncap,play,fx,footstep,me_,put,tick,wait,until,rel,acousticMap,navigateMap,clamp,rnd,pick,V,BOOTS,setConfirmGoal,confirmArrival}=api;
   const now=PB.now,me=PB.me;
   const journal=(id,title,line)=>{const j=store.get('discoveries',[]);if(!j.some(x=>x.id===id))store.set('discoveries',[...j,{id,title,line}]);};
   const guide=(map,goal,near)=>()=>{if(near?.()){bark('da_near');return;}const g=goal(),p=map.route(g),a=rel(p.x,p.z).a;bark(Math.abs(a)<.45?'hf':Math.abs(a)>2.2?'hb':a<0?'hl':'hr');};
   const HINTS=['hf','hl','hr','hb','da_near'];
+  registerMode('epe-pull',[['F','Pull']],{space:'F',ArrowUp:'F'});
 
   // ---------------------------------------------------------------- the lesson
   /* The floor gives way under you as the station comes down. The room you land in
@@ -37,7 +38,7 @@ PB.epicParts.push(api=>{
     const MACHINE={x:2.4,z:-4.6};
     let machine=null,free=true,map=null,walk=null,extra=null;
     const teacher=()=>({x:machine?.x??MACHINE.x,z:machine?.z??MACHINE.z,y:-.2,g:1.35,ref:4.5,wet:.2,radio:true,skipMap:true});
-    const enter=(rects,zones,from={x:0,z:0,h:0})=>{walk?.();map=acousticMap(rects,zones);PB.map=map;put(from.x,from.z,from.h||0);PB.setRoom(...map.zone(me.x,me.z).room);
+    const enter=(rects,zones,from={x:0,z:0,h:0})=>{walk?.();map=acousticMap(rects,zones);PB.map=map;put(from.x,from.z,from.h||0);PB.acoustics?.enter('ground-map',{rects,zones});PB.setRoom(...map.zone(me.x,me.z).room);
       walk=navigateMap(map,{free:()=>free,speed:2.6,stepGain:.36,onZone:z=>{w.area=z.name;PB.setRoom(...z.room);}});};
     const step=(name,surface,room,stepWet=.3)=>[{name,test:()=>true,surface,stepWet,room}];
     try{
@@ -73,8 +74,9 @@ PB.epicParts.push(api=>{
       }
 
       // Lesson two. Three bars, low to high, left to right. The tune grows by its own notes.
-      enter([[-4.2,4.2,-5,3]],step('Music room','wood',[1.05,.42,3600,.024]));w.lesson=2;w.phase='notes';
-      Object.assign(machine,{x:0,z:-3.4,g:.2});S.aid='nr_les_two';await say('nr_les_two',teacher());
+      enter([[-3.1,5.3,-5,3]],step('Music room','wood',[1.05,.42,3600,.024]));w.lesson=2;w.phase='notes';
+      Object.assign(machine,{x:1.3,z:-3.2,g:.2});   // against the wall, not dead centre: two side walls at one distance double every word
+     S.aid='nr_les_two';await say('nr_les_two',teacher());
       const AT=[{x:-1.4,z:-.7},{x:0,z:-1.5},{x:1.4,z:-.7}];let ring=null;
       const touch=(i,g=1)=>{fx('key_touch'+i,{fix:true,...AT[i],g:.55*g,ref:3,mode:'poi',invariant:true});ring?.stop(.06);ring=play('chime'+i,{fix:true,...AT[i],g:.98*g,ref:3,mode:'poi',wet:.32,invariant:true});};
       const hear=async(seq,slow)=>{await wait(.35);for(const i of seq){touch(i);await wait(slow?.72:.56);ring.stop(.1);await wait(slow?.26:.16);}};
@@ -149,7 +151,7 @@ PB.epicParts.push(api=>{
       fx('cylinder_trip',{x:speaker.x,z:speaker.z,y:.8,g:1,ref:3});await wait(.8);fx('chapel_key',{fix:true,x:.3,y:-.2,z:-.9,g:1,mode:'poi',wet:.25});await wait(.7);
       above.fade(1,.5);above.occ=0;fx('lesson_door',{fix:true,x:0,z:-1.4,g:1,mode:'poi',wet:.35});await wait(1.9);
       await say('fn_out',{fix:true,x:3,y:.5,z:-14,g:1.9,ref:6,wet:.6,occ:.2});await wait(.4);
-    }finally{extra?.();walk?.();machine?.stop(.3);above.stop(.6);drop.stop(.4);S.replayAction=null;S.replayTune=null;S.surveyLandmarks=null;S.goal=null;S.nav=null;PB.map=null;}
+    }finally{extra?.();walk?.();machine?.stop(.3);above.stop(.6);drop.stop(.4);PB.acoustics?.leave();S.replayAction=null;S.replayTune=null;S.surveyLandmarks=null;S.goal=null;S.nav=null;PB.map=null;}
     w.phase='complete';silence_(.5);await wait(.5);
   }
   const silence_=f=>{for(const s of [...PB.srcs])s.stop(f);};
@@ -227,25 +229,43 @@ PB.epicParts.push(api=>{
       fx('worker_air',{...under,y:-1.1,g:1.2,ref:4,wet:.05});await wait(.7);await say('fn_choice',beside);
       await say('nr_yard_under',null,{answer:{after:.5,labels:['Pull him out','Leave him']}});
       const p=await api.chosen();mode('none');S.saved=p.k==='L';store.set('saved',S.saved);w.found.push('shaun');
-      if(S.saved){fx('grate_lifting',{...under,y:-.8,g:1.15,ref:4,wet:.06});await wait(1.7);fx('shaun_hand',{fix:true,x:-.1,y:-.28,z:-.45,g:1.1,wet:.03});await wait(.7);}
+      if(S.saved){fx('shaun_hand',{fix:true,x:-.1,y:-.28,z:-.45,g:1.1,wet:.03});await wait(.9);await pullOut(under);}
       fx('ep_platform_creak',{...under,y:1.5,g:1.3,ref:5,wet:.2});await wait(.7);fx('crash',{...under,y:-.4,g:1.5,ref:5,wet:.35});fx('timber0',{...under,y:-1,g:1,ref:5,wet:.3});await wait(2.2);
       if(S.saved){fx('worker_air',{x:SHAUN.x-1.4,z:SHAUN.z+1.6,y:-1,g:1,ref:4,wet:.04});await wait(1.3);await say('fn_saved',beside);}
       else{await wait(1.2);await say('fn_left',beside);}
-      await say('fn_slater',beside);await say(S.saved?'fn_ear_s':'fn_ear',beside);fx('cloth_var1',{fix:true,x:0,z:-.3,g:.5});await wait(.6);
+      await say(S.saved?'fn_ear_s':'fn_ear',beside);fx('cloth_var1',{fix:true,x:0,z:-.3,g:.5});await wait(.6);
       // One man, and nothing else new. His whistling is the clock: he can't hear you over himself.
       quiet=quietGround(map,{posts:[{x:-5,z:-25},{x:9,z:-24}],manners:['whistle_g','radio_yard'],deaf:true,hearing:9,inside:(x,z)=>z<-15.5&&z>-33,back:{x:2.6,z:-12},free:()=>free});
-      S.aid='fn_guard';await say('fn_guard',beside);await wait(.5);
       w.phase='yard';setConfirmGoal(HATCH,2.1,'da_near');free=true;mode('walk');S.replayAction=guide(map,()=>HATCH,()=>w.near);
       // First only his whistling, long enough to learn it. The call over his radio, which is about you, comes later.
-      let heard=false;const from=now()+22,news=tick(()=>{if(!heard&&now()>from&&me.z<-13){heard=true;quiet.state.manner()?.radioNow();}});
+      // He is gone. His voice comes back in your ear once you have set off, before you reach the open.
+      const out={x:me.x,z:me.z},told2=tick(()=>{if(Math.hypot(me.x-out.x,me.z-out.z)<1.6)return;told2();S.aid='fn_guard';say('fn_guard').catch(()=>{});});
+      let heard=false;const from=now()+30,news=tick(()=>{if(!heard&&now()>from&&me.z<-13){heard=true;quiet.state.manner()?.radioNow();}});
       call=callingFrom(map,HATCH,'ns6_hatch_locator',4.6,{g:1.15,after:.8});
-      try{await explore(HATCH,2.1,'da_near');}finally{news();}free=false;mode('none');S.goal=null;w.phase='hatch';
+      try{await explore(HATCH,2.1,'da_near');}finally{told2();news();}free=false;mode('none');S.goal=null;w.phase='hatch';quiet.stop();await wait(.5);await say('fn_slater');
     }finally{call?.();quiet?.stop();walk();life();S.replayAction=null;S.nav=null;S.surveyLandmarks=null;}
     if(!S.saved)await say('no_left');
     for(const s of [main,spray,fire,set])s.stop(.4);
     fx('ep_hatch',{x:HATCH.x,z:HATCH.z,g:1.1,ref:4,wet:.2});sky.stop(1);alarm.stop(1);await wait(1.2);PB.map=null;PB.acoustics?.leave();
     const theme=play('mdark',{mode:'music',g:.48,loop:false});
     await wait(1.1);await say('op_title');await wait(.4);theme.stop(.6);me_('woosh',.3);await wait(.6);silence_(.35);
+  }
+
+  /* Getting him out is yours to do. Hold Forward and he comes a hand's width at a time, dragging over grit, while the beam
+     above you groans louder. Let go and he stays where he is. */
+  async function pullOut(under){
+    const w=S.world,NEED=4.6;let got=0,drag=0,groan=0,idle=0,step=0;w.phase='pull';w.pulled=0;
+    const load=play('lw_creak',{...under,y:1.4,g:.25,ref:5,wet:.2,loop:true,rate:.6});S.aid='yd_pull';S.replayAction=()=>bark('yd_pull');
+    mode('epe-pull');bark('yd_pull');
+    const work=tick((dt,t)=>{if(S.mode!=='epe-pull')return;
+      if(!held.F){idle+=dt;if(idle>9&&PB.focus<.15){idle=0;bark('yd_pull');}return;}
+      idle=0;got=Math.min(NEED,got+dt);w.pulled=got/NEED;load.g=.25+.6*w.pulled;
+      const z=-1.7+1.1*w.pulled;
+      if(t>drag){drag=t+rnd(.78,1);fx('tower_scrape'+(step++%4),{fix:true,x:.15,y:-1.2,z,g:.95,ref:3,wet:.06,mode:'poi'});if(step%2)fx('worker_air',{fix:true,x:.15,y:-1,z,g:.8,ref:3,wet:.04,mode:'poi'});else me_(pick(['cloth','cloth_var1','cloth_var2']),.5);}
+      if(t>groan){groan=t+rnd(1.3,1.9);fx(pick(['timber0','timber1','timber2']),{...under,y:1.2,g:.5+.7*w.pulled,ref:4,wet:.25});}
+    });
+    try{await until(()=>got>=NEED);}finally{work();load.stop(.3);S.replayAction=null;}
+    mode('none');w.phase='finn';w.pulled=1;
   }
 
   // ---------------------------------------------------------------- across the water
@@ -352,7 +372,7 @@ PB.epicParts.push(api=>{
   return {
     opening:{name:'The lesson',need:()=>[...V('no_you','kb','nu_k_keys','epbc22','nb_c_tap','nr_les_one','nr_les_school','nr_les_two','nr_les_song','nr_les_three','fn_up1','fn_up2','fn_out',...HINTS),'crash','boom','clang','glass','fall','ns5_water_steady','lw_drip','heart','breath','ep_clockwork','cylinder_set','cylinder_spin','cylinder_trip','chapel_key','clerk_bell0','bump','key_jam','chapel_slide0','chapel_slide1','chapel_slide2','chime0','chime1','chime2','key_touch0','key_touch1','key_touch2','key_bar0','key_bar1','key_bar2','chapel_drops','chapel_tap0','chapel_tap1','lesson_door','tick'],go:lesson},
     chapters:[
-      {id:'epE-yard',after:0,name:'After the fall',need:()=>[...V('op_title','nr_yard_under','nr_yard_order','no_left',/^fn_(?!up|out)/),...mannerClips('whistle_g','radio_yard'),...QUIET,'slap1','crash','timber0','timber1','timber2','tin_jostle0','tin_jostle1','tin_jostle2','tin_close','rattle','mdark','woosh','wind','fire','siren','ep_waterpump','ns5_water_steady','ns3_wheel_ratchet','drip0','drip1','lw_creak','ep_platform_creak','lw_grit','ep_comms_static','radio_open','radio_cut','grate_lifting','worker_air','shaun_hand','ns6_hatch_locator','ep_hatch','cloth_var1'],go:yard},
+      {id:'epE-yard',after:0,name:'After the fall',need:()=>['cloth','cloth_var1','cloth_var2','tower_scrape0','tower_scrape1','tower_scrape2','tower_scrape3',...V('op_title','yd_pull','nr_yard_under','nr_yard_order','no_left',/^fn_(?!up|out)/),...mannerClips('whistle_g','radio_yard'),...QUIET,'slap1','crash','timber0','timber1','timber2','tin_jostle0','tin_jostle1','tin_jostle2','tin_close','rattle','mdark','woosh','wind','fire','siren','ep_waterpump','ns5_water_steady','ns3_wheel_ratchet','drip0','drip1','lw_creak','ep_platform_creak','lw_grit','ep_comms_static','radio_open','radio_cut','grate_lifting','worker_air','shaun_hand','ns6_hatch_locator','ep_hatch','cloth_var1'],go:yard},
       {id:'epE-water',after:1,name:'Across the water',need:()=>[...V(/^nr_lake_/),...mannerClips('mutter_b','hum_b'),...QUIET,'ep_waterpump','ep_flood_amb','ns_wind_shear','lw_creak','chain','memorial_bell','door','key_jam','cart_restart','drip1'],go:water},
       {id:'epE-tank',after:6,name:'The tank',need:()=>[...V('nr_tank_finn','epbc23'),...mannerClips('hum_b'),...QUIET,'lw_drip','cistern_run','clang','boom','chain','ns6_hatch_locator','lesson_door','ep_hatch'],go:tank}
     ]};

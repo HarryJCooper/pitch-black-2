@@ -1357,25 +1357,27 @@
     "source_pack": 39
   },
   "tapeon": {
-    "class": "original composition or procedural / sourced CC0 replacement",
-    "source": [
-      {
-        "path": "rpg-audio/metalClick.mp3",
-        "sha256": "34ccc670a5947c02c38dddf192c08a071109f809d360fffd03840a2e6590fc69",
-        "license": "CC0-1.0"
-      },
-      {
-        "path": "rpg-audio/metalLatch.mp3",
-        "sha256": "2263714427627e3795e7e8b7ceb61a49fb9e965f6f670f4567c21eb88783efab",
-        "license": "CC0-1.0"
-      }
-    ],
-    "duration": 1.2027083333333333,
-    "replaces_unverified": true,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 57730,
-    "encoded_sha256": "a0da43f43ad2bd2f2b7e3d29967860e39ce32b71bf3d168cdc7ab204b8f4c757"
+    "frames": 18720,
+    "duration": 0.39,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "423870",
+        "title": "Cassette Tape Button.",
+        "creator": "albertomarun",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/albertomarun/sounds/423870/",
+        "file": "tape_button2"
+      }
+    ],
+    "source_sha256": "64fc95260d4671f9d93c4a576635073925ac60c723d6e048592e3427fae2dd7c",
+    "source_pack": 54,
+    "encoded_sha256": "20f4cb845775c5e15e33d033503f79767e9fb46ac9cf38588af6451883b9c491"
   },
   "tapehiss": {
     "class": "original composition or procedural / sourced CC0 replacement",
@@ -2624,14 +2626,27 @@
     "encoded_sha256": "de6a1693acf6365836e45ba066a93a7c7e5c33237bf389e0ef784af60ad9cc17"
   },
   "whistle": {
-    "class": "original composition or procedural / sourced CC0 replacement",
-    "source": [],
-    "duration": 10.0843125,
-    "replaces_unverified": true,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 484047,
-    "encoded_sha256": "4777b2b33d7420a466b860a2d58b5798e76d1f6b6399167951fc6d336f28207f"
+    "frames": 31680,
+    "duration": 0.66,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "443686",
+        "title": "silbato 2.",
+        "creator": "juliandmc4",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/juliandmc4/sounds/443686/",
+        "file": "lost_whistle1"
+      }
+    ],
+    "source_sha256": "8c653cea048b5630542390fb5b76cc1e89026ce14b5cfc5068bbeb0498cc9492",
+    "source_pack": 65,
+    "encoded_sha256": "e29cb4d96b24a22959a2146320cfa41f62297e0c6d13a79bc7aad499bf19e1af"
   },
   "clunk": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -4911,36 +4926,27 @@
     "processedPCM_SHA256": "b25995a64eaa19704d82b9a6dfc4025e16d0e7c3d81ad3ec20e0f4359149955e"
   },
   "lw_drip": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "drip-1",
-        "license": "CC0-1.0",
-        "sha256": "40170fdbb2562bf978b086a3322dd1a039f67086aaec24b07d2681c3a8a7535d",
-        "start_seconds": 3.837,
-        "end_seconds": 4.224,
-        "channel": "mono"
-      },
-      {
-        "id": 338106,
-        "license": "CC0-1.0",
-        "sha256": "2fe6a155022b7d24d02705389fc7b0c91f7c956fd0309541261fefa1f39718ee",
-        "start_seconds": 15.07,
-        "end_seconds": 15.213,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 14,
-    "made_by": "pass9/cistern.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Drop landing in water and a smaller secondary splash.",
-    "duration": 0.51,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 24480,
-    "encoded_sha256": "75be7a7b246fee1c43a7b0f7e2643437775e3cec30be29306b712eb6258b8495",
-    "processedPCM_SHA256": "d96f38c74820b25ff872f2ca3aa41a26009fceb216bbed8e26495c05e64c3248"
+    "frames": 384000,
+    "duration": 8.0,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "433887",
+        "title": "Kitchen sink - dripping faucet.",
+        "creator": "jodybruchon",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/jodybruchon/sounds/433887/",
+        "file": "drip"
+      }
+    ],
+    "source_sha256": "99d013a21b6aebe6fb72ef5764e250a2f0845bde92d51ce571d67546190fb64e",
+    "source_pack": 84,
+    "encoded_sha256": "a299a00368b31f4315ab611f9d1382a33e3fcb7994b57309a477ff0ac3901ebf"
   },
   "lw_grit": {
     "class": "locally generated original procedural nonmusical SFX",
@@ -5888,68 +5894,27 @@
     "processedPCM_SHA256": "d43aae202039d5fc9b01ae41f14c854da9122c7ff514fc0d6f87c0f86563207c"
   },
   "ep_alarm_distant": {
-    "class": "Original environmental effect, Sound, edited and mixed",
-    "source": [
-      {
-        "id": "studio-schoolbell",
-        "sha256": "2171f8d49a388531374997f0afeb20053d6ba1aaf118aa4139f0798e7c1f5145",
-        "provider": "Sound",
-        "start_seconds": 0.09,
-        "end_seconds": 0.999,
-        "channel": "mono"
-      },
-      {
-        "id": "studio-schoolbell",
-        "sha256": "2171f8d49a388531374997f0afeb20053d6ba1aaf118aa4139f0798e7c1f5145",
-        "provider": "Sound",
-        "start_seconds": 0.09,
-        "end_seconds": 0.999,
-        "channel": "mono"
-      },
-      {
-        "id": "lever-2",
-        "sha256": "f1f63ff0ce61c2bebda5a61ea0354464011981b5c403be9ea2bc21cd06941b8b",
-        "license": "CC0-1.0",
-        "start_seconds": 0.0,
-        "end_seconds": 0.148,
-        "channel": "mono"
-      },
-      {
-        "id": "studio-schoolbell",
-        "sha256": "2171f8d49a388531374997f0afeb20053d6ba1aaf118aa4139f0798e7c1f5145",
-        "provider": "Sound",
-        "start_seconds": 3.108,
-        "end_seconds": 3.785,
-        "channel": "mono"
-      },
-      {
-        "id": "studio-schoolbell",
-        "sha256": "2171f8d49a388531374997f0afeb20053d6ba1aaf118aa4139f0798e7c1f5145",
-        "provider": "Sound",
-        "start_seconds": 3.108,
-        "end_seconds": 3.785,
-        "channel": "mono"
-      },
-      {
-        "id": "lever-2",
-        "sha256": "f1f63ff0ce61c2bebda5a61ea0354464011981b5c403be9ea2bc21cd06941b8b",
-        "license": "CC0-1.0",
-        "start_seconds": 0.0,
-        "end_seconds": 0.148,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 16,
-    "made_by": "pass9/evidence.py",
-    "manifest": "rights/original-effects.json",
-    "description": "A fire bell operated by a motor. Two bursts from the same alarm.",
-    "duration": 4.624,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 221952,
-    "encoded_sha256": "6632c624e69fea9085c5c201aba3f07e20fe389b6435e2c3f7a1983be6bcb582",
-    "processedPCM_SHA256": "7502fdb0d46366e1fe7bcc611ef990d0235fb11551b60dd8573ce9de2888da34"
+    "frames": 220799,
+    "duration": 4.6,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "22370",
+        "title": "Civil Defence Siren.",
+        "creator": "druidus",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/druidus/sounds/22370/",
+        "file": "siren2"
+      }
+    ],
+    "source_sha256": "54a0e51a229b1b29262285432debd86629ce309763197f0da264f8d26af1784f",
+    "source_pack": 106,
+    "encoded_sha256": "1438eb7ca0ea00e9e73edf04e6865f9e238002690c2d129de669791bffb60fd0"
   },
   "ep_hatch": {
     "made_by": "pass11/real.py",
@@ -15487,21 +15452,17 @@
     "processedPCM_SHA256": "dd92ae921fae21aa35cd9bf730275801818b75bf74c3386d436d7b667ee969ed"
   },
   "v_nf_lara_end": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 45,
-    "source_slice_sha256": "c3bd468817ce0650702e8d3cba295c8bbb2568819df70bd8d5262656cc93256f",
-    "rate": 24000,
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
     "channels": 1,
-    "frames": 109440,
-    "encoded_sha256": "fda330ce83afbfb46e2dfa546f98e19c7188f651f2bbae4c67f08aa80fca92b4",
+    "frames": 118080,
     "speaker": "lar",
-    "text": "When the fighting's over, listen again. Don't forget that bit.",
-    "direction": "Intimate ordinary advice, almost an afterthought, gently weighted.",
-    "model_revision": "5c390979e4b93af5f2932f90742ca99c7dd04687",
-    "source": "overnight/render.py and exact lines.json, same bespoke original synthetic cast",
-    "quietSpanEdits": [],
-    "tempo": 1.0,
-    "processedPCM_SHA256": "86bffe6f3197a684200529b06a7cecd2e79e8f024e573772feb5b48499362954"
+    "text": "When the fighting's over, listen again.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 72,
+    "encoded_sha256": "ec98d881381ebc570a53acb3f27d51265ab2555f2462ede73e213075e56e11df"
   },
   "v_nf_cap_tape": {
     "class": "locally generated original Qwen dialogue",
@@ -17381,21 +17342,17 @@
     "processedPCM_SHA256": "f23683f3e56ebde8982df006080066fd672622c974a680f1da6cc302b17ca8b7"
   },
   "v_nu_c_tradeoff": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 49,
-    "source_slice_sha256": "4c38b6d9207e62aa90766ac7d2615e055f8076e648730f5dbed2734f89de8299",
-    "rate": 24000,
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
     "channels": 1,
-    "frames": 191443,
-    "encoded_sha256": "be108d6342f7cbdaf782cbd7f746d0ec7e107d511903d975e063cfe3b123b526",
+    "frames": 234240,
     "speaker": "mum",
-    "text": "Leave it open and he may follow. He could hurt someone. Lock it, and you can get away.",
-    "direction": "Soft protective reasoning beneath quiet menace, connected natural phrases, one modest pause after someone.",
-    "model_revision": "5c390979e4b93af5f2932f90742ca99c7dd04687",
-    "source": "overnight/render.py and exact lines.json, same bespoke original synthetic cast",
-    "quietSpanEdits": [],
-    "tempo": 1.0,
-    "processedPCM_SHA256": "9c8df254dabaf1322326dde6182e5ddf7bf287baa37e3c5e6060933ce407b062"
+    "text": "Leave it open and he may follow. He could hurt someone.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 62,
+    "encoded_sha256": "913080845c1ffc4a2e71c5f3ddb40cd10489f8cf8d27187293799c602b809578"
   },
   "v_nu_c_tradeoff_pro": {
     "class": "locally generated original Qwen dialogue",
@@ -17846,16 +17803,27 @@
     "processedPCM_SHA256": "61ed1e0a0f2e2680ca5ca9d93a5acdabde0975b34bed54c9a67868d6745c50af"
   },
   "ns_relay_chatter": {
-    "class": "original procedural overnight Foley",
-    "source_pack": 50,
-    "license": "Purple Jam original commissioned procedural Foley",
-    "source": "overnight/sfx.py; synthesized from deterministic noise and damped resonances; no external sample",
-    "description": "Corroded relay contact chatter, short irregular bursts; useful environmental identity.",
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 86400,
-    "encoded_sha256": "b24e4299edb23948d5b92ab0260f179ca9762e10260c82009bb237a60aa3125f",
-    "processedPCM_SHA256": "ae2e9975a27c1c4ea5eda235d10f09950e76d98f483ae5c524f75ba861dd4568"
+    "frames": 6600,
+    "duration": 0.138,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "267459",
+        "title": "Talk Button.",
+        "creator": "Guardian2433",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/Guardian2433/sounds/267459/",
+        "file": "radio_open1"
+      }
+    ],
+    "source_sha256": "cc3cb1d8c2193f3356b8a2f24adc7e4d470523a9dfbe98245501048e63eb9f18",
+    "source_pack": 40,
+    "encoded_sha256": "d11a6839359aa6b63761a9c7f8101b14bfb319e7ab97a87a1737a092664f9ace"
   },
   "ns_rope_tension": {
     "class": "Original environmental effect, Sound, edited and mixed",
@@ -17898,16 +17866,27 @@
     "processedPCM_SHA256": "ba405d4b5b620492b5da0ad96c44f5f6119966203d0793eca879684f5f23220b"
   },
   "ns_pipe_drip": {
-    "class": "original procedural overnight Foley",
-    "source_pack": 50,
-    "license": "Purple Jam original commissioned procedural Foley",
-    "source": "overnight/sfx.py; synthesized from deterministic noise and damped resonances; no external sample",
-    "description": "Irregular water striking a steel pipe, bright near detail in damp space.",
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 134400,
-    "encoded_sha256": "9f00a3fc29738a82161971085d221d402d695f1be206f62ec07424e290c2f078",
-    "processedPCM_SHA256": "9607766bf273263d53b569081b1c6fc6d367da5750f8c343521ba45529d6c2c0"
+    "frames": 26400,
+    "duration": 0.55,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "433887",
+        "title": "Kitchen sink - dripping faucet.",
+        "creator": "jodybruchon",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/jodybruchon/sounds/433887/",
+        "file": "drip"
+      }
+    ],
+    "source_sha256": "99d013a21b6aebe6fb72ef5764e250a2f0845bde92d51ce571d67546190fb64e",
+    "source_pack": 62,
+    "encoded_sha256": "c4e16147bd4129967c23c0f72452917ecb1bf75bdaf2bc9141fd55e4cd9cf649"
   },
   "ns_pump_cavitation": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -17962,36 +17941,27 @@
     "processedPCM_SHA256": "e89a0259d9c61181bd87667793a16d228ac4a8bf8ec8bbe5009519be8f835253"
   },
   "ns3_wheel_ratchet": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "wrench-1",
-        "license": "CC0-1.0",
-        "sha256": "61c5c636e516f09604fbab2670180493292999af5312148771e8e3fddd76242e",
-        "start_seconds": 0.62,
-        "end_seconds": 1.229,
-        "channel": "mono"
-      },
-      {
-        "id": "chain-3",
-        "license": "CC0-1.0",
-        "sha256": "6e474f59f89cf4bda3a14813a975c6e788b28ce16f6df9972bc96993e77297e5",
-        "start_seconds": 0.019,
-        "end_seconds": 0.479,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 50,
-    "made_by": "pass9/hydraulics.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Two ratchet strokes and a short rattle of the chain.",
-    "duration": 0.811,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 38928,
-    "encoded_sha256": "eae2c23fef55b61dae8f08475be0f3b85d229faffc261aded2c0de6c86adb12f",
-    "processedPCM_SHA256": "0735ae8a973848aae8a01acf0623a628bdf9f862531396283aaeec4c778ad309"
+    "frames": 54210,
+    "duration": 1.129,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "588466",
+        "title": "creaky ratchet.",
+        "creator": "cartoonrob",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/cartoonrob/sounds/588466/",
+        "file": "wheel_ratchet0"
+      }
+    ],
+    "source_sha256": "3f41d05ca734b9ea36de3b63bfe838f612d3575ae3d854df12d12a9b87e12f13",
+    "source_pack": 127,
+    "encoded_sha256": "7c676785b3cc594d59af743b705f33758548ff31644aa2d70a9da41204c08441"
   },
   "ns3_sluice_release": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -18066,16 +18036,27 @@
     "processedPCM_SHA256": "a7614410b14a773a3ac27dcc227f06031f028d75316c5a8d6f70aae26b5fbe45"
   },
   "ns3_brass_key": {
-    "class": "original procedural overnight Foley",
-    "source_pack": 50,
-    "license": "Purple Jam original commissioned procedural Foley",
-    "source": "overnight/sfx.py; synthesized from deterministic noise and damped resonances; no external sample",
-    "description": "Small loose brass service key turns against a ring; bright light intimate foley.",
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 27360,
-    "encoded_sha256": "cf29e3882749baba6cc6ff84e313d756e9a1765b09e931e52c4a202fed12e674",
-    "processedPCM_SHA256": "1bd9006e18e94f976d2b373573c1cd66ea91d7aad7f17717aaef5cf94888bffe"
+    "frames": 82800,
+    "duration": 1.725,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "393986",
+        "title": "Keys locking door.",
+        "creator": "Areti18",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/Areti18/sounds/393986/",
+        "file": "lock_key"
+      }
+    ],
+    "source_sha256": "ec0dc26977234d0f38b27b64624392c4cb3639bcc26f9aceb70066a1914424a1",
+    "source_pack": 50,
+    "encoded_sha256": "f44339b1ac6e5f246693d850c87d3cafd9dee557998c066ee7fc77d7da4b63fb"
   },
   "ns3_correction_stamp": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -24433,124 +24414,73 @@
     "encoded_sha256": "e5309d30e987b6d8044f277cd524c422a5bf77046dc8e49e4c91bb4bc7e3bc71"
   },
   "valve_turn0": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "wrench-1",
-        "license": "CC0-1.0",
-        "sha256": "61c5c636e516f09604fbab2670180493292999af5312148771e8e3fddd76242e",
-        "start_seconds": 0.602,
-        "end_seconds": 0.892,
-        "channel": "mono"
-      },
-      {
-        "id": "gate-2",
-        "license": "CC0-1.0",
-        "sha256": "ae73584c028a77f0da8316db934f1aa648d06bd2eb133340b2048a10bb489f83",
-        "start_seconds": 0.75,
-        "end_seconds": 1.08,
-        "channel": "mono"
-      },
-      {
-        "id": "chain-3",
-        "license": "CC0-1.0",
-        "sha256": "6e474f59f89cf4bda3a14813a975c6e788b28ce16f6df9972bc96993e77297e5",
-        "start_seconds": 0.01,
-        "end_seconds": 0.38,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 55,
-    "made_by": "pass9/hydraulics.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Short sweep of a handwheel under load, pawl rotating against the gear.",
-    "duration": 0.525,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 25200,
-    "encoded_sha256": "1c8ffecc4537338da9dc7efa782f6ba480bbd49a0d0a665896cdcfe8c36a56ab",
-    "processedPCM_SHA256": "31ebf3cf5d773128f612e77d265f14ad778c05809ce6d4044cab8d21d3632eca"
+    "frames": 27733,
+    "duration": 0.578,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "435052",
+        "title": "Hose Sounds.",
+        "creator": "JazzyBay",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/JazzyBay/sounds/435052/",
+        "file": "valve_pull0"
+      }
+    ],
+    "source_sha256": "819608c376f78c602f1064c8fc7c087fc27d4fd176d0f92347588e88ec01843e",
+    "source_pack": 107,
+    "encoded_sha256": "3ec39da91ed16c8276c77ad9de667276f960b4b7ea569bde52f92906b989cc41"
   },
   "valve_turn1": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "wrench-2",
-        "license": "CC0-1.0",
-        "sha256": "918f0ecaee7d789de14b6c7e97a2a505928d3df1163c82e8695e1d7773f40dce",
-        "start_seconds": 1.034,
-        "end_seconds": 1.407,
-        "channel": "mono"
-      },
-      {
-        "id": "gate-2",
-        "license": "CC0-1.0",
-        "sha256": "ae73584c028a77f0da8316db934f1aa648d06bd2eb133340b2048a10bb489f83",
-        "start_seconds": 1.127,
-        "end_seconds": 1.457,
-        "channel": "mono"
-      },
-      {
-        "id": "chain-3",
-        "license": "CC0-1.0",
-        "sha256": "6e474f59f89cf4bda3a14813a975c6e788b28ce16f6df9972bc96993e77297e5",
-        "start_seconds": 0.01,
-        "end_seconds": 0.38,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 55,
-    "made_by": "pass9/hydraulics.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Short sweep of a handwheel under load, pawl rotating against the gear.",
-    "duration": 0.525,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 25200,
-    "encoded_sha256": "03403c85c2077a9414a94d62413db8951ec704414a87170451c6eb4cb924a046",
-    "processedPCM_SHA256": "b842c3c2db80edd2fb87db59fd8d6be0badae5482769bd9f41935f596806b460"
+    "frames": 27733,
+    "duration": 0.578,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "435052",
+        "title": "Hose Sounds.",
+        "creator": "JazzyBay",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/JazzyBay/sounds/435052/",
+        "file": "valve_pull1"
+      }
+    ],
+    "source_sha256": "30b2b5b5efb2d9564cdca551a7c0ad06c767f5404e41596570819922e911ad01",
+    "source_pack": 107,
+    "encoded_sha256": "94ab03829d93d69290b6d1c2bd437999a46f538ad6e481db612799b7f5bec094"
   },
   "valve_turn2": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "wrench-1",
-        "license": "CC0-1.0",
-        "sha256": "61c5c636e516f09604fbab2670180493292999af5312148771e8e3fddd76242e",
-        "start_seconds": 1.312,
-        "end_seconds": 1.615,
-        "channel": "mono"
-      },
-      {
-        "id": "gate-2",
-        "license": "CC0-1.0",
-        "sha256": "ae73584c028a77f0da8316db934f1aa648d06bd2eb133340b2048a10bb489f83",
-        "start_seconds": 1.94,
-        "end_seconds": 2.27,
-        "channel": "mono"
-      },
-      {
-        "id": "chain-3",
-        "license": "CC0-1.0",
-        "sha256": "6e474f59f89cf4bda3a14813a975c6e788b28ce16f6df9972bc96993e77297e5",
-        "start_seconds": 0.01,
-        "end_seconds": 0.38,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 55,
-    "made_by": "pass9/hydraulics.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Short sweep of a handwheel under load, pawl rotating against the gear.",
-    "duration": 0.525,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 25200,
-    "encoded_sha256": "805678c3fd06053509675fff4ec2bf4c6fa59f7eb745eb92f5b77ea63d83e753",
-    "processedPCM_SHA256": "3666ef2e972fc4bbf4efe652924fc9e0ebf7013a4fd108a72fe9c13b0cc8892f"
+    "frames": 27733,
+    "duration": 0.578,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "435052",
+        "title": "Hose Sounds.",
+        "creator": "JazzyBay",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/JazzyBay/sounds/435052/",
+        "file": "valve_pull2"
+      }
+    ],
+    "source_sha256": "6daed779a65372f0b8ff27575bd71dc6f04d358de1d728a24c6fe71d81c93a4a",
+    "source_pack": 107,
+    "encoded_sha256": "f8a0acd1824e82f2a86cb2cf9dccce1eda18b2dfa55cf8ef56963fe7d9ac1652"
   },
   "valve_bell": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -24585,132 +24515,50 @@
     "processedPCM_SHA256": "0b6c077724011ec973472653741515d37f33528a085dfd96907da859aa65146a"
   },
   "worker_knock0": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "gavel-1",
-        "license": "CC0-1.0",
-        "sha256": "5600094f664467f1fef5e51468c489e4a298f758938302d6d46aa68498500bc4",
-        "start_seconds": 0.951,
-        "end_seconds": 1.163,
-        "channel": "mono"
-      },
-      {
-        "id": "gate-2",
-        "license": "CC0-1.0",
-        "sha256": "ae73584c028a77f0da8316db934f1aa648d06bd2eb133340b2048a10bb489f83",
-        "start_seconds": 0.405,
-        "end_seconds": 0.977,
-        "channel": "mono"
-      },
-      {
-        "id": 376809,
-        "license": "CC0-1.0",
-        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
-        "start_seconds": 6.169,
-        "end_seconds": 6.439,
-        "channel": "mono"
-      },
-      {
-        "id": "gavel-1",
-        "license": "CC0-1.0",
-        "sha256": "5600094f664467f1fef5e51468c489e4a298f758938302d6d46aa68498500bc4",
-        "start_seconds": 2.034,
-        "end_seconds": 2.246,
-        "channel": "mono"
-      },
-      {
-        "id": "gate-2",
-        "license": "CC0-1.0",
-        "sha256": "ae73584c028a77f0da8316db934f1aa648d06bd2eb133340b2048a10bb489f83",
-        "start_seconds": 0.405,
-        "end_seconds": 0.977,
-        "channel": "mono"
-      },
-      {
-        "id": 376809,
-        "license": "CC0-1.0",
-        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
-        "start_seconds": 6.169,
-        "end_seconds": 6.439,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 55,
-    "made_by": "pass9/hydraulics.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Two tired blows against the underside of the grate.",
-    "duration": 1.272,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 61056,
-    "encoded_sha256": "f5c347f7dcb210d272e4782e0d3aa5724f8fbd2ff829f447c3b44e9ced847aa2",
-    "processedPCM_SHA256": "a1d07496354d99fc9e27036caabcb7e6c538ed86c567e88c8d9c6b5f1df03efa"
+    "frames": 28800,
+    "duration": 0.6,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "104370",
+        "title": "Metal Radiator Tapped.",
+        "creator": "RutgerMuller",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/RutgerMuller/sounds/104370/",
+        "file": "pipe_tap1"
+      }
+    ],
+    "source_sha256": "b6f3fbf28702b2a7828fe2f4459acb21a6a30376160ae87f350b23011c622b19",
+    "source_pack": 107,
+    "encoded_sha256": "b20fe28730c4b67ff685f6ca3047c1563d9418915b9f37c69d2b85ed01043edb"
   },
   "worker_knock1": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "gavel-1",
-        "license": "CC0-1.0",
-        "sha256": "5600094f664467f1fef5e51468c489e4a298f758938302d6d46aa68498500bc4",
-        "start_seconds": 2.034,
-        "end_seconds": 2.246,
-        "channel": "mono"
-      },
-      {
-        "id": "gate-2",
-        "license": "CC0-1.0",
-        "sha256": "ae73584c028a77f0da8316db934f1aa648d06bd2eb133340b2048a10bb489f83",
-        "start_seconds": 0.405,
-        "end_seconds": 0.977,
-        "channel": "mono"
-      },
-      {
-        "id": 376809,
-        "license": "CC0-1.0",
-        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
-        "start_seconds": 6.169,
-        "end_seconds": 6.439,
-        "channel": "mono"
-      },
-      {
-        "id": "gavel-1",
-        "license": "CC0-1.0",
-        "sha256": "5600094f664467f1fef5e51468c489e4a298f758938302d6d46aa68498500bc4",
-        "start_seconds": 0.0,
-        "end_seconds": 0.212,
-        "channel": "mono"
-      },
-      {
-        "id": "gate-2",
-        "license": "CC0-1.0",
-        "sha256": "ae73584c028a77f0da8316db934f1aa648d06bd2eb133340b2048a10bb489f83",
-        "start_seconds": 0.405,
-        "end_seconds": 0.977,
-        "channel": "mono"
-      },
-      {
-        "id": 376809,
-        "license": "CC0-1.0",
-        "sha256": "46e3523da19357a4635329b92f7338fa8499d1b56d1df350a86a8d21881022d1",
-        "start_seconds": 6.169,
-        "end_seconds": 6.439,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 55,
-    "made_by": "pass9/hydraulics.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Two tired blows against the underside of the grate.",
-    "duration": 1.414,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 67872,
-    "encoded_sha256": "fabbfb61974138bb71ade1faa1a597670df6767852eb46a7ed9e663ad8830778",
-    "processedPCM_SHA256": "d59502a58f1a08d320db6e4f4bddca5e4f85fc31c011ff9d1361733a7c30bdaf"
+    "frames": 21240,
+    "duration": 0.443,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "104370",
+        "title": "Metal Radiator Tapped.",
+        "creator": "RutgerMuller",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/RutgerMuller/sounds/104370/",
+        "file": "pipe_tap3"
+      }
+    ],
+    "source_sha256": "74f2f4cef6456b6947b3036161129677205ef0fb1bf7bf5e39dbe1c85ec1fbb7",
+    "source_pack": 107,
+    "encoded_sha256": "a5400defb32f7f44fa69c59a8350461f943f558bdcb5ab64f2e69c1a2f79d188"
   },
   "grate_lifting": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -25097,140 +24945,73 @@
     "processedPCM_SHA256": "a054538b41d15090db51c9f1288120394c1cc536b785c57fa5f43d909f78c0d1"
   },
   "bolt_toss": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "zipper-1",
-        "license": "CC0-1.0",
-        "sha256": "d30c26312196041390c99a00a441965131e26b44807c3bc20c5d29fac82e2714",
-        "start_seconds": 0.24,
-        "end_seconds": 0.6,
-        "channel": "mono"
-      },
-      {
-        "id": "casing-1",
-        "license": "CC0-1.0",
-        "sha256": "3aefaef37cb551bf32033ea6b1476e6092d8602f28454f6cc4eac31cbcdeb661",
-        "start_seconds": 0.06,
-        "end_seconds": 0.191,
-        "channel": "mono"
-      },
-      {
-        "id": 150444,
-        "license": "CC0-1.0",
-        "sha256": "41e281b364b4eff64b1166f1d2d54e2470d8f84e701fb8bcbbd048f2d05d8ad6",
-        "start_seconds": 17.56,
-        "end_seconds": 17.898,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 58,
-    "made_by": "pass9/patrol.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "A jacket sleeve brushing the other arm as the throw leaves the hand.",
-    "duration": 0.38,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 18240,
-    "encoded_sha256": "76da091947ca11817d488d086854a943deb2e1acacd2c11bc3fad27d89c11723",
-    "processedPCM_SHA256": "b528cac6407b679fac0fd17ce9ff2a26a333b8576eb1fee6ae2a3c39a2830639"
+    "frames": 22320,
+    "duration": 0.465,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "584888",
+        "title": "cloth moving close.",
+        "creator": "krypaw",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/krypaw/sounds/584888/",
+        "file": "cloth_move0"
+      }
+    ],
+    "source_sha256": "d3e5eca3b21b645eb82905b3bbef51e812cce6ddedd576ad000a44c765f843de",
+    "source_pack": 144,
+    "encoded_sha256": "3d652b874eaeee6c59541b2b2ed0fe46d3e75ebb9e4618e37b6637750f6b4c81"
   },
   "bolt_strike0": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "clang-3",
-        "license": "CC0-1.0",
-        "sha256": "0772cc75587e750212b31bd838446008be855b002a5b60b5d7db1478c20e71b7",
-        "start_seconds": 0.0,
-        "end_seconds": 0.82,
-        "channel": "mono"
-      },
-      {
-        "id": "lever-1",
-        "license": "CC0-1.0",
-        "sha256": "b30c7c8e5d146429620f4e622bb17034f757695bcc18815b0e4b07039f3ec931",
-        "start_seconds": 0.0,
-        "end_seconds": 0.159,
-        "channel": "mono"
-      },
-      {
-        "id": "casing-2",
-        "license": "CC0-1.0",
-        "sha256": "469c2c9a0f107b6563efe2cf5d6d40b73f316846548ef2a97424cd2f7095c47b",
-        "start_seconds": 0.0,
-        "end_seconds": 0.52,
-        "channel": "mono"
-      },
-      {
-        "id": "casing-2",
-        "license": "CC0-1.0",
-        "sha256": "469c2c9a0f107b6563efe2cf5d6d40b73f316846548ef2a97424cd2f7095c47b",
-        "start_seconds": 0.633,
-        "end_seconds": 1.359,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 58,
-    "made_by": "pass9/patrol.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Bolt on a steel lining plate. Two smaller impacts lose height and ring on the floor.",
-    "duration": 1.62,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 77760,
-    "encoded_sha256": "847d8538ef0b7928765bec4cc6d7c049ed962561d6de1baf27462d4dadd164be",
-    "processedPCM_SHA256": "88343d67c4c9f8a25b5993654e903bbc1ca2b5e54bd16bce287eeafc5ba42bd2"
+    "frames": 48000,
+    "duration": 1.0,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "91481",
+        "title": "coin falls.",
+        "creator": "skynproduction",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/skynproduction/sounds/91481/",
+        "file": "coin_metal"
+      }
+    ],
+    "source_sha256": "d1d62a8755c1402a51b4ddb72fecc57c88bc9247769f3334bf134976c439b944",
+    "source_pack": 117,
+    "encoded_sha256": "b7f5f36f6a0a5f8118ea598bc8372305d0bf9766f02b8a64b6ce850dd54c4b78"
   },
   "bolt_strike1": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "clang-3",
-        "license": "CC0-1.0",
-        "sha256": "0772cc75587e750212b31bd838446008be855b002a5b60b5d7db1478c20e71b7",
-        "start_seconds": 0.0,
-        "end_seconds": 0.82,
-        "channel": "mono"
-      },
-      {
-        "id": "lever-1",
-        "license": "CC0-1.0",
-        "sha256": "b30c7c8e5d146429620f4e622bb17034f757695bcc18815b0e4b07039f3ec931",
-        "start_seconds": 0.0,
-        "end_seconds": 0.159,
-        "channel": "mono"
-      },
-      {
-        "id": "casing-2",
-        "license": "CC0-1.0",
-        "sha256": "469c2c9a0f107b6563efe2cf5d6d40b73f316846548ef2a97424cd2f7095c47b",
-        "start_seconds": 0.0,
-        "end_seconds": 0.52,
-        "channel": "mono"
-      },
-      {
-        "id": "casing-2",
-        "license": "CC0-1.0",
-        "sha256": "469c2c9a0f107b6563efe2cf5d6d40b73f316846548ef2a97424cd2f7095c47b",
-        "start_seconds": 0.633,
-        "end_seconds": 1.359,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 58,
-    "made_by": "pass9/patrol.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Bolt on a steel lining plate. Two smaller impacts lose height and ring on the floor.",
-    "duration": 1.62,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 77760,
-    "encoded_sha256": "23c084f95e3a431c198520e7bfb47311561fd783591e21e17203f8b916cdc655",
-    "processedPCM_SHA256": "ee858e345424ee6c444af00aadb9e41d2491922ac838cdd1efffa3cb8a6c00ed"
+    "frames": 28800,
+    "duration": 0.6,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "91481",
+        "title": "coin falls.",
+        "creator": "skynproduction",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/skynproduction/sounds/91481/",
+        "file": "coin_metal"
+      }
+    ],
+    "source_sha256": "d1d62a8755c1402a51b4ddb72fecc57c88bc9247769f3334bf134976c439b944",
+    "source_pack": 117,
+    "encoded_sha256": "c5b2515e1efb9308ac2be849c88352bae554ac399a17eb99789662d8413b35e3"
   },
   "toolbox": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -25321,44 +25102,27 @@
     "processedPCM_SHA256": "426986e6cb9f03807440d9612b729438e4649e35771ae3a5e47efa49bfb09078"
   },
   "pipe_close": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "spray-2",
-        "license": "CC0-1.0",
-        "sha256": "a205c4fcd4c83acce499c84a543dcc7e633bfbbb958647f198316905b2be44f3",
-        "start_seconds": 1.245,
-        "end_seconds": 1.892,
-        "channel": "mono"
-      },
-      {
-        "id": "lever-2",
-        "license": "CC0-1.0",
-        "sha256": "f1f63ff0ce61c2bebda5a61ea0354464011981b5c403be9ea2bc21cd06941b8b",
-        "start_seconds": 0.0,
-        "end_seconds": 0.165,
-        "channel": "mono"
-      },
-      {
-        "id": "dishes-1",
-        "license": "CC0-1.0",
-        "sha256": "081d2de61b1ed4701b85eb911066db6066d9077b118751eaceda8e40fe4b72ca",
-        "start_seconds": 0.0,
-        "end_seconds": 0.42,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 58,
-    "made_by": "pass9/patrol.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "The valve stem meets its seat and cuts the jet short.",
-    "duration": 0.84,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 40320,
-    "encoded_sha256": "315aeca4fa9cd6f2aeeb9edec771ad073c838dc98c884959e8c13977488c1797",
-    "processedPCM_SHA256": "ce81897a987766dbf9a640f4f900f54a1b40b9c431cfd1dd5fa8e5b6e2c2cf14"
+    "frames": 46080,
+    "duration": 0.96,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "488221",
+        "title": "Opening and closing a small metal hatch.",
+        "creator": "Irolan",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/Irolan/sounds/488221/",
+        "file": "hatch_metal2"
+      }
+    ],
+    "source_sha256": "baebef4216ff3c10edbcb7685ede7fce62716072dec0659b7b4e808d2196299f",
+    "source_pack": 117,
+    "encoded_sha256": "6a162c323826bd32d889db39dd9c094017d98a90e3d6cfe94d01fafeaee171ff"
   },
   "coat_down": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -28104,28 +27868,27 @@
     "processedPCM_SHA256": "3035a76b23d0caeab74469ecb7bdd84ca69b361a14c3c24a4a8ade9694b26e97"
   },
   "cart_passing": {
-    "class": "Original environmental effect, Sound, edited and mixed",
-    "source": [
-      {
-        "id": "studio-cart",
-        "sha256": "1de581599f4fcffaf7436c220a0c71f15acb1e72ceeadcebd540cf42088b9f8f",
-        "provider": "Sound",
-        "start_seconds": 8.177,
-        "end_seconds": 13.647,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 64,
-    "made_by": "pass9/district.py",
-    "manifest": "rights/original-effects.json",
-    "description": "Passing cart with a loose ring, the natural halt of the axle and a last creak.",
-    "duration": 5.47,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 262560,
-    "encoded_sha256": "089905facee805671328ebb78f8385d3e2fbdc83c9a2f549cd89a7b30ca0ed32",
-    "processedPCM_SHA256": "a6a769aa2348c27ef28d37cfdf664d4bb50370508963d16a45d98c859bb0587a"
+    "frames": 288000,
+    "duration": 6.0,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "480035",
+        "title": "R22-03-Wagon Rolls with Rattles.",
+        "creator": "craigsmith",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/craigsmith/sounds/480035/",
+        "file": "cart_pass0"
+      }
+    ],
+    "source_sha256": "b5e881d8e25cb0dcc334ec1c81e953e83024165d453f302869fc7ebeb5036346",
+    "source_pack": 40,
+    "encoded_sha256": "c25c7bb97936c3e66a70a6d7cdf47dcaeec05728ad5b6bd220b3e19081062f1d"
   },
   "cart_restart": {
     "class": "Original environmental effect, Sound, edited and mixed",
@@ -28248,204 +28011,119 @@
     "processedPCM_SHA256": "e0bce95fa6ad04a77b9d9a095734f955d8870528d8d23c55c856c52b7f55301f"
   },
   "courier_keys0": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "casing-1",
-        "sha256": "3aefaef37cb551bf32033ea6b1476e6092d8602f28454f6cc4eac31cbcdeb661",
-        "license": "CC0-1.0",
-        "start_seconds": 0.295,
-        "end_seconds": 0.893,
-        "channel": "mono"
-      },
-      {
-        "id": "chain-1",
-        "sha256": "1c20e4019567ab068cecb4c35186366a520603578eb732c318fdf1dd9ff03f40",
-        "license": "CC0-1.0",
-        "start_seconds": 0.31,
-        "end_seconds": 0.675,
-        "channel": "mono"
-      },
-      {
-        "id": "dishes-2",
-        "sha256": "59784df5c8f34fdd7add4e6dbcfc1c848c3681743ebe0f1b0316b07ff4cc829d",
-        "license": "CC0-1.0",
-        "start_seconds": 0.0,
-        "end_seconds": 0.142,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 64,
-    "made_by": "pass9/district.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Keyring, keys falling against one another as the courier steps.",
-    "duration": 0.732,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 35136,
-    "encoded_sha256": "0119a4b9d1a571950fcdf4ed4a1e2158014619d529a57ad1a01f4a9ef0d07f12",
-    "processedPCM_SHA256": "23d0ed1b5f6cf637928a13abd3a2f4fd2bd93500f4386189db4d49da191fcdae"
+    "frames": 78960,
+    "duration": 1.645,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "157916",
+        "title": "Keys jangling then dropped.",
+        "creator": "lolamadeus",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/lolamadeus/sounds/157916/",
+        "file": "keys_jangle3"
+      }
+    ],
+    "source_sha256": "e9dad192f41ce8cfd4e18d3ecd8a5ce0ec39e6c482252a0e35265623309a0630",
+    "source_pack": 40,
+    "encoded_sha256": "f527506cc157ba9b85256ae223aaf62846291c1658c3ac0060e862117fe50e9b"
   },
   "courier_keys1": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "casing-1",
-        "sha256": "3aefaef37cb551bf32033ea6b1476e6092d8602f28454f6cc4eac31cbcdeb661",
-        "license": "CC0-1.0",
-        "start_seconds": 1.031,
-        "end_seconds": 1.629,
-        "channel": "mono"
-      },
-      {
-        "id": "chain-1",
-        "sha256": "1c20e4019567ab068cecb4c35186366a520603578eb732c318fdf1dd9ff03f40",
-        "license": "CC0-1.0",
-        "start_seconds": 0.65,
-        "end_seconds": 1.015,
-        "channel": "mono"
-      },
-      {
-        "id": "dishes-2",
-        "sha256": "59784df5c8f34fdd7add4e6dbcfc1c848c3681743ebe0f1b0316b07ff4cc829d",
-        "license": "CC0-1.0",
-        "start_seconds": 0.0,
-        "end_seconds": 0.142,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 64,
-    "made_by": "pass9/district.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Keyring, keys falling against one another as the courier steps.",
-    "duration": 0.732,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 35136,
-    "encoded_sha256": "283dcf60422993871c26042a79532debfa139280d23507513a122a83ba35a82a",
-    "processedPCM_SHA256": "f627bc7b96a896585edea144ca8ec8f5324fc4c3b27b6a745fb240cc526726a9"
+    "frames": 43200,
+    "duration": 0.9,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "157916",
+        "title": "Keys jangling then dropped.",
+        "creator": "lolamadeus",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/lolamadeus/sounds/157916/",
+        "file": "keys_jangle0"
+      }
+    ],
+    "source_sha256": "c1e5db451fbaee9447b4c1fce30be626f4c4738b2b2fd7bdc4800a4810ce5ae2",
+    "source_pack": 40,
+    "encoded_sha256": "2ff85c71e918bf56460f557e3d033912856fc6b9cb3d646b163abf83546b681b"
   },
   "courier_keys2": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "casing-1",
-        "sha256": "3aefaef37cb551bf32033ea6b1476e6092d8602f28454f6cc4eac31cbcdeb661",
-        "license": "CC0-1.0",
-        "start_seconds": 1.611,
-        "end_seconds": 2.209,
-        "channel": "mono"
-      },
-      {
-        "id": "chain-1",
-        "sha256": "1c20e4019567ab068cecb4c35186366a520603578eb732c318fdf1dd9ff03f40",
-        "license": "CC0-1.0",
-        "start_seconds": 0.99,
-        "end_seconds": 1.355,
-        "channel": "mono"
-      },
-      {
-        "id": "dishes-2",
-        "sha256": "59784df5c8f34fdd7add4e6dbcfc1c848c3681743ebe0f1b0316b07ff4cc829d",
-        "license": "CC0-1.0",
-        "start_seconds": 0.0,
-        "end_seconds": 0.142,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 64,
-    "made_by": "pass9/district.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Keyring, keys falling against one another as the courier steps.",
-    "duration": 0.732,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 35136,
-    "encoded_sha256": "c7ed7cc0a7ec085407779d9f8bb003c8afa5805a9cc012ed1701249fbfe79be6",
-    "processedPCM_SHA256": "a0344c417bf4b17962751dbf050f01328e7d380a04115c63b837987c7a264d62"
+    "frames": 38400,
+    "duration": 0.8,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "157916",
+        "title": "Keys jangling then dropped.",
+        "creator": "lolamadeus",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/lolamadeus/sounds/157916/",
+        "file": "keys_jangle1"
+      }
+    ],
+    "source_sha256": "f93edd843fbc75efab0efc8ca37754e035d5ba87b00d9ce355badbdd4f33795d",
+    "source_pack": 40,
+    "encoded_sha256": "ca1e67454a5d0d305832d7d8777e2d3b33e0c5a4da98df925352dc32f2e5aea8"
   },
   "courier_keys3": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "casing-1",
-        "sha256": "3aefaef37cb551bf32033ea6b1476e6092d8602f28454f6cc4eac31cbcdeb661",
-        "license": "CC0-1.0",
-        "start_seconds": 0.744,
-        "end_seconds": 1.342,
-        "channel": "mono"
-      },
-      {
-        "id": "chain-1",
-        "sha256": "1c20e4019567ab068cecb4c35186366a520603578eb732c318fdf1dd9ff03f40",
-        "license": "CC0-1.0",
-        "start_seconds": 0.033,
-        "end_seconds": 0.398,
-        "channel": "mono"
-      },
-      {
-        "id": "dishes-2",
-        "sha256": "59784df5c8f34fdd7add4e6dbcfc1c848c3681743ebe0f1b0316b07ff4cc829d",
-        "license": "CC0-1.0",
-        "start_seconds": 0.0,
-        "end_seconds": 0.142,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 64,
-    "made_by": "pass9/district.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Keyring, keys falling against one another as the courier steps.",
-    "duration": 0.732,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 35136,
-    "encoded_sha256": "69d0e40d3ff068eab3adb4955c84085a041cbc7532dbde938497f99e87f8f555",
-    "processedPCM_SHA256": "73f85d546ba4ff456b9580fe34f4698ef9ac486a4f9bb3555e5915fe55dc604b"
+    "frames": 38400,
+    "duration": 0.8,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "157916",
+        "title": "Keys jangling then dropped.",
+        "creator": "lolamadeus",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/lolamadeus/sounds/157916/",
+        "file": "keys_jangle2"
+      }
+    ],
+    "source_sha256": "1707b6631e4a2b67cc2d2f77e44e7df140949f1e2a71fcc2fab00195eef184ed",
+    "source_pack": 40,
+    "encoded_sha256": "ccef2d789f51b954051d02ecc85ad4db518b195b38a4db4f37b590c51656fb58"
   },
   "coin_roll0": {
-    "class": "Original environmental effect, Sound, edited and mixed",
-    "source": [
-      {
-        "id": "studio-change",
-        "sha256": "b4b6039e00185f30d096c14f4dd231f09103a9de2ad76752ae992af1479b9933",
-        "provider": "Sound",
-        "start_seconds": 0.82,
-        "end_seconds": 1.867,
-        "channel": "mono"
-      },
-      {
-        "id": "casing-2",
-        "sha256": "469c2c9a0f107b6563efe2cf5d6d40b73f316846548ef2a97424cd2f7095c47b",
-        "license": "CC0-1.0",
-        "start_seconds": 0.0,
-        "end_seconds": 0.881,
-        "channel": "mono"
-      },
-      {
-        "id": "casing-3",
-        "sha256": "7e3941875dc1fd01f7ae98ef137518a2e94d9f70c54ce13cf915fcb5a0918211",
-        "license": "CC0-1.0",
-        "start_seconds": 0.157,
-        "end_seconds": 0.929,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 64,
-    "made_by": "pass9/district.py",
-    "manifest": "rights/original-effects.json",
-    "description": "Money at the wheel. A disk bounces, wobbles and finally falls flat.",
-    "duration": 1.53,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 73440,
-    "encoded_sha256": "8ca01b68820147fd4b77a8931472f6b7704b48f13f670fb2e6477e5280148619",
-    "processedPCM_SHA256": "46a4ca66dcf40ba269f29e15674ac9197087649f02309469692630c07bbc51f1"
+    "frames": 33600,
+    "duration": 0.7,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "235481",
+        "title": "coin drop wood floor 3.",
+        "creator": "ekfink",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/ekfink/sounds/235481/",
+        "file": "coin_wood"
+      }
+    ],
+    "source_sha256": "99458c79e49c00045c96cc8c728c313ab8107cf201223cf3a0d7b650b8ee28b0",
+    "source_pack": 40,
+    "encoded_sha256": "1ce0dafd142ff62ef2f29d8f8e404b8ed0fb16fa94e9f391a406509460bfec8c"
   },
   "coin_roll1": {
     "class": "Original environmental effect, Sound, edited and mixed",
@@ -29708,124 +29386,73 @@
     "processedPCM_SHA256": "0aa4d26ba5fffa3d96e770d713a76608867a2093c2fd4f3a0d57d2889152b8e8"
   },
   "key_touch0": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "clock_tick-4",
-        "sha256": "eb7b5442ec18981de7005bd70305b7ce97b2ca57be373c51338324adc70f20c6",
-        "license": "CC0-1.0",
-        "start_seconds": 0.004,
-        "end_seconds": 0.148,
-        "channel": "mono"
-      },
-      {
-        "id": "hammer-1",
-        "sha256": "d67cc850278f6ca32fdca6f750fb95274fd72fe76ee634be9235484a055571a4",
-        "license": "CC0-1.0",
-        "start_seconds": 0.0,
-        "end_seconds": 0.137,
-        "channel": "mono"
-      },
-      {
-        "id": "lever-1",
-        "sha256": "b30c7c8e5d146429620f4e622bb17034f757695bcc18815b0e4b07039f3ec931",
-        "license": "CC0-1.0",
-        "start_seconds": 0.0,
-        "end_seconds": 0.104,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 68,
-    "made_by": "pass9/tumbler.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Felted striker against a bell key, spring and wooden sound box.",
-    "duration": 0.229,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 10992,
-    "encoded_sha256": "81a31816208f750c70cac537f5f8bb1c27095a7695087c64fe17281a53db3d8b",
-    "processedPCM_SHA256": "03d4764c0d07baa96b8838626d2037ef330ce86d02961ab178c75837797bf7ca"
+    "frames": 18000,
+    "duration": 0.375,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "423870",
+        "title": "Cassette Tape Button.",
+        "creator": "albertomarun",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/albertomarun/sounds/423870/",
+        "file": "tape_button0"
+      }
+    ],
+    "source_sha256": "f7c859baf5eb9c1d84ec20e99efdaecbbcd3406b5c4e69c9addc9023b94b6414",
+    "source_pack": 67,
+    "encoded_sha256": "e6b6d1b9fe4a3f8f0c6fbcf31fa6ff601c4315362f7f94f35f3506c11dd970f4"
   },
   "key_touch1": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "clock_tick-4",
-        "sha256": "eb7b5442ec18981de7005bd70305b7ce97b2ca57be373c51338324adc70f20c6",
-        "license": "CC0-1.0",
-        "start_seconds": 0.004,
-        "end_seconds": 0.148,
-        "channel": "mono"
-      },
-      {
-        "id": "hammer-2",
-        "sha256": "47bca66e094aec592cbb219857782d20fd500366a082975c181eda5f1298c740",
-        "license": "CC0-1.0",
-        "start_seconds": 0.0,
-        "end_seconds": 0.137,
-        "channel": "mono"
-      },
-      {
-        "id": "lever-1",
-        "sha256": "b30c7c8e5d146429620f4e622bb17034f757695bcc18815b0e4b07039f3ec931",
-        "license": "CC0-1.0",
-        "start_seconds": 0.0,
-        "end_seconds": 0.104,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 68,
-    "made_by": "pass9/tumbler.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Felted striker against a bell key, spring and wooden sound box.",
-    "duration": 0.229,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 10992,
-    "encoded_sha256": "2e48f2decdc90cc57dd934dae5e71d0d6238538e3ea0cbd54683234439fcf19c",
-    "processedPCM_SHA256": "1710f15c11e18efcbe8718e61fde53f4e5f94cadfb0805892824d8f40ec3b0ef"
+    "frames": 18720,
+    "duration": 0.39,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "423870",
+        "title": "Cassette Tape Button.",
+        "creator": "albertomarun",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/albertomarun/sounds/423870/",
+        "file": "tape_button1"
+      }
+    ],
+    "source_sha256": "dad2e401ecbdd84731c38d8597efa12af8e34ab9f4d93e39fc456c8486a3e106",
+    "source_pack": 67,
+    "encoded_sha256": "c2cb2d45b7ff14dc333357758c494f44e9a204fb879cd47ce7ffe72609dba752"
   },
   "key_touch2": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "clock_tick-4",
-        "sha256": "eb7b5442ec18981de7005bd70305b7ce97b2ca57be373c51338324adc70f20c6",
-        "license": "CC0-1.0",
-        "start_seconds": 0.004,
-        "end_seconds": 0.148,
-        "channel": "mono"
-      },
-      {
-        "id": "hammer-3",
-        "sha256": "68b303ed36672f5359a0d1ebd9cc2b68e1be324bce19a677c40d885aa481b7e5",
-        "license": "CC0-1.0",
-        "start_seconds": 0.0,
-        "end_seconds": 0.137,
-        "channel": "mono"
-      },
-      {
-        "id": "lever-1",
-        "sha256": "b30c7c8e5d146429620f4e622bb17034f757695bcc18815b0e4b07039f3ec931",
-        "license": "CC0-1.0",
-        "start_seconds": 0.0,
-        "end_seconds": 0.104,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 68,
-    "made_by": "pass9/tumbler.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Felted striker against a bell key, spring and wooden sound box.",
-    "duration": 0.229,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 10992,
-    "encoded_sha256": "550f0c3966762a4bdf25297fbc55e0a17840a93f830b01d16ef8b4d85631bea9",
-    "processedPCM_SHA256": "29c7888a46ebd69e80e8b61df90c7da1a183348dcdf6e71f29b2c695e84c3ae3"
+    "frames": 24480,
+    "duration": 0.51,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "537740",
+        "title": "Locking Metal Deadbolt on Wood Door.",
+        "creator": "steeltowngaming",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/steeltowngaming/sounds/537740/",
+        "file": "bolt3"
+      }
+    ],
+    "source_sha256": "e974cdc8fbe85b04bb67393835fc7dc3dbcd92f3790630cf75bc58d1241e386c",
+    "source_pack": 67,
+    "encoded_sha256": "583e7ef4615d4b91c2edcb303a765a09009740c29b17d662e9ede1ad6e041a93"
   },
   "key_jam": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -29860,148 +29487,73 @@
     "processedPCM_SHA256": "e71f2ae91f093ae78d12ab434aef0d31a7e3c16fcedf6e36ed21e1e9d4d561fc"
   },
   "key_bar0": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "wrench-1",
-        "sha256": "61c5c636e516f09604fbab2670180493292999af5312148771e8e3fddd76242e",
-        "license": "CC0-1.0",
-        "start_seconds": 0.035,
-        "end_seconds": 0.368,
-        "channel": "mono"
-      },
-      {
-        "id": "unlock-2",
-        "sha256": "612c99bcda6b293a78aca0460db9e90bd6844c6ca5591c982734f6f8423f0ee5",
-        "license": "CC0-1.0",
-        "start_seconds": 0.004,
-        "end_seconds": 0.461,
-        "channel": "mono"
-      },
-      {
-        "id": "hammer-4",
-        "sha256": "646747b41df13a9ff3521041f9df63a5eda7707ed4d361fa4d551d3540b5d5ec",
-        "license": "CC0-1.0",
-        "start_seconds": 0.0,
-        "end_seconds": 0.18,
-        "channel": "mono"
-      },
-      {
-        "id": "gate-2",
-        "sha256": "ae73584c028a77f0da8316db934f1aa648d06bd2eb133340b2048a10bb489f83",
-        "license": "CC0-1.0",
-        "start_seconds": 0.345,
-        "end_seconds": 0.677,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 68,
-    "made_by": "pass9/tumbler.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Withdrawing a bar in the bell lock, then securing it.",
-    "duration": 0.741,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 35568,
-    "encoded_sha256": "e7ed0182ba2bd00f67585789e1ce7ef97604f315a2a6ef9540c94f3b50d14fc9",
-    "processedPCM_SHA256": "b9e62dd8a773fdea9318e2bc6dcfe8954e5ab6cffbe7cb61e16608e3ffe95c99"
+    "frames": 21120,
+    "duration": 0.44,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "537740",
+        "title": "Locking Metal Deadbolt on Wood Door.",
+        "creator": "steeltowngaming",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/steeltowngaming/sounds/537740/",
+        "file": "bolt0"
+      }
+    ],
+    "source_sha256": "848c215b49b263ba0791a15ffa38e6acb97a9be344f19bf4a62e925d31b994bc",
+    "source_pack": 66,
+    "encoded_sha256": "5f5df8b3f53054d9a795f9894b6e9d6bc9c7d81cf8a1891e3d6646c7e75208ae"
   },
   "key_bar1": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "wrench-1",
-        "sha256": "61c5c636e516f09604fbab2670180493292999af5312148771e8e3fddd76242e",
-        "license": "CC0-1.0",
-        "start_seconds": 0.905,
-        "end_seconds": 1.238,
-        "channel": "mono"
-      },
-      {
-        "id": "unlock-1",
-        "sha256": "4288d0773645e502b96172c43f6ffdd24783d24554a50f47f1563db0f5d9db03",
-        "license": "CC0-1.0",
-        "start_seconds": 0.004,
-        "end_seconds": 0.461,
-        "channel": "mono"
-      },
-      {
-        "id": "hammer-4",
-        "sha256": "646747b41df13a9ff3521041f9df63a5eda7707ed4d361fa4d551d3540b5d5ec",
-        "license": "CC0-1.0",
-        "start_seconds": 0.0,
-        "end_seconds": 0.18,
-        "channel": "mono"
-      },
-      {
-        "id": "gate-2",
-        "sha256": "ae73584c028a77f0da8316db934f1aa648d06bd2eb133340b2048a10bb489f83",
-        "license": "CC0-1.0",
-        "start_seconds": 0.345,
-        "end_seconds": 0.677,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 68,
-    "made_by": "pass9/tumbler.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Withdrawing a bar in the bell lock, then securing it.",
-    "duration": 0.901,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 43248,
-    "encoded_sha256": "8a76513746a10cec45e290d8f77db05dc7aabd9fa65d98dbbcd121853152c3c5",
-    "processedPCM_SHA256": "5051865352a8a43fdff70b938f815aa67e85e9b91d60d5fedcd1b2e4f8969b46"
+    "frames": 15840,
+    "duration": 0.33,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "537740",
+        "title": "Locking Metal Deadbolt on Wood Door.",
+        "creator": "steeltowngaming",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/steeltowngaming/sounds/537740/",
+        "file": "bolt1"
+      }
+    ],
+    "source_sha256": "c69e005ebe2035a4cf9b87265d2dff282a77b63bae50ffc4b6fda182ba49cfeb",
+    "source_pack": 66,
+    "encoded_sha256": "67f56dd66b700398ec1378d0b6ca09f1df0db82ca051cc23a5a562ac5776c9b1"
   },
   "key_bar2": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "wrench-1",
-        "sha256": "61c5c636e516f09604fbab2670180493292999af5312148771e8e3fddd76242e",
-        "license": "CC0-1.0",
-        "start_seconds": 1.775,
-        "end_seconds": 2.108,
-        "channel": "mono"
-      },
-      {
-        "id": "unlock-3",
-        "sha256": "37fe07e273713e603a42a475eef89edae494de66ba35ae8fff3596fd2e6f34f6",
-        "license": "CC0-1.0",
-        "start_seconds": 0.004,
-        "end_seconds": 0.461,
-        "channel": "mono"
-      },
-      {
-        "id": "hammer-4",
-        "sha256": "646747b41df13a9ff3521041f9df63a5eda7707ed4d361fa4d551d3540b5d5ec",
-        "license": "CC0-1.0",
-        "start_seconds": 0.0,
-        "end_seconds": 0.18,
-        "channel": "mono"
-      },
-      {
-        "id": "gate-2",
-        "sha256": "ae73584c028a77f0da8316db934f1aa648d06bd2eb133340b2048a10bb489f83",
-        "license": "CC0-1.0",
-        "start_seconds": 0.345,
-        "end_seconds": 0.677,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 68,
-    "made_by": "pass9/tumbler.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Withdrawing a bar in the bell lock, then securing it.",
-    "duration": 1.061,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 50928,
-    "encoded_sha256": "91590724dc05c0a7b3d9a49fdc885856102deab6831c06e0abb5f0e4bb35091b",
-    "processedPCM_SHA256": "9d082370d4c50e343d3ee1aff81a360a4acca31bd666ffe5a5fec176c7fdbd14"
+    "frames": 16800,
+    "duration": 0.35,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "537740",
+        "title": "Locking Metal Deadbolt on Wood Door.",
+        "creator": "steeltowngaming",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/steeltowngaming/sounds/537740/",
+        "file": "bolt2"
+      }
+    ],
+    "source_sha256": "76532f34edcf953be1b5ef0b4537e21a7fd6309956f8b37e7ada0adf35bf446b",
+    "source_pack": 66,
+    "encoded_sha256": "006ff7f022d1795fe6f2c53e683c4b9315818a4ce10bfd992b9c96cc2be02d0e"
   },
   "lesson_door": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -30115,116 +29667,27 @@
     "processedPCM_SHA256": "da5e21764c51822d556e2372ec066da595444427710aa35bbce76d7a831337d0"
   },
   "ward_clock": {
-    "class": "CC0 recorded Foley, edited and mixed",
-    "source": [
-      {
-        "id": "clock_tick-1",
-        "sha256": "54a8f9474ce01e1b6fc871c72a5c180c3e432c7e357dc41a7bbb7581b41c4db1",
-        "license": "CC0-1.0",
-        "start_seconds": 0.004,
-        "end_seconds": 0.243,
-        "channel": "mono"
-      },
-      {
-        "id": "lever-1",
-        "sha256": "b30c7c8e5d146429620f4e622bb17034f757695bcc18815b0e4b07039f3ec931",
-        "license": "CC0-1.0",
-        "start_seconds": 0.007,
-        "end_seconds": 0.179,
-        "channel": "mono"
-      },
-      {
-        "id": "clock_tick-1",
-        "sha256": "54a8f9474ce01e1b6fc871c72a5c180c3e432c7e357dc41a7bbb7581b41c4db1",
-        "license": "CC0-1.0",
-        "start_seconds": 0.993,
-        "end_seconds": 1.232,
-        "channel": "mono"
-      },
-      {
-        "id": "lever-1",
-        "sha256": "b30c7c8e5d146429620f4e622bb17034f757695bcc18815b0e4b07039f3ec931",
-        "license": "CC0-1.0",
-        "start_seconds": 0.007,
-        "end_seconds": 0.179,
-        "channel": "mono"
-      },
-      {
-        "id": "clock_tick-1",
-        "sha256": "54a8f9474ce01e1b6fc871c72a5c180c3e432c7e357dc41a7bbb7581b41c4db1",
-        "license": "CC0-1.0",
-        "start_seconds": 1.982,
-        "end_seconds": 2.221,
-        "channel": "mono"
-      },
-      {
-        "id": "lever-1",
-        "sha256": "b30c7c8e5d146429620f4e622bb17034f757695bcc18815b0e4b07039f3ec931",
-        "license": "CC0-1.0",
-        "start_seconds": 0.007,
-        "end_seconds": 0.179,
-        "channel": "mono"
-      },
-      {
-        "id": "clock_tick-1",
-        "sha256": "54a8f9474ce01e1b6fc871c72a5c180c3e432c7e357dc41a7bbb7581b41c4db1",
-        "license": "CC0-1.0",
-        "start_seconds": 0.004,
-        "end_seconds": 0.243,
-        "channel": "mono"
-      },
-      {
-        "id": "lever-1",
-        "sha256": "b30c7c8e5d146429620f4e622bb17034f757695bcc18815b0e4b07039f3ec931",
-        "license": "CC0-1.0",
-        "start_seconds": 0.007,
-        "end_seconds": 0.179,
-        "channel": "mono"
-      },
-      {
-        "id": "clock_tick-1",
-        "sha256": "54a8f9474ce01e1b6fc871c72a5c180c3e432c7e357dc41a7bbb7581b41c4db1",
-        "license": "CC0-1.0",
-        "start_seconds": 0.993,
-        "end_seconds": 1.232,
-        "channel": "mono"
-      },
-      {
-        "id": "lever-1",
-        "sha256": "b30c7c8e5d146429620f4e622bb17034f757695bcc18815b0e4b07039f3ec931",
-        "license": "CC0-1.0",
-        "start_seconds": 0.007,
-        "end_seconds": 0.179,
-        "channel": "mono"
-      },
-      {
-        "id": "clock_tick-1",
-        "sha256": "54a8f9474ce01e1b6fc871c72a5c180c3e432c7e357dc41a7bbb7581b41c4db1",
-        "license": "CC0-1.0",
-        "start_seconds": 1.982,
-        "end_seconds": 2.221,
-        "channel": "mono"
-      },
-      {
-        "id": "lever-1",
-        "sha256": "b30c7c8e5d146429620f4e622bb17034f757695bcc18815b0e4b07039f3ec931",
-        "license": "CC0-1.0",
-        "start_seconds": 0.007,
-        "end_seconds": 0.179,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 69,
-    "made_by": "pass9/evidence.py",
-    "manifest": "rights/field-recordings.json",
-    "description": "Close clockwork in the padded admitting room.",
-    "duration": 3.682,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 176736,
-    "encoded_sha256": "f7c01caa06d1a02a55d665cc6753e5229ebcdce9a41e95afa81fe4b127aeb78f",
-    "processedPCM_SHA256": "8c3b86a75c57afae4e5c1cc15f76b409372eefd81442f9bcfa15e270adf617fb"
+    "frames": 384000,
+    "duration": 8.0,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "418216",
+        "title": "WATCH.",
+        "creator": "SamuelGremaud",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/SamuelGremaud/sounds/418216/",
+        "file": "watch"
+      }
+    ],
+    "source_sha256": "9f0ff13bf3297c0d2d15850466bc17e1540d155251bf29da4c26dda69e3a64f3",
+    "source_pack": 119,
+    "encoded_sha256": "8f2509e9ebb5ebbaf7fa8076e9669622bbc0db220e3a9c03ec9cdb85fefc64d1"
   },
   "ward_tab": {
     "class": "CC0 recorded Foley, edited and mixed",
@@ -30459,148 +29922,142 @@
     "processedPCM_SHA256": "935adff9f182aacac5cfa87e035d0b118dc89f772dcadff85f731b6343dd1198"
   },
   "safe_tooth0": {
-    "class": "Original environmental effect, Sound, edited and mixed",
-    "source": [
-      {
-        "id": "studio-vault",
-        "sha256": "f13b65739da64eb208085bd4013fa092463c3f441664b7d52c9f1f5a0a9ec0b4",
-        "provider": "Sound",
-        "start_seconds": 1.133,
-        "end_seconds": 1.231,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 71,
-    "made_by": "pass9/safe.py",
-    "manifest": "rights/original-effects.json",
-    "description": "The fine detent of the outer dial.",
-    "duration": 0.1133125,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 5439,
-    "encoded_sha256": "3290a3841e06990a35a3aeecd60a275b284d2ede1100168bd391986ea002b942",
-    "processedPCM_SHA256": "d9d23d47fc131715a23be007dad89b2e902da11dd567a51045c3c6b721e01994"
+    "frames": 7863,
+    "duration": 0.164,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "495234",
+        "title": "Single Ratchet-04.",
+        "creator": "CallFlan",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/CallFlan/sounds/495234/",
+        "file": "safe_click0"
+      }
+    ],
+    "source_sha256": "3ceb7c2f5e5588ad61ad9fb5f2d5b266eb93bbff06940732b879833c0e7f389f",
+    "source_pack": 68,
+    "encoded_sha256": "99b3f072f9413a71b5f5e81c2880cd9af2424a49606a97bacfdbb7b1a7805782"
   },
   "safe_tooth1": {
-    "class": "Original environmental effect, Sound, edited and mixed",
-    "source": [
-      {
-        "id": "studio-vault",
-        "sha256": "f13b65739da64eb208085bd4013fa092463c3f441664b7d52c9f1f5a0a9ec0b4",
-        "provider": "Sound",
-        "start_seconds": 1.248,
-        "end_seconds": 1.346,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 71,
-    "made_by": "pass9/safe.py",
-    "manifest": "rights/original-effects.json",
-    "description": "The fine detent of the outer dial.",
-    "duration": 0.1081875,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 5193,
-    "encoded_sha256": "8108058be6d8d1fdfb5d9b3e028dee7696e48487de8f864622ed580b0c166382",
-    "processedPCM_SHA256": "63a1103755bf4bc662b23342f4f8a4c6027d6fab145708efc36aa208487b9bcc"
+    "frames": 7918,
+    "duration": 0.165,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "495235",
+        "title": "Single Ratchet-03.",
+        "creator": "CallFlan",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/CallFlan/sounds/495235/",
+        "file": "safe_click1"
+      }
+    ],
+    "source_sha256": "a6adafc03f6e7febab75d902ed35746fdf5609ef8323094f5baf8ee8972ff3de",
+    "source_pack": 68,
+    "encoded_sha256": "9a1af6630d7f5e8875514395fc5182c11144a0bef8d498c5b0a338cec1f60858"
   },
   "safe_tooth2": {
-    "class": "Original environmental effect, Sound, edited and mixed",
-    "source": [
-      {
-        "id": "studio-vault",
-        "sha256": "f13b65739da64eb208085bd4013fa092463c3f441664b7d52c9f1f5a0a9ec0b4",
-        "provider": "Sound",
-        "start_seconds": 1.94,
-        "end_seconds": 2.038,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 71,
-    "made_by": "pass9/safe.py",
-    "manifest": "rights/original-effects.json",
-    "description": "The fine detent of the outer dial.",
-    "duration": 0.1035,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 4968,
-    "encoded_sha256": "3494f7127a338300e9b0af28e5be13384f501331cc6fb9828d3f3f23b2836aa3",
-    "processedPCM_SHA256": "637aa149b82d37caf0a23d93bb9e7a272fd2540c45e442663934c42976686ce5"
+    "frames": 7920,
+    "duration": 0.165,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "495236",
+        "title": "Single Ratchet-02.",
+        "creator": "CallFlan",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/CallFlan/sounds/495236/",
+        "file": "safe_click2"
+      }
+    ],
+    "source_sha256": "685dae5687000526326938797ee2abd9d5505a60973f02215a3c1faf20f77022",
+    "source_pack": 68,
+    "encoded_sha256": "8f3ab408cc8104f4c06370c921b7fb2da92946ad6c7737bf207a97a82b38d657"
   },
   "safe_tooth3": {
-    "class": "Original environmental effect, Sound, edited and mixed",
-    "source": [
-      {
-        "id": "studio-vault",
-        "sha256": "f13b65739da64eb208085bd4013fa092463c3f441664b7d52c9f1f5a0a9ec0b4",
-        "provider": "Sound",
-        "start_seconds": 2.282,
-        "end_seconds": 2.38,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 71,
-    "made_by": "pass9/safe.py",
-    "manifest": "rights/original-effects.json",
-    "description": "The fine detent of the outer dial.",
-    "duration": 0.1133125,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 5439,
-    "encoded_sha256": "83966b7d260391a63e2626d153e0b817017ad4007fb4b3f50570e8ae68bd0269",
-    "processedPCM_SHA256": "c7d98aa3d0db7ea7c283e96d76b0deab6a7725bef638685e0bcf7098f9ee90e6"
+    "frames": 7920,
+    "duration": 0.165,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "495237",
+        "title": "Single Ratchet-01.",
+        "creator": "CallFlan",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/CallFlan/sounds/495237/",
+        "file": "safe_click3"
+      }
+    ],
+    "source_sha256": "cf51ff950b1484558138ccd9defd99cddb31b331abf85f9166133342f96c9e2a",
+    "source_pack": 68,
+    "encoded_sha256": "c1a67a900f37629f0e6c8f323b7a43f50743ea66170cc4404cf1b919f9597036"
   },
   "safe_tooth4": {
-    "class": "Original environmental effect, Sound, edited and mixed",
-    "source": [
-      {
-        "id": "studio-vault",
-        "sha256": "f13b65739da64eb208085bd4013fa092463c3f441664b7d52c9f1f5a0a9ec0b4",
-        "provider": "Sound",
-        "start_seconds": 2.664,
-        "end_seconds": 2.762,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 71,
-    "made_by": "pass9/safe.py",
-    "manifest": "rights/original-effects.json",
-    "description": "The fine detent of the outer dial.",
-    "duration": 0.1081875,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 5193,
-    "encoded_sha256": "701d7278a3b24c78cd397f7c10f71e7cb4795558b8cc9167e0f32a836d1f9a8f",
-    "processedPCM_SHA256": "1c8dea2729c0ca23c39bdcc2147e8d7376ad2cdf43a320ff271dca6584f301a9"
+    "frames": 7920,
+    "duration": 0.165,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "495238",
+        "title": "Single Ratchet-05.",
+        "creator": "CallFlan",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/CallFlan/sounds/495238/",
+        "file": "safe_click4"
+      }
+    ],
+    "source_sha256": "5b6ddf84bf899b3d2e63075122d52b0dfe08ef245bd588625101fed8cf144eb6",
+    "source_pack": 68,
+    "encoded_sha256": "8943af7ecb07d1c4de38e6193b92e5e056be223a1d7bacc33829c12c5908fc4a"
   },
   "safe_tooth5": {
-    "class": "Original environmental effect, Sound, edited and mixed",
-    "source": [
-      {
-        "id": "studio-vault",
-        "sha256": "f13b65739da64eb208085bd4013fa092463c3f441664b7d52c9f1f5a0a9ec0b4",
-        "provider": "Sound",
-        "start_seconds": 4.873,
-        "end_seconds": 4.971,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 71,
-    "made_by": "pass9/safe.py",
-    "manifest": "rights/original-effects.json",
-    "description": "The fine detent of the outer dial.",
-    "duration": 0.1035,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 4968,
-    "encoded_sha256": "f88bd2d2619b3e3e8a7200f18a2b052c60f396e7ccfbe384b6d77131a62d2c39",
-    "processedPCM_SHA256": "81c22bc651503db80822de16ce8234d3ee1a6cdbd0ce3dc33d1e93bc268a53d1"
+    "frames": 7863,
+    "duration": 0.164,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "495234",
+        "title": "Single Ratchet-04.",
+        "creator": "CallFlan",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/CallFlan/sounds/495234/",
+        "file": "safe_click0"
+      }
+    ],
+    "source_sha256": "3ceb7c2f5e5588ad61ad9fb5f2d5b266eb93bbff06940732b879833c0e7f389f",
+    "source_pack": 68,
+    "encoded_sha256": "c43c2bb958196ef9ada1017f2eace973559fd046afdc57a7eecb48f3af9858f0"
   },
   "safe_pin0": {
     "class": "Original environmental effect, Sound, edited and mixed",
@@ -30763,44 +30220,27 @@
     "processedPCM_SHA256": "cbe2da3cbce99201cc28c1861414960af1c164a0049fed7b3e91f60cdfe9e708"
   },
   "safe_clock": {
-    "class": "Original environmental effect, Sound, edited and mixed",
-    "source": [
-      {
-        "id": "studio-vault",
-        "sha256": "f13b65739da64eb208085bd4013fa092463c3f441664b7d52c9f1f5a0a9ec0b4",
-        "provider": "Sound",
-        "start_seconds": 4.129,
-        "end_seconds": 4.291,
-        "channel": "mono"
-      },
-      {
-        "id": "clock_tick-3",
-        "sha256": "a60eb063ee52f7fe4cfdc000cbab0398408a05ff17539b118c78d9cd54bfff19",
-        "license": "CC0-1.0",
-        "start_seconds": 0.005,
-        "end_seconds": 0.147,
-        "channel": "mono"
-      },
-      {
-        "id": "lever-2",
-        "sha256": "f1f63ff0ce61c2bebda5a61ea0354464011981b5c403be9ea2bc21cd06941b8b",
-        "license": "CC0-1.0",
-        "start_seconds": 0.002,
-        "end_seconds": 0.123,
-        "channel": "mono"
-      }
-    ],
-    "source_pack": 71,
-    "made_by": "pass9/safe.py",
-    "manifest": "rights/original-effects.json",
-    "description": "A short, bright escapement in the time lock ahead.",
-    "duration": 0.174,
-    "replaces_unverified": false,
+    "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 8352,
-    "encoded_sha256": "3f0ebc07627105cb1a8fa9628d75aaca688ca083d5fbd80bfe8d595d72b3c3dd",
-    "processedPCM_SHA256": "bb20b5e649d7f321e7e77f32be60d12876bee175cd0911fd7693b35bb5c0043c"
+    "frames": 8640,
+    "duration": 0.18,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "418216",
+        "title": "WATCH.",
+        "creator": "SamuelGremaud",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/SamuelGremaud/sounds/418216/",
+        "file": "watch"
+      }
+    ],
+    "source_sha256": "9f0ff13bf3297c0d2d15850466bc17e1540d155251bf29da4c26dda69e3a64f3",
+    "source_pack": 68,
+    "encoded_sha256": "b0b5042c6473298782eb01fa98e6945e5ec2bfb6de9428c6ecb09ed65d61e198"
   },
   "safe_ring": {
     "class": "Original environmental effect, Sound, edited and mixed",
@@ -34605,27 +34045,17 @@
     ]
   },
   "v_nf_learn_steps": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 63,
-    "source_slice_sha256": "3fef972cf55353065473dbc487a428d3fbeb2821bd46d98f2a896f6cbe96513b",
-    "rate": 24000,
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
     "channels": 1,
-    "frames": 175296,
-    "encoded_sha256": "a37daba7077f3daef81b3b548b0a1dc5ba72b6b756213e0ed47d4854fa68d7d5",
+    "frames": 164160,
     "speaker": "lar",
-    "text": "Keep your feet moving. Hold step left or right to circle, advance to close the gap, retreat to make space.",
-    "made_by": "pass9/lines.py",
-    "original_clip": "v_cf1",
-    "original_sha256": "b8e19bda0b92b2b4e3b97a754e801aab41ebe32e66bfba202916b991317861cf",
-    "source_frames": [
-      [
-        0,
-        175296
-      ]
-    ],
-    "source": "Excerpt from the original supplied performance",
-    "processedPCM_SHA256": "6414798b07735a0b7335e80670996a9f6b2959f143affc78c6b19e8ed996f589",
-    "quietSpanEdits": []
+    "text": "Keep your feet moving. Hold step left or right to circle.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 72,
+    "encoded_sha256": "ec753b2e8f502f03bfb7e5fd584752ef15d10ad29a2a090366d7aef1e2046f57"
   },
   "v_nf_learn_guard": {
     "class": "locally generated original Qwen dialogue",
@@ -34682,35 +34112,17 @@
     "quietSpanEdits": []
   },
   "v_nf_learn_open": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 63,
-    "source_slice_sha256": "69c65f0304eb92bacce037218590241334c62eb4a23b6a6ad31f3135c99b71e3",
-    "rate": 24000,
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
     "channels": 1,
-    "frames": 237120,
-    "encoded_sha256": "4344f5685b8b6d46c2c99498aa89b12757ea427eb45b6b91afd9ab23fedf33b8",
+    "frames": 299520,
     "speaker": "lar",
-    "text": "When my armour rattles, I'm open. Advance until I'm close, then strike. Take one clean hit and get out.",
-    "made_by": "pass9/lines.py",
-    "original_clip": "v_cf5",
-    "original_sha256": "3498978d0b081b5f3e5a4c630042491067118747385c569e87b82af44c21f286",
-    "source_frames": [
-      [
-        0,
-        66624
-      ],
-      [
-        72504,
-        159600
-      ],
-      [
-        167592,
-        250992
-      ]
-    ],
-    "source": "Excerpt from the original supplied performance",
-    "processedPCM_SHA256": "cba6c18b177cc34eb7aa2a690fc3907dc9931d34b4ec31103b20e625a0ff640a",
-    "quietSpanEdits": []
+    "text": "When my armour rattles, I'm open. Advance until I'm close, then strike.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 72,
+    "encoded_sha256": "eddea6e2fcc3dd9441ebeb85dc3fa0aefdf4315a7f9e51fcb08a5daf0c6eed92"
   },
   "v_nf_learn_breathe": {
     "class": "locally generated original Qwen dialogue",
@@ -34843,35 +34255,17 @@
     "quietSpanEdits": []
   },
   "v_nf_hand_rail": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 63,
-    "source_slice_sha256": "b834b03023fd157e78d89660052df511b59f1817f9cfa91a3e7c2a0f3932809d",
-    "rate": 24000,
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
     "channels": 1,
-    "frames": 187272,
-    "encoded_sha256": "ce1d68d00b6f5ecd70d5d077867b6a3f8409991dc8cbc3dbe8d0e737202a6fc8",
+    "frames": 263520,
     "speaker": "cha",
-    "text": "Use Forward along the rail. When I tap to the left or right, follow that side. If I stop tapping, stop walking.",
-    "made_by": "pass9/lines.py",
-    "original_clip": "v_epc_h12",
-    "original_sha256": "b491b35322d7cbafa283b5f295ef6f94087cd31655adb91bab0a999bd6df0262",
-    "source_frames": [
-      [
-        0,
-        48312
-      ],
-      [
-        54264,
-        127896
-      ],
-      [
-        137136,
-        202464
-      ]
-    ],
-    "source": "Excerpt from the original supplied performance",
-    "processedPCM_SHA256": "016dbe3dcf21acb8b5055c7c32544cfca5074262220603996fc70af4ab658325",
-    "quietSpanEdits": []
+    "text": "When I tap to the left or right, follow that side. If I stop tapping, stop walking.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 76,
+    "encoded_sha256": "47183a2c68156d66e53a72bcc13b3aaa26161294792684aafa7c00ad9a636e11"
   },
   "v_nf_hand_edge": {
     "class": "locally generated original Qwen dialogue",
@@ -35194,27 +34588,17 @@
     "quietSpanEdits": []
   },
   "v_nf_hand_bells": {
-    "class": "locally generated original Qwen dialogue",
-    "source_pack": 63,
-    "source_slice_sha256": "bf4f4dcb45e2b3b7eac12cb2cddec21e67eaf9eaafbe0e0ed245f28327a5bed2",
-    "rate": 24000,
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
     "channels": 1,
-    "frames": 158591,
-    "encoded_sha256": "ae5a00e83b2e022636282c18edac1ccd67e00a9cf95a7739421e8fceeff83f67",
+    "frames": 208800,
     "speaker": "cha",
-    "text": "The bells are still moving. The old passage is under their frame. They won't hear us between the strokes.",
-    "made_by": "pass9/lines.py",
-    "original_clip": "v_epc_h1",
-    "original_sha256": "2ee2a8d4ea3dcdf6d8cc35e712a4a3f627d33c5f39f2f6b43efe868db9972167",
-    "source_frames": [
-      [
-        22320,
-        180911
-      ]
-    ],
-    "source": "Excerpt from the original supplied performance",
-    "processedPCM_SHA256": "1ca33ed093e915f63bc15ff84d6d86dc527c16509613b3565c8fb2fabdb9e8da",
-    "quietSpanEdits": []
+    "text": "The old passage is under their frame. They won't hear us between the strokes.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 76,
+    "encoded_sha256": "871794d227862659500e340e4df5e8e539cb806fadfacc621c4d548a7e42a25b"
   },
   "v_na_f_station": {
     "class": "locally generated original Qwen dialogue",
@@ -37384,20 +36768,17 @@
     "class": "locally generated original Qwen dialogue"
   },
   "v_nr_slater_nave": {
-    "source_pack": 76,
-    "made_by": "pass9/retakes.py",
-    "rate": 24000,
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
     "channels": 1,
-    "frames": 159357,
+    "frames": 141600,
     "speaker": "sla",
-    "text": "Lantern House. Far end of the nave. Only move when the bell rings. When it stops, you stop.",
-    "reference_clip": "v_a6",
-    "reference_sha256": "4abc5e2a64fc74bab6030c3c3c57a8dfbbea7eff7647bb79bc86c075b5d7de7c",
-    "manifest": "rights/retakes.json",
-    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-    "encoded_sha256": "5a2c771cc5555ffeb5bfaa2d7a2a4edf817e63744d3105f663f0ed063c72ee02",
-    "processedPCM_SHA256": "bf63802a1c5d8fdcddb9173e561e94686ad4b5f6bfa5f63784a2291f4fad5448",
-    "class": "locally generated original Qwen dialogue"
+    "text": "Lantern House. Far end of the nave.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 34,
+    "encoded_sha256": "73326687466aee44f301824eaeaf8fb8aa1ba8cc49935b3ff8cf5a89bbd77140"
   },
   "v_nr_mum_wait": {
     "source_pack": 76,
@@ -38680,20 +38061,17 @@
     "class": "locally generated original Qwen dialogue"
   },
   "v_nr_flood_rub": {
-    "source_pack": 76,
-    "made_by": "pass9/retakes.py",
-    "rate": 24000,
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
     "channels": 1,
-    "frames": 168835,
+    "frames": 141120,
     "speaker": "pro",
-    "text": "Force Nine. Sealed papers. Someone's taken a knife to the address. Left the stamp, though.",
-    "reference_clip": "v_a3",
-    "reference_sha256": "f110b5515dde82b3a21b52e85b5733ddf668941a3abbffd3d5236b7f4e2adccf",
-    "manifest": "rights/retakes.json",
-    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-    "encoded_sha256": "f62abe0f3ff8e4a855bc70a27f33f61eb33e876b765dfa6b0a2fed382ac37029",
-    "processedPCM_SHA256": "e75a0a25e6a4ad9afae5a45da7d5327ca87569b7551f74d234fa8d8798e52693",
-    "class": "locally generated original Qwen dialogue"
+    "text": "Force Nine. Sealed papers.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 107,
+    "encoded_sha256": "470ba7ae9e71b3a57e991c99199beaaa7321f45ac4335ad6bbe6aee8026df036"
   },
   "v_nr_flood_wall": {
     "source_pack": 76,
@@ -45023,70 +44401,70 @@
     "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 104640,
-    "duration": 2.18,
+    "frames": 107293,
+    "duration": 2.235,
     "manifest": "rights/believable-credits.json",
     "class": "CC0 recorded Foley, edited and mixed",
     "replaces_unverified": false,
     "source": [
       {
-        "id": "461430",
-        "title": "5. Rock falling.",
-        "creator": "15F_Panska_SnajdarFilip",
+        "id": "590161",
+        "title": "Creaking in Room 11.",
+        "creator": "Greg_Surr",
         "license": "CC0-1.0",
-        "url": "https://freesound.org/people/15F_Panska_SnajdarFilip/sounds/461430/",
-        "file": "rocks_fall0"
+        "url": "https://freesound.org/people/Greg_Surr/sounds/590161/",
+        "file": "timber_strain0"
       }
     ],
-    "source_sha256": "2f52f50e5bc45db66ee130a853b6d5b8265199f4387889b71a2246fc52bcf0c3",
+    "source_sha256": "7bab836a56fae4c9aac032037f1acc972d48ee9903dc569c59a63c02af3db364",
     "source_pack": 181,
-    "encoded_sha256": "520ebeeb04a0c756301d761041b06c0ee28860e8f9170da52bb098dc9b9bea01"
+    "encoded_sha256": "cd258516a12d53dce89be49737bc54af6933211e3e2e117c92bed5b048ff19e5"
   },
   "timber1": {
     "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 42240,
-    "duration": 0.88,
+    "frames": 68857,
+    "duration": 1.435,
     "manifest": "rights/believable-credits.json",
     "class": "CC0 recorded Foley, edited and mixed",
     "replaces_unverified": false,
     "source": [
       {
-        "id": "569505",
-        "title": "Stone Impact Rubble Debris 9.",
-        "creator": "Sheyvan",
+        "id": "590165",
+        "title": "Creaking in Room 4.",
+        "creator": "Greg_Surr",
         "license": "CC0-1.0",
-        "url": "https://freesound.org/people/Sheyvan/sounds/569505/",
-        "file": "stone_debris0"
+        "url": "https://freesound.org/people/Greg_Surr/sounds/590165/",
+        "file": "timber_strain1"
       }
     ],
-    "source_sha256": "f5a338fee0e3458f7f3dcc1e48f04b569b39bb1186c1e1e87e4156a58720f8fa",
+    "source_sha256": "95d0bcbd837d50db43f0dcb638b15d275d3dee6aa9826bff31f636501caab6e1",
     "source_pack": 181,
-    "encoded_sha256": "7ab3722aaf1e0d7e35ad04e481d89fb1c693ca54b54435caf4221f4ea29dd827"
+    "encoded_sha256": "aec716d21c87f5fcc550e0c0700748a49a91bbaf43f90e1d870b675e1dbf88a3"
   },
   "timber2": {
     "made_by": "pass11/real.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 55440,
-    "duration": 1.155,
+    "frames": 90352,
+    "duration": 1.882,
     "manifest": "rights/believable-credits.json",
     "class": "CC0 recorded Foley, edited and mixed",
     "replaces_unverified": false,
     "source": [
       {
-        "id": "475283",
-        "title": "Brick tumble on concrete.",
-        "creator": "kragdigital",
+        "id": "191497",
+        "title": "Creaking pier.",
+        "creator": "morosopher",
         "license": "CC0-1.0",
-        "url": "https://freesound.org/people/kragdigital/sounds/475283/",
-        "file": "brick_tumble0"
+        "url": "https://freesound.org/people/morosopher/sounds/191497/",
+        "file": "timber_strain2"
       }
     ],
-    "source_sha256": "abb5b5663b96d3a120c77ef68d0fb6c48f82954e345d72d3e69fd84f47fc19ba",
+    "source_sha256": "7d2d3af5c02526254da8861bdae0451bc24893a17ce1f861835540c737bcc09d",
     "source_pack": 181,
-    "encoded_sha256": "5e044ea5a61f21137f66c318353934d53c52f88c326b94dd5375ab15fbb505c4"
+    "encoded_sha256": "f17c5fd4fdaf96db2bb881930a68ae3a29f62bdb6f2b5df90b16a76568c21e3e"
   },
   "v_fn_up1": {
     "made_by": "pass11/voices.py",
@@ -45261,53 +44639,53 @@
     "made_by": "pass11/voices.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 231360,
-    "speaker": "finn",
-    "text": "Force Nine took the papers into Dusklight. Slater's the man who can read their stamps. District Five.",
+    "frames": 238080,
+    "speaker": "ear",
+    "text": "Force Nine have our papers. Slater can read their stamps. He's in District Five.",
     "manifest": "pass11/takes.json",
     "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
     "class": "locally generated original dialogue",
     "source_pack": 182,
-    "encoded_sha256": "0fbb003a256a3fc0d2d13fefdfa09a7e19560f78fcdb4e5239da12e87ab4e87f"
+    "encoded_sha256": "dd8211923c8ccdef35fbcfe4cb235bbc3fde00a5a34cc441dccc9b2879b38567"
   },
   "v_fn_ear": {
     "made_by": "pass11/voices.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 166080,
+    "frames": 177600,
     "speaker": "finn",
-    "text": "Take my earpiece. I'll go round by the road. You go out through the yard.",
+    "text": "Take my earpiece, and go through the yard! I'll go round by the road.",
     "manifest": "pass11/takes.json",
     "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
     "class": "locally generated original dialogue",
     "source_pack": 182,
-    "encoded_sha256": "f2f76864a9cfcdb148525b9a283815673f56c08d9dc56cf193abf1d5c1c2560b"
+    "encoded_sha256": "50764d20a01b7891fcd355ec37c72c7317e9db06c708728e06838b9602e87cbc"
   },
   "v_fn_ear_s": {
     "made_by": "pass11/voices.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 164640,
+    "frames": 156480,
     "speaker": "finn",
-    "text": "Take my earpiece. I'll get Shaun out to the road. You go through the yard.",
+    "text": "I'll get him to the road. Take my earpiece, and go through the yard!",
     "manifest": "pass11/takes.json",
     "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
     "class": "locally generated original dialogue",
     "source_pack": 182,
-    "encoded_sha256": "02d5b933c547e44e9a55141a4ca0bc7914b3cba463113fec5818ce1ec7d2f187"
+    "encoded_sha256": "ff236a962f496decedc843fdca1fb17748cf221ca46eedec4e21c7315aae13af"
   },
   "v_fn_guard": {
     "made_by": "pass11/voices.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 263040,
-    "speaker": "finn",
-    "text": "There's one man left in the yard. He whistles to himself. Walk while he's whistling. When he stops, you stop.",
+    "frames": 187200,
+    "speaker": "ear",
+    "text": "There's one man in that yard! Walk while he whistles. When he stops, you stop.",
     "manifest": "pass11/takes.json",
     "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
     "class": "locally generated original dialogue",
     "source_pack": 183,
-    "encoded_sha256": "01782abf93a5de65e2cf4a22b09dead3c418974879dfab93a214375bf01ba870"
+    "encoded_sha256": "29ab96dc5a7d5e080d75e610022f041342a68d30747109b61ae8bfd11bb03854"
   },
   "v_mt_1": {
     "made_by": "pass11/voices.py",
@@ -45911,14 +45289,14 @@
     "made_by": "pass11/voices.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 227520,
+    "frames": 162720,
     "speaker": "ear",
-    "text": "That's it, that's the one! Don't touch the stamp. Slater can read it. Now get out of there!",
+    "text": "That's it! Slater can read that stamp. Now get out of there!",
     "manifest": "pass11/takes.json",
     "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
     "class": "locally generated original dialogue",
     "source_pack": 185,
-    "encoded_sha256": "ce814e8607f0af8ce6a2eb4c91803027aa823801d3a49744f7e1653af54267d6"
+    "encoded_sha256": "94f83df7d731335766600107c95baa7c170921296e32b29773f638957df0a330"
   },
   "v_sy_epaf27": {
     "made_by": "pass11/voices.py",
@@ -47713,5 +47091,119 @@
     "class": "locally generated original dialogue",
     "source_pack": 182,
     "encoded_sha256": "0745635bb2f3693e2a1c515626af5800416d8047a4edfbe7804a34efa9f0c7e6"
+  },
+  "v_yd_pull": {
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
+    "channels": 1,
+    "frames": 80160,
+    "speaker": "sys",
+    "text": "Hold Forward, and pull.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 182,
+    "encoded_sha256": "c05a46f0b35f80c59ccaedad834cf1e1188a925163ccda253617c19aafe2a1d8"
+  },
+  "v_tb_1": {
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
+    "channels": 1,
+    "frames": 84480,
+    "speaker": "w2",
+    "text": "Dum, de dum, de dum dum.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 182,
+    "encoded_sha256": "5154b5ca543020fdedf96cfa086c185dc88ed78430e6e8c6c50362513531dddf"
+  },
+  "v_tb_2": {
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
+    "channels": 1,
+    "frames": 93120,
+    "speaker": "w2",
+    "text": "Mm hm hmm, hm hm hmm.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 182,
+    "encoded_sha256": "d4f45bbae63aad0a00385e8ce2d3b092ee76f1efc9ae8b943667f5a95c627532"
+  },
+  "v_tb_3": {
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
+    "channels": 1,
+    "frames": 129120,
+    "speaker": "w2",
+    "text": "Da da dum. Da dee dum.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 182,
+    "encoded_sha256": "57296d17a2191781c9ea36368d9059ffe15ad4c5f96cb2e4aa0d5234d13d43a6"
+  },
+  "v_tb_4": {
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
+    "channels": 1,
+    "frames": 76808,
+    "speaker": "w2",
+    "text": "Bum, ba bum, ba bum.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 182,
+    "encoded_sha256": "9f5051b8846299718177486ba501ec08bf9f0c882c804a6bfc79ab7d519ce31f"
+  },
+  "v_tb_5": {
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
+    "channels": 1,
+    "frames": 101760,
+    "speaker": "w2",
+    "text": "La da dee, la da dum.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 182,
+    "encoded_sha256": "5cefb936cef2f845ccc3f15b75481a04ec37004fc150db3723045d2b5c0d418d"
+  },
+  "v_tb_6": {
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
+    "channels": 1,
+    "frames": 78720,
+    "speaker": "w2",
+    "text": "Doo de doo, de doo doo.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 182,
+    "encoded_sha256": "f978e6e6ca3eed88cd0701505a2ed2421bfa3a75afe3df121b7029322272a076"
+  },
+  "safe_handle": {
+    "made_by": "pass11/real.py",
+    "rate": 48000,
+    "channels": 1,
+    "frames": 72000,
+    "duration": 1.5,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "469627",
+        "title": "Unlocking Metal Door.",
+        "creator": "Fabrizio84",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/Fabrizio84/sounds/469627/",
+        "file": "metal_unlock"
+      }
+    ],
+    "source_sha256": "e625dddadeefb9b1fb72ce52f45557da34fa579743c41acf2fd8aa2fa4f01f78",
+    "source_pack": 195,
+    "encoded_sha256": "7cabdf317b11abb0c637210821a35f3d98798c71dad8e86844148e1f1a656516"
   }
 }

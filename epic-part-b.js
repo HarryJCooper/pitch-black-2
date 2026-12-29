@@ -544,7 +544,7 @@ PB.epicParts.push(api => {
     const side=discovery(w,map,{
       id:'works-bypass',title:'The maintenance bypass',journal:'nb_wx1',sound:'ep_valve_clunk',heardAs:copied?'Mechanical clack at the register pipe mark':'Small mechanical clack',
       goal:at(-13,13,'Maintenance bypass'),gain:.5,rate:.72,go:async()=>{
-        await record('nb_wx1',pos(-13,14,{wet:.13}),.34);await beat('nb_wx2',.03);
+        await record('nb_wx1',pos(-13,14,{wet:.13}),.34);await beat('nb_wx2',.03,{fix:true,x:0,z:-.6,g:1.5,wet:.03});
         fx('ep_valve_clunk',{fix:true,x:.3,z:-.48,g:.82,wet:.06});await wait(.30);
         // Open a genuine side grate into the intake gallery. The little
         // pump is separate from the enormous main intake; material changes
@@ -627,7 +627,7 @@ PB.epicParts.push(api => {
       flood.fade(.025,.9);pump.fade(.02,.8);factory.fade(.025,.8);if(lowerFlow)lowerFlow.fade(.04,.8);
       PB.setRoom(3.6,.73,2500,.063);await wait(.8);
       fx('ep_bell_air',{fix:true,x:-1.3,z:-4.1,y:-3.8,g:.72,ref:5,wet:.51,rate:.84,mode:'poi'});await wait(1.62);
-      await record('nb_w09',pos(41,-40,{y:1.5,wet:.41,g:1.05,ref:3}),.65);await beat('nb_w10',.72);
+      await record('nb_w09',pos(41,-40,{y:1.5,wet:.16,g:1.45,ref:4}),.65);await beat('nb_w10',.72);
       await beat(line('w',28),.03);
       await walkTo(w,map,at(23,-20,'Lower walkway'),'ep_hatch',line('w',28),{gain:.8,speed:2.8,stepGain:.43,enterSound:null,confirmExit:true,stopDist:1.8});
       fx('door',{fix:true,x:0,z:-1.2,g:.51,wet:.13});w.task='complete';

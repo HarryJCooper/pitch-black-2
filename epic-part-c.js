@@ -436,7 +436,7 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
    amb.fade(.010,.55);PB.setRoom(.32,.06,2900,.014);await wait(.6);await nc('p_still',{g:1.4});await wait(1.05);await hunt(2);
    // Three hatches off the last recess, and a man asleep behind one of them.
    S.world.part='a';
-   await threeDoors({room:[.6,.3,3600,.012],surface:'metal',mat:'metal',big:[4.6,.6,3400,.05],small:[.3,.2,2600,.008],someone:'air_breath',stir:'nr_watch_there',drips:['lw_drip']});
+   await threeDoors({room:[.6,.3,3600,.012],surface:'metal',mat:'metal',big:[4.6,.6,3400,.05],small:[.3,.2,2600,.008],someone:'air_breath',stir:'nr_watch_there',drips:['ns_pipe_drip']});
    // Nobody says where the stair is. A chain swings on it, in the draught from the roof.
    await walkTo({rects:[[-2,2,-13,2],[-12,2,-17,-12],[-12,-8,-29,-16]],zones:[{name:'Under the street',test:(x,z)=>z>-12.5,surface:'wet',stepWet:.3,room:[.9,.3,2600,.02]},{name:'Pump gallery',test:x=>x>-7.8,surface:'stone',stepWet:.4,room:[2.2,.45,2400,.05]},{name:'Iron stair',test:()=>true,surface:'metal',stepWet:.4,room:[1.6,.42,4800,.07]}],
      start:{x:0,z:.8},goal:{x:-10,z:-27.4},sound:'chain',soundGain:1.2,every:3.6});
@@ -789,7 +789,7 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
      zones:[{name:'Tower stair',test:(x,z)=>z>-7.6,surface:'metal',stepWet:.4,room:[1.5,.42,4300,.03]},{name:'Relay landing',test:(x,z)=>z>-23.6,surface:'metal',stepWet:.35,high:12,room:[2.6,.5,3600,.05]},{name:'Foot of the tower',test:()=>true,surface:'stone',stepWet:.4,room:[1.0,.34,2300,.02]}],
      start:{x:0,z:.8},goal:{x:2.6,z:-36},sound:'ns6_hatch_locator',soundGain:1.3,every:4.4,
      posts:[{x:-3,z:-10},{x:-6,z:-16},{x:-5,z:-26},{x:-6,z:-16}],cover:{sound:'ep_wind_tower',x:-9,z:-15,on:[5,6.4],off:[3,4.2],g:2.4},
-     manners:['hum_b','radio_b'],inside:(x,z)=>z<-5.5&&z>-28.5,hint:null});
+     manners:['hum_b','radio_b'],inside:(x,z)=>z<-5.5&&z>-28.5,hint:null,hearing:14});
    }finally{under();}
    S.world=before;
  }
@@ -895,8 +895,6 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
        }
        return false;
      });
-     await say(id('h2'),null,{gap:.015});
-     await say(id('h3'),charPos,{gap:.23});
      await until(()=>w.y>=len);
    }finally{off();ring?.stop(.49);S.aid=S.replayAction=null;mode('none');}
  }
@@ -1229,6 +1227,6 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
    'yard_lift','yard_rise','yard_load','yard_latch','yard_buzz',
    'ep_valve_clunk','ep_bell_air','ep_rail_amb','ns5_water_steady','ep_comms_static','ns_rope_tension'];
  return {chapters:[tunnels,tower],finalEscape,finalEscapeNeed:()=>[...LISTENER,'last_alarm','ep_waterpump',
-   ...V(...['h2','h3','h9','h10','h13','h14','h17','h20','r3','r10','r13','r14','r15','r17'].map(id)),
+   ...V(...['h9','h10','h13','h14','h17','h20','r3','r10','r13','r14','r15','r17'].map(id)),
    ...common,...escapeSounds,'v_nr_stairs_order']};
 });

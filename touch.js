@@ -58,6 +58,7 @@ const TOUCH={
   'epc-catch':{zones:'LMR',late:true,again:'Z',say:thirds+again},
   'epc-rail':{stick:MOVE4,say:move},
   'epc-passage':{stick:{F:'F'},still:'F',stillMs:120,say:go},
+  'epe-pull':{stick:{F:'F'},still:'F',stillMs:120,say:go},
   'epc-cross':{stick:{F:'F',B:'B'},say:'Slide a finger up to go forward, or down to go back. Lift it to stop.'},
   'epD-record':{menu:true},
   choice:{pick:true}

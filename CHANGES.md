@@ -1,3 +1,16 @@
+# Version 1.16.0 (29 December 2026)
+
+- **Repeat always answers.** A hint the story does without (`CUT` in `game.js`) was refused even when you pressed Repeat or stood still, so in some places nothing was said at all. Anyone who asks, or is stuck, now gets it. `tests/hints.py` checks that each hint plays once, and that somebody standing still is told something at every place that waits for them.
+- **More to do and less to listen to** in After the Fall, The Floodline, District Five, Slater's arcade and Little Brother. A beam to pull, shorter lines, and several cut.
+- **More real recordings, all CC0:** cart, whistle, valves, wheel, timber, the safe's dial and its door handle, clocks, dripping, keys, bolts, knocks, doors. `pass11/real.py` lists what each one replaced.
+- **Two wardens you can tell apart.** The second one sings under his breath in his own voice. At the tune lock they hum as they come and go, one at a time and never over the notes. The captain's tune is played for long enough to recognise.
+- **Places that sounded alike have been moved apart**: their own air, and something far off now and then (`GROUND`, `AIR`, `PASSING`).
+- **The school lesson is in the full simulation.** Its Music room had the machine dead centre between two equal walls, which doubled every word on "Our own 3D sound". In places still on the simple room, two walls at nearly one distance are now set a little apart. A talking machine or a radio on a belt counts as a thing in the room.
+- **Acoustic engine 2.34.** `PB.acoustics.ready(name, options)` can work a place out before it is needed.
+- **Fixed:** turning on the spot was silent on some floors, because the chapter had loaded that floor's steps without its turns. Slater finishes his line before anybody else speaks.
+- `PERSON=1` on `soundcheck/record-main.sh` plays the way somebody does who stops to listen.
+- No event, choice or ending has changed.
+
 # Version 1.15.1 (29 December 2026)
 
 - **Corners block sound in open places as they do everywhere else.** Acoustic engine 2.26.3. In the streets, the yard and most of the guarded crossings, sound came round corners up to about 20 dB too clearly. Sound in plain sight is unchanged.

@@ -22,12 +22,23 @@ SAME={
  'air_alarm':'siren1','air_rail':'train_pass0','air_rain':'rain_street','air_turbine':'turbine','air_howl':'wire_howl0',
 }
 SAME.update({**{f'cistern_knock{i}':f'knock_door{i}' for i in range(3)},'chapel_tap0':'knock_door3','chapel_tap1':'knock_door4'})
+# 1.16: what a listener took for something else (soundcheck/results/named-ep2-1.15.1.md). (sound, seconds, where in it to start)
+SAME.update({
+ 'pipe_close':'hatch_metal2','ns_relay_chatter':'radio_open1','ep_alarm_distant':('siren2',4.6),
+ 'safe_clock':('watch',.18,1.73),'ward_clock':'watch','lw_drip':'drip','ns_pipe_drip':('drip',.55,3.78),
+ 'ns3_brass_key':'lock_key','bolt_toss':'cloth_move0','bolt_strike0':('coin_metal',1,.3),'bolt_strike1':('coin_metal',.6,.7),'coin_roll0':('coin_wood',.7),
+ 'key_touch0':'tape_button0','key_touch1':'tape_button1','key_touch2':'bolt3','tapeon':'tape_button2',
+ 'key_bar0':'bolt0','key_bar1':'bolt1','key_bar2':'bolt2','worker_knock0':'pipe_tap1','worker_knock1':'pipe_tap3',
+ 'cart_passing':'cart_pass0','whistle':'lost_whistle1',**{f'valve_turn{i}':f'valve_pull{i}' for i in range(3)},'ns3_wheel_ratchet':'wheel_ratchet0',
+ **{f'timber{i}':f'timber_strain{i}' for i in range(3)},**{f'safe_tooth{i}':f'safe_click{i%5}' for i in range(6)},
+ 'courier_keys0':'keys_jangle3','courier_keys1':('keys_jangle0',.9,2.2),'courier_keys2':('keys_jangle1',.8,1.55),'courier_keys3':('keys_jangle2',.8,0),
+})
 NEW={**{f'whistle_{k}{i}':f'whistle_{k}{i}' for k,n in(('f',5),('g',10),('h',10)) for i in range(n)},
- **{f'hum_a{i}':f'hum_a{i}' for i in range(5)},**{f'hum_b{i}':f'hum_b{i}' for i in range(6)},
+ **{f'hum_a{i}':f'hum_a{i}' for i in range(5)},
  'radio_hiss':'radio_hiss',**{f'talk_button{i}':f'talk_button{i}' for i in range(3)},
- 'timber0':'rocks_fall0','timber1':'stone_debris0','timber2':'brick_tumble0',
+ 'safe_handle':('metal_unlock',1.5,.12),
 }
-LOOP={'cistern_run','draft','bar','air_rail','air_rain','air_turbine','air_howl','radio_hiss'}
+LOOP={'ward_clock','lw_drip','cistern_run','draft','bar','air_rail','air_rain','air_turbine','air_howl','radio_hiss'}
 s=D.read_text();s=re.sub(r'\n// pass 11\n.*?// end pass 11\n','\n',s,flags=re.S)
 m=list(re.finditer(r'PB.index = (\{.*?\});',s,re.S))[-1];idx=json.loads(m[1]);reg=json.loads((R/'rights/asset-register.json').read_text())
 credits=json.loads((SRC/'credits.json').read_text());by={f:c for c in credits for f in c['files']}
@@ -43,8 +54,9 @@ def cut(n):
 new={}
 for n,src in (*SAME.items(),*NEW.items()):
     if src is None:continue
-    src,secs=src if isinstance(src,tuple) else (src,None)
+    src,secs,start=(*src,0)[:3] if isinstance(src,tuple) else (src,None,0)
     x=pcm((SRC/f'sounds/{src}.flac').read_bytes())
+    if start:x=x[int(start*48000):].copy();x[:96]*=np.linspace(0,1,96)
     if secs and len(x)>secs*48000:
         x=x[:int(secs*48000)].copy();k=int(min(1.2,secs*.35)*48000);x[-k:]*=np.cos(np.linspace(0,np.pi/2,k))**2
     if n in SAME:

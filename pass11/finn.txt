@@ -31,7 +31,7 @@ nr_cover_pump|f|Somebody's down there with you! Walk while that pump's running. 
 na_f09|s|Left, drain the tanks. It's slower, and it lifts the grate off them. Right, let the pressure out and go. The grate stays down.
 na_f12|f|I can't hear them now.|quiet, shaken
 na_f15|s|A cabinet. Press Interact.
-na_f14|f|That's it, that's the one! Don't touch the stamp. Slater can read it. Now get out of there!|urgent, excited
+na_f14|f|That's it! Slater can read that stamp. Now get out of there!|urgent, excited
 na_f_chart_use|-
 epaf27|s|Three valves. Find the one that's rushing, and hold it until the bell.
 na_f_station|-

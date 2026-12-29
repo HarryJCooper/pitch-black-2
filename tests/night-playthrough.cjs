@@ -50,8 +50,8 @@ const run=await page.evaluate(({skip,choice,route,help,archive,stopScene,throwTe
  // STILL=1: at every place that waits for you, stand still until the game says something, or for 45 seconds, then play on
  if(window.__still){const L=window.__stood??=[],now=L.at(-1),k=[scene,mode,G.area||w?.area||'',w?.phase||w?.task||''].join('|');
   if(now&&!now.end){for(const s of fresh)if(s.n.startsWith('v_')&&['script','hint'].includes(s.voiceLane)&&t-now.t>8)now.own=s.n;
-   const said=PB.idle.count>now.logs?PB.idle.log.at(-1):null,moved=k!==now.k;
-   if(said||moved||t-now.t>45){now.end=+(t-now.t).toFixed(1);now.said=said?said.said||'(nothing)':moved?'(moved on)':now.own?'(the game had already said '+now.own+')':'(SILENT)';}else return;}
+   const said=PB.idle.count>now.logs&&PB.idle.log.at(-1).done?PB.idle.log.at(-1):null,moved=k!==now.k;
+   if(said||moved||t-now.t>50){now.end=+(t-now.t).toFixed(1);now.said=said?said.said||(said.heard?'(the sound again: '+said.heard+')':'(nothing)'):moved?'(moved on)':now.own?'(the game had already said '+now.own+')':'(SILENT)';}else return;}
   else if(!['none','skip'].includes(mode)&&!L.some(x=>x.k===k)){release();L.push({k,t,logs:PB.idle.count});return;}}
  if(scene===6 && mode!=='bells' && (!G.world||G.world.phase==='listen')) for(const s of fresh)if(/^chime[012]$/.test(s.n))targets.push(['L','M','R'][+s.n.at(-1)]);
  if(mode==='skip' && skip && t-modeStart>.2 && t-last>.3){tap('skip');last=t;}

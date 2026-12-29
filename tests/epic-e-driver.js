@@ -3,6 +3,7 @@ window.epicQADrivers.e=o=>{
   const {G,t,tap,set,release,PB,opts={}}=o,w=G.world,d=window.__eDriver ||= {last:-9};
   const go=goal=>window.epicQuietWalk(o,goal),press=k=>{release();if(t-d.last>.6){tap(k);d.last=t;}return true;};
   if(G.mode==='bells'){if(w.answer>=0&&t-d.last>.25){tap('LMR'[w.answer]);d.last=t;}return true;}
+  if(G.mode==='epe-pull'){set('F',true);return true;}
   if(G.mode==='epb-knock')return press('I');
   if(G.mode==='epb-bearing')return window.epicQADrivers.b({...o,G:{...G,world:{...w,part:'b'}}});
   if(G.mode!=='walk')return false;

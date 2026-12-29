@@ -132,14 +132,28 @@
     }
     return worklets.get(ctx);
   }
-  function build(){
-    const spec=place.world,ready=prepare(PB.ctx).up;
+  /* Everything a place needs before anyone is in it. ready() does the slow part of it beforehand, a room at a time between frames. */
+  let coming=null;
+  function plan(name,options){
+    const p={name,...PLACES[name](options),rain:options?.rain||0},up=prepare(PB.ctx).up;
+    p.spec={...p.world,rooms:ringing(p.world.rooms,up),listener:{x:0,z:0,h:0}};p.up=up;return p;
+  }
+  async function ready(name,options){
+    if(!PLACES[name]||!allowed(name.split('-')[0]))return;
+    try{const p=plan(name,options),stub={ctx:PB.ctx,push:1};await PBWorld.World.prototype.prepare.call(stub,p.spec);coming={name,options,p,next:stub.next};}
+    catch(error){coming=null;console.warn('Acoustic world, getting ready:',error);}
+  }
+  function ringing(rooms,ready){
     /* a tail is most of what a room costs, so none is drawn out past LONGEST seconds. It fades out rather than stopping */
-    const rooms=Object.fromEntries(Object.entries(spec.rooms).map(([k,r])=>[k,{longest:LONGEST,flutter:0,uneven:UNEVEN[r.wall]??1,...r,...(r.tank&&!ready?{tank:null,secs:3}:{})}]));
+    return Object.fromEntries(Object.entries(rooms).map(([k,r])=>[k,{longest:LONGEST,flutter:0,uneven:UNEVEN[r.wall]??1,...r,...(r.tank&&!ready?{tank:null,secs:3}:{})}]));
+  }
+  function build(){
+    if(place.up!==prepare(PB.ctx).up)Object.assign(place,{up:true,spec:{...place.world,rooms:ringing(place.world.rooms,true)}});
     states=new WeakMap();joined.clear();
     world=new Place(PB.ctx,PB.mixer.master,1);
     const e=place.ear?place.ear():PB.me;
-    world.load({...spec,rooms,listener:{x:e.x,z:e.z,h:e.h||0}});world.tick();
+    if(place.next)world.next=place.next;place.next=null;
+    place.spec.listener={x:e.x,z:e.z,h:e.h||0};world.load(place.spec);world.tick();
     if(place.rain&&globalThis.PBRain)world.shower=new Shower(world,place.rain);
     for(const s of PB.srcs)join(s,PB.ctx);
   }
@@ -150,7 +164,8 @@
     try{
       const was=world;
       if(was){part(was);was.end();}
-      place={name,...make(options),rain:options?.rain||0};build();
+      if(coming&&coming.name===name&&coming.options===options)place=Object.assign(coming.p,{next:coming.next});else place=plan(name,options);
+      coming=null;build();
       if(!was)PB.classicRoom(false);
       return true;
     }catch(error){failed(error);return false;}
@@ -173,11 +188,12 @@
     return {x:e.x+s.x*c-s.z*n,z:e.z+s.x*n+s.z*c,y:s.y};
   }
   const own=s=>s.mode==='self'||s.mode==='bed'||s.ownFoot||s.footResidue||s.fix&&Math.hypot(s.x,s.z)<1.2;
-  const phone=s=>s.radio||s.voiceRole==='ear'||s.voiceRole==='tape';
+  const phone=s=>s.voiceRole==='ear'||(s.radio?s.fix:s.voiceRole==='tape');   /* in your ear. A radio on a guard's belt, or a machine that talks, is a thing in the room */
   /* the way in for one sound: where it seems to come from, how far it came, what was lost */
   const hear=guard(s=>{
     if(own(s)||phone(s)||place.direct?.(s))return null;
-    const q=where(s),p={x:q.x,z:q.z,y:1.6,...(s.storey?{storey:s.storey,impact:!!s.impact}:{})};let a=world.space.arrive(world.tree,p);
+    const q=where(s),p=Object.assign(s.way3d||={},{x:q.x,z:q.z,y:1.6,storey:s.storey||undefined,impact:!!s.impact});   /* the same object every time: the engine keeps which way round it chose on it */
+    let a=world.space.arrive(world.tree,p);
     /* somebody to walk towards is heard from the way there, not through the wall he happens to be behind */
     if(s.guide)a=world.space.lead(world.tree,p,a);
     const plain=s.voiceLane==='script'||s.voiceLane==='hint'||s.priority==='critical'||s.guided>0;
@@ -410,7 +426,7 @@
   };
   const STRIDE=.85;
 
-  PB.acoustics={enter,leave,hear,send,join,end,quiet,frame,rebuild,prepare,
+  PB.acoustics={enter,ready,leave,hear,send,join,end,quiet,frame,rebuild,prepare,
     get active(){return !!world;},get place(){return place;},get world(){return world;},
     chapters:CHAPTERS,allowed,places:PLACES,
     /* how much of a footstep the rain hides at a point: 0 none, 1 what steady rain hides. 0 under a roof */

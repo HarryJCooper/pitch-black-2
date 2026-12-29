@@ -19,6 +19,7 @@ if(recordPath){
 page.on('pageerror',e=>errs.push(String(e)));page.on('console',m=>{if(m.type()==='error'&&!m.location().url.includes('fonts.googleapis.com')&&!m.location().url.includes('fonts.gstatic.com'))errs.push(m.text());if(m.type()==='warning')warns.push(m.text())});
 await page.addInitScript({path:require('path').resolve('tests/epic-cue-audit.js')});
 for(const k of ['a','b','c','d'])await page.addInitScript({path:require('path').resolve('tests/epic-'+k+'-driver.js')});
+if(process.env.PERSON)await page.addInitScript({path:require('path').resolve('tests/person.js')});
 await page.route('https://fonts.googleapis.com/**',r=>r.abort());await page.goto(url);await page.waitForFunction(()=>document.getElementById('ready').textContent==='Sound ready',{},{timeout:60000});if(process.env.PROFILE){await page.locator('#hrtf-profile').selectOption(process.env.PROFILE);await page.waitForFunction(id=>PBHRTF.selected===id&&!document.querySelector('#hrtf-profile').disabled,process.env.PROFILE,{timeout:60000})};await page.getByRole('button',{name:'Play',exact:true}).click();await page.waitForFunction(()=>PB.ctx?.state==='running'&&PB.state.scene>=0,{},{timeout:20000});
 if(process.env.START)await page.evaluate(i=>PB.go(i),+process.env.START);
 const run=await page.evaluate(({skip,choice,route,help,archive,stopScene,throwTest,missCourier,abandon,epicFight,epicRight,epicExplore,seekTapes,lateExplore})=>{

@@ -500,7 +500,7 @@ PB.epicParts.push(api=>{
     fx('paper_fare0',{x:-7.06,z:-3.04,g:.88,ref:5,mode:'world',wet:.22});await wait(.32);
     await gallery('r','ep_clockwork',[
       {id:'rail-footway-map',title:'The forgotten footway',surveyTitle:'Rustling ticket alcove',journal:'na_r04',x:-9.6,z:-3.6,sound:'ep_archive_paper',cadence:2.65,g:1.28,reward:'footway',reveal:async(f)=>{fx('ep_archive_paper',{x:f.x,z:f.z,g:1.1,ref:3,wet:.1,mode:'poi'});await wait(1);await voice('na_r04');}},
-      {id:'rail-lost-whistle',title:'The lost passenger whistle',surveyTitle:'Creaking lost-property bench',journal:'na_r_return',x:9.5,z:-7.4,sound:'ep_platform_creak',cadence:3.1,g:1.08,reveal:async(f)=>{const whistle=fx('whistle',fixed(.65,-1,.23,.08));await wait(.32);whistle.stop(.1);await wait(.31);await voice('na_r_return');}},
+      {id:'rail-lost-whistle',title:'The lost passenger whistle',surveyTitle:'Creaking lost-property bench',journal:'na_r_return',x:9.5,z:-7.4,sound:'ep_platform_creak',cadence:3.1,g:1.08,reveal:async(f)=>{fx('whistle',fixed(.65,-1,.23,.08));await wait(.95);await voice('na_r_return');}},
       {id:'rail-inspection-handset',title:'The old inspection line',surveyTitle:'A rhythmic clank in the covered spur',journal:'n3a_r_wire',x:-10.0,z:-13.55,inspection:true,g:1.12,
         reveal:async(f)=>{
           const earlier=!!store.get('epic.flood.inspectionCall',false);
