@@ -218,5 +218,221 @@
  "w_found": [
   "li",
   "That's it. Hollow. A wall answers. A doorway hardly bothers."
+ ],
+ "u_up": [
+  "li",
+  "That's Pike, over our heads. They've sent him up to count beds."
+ ],
+ "u_walk": [
+  "li",
+  "These boards talk. When he walks, you walk. When he stops, you stop."
+ ],
+ "u_tell": [
+  "li",
+  "You'll have to go by your own ears for this one."
+ ],
+ "u_down": [
+  "li",
+  "Is he coming down? ...Get against the wall."
+ ],
+ "u_now": [
+  "li",
+  "Up the stairs. Quick and quiet. He's down here, so we'll be up there."
+ ],
+ "u_good": [
+  "li",
+  "Now you know how a floor sounds from underneath."
+ ],
+ "pk_u1": [
+  "pike",
+  "Eleven. Twelve. ...Did I count you?"
+ ],
+ "pk_u2": [
+  "pike",
+  "Eight beds. No. Nine."
+ ],
+ "pk_u3": [
+  "pike",
+  "Snoring. Snoring. Snoring. Empty."
+ ],
+ "sr_5": [
+  "sister",
+  "Well?"
+ ],
+ "pk_5": [
+  "pike",
+  "Left rope, Sister. Bed's still warm."
+ ],
+ "sr_6": [
+  "sister",
+  "Then come down and find them."
+ ],
+ "y_rain": [
+  "li",
+  "Rain. Good. Stand still a minute and let it draw you the yard."
+ ],
+ "y_what": [
+  "li",
+  "Tell me, is that tin over there? ...No. Of course. You go on, I'll click."
+ ],
+ "y_moss": [
+  "li",
+  "There's a man on the chapel door. With a dog."
+ ],
+ "y_stone": [
+  "li",
+  "There's gravel by the wall. Pick some up, and throw it at something that isn't you."
+ ],
+ "y_nice": [
+  "li",
+  "Lovely throw. Come on."
+ ],
+ "ms_1": [
+  "moss",
+  "Filthy night, Bishop."
+ ],
+ "ms_2": [
+  "moss",
+  "You had your dinner. Don't look at me."
+ ],
+ "ms_3": [
+  "moss",
+  "Sit. Sit. ...Have it your own way."
+ ],
+ "ms_huh": [
+  "moss",
+  "What's that, boy?"
+ ],
+ "ms_no": [
+  "moss",
+  "Rats. Leave it."
+ ],
+ "ms_got": [
+  "moss",
+  "Gotcha. Good boy, Bishop."
+ ],
+ "n_rope": [
+  "li",
+  "You know this place. You've pulled that rope every night of your life. You've just never heard it."
+ ],
+ "n_bell": [
+  "li",
+  "Nobody can hear you under the bell. Walk while it rings. Be still before it dies."
+ ],
+ "n_two": [
+  "li",
+  "There's a sister praying by the pillar, and one who walks. I'll be at the far door."
+ ],
+ "n_over": [
+  "li",
+  "Has it stopped? ...Yes. Yes, it has."
+ ],
+ "pr_1": [
+  "nun",
+  "Keep us from the quiet."
+ ],
+ "pr_2": [
+  "nun",
+  "Keep the bell in our bones."
+ ],
+ "pr_3": [
+  "nun",
+  "Forgive the ones who listen."
+ ],
+ "pr_huh": [
+  "nun",
+  "Who is walking?"
+ ],
+ "pr_no": [
+  "nun",
+  "Forgive me."
+ ],
+ "pr_got": [
+  "nun",
+  "Here! Here, by the pew!"
+ ],
+ "w_room": [
+  "li",
+  "This next room is where they teach people not to listen. It gives you nothing back. Don't stop in there."
+ ],
+ "w_lost": [
+  "li",
+  "Where's the wall gone? ...I had a wall."
+ ],
+ "w_there": [
+  "li",
+  "Are you there? Click for me."
+ ],
+ "w_here": [
+  "li",
+  "I'm by the... I don't know what I'm by."
+ ],
+ "w_keep": [
+  "li",
+  "Keep coming."
+ ],
+ "w_hand": [
+  "li",
+  "There you are. There you are."
+ ],
+ "w_true": [
+  "li",
+  "I rang that bell for thirty years with nothing in my ears. It took the high things first. Keys. Rain. Then Pike."
+ ],
+ "w_need": [
+  "li",
+  "I didn't come for you to be kind. I needed somebody who could hear."
+ ],
+ "w_yours": [
+  "li",
+  "I can still hear a click, if it's near. I know the way from here. You tell me when."
+ ],
+ "x_tun": [
+  "li",
+  "Straight on, and it comes out at the sea. I walk it in my sleep. Come to me when it's clear."
+ ],
+ "x_who": [
+  "li",
+  "Somebody with us?"
+ ],
+ "pk_x1": [
+  "pike",
+  "I know you're in here. I'm not cross."
+ ],
+ "pk_x2": [
+  "pike",
+  "She won't let me sit down till I've found you."
+ ],
+ "pk_x3": [
+  "pike",
+  "...Left rope? You always kept good time, you know."
+ ],
+ "x_sea": [
+  "li",
+  "Stop. Is that it? Is that the sea?"
+ ],
+ "x_lead": [
+  "li",
+  "I can't tell where it is. You go first. Click, and I'll follow."
+ ],
+ "x_com": [
+  "li",
+  "Coming."
+ ],
+ "x_com2": [
+  "li",
+  "I hear you."
+ ],
+ "x_end": [
+  "li",
+  "There. Feel that? No walls."
+ ],
+ "x_last": [
+  "li",
+  "There were other beds in that room."
+ ],
+ "z_1": [
+  "li",
+  "Go on, then. They'll follow you."
  ]
 }

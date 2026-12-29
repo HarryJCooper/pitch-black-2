@@ -26,8 +26,119 @@
     "snuffle": "a ringer asleep",
     "drip_real": "scullery tap over the stone sink",
     "stream_real": "the culvert",
-    "gust": "air down the grating"
+    "gust": "air down the grating",
+    "drip": "scullery tap",
+    "water_run": "the culvert"
    }
+  },
+  {
+   "what": "ground floor laundry, with the ringers' loft above it",
+   "in": "up from the undercroft",
+   "out": "outside door of the loft, down to the yard",
+   "why": "the only stair out goes through the loft",
+   "rooms": {
+    "landing": "top of the cellar stair",
+    "press": "linen press room",
+    "steps": "wooden stair",
+    "beds": "loft dormitory",
+    "loft": "landing by the outside door"
+   },
+   "people": {
+    "pike": "sent up to count beds, then sent down"
+   },
+   "sounds": {
+    "drip": "a dripping mangle",
+    "snuffle": "ringer asleep"
+   },
+   "items": {}
+  },
+  {
+   "what": "yard between the bell house and the church",
+   "in": "outside stair",
+   "out": "church porch",
+   "why": "the church is the way through",
+   "rooms": {
+    "door": "back door",
+    "yard": "walled yard",
+    "porch": "side porch of the church"
+   },
+   "people": {
+    "moss": "gate warden with his old dog"
+   },
+   "sounds": {
+    "water_run": "gutter spilling into a butt"
+   },
+   "items": {
+    "gravel": "gravel under the wall"
+   }
+  },
+  {
+   "what": "the church, where the great bell hangs",
+   "in": "side porch",
+   "out": "vestry",
+   "why": "the drains start under the vestry",
+   "rooms": {
+    "porch": "porch",
+    "nave": "nave",
+    "vestry": "vestry"
+   },
+   "people": {
+    "kneel": "sister at prayer by a pillar",
+    "walks": "sister walking her prayers"
+   },
+   "sounds": {
+    "fire": "a brazier",
+    "bell": "the great bell"
+   },
+   "items": {}
+  },
+  {
+   "what": "the wool room, where ringers are taught not to listen",
+   "in": "vestry passage",
+   "out": "passage to the drains",
+   "why": "there is no other way to the drains",
+   "rooms": {
+    "lobby": "lobby",
+    "wool": "the wool room, padded all over",
+    "back": "passage"
+   },
+   "people": {},
+   "sounds": {},
+   "items": {}
+  },
+  {
+   "what": "the old drain out to the sea",
+   "in": "under the church",
+   "out": "the beach",
+   "why": "the Listener was heading for the sea",
+   "rooms": {
+    "step": "drain head",
+    "drain": "brick drain",
+    "well": "settling well",
+    "bore": "long bore",
+    "shore": "the beach"
+   },
+   "people": {
+    "pike": "told not to sit down till he has found you"
+   },
+   "sounds": {
+    "water_run": "water in the well"
+   },
+   "items": {}
+  },
+  {
+   "what": "the dormitory again, another night",
+   "in": "you have come back",
+   "out": "nowhere: the end",
+   "why": "somebody has to",
+   "rooms": {
+    "dorm": "ringers' dormitory"
+   },
+   "people": {},
+   "sounds": {
+    "snuffle": "ringer asleep"
+   },
+   "items": {}
   }
  ],
  "sounds": {},

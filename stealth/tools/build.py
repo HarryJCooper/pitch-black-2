@@ -9,7 +9,7 @@ for m in re.findall(r'Object\.assign\(PB\.loops,\s*(\{.*?\})\)',data):loops.upda
 src=''.join((site/f).read_text() for f in('game.js','levels.js'));names=set()
 for q in re.findall(r"'([A-Za-z_0-9]+)'",src):
     if q in idx and not q.startswith('v_'):names.add(q)
-fam={f'st_{k}':10 for k in'stone grit wet metal wood soft wrapped'.split()}|{'st_soft_turn':2,'slap':8,'bolt_strike':2,'warden_keys':3,'bell':3,'platform_step':4}
+fam={f'st_{k}':10 for k in'stone grit wet metal wood soft wrapped'.split()}|{'st_soft_turn':2,'slap':8,'bolt_strike':2,'bell':3,'platform_step':4}
 for k,n in fam.items():names|={f'{k}{i}' for i in range(n) if f'{k}{i}' in idx}
 blob=bytearray();out={}
 def add(n,b,loop=None):out[n]=[len(blob),len(b)]+([loop] if loop else []);blob.extend(b)

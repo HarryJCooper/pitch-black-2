@@ -87,7 +87,7 @@ const PBSpace=(()=>{
     #stands(d){return clamp((d.open-.5)*2,0,1)}
     /* How much a door lets by. Really it is the width of the gap that counts, and a narrow one holds back the bass least. The games hold back more, so that easing a door open is easier to follow. */
     #leaf(d){const p=this.push;d.loss=[0,1,2].map(i=>{const shut=d.leaf[i]*(1+[-.12,.1,.4][i]*p);const game=Math.pow(d.open,.8),gap=d.kind==='curtain'?d.open:Math.min(1,2*Math.sin(d.open*Math.PI/4)),real=Math.pow(gap,[.27,.45,.5][i]),k=Math.min(1,p);return -20*Math.log10(Math.max(db(shut),Math.pow(game,k)*Math.pow(real,1-k)))})}
-    door(id,open){const d=this.doors.find(d=>d.id===id);if(!d)throw new Error('No door called '+id);d.open=clamp(open,0,1);this.#leaf(d);if(d.stand){const was=d.stand.part;d.stand.part=this.#stands(d);if(was>0!==d.stand.part>0)this.#nodes()}this.version++;return d}
+    door(id,open){const d=this.doors.find(d=>d.id===id);if(!d)throw new Error('No door called '+id);d.open=clamp(open,0,1);this.#leaf(d);if(d.stand){const was=d.stand.part;d.stand.part=this.#stands(d);if(was>0!==d.stand.part>0)this.#nodes()}this.version++;/* the ways a body can walk don't change with it */if(this.path?.of===this.version-1)this.path.of=this.version;return d}
     /* how a room answers: how long it rings, and how loud that is next to the sound itself at one metre. push drives each room away from an ordinary one */
     #sound(r){if(typeof r.open==='string')return outdoors(r,this.push);const p=this.push,X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],H=r.high,V=X*Z*H,walls=2*(X+Z)*H,fl=X*Z,S=walls+2*fl,w=mat(r.open?(r.wall_open??'sky'):r.wall).soak,f=mat(r.floor).soak,c=mat(r.open?'sky':r.roof??r.wall).soak,full=r.full??.03;
       const T=[],E=[];for(let i=0;i<3;i++){const A=walls*w[i]+fl*f[i]+fl*c[i]+S*full,a=Math.min(.95,A/S),t=.161*V/(-S*Math.log(1-a)+4*AIR[i]*V);T[i]=t;E[i]=16*Math.PI/(A/(1-a)+4*AIR[i]*V)}
@@ -531,7 +531,9 @@ const PBWorld=(()=>{
     room(r){let v=this.rooms.get(r);if(!v)this.rooms.set(r,v=new Room(this,r));return v}
     /* 0 as in life, 1 clearly more than life, 2 extreme. Everything follows, guards included */
     setPush(v){this.push=v;this.space.set(v);for(const [r,o] of this.rooms)if(o.conv.buffer)o.conv.buffer=ring(this.ctx,r);this.listener(this.ear.x,this.ear.z,this.ear.h)}
-    listener(x,z,h=this.ear.h){const e=this.ear,first=!this.tree;e.x=x;e.z=z;e.h=h;this.tree=this.space.from(e);if(this.here!==this.tree.room||this.tree!==this.was){this.spills.clear();this.was=this.tree}this.here=this.tree.room;if(first||e.h!==this.faced){this.faced=h;this.face(h)}return this.here}
+    listener(x,z,h=this.ear.h){const e=this.ear,first=!this.tree;e.x=x;e.z=z;e.h=h;
+      /* the ways round corners are worked out afresh every 6 cm of walking, not every frame: it is the dearest sum there is, and they hardly change in less. What is in plain sight always uses where you are now */
+      const b=this.built;if(b&&b.v===this.space.version&&b.space===this.space&&Math.hypot(b.x-x,b.z-z)<.06&&b.y===e.y&&b.under===(e.under||0)&&this.space.at(x,z)===b.tree.room){if(this.tree.start.x!==x||this.tree.start.z!==z)this.tree={...b.tree,start:{...b.tree.start,x,z},walk:undefined}}else{this.tree=this.space.from(e);this.built={x,z,y:e.y,under:e.under||0,v:this.space.version,space:this.space,tree:this.tree}}if(this.here!==this.tree.room||this.tree!==this.was){this.spills.clear();this.was=this.tree}this.here=this.tree.room;if(first||e.h!==this.faced){this.faced=h;this.face(h)}return this.here}
     /* the three places that speak to pb3d itself, so another panner can stand in for it */
     face(h){PB3D.heading(this.ctx,h)}
     walls(o){PB3D.walls(this.ctx,o)}
@@ -627,6 +629,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);return new World(ctx,o)}
-  return{create,World,ring,reply,wire,tongue,cutoff,version:'2.25.1'};
+  return{create,World,ring,reply,wire,tongue,cutoff,version:'2.26'};
 })();
 globalThis.PBWorld=PBWorld;

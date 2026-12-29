@@ -72,3 +72,57 @@ Sixties, precise, only ever heard over a walkie-talkie.
 | w_touch | Listener | Stone. Soon you'll hear it before you feel it. | Close, pleased for them. |
 | w_gap | Listener | There's a doorway along here. Click your way down the wall. Where it goes hollow, that's the gap. | Close, setting them a small puzzle, then moving off. |
 | w_found | Listener | That's it. Hollow. A wall answers. A doorway hardly bothers. | From inside a narrow passage, pleased. |
+| u_up | Listener | That's Pike, over our heads. They've sent him up to count beds. | A whisper with some voice in it, close. Only half sure of it. |
+| u_walk | Listener | These boards talk. When he walks, you walk. When he stops, you stop. | A whisper with some voice in it, close. Slow, one instruction. |
+| u_tell | Listener | You'll have to go by your own ears for this one. | A whisper with some voice in it, close. A shade too light. He is covering for something. |
+| u_down | Listener | Is he coming down? ...Get against the wall. | A whisper with some voice in it, close. Late, alarmed. He should have heard it sooner. |
+| u_now | Listener | Up the stairs. Quick and quiet. He's down here, so we'll be up there. | A whisper with some voice in it, close. Pleased with the joke of it. |
+| u_good | Listener | Now you know how a floor sounds from underneath. | Quiet, resting. |
+| pk_u1 | Pike | Eleven. Twelve. ...Did I count you? | Counting sleepers, muttering, walking. |
+| pk_u2 | Pike | Eight beds. No. Nine. | Counting, losing his place. |
+| pk_u3 | Pike | Snoring. Snoring. Snoring. Empty. | Counting, slower, then stopping dead on the last word. |
+| sr_5 | Sister | Well? | Over a walkie-talkie. One word, icy. |
+| pk_5 | Pike | Left rope, Sister. Bed's still warm. | Into a walkie-talkie, unhappy. |
+| sr_6 | Sister | Then come down and find them. | Over a walkie-talkie, very calm. |
+| y_rain | Listener | Rain. Good. Stand still a minute and let it draw you the yard. | Outdoors, at a door, voice raised a little over rain. |
+| y_what | Listener | Tell me, is that tin over there? ...No. Of course. You go on, I'll click. | In rain. Asks, remembers you never speak, and lets it go too quickly. |
+| y_moss | Listener | There's a man on the chapel door. With a dog. | A whisper, in rain. Certain, he knew it already. |
+| y_stone | Listener | There's gravel by the wall. Pick some up, and throw it at something that isn't you. | A whisper, in rain, dry. |
+| y_nice | Listener | Lovely throw. Come on. | A whisper, delighted. |
+| ms_1 | moss | Filthy night, Bishop. | A huge slow man talking to his old dog, in rain. Tender. |
+| ms_2 | moss | You had your dinner. Don't look at me. | To his dog. Everyone here is blind, so it is a joke he always makes. |
+| ms_3 | moss | Sit. Sit. ...Have it your own way. | To his dog, giving up. |
+| ms_huh | moss | What's that, boy? | Alert, to the dog. |
+| ms_no | moss | Rats. Leave it. | To the dog, letting it go. |
+| ms_got | moss | Gotcha. Good boy, Bishop. | Catching somebody, gently pleased with the dog. |
+| n_rope | Listener | You know this place. You've pulled that rope every night of your life. You've just never heard it. | At the door of an enormous church. Quiet, moved. |
+| n_bell | Listener | Nobody can hear you under the bell. Walk while it rings. Be still before it dies. | A whisper, precise. |
+| n_two | Listener | There's a sister praying by the pillar, and one who walks. I'll be at the far door. | A whisper, leaving. |
+| n_over | Listener | Has it stopped? ...Yes. Yes, it has. | A whisper. He could not tell. The first time it is plain. |
+| pr_1 | nun | Keep us from the quiet. | Whispered prayer, a woman, quick and dry. |
+| pr_2 | nun | Keep the bell in our bones. | Whispered prayer. |
+| pr_3 | nun | Forgive the ones who listen. | Whispered prayer. |
+| pr_huh | nun | Who is walking? | A sharp whisper. |
+| pr_no | nun | Forgive me. | A whisper, going back to prayer. |
+| pr_got | nun | Here! Here, by the pew! | A whisper that breaks into a shout. |
+| w_room | Listener | This next room is where they teach people not to listen. It gives you nothing back. Don't stop in there. | Low, at a door. He hates this room. |
+| w_lost | Listener | Where's the wall gone? ...I had a wall. | In a room with no echo at all. Trying to sound calm. |
+| w_there | Listener | Are you there? Click for me. | In a room with no echo. Small. |
+| w_here | Listener | I'm by the... I don't know what I'm by. | In a room with no echo. Frightened, half laughing at himself. |
+| w_keep | Listener | Keep coming. | In a room with no echo, very small. |
+| w_hand | Listener | There you are. There you are. | Close, holding on to somebody's sleeve. Relief. |
+| w_true | Listener | I rang that bell for thirty years with nothing in my ears. It took the high things first. Keys. Rain. Then Pike. | Close, plain, no self-pity. |
+| w_need | Listener | I didn't come for you to be kind. I needed somebody who could hear. | Close, ashamed. |
+| w_yours | Listener | I can still hear a click, if it's near. I know the way from here. You tell me when. | Close, getting his courage back. |
+| x_tun | Listener | Straight on, and it comes out at the sea. I walk it in my sleep. Come to me when it's clear. | In a long tunnel, whispering. |
+| x_who | Listener | Somebody with us? | A whisper. He cannot tell. |
+| pk_x1 | Pike | I know you're in here. I'm not cross. | Calling into a tunnel, kindly, unsure. |
+| pk_x2 | Pike | She won't let me sit down till I've found you. | Calling, weary, honest. |
+| pk_x3 | Pike | ...Left rope? You always kept good time, you know. | Calling softly. He means it. |
+| x_sea | Listener | Stop. Is that it? Is that the sea? | At the mouth of a tunnel, outdoors ahead. He can't hear it, and wants to so much. |
+| x_lead | Listener | I can't tell where it is. You go first. Click, and I'll follow. | Simple. The whole game turns over on this line. |
+| x_com | Listener | Coming. | Following, a little behind. |
+| x_com2 | Listener | I hear you. | Following, a little behind. |
+| x_end | Listener | There. Feel that? No walls. | In the open, by the sea. Out of breath, happy. |
+| x_last | Listener | There were other beds in that room. | By the sea, after a silence. Gently. It is a question. |
+| z_1 | Listener | Go on, then. They'll follow you. | In the dormitory again, from the door, a whisper. |
