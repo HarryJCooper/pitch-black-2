@@ -90,11 +90,11 @@ S.push({title:'Under the boards',id:1,make(){
   /* The laundry floor, with the dormitory loft over it. Pike is up there counting beds. His feet cover yours, while they last. Then he comes down, and you go up. */
   const L={stones:0,start:[0,1,0],guide:[0,-3.4],end:{x:0,z:-67,room:'loft'},
     over:{up:'beds',stair:'steps',x:0,foot:-29,head:-39,w:1.8,knock:6,spot:p=>({x:-p.x,z:-p.z-66})},
-    rooms:{landing:room(box(-3,3,-5,2),'cell','stone'),press:room(box(-8,8,-27,-5),'hall','wood','stone',{above:'wood'}),steps:room(box(-2,2,-39,-27),'stair','wood','wood'),beds:room(box(-8,8,-61,-39),'dorm','wood','wood'),loft:room(box(-3,3,-69,-61),'cell','wood')},
+    rooms:{landing:room(box(-3,3,-5,2),'cell','stone'),press:room(box(-8,8,-27,-5),'linen','wood','wood',{above:'wood'}),steps:room(box(-2,2,-39,-27),'stair','wood','wood'),beds:room(box(-8,8,-61,-39),'loft','wood','wood'),loft:room(box(-3,3,-69,-61),'cell','wood')},
     doors:[{a:'landing',b:'press',x:0,z:-5,dir:'ns',w:1.8},{a:'press',b:'steps',x:0,z:-27,dir:'ns',w:1.8},{a:'steps',b:'beds',x:0,z:-39,dir:'ns',w:1.8},{a:'beds',b:'loft',x:0,z:-61,dir:'ns',w:1.8}],
     props:[{...box(-4.6,-3.4,-13,-9),mat:'wood',high:1.6},{...box(2,3.2,-17,-12),mat:'wood',high:1.6},{...box(-5,-1.6,-21.6,-20.4),mat:'soft',high:2.4}],
     patches:[{...box(5,8,-27,-5),floor:'soft'}],
-    sounds:[{n:'rain_glass',x:7.8,z:-15,y:.4,g:.3,ref:3,width:4},{n:'rain_glass',x:-7.8,z:-50,y:.4,g:.4,ref:3,width:4},{n:'sleeper0',x:-6,z:-46,y:-1,g:.5,ref:2},{n:'sleeper1',x:6,z:-55,y:-1,g:.5,ref:2}],
+    sounds:[{n:'rain_glass',x:7.8,z:-10,y:.4,g:.5,ref:3.4,width:4},{n:'rain_glass',x:7.8,z:-22,y:.4,g:.5,ref:3.4,width:4},{n:'rain_glass',x:-7.8,z:-44,y:.4,g:.55,ref:3.4,width:4},{n:'rain_glass',x:7.8,z:-56,y:.4,g:.55,ref:3.4,width:4},{n:'gust',x:0,z:-66,y:.6,g:.25,ref:4},{n:'sleeper0',x:-6,z:-46,y:-1,g:.5,ref:2},{n:'sleeper1',x:6,z:-55,y:-1,g:.5,ref:2}],
     items:[],guards:[{id:'pike',who:'pike',x:5,z:-43,off:true,keys:1,air:'wa',loud:1.7,tread:1.25,mutter:['pk_u1','pk_u2','pk_m2'],speed:.9,ears:1,route:[{x:-5,z:-43},{x:5,z:-48},{x:-5,z:-53},{x:5,z:-58},{x:-5,z:-58},{x:5,z:-53},{x:-5,z:-48},{x:5,z:-43}],wait:[2.6,4.6]}],
     checks:[[0,1,0]],look:{press:[[5.6,-9]],beds:[[-4,-49]]}};
   L.hint=(g,hide)=>g.w.me.room==='press'&&g.G.pike.room==='beds'?'u_walk':hide?'h_wait':!g.open()?'h_dull':g.cycle(['o_here','o_here2']);
@@ -106,7 +106,7 @@ S.push({title:'Under the boards',id:1,make(){
     P.off=P.startOff=false;await g.wait(7);await g.until(()=>!g.now);await g.say('u_up',{low:true});await g.wait(6);await g.meet(4);await g.say('u_walk',{low:true});await g.wait(1.5);mark(0,-7,0);
     g.go(5.6,-15,1.3);await g.wait(9);await g.say('u_tell',{low:true});await g.meet(3.2);mark(5.6,-15,0);await g.wait(3);g.go(-6.4,-17.6,1.3);await g.meet(3.2);await g.wait(4);g.go(-6.6,-25,1.2);await g.meet(3.4);G.quiet=true;mark(-6,-24,0);await g.wait(3);
     // He finds your bed, and is sent down the only stair there is
-    await g.until(()=>P.state==='patrol',20);await g.talk([['pk_u3',P,{g:1.6}]]);await g.wait(1.6);await g.radio(P,['sr_5','pk_5','sr_6'],1.6);
+    await g.until(()=>P.state==='patrol',20);await g.talk([['pk_u3',P,{g:2.4}]]);await g.wait(1.6);await g.radio(P,['sr_5','pk_5','sr_6'],2.7);
     const go=(route,wait)=>{P.route=route;P.wait=wait;P.i=0;P.way=[];if(['patrol','post','return'].includes(P.state))P.state='patrol';};
     P.mutter=['pk_m2'];P.keep=true;P.home={x:0,z:-37,i:0};const down=()=>go([{x:0,z:-34},{x:0,z:-24},{x:6,z:-17},{x:0,z:-8},{x:0,z:-1}],[.6,1.4]);L.onReset=down;down();
     await g.until(()=>P.room==='steps',30);await g.say('u_down',{low:true});await g.until(()=>P.room==='press'&&P.z>-19,40);await g.wait(1.2);await g.say('u_now',{low:true});G.quiet=false;g.go(0,-45,1.7);mark(-6,-24,0);
