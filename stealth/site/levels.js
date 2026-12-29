@@ -16,7 +16,7 @@ const stone=(id,x,z,n=1)=>({id,x,z,auto:true,stones:n,r:1.2,use(g){g.w.stones+=n
 S.push({title:'Under the rubble',make(){
   /* Every way on has the same tapping behind it. The pipes carry it everywhere; only the rock differs. */
   const TAPS={fork:[{x:9.2,z:-8.5,room:'crawl'},{x:-6.6,z:-8.5,room:'deadA'}],
-    three:[{x:-2,z:-19.6,room:'slabs'},{x:14.4,z:-19.6,room:'deadB'},{x:8,z:-28,room:'coats'}],gallery:[{x:-37.6,z:-21,room:'climb',g:3.8},{x:-29,z:-6.8,room:'deadC',g:3}]};
+    three:[{x:-2,z:-19.6,room:'slabs',g:4.5},{x:14.4,z:-19.6,room:'deadB',g:16},{x:8,z:-28,room:'coats'}],gallery:[{x:-37.6,z:-21,room:'climb',g:3.8},{x:-29,z:-6.8,room:'deadC',g:15}]};
   const L={stones:0,start:[0,1.2,0],hint:'f0_wall',
     rooms:{pocket:room(box(-4,4,-4.4,2),'rubble','grit'),fork:room(box(-5,5,-13,-4.4),'hall','stone'),deadA:room(box(-11,-5,-12,-5.5),'rubble','grit'),crawl:room(box(5,11,-13,-5.5),'pipe','metal','metal'),
       three:room(box(3,13,-24,-13),'tunnel','wet'),deadB:room(box(13,18,-23,-16),'rubble','grit'),coats:room(box(4.5,11.5,-30,-24),'cloth','soft','cloth'),
@@ -33,7 +33,7 @@ S.push({title:'Under the rubble',make(){
     checks:[[0,1.2,0],[0,-5.4,0,m=>m.room==='fork'],[8,-14.2,0,m=>m.room==='three'],[2,-18.2,-PI/2,m=>m.room==='slabs'],[-20.6,-18.6,-PI/2,m=>m.room==='gallery']]};
   L.sounds.push(...theme('settle',.42,5,L.rooms,{skip:['deadA','deadB','deadC'],per:{coats:.8}}));
   L.tick=(g,dt)=>{
-    L.low=(L.low??1)+clamp((g.t<(L.hushT||0)||g.now?.45:1)-(L.low??1),-dt*5,dt*.8);for(const s of L.sounds)if(s.src)s.src.level=L.low; // the wreck drops back while the pipes are tapped
+    L.low=(L.low??1)+clamp((g.t<(L.hushT||0)?.28:g.now?.45:1)-(L.low??1),-dt*5,dt*.8);for(const s of L.sounds)if(s.src)s.src.level=L.low; // the wreck drops back while the pipes are tapped
     const m=g.w.me,set=g.items[0].gone&&TAPS[m.room==='crawl'?'three':m.room==='coats'||m.room==='deadB'?'three':m.room];
     if(set&&!g.now&&(L.tapT=(L.tapT??.5)-dt)<0){ // one opening, then the next, so they can be told apart
       const a=set[L.turn=((L.turn??-1)+1)%set.length];L.tapT=1.75;L.hushT=g.t+1.2;
@@ -133,7 +133,7 @@ S.push({title:'The overflow',make(){
     props:[{...box(-1.8,1.8,-28.6,-25.4),mat:'metal'},{...box(-8.4,-3.6,-62,-58),mat:'metal'}],
     patches:[{...box(-9.5,-7.3,-36,-17),floor:'mud'},{...box(7.3,9.5,-36,-17),floor:'mud'},{...box(-9.5,9.5,-19,-17),floor:'stone'}],
     masks:[pump,fan],
-    sounds:[{n:'weir',x:-8.6,z:-20,y:-.4,g:.75,ref:5},{n:'weir',x:2,z:-68,y:-.6,g:.5,ref:5},{n:'lw_crypt',x:0,z:-22,y:-1,g:.35,ref:4},{n:'ns_pipe_drip',x:-6,z:-44,y:1,g:.7,ref:4},{n:'draft',x:0,z:-76,y:2,g:0.15,ref:7},{n:'chapel_drops',x:12.5,z:-27,y:-.6,g:.4,ref:2.5}],
+    sounds:[{n:'gutter',x:-1.5,z:-13.5,y:-1.2,g:.8,ref:2.6},{n:'gutter',x:8.6,z:-31,y:-1.2,g:.9,ref:4,room:'basin'},{n:'weir',x:-8.6,z:-20,y:-.4,g:.75,ref:5},{n:'weir',x:2,z:-68,y:-.6,g:.5,ref:5},{n:'lw_crypt',x:0,z:-22,y:-1,g:.35,ref:4},{n:'ns_pipe_drip',x:-6,z:-44,y:1,g:.7,ref:4},{n:'draft',x:0,z:-76,y:2,g:0.15,ref:7},{n:'chapel_drops',x:12.5,z:-27,y:-.6,g:.4,ref:2.5}],
     items:[{id:'cloth',x:12,z:-26.5,auto:true,r:1.3,use(g){g.w.boots=.6;g.own('coat_down',.7,{rate:1.25});g.finn('f2_rag',{urgent:true});}},stone('silt',-8.4,-20.5,2)],
     guards:[{id:'runner',who:'brute',x:0,z:-21,off:true,deaf:true,mute:true,silent:false,keys:1,pitch:1.14,weight:1.9,stride:.95},{id:'keeper',who:'brute',x:5.2,z:-24,keys:0,pitch:.86,weight:1.15,route:[{x:5.2,z:-22},{x:5.2,z:-32.5},{x:-5,z:-32.5},{x:-5,z:-22}],wait:[1.2,2.4]},{id:'oiler',who:'brute',x:0,z:-54,keys:2,pitch:.98,ears:.9,route:[{x:0,z:-53.4},{x:0,z:-66},{x:-12.4,z:-66},{x:-12.4,z:-53.4}],wait:[1.2,2.6]}],
     checks:[[0,0,0],[0,-15.4,0,m=>m.z<-14.5],[-6,-37.4,0,m=>m.room==='pipe'],[-6,-47.6,0,m=>m.room==='pipe'&&m.z<-47]]};

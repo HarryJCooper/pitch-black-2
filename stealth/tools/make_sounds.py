@@ -107,3 +107,11 @@ n=sr*14;y=np.zeros(n)
 for a in q.uniform(0,14,14*420):
     m=int(.012*sr);u=np.arange(m)/sr;put(y,np.sin(2*np.pi*q.uniform(900,5200)*u)*np.exp(-u/q.uniform(.0008,.003))*10**(q.uniform(-26,0)/20),a*sr)
 write(O/'drizzle.wav',sr,(y/abs(y).max()*.6*32767).astype('<i2'))
+# Water in a brick gutter, close by: a thin run with a hollow gulp in it now and then, and never the same gulp twice.
+q=np.random.default_rng(31);n=sr*17;y=np.zeros(n)
+for a in q.uniform(0,17,17*46):
+    d=q.uniform(.006,.03);m=int(d*6*sr);u=np.arange(m)/sr;f=q.uniform(420,1500);put(y,np.sin(2*np.pi*f*(u+q.uniform(1,5)*u*u))*np.minimum(1,u/.002)*np.exp(-u/d)*10**(q.uniform(-22,-4)/20),a*sr)
+for a in np.sort(q.uniform(0,17,15)):
+    for j in range(int(q.integers(2,6))):
+        d=q.uniform(.035,.08);m=int(d*sr);u=np.arange(m)/sr;f=q.uniform(170,380);put(y,np.sin(2*np.pi*f*(u+2.4*u*u/d))*np.sin(np.pi*u/d)**1.3*q.uniform(.5,1.1),(a+j*q.uniform(.06,.13))*sr)
+write(O/'gutter.wav',sr,(y/abs(y).max()*.6*32767).astype('<i2'))
