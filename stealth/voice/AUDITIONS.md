@@ -128,3 +128,11 @@ Sixties, precise, only ever heard over a walkie-talkie.
 | z_1 | Listener | Go on, then. They'll follow you. | In the dormitory again, from the door, a whisper. |
 | c_touch | Controls | Slide a finger up to walk, and further up to hurry. Slide it left or right to turn. Lift it to stop. Keep it still to hold your breath and listen. Flick down to click your tongue. The nearer a wall is, the more it changes the click. Flick left, right or up to throw a stone, when you have some. Walk gently into a shut door to ease it open, and stop when the hinge winds up. Tap to use something. Two fingers together pause. | The game's own voice, reading the controls. Clear, friendly, unhurried. |
 | c_keys | Controls | W walks, and Shift makes you hurry, which is louder. A and D turn you. Hold Space to hold your breath and listen. C clicks your tongue. The nearer a wall is, the more it changes the click. Q, R and T throw a stone left, right and ahead, when you have some. Walk gently into a shut door to ease it open, and stop when the hinge winds up. E uses something. Escape pauses. | As above. |
+
+## Recorded
+
+**All 20 of Pike's lines and all 6 of the Sister's** are done, in `picks/`. Both are designed voices, copied from no real person, made with models released under Apache 2.0: Pike with VoxCPM2, a warden in his forties from Birmingham; the Sister designed with Qwen3-TTS and spoken with VoxCPM2. Each is the take, of five, that a speech checker heard word for word and that sounded most like its own speaker. For `pk_huh1`, which has no words, it is the likeliest one heard as "Hmm?".
+
+The Sister's lines are dry in `picks/dry/` and have been through the walkie-talkie in `picks/` with `over_radio.py`, which takes its speaker and hiss from a real one (Motorola GP3688 by stondi, Freesound 235431, CC0). The game still adds the button and the squelch.
+
+After any new take, run `stealth/tools/fit_voices.py`, then `stealth/tools/build.py`.
