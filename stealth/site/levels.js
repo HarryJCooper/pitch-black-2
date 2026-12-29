@@ -90,7 +90,7 @@ S.push({title:'The undercroft',id:0,make(){
 // ------------------------------------------------------------ 2. Under the boards: somebody on the floor above you
 S.push({title:'Under the boards',id:1,make(){
   /* The laundry floor, with the dormitory loft over it. Pike is up there counting beds. His feet cover yours, while they last. Then he comes down, and you go up. */
-  const L={stones:0,start:[0,1,0],guide:[0,-3.4],end:{x:0,z:-67,room:'loft'},radio:'uneasy',from:'warm',
+  const L={stones:0,start:[0,1,0],guide:[0,-3.4],end:{x:0,z:-67,room:'loft'},radio:'uneasy',
     over:{up:'beds',stair:'steps',x:0,foot:-29,head:-39,w:1.8,knock:6,spot:p=>({x:-p.x,z:-p.z-66})},
     rooms:{landing:room(box(-3,3,-5,2),'cell','stone'),press:room(box(-8,8,-27,-5),'linen','wood','wood',{above:'wood'}),steps:room(box(-2,2,-39,-27),'stair','wood','wood'),beds:room(box(-8,8,-61,-39),'loft','wood','wood'),loft:room(box(-3,3,-69,-61),'cell','wood')},
     doors:[{a:'landing',b:'press',x:0,z:-5,dir:'ns',w:1.8},{a:'press',b:'steps',x:0,z:-27,dir:'ns',w:1.8},{a:'steps',b:'beds',x:0,z:-39,dir:'ns',w:1.8},{a:'beds',b:'loft',x:0,z:-61,dir:'ns',w:1.8}],
