@@ -7,9 +7,10 @@ Typical miss over 125 Hz to 4 kHz:
 | | tunnel, early decay | tunnel, level from 10 m | corridor, reverberation |
 |---|---|---|---|
 | engine 2.12 | 0.44 s | 9.4 dB | 0.04 s |
-| with the tunnel work (antigravity/tunnels-outdoors) | 1.51 s | 24.8 dB | 0.36 s |
+| with sound carried along the walls (`#carry`, this branch) | 0.31 s | 5.2 dB | 0.04 s |
+| with the first tunnel work (antigravity/tunnels-outdoors) | 1.51 s | 24.8 dB | 0.36 s |
 
-- **The tunnel work should not be used.** It assumes sound spreads by scattering. In these places the walls are smooth and sound runs along them, so it carries much further than that.
-- **2.12 gets the corridor right.** In the tunnel it is 5 to 14 dB too quiet at 250 and 350 m.
-- The authors' own sum of mirror images, level only, follows the tunnel to within about 6 dB, which makes it the next thing to try.
+- **Carried along the walls.** In a room at least 7 times as long as it is wide and high, the reverberation at each distance comes from the sound's mirror images in the four long walls, whenever that is more than the usual rule gives. Nothing is fitted to the tunnel. Its level at 250 and 350 m is still 6 to 9 dB too quiet up to 1 kHz, because one figure serves every pitch and the walls' losses are worked out from the decay.
+- **What it changes.** Nothing in score.py's twelve indoor rooms, nor in corridors of 20 and 30 m. A bare 60 m corridor gains about 1 dB close to, and a 400 m road tunnel 2 to 5 dB. The corridor above comes out the same either way.
+- **The first tunnel work should not be used.** It assumed sound spreads by scattering. In these places the walls are smooth and sound runs along them.
 - One tunnel and one corridor, both smooth. A rough cave or mine could behave differently.

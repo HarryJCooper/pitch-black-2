@@ -202,8 +202,13 @@ const PBSpace=(()=>{
       /* what gets into each room on the way: through a door comes some of the sound itself and some of the room before it, so a room two doors off rings less than the one next door */
       if(home!==here&&air){let cur=home,I=0;const D=air.doors.length?[...air.doors].reverse():[null];D.forEach((d,i)=>{I=i?this.leak(I,cur,d,hyp(d.at.x-q.x,d.at.z-q.z)):this.leak(1,home,d,air.rest);if(d&&(d.a===cur.id||d.b===cur.id))cur=this.byId[d.a===cur.id?d.b:d.a];rung.set(cur,I)});into=I}
       /* the further off a sound is, the more of the room's answer is already over when it reaches you (Barron and Lee 1988) */
-      const long=air?.len||1,far=home!==here?1:here.open?Math.min(1,5/Math.max(1,long)):here.tank?1:Math.exp(-6.91*long/343/here.T[1]);
+      const long=air?.len||1,far=home!==here?1:here.open?Math.min(1,5/Math.max(1,long)):here.tank?1:this.#carry(here,long);
       return this.#strange(t,q,{home,here,air,wall,into,far,rung})}
+    /* In a tunnel or a long corridor sound runs along the walls and carries much further than that. Add up its mirror images in the four long walls, each a little weaker for every wall it met and for the air on its way (Kang 1996, Building and Environment 31, 245; Li and Iu 2005, JASA 117, 1138, measured in a road tunnel).
+       Leaves out the sound itself and its first echo off each wall, which are heard on their own. It is set against what the usual rule would make the whole room, so push still quietens it as it does any room. Worked out once for a room, and never quieter than the usual rule. Nothing changes until a room is 7 times as long as it is wide and high */
+    #carry(r,d){const rule=Math.exp(-6.91*d/343/r.T[1]);if(r.tube===undefined){const X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],L=Math.max(X,Z),W=Math.min(X,Z),H=r.high,k=clamp((L/Math.sqrt(W*H)-7)/3,0,1);r.tube=null;
+        if(k&&!r.round&&!r.dead){const keep=Math.exp(-.161*W*H/(2*(W+H)*r.T[1])+4*W*H*AIR9[4]/4.343/(2*(W+H))),S=2*(W*H+(W+H)*L),a=1-Math.exp(-.161*W*H*L/r.T[1]/S),all=16*Math.PI*(1-a)/(S*a),N=Math.min(60,Math.ceil(-9/Math.log(Math.min(.95,keep)))),at=[];for(let i=0;i<20;i++){const z=1.5**i;let e=0;for(let m=0;m<=N;m++)for(let n=0;n<=N-m;n++){if(m+n<2)continue;const q=z*z+(m*W)**2+(n*H)**2;e+=(m?2:1)*(n?2:1)*keep**(m+n)*Math.pow(10,-AIR9[4]*Math.sqrt(q)/10)/q}at.push(Math.log(e/all)/2)}r.tube={k,at}}}
+      if(!r.tube)return rule;const {k,at}=r.tube,u=clamp(Math.log(Math.max(1,d))/Math.log(1.5),0,18.999),i=Math.floor(u),run=Math.exp(at[i]+(at[i+1]-at[i])*(u-i));return run>rule?rule*Math.pow(run/rule,k):rule}
     /* how much of a sound that rings I in a room gets through one of its doors, for a sound this far from the door */
     leak(I,r,d,far){return Math.min(1,I,Math.sqrt((d?d.w*d.high:4)/(2*Math.PI))*Math.sqrt(1/Math.max(.8,far)**2+I*I*r.E[1]*.4))}
     /* one number for how much gets there, for guards. ref: how much an echoing room gives a sound away */
