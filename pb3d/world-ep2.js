@@ -140,15 +140,21 @@
   }
   async function ready(name,options){
     if(!PLACES[name]||!allowed(name.split('-')[0]))return;
-    try{const p=plan(name,options),stub={ctx:PB.ctx,push:1};await PBWorld.World.prototype.prepare.call(stub,p.spec);
-      /* and the drops, for every surface that rain will land on */
-      if(p.rain&&globalThis.PBRain)for(const mat of new Set(Object.values(p.spec.rooms).filter(r=>r.open||r.top).flatMap(r=>[r.open?r.floor:r.top,...(r.open==='wood'?['leaves']:[])])))if(mat){await new Promise(r=>setTimeout(r,0));PBRain.patter(PB.ctx,mat,p.rain<.3?0:p.rain<.7?1:2);}
+    try{const p=plan(name,options),stub={ctx:PB.ctx,push:1};await PBWorld.World.prototype.prepare.call(stub,p.spec,{rain:p.rain});
       coming={name,options,p,next:stub.next};}
     catch(error){coming=null;console.warn('Acoustic world, getting ready:',error);}
   }
+  /* No room is louder than its walls would make it, and a bigger one rings for longer than a smaller one meant to sound like it.
+     FREE is how far sound goes between walls in a room of the size its time was written for. */
+  const FREE=t=>1.6+3.9*t;
+  function plain(r){
+    if(r.tank||r.open||r.dead||!r.x||!r.z)return r;
+    const x=r.x[1]-r.x[0],z=r.z[1]-r.z[0],h=r.high,free=4*x*z*h/(2*x*z+2*(x+z)*h);
+    return {...r,wet:Math.min(1,r.wet??1),...(r.secs?{secs:r.secs*clamp(Math.pow(free/FREE(r.secs),.5),.7,1.35)}:{})};
+  }
   function ringing(rooms,ready){
     /* a tail is most of what a room costs, so none is drawn out past LONGEST seconds. It fades out rather than stopping */
-    return Object.fromEntries(Object.entries(rooms).map(([k,r])=>[k,{longest:LONGEST,flutter:0,uneven:UNEVEN[r.wall]??1,...r,...(r.tank&&!ready?{tank:null,secs:3}:{})}]));
+    return Object.fromEntries(Object.entries(rooms).map(([k,r])=>[k,{longest:LONGEST,flutter:0,uneven:UNEVEN[r.wall]??1,...plain(r),...(r.tank&&!ready?{tank:null,secs:3}:{})}]));
   }
   function build(){
     if(place.up!==prepare(PB.ctx).up)Object.assign(place,{up:true,spec:{...place.world,rooms:ringing(place.world.rooms,true)}});

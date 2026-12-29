@@ -66,7 +66,7 @@ const PBSpace=(()=>{
       E=i=>1.23*2/Math.PI*Math.atan(2*H/W)*4*Math.PI*343*(1-Math.min(.95,w[i]+full))/(W*H)/(2*Math.sqrt(D*g[i]));o.reach=1.5*Math.sqrt(D/g[4]);r.free=3*D/343;o.t0=t0;o.walls=[X<=Z?'x':'z']}
     else{const N=r.trees??.18,D=r.trunk??.18,R=Math.sqrt(X*Z/Math.PI),near=1/Math.sqrt(Math.PI*N),t0=Math.max(.004,2*near/343),t1=Math.max(.01,(2-f[4])*H/686),bark=spread(mat(r.wall==='stone'?'wood':r.wall).soak),sig=OCT.map(q=>trunk(Math.PI*q*D/343)*D);
       /* .007 a metre at 4 kHz, four times that an octave up: twigs and needles. Set so that 4 kHz rings as it does in the Koli forest */
-      raw=OCT.map((q,i)=>13.8155/(1/(R/(6.91*343)+R*R*N*sig[i]/(2.8915*343))+343*(N*sig[i]*bark[i]+.007*(q/4000)**2)+air(i)));thin=t=>1/((1+t/t0)*(1+t/t1));E=i=>Math.PI*N*sig[i]/(4*near);r.out=out.map((v,i)=>v+Math.max(-24,10*Math.log10(sig[i]/sig[4])));r.free=2*near;Object.assign(o,{t0,t1,N,near})}
+      raw=OCT.map((q,i)=>13.8155/(1/(R/(6.91*343)+R*R*N*sig[i]/(2.8915*343))+343*(N*sig[i]*bark[i]+.007*(q/4000)**2)+air(i)));thin=t=>1/((1+t/t0)*(1+t/t1));/* what the trunks round you both throw to you once, and once more off the ground, ten metres from the sound. Further and nearer, how much of it is already over does the rest. Nothing is fitted: at 500 Hz to 4 kHz it lands within 5 dB of Koli, where the guess before it was 5 to 10 too loud (realism/woods.py) */E=i=>Math.PI**2/8*(2-f[i])*N*sig[i]/10;r.out=out.map((v,i)=>v+Math.max(-24,10*Math.log10(sig[i]/sig[4])));r.free=2*near;Object.assign(o,{t0,t1,N,near})}
     const mid=fade(raw[4],thin),want=r.secs??mid,long=clamp(.7*Math.pow(want/.7,1+.42*p),.08,5.5),k=long/mid;r.tone=r.lasts?[...r.lasts]:raw.map((t,i)=>Math.max(.05,Math.min(t*Math.pow(k,k>1?HOLD[i]:1),.8*60/343/AIR9[i])));r.T=[2,4,6].map(i=>clamp(fade(r.tone[i],thin),.05,7));
     const live=Math.pow(.4,1-real)*clamp(Math.pow(r.T[1]/.7,.42*p),.35,2.2);r.E=[2,4,6].map(i=>Math.min(E(i),1.4+40*real)*live*(r.wet??1)**2);r.real=p<=0;r.outdoor=o;r.back=(m,k)=>Math.sqrt(1-Math.min(1,mat(m).soak[1]+full*.5))*k}
 
@@ -579,7 +579,9 @@ const PBWorld=(()=>{
     let u=0,m=0;for(const x of e)if(x>top*.02){u+=x;m++}v={e,usual:m?u/m:0,secs:b.duration};known.set(b,v);return v}
   class Source{
     constructor(w,buffer,o){Object.assign(this,{x:0,y:1.2,z:0,g:1,ref:1,wet:1,echo:1,width:0,travel:0,delay:0,loud:0},o);this.w=w;this.ended=false;const c=w.ctx,b=this.node=buffer.connect?buffer:c.createBufferSource();this.level=held(c.createGain());this.level.gain.value=this.g;
-      if(b.buffer===null){b.buffer=buffer;b.loop=!!o.loop;b.playbackRate.value=o.rate??1;b.onended=()=>this.end()}this.give=held(c.createGain());b.connect(this.give);this.give.connect(this.level);this.from=c.currentTime+this.delay;this.sends=new Map;this.air=this.through=null;this.age=0;
+      if(b.buffer===null){b.buffer=buffer;b.loop=!!o.loop;b.playbackRate.value=o.rate??1;b.onended=()=>this.end()}this.give=held(c.createGain());b.connect(this.give);
+      /* a step on the floor above shakes the whole ceiling, which a recording of the shoe has none of. In five real homes 63 Hz stands 6 dB over 250 Hz and 125 Hz 3 over (realism/UNSCORED.md) */
+      if(this.impact&&this.storey){const t=this.thud=slow(held(c.createBiquadFilter()));t.type='lowshelf';t.frequency.value=140;t.gain.value=10*Math.min(1,Math.abs(this.storey));this.give.connect(t);t.connect(this.level)}else this.give.connect(this.level);this.from=c.currentTime+this.delay;this.sends=new Map;this.air=this.through=null;this.age=0;
       this.update(true);if(b.start)b.start(c.currentTime+this.delay,o.offset??(o.loop&&o.anywhere?Math.random()*buffer.duration:0));if(o.fade){this.level.gain.setValueAtTime(0,c.currentTime);this.level.gain.setTargetAtTime(this.g,c.currentTime,o.fade/3)}}
     /* a path of its own that arrives late: along a curved wall, or from a dome */
     extra(m,g,snap){const w=this.w,c=w.ctx;let v=this.extras?.get(m.key);if(!v){if(g*this.g<QUIET)return;v=w.voice();v.hp=slow(held(c.createBiquadFilter()));v.hp.type='highpass';v.hp.frequency.value=m.thin||20;v.d=held(c.createDelay(1));v.d.delayTime.value=m.late||0;this.level.connect(v.hp);v.hp.connect(v.d);v.d.connect(v.lp);if(m.again){v.loop=held(c.createDelay(2));v.loop.delayTime.value=m.again;v.keep=held(c.createGain());v.keep.gain.value=.42;v.d.connect(v.loop);v.loop.connect(v.keep);v.keep.connect(v.loop);v.keep.connect(v.lp)}(this.extras||=new Map).set(m.key,v);v.fresh=true}
@@ -599,7 +601,7 @@ const PBWorld=(()=>{
     face(){return this.facing==='follow'?this.follow?.facing??null:this.facing??null}
     /* how long the room waits before answering something this far off */
     gap(r,far){return r.open||r.dead||r.tank?0:GAP*clamp(r.free/343,.002,.05)*Math.max(0,1-far/r.free)}
-    update(snap){if(this.ended)return;const w=this.w,f=this.follow;if(f){this.x=f.x;this.z=f.z}this.fresh=snap;this.age++;
+    update(snap){if(this.ended)return;const w=this.w,f=this.follow;if(f){this.x=f.x;this.z=f.z}this.fresh=snap;this.age++;if(this.thud)w.glide(this.thud.gain,10*Math.min(1,Math.abs(this.storey||0)));
       if(this.mine){const p=this.mine;if(!this.air){this.air=w.voice();this.level.connect(this.air.lp)}const n=this.air;w.set(n.pan.positionX,p.x,snap);w.set(n.pan.positionY,p.y,snap);w.set(n.pan.positionZ,p.z,snap);w.set(n.g.gain,1/Math.max(.5,Math.hypot(p.x,p.y,p.z)),snap);w.set(n.pan.echo,this.echo*w.sill,snap);this.bounce(n,w.ear);this.send(w.here,this.wet*(1+.7*w.push),this.gap(w.here,0)); /* you hear a room best by what it does to you */ for(const r of this.sends.keys())if(r!==w.here)this.send(r,0);for(const n of w.answers.values())this.ask(n,n.at?db(n.at.loss[1])/Math.max(1,n.at.len):0);return}
       let a=w.space.arrive(w.tree,this);if(this.guide)a=w.space.lead(w.tree,this,a);this.now=a;this.home=a.home;const loss=a.air&&[...a.air.loss];
       /* a voice turned away is quieter and duller, and more so when pushed. Not round a corner: there it is the corner they face, or not */
@@ -618,7 +620,7 @@ const PBWorld=(()=>{
     way(v,at,g,loss,echo,snap){const w=this.w,on=g*this.g>QUIET*(v?.6:1)&&!this.cull;if(on&&!v){v=w.voice();v.g.gain.value=snap?g:0;this.level.connect(v.lp);v.new=true}if(!v)return null;if(!on){v.idle=(v.idle||0)+1;w.glide(v.g.gain,0);if(v.idle>30){this.level.disconnect(v.lp);w.drop(v);return null}return v}
       v.idle=0;const s=v.new;v.new=false;w.aim(v,at,g,loss,echo,s,at.y??this.y,snap);if(s){v.pan.width.value=this.width;v.pan.travel.value=this.travel}return v}
     stop(fade=.05){if(this.ended||this.going)return;this.going=true;const t=this.w.ctx.currentTime;this.level.gain.cancelScheduledValues(t);this.level.gain.setTargetAtTime(0,t,Math.max(.003,fade/4));if(this.node.stop)this.node.stop(t+Math.max(.02,fade*1.4));else setTimeout(()=>this.end(),fade*1500)}
-    end(){if(this.ended)return;this.ended=true;this.w.sources.delete(this);for(const v of [this.air,this.through,...(this.extras?.values()||[])])if(v){if(v.loop)setTimeout(()=>{for(const n of [v.hp,v.d,v.loop,v.keep])n.disconnect()},1500);this.w.drop(v,v.loop?1500:0)}for(const s of this.asks?.values()||[])s.disconnect();for(const s of this.sends.values())try{s.disconnect();setTimeout(()=>s.wait.disconnect(),100)}catch(e){}try{this.level.disconnect();this.give.disconnect();this.node.disconnect()}catch(e){}this.onend?.()}
+    end(){if(this.ended)return;this.ended=true;this.w.sources.delete(this);for(const v of [this.air,this.through,...(this.extras?.values()||[])])if(v){if(v.loop)setTimeout(()=>{for(const n of [v.hp,v.d,v.loop,v.keep])n.disconnect()},1500);this.w.drop(v,v.loop?1500:0)}for(const s of this.asks?.values()||[])s.disconnect();for(const s of this.sends.values())try{s.disconnect();setTimeout(()=>s.wait.disconnect(),100)}catch(e){}try{this.level.disconnect();this.thud?.disconnect();this.give.disconnect();this.node.disconnect()}catch(e){}this.onend?.()}
   }
 
   /* A tongue click. skill 1 is a blind expert's, three thousandths of a second long and strongest near 3.5 kHz (Thaler 2017, expert 1); 0 is a beginner's, longer, lower and 10 dB quieter (Thaler and Castillo-Serrano 2016) */
@@ -642,8 +644,9 @@ const PBWorld=(()=>{
     /* how a room is heard from here, worked out once a frame. nothing if it is too faint to matter */
     spill(r){if(r===this.here)return null;let v=this.spills.get(r);if(v===undefined){v=this.space.spill(this.tree,r);if(v&&v.score*Math.sqrt(r.E[1])<QUIET*2)v=null;this.spills.set(r,v)}return v}
     /* Do the heavy work for a place before it is needed, a room at a time with a breath between, while the player is still in the last one or on a loading screen. `load` with the same world then takes no time. No need to wait for it: whatever isn't ready is worked out in `load` as usual */
-    async prepare(world){const s=new Space(world,this.push),rest=()=>new Promise(r=>setTimeout(r,0));for(const r of s.rooms)if(!r.tank){await rest();rung(this.ctx,r)}await rest();s.walk();
+    async prepare(world,{rain=this.weather?.hard??0}={}){const s=new Space(world,this.push),rest=()=>new Promise(r=>setTimeout(r,0));for(const r of s.rooms)if(!r.tank){await rest();rung(this.ctx,r)}await rest();s.walk();
       /* a listener put down here and there works out ahead what bends round what, a bit at a time */const at=[...s.doors.filter(d=>!d.bare).map(d=>d.at),...(s.cover||s.rooms).map(r=>({x:(r.x[0]+r.x[1])/2,z:(r.z[0]+r.z[1])/2}))];for(const p of at.slice(0,40)){await rest();s.from({x:p.x,z:p.z,y:EAR})}
+      if(rain&&globalThis.PBRain?.ready)await PBRain.ready(this.ctx,s,rain,rest);
       this.next={world,push:this.push,space:s,as:plain(world)}}
     room(r){let v=this.rooms.get(r);if(!v)this.rooms.set(r,v=new Room(this,r));return v}
     /* 0 as in life, 1 clearly more than life, 2 extreme. Everything follows, guards included */
@@ -749,6 +752,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);/* the clicks are made now, so that the first one in play costs no more than the rest */for(const k of [0,1]){const b=tongue(ctx,k);for(let i=0;i<3;i++)spreadOut(ctx,b,i)}return new World(ctx,o)}
-  return{create,World,ring,reply,wire,tongue,cutoff,version:'2.37'};
+  return{create,World,ring,reply,wire,tongue,cutoff,version:'2.38'};
 })();
 globalThis.PBWorld=PBWorld;

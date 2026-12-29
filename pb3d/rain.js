@@ -21,24 +21,31 @@ const PBRain=(()=>{
     for(let l=2;l<=n;l<<=1){const h=l>>1,wr=new Float64Array(h),wi=new Float64Array(h);for(let k=0;k<h;k++){wr[k]=Math.cos(-2*Math.PI*k/l);wi[k]=Math.sin(-2*Math.PI*k/l)}for(let i=0;i<n;i+=l)for(let k=0;k<h;k++){const a=i+k,b=a+h,x=re[b]*wr[k]-im[b]*wi[k],y=re[b]*wi[k]+im[b]*wr[k];re[b]=re[a]-x;im[b]=im[a]-y;re[a]+=x;im[a]+=y}}}
   /* drops on one surface. thick 0, 1, 2: a few drops, steady, a downpour. The many far off are a loop of five and a half seconds. The few that land close would give the loop away, so they come in handfuls of a third of a second, dealt out in no order as the rain goes on */
   const HAND=.3,ROOM=.03,SLOT=.52;
-  function patter(ctx,mat,thick){let all=made.get(ctx);if(!all)made.set(ctx,all={});const s=S[mat]||S.stone,id=(Object.keys(S).find(k=>S[k]===s)||'stone')+thick;if(all[id])return all[id];
+  function patter(ctx,mat,thick){let r;const g=brew(ctx,mat,thick);while(!(r=g.next()).done);return r.value}
+  /* the same a piece at a time, so whoever makes them ahead can let go of the page in between */
+  function* brew(ctx,mat,thick){let all=made.get(ctx);if(!all)made.set(ctx,all={});const s=S[mat]||S.stone,id=(Object.keys(S).find(k=>S[k]===s)||'stone')+thick;if(all[id])return all[id];
     const sr=ctx.sampleRate,re=new Float64Array(N),im=new Float64Array(N),hands=Math.floor(N/sr/SLOT),R=lot(id.length*7919+id.charCodeAt(0)*104729+id.charCodeAt(1)*131+thick),G=()=>Math.sqrt(-2*Math.log(R()+1e-12))*Math.cos(2*Math.PI*R()),secs=N/sr;
-    const drops=(re,rate,g,jump,close)=>{for(let k=Math.round(rate*(close?hands*HAND:secs));k--;){const at=Math.floor((close?(Math.floor(R()*hands)*SLOT+ROOM+R()*HAND)*sr:R()*N)),a=g*db(jump*G()),tau=s.tail*(.6+.8*R())*sr/1000,n=Math.ceil(tau*5);
+    const drops=function*(re,rate,g,jump,close){let t0=performance.now();for(let k=Math.round(rate*(close?hands*HAND:secs));k--;){if(!(k&15)&&performance.now()-t0>8){yield;t0=performance.now()}const at=Math.floor((close?(Math.floor(R()*hands)*SLOT+ROOM+R()*HAND)*sr:R()*N)),a=g*db(jump*G()),tau=s.tail*(.6+.8*R())*sr/1000,n=Math.ceil(tau*5);
         const q=Math.exp(-1/tau);for(let i=0,j=at,v=a;i<n;i++){re[j]+=v*(R()*2-1);v*=q;if(++j>=N)j=0}
         if(s.ring&&R()<(g<1&&thick===2?.2:.7))for(const [f0,ms] of s.ring){const f=f0*(.93+.14*R()),t=ms*sr/1000,b=a*.55*R(),m=Math.ceil(t*4);const w=2*Math.PI*f/sr,q=Math.exp(-1/t),c=2*q*Math.cos(w),qq=q*q;let u=0,v=b*q*Math.sin(w);for(let i=1,j=at;i<m;i++){if(++j>=N)j-=N;re[j]+=v;const y=c*v-qq*u;u=v;v=y}}
         if(s.bubble&&R()<.5){const f=1400*Math.pow(6,R()),t=(4+22*R()*1400/f)*sr/1000,m=Math.ceil(t*5),b=a*1.1;let ph=0;for(let i=0;i<m;i++){ph+=2*Math.PI*f*(1+.12*i/m)/sr;re[(at+80+i)%N]+=b*Math.sin(ph)*Math.exp(-i/t)}}}};
-    drops(im,[14,45,110][thick],1,s.jump,true);drops(re,[160,700,2200][thick],.22,s.jump*.6); /* the few that land close, and the many further off: two real sounds can share one transform */
-    fft(re,im);const O=[125,250,500,1000,2000,4000,8000,16000],bin=sr/N,have=O.map(f=>{let e=0;const a=Math.ceil(f/1.414/bin),z=Math.min(N/2-1,Math.floor(f*1.414/bin));for(let i=a;i<z;i++)e+=re[i]**2+im[i]**2+re[N-i]**2+im[N-i]**2;return 10*Math.log10(e+1e-20)});
+    yield* drops(im,[14,45,110][thick],1,s.jump,true);yield;yield* drops(re,[160,700,2200][thick],.22,s.jump*.6); /* the few that land close, and the many further off: two real sounds can share one transform */
+    yield;fft(re,im);yield;const O=[125,250,500,1000,2000,4000,8000,16000],bin=sr/N,have=O.map(f=>{let e=0;const a=Math.ceil(f/1.414/bin),z=Math.min(N/2-1,Math.floor(f*1.414/bin));for(let i=a;i<z;i++)e+=re[i]**2+im[i]**2+re[N-i]**2+im[N-i]**2;return 10*Math.log10(e+1e-20)});
     const gain=O.map((_,j)=>s.like[j]-(have[j]-have[3]));for(let i=0;i<=N/2;i++){const u=clamp(Math.log2(Math.max(1,i*bin)/125),-3,7),j=clamp(Math.floor(u),0,6),t=u-j,g=db(clamp(u<0?gain[0]+12*u:gain[j]+(gain[j+1]-gain[j])*Math.min(1,t),-60,40))*(i*bin<30?0:1);re[i]*=g;im[i]*=-g;if(i&&i<N/2){re[N-i]*=g;im[N-i]*=-g}}
-    fft(re,im);let e=0;const thinner=hands*HAND/secs;for(let i=0;i<N;i++)e+=re[i]**2+im[i]**2/thinner;const k=.1/Math.sqrt(e/N),make=(v,sign)=>{const b=ctx.createBuffer(1,N,sr),d=b.getChannelData(0);for(let i=0;i<N;i++)d[i]=.3*Math.tanh(sign*v[i]*k/.3);return b};
-    return all[id]={far:make(re,1),close:make(im,-1),hands}}
+    yield;fft(re,im);yield;let e=0;const thinner=hands*HAND/secs;for(let i=0;i<N;i++)e+=re[i]**2+im[i]**2/thinner;const k=.1/Math.sqrt(e/N),make=(v,sign)=>{const b=ctx.createBuffer(1,N,sr),d=b.getChannelData(0);for(let i=0;i<N;i++)d[i]=.3*Math.tanh(sign*v[i]*k/.3);return b};
+    const far=make(re,1);yield;return all[id]={far,close:make(im,-1),hands}}
+  const thickOf=h=>h<.3?0:h<.7?1:2;
+  /* make the drops for everything the sky can reach in a place, before it is needed. world.prepare calls it */
+  async function ready(ctx,space,hard,rest){if(!(hard>0))return;const on=new Set,thick=thickOf(hard);for(const r of space.rooms){if(r.open&&!r.dry){on.add(r.floor||'stone');if(r.open==='wood')on.add('leaves')}else if(!r.open&&r.top)on.add(r.top)}
+    if(space.rooms.some(r=>r.open&&!r.dry)){for(const q of space.patches||[])on.add(q.floor);for(const q of space.props)if(!q.dry)on.add(q.top||q.mat)}
+    for(const m of on)if(m){const g=brew(ctx,m,thick);while(!g.next().done)await rest()}}
   /* deal out the close drops a little ahead of time, never one of the last few handfuls again */
   function deal(p,c){const b=p.b;if(!(p.next>c.currentTime))p.next=c.currentTime+.02;while(p.next<c.currentTime+.6){let k;do k=Math.floor(Math.random()*b.hands);while(p.last.includes(k));p.last.push(k);if(p.last.length>4)p.last.shift();const n=c.createBufferSource(),rate=.9+.2*Math.random();n.buffer=b.close;n.playbackRate.value=rate;n.connect(p.s.give);n.onended=()=>n.disconnect();n.start(p.next,k*SLOT,SLOT);p.next+=HAND/rate}}
 
   /* world: a PBWorld. hard: 0 none, .2 a few drops, .5 steady rain, 1 a downpour. g: louder or quieter altogether. cover: how much it hides a footstep from other people, 0 to 1 */
   class Rain{
     constructor(world,{hard=.5,g=1,cover=1}={}){Object.assign(this,{w:world,g,cover,playing:new Map,turn:0,bits:[]});world.weather?.stop(.5);world.weather=this;this.set(hard)}
-    set(hard){this.hard=clamp(hard,0,1);this.thick=this.hard<.3?0:this.hard<.7?1:2;this.all=true}
+    set(hard){this.hard=clamp(hard,0,1);this.thick=thickOf(this.hard);this.all=true}
     stop(secs=1.5){for(const p of this.playing.values())p.s.stop(secs);this.playing.clear();if(this.w.weather===this)this.w.weather=null}
     /* what the rain hits at a point: the ground, or the top of something standing on it. null under cover */
     hit(x,z){const sp=this.w.space,r=sp.at(x,z);if(!r||x<r.x[0]||x>r.x[1]||z<r.z[0]||z>r.z[1])return null;if(!r.open||r.dry)return null;const p=sp.props.find(p=>x>=p.x[0]&&x<=p.x[1]&&z>=p.z[0]&&z<=p.z[1]);
@@ -68,6 +75,6 @@ const PBRain=(()=>{
     /* how much rain hides a sound from somebody at a point: next to nothing indoors, unless the roof drums */
     covers(q){const r=this.w.space.at(q.x,q.z);if(!r)return 0;const l=r.open?r.dry?.2:1:r.top?db((S[r.top]||S.stone).loud-(S[r.top]||S.stone).in)**2*.6:.03;return 14*this.cover*Math.pow(this.hard,2)*Math.min(3,l)}
   }
-  return{fall:(world,o)=>new Rain(world,o),patter,surfaces:S};
+  return{fall:(world,o)=>new Rain(world,o),patter,ready,surfaces:S};
 })();
 globalThis.PBRain=PBRain;
