@@ -7,6 +7,9 @@ const {World,Guard,RING,clamp,hyp,rnd,pick}=W;
 // Lines of Finn's that land on top of something loud.
 const LIFT={h_go:1.3,h_soft:1.3,h_clicks:1.3,f_ease:1.3,h_ease:1.3,f3_stone:2.6,b_huh2:1.6,d8_loft:1.7,d1_d:8,c6_a:3.6,c6_b:5,r4_b:7,r4_a:1.8,d4_b:1.5,d5_a:1.4,d_stone:1.3,f6_tape:2.6,f2_edge:4.2,f2_pipes:1.9,f2_in:2.2,d3_a:1.6,d3_c:2.6,w3_c:2.6,f0_good:1.45,f_stones:1.55,f_found:1.7,f5_focus:1.4,c_d3:8,e_d3:1.6,b_tank:1.8,b_tank2:1.8,d7_b:2.2,d7_c:2.4,d_no2:2.4,d_no1:2.2,d7_a:2.2,c8_walk:1.5,lk_d3:3,lk_d2:1.9,lk_e2:1.9,h_again:1.6,b_no:1.9,b_huh:1.35,f6_after:1.6,f_tank_in:1.4,e7_a:1.7};
 class Stop extends Error{}
+/* What tells one warden from another, and from you. Nobody in this city can see, so people on their rounds make a noise of their own, to know where the walls are and not walk into each other.
+   When it stops, they are listening. [how many phrases, shortest gap, longest gap, loudness] */
+const AIR={wha:[6,.3,1.3,.62],whb:[5,.6,2,.62],huma:[4,.5,1.8,.75],chatter:[4,2.5,7,.6],snuffle:[0,0,0,.9],trolley:[0,0,0,.75],pail:[0]};
 const OUTSIDE=new Set(['heart','ring','woosh','radio_open','radio_cut']);
 const STEP={stone:['st_stone',10],grit:['st_grit',10],wet:['st_wet',10],metal:['st_metal',10],wood:['st_wood',10],tile:['st_stone',10],glass:['st_grit',10],soft:['st_soft',10],deep:['slap',8],mesh:['st_metal',10],mud:['st_soft',10],wrapped:['st_wrapped',10]};
 const HARD={stone:.8,grit:.5,wet:.6,metal:1,wood:.6,tile:1,glass:.9,soft:.12,mud:.2,cloth:.05,deep:.1,mesh:.1,paper:.12,iron:1};
@@ -25,10 +28,11 @@ class Game{
   length(k){const b=this.M.clips['v:'+k];return b?b.duration:.5+(this.lines[k]?.[1].length||20)*.062;}
   speak(k,o={}){
     const [who,text]=this.lines[k]||['?',k],dur=this.length(k),b=this.M.clips['v:'+k];let src=null;
-    if(b)src=who==='finn'&&!o.at?this.M.play('v:'+k,{flat:true,bus:'direct',g:1.75*(o.g||LIFT[k]||1)*(1+Math.min(.6,.3*this.w.cover(this.w.me))),wet:0,hp:170,cut:6200,voice:true})
-      :this.M.play('v:'+k,{follow:o.at,x:o.x,z:o.z,room:o.room,y:.1,g:2.35*(o.g||1)*(LIFT[k]||1),ref:o.ref||5,wet:o.wet??.55,voice:true,maxOcc:o.maxOcc??.8});
+    const F=who==='finn'&&!o.at&&this.L.finnAt;if(F)o={...F,...o,g:(o.g||1)*F.g*(F.each?.[k]||1)};
+    if(b)src=who==='finn'&&!o.at&&!F?this.M.play('v:'+k,{flat:true,bus:'direct',g:1.75*(o.g||LIFT[k]||1)*(1+Math.min(.6,.3*this.w.cover(this.w.me))),wet:0,hp:170,cut:6200,voice:true})
+      :this.M.play('v:'+k,{follow:o.at,x:o.x,z:o.z,room:o.room,y:.1,g:2.35*(o.g||1)*(LIFT[k]||1),ref:o.ref||5,wet:o.wet??.55,voice:true,maxOcc:o.maxOcc??.8,...(o.radio?{hp:480,cut:3100}:{}),...(o.travel!==undefined?{travel:o.travel}:{})});
     this.caption(who,text,dur);this.note('say',{k,dur:+dur.toFixed(2)});
-    return {k,who,src,end:this.t+dur,dur};
+    return {k,who,src,at:o.at,end:this.t+dur,dur};
   }
   /* Finn. He waits for a gap, then for a beat of quiet, and gives up if the moment has gone. */
   finn(k,{once=true,urgent=false,within=20,gap=.7}={}){
@@ -87,11 +91,11 @@ class Game{
     this.fx('click',{fix:true,x:0,z:-.25,y:-.2,g:1,ref:4,wet:1.3}); // the walls answer it through the acoustic world, like everything else
     this.clicks=(this.clicks||0)+1;this.lastClick=this.t;w.noise(m.x,m.z,5,'click');this.L.onClick?.(this);this.knock();
   }
-  /* Click, and whoever is on the pipes knocks three times where the way on is: at the next opening,
-     or at the end of it. So the goal can always be asked for, and is always a place you can hear. */
+  /* Click, and then listen: air is moving through the way on. It comes from the next opening,
+     or from the end of it. So the goal can always be asked for, and is always a place you can hear. */
   knock(force){
     const p=this.next();if(!p||!force&&this.t<(this.knockAt||0))return;this.knockAt=this.t+3.2;
-    for(let k=0;k<3;k++)this.fx('bolt_strike0',{...p,y:.4,g:1.5,ref:11,wet:.8,rate:1.25,delay:(force?0:.95)+k*.24});this.note('knock',p);
+    this.fx('air',{...p,y:.2,g:1.5,ref:9,wet:.5,delay:force?0:.9});this.note('air',p);
   }
   next(){
     const w=this.w,to=this.L.way;if(!to)return null;const from=w.me.room;if(from===to.room)return {x:to.x,z:to.z,room:to.room};
@@ -243,21 +247,41 @@ class Game{
       this.heartT=(this.heartT||0)-dt;if(danger>.1&&this.heartT<=0){this.heartT=1.15-.5*danger;this.own('heart',.10+.26*danger,{wet:0});}
     }else for(const mk of w.masks)mk.update?.(dt,w);
     for(const mk of w.masks){if(mk.src)mk.src.level=mk.level;}
-    // A warden who whistles on his round. It dulls when his back is turned, and stops when he has heard something.
-    for(const g of w.guards)if(g.tune){const on=!g.off&&!g.hushed&&(g.state==='patrol'||g.state==='return'||g.looks&&g.state==='post');g.sing=clamp((g.sing||0)+(on?dt*.7:-dt*9),0,this.now?Math.max(.22,(g.sing||0)-dt*3):1);
-      if(g.sing>0&&!g.src)g.src=this.fx(g.tune,{follow:g,y:.1,g:.62,ref:4,wet:.7,loop:true,level:0,facing:true});if(g.src)g.src.level=g.sing;}
+    for(const g of w.guards)if(g.air)this.air(g,dt);
     for(const e of w.events.splice(0))this.event(e);
     this.voices();this.L.tick?.(this,dt);
     // The world drops well back for Finn, in your ear. For someone who is really there it barely moves, because they are part of it.
     this.M.frame(dt,this.now?.who==='finn'?1:0,!!this.now&&this.now.who!=='finn');
   }
+  /* His own noise. It dulls when his back is turned and stops dead when he has heard something. */
+  air(g,dt){
+    const a=AIR[g.air],on=!g.off&&!g.hushed&&(g.state==='patrol'||g.state==='return'||g.state==='post'||g.state==='script'&&!g.quiet)&&!(this.now?.at===g&&g.air!=='trolley');
+    if(!a[0]&&a.length<4)return; // it swings with his step: see boot
+    const v=clamp(this.now?.at===g?0:this.now?.34:1,0,1);
+    if(!a[0]){const want=on&&(g.air!=='trolley'||g.state!=='post'&&hyp(g.x-(g.ax??g.x),g.z-(g.az??g.z))>1e-4)?v:0;g.ax=g.x;g.az=g.z;g.sing=(g.sing||0)+clamp(want-(g.sing||0),-dt*3,dt*1.5);
+      if(g.sing>0&&!g.src)g.src=this.fx(g.air,{follow:g,y:g.air==='trolley'?-1.2:.1,g:a[3]*(g.loud||1),ref:3.6,wet:.7,loop:true,level:0,facing:g.air!=='trolley',rate:g.tone||1});if(g.src)g.src.level=g.sing;}
+    else{
+      if(!on){g.src?.stop(.05);g.src=null;g.airT=Math.max(g.airT||0,this.t+rnd(.8,1.8));}
+      else if(this.t>(g.airT??0)){let k;do k=Math.floor(rnd(0,a[0]));while(k===g.airK);g.airK=k;g.src=this.fx(g.air+k,{follow:g,y:.1,g:a[3]*(g.loud||1),ref:4,wet:.7,facing:true,rate:(g.tone||1)*rnd(.985,1.015)});g.airT=this.t+(g.src.dur||3)+rnd(a[1],a[2]);}
+      if(g.src&&!g.src.dead)g.src.level=v;}
+    // Now and then he says something to himself, or into his radio.
+    if(g.mutter?.length&&on&&g.state==='patrol'&&!this.now&&!this.onAir&&!this.queue.length&&!this.later?.length&&!this.hinge()){g.mutT??=this.t+rnd(6,11);if(this.t>g.mutT){const k=g.mutter[g.mutI=((g.mutI??-1)+1)%g.mutter.length];g.mutT=this.t+rnd(...(g.mutI===g.mutter.length-1?[30,45]:[13,22]));g.src?.stop(.08);this.now=this.speak(k,{at:g,ref:5});}}
+  }
+  /* Two people on the radio, one of them on a warden's belt. */
+  async radio(g,list){
+    const ok=()=>!['alert','search','caught'].includes(g.state);if(!ok())return false;this.onAir=true;try{
+    for(const k of list){const far=this.lines[k][0]!==g.who;if(far){this.fx('radio_open',{follow:g,y:-.2,g:.5,ref:4,wet:.5});await this.wait(.3);}
+      const done=await this.talk([[k,g,{radio:far,g:far?1.5:1,gap:far?.25:.55,ref:5}]]);if(far)this.fx('radio_cut',{follow:g,y:-.2,g:.4,ref:4,wet:.5});if(!done)return false;}
+    return true;}finally{this.onAir=false;}
+  }
   event(e){
     const g=e.guard;
     if(e.type==='boot'){
-      if(g.silent)return;if(g.boat){this.fx(this.any('slap',8),{x:g.x,z:g.z,room:g.room,y:-1.4,g:.9,ref:6,rate:rnd(.55,.7)});this.fx('creak',{x:g.x,z:g.z,room:g.room,y:-1,g:.35,ref:5,rate:rnd(.8,1),delay:.5});return;}const quiet=e.floor==='soft'||e.floor==='mud';
-      this.fx(quiet?this.any('st_soft',10):this.any('boot',10),{x:g.x,z:g.z,room:g.room,y:-1.3,g:(quiet?.8:1.25)*(e.fast?1.2:1)*(g.weight||1),ref:4.4,wet:.8,rate:(g.pitch||1)*rnd(.97,1.03),maxOcc:.85,impact:true});
+      if(g.silent)return;if(g.boat){this.fx(this.any('slap',8),{x:g.x,z:g.z,room:g.room,y:-1.4,g:.9,ref:6,rate:rnd(.55,.7)});this.fx('creak',{x:g.x,z:g.z,room:g.room,y:-1,g:.35,ref:5,rate:rnd(.8,1),delay:.5});return;}const quiet=e.floor==='soft'||e.floor==='mud',tread=g.air&&!['alert','search'].includes(g.state)?g.tread??.32:1;/* his feet are the last thing you go by, unless he is coming for you */
+      if(g.air==='pail'&&g.state!=='search'&&(g.swing=!g.swing))this.fx(this.any('pail',5),{follow:g,y:-1,g:.62,ref:4,wet:.7,rate:(g.tone||1)*rnd(.97,1.03)});if(!tread){this.jingle(g);return;}
+      this.fx(quiet?this.any('st_soft',10):this.any('boot',10),{x:g.x,z:g.z,room:g.room,y:-1.3,g:(quiet?.8:1.25)*(e.fast?1.2:1)*(g.weight||1)*tread,ref:4.4,wet:.8,rate:(g.pitch||1)*rnd(.97,1.03),maxOcc:.85,impact:true});
       if(e.floor==='wet')this.fx(this.any('slap',8),{x:g.x,z:g.z,room:g.room,y:-1.3,g:.7,ref:4,wet:.8,rate:rnd(.8,.95)});
-      g.keyT=(g.keyT||2)-1;if(g.keyT<=0&&g.keys!==undefined){g.keyT=Math.floor(rnd(2,4));this.fx('warden_keys'+g.keys,{x:g.x,z:g.z,room:g.room,y:-.4,g:.55,ref:3.6,wet:.4});}
+      this.jingle(g);
     }else if(e.type==='turn')this.fx('warden_turn',{x:g.x,z:g.z,room:g.room,y:-1,g:e.soft?.35:.9,ref:4.5,wet:.6});
     else if(e.type==='door'){const d=e.door;this.fx('ep_hatch',{x:d.x,z:d.z,room:g.room,g:1,ref:5,wet:.8});this.note('door',{open:true,by:g.id});}
     else if(e.type==='stop'){this.note('alert',{by:g.id});this.L.onAlert?.(this,g);}
@@ -271,6 +295,7 @@ class Game{
       if(k&&e.kind!=='huh'&&e.kind!=='near'&&(this.now||this.hinge()))(this.later||=[]).push({g,k,by:this.t+6,run:this.run});else if(k)this.bark(g,k);
     }
   }
+  jingle(g){g.keyT=(g.keyT||2)-1;if(g.keyT<=0&&g.keys!==undefined){g.keyT=Math.floor(rnd(2,4));this.fx('warden_keys'+g.keys,{x:g.x,z:g.z,room:g.room,y:-.4,g:.55,ref:3.6,wet:.4});}}
   cycle(a){const k=a.join();this.cy||={};this.cy[k]=((this.cy[k]??-1)+1)%a.length;return a[this.cy[k]];}
 }
 Object.assign(Hush,{Game,Stop,HARD});

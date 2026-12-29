@@ -4,9 +4,10 @@ import json,subprocess,numpy as np
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 V=Path(__file__).resolve().parents[1]/'voice';O=V/'ready';O.mkdir(exist_ok=True);sr=48000;lines=json.loads((V/'lines.json').read_text())
+STAND=set(json.loads((V/'standins.json').read_text())) if (V/'standins.json').exists() else set() # lines still waiting for their real voice
 WANT={'brute':-19,'charlie':-22}
 def do(k):
-    f=V/f'picks/{k}.flac'
+    f=V/f"{'stand' if k in STAND else 'picks'}/{k}.flac"
     if not f.exists():return k,None
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(sr),'-af','aresample=48000,'+('asetrate=48000*.86,aresample=48000,atempo=1.08,' if lines[k][0]=='brute' else '')+'highpass=f=65','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
     h=480;e=np.sqrt((x[:len(x)//h*h].reshape(-1,h)**2).mean(1));top=np.percentile(e,95);on=np.where(e>top*.03)[0]
@@ -21,4 +22,4 @@ def do(k):
     subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(sr),'-ac','1','-i','-','-c:a','flac','-sample_fmt','s16',O/f'{k}.flac'],input=x.astype(np.float32).tobytes(),check=True)
     return k,round(len(x)/sr,2)
 with ThreadPoolExecutor(4) as p:got=dict(p.map(do,lines))
-(O/'seconds.json').write_text(json.dumps({k:v for k,v in got.items() if v},indent=0));print(sum(v is not None for v in got.values()),'of',len(lines),'ready; missing',[k for k,v in got.items() if v is None][:20])
+(O/'seconds.json').write_text(json.dumps({k:v for k,v in got.items() if v},indent=0));print(len(STAND),'stand-ins still in use;',sum(v is not None for v in got.values()),'of',len(lines),'ready; missing',[k for k,v in got.items() if v is None][:20])

@@ -409,7 +409,7 @@
  ],
  "c_d2": [
   "charlie",
-  "The lamp on the wall. It's singing to itself. One high note, and a little one underneath, like a child copying its mother."
+  "The gas pipe in the wall. It's singing to itself. One high note, and a little one underneath, like a child copying its mother."
  ],
  "e_d3": [
   "examiner",
@@ -622,5 +622,13 @@
  "e_back": [
   "examiner",
   "Enough. Put him back with the record. Nothing gets past him."
+ ],
+ "ra_6": [
+  "examiner",
+  "Dunn. The boathouse. Now."
+ ],
+ "da_6": [
+  "dunn",
+  "Boathouse. I've not finished my tea, ma'am."
  ]
 }

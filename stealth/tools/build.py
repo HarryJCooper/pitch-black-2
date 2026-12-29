@@ -17,7 +17,7 @@ for n in sorted(names):
     i,o,l=idx[n]
     with open(R/f'audio/scene{i+1}.flac','rb') as f:f.seek(o);add(n,f.read(l),loops.get(n))
 with tempfile.TemporaryDirectory() as T:
-    subprocess.run([sys.executable,S/'tools/make_sounds.py',T],check=True)
+    for t in('make_sounds','make_people'):subprocess.run([sys.executable,S/f'tools/{t}.py',T],check=True)
     for w in sorted(Path(T).glob('*.wav')):
         f=w.with_suffix('.flac');subprocess.run(['ffmpeg','-v','error','-y','-i',w,'-c:a','flac',f],check=True);add(w.stem,f.read_bytes())
 lines=json.loads((S/'voice/lines.json').read_text());have=0
