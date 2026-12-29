@@ -2,6 +2,8 @@
 Pillars and walls: seen from above, hard all through and endlessly tall. --solve works those answers out again (a few minutes).
 Past a doorway: in three dimensions, 2.1 m high, hard faces, kept in blocks.json as solved on 29 December 2026. And 24 more layouts, drawn at random, of a screen, cupboard or block past a doorway, seen from above.
 Low cover: 24 crates, counters and low walls, 1 to 2.1 m high, that sound can go over, in three dimensions, ears at 1.6 m and the sound at 1.5.
+Furniture: 40 screens, cupboards and blocks drawn at random, each solved standing alone, endlessly tall (sides only), endlessly wide (top only) and past a doorway. Never tune on these. The second 20 (seed 31) were drawn and solved only after 2.34 was finished.
+Everything in three dimensions was solved again for 2.34: the box round it had been too small and swallowed sound, by 13 dB at worst.
 Decibels lost against the open air, over an octave round 250 Hz and 1 kHz."""
 import json, os, subprocess, sys
 import numpy as np
@@ -50,10 +52,11 @@ if __name__=='__main__':
         b,s=SETS[k][0][i];ask(k,f,{'rooms':{'a':{'x':[-30,30],'z':[-30,30],'high':60,'dead':True}},'props':[{'x':b[:2],'z':b[2:],'high':60,'mat':'stone'}]},s,SETS[k][1](b),t)
     for w in kept['doorway']+kept['above a doorway']:ask(w['name'],w['f'],w['map'],w['from'],w['at'],w['lost'])
     for w in kept['low cover']:ask('low cover',w['f'],w['map'],w['from']+[1.5],[v+[1.6] for v in w['at']],w['lost'])
+    for w in kept.get('furniture',[]):ask('furniture '+w['name'],w['f'],w['map'],w['from']+[1.5],[v+[1.6] for v in w['at']],w['lost'])
     O=json.loads(subprocess.run(['node','-e',JS,world],input=json.dumps({'maps':maps,'asks':asks}),capture_output=True,text=True,check=True).stdout)
     G={}
     for (name,f,t),o in zip(true,O):
         o=np.array(o)[:,0 if f==250 else 1];G.setdefault((name,f),[]).extend(o-np.array(t))
         if '-v' in sys.argv:print(f'{name:26} {f:5} exact',' '.join('%5.1f'%v for v in t),'  ours',' '.join('%5.1f'%v for v in o))
     for (name,f),d in G.items():print(f'{name:26} {f:5} Hz   typical miss {np.abs(d).mean():4.1f} dB   on average {np.mean(d):+5.1f}')
-    for n,g in (('blocks',lambda k:k in SETS),('past a doorway, 24 layouts from above',lambda k:k=='seen from above'),('past a doorway in three dimensions, 5 layouts',lambda k:k not in SETS and k!='seen from above' and k!='low cover'),('low cover, 24 layouts in three dimensions',lambda k:k=='low cover')):d=np.concatenate([v for k,v in G.items() if g(k[0])]);print(f'{n}: typical miss {np.abs(d).mean():.2f} dB, on average {d.mean():+.2f}')
+    for n,g in (('blocks',lambda k:k in SETS),('past a doorway, 24 layouts from above',lambda k:k=='seen from above'),('past a doorway in three dimensions, 5 layouts',lambda k:k not in SETS and k!='seen from above' and k!='low cover' and k[:9]!='furniture'),('low cover, 24 layouts in three dimensions',lambda k:k=='low cover'),('furniture, 40 layouts never tuned on',lambda k:k[:9]=='furniture')):d=np.concatenate([v for k,v in G.items() if g(k[0])]);print(f'{n}: typical miss {np.abs(d).mean():.2f} dB, on average {d.mean():+.2f}')
