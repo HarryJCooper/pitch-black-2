@@ -14,6 +14,7 @@ Needs numpy, scipy, soundfile, and Playwright with Chrome. It takes about two mi
 - `game-rooms.json` is twelve rooms as the games use them, at push 1, some with the coloured ceilings Hush uses. Their treble is held against what real rooms of the same length do.
 - `moving.json` is an empty tank, and a walk past a steady note. They catch echoes that repeat evenly or jump about.
 - `levels.py` compares how loud a room is next to the voice in it, in 15 real rooms of published size.
+- `street.py` traces eight made-up streets ray by ray and holds ours against them. `walls.py` checks how the bass swells near a wall. `ears.py` asks a model listener which heads tell front from back.
 - `score.py` counts every difference in steps a listener could just notice. 1 is the edge of hearing, 0 is perfect.
 
 What the score can't say:

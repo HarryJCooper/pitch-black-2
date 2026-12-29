@@ -1,6 +1,8 @@
 """How fast does a street empty, and how does it fade along its length?   python realism/street.py [ENGINE_ROOT]
 Traces sound ray by ray between two walls, a hard ground and an open sky, and holds the engine's street against it. Walls send some of what they return off at random (s) and the rest like a mirror.
-The engine's rule was fitted to 524 streets traced this way, 4 to 25 m wide and half to four times as high; these are others. A made-up street has flat, unbroken fronts and no side turnings, which real ones do."""
+The engine's rule was fitted to 524 streets traced this way, 4 to 25 m wide and half to four times as high; these are others. A made-up street has flat, unbroken fronts and no side turnings, which real ones do.
+How far to trust it: it agrees with the one real street we have figures for (7.9 m wide, 18 m high). The same tracing says a 15 m courtyard rings 5 seconds or more, when ten real yards ring about as long as our own rule says, 1 to 2, so flat walls keep level sound alive too long where it meets many of them.
+That is why courtyards are not done this way, and why a wide, low road (30 m by 9, about 2 seconds) is the least certain of our streets."""
 import numpy as np,sys
 from multiprocessing import Pool
 def run(a):

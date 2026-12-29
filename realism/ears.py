@@ -1,10 +1,10 @@
 """Does choosing ears help you tell front from behind?   python realism/ears.py
 A model listener, after Baumgartner, Majdak and Laback 2014 (JASA 136, 791), in outline: it compares the rise and fall across pitch of what arrives with what its own ears
-would do for each place up, down, front and back, and answers with the likeliest. Each of the eight measured heads takes a turn as the listener and is offered only the other seven,
+would do for each place up, down, front and back, and answers with the likeliest. Each of the eight people takes a turn as the listener and is offered only the other heads,
 so nobody is ever given their own ears. An outline of the model, not a copy, and no person has checked it.
 How sharply people compare (S) is not fitted to listeners, so four values are printed. The order holds in all of them, the size of the gain does not: quote the range, never one row."""
 import os,numpy as np
-H=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../pb3d/heads');N=['D1','D2','H7','H10','H12','H13','H15','H20'];EL,AZ,T=37,72,128;SR=48000
+H=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../pb3d/heads');N=['D1','D2','H7','H10','H12','H13','H15','H20','H3','H5'];EL,AZ,T=37,72,128;SR=48000
 f=np.fft.rfftfreq(512,1/SR);erb=lambda i:229*(10**(i/21.4)-1);cf=erb(np.arange(11,34.1,.75));cf=cf[(cf>700)&(cf<18000)]
 W=np.array([np.exp(-.5*((f-c)/(.5*(24.7+.108*c)))**2) for c in cf])
 def head(n):
@@ -28,8 +28,11 @@ def answers(own,worn,S=.2,blur=8):
             mix.append(p[(ANG>90)==front].sum());miss.append(np.sqrt((p*(ANG-ANG[t])**2).sum()))
     return np.mean(mix)*100,np.mean(miss)
 def main():
-    print('mix-ups of front and behind, % (50 is guessing), for the seven who are not D1')
+    print('mix-ups of front and behind, % (50 is guessing), with the eight people as the listeners. Nobody is given their own ears unless it says so')
     for S in(.05,.1,.2,.35):
-        X=np.array([[answers(a,b,S)[0] for b in N] for a in N]);off=X+np.diag([np.inf]*8);typ=[np.mean(np.delete(X[i],i)) for i in range(1,8)]
-        print(f'S {S:4.2f}:  own ears {np.mean(np.diag(X)[1:]):.0f}   everybody given D1, as now {off[1:,0].mean():.0f}   any other pair {np.mean(typ):.0f}   the best of the other seven {off[1:].min(1).mean():.0f}')
+        X=np.array([[answers(a,b,S)[0] for b in N] for a in N]);Y=X+np.diag([np.nan]*len(N));Y=Y[2:];k=[N.index(n) for n in('H3','H5','H12')]
+        print(f'S {S:4.2f}:  own ears {np.mean(np.diag(X)[2:]):.0f}   D1, up to 2.15 {np.nanmean(Y[:,0]):.0f}   H3, since 2.16 {np.nanmean(Y[:,k[0]]):.0f}   best of H3, H5 and H12 {np.mean(np.nanmin(Y[:,k],1)):.0f}   best of all {np.mean(np.nanmin(Y,1)):.0f}')
+    low=lambda n:np.fft.rfft(np.frombuffer(open(f'{H}/{n}.bin','rb').read(),'<i2',EL*AZ*T,4+EL*AZ*4).reshape(EL,AZ,T).astype(float),512);k=(f>1000)&(f<8000);r=[10*np.log10((abs(q[:6])**2)[...,k].mean()/(abs(q[18])**2)[:,k].mean()) for q in map(low,N)]
+    print('sound from below, where the feet are, 1 to 8 kHz against level with the ears, dB: '+'  '.join(f'{n} {v:.1f}' for n,v in zip(N,r)));assert min(r)>-9,'a head has lost its own feet: see feet.py'
+    print('The better test is the sound tools\' (soundcheck/real/ears.py on sound-report), on 43 people from CIPIC and 93 from HUTUBS, none of them measured alongside our heads: D1 46 and 42, H3 35 and 34, best of the three 31 and 30.')
 if __name__=='__main__':main()

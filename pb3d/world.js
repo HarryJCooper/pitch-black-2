@@ -402,7 +402,7 @@ const PBWorld=(()=>{
   }
 
   class World{
-    constructor(ctx,{out=ctx.destination,flat=out,bank,push=1}={}){this.ctx=ctx;this.dest=out;this.flat=flat;this.bank=bank;this.push=push;this.out=ctx.createGain();this.out.connect(out);this.late=ctx.createBiquadFilter();this.late.type='lowpass';this.late.frequency.value=20000;this.late.Q.value=-3;this.late.connect(this.out);this.answers=new Map;this.sources=new Set;this.rooms=new Map;this.moving=new Map;this.voices=0;this.ear={x:0,z:0,h:0,y:EAR};this.space=new Space({},push);this.turn=0;this.spills=new Map;this.shares=new Map;this.beside=new Map;this.sill=1}
+    constructor(ctx,{out=ctx.destination,flat=out,bank,push=1}={}){this.ctx=ctx;this.dest=out;this.flat=flat;this.bank=bank;this.push=push;this.out=ctx.createGain();this.out.connect(out);this.late=ctx.createBiquadFilter();this.late.type='lowpass';this.late.frequency.value=20000;this.late.Q.value=-3;this.swell=[0,1].map(()=>{const f=ctx.createBiquadFilter();f.type='lowshelf';f.frequency.value=20;f.gain.value=0;return f});this.late.connect(this.swell[0]);this.swell[0].connect(this.swell[1]);this.swell[1].connect(this.out);this.answers=new Map;this.sources=new Set;this.rooms=new Map;this.moving=new Map;this.voices=0;this.ear={x:0,z:0,h:0,y:EAR};this.space=new Space({},push);this.turn=0;this.spills=new Map;this.shares=new Map;this.beside=new Map;this.sill=1}
     /* go somewhere. Rooms are worked out now, so nothing is slow later */
     load(world){for(const s of [...this.sources])s.stop(.15);for(const r of this.rooms.values())r.end();for(const a of this.answers.values())a.end();this.answers.clear();this.rooms.clear();this.moving.clear();this.space=new Space(world,this.push);for(const r of this.space.rooms)this.room(r);for(const a of this.space.answers)this.answers.set(a.id,new Answer(this,a));if(world.listener)this.listener(world.listener.x,world.listener.z,world.listener.h??0);return this}
     /* how a room is heard from here, worked out once a frame. nothing if it is too faint to matter */
@@ -462,7 +462,10 @@ const PBWorld=(()=>{
       const share=new Map([[L,1]]),beside=this.beside=new Map;for(const d of sp.doors){const o=d.a===L.id?d.b:d.b===L.id?d.a:null;if(!o)continue;const n=d.across==='x'?'z':'x',away=Math.abs(e[n]-d.at[n]),side=Math.max(0,Math.abs(e[d.across]-d.at[d.across])-d.w*.3);const s=.5*d.open*clamp(1-Math.hypot(away,side*1.5)/1.1,0,1),r=sp.byId[o];if(s>0){beside.set(r,d);share.set(r,Math.max(share.get(r)||0,s));share.set(L,Math.min(share.get(L),1-s))}}
       this.shares=share;
       /* in the doorway itself there are no walls close on either side to send anything back. They come in over the first step into a room, so the echoes of a narrow place don't start all at once */
-      this.sill=Math.max(.1,Math.min(1,2*share.get(L)-1))}
+      this.sill=Math.max(.1,Math.min(1,2*share.get(L)-1));this.press()}
+    /* Against a wall the bass of a room swells, because what arrives and what the wall sends back are still in step there: 3 dB at a wall, 6 where two meet (Waterhouse 1955, JASA 27, 247). The closer you are the higher up it reaches. Blind people find walls by it within about a metre (Ashmead and Wall 1999).
+       Direct sounds do this already, by way of their first echoes. This is for the room's own sound */
+    press(){const S=this.sides,p=Math.min(2,this.push),L=this.here;this.swell.forEach((f,i)=>{const d=S&&!L.dead&&!L.open?Math.min(S[2*i].d,S[2*i+1].d):99;this.glide(f.frequency,clamp(57/Math.max(.15,d),10,400));this.glide(f.gain,d<4?3*(1+.7*p)*this.sill:0)})}
     /* play each room's late sound: here, through a doorway, or not at all */
     rings(busy,any){const L=this.here,share=this.shares;
       for(const [r,o] of this.rooms){if(busy.has(r))o.last=this.turn;const awake=!(this.light&&r!==L&&this.fps)&&o.last!==undefined&&this.turn-o.last<(Math.max(...r.T)+.5)*(this.fps||60);o.wake(awake||r===L&&any);o.hear(Math.sqrt(share.get(r)||0),awake&&r!==L?this.spill(r):null)}}
@@ -477,6 +480,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);return new World(ctx,o)}
-  return{create,World,ring,reply,wire,cutoff,version:'2.15'};
+  return{create,World,ring,reply,wire,cutoff,version:'2.16'};
 })();
 globalThis.PBWorld=PBWorld;

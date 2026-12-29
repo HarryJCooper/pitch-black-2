@@ -13,6 +13,7 @@ Written 28 December 2026 at engine 2.7, and our own column brought up to 2.14 on
 | Which way a voice faces | Averaged from measured men and women, for the voice and each wall | Measured | Yes | Yes | Not found |
 | Your own ears | A choice of eight measured pairs, found by ear without a screen | Any set | Any set | Any set | Not found |
 | Whispering galleries, focusing domes, lakes, tanks | Yes | Not found | Not found | Only as far as rays find them | Only as far as rays find them |
+| Bass that swells as you near a wall, which blind people steer by | Yes, since 2.16 | Not looked for | Not looked for | Not looked for | Not looked for |
 | Characters hear by the same sums | Yes | Not found | Not found | Not found | Not found |
 | Checked against real rooms, published | Yes, this folder | Yes, with listeners | Not found | Not found | By others |
 

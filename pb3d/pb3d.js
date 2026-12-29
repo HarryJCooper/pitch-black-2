@@ -4,16 +4,16 @@
 'use strict';
 const PB3D=(()=>{
   const at=new WeakMap(),base=new URL('.',document.currentScript?.src||location.href),LEVEL=.84;let files,maker;
-  /* measured heads: two dummies, then six people who between them come closest to all eighteen who were measured. The people are only fetched if somebody picks them */
-  const heads=['D1','D2','H7','H10','H12','H13','H15','H20'],kept=new Map();
+  /* measured heads: two dummies, then eight people. Everybody starts on H3, FIRST. A model of 136 listeners tells front from back better with H3, H5 or H12 than with the dummies (realism/ears.py). Others are only fetched if somebody picks them */
+  const heads=['D1','D2','H7','H10','H12','H13','H15','H20','H3','H5'],kept=new Map();let FIRST=8;
   const file=async f=>{const r=await fetch(new URL(f,base));if(!r.ok)throw new Error(f+' '+r.status);return r.arrayBuffer()},raw=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)).buffer;
   const get=()=>files||=file('pb3d.wasm').then(w=>[w]).catch(e=>{files=null;throw e});
   const head=i=>{const n=heads[i]||heads[0];if(!kept.has(n))kept.set(n,file('heads/'+n+'.bin').catch(e=>{kept.delete(n);throw e}));return kept.get(n)};
   /* for places that can't serve these files as they are: the program and then as many heads as you like, in the order above, each as base64 */
-  const use=a=>{files=Promise.resolve([raw(a[0])]);a.slice(1).forEach((t,i)=>kept.set(heads[i],Promise.resolve(raw(t))))};
+  const use=a=>{files=Promise.resolve([raw(a[0])]);a.slice(1).forEach((t,i)=>kept.set(heads[i],Promise.resolve(raw(t))));if(!kept.has(heads[FIRST]))FIRST=0};
   const addModule=async ctx=>{const u=new URL('pb3d-worklet.js',base);try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};
   /* the head's filters are worked out here, off the audio thread, then handed over */
-  async function table(rate,{profile=0,ear=1}){const [f,p]=await Promise.all([get(),head(profile)]),m=maker||=(async()=>{const x=(await WebAssembly.instantiate(f[0],{})).instance.exports;x._initialize?.();return x})(),x=await m,N=37*72;
+  async function table(rate,{profile=FIRST,ear=1}){const [f,p]=await Promise.all([get(),head(profile).catch(e=>{if(!profile)throw e;return head(0)})]),m=maker||=(async()=>{const x=(await WebAssembly.instantiate(f[0],{})).instance.exports;x._initialize?.();return x})(),x=await m,N=37*72;
     new Float32Array(x.memory.buffer,x.packitd.value,N).set(new Float32Array(p,4,N));new Int16Array(x.memory.buffer,x.pack.value,N*128).set(new Int16Array(p,4+N*4,N*128));x.build(rate,ear,new Float32Array(p,0,1)[0]);return new Float32Array(x.memory.buffer,x.table.value,x.tablesize()).slice()}
   const say=(ctx,m)=>{const s=at.get(ctx);if(!s)return;Object.assign(s.set,m);if(s.up)s.host.port.postMessage(m)};
   // AudioWorkletNodes emit silence for the rest of their life after a
@@ -26,7 +26,7 @@ const PB3D=(()=>{
     st.failed?.(ctx);
   }
   function load(ctx,fitting={},failed){
-    if(at.has(ctx))return at.get(ctx).ready;if(!ctx.audioWorklet)return Promise.reject(new Error('This browser has no AudioWorklet'));const st={set:{},dest:[],fit:{profile:0,ear:1,head:1,...fitting}};
+    if(at.has(ctx))return at.get(ctx).ready;if(!ctx.audioWorklet)return Promise.reject(new Error('This browser has no AudioWorklet'));const st={set:{},dest:[],fit:{profile:FIRST,ear:1,head:1,...fitting}};
     st.ready=(async()=>{const [f,t]=await Promise.all([get(),table(ctx.sampleRate,st.fit),addModule(ctx)]);
       const n=st.host=new AudioWorkletNode(ctx,'pb3d-host',{numberOfInputs:0,numberOfOutputs:4,outputChannelCount:[2,2,2,2],processorOptions:{wasm:f[0]}});
       await new Promise((ok,no)=>{const k=setTimeout(()=>no(new Error('The 3D sound took too long to start')),8000);n.port.onmessage=()=>{clearTimeout(k);ok()};n.addEventListener('processorerror',()=>{clearTimeout(k);if(st.up)fail(ctx,st);else no(new Error('The 3D sound could not start'));},{once:true});n.port.postMessage({table:t,head:st.fit.head,ping:1},[t.buffer])});
@@ -34,7 +34,7 @@ const PB3D=(()=>{
       st.up=true;st.failed=failed;n.port.postMessage(st.set)})();
     at.set(ctx,st);st.ready.catch(()=>at.delete(ctx));return st.ready}
   const ready=ctx=>!!at.get(ctx)?.up;
-  /* fit to the player: profile 0 to 7 (see heads), head .85-1.15 (time between the ears), ear .85-1.2 (size of the outer ear) */
+  /* fit to the player: profile 0 to 9 (see heads), head .85-1.15 (time between the ears), ear .85-1.2 (size of the outer ear) */
   let fits=0;async function fit(ctx,f){const s=at.get(ctx);if(!s)return;Object.assign(s.fit,f);const n=++fits;await s.ready;const t=await table(ctx.sampleRate,s.fit);if(n===fits)s.host.port.postMessage({table:t,head:s.fit.head},[t.buffer])}
   /* the room round the listener: metres to each surface, how much walls and floor give back (0 none, .8 stone), treble kept in Hz. Outdoors: walls 0, floor .5 */
   function room(ctx,{half=3,left=half,right=half,front=half*1.18,back=half*1.18,up=2.4,down=1.6,walls=.5,floor=walls,hz=7000}={}){say(ctx,{room:[left,right,front,back,up,down,walls,floor,hz]})}
@@ -59,6 +59,6 @@ const PB3D=(()=>{
       for(let c=0;c<2;c++){const x=rnd();let lo=0,y=0;for(let j=0;j<3;j++){const z=lp[c*3+j]+=k[j]*(x-lp[c*3+j]);y+=(z-lo)*e[j];lo=z}if(c)s=y;else m=y}
       q+=coh*(s-q);const d=s-q;L[i]=(m+d)*on*end;R[i]=(m-d)*on*end}
     return b}
-  return {use,heads,head,load,ready,fit,create,room,walls,heading,look,echoes,tail};
+  return {use,heads,get first(){return FIRST},head,load,ready,fit,create,room,walls,heading,look,echoes,tail};
 })();
 globalThis.PB3D=PB3D;
