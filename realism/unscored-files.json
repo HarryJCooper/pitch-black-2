@@ -1,0 +1,38 @@
+{
+ "notes": {
+  "turned": "five places, a loudspeaker facing and turned right round",
+  "door": "recorded at 4.1 and 30.4 degrees, never shut",
+  "corridor with a turn": "none found under 1 GB with a licence that allows commercial use. BRAS RS5 and RS6 (sound over a screen and a box) were looked at and left out: their microphones are at several heights and the engine hears from one"
+ },
+ "total_bytes": 445694729,
+ "files": [
+  {
+   "id": "neidhardt_2019_brir",
+   "situation": "turned_away",
+   "role": "primary",
+   "dataset": "Schneiderwind, Neidhardt, Fichna, Klein (DAGA 2019) - Five positions in a small conference room (KEMAR 45BA BRIRs)",
+   "page": "https://zenodo.org/records/2593714",
+   "doi": "10.5281/zenodo.2593714",
+   "license": "CC BY 4.0",
+   "filename": "BRIR_simpleMATfiles_0-355azimuth_44100.zip",
+   "url": "https://zenodo.org/api/records/2593714/files/BRIR_simpleMATfiles_0-355azimuth_44100.zip/content",
+   "size_bytes": 56264188,
+   "checksum": "md5:8b5367ebdb9150a94e2e67edd1de56c6",
+   "format": "MATLAB v5 .mat inside zip (44.1 kHz stereo BRIRs, KEMAR 45BA, 5 deg azimuth grid 0-355 deg, 5 positions x facing 0 deg and turned 180 deg)"
+  },
+  {
+   "id": "bras_cr1",
+   "situation": "closed_door",
+   "role": "proxy_nearly_closed_door_not_shut",
+   "dataset": "BRAS v3 (TU Berlin / RWTH Aachen) - CR1: Coupled rooms (122 m^3 reverb chamber + 104 m^3 lab, DoorAngle1=4.1 deg vs DoorAngle3=30.4 deg, NOT fully closed)",
+   "page": "https://doi.org/10.14279/depositonce-6726.3",
+   "doi": "10.14279/depositonce-6726.3",
+   "license": "CC BY-SA 4.0",
+   "filename": "1_scene_descriptions-CR1.zip",
+   "url": "https://api-depositonce.tu-berlin.de/server/api/core/bitstreams/1278fae8-7d1d-4b92-b522-35b45f2b73fc/content",
+   "size_bytes": 389430541,
+   "checksum": "md5:1248343f851c35ecaa83c253114a2895",
+   "format": "44.1 kHz WAV RIRs (40 mono: ITA dodecahedron + Genelec 8020c in 4 orientations, B&K 4134, at DoorAngle1=4.1 deg and DoorAngle3=30.4 deg) + 2 FABIAN BRIR sets + SOFA + SketchUp .skp geometry"
+  }
+ ]
+}
