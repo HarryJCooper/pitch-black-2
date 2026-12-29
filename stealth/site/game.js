@@ -28,9 +28,9 @@ class Game{
   // ---- speech. One voice at a time. Finn never talks over anybody.
   length(k){const b=this.M.clips['v:'+k];return b?b.duration:.5+(this.lines[k]?.[1].length||20)*.062;}
   speak(k,o={}){
-    const [who,text]=this.lines[k]||['?',k],dur=this.length(k),b=this.M.clips['v:'+k];let src=null;
-    const F=who==='li'&&!o.at&&this.guide;if(F)o={at:F,guide:!F.plain,ref:2,wet:.6,maxOcc:.9,...o,g:(o.g||1)*this.loud(F)*(o.low?.62:1)};
-    if(b)src=this.M.play('v:'+k,{follow:o.at,guide:o.guide,x:o.x,z:o.z,room:o.room,y:.1,g:2.35*(o.g||1)*(LIFT[k]||1),ref:o.ref||5,wet:o.wet??.55,voice:true,maxOcc:o.maxOcc??.8,...(o.travel!==undefined?{travel:o.travel}:{})});
+    const [who,text]=this.lines[k]||['?',k],R=this.guide,up=R?.on&&(R.lv||0)>.05&&this.t>=(R.down||0),delay=up?.38:0,dur=this.length(k)+delay,b=this.M.clips['v:'+k];let src=null;if(R)R.down=this.t+dur+1; // his radio goes right down first, whoever is about to talk
+    const F=who==='li'&&!o.at&&this.guide;if(F)o={at:F,guide:!F.plain,ref:2,wet:.6,maxOcc:.9,...o,g:(o.g||1)*this.loud(F)*(o.low?.95:1.3),clear:true};
+    if(b)src=this.M.play('v:'+k,{follow:o.at,guide:o.guide,x:o.x,z:o.z,room:o.room,y:.1,g:2.35*(o.g||1)*(LIFT[k]||1),ref:o.ref||5,wet:o.wet??.55,voice:true,...(o.clear?{clear:true}:{}),...(delay?{delay}:{}),maxOcc:o.maxOcc??.8,...(o.travel!==undefined?{travel:o.travel}:{})});
     this.caption(who,text,dur);this.note('say',{k,dur:+dur.toFixed(2)});
     return {k,who,src,at:o.at,end:this.t+dur,dur};
   }
@@ -95,23 +95,56 @@ class Game{
   /* The Listener. He is a man in the room like anyone else: his voice and his clicks go through the same air as everything, so a wall dulls him and a hall carries him.
      He speaks up with distance, the way people do, and a little more when there is a wall between you, but never enough to hide it. */
   loud(G,least=.45){const w=this.w,m=w.me,d=hyp(G.x-m.x,G.z-m.z),c=w.floors(G,m)?w.boards(G,m):w.carries(G,m);return clamp(Math.max(least,.095*d,G.plain?0:Math.min(.15*d,.035/Math.max(1e-4,c))),least,30);}
-  async say(k,o={}){const {gap=.35,...q}=o;await this.until(()=>!this.now&&!this.onAir&&!this.busy,25);const s=this.now=this.speak(k,q);await this.until(()=>this.now!==s||this.t>=s.end);if(this.now===s)this.now=null;this.quietAt=this.t;if(this.guide)this.guide.next=Math.max(this.guide.next,this.t+3);await this.wait(gap);}
+  async say(k,o={}){const {gap=.35,...q}=o;await this.until(()=>!this.now&&!this.onAir&&!this.busy,25);const s=this.now=this.speak(k,q);await this.until(()=>this.now!==s||this.t>=s.end);if(this.now===s)this.now=null;this.quietAt=this.t;if(this.guide){this.guide.next=Math.max(this.guide.next,this.t+3);if(s.who==='li')this.guide.told=this.t;}await this.wait(gap);}
   // His click, always the same one. The walls round him answer it too.
   tongue(n=1,at=this.guide,g=1){for(let i=0;i<n;i++)this.wait(i*1.15).then(()=>this.M.click({follow:at,x:at.x,z:at.z,facing:Math.atan2(this.w.me.x-at.x,-(this.w.me.z-at.z)),guide:!at.plain,ref:2,g:1.25*g*this.loud(at,.6),wet:1}),()=>{});this.note('tongue',{n});}
-  // Goes on ahead. You can hear him go: cloth, and a click every so often once he has shown you those.
-  go(x,z,v=1.5){const G=this.guide;G.way=this.w.route(G,{x,z});if(!G.way.length)G.way=[{x,z}];G.v=v;return this.until(()=>!G.way.length);}
-  meet(r=2.7){const G=this.guide;return this.until(()=>{const m=this.w.me;return !G.way.length&&hyp(G.x-m.x,G.z-m.z)<r&&this.open()&&!this.busy;});}
+  /* Goes on ahead. He never just leaves: he has always either said where he is off to, or says so now, and if it isn't safe to talk he gives two clicks. Then you hear him go:
+     his feet, and his radio going with him. */
+  go(x,z,v=1.35,o={}){
+    const G=this.guide,m=this.w.me;G.way=this.w.route(G,{x,z});if(!G.way.length)G.way=[{x,z}];G.v=v;
+    let len=0,a=G;for(const p of G.way){len+=hyp(p.x-a.x,p.z-a.z);a=p;}if(len>3)G.away=true;
+    if(len>3&&!o.told&&!this.L.alone&&hyp(G.x-m.x,G.z-m.z)<6&&this.t-(G.told??-9)>6){G.told=this.t;G.left=this.t;if(G.on&&!this.now){this.say(this.cycle(['mv_1','mv_2']),{low:true}).catch(()=>{});G.hold=this.t+1.5;}else{this.tongue(2);G.hold=this.t+1.7;}}
+    return this.until(()=>!G.way.length);}
+  async meet(r=2.3){const G=this.guide;await this.until(()=>{const m=this.w.me;return !G.way.length&&hyp(G.x-m.x,G.z-m.z)<Math.min(r,2.4)&&this.open()&&!this.busy;});if(G.away)await this.found();}
+  /* You have reached him. Always the same: his hand on your shoulder, twice, and then he winds his radio, and it comes up bright beside you. A word with it, if it is safe to talk. */
+  async found(){
+    const G=this.guide;G.away=false;this.note('found',{who:'li'});this.own('hand_pat',.95,{x:.12,z:.05,y:-.2,wet:.3});await this.wait(.75);if(G.dead)return;this.fx('radio_wind',{follow:G,y:-.3,g:G.on?1.5:.8,ref:2.4,wet:.4});
+    G.bright=this.t+3.2;if(!G.tuned){G.tuned=true;if(this.L.from)this.wait(.9).then(()=>this.dial(this.L.radio),()=>{});}await this.wait(1.35);G.finds=(G.finds||0)+1;if(G.on&&!G.dumb&&(G.finds<5||G.finds%2)){await this.say(this.cycle(['fd_1','fd_1b','fd_1c','fd_1d']),{low:true,gap:.5});G.told=this.t;}}
+  /* His radio. A small one, on his belt, and it is on whenever nobody who minds could hear it: so while it plays, come. He hears a warden before you do, and turns it off. When the music stops, you stop.
+     What a warden could hear is worked out like everything else, so a bell hides it too. */
+  /* What the radio sounds like is how it is going. Well: a clear station. Nowhere nearer him for a while: it drifts. A warden after you: hardly there. It only colours the tune, and it takes its time. */
+  mood(dt){
+    const G=this.guide,m=this.w.me,d=hyp(G.x-m.x,G.z-m.z);
+    if(G.way.length||d<3.2||d<(G.best??99)-.8){G.best=d;G.since=this.t;}
+    const bad=this.w.guards.some(q=>!q.off&&(q.state==='alert'||q.state==='search'&&q.why!=='stone'&&q.why!=='decoy')),lost=this.t-(G.since??0)>22;
+    const s=bad||this.busy?0:lost?.3:this.t<(G.bright||0)+25||this.t-(G.since??0)<6?1:.72;if(s!==G.state){G.state=s;this.note('mood',{s});}
+    G.fine+=clamp(s-G.fine,-dt*(bad?.5:.09),dt*.22);const r=G.src?.set;if(r){r.fine=G.fine;r.tick(dt);}
+  }
+  // The same radio, once it is yours.
+  mine(n,g=.5){const s=(this.M.radio||(o=>this.M.play('radio',o))).call(this.M,{fix:true,x:.25,z:-.05,y:-.6,g,ref:3,wet:.5});s.set?.to(n);s.set?.tick(1);return s;}
+  // He turns the dial: another place, another tune.
+  dial(n){this.L.radio=n;this.note('dial',{n});this.guide?.src?.set?.to(n);}
+  tune(dt){
+    const G=this.guide,w=this.w,L=this.L;if(!G||L.noRadio)return;
+    if(!G.src){G.on=!L.radioOff;G.lv=G.on?1:0;G.src=(this.M.radio||((o)=>this.M.play('radio',o))).call(this.M,{follow:G,y:-.45,g:1,ref:2.2,wet:.7,loop:true,guide:true,level:0,bus:'amb'});G.src.set?.to(L.from||L.radio||'warm');G.fine=.8;}
+    this.mood(dt);
+    if((G.ear=(G.ear||0)-dt)<0){G.ear=.2;G.c=w.floors(G,w.me)?w.boards(G,w.me):w.carries(G,w.me);let n=0;for(const q of w.guards)if(!q.off&&!q.deaf)n=Math.max(n,w.reach(G,q,1.9,'click'));
+      const want=G.dead||G.mute?false:n<(G.on?1:.6);if(!want)G.safe=0;else G.safe=(G.safe||0)+.2;
+      if(G.on&&!want&&!G.dead||!G.on&&want&&G.safe>(w.masks.some(k=>k.level>.3)?.15:3.2)){G.on=!G.on;this.fx('radio_sw',{follow:G,y:-.4,g:1*Math.min(2,this.loud(G)),ref:2.4,wet:.5});this.note('radio',{on:G.on});}}
+    const near=this.t<(G.bright||0)?1.7:G.way.length&&this.t<(G.left||0)+7?1.45:1,dd=hyp(G.x-w.me.x,G.z-w.me.z),far=clamp(Math.max(.075*dd,G.plain||dd<4?0:.03/Math.max(1e-4,G.c||1)),.34,3),talk=this.now||this.onAir||this.t<(G.down||0)?.17:1,/* he turns it right down to talk, or to listen */to=G.on?(G.low?.22:1)*near*far*talk*(L.radioG||1):0;
+    G.lv+=clamp(to-G.lv,-dt*(G.dead?.16:G.on?Math.max(1,G.lv)*4.5:9),dt*(this.t<(G.bright||0)?2.2:.7));if(G.src.e)G.src.e.guide=!G.plain;if(G.src.twin?.e)G.src.twin.e.guide=!G.plain;G.src.level=G.lv<.004?0:G.lv;
+  }
   open(){const m=this.w.me,G=this.guide;return this.w.line(G,m,.08);} // nothing solid between you
   lead(dt){
     const G=this.guide,w=this.w,m=w.me;if(!G||this.busy)return;G.room=w.roomAt(G.x,G.z,G.room);
-    if(G.way.length){let d=G.v*dt;while(d>0&&G.way.length){const p=G.way[0],r=hyp(p.x-G.x,p.z-G.z);if(r<=d){G.x=p.x;G.z=p.z;d-=r;G.way.shift();}else{G.facing=Math.atan2(p.x-G.x,-(p.z-G.z));G.x+=(p.x-G.x)/r*d;G.z+=(p.z-G.z)/r*d;d=0;}}
-      if((G.rub=(G.rub??0)-dt)<0){G.rub=rnd(.7,.95);this.fx('cloth',{follow:G,y:-.5,g:.5*this.loud(G),ref:2,wet:.6,rate:rnd(.8,1)});}}
+    if(G.way.length&&this.t>=(G.hold||0)){let d=G.v*dt;while(d>0&&G.way.length){const p=G.way[0],r=hyp(p.x-G.x,p.z-G.z);if(r<=d){G.x=p.x;G.z=p.z;d-=r;G.way.shift();}else{G.facing=Math.atan2(p.x-G.x,-(p.z-G.z));G.x+=(p.x-G.x)/r*d;G.z+=(p.z-G.z)/r*d;d=0;}}
+      if((G.rub=(G.rub??0)-dt)<0){G.rub=.72/G.v*rnd(.96,1.04);this.fx(this.any('st_soft',10),{x:G.x,z:G.z,room:G.room,y:-1.4,g:1.1*Math.min(3,this.loud(G)),ref:2.4,wet:.8,rate:rnd(.9,.96)});if((G.rubs=(G.rubs||0)+1)%2)this.fx('cloth',{follow:G,y:-.5,g:.45*this.loud(G),ref:2,wet:.6,rate:rnd(.8,1)});}}
     else{const a=Math.atan2(m.x-G.x,-(m.z-G.z))-(G.facing||0);G.facing=(G.facing||0)+clamp(Math.atan2(Math.sin(a),Math.cos(a)),-dt*4,dt*4);}
-    if(G.quiet||this.now||this.onAir)return;
+    if(G.quiet||this.now||this.onAir||this.t<(G.hold||0))return;
     if(G.answer&&this.t>G.answer){G.answer=0;if(G.clicks){this.tongue();G.next=this.t+2.3;}return;}
     if(this.t<G.next)return;const d=hyp(G.x-m.x,G.z-m.z);
-    if(G.clicks){this.tongue();G.next=this.t+(d<2.7?6:G.way.length?1.7:2.4);if(!G.calls||(G.n=(G.n||0)+1)%6)return;}
-    if(G.way.length||d<3||this.queue.length)return;const k=this.cycle(G.calls||['o_here','o_here2','o_here3']);this.now=this.speak(k);if(!G.clicks)G.next=this.now.end+rnd(5.5,8);
+    if(G.clicks){this.tongue();G.next=this.t+(G.on?(d<2.7?14:9):d<2.7?6:G.way.length?1.7:2.4);if(!G.calls||(G.n=(G.n||0)+1)%6)return;}
+    if(G.way.length||d<3||this.queue.length)return;const k=this.cycle(G.calls||['o_here','o_here2','o_here3']);this.now=this.speak(k);if(!G.clicks)G.next=this.now.end+(G.on?rnd(13,17):rnd(5.5,8));
   }
   throwStone(side){
     const w=this.w,m=w.me;if(this.t<(this.throwAt||0)||this.stone)return;
@@ -257,6 +290,7 @@ class Game{
       this.heartT=(this.heartT||0)-dt;if(danger>.1&&this.heartT<=0){this.heartT=1.15-.5*danger;this.own('heart',.10+.26*danger,{wet:0});}
     }else for(const mk of w.masks)mk.update?.(dt,w);
     for(const mk of w.masks){if(mk.src)mk.src.level=mk.level;}
+    if(!this.ended)this.tune(dt);
     for(const g of w.guards)if(g.air)this.air(g,dt);
     for(const e of w.events.splice(0))this.event(e);
     this.lead(dt);this.voices();this.L.tick?.(this,dt);
@@ -280,7 +314,7 @@ class Game{
   /* Two people on the radio, one of them on a warden's belt. */
   async radio(g,list,up=1){
     const ok=()=>!['alert','search','caught'].includes(g.state);if(!ok())return false;this.onAir=true;try{
-    for(const k of list){const far=this.lines[k][0]!==g.who;if(far){this.fx('radio_open'+Math.floor(rnd(0,3)),{follow:g,y:-.2,g:.5,ref:4,wet:.5});await this.wait(.3);}
+    for(const k of list){const far=this.lines[k][0]!==g.who;if(far){this.fx('radio_cut'+Math.floor(rnd(0,3)),{follow:g,y:-.2,g:.55,ref:4,wet:.5});await this.wait(.3);}
       const done=await this.talk([[k,g,{radio:far,g:(far?2.1:1)*up,gap:far?.25:.55,ref:5}]]);if(far)this.fx('radio_cut'+Math.floor(rnd(0,3)),{follow:g,y:-.2,g:.4,ref:4,wet:.5});if(!done)return false;}
     return true;}finally{this.onAir=false;}
   }

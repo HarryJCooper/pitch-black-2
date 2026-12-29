@@ -113,5 +113,12 @@
  "x_last": "By the sea, after a silence. Gently. It is a question.",
  "z_1": "In the dormitory again, from the door, a whisper.",
  "c_touch": "The game's own voice, reading the controls. Clear, friendly, unhurried.",
- "c_keys": "As above."
+ "c_keys": "As above.",
+ "fd_1": "Close, a hand on your shoulder. Warm, short, pleased every time.",
+ "fd_2": "Close, a hand on your shoulder. Warm, easy.",
+ "mv_1": "Close, low, already turning to leave.",
+ "mv_2": "Close, low, already turning to leave.",
+ "rd_1": "Close. Fond of the thing, a bit proud.",
+ "rd_2": "A whisper. The most useful thing he will ever tell you.",
+ "rd_dead": "Very quiet. He has only just understood it himself."
 }

@@ -21,7 +21,8 @@ const bytes=loading=load().then(b=>{$('ready').textContent='';return b;},e=>{$('
 bytes.catch(()=>{});
 async function decode(all){
   const list=Object.entries(D.index).filter(([n])=>!clips[n]);let i=0,d=0;
-  await Promise.all(Array.from({length:6},async()=>{while(i<list.length){const [n,[at,len,loop]]=list[i++];const b=await ctx.decodeAudioData(all.buffer.slice(at,at+len));if(loop)b.loop=loop;clips[n]=b;if(++d%20===0)$('ready').textContent='Getting ready, '+Math.round(d/list.length*100)+'%';}}));
+  const half=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,24000,24000);// the radio's music, kept at the 24 kHz it was made at: half the memory
+  await Promise.all(Array.from({length:6},async()=>{while(i<list.length){const [n,[at,len,loop]]=list[i++];const b=await(n.startsWith('rad_')?half:ctx).decodeAudioData(all.buffer.slice(at,at+len));if(loop)b.loop=loop;clips[n]=b;if(++d%20===0)$('ready').textContent='Getting ready, '+Math.round(d/list.length*100)+'%';}}));
   $('ready').textContent='';
 }
 async function ready(){
