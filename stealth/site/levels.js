@@ -162,7 +162,7 @@ S.push({title:'The wash house',make(){
   const sheets=[];for(let i=0;i<3;i++)sheets.push({...box(-18.6+i*2.8,-17.6+i*2.8,i%2?-18:-14.6,i%2?-11.4:-8),mat:'cloth',occ:.5});
   const L={least:2,way:{x:13.6,z:-20,room:'yard'},start:[0,1,0],hint:'h_stone',
     rooms:{lobby:room(box(-3,3,-4,2),'stair','stone'),wash:room(box(-8,8,-18,-4),'tile','tile','tile'),sheets:room(box(-20,-8,-18,-8),'cloth','soft','cloth'),boiler:room(box(-22,-12,-28,-18),'boiler','grit','metal'),passage:room(box(-12,9,-22,-18),'stair','wood'),yard:room(box(9,15,-24,-16),'street','stone')},
-    doors:[{a:'lobby',b:'wash',x:0,z:-4,dir:'ns',w:1.6,kind:'door'},{a:'wash',b:'sheets',x:-8,z:-13,dir:'ew',w:1.6,kind:'curtain',open:true},{a:'sheets',b:'boiler',x:-17,z:-18,dir:'ns',w:1.5,kind:'door',open:false,mat:'metal'},{a:'boiler',b:'passage',x:-12,z:-20,dir:'ew',w:1.5,kind:'door',open:false,mat:'metal'},{a:'wash',b:'passage',x:4.5,z:-18,dir:'ns',w:1.6,kind:'door'},{a:'passage',b:'yard',x:9,z:-20,dir:'ew',w:1.6}],
+    doors:[{a:'lobby',b:'wash',x:0,z:-4,dir:'ns',w:1.6,kind:'door'},{a:'wash',b:'sheets',x:-8,z:-13,dir:'ew',w:1.6,kind:'curtain',open:true},{a:'sheets',b:'boiler',x:-17,z:-18,dir:'ns',w:1.5,kind:'door',open:false,mat:'metal',swing:'boiler',hinge:1},{a:'boiler',b:'passage',x:-12,z:-20,dir:'ew',w:1.5,kind:'door',open:false,mat:'metal',swing:'passage',hinge:0},{a:'wash',b:'passage',x:4.5,z:-18,dir:'ns',w:1.6,kind:'door'},{a:'passage',b:'yard',x:9,z:-20,dir:'ew',w:1.6}],
     props:[...sheets,{...box(2.6,4.6,-11.5,-10.3),mat:'tile',low:true}],
     patches:[{...box(-4,2,-16,-6.5),floor:'wet'}],
     masks:[{id:'mangle',x:-18.6,z:-24.5,ref:11,loop:'ep_factory',g:2.4,hearRef:8,sound:{y:-.3}}],
@@ -225,7 +225,7 @@ S.push({title:'The Lantern House',make(){
   const pews=[];for(let z=-14;z>-38;z-=6)for(const s of [-1,1])pews.push({...box(s<0?-7.4:2.2,s<0?-2.2:7.4,z-.6,z+.6),mat:'wood',occ:.35});
   const L={least:2,way:{x:0,z:-52,room:'gallery'},start:[0,1,0],hint:'h_cover',
     rooms:{porch:room(box(-4,4,-6,2),'chapel','stone','wood'),nave:room(box(-11,11,-44,-6),'nave','stone'),chapel:room(box(11,16,-22,-15),'chapel','soft','cloth'),gallery:room(box(-4,4,-53,-44),'stair','wood','wood')},
-    doors:[{a:'porch',b:'nave',x:0,z:-6,dir:'ns',w:2,kind:'door',open:false},{a:'nave',b:'chapel',x:11,z:-18.5,dir:'ew',w:1.6,kind:'curtain'},{a:'nave',b:'gallery',x:0,z:-44,dir:'ns',w:1.8}],
+    doors:[{a:'porch',b:'nave',x:0,z:-6,dir:'ns',w:2,kind:'door',open:false,swing:'nave',hinge:1},{a:'nave',b:'chapel',x:11,z:-18.5,dir:'ew',w:1.6,kind:'curtain'},{a:'nave',b:'gallery',x:0,z:-44,dir:'ns',w:1.8}],
     props:pews,patches:[{...box(-11,-9.2,-30,-8),floor:'soft'},{...box(6,11,-41,-34),floor:'glass'}],
     masks:[{id:'bell',x:0,z:-26,ref:60}],
     sounds:[{n:'nave',x:0,z:-26,y:6,g:.10,ref:14},{n:'draft',x:0,z:-52,y:1,g:0.13,ref:7},{n:'fire',x:14.6,z:-17,y:-.5,g:.35,ref:2},{n:'censer',x:0,z:-42.6,y:1.4,g:1.5,ref:5,wet:.35,travel:1,swing:3.4}],
@@ -397,7 +397,7 @@ S.push({title:'Make some noise',make(){
   const start=(id)=>(g,it)=>{const k=g.masks[id];if(k.level)return;k.level=1;k.until=g.t+24;g.own('ns3_wheel_ratchet',.9);g.w.noise(k.x,k.z,45,'decoy');g.note('machine',{id});L.queue.push(id);};
   const L={least:1,way:{x:6,z:-53,room:'out'},start:[0,3.5,0],hint:'h_machine',queue:[],
     rooms:{cell:room(box(-2,2,1,5),'chapel','stone','metal'),press:room(box(-8,8,-14,1),'works','stone','metal'),engine:room(box(-8,8,-31,-14),'boiler','metal','metal'),loft:room(box(-8,8,-46,-31),'stair','wood','wood'),out:{...room(box(4,8,-54,-46),'marble','stone'),air:{secs:0.7}}},
-    doors:[{a:'cell',b:'press',x:0,z:1,dir:'ns',w:1,high:.8},{a:'press',b:'engine',x:5,z:-14,dir:'ns',w:1.7,kind:'door',open:false,mat:'metal'},{a:'engine',b:'loft',x:-5,z:-31,dir:'ns',w:1.7,kind:'door',open:false},{a:'loft',b:'out',x:6,z:-46,dir:'ns',w:1.7}],
+    doors:[{a:'cell',b:'press',x:0,z:1,dir:'ns',w:1,high:.8},{a:'press',b:'engine',x:5,z:-14,dir:'ns',w:1.7,kind:'door',open:false,mat:'metal',swing:'engine',hinge:0},{a:'engine',b:'loft',x:-5,z:-31,dir:'ns',w:1.7,kind:'door',open:false,swing:'loft',hinge:1},{a:'loft',b:'out',x:6,z:-46,dir:'ns',w:1.7}],
     props:[{...box(-2.2,2.4,-9,-6.4),mat:'metal',occ:.5},{...box(-3,3,-25,-20.5),mat:'metal',occ:.5},{...box(-1.5,2,-40,-36.5),mat:'wood',occ:.5}],
     patches:[{...box(-8,-6,-31,-14),floor:'soft'},{...box(-8,-3.6,-34,-29.6),floor:'soft'},{...box(2,8,-37,-33),floor:'glass'}],
     masks:[mk('press',-6.4,-10.5,'ep_factory','press'),mk('engine',6.4,-27,'ns_pump_cavitation','engine'),mk('wheel',-6.6,-42,'grind','loft',.55)],
