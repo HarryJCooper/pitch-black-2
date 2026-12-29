@@ -130,7 +130,7 @@ def make_before_root(tmp_dir):
         src = os.path.join(pb3d_src, entry)
         os.symlink(src, os.path.join(pb3d_dst, entry))
     import subprocess as sp  # the engine before this change: BEFORE names a commit
-    old = sp.run(["git", "-C", ROOT, "show", os.environ.get("BEFORE", "8c6e918") + ":pb3d/world.js"], check=True, capture_output=True).stdout
+    old = sp.run(["git", "-C", ROOT, "show", os.environ.get("BEFORE", "d691030") + ":pb3d/world.js"], check=True, capture_output=True).stdout
     with open(os.path.join(pb3d_dst, "world.js"), "wb") as f:
         f.write(old)
     return before_root
