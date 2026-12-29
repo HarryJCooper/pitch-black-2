@@ -110,3 +110,19 @@ Real effects, exaggerated by `push` like everything else. Guards are fooled by t
 ## Small fast things
 
 A ball, an arrow, a bat. Move it every frame and pass `frame(dt)` the same time you moved it by: the engine aims a moving sound at where it is about to be, so it is heard where it is. Just after a bounce it is out for a frame or two, so play the bounce as a sound of its own, at the point of contact. `travel: 1` adds the rise and fall in pitch of something passing.
+
+## Finding the player's ears
+
+Everybody tells front from behind, and up from down, by the shape of their own ears. The engine starts with one dummy head's. `ears.js` lets a player choose from eight measured pairs, two dummies and six people, by sound alone. The game does the talking, so it needs no screen.
+
+```js
+await PB3D.load(ctx, PBEars.saved());        // starts with what they chose last time
+const t = await PBEars.find(ctx, {out});     // seven rounds, the winner stays on. Fetches the six people, 4 MB
+t.play(0); t.play(1);                        // footsteps go once round you to the right, then over your head, 9.6 s a lap
+t.choose(1);                                 // which put them outside your head and in the right place? 0, 1, or null for can't tell
+t.done; t.fit; t.cancel();                   // the answer is remembered and in use straight away
+const q = PBEars.check(ctx, {out});          // in front or behind? Eight goes
+q.play(); q.answer('front'); q.right; q.done;
+```
+
+Run `check` before and after `find`: if the score doesn't go up, say so, and let the player keep what they had. Copy `ears.js` and the whole `heads` folder as well as the usual five files. Not tried on people yet. A model listener (`realism/ears.py`) mixes up front and behind less with the best of the other seven heads than with the usual one, by anything from 2 to 23 in 100 depending on how sharp its hearing is taken to be. A game that leaves all this out sounds the same as before.

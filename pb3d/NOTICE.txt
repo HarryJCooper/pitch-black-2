@@ -1,3 +1,3 @@
-Head measurements: SADIE II database, subjects D1 (Neumann KU100) and D2 (KEMAR), University of York. https://doi.org/10.5281/zenodo.12092466
+Head measurements: SADIE II database, version 2-2, subjects D1 (Neumann KU100), D2 (KEMAR), H7, H10, H12, H13, H15 and H20 (people), University of York. https://doi.org/10.5281/zenodo.12092466
 Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
-Changed: timing separated from tone, left and right averaged, overall colour evened out, gaps between directions filled, shortened to 128 taps.
+Changed: timing separated from tone, left and right made symmetrical, overall colour evened out, gaps between directions filled, shortened to 128 taps.

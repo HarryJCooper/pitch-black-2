@@ -1,8 +1,8 @@
 # How we compare with the best
 
-Written 28 December 2026, at engine 2.7. What others do comes from their own papers and documentation. We have not run their engines beside ours, so nothing here says that one sounds better than another. "Not found" means their pages that we read did not say.
+Written 28 December 2026 at engine 2.7, and our own column brought up to 2.14 on 29 December. What others do comes from their own papers and documentation. We have not run their engines beside ours, so nothing here says that one sounds better than another. "Not found" means their pages that we read did not say.
 
-| | Purple Jam 2.7 | liveRAZR (Oldenburg, 2025) | RoomAcoustiC++ (Surrey) | Steam Audio (Valve) | Meta Acoustic Ray Tracing |
+| | Purple Jam 2.14 | liveRAZR (Oldenburg, 2025) | RoomAcoustiC++ (Surrey) | Steam Audio (Valve) | Meta Acoustic Ray Tracing |
 |---|---|---|---|---|---|
 | Runs on | A web page, phone included | A strong desktop processor | C++ library | Game engines | Game engines, headsets |
 | Shape of places | Boxes, pillars, doorways, round rooms | Boxes | Any | Any | Any |
@@ -11,7 +11,7 @@ Written 28 December 2026, at engine 2.7. What others do comes from their own pap
 | Late reverberation | One smooth stereo tail per room, matched to nine octaves | 12 to 24 directions | Yes, directions not found | Any direction, or one plain tail to save effort | Yes |
 | Next-door rooms | Yes, through every doorway | No | Not found | Yes | Not found |
 | Which way a voice faces | Averaged from measured men and women, for the voice and each wall | Measured | Yes | Yes | Not found |
-| Your own ears | One set of measured ears for everyone | Any set | Any set | Any set | Not found |
+| Your own ears | A choice of eight measured pairs, found by ear without a screen | Any set | Any set | Any set | Not found |
 | Whispering galleries, focusing domes, lakes, tanks | Yes | Not found | Not found | Only as far as rays find them | Only as far as rays find them |
 | Characters hear by the same sums | Yes | Not found | Not found | Not found | Not found |
 | Checked against real rooms, published | Yes, this folder | Yes, with listeners | Not found | Not found | By others |
@@ -22,8 +22,8 @@ Written 28 December 2026, at engine 2.7. What others do comes from their own pap
 2. **Shapes.** Slanted walls, sloping roofs and odd furniture have to be made out of boxes.
 3. **The tail has no direction of its own.** In a long corridor or beside an open side, real reverberation is stronger from one way. Ours is even all round, except for what comes through a doorway.
 4. **Third and later bounces** are part of the smooth tail and not placed.
-5. **Several obstacles in a row** are added up. Real doorways are still 3.3 dB away from ours on average, and a door leaf standing in the way is up to 9 dB away in the bass.
-6. **Ears.** Everyone gets the same ears, so some people will hear front and back swapped. A choice of a few sets would help.
+5. **Several obstacles in a row** are added up. Real doorways are still about 2.5 dB away from ours on average.
+6. **Ears.** There are eight pairs to choose from, but nobody has yet shown that choosing helps on ours, and nobody can bring their own measurements.
 7. **Low notes.** Small rooms boom at certain spots below about 200 Hz. Nobody in this table does it. In a 2026 test the Meta engine missed it entirely.
 
 ## Where we are ahead, as far as we could find

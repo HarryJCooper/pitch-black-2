@@ -88,7 +88,17 @@
     2.0,
     6.0
    ],
-   "note": "7.90 m wide, 18 m high, 105 m long. T30 at 2.5 kHz goes from 1.23 s at 6 m to 1.36 s at 48 m, with the air's share taken out (Billon and Picaut, Acoustique et Techniques no. 62, no year on the copy read, figure 4e, read off the graph). The 2005 paper and the level range of +2 to +6 dB have not been read in full."
+   "note": "7.90 m wide, 18 m high, 105 m long. T30 at 2.5 kHz goes from 1.23 s at 6 m to 1.36 s at 48 m, with the air's share taken out (Billon and Picaut, Acoustique et Techniques no. 62, no year on the copy read, figure 4e, read off the graph). The 2005 paper and the level range of +2 to +6 dB have not been read in full. T30_copied (500 Hz to 4 kHz) was copied from the 2005 paper by an Antigravity agent and has not been checked against the paper, so outdoors.py shows it but does not score it. It agrees with the 1.23 to 1.36 s read off the graph.",
+   "T30_copied": [
+    null,
+    null,
+    null,
+    1.48,
+    1.41,
+    1.3,
+    1.25,
+    null
+   ]
   },
   "world": {
    "rooms": {
