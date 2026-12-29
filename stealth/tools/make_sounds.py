@@ -115,3 +115,10 @@ for a in np.sort(q.uniform(0,17,15)):
     for j in range(int(q.integers(2,6))):
         d=q.uniform(.035,.08);m=int(d*sr);u=np.arange(m)/sr;f=q.uniform(170,380);put(y,np.sin(2*np.pi*f*(u+2.4*u*u/d))*np.sin(np.pi*u/d)**1.3*q.uniform(.5,1.1),(a+j*q.uniform(.06,.13))*sr)
 write(O/'gutter.wav',sr,(y/abs(y).max()*.6*32767).astype('<i2'))
+# A bored man humming under his breath: seven slow notes and a sniff of breath, in the chest, no words. It is what tells you which way he faces.
+q=np.random.default_rng(37);n=sr*13;t=np.arange(n)/sr;y=np.zeros(n);at=.3
+for k,(semi,long) in enumerate(((0,.9),(3,.7),(5,1.2),(3,.6),(0,1.5),(-2,.8),(0,2.0),(5,.8),(3,.7),(0,1.7))):
+    m=int(long*sr);u=np.arange(m)/sr;f=118*2**(semi/12)*(1+.006*np.sin(2*np.pi*4.7*u+k)*np.minimum(1,u/.4));ph=2*np.pi*np.cumsum(f)/sr
+    v=sum(np.sin(h*ph)*a for h,a in((1,1),(2,.8),(3,.55),(4,.34),(5,.26),(6,.2),(8,.12),(10,.08),(13,.05)))+.05*band(m,900,4200,2)
+    put(y,v*np.minimum(1,u/.09)*np.minimum(1,(long-u)/.16)*q.uniform(.75,1),at*sr);at+=long+(.28 if k in(4,6) else .05)
+write(O/'humtune.wav',sr,(y/abs(y).max()*.6*32767).astype('<i2'))

@@ -19,7 +19,7 @@ class Player{
       [{p:[0,-4],click:1},{until:g=>g.now&&/^[ec]_d/.test(g.now.k)||g.L.box>0,still:1},{p:[5.6,-9]},{p:[6,-17]},{p:[3,-21]},{p:[4.6,-30]},{p:[-1.6,-39]},{p:[-.8,-43.6]},{p:[0,-51]}],
       [{p:[0,-5.6],wait:3},{p:[-6.8,-11.7]},{hide:1},{p:[10.8,-21],extra:1},{p:[4,-21.8]},{hide:1},{p:[-6.4,-26.6]},{hide:1},{p:[7.6,-30.5]},{p:[0,-32.4]},{p:[0,-39.4]}],
       [{p:[.8,-1.4]},{use:'bar0'},{p:[-2.4,-20.2],ring:1},{use:'bar1'},{p:[2.4,-40.2],ring:1},{use:'bar2'},{p:[0,-58.6],ring:1},{p:[0,-69.4]}],
-      [{p:[0,-1]},{p:[6.4,-3.8],extra:1},{p:[-5.6,-9.6]},{use:'press'},{p:[5,-12.8],near:1},{p:[5,-16.4]},{p:[6,-26.6]},{use:'engine'},{p:[4.4,-29.8]},{p:[-5,-30]},{p:[-5,-34.6]},{p:[-6.4,-40.6]},{use:'wheel'},{p:[-3,-43]},{p:[6.4,-43.4]},{p:[6,-53]}],
+      [{p:[0,-1]},{p:[6.4,-3.8],extra:1},{p:[-5.6,-9.6]},{use:'press'},{p:[5,-12.8],near:1},{door:1},{p:[5,-16.4]},{p:[6,-26.6]},{use:'engine'},{p:[4.4,-29.8]},{p:[-5,-30]},{door:2},{p:[-5,-34.6]},{p:[-6.4,-40.6]},{use:'wheel'},{p:[-3,-43]},{p:[6.4,-43.4]},{p:[6,-53]}],
       [{p:[0,-9],wait:3},{p:[0,-13.9],click:0},{p:[6.8,-14.3]},{p:[7,-16.5],wait:4},{answer:1},{follow:1},{p:[0,-40]}]
     ][this.g.i].map(x=>({...x}));
   }
@@ -48,7 +48,11 @@ class Player{
     if(this.waitT>0){this.waitT-=dt;if(this.z===undefined)this.z=world.rand()<.4;if(this.z&&m.air>.45&&this.waitT>.4)k.Z=true;return;}this.z=undefined;
     const q=this.plan[0];if(!q){k.F=false;return;}
     if(q.until){if(q.until(g))this.plan.shift();return;}
-    if(q.door!==undefined){const d=w.doors[q.door];if(!d.open){g.taps.push('I');this.waitT=.9;this.tries=(this.tries||0)+1;if(this.tries>4)this.next(q);}else this.next(q);return;}
+    if(q.door!==undefined){const d=w.doors[q.door];
+      // Most people lean on it, and stop when they hear the hinge wind up.
+      if(!d.open&&(q.ease??=world.rand()<(this.o.ease??.8))&&(q.tried=(q.tried||0)+dt)<12){const a=this.turnTo(d.dir==='ns'?m.x:d.x,d.dir==='ns'?d.z:m.z);if(Math.abs(a)>.4){if(!g.turning)k[a<0?'L':'R']=true;return;}if(g.turning)return;
+        if(this.rest?d.tight>.12:d.tight>(q.nerve??=rnd(.72,1.04))){this.rest=true;k.Z=m.air>.5;}else{this.rest=false;k.F=true;}return;}
+      if(!d.open){g.taps.push('I');this.waitT=.9;this.tries=(this.tries||0)+1;if(this.tries>4)this.next(q);}else this.next(q);return;}
     if(q.use){this.last={p:[m.x,m.z],use:q.use};g.taps.push('I');this.waitT=rnd(.5,.9);this.next(q);return;}
     if(q.under!==undefined){if(!!m.under===!!q.under)this.next(q);else if(!q.under||m.air>.9){g.taps.push('I');this.waitT=.4;}return;}
     if(q.ring&&g.i===9&&!this.going&&(this.idle||0)>2.5&&!g.stone&&g.masks.ring.level<.12&&g.t>(this.thrown||0)+4){this.thrown=g.t;g.taps.push(w.stones?'T':'I');this.waitT=1.2;return;}

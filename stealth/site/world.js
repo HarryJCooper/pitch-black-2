@@ -22,7 +22,7 @@ const rnd=(a,b)=>a+rand()*(b-a),pick=a=>a[Math.floor(rand()*a.length)];
 
 class World{
   constructor(L,say=()=>0){
-    this.L=L;this.t=0;this.rooms=L.rooms;this.doors=(L.doors||[]).map(d=>({open:true,w:1.6,kind:'gap',...d}));
+    this.L=L;this.t=0;this.rooms=L.rooms;this.doors=(L.doors||[]).map(d=>({open:true,w:1.6,kind:'gap',...d}));for(const d of this.doors){d.ajar=d.open?1:0;d.tight=0;}
     for(const k in this.rooms)this.rooms[k].id=k;
     this.props=L.props||[];this.patches=L.patches||[];
     this.masks=[];this.guards=[];this.events=[];this.stones=0;this.boots=1;
@@ -71,13 +71,13 @@ class World{
     const mat=m=>MATS[m]||m,rooms={};
     for(const k in this.rooms){const r=this.rooms[k],q=REV[r.rev];rooms[k]={wall:mat(r.wall),floor:mat(r.floor),flutter:0,...q,...r.air,x:[...r.x],z:[...r.z]};if(r.round)rooms[k].round=true;}
     const L=this.L;
-    return {rooms,doors:this.doors.map((d,i)=>({id:'d'+i,a:d.a,b:d.b,x:d.x,z:d.z,w:d.w,...(d.high?{high:d.high}:{}),kind:d.kind,open:d.kind==='curtain'?0:d.open?1:0,mat:d.kind==='curtain'?'cloth':mat(d.mat||'wood')})),
+    return {rooms,doors:this.doors.map((d,i)=>({id:'d'+i,a:d.a,b:d.b,x:d.x,z:d.z,w:d.w,...(d.high?{high:d.high}:{}),kind:d.kind,open:d.kind==='curtain'?0:d.ajar,mat:d.kind==='curtain'?'cloth':mat(d.mat||'wood')})),
       props:this.props.map(p=>({x:p.x,z:p.z,mat:mat(p.mat),occ:p.occ,high:p.low?1:p.high||2.6})),patches:this.patches.map(p=>({x:p.x,z:p.z,floor:mat(p.floor)})),
       curves:L.curves||[],domes:L.domes||[],answers:L.answers||[],rule:L.rule||null};
   }
   get space(){ // the same sums with no sound, for everybody who listens
-    const s=this._s||(this._s=new PBSpace.Space(this.scene(),1),this._o=this.doors.map(d=>d.open),this._s);
-    this.doors.forEach((d,i)=>{if(d.kind!=='curtain'&&d.open!==this._o[i]){this._o[i]=d.open;s.door('d'+i,d.open?1:0);}});return s;
+    const s=this._s||(this._s=new PBSpace.Space(this.scene(),1),this._o=this.doors.map(d=>d.ajar),this._s);
+    this.doors.forEach((d,i)=>{if(d.kind!=='curtain'&&d.ajar!==this._o[i]&&(Math.abs(d.ajar-this._o[i])>.12||d.ajar===0||d.ajar===1)){this._o[i]=d.ajar;s.door('d'+i,d.ajar);}});return s;
   }
   // How much of a sound of 1 at a metre gets from one point to another, echoes and all.
   carries(q,p,rooms=.2){const s=this.space;return Math.sqrt(s.level(s.from(p),{x:q.x,z:q.z,under:q.under||0},rooms).e);}
@@ -86,7 +86,7 @@ class World{
     let m=0;for(const k of this.masks)if(k.level){const c=k.ref*this.carries(k,at,.8);m+=k.level*c/(c+1);}return m;
   }
   // Someone with their back to you hears a little less.
-  back(at,g){return 1-.13*(1-Math.cos(Math.atan2(at.x-g.x,-(at.z-g.z))-(g.facing||0)));}
+  back(at,g){return 1-.2*(1-Math.cos(Math.atan2(at.x-g.x,-(at.z-g.z))-(g.facing||0)));}
   reach(at,g,loud){return loud*W.keen*(g.ears||1)*this.back(at,g)*this.carries(at,g)/(1+7*this.cover(g));} // above 1: heard. The number says how clearly
   noise(x,z,loud,kind='step',o={}){
     const mine=x===this.me.x&&z===this.me.z,at={x,z,room:this.roomAt(x,z,this.me.room),under:mine?this.me.under||0:0};
@@ -158,8 +158,12 @@ class World{
     m.room=this.roomAt(m.x,m.z,m.room);m.still=got>1e-4?0:m.still+dt;
     return got;
   }
+  // How long this place rings, in seconds, as the acoustic world works it out.
+  rings(room){return this.space.rooms.find(r=>r.id===room)?.tone?.[4]||0;}
+  // A shut door right in front of you, close enough to lean on.
+  leaning(){const m=this.me,X=Math.sin(m.h),Z=-Math.cos(m.h);return this.doors.find(d=>{if(d.kind!=='door'||d.locked||d.open||d.a!==m.room&&d.b!==m.room)return false;const ns=d.dir==='ns',on=ns?d.z-m.z:d.x-m.x,off=ns?d.x-m.x:d.z-m.z;return Math.abs(on)<.8&&Math.abs(off)<d.w/2+.2&&(ns?Z:X)*on>0&&Math.abs(ns?Z:X)>.6;});}
   update(dt){
-    this.t+=dt;for(const k of this.masks)k.update?.(dt,this);
+    this.t+=dt;for(const d of this.doors)if(d.open&&d.ajar<1)d.ajar=Math.min(1,d.ajar+dt*.5);for(const k of this.masks)k.update?.(dt,this);
     // One pair of ears a frame: working out what reaches somebody across a big echoing room is not quick on a phone.
     for(let n=this.todo.length>6?3:1;n>0&&this.todo.length;n--){const {g,at,loud,kind}=this.todo.shift();if(g.off)continue;const s=this.reach(at,g,loud);if(s>1)g.hear({x:at.x,z:at.z,room:at.room,s,kind});}
     for(const g of this.guards)if(!g.off)g.update(dt);
@@ -177,9 +181,10 @@ class Guard{
     const w=this.w,d=hyp(n.x-this.x,n.z-this.z);
     if(this.onHear?.(n)===true)return;
     // A sound tells them roughly where, and less exactly the further off and the more the room rings.
-    const blur=n.kind==='stone'?.3:clamp(d*.09*(w.rooms[this.room]?.rev==='nave'||w.rooms[this.room]?.rev==='dome'?1.8:1),0,2.5);
+    const blur=n.kind==='stone'?clamp(w.rings(w.roomAt(n.x,n.z))*.35,.2,2): // where a place rings, a stone is hard to place
+      clamp(d*.09*(w.rooms[this.room]?.rev==='nave'||w.rooms[this.room]?.rev==='dome'?1.8:1),0,2.5);
     const at={x:n.x+rnd(-blur,blur),z:n.z+rnd(-blur,blur)};
-    if(n.kind==='stone'||n.kind==='decoy'){this.sus=Math.min(this.sus,.4);this.go('search',{x:n.x,z:n.z},n.kind);return;}
+    if(n.kind==='stone'||n.kind==='decoy'){this.sus=Math.min(this.sus,.4);this.go('search',n.kind==='stone'?at:{x:n.x,z:n.z},n.kind);return;}
     if(d<2.1&&this.state!=='patrol'&&this.state!=='post'&&this.state!=='return'){this.state='caught';w.emit('caught',{guard:this});return;}
     if(d<1.15){this.state='caught';w.emit('caught',{guard:this});return;}
     this.sus+=.30*Math.min(n.s,2.6);this.calm=0;
@@ -202,7 +207,7 @@ class Guard{
     const ex=this.x-m.x,ez=this.z-m.z,ed=hyp(ex,ez);
     if(ed<1.25&&!w.ghost){const side=(dx*ez-dz*ex)>0?1:-1,push=(1.25-ed)*1.6*v*dt;let sx=-dz/d*side*push,sz=dx/d*side*push;if((sx*ex+sz*ez)<0){sx=-sx;sz=-sz;}if(w.free(this.x+nx+sx,this.z+nz+sz,.2)){nx+=sx;nz+=sz;}}
     const sd=w.doors.find(q=>!q.open&&!q.locked&&hyp(q.x-this.x,q.z-this.z)<.9);
-    if(sd&&!w.free(this.x+nx*4,this.z+nz*4,.12)){sd.open=true;w.emit('door',{guard:this,door:sd});this.react=.5;return false;}
+    if(sd&&!w.free(this.x+nx*4,this.z+nz*4,.12)){sd.open=true;sd.ajar=.4;w.emit('door',{guard:this,door:sd});this.react=.5;return false;}
     if(w.free(this.x+nx,this.z+nz,.12)){this.x+=nx;this.z+=nz;}else if(w.free(this.x+nx,this.z,.12))this.x+=nx;else if(w.free(this.x,this.z+nz,.12))this.z+=nz;else{this.jam=(this.jam||0)+dt;if(this.jam>1){this.jam=0;this.way.shift();}}
     this.facing=Math.atan2(nx,-nz);this.room=w.roomAt(this.x,this.z,this.room);
     this.step-=v*dt;if(this.step<=0){this.step=this.stride*(v>1.5?1.15:1)*rnd(.95,1.05);w.emit('boot',{guard:this,floor:w.floorAt(this.x,this.z,this.room),fast:v>1.5});}
@@ -227,6 +232,9 @@ class Guard{
       return;
     }
     if(this.state==='return'){if(this.travel(dt,this.speed)){this.state=this.route.length>1?'patrol':'post';this.pause=.5;}return;}
+    // Someone on a post looks one way, then the other. With his back to you he hears less, and you can hear that it is his back.
+    if(this.looks&&this.state==='post'){if((this.lookT=(this.lookT??rnd(1,3))-dt)<0){this.lookT=rnd(4.5,7);this.lookI=((this.lookI??0)+1)%this.looks.length;w.emit('turn',{guard:this,soft:true});}
+      const a=this.looks[this.lookI??0]-this.facing;this.facing+=clamp(Math.atan2(Math.sin(a),Math.cos(a)),-dt*3,dt*3);return;}
     if(this.route.length>1){
       if(this.pause>0){this.pause-=dt;return;}
       if(!this.way.length){const p=this.route[this.i];this.way=w.route(this,p);if(!this.way.length)this.i=(this.i+1)%this.route.length;}

@@ -168,7 +168,7 @@ S.push({title:'The wash house',make(){
     masks:[{id:'mangle',x:-18.6,z:-24.5,ref:11,loop:'ep_factory',g:2.4,hearRef:8,sound:{y:-.3}}],
     sounds:[{n:'ns5_water_steady',x:7,z:-15,y:0,g:.35,ref:2.4},{n:'cistern_run',x:-19,z:-9,y:1,g:.6,ref:4},{n:'gust',x:14.5,z:-20,y:2,g:.6,ref:6},{n:'pipe_steam',x:-21,z:-19.5,y:.6,g:.5,ref:3},{n:'fire',x:-13.4,z:-27,y:-.8,g:.7,ref:4},{n:'drip0',x:-14,z:-9,y:-1,g:0,ref:2}],
     items:[{id:'mangle',x:-18.6,z:-24.5,touch:'ns3_wheel_ratchet',use(g){const k=g.masks.mangle;if(k.level){return;}k.level=1;k.until=g.t+30;g.own('ns3_wheel_ratchet',.8);g.w.noise(-18.6,-24.5,40,'decoy');g.note('machine');}},stone('soap',-10,-16.6,2),stone('peg',13.5,-17.2,1)],
-    guards:[{id:'dunn',who:'dunn',x:5.4,z:-9.6,keys:1,pitch:1.06,ears:.6,route:[{x:5.4,z:-9.6},{x:4.5,z:-16.5},{x:-6,z:-20.2},{x:4.5,z:-20.2}],wait:[1.8,3.4]},{id:'washer',who:'washer',x:3.6,z:-13.4,mute:true,deaf:true,silent:true,route:[]},{id:'gate',who:'brute',x:3.2,z:-19,keys:0,pitch:.86,weight:1.15,ears:.52}],
+    guards:[{id:'dunn',who:'dunn',x:5.4,z:-9.6,keys:1,pitch:1.06,ears:.6,route:[{x:5.4,z:-9.6},{x:4.5,z:-16.5},{x:-6,z:-20.2},{x:4.5,z:-20.2}],wait:[1.8,3.4]},{id:'washer',who:'washer',x:3.6,z:-13.4,mute:true,deaf:true,silent:true,route:[]},{id:'gate',who:'brute',x:3.2,z:-19,keys:0,pitch:.86,weight:1.15,ears:.52,tune:'humtune',looks:[-PI/2,PI/2]}],
     checks:[[0,1,0],[-10,-13,-PI/2,m=>m.room==='sheets'],[-13,-20,PI/2,m=>m.room==='passage'&&m.x<-6]]};
   // The drums are bolted to the walls, so every room has them, dull in the sheets and loud by the boiler.
   L.sounds.push(...theme('washdrum',.8,5,L.rooms,{per:{wash:.85,sheets:.9,yard:.7}}));
@@ -295,9 +295,10 @@ S.push({title:'The quiet room',make(){
     props:[{...box(-1,1,-16.6,-15.4),mat:'wood',high:.9}],
     masks:[{id:'talk',x:0,z:-14.6,room:'quiet',ref:44}],items:[],
     sounds:[{n:'lamp',x:1.6,z:-44.6,y:1.2,g:.4,ref:12,room:'quiet'},{n:'watch',x:1.4,z:-16.2,y:-.6,g:.5,ref:3,room:'quiet'}],
-    guards:[{id:'examiner',who:'examiner',x:1.4,z:-16.2,deaf:true,mute:true,silent:true},{id:'charlie',who:'charlie',x:-.6,z:-14.6,deaf:true,mute:true,silent:true},{id:'left',who:'brute',x:-5.4,z:-13,keys:0,pitch:.9},{id:'mid',who:'brute',x:-4.4,z:-29.5,keys:1,pitch:.94},{id:'door',who:'brute',x:4.6,z:-41.4,keys:2,pitch:.84}],
+    guards:[{id:'examiner',who:'examiner',x:1.4,z:-16.2,deaf:true,mute:true,silent:true},{id:'charlie',who:'charlie',x:-.6,z:-14.6,deaf:true,mute:true,silent:true},{id:'left',who:'brute',x:-5.4,z:-13,keys:0,pitch:.9},{id:'mid',who:'brute',x:-4.4,z:-29.5,keys:1,pitch:.94,tune:'humtune',looks:[PI/2,-PI/2]},{id:'door',who:'brute',x:4.6,z:-41.4,keys:2,pitch:.84,looks:[-PI/2,PI/2]}],
     checks:[[0,1.6,0],[0,-4,0,m=>m.room==='quiet'],[3.4,-19.6,0,m=>m.room==='quiet'&&m.z<-19],[3,-31.6,0,m=>m.room==='quiet'&&m.z<-31]]};
   L.tick=(g,dt)=>{const k=g.masks.talk,on=g.now&&/^[ec]_d\d/.test(g.now.k)&&g.t<g.now.end-.1||L.box>0;k.level=on?Math.min(1,k.level+dt*8):Math.max(0,k.level-dt*5);if(L.box>0)L.box-=dt;
+    g.G.mid.hushed=g.w.me.z>-18.5||!!g.now; // he hums in the gaps between the questions, once they are behind you
     // With no room to listen to, you hear yourself.
     if(g.w.me.room==='quiet'&&g.w.me.still>1&&(L.pulse=(L.pulse||0)-dt)<0){L.pulse=.92;g.own('heart',.07,{wet:0});}};
   L.script=async g=>{
@@ -396,7 +397,7 @@ S.push({title:'Make some noise',make(){
   const start=(id)=>(g,it)=>{const k=g.masks[id];if(k.level)return;k.level=1;k.until=g.t+24;g.own('ns3_wheel_ratchet',.9);g.w.noise(k.x,k.z,45,'decoy');g.note('machine',{id});L.queue.push(id);};
   const L={least:1,way:{x:6,z:-53,room:'out'},start:[0,3.5,0],hint:'h_machine',queue:[],
     rooms:{cell:room(box(-2,2,1,5),'chapel','stone','metal'),press:room(box(-8,8,-14,1),'works','stone','metal'),engine:room(box(-8,8,-31,-14),'boiler','metal','metal'),loft:room(box(-8,8,-46,-31),'stair','wood','wood'),out:{...room(box(4,8,-54,-46),'marble','stone'),air:{secs:0.7}}},
-    doors:[{a:'cell',b:'press',x:0,z:1,dir:'ns',w:1,high:.8},{a:'press',b:'engine',x:5,z:-14,dir:'ns',w:1.7},{a:'engine',b:'loft',x:-5,z:-31,dir:'ns',w:1.7},{a:'loft',b:'out',x:6,z:-46,dir:'ns',w:1.7}],
+    doors:[{a:'cell',b:'press',x:0,z:1,dir:'ns',w:1,high:.8},{a:'press',b:'engine',x:5,z:-14,dir:'ns',w:1.7,kind:'door',open:false,mat:'metal'},{a:'engine',b:'loft',x:-5,z:-31,dir:'ns',w:1.7,kind:'door',open:false},{a:'loft',b:'out',x:6,z:-46,dir:'ns',w:1.7}],
     props:[{...box(-2.2,2.4,-9,-6.4),mat:'metal',occ:.5},{...box(-3,3,-25,-20.5),mat:'metal',occ:.5},{...box(-1.5,2,-40,-36.5),mat:'wood',occ:.5}],
     patches:[{...box(-8,-6,-31,-14),floor:'soft'},{...box(-8,-3.6,-34,-29.6),floor:'soft'},{...box(2,8,-37,-33),floor:'glass'}],
     masks:[mk('press',-6.4,-10.5,'ep_factory','press'),mk('engine',6.4,-27,'ns_pump_cavitation','engine'),mk('wheel',-6.6,-42,'grind','loft',.55)],

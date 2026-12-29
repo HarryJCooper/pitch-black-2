@@ -5,7 +5,7 @@ const Hush={levels:[]};
 {
 const {World,Guard,RING,clamp,hyp,rnd,pick}=W;
 // Lines of Finn's that land on top of something loud.
-const LIFT={b_huh2:1.6,d8_loft:1.7,d1_d:5,c6_a:3.6,c6_b:5,r4_b:2,d4_b:1.5,d5_a:1.4,d_stone:1.3,f6_tape:1.4,f2_edge:2.3,f2_pipes:1.9,f2_in:1.6,d3_a:1.6,d3_c:2.6,w3_c:2.6,f0_good:1.45,f_stones:1.55,f_found:1.3,f5_focus:1.4,c_d3:3.3,e_d3:1.6,b_tank:1.8,b_tank2:1.8,d7_b:2.2,d_no2:1.6,d7_a:1.5,c8_walk:1.5,lk_d3:1.5,lk_d2:1.3,lk_e2:1.3,h_again:1.6,b_no:1.9,b_huh:1.35,f6_after:1.35,f_tank_in:1.4};
+const LIFT={b_huh2:1.6,d8_loft:1.7,d1_d:5,c6_a:3.6,c6_b:5,r4_b:2,d4_b:1.5,d5_a:1.4,d_stone:1.3,f6_tape:1.4,f2_edge:2.3,f2_pipes:1.9,f2_in:1.6,d3_a:1.6,d3_c:2.6,w3_c:2.6,f0_good:1.45,f_stones:1.55,f_found:1.3,f5_focus:1.4,c_d3:4,e_d3:1.6,b_tank:1.8,b_tank2:1.8,d7_b:2.2,d_no2:1.6,d7_a:1.5,c8_walk:1.5,lk_d3:1.5,lk_d2:1.3,lk_e2:1.3,h_again:1.6,b_no:1.9,b_huh:1.35,f6_after:1.35,f_tank_in:1.4};
 class Stop extends Error{}
 const OUTSIDE=new Set(['heart','ring','woosh','radio_open','radio_cut']);
 const STEP={stone:['st_stone',10],grit:['st_grit',10],wet:['st_wet',10],metal:['st_metal',10],wood:['st_wood',10],tile:['st_stone',10],glass:['st_grit',10],soft:['st_soft',10],deep:['slap',8],mesh:['st_metal',10],mud:['st_soft',10],wrapped:['st_wrapped',10]};
@@ -112,6 +112,8 @@ class Game{
     else this.fx(f==='metal'?this.any('bolt_strike',2):'lw_throw',{...at,g:f==='metal'?1.7:2.2,ref:9,wet:1,rate:f==='tile'?1.25:f==='wood'?.85:1});
     if(f==='glass')this.fx('glass',{...at,g:2,ref:9,wet:1});
     if(f!=='wet'&&f!=='deep')for(let i=1;i<4;i++)this.fx(f==='metal'?'bolt_strike1':'lw_throw',{...at,x:s.x+rnd(-.5,.5),z:s.z+rnd(-.5,.5),delay:.16*i+rnd(0,.05),g:(f==='soft'||f==='mud'?.05:.9)/(i*1.6),ref:7,wet:.8,rate:1.3+i*.12});
+    // In a place that rings, the ring covers you too, for as long as you can hear it.
+    const T=w.rings(s.room),A=this.masks.after;if(A&&T>1.2&&(RING[f]||12)>8)Object.assign(A,{x:s.x,z:s.z,level:Math.min(1,T/3),last:T*.7});
     w.noise(s.x,s.z,RING[f]||12,'stone');this.L.onStone?.(this,s);
   }
   use(){
@@ -128,10 +130,20 @@ class Game{
     this.note(on?'under':'up');
   }
   shut(d,open,who){
-    if(d.open===open)return;d.open=open;const w=this.w;
+    if(d.open===open)return;d.open=open;d.ajar=open?Math.max(.5,d.ajar):0;d.tight=0;const w=this.w;
     if(!open&&hyp(d.x-w.me.x,d.z-w.me.z)<.5){const k=w.me.room===d.b?1:-1;/* step clear of the frame */const r=w.rooms[w.me.room];if(d.dir==='ns')w.me.z=clamp(w.me.z,r.z[0]+.4,r.z[1]-.4);else w.me.x=clamp(w.me.x,r.x[0]+.4,r.x[1]-.4);}
-    this.fx(open?'ep_hatch':'lesson_door',{x:d.x,z:d.z,room:w.me.room===d.b?d.b:d.a,g:.9,ref:4,wet:.7});if(!who)w.noise(d.x,d.z,4,'door');
+    this.fx(open?'ep_hatch':'lesson_door',{x:d.x,z:d.z,room:w.me.room===d.b?d.b:d.a,g:.9,ref:4,wet:.7});if(!who)w.noise(d.x,d.z,5.5,'door');
     this.note('door',{open});
+  }
+  /* Lean on a shut door and it eases open, and the room behind comes in round its edge. The hinge winds up while you push:
+     stop and it settles, keep on and it cries out. Push at a run and it bangs. */
+  ease(d,dt,hurry){
+    const w=this.w,at={x:d.x,z:d.z,room:w.me.room,y:-.2,wet:.7},iron=d.mat==='metal';
+    if(hurry){this.fx('lesson_door',{...at,g:1.3,ref:6,rate:.8});this.shut(d,true);w.noise(d.x,d.z,9,'door');this.note('shove');return;}
+    if(!d.ajar)this.note('ease');d.eased=this.t;d.ajar=Math.min(1,d.ajar+dt/3.2);d.tight+=dt/1.5;
+    if((d.tickT=(d.tickT||0)-dt)<0){d.tickT=.3-.14*d.tight;this.fx('creak',{...at,g:.45+1.1*d.tight*d.tight,ref:3.5,rate:(iron?1.25:.85)+.45*d.tight+rnd(-.03,.03)});}
+    if(d.tight>=1){d.tight=.3;d.tickT=.5;this.fx('creak',{...at,g:1.7,ref:7,rate:iron?.8:.6,wet:1});w.noise(d.x,d.z,8,'door');this.note('creak');}
+    if(d.ajar>=.6){d.open=true;d.tight=0;this.note('door',{open:true,eased:true});}
   }
   // ---- a level
   load(i){
@@ -141,6 +153,7 @@ class Game{
     for(const g of L.guards||[]){const G=new Guard(w,{stride:[.74,.63,.82,.69][w.guards.length%4],...g}); /* no two people walk in step: that sounds like an echo */ G.off=G.startOff=!!g.off;w.guards.push(G);}
     this.G=Object.fromEntries(w.guards.map(g=>[g.id,g]));
     w.masks=(L.masks||[]).map(m=>({level:0,...m}));this.masks=Object.fromEntries(w.masks.map(m=>[m.id,m]));
+    if(!this.masks.ring)w.masks.push(this.masks.after={id:'after',x:0,z:0,ref:9,level:0,update(dt){if(this.level)this.level=Math.max(0,this.level-dt/this.last);}});
     this.M.enter(w);this.checks=L.checks||[[...L.start]];this.check=0;this.snap=null;
     for(const s of L.sounds||[])s.src=this.fx(s.n,{loop:true,fadeIn:1.2,wet:.5,bus:'amb',...s});
     for(const m of w.masks)if(m.loop)m.src=this.fx(m.loop,{loop:true,x:m.x,z:m.z,room:m.room,y:m.y||0,g:m.g||1.6,ref:m.hearRef||m.ref,wet:m.wet??.9,level:m.level,...m.sound});
@@ -189,10 +202,12 @@ class Game{
       const go=k.F&&!this.L.pinned,moved=w.move(dt,go,k.H);
       if(moved){this.dist+=moved;this.stuck=0;const len=k.H?.95:.7;if(this.dist>=len||this.fresh&&this.dist>.16){this.dist=0;this.fresh=false;this.footstep(k.H);}}
       else{
-        if(go){this.bumpT=(this.bumpT||0)-dt;if(this.bumpT<=0){this.bumpT=.9;const p=w.propAt(m.x+Math.sin(m.h)*.45,m.z-Math.cos(m.h)*.45,.05),f=p?p.mat:w.rooms[m.room].wall;this.fx(HARD[f]>.2?'pass_shoe0':'coat_down',{fix:true,x:0,z:-.5,g:.55,wet:.5});this.note('bump');}}
+        const lean=go&&w.leaning();if(lean)this.ease(lean,dt,k.H);
+        else if(go){this.bumpT=(this.bumpT||0)-dt;if(this.bumpT<=0){this.bumpT=.9;const p=w.propAt(m.x+Math.sin(m.h)*.45,m.z-Math.cos(m.h)*.45,.05),f=p?p.mat:w.rooms[m.room].wall;this.fx(HARD[f]>.2?'pass_shoe0':'coat_down',{fix:true,x:0,z:-.5,g:.55,wet:.5});this.note('bump');}}
         else this.bumpT=0;
         this.fresh=true;this.dist=0;this.stuck+=dt;
       }
+      for(const d of w.doors)if(d.tight&&d.eased!==this.t)d.tight=Math.max(0,d.tight-dt/.7);
       // your own breath, when the place is quiet enough for it to matter
       this.breathT-=dt;if(this.breathT<=0&&!hold&&!m.under){this.breathT=rnd(3,3.6);if(m.still>.8||this.L.breath){this.own('breath',this.L.breath?.17:.05,{rate:rnd(.95,1.05),wet:this.L.breath?.5:.1});if(this.L.breath)w.noise(m.x,m.z,3.4,'breath');}}
       if(this.stone){const s=this.stone,q=clamp((this.t-s.from.t)/(s.at-s.from.t),0,1);s.src.x=s.from.x+(s.x-s.from.x)*q;s.src.z=s.from.z+(s.z-s.from.z)*q;if(q>=1)this.land();} // you hear it go
@@ -208,7 +223,7 @@ class Game{
     }else for(const mk of w.masks)mk.update?.(dt,w);
     for(const mk of w.masks){if(mk.src)mk.src.level=mk.level;}
     // A warden who whistles on his round. It dulls when his back is turned, and stops when he has heard something.
-    for(const g of w.guards)if(g.tune){const on=!g.off&&(g.state==='patrol'||g.state==='return');g.sing=clamp((g.sing||0)+(on?dt*.7:-dt*9),0,this.now?Math.max(.22,(g.sing||0)-dt*3):1);
+    for(const g of w.guards)if(g.tune){const on=!g.off&&!g.hushed&&(g.state==='patrol'||g.state==='return'||g.looks&&g.state==='post');g.sing=clamp((g.sing||0)+(on?dt*.7:-dt*9),0,this.now?Math.max(.22,(g.sing||0)-dt*3):1);
       if(g.sing>0&&!g.src)g.src=this.fx(g.tune,{follow:g,y:.1,g:.62,ref:4,wet:.7,loop:true,level:0,facing:true});if(g.src)g.src.level=g.sing;}
     for(const e of w.events.splice(0))this.event(e);
     this.voices();this.L.tick?.(this,dt);
@@ -223,6 +238,7 @@ class Game{
       if(e.floor==='wet')this.fx(this.any('slap',8),{x:g.x,z:g.z,room:g.room,y:-1.3,g:.7,ref:4,wet:.8,rate:rnd(.8,.95)});
       g.keyT=(g.keyT||2)-1;if(g.keyT<=0&&g.keys!==undefined){g.keyT=Math.floor(rnd(2,4));this.fx('warden_keys'+g.keys,{x:g.x,z:g.z,room:g.room,y:-.4,g:.55,ref:3.6,wet:.4});}
     }else if(e.type==='turn')this.fx('warden_turn',{x:g.x,z:g.z,room:g.room,y:-1,g:e.soft?.35:.9,ref:4.5,wet:.6});
+    else if(e.type==='door'){const d=e.door;this.fx('ep_hatch',{x:d.x,z:d.z,room:g.room,g:1,ref:5,wet:.8});this.note('door',{open:true,by:g.id});}
     else if(e.type==='stop'){this.note('alert',{by:g.id});this.L.onAlert?.(this,g);}
     else if(e.type==='caught')this.caught(g);
     else if(e.type==='bark'){
