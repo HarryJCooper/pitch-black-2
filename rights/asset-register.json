@@ -47497,27 +47497,27 @@
     "made_by": "pass11/voices.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 214560,
+    "frames": 184800,
     "speaker": "sys",
     "text": "Hold Forward to cross. Left and Right change lanes. Stop for the horn.",
     "manifest": "pass11/takes.json",
     "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
     "class": "locally generated original dialogue",
-    "source_pack": 182,
-    "encoded_sha256": "1ba75b75388bcfb0fbe35f00c6d59119fb79e4984db6c6cc87f9688011fd5c28"
+    "source_pack": 185,
+    "encoded_sha256": "caa2360a653fac3d58e443442fa623b109069a86bf47a0bfa2a2406eb7f44863"
   },
   "v_sy_na_r_foot_aid": {
     "made_by": "pass11/voices.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 161760,
+    "frames": 167048,
     "speaker": "sys",
     "text": "One track here. Wait for the low knock, then hold Forward.",
     "manifest": "pass11/takes.json",
     "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
     "class": "locally generated original dialogue",
-    "source_pack": 182,
-    "encoded_sha256": "947f8b13afaa67b59d813cd17eae795794f0db7017954b2611e09566b25d9a3d"
+    "source_pack": 185,
+    "encoded_sha256": "525a5e5d096a369ca14cd5bce9d43aa580bb6456ed78501f1470813afb1578cb"
   },
   "v_fi_nf_run_help": {
     "made_by": "pass11/voices.py",
@@ -47575,27 +47575,27 @@
     "made_by": "pass11/voices.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 202560,
+    "frames": 190560,
     "speaker": "sys",
     "text": "Cross one lane at a time. Wait for the clear buzzer, then hold Forward.",
     "manifest": "pass11/takes.json",
     "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
     "class": "locally generated original dialogue",
-    "source_pack": 182,
-    "encoded_sha256": "bf3eaa814c9bb318a60cc7d4ceb932ad8c6bf8b8de495760f8f1679f147f8e15"
+    "source_pack": 191,
+    "encoded_sha256": "075362b2983ca9093f8926b3519f443d5201a3e3590afb16680cb7d2ff45159f"
   },
   "v_sy_nf_run_back": {
     "made_by": "pass11/voices.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 117120,
+    "frames": 97928,
     "speaker": "sys",
     "text": "Back to the post. The crane is passing.",
     "manifest": "pass11/takes.json",
     "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
     "class": "locally generated original dialogue",
-    "source_pack": 182,
-    "encoded_sha256": "fcd3d7c1dd7507efeb998a8a42e0577c421c7eb7e28e85c093671607bca028da"
+    "source_pack": 191,
+    "encoded_sha256": "8deee83ef347135c7cc9f5d07f0e2eb3261a30a02380443bb6c4d114ac9d2df3"
   },
   "v_sy_nf_run_wait": {
     "made_by": "pass11/voices.py",
@@ -47607,33 +47607,111 @@
     "manifest": "pass11/takes.json",
     "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
     "class": "locally generated original dialogue",
-    "source_pack": 182,
-    "encoded_sha256": "7c1236091da7ab23a13220a79930295fc7f6a87069d36074f5a2e45544fd3425"
+    "source_pack": 192,
+    "encoded_sha256": "7faeebbfced6ccc5e63f35927bd7460bc4b233602566fc84394595d10e2846c7"
   },
   "v_sy_epd31": {
     "made_by": "pass11/voices.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 321600,
+    "frames": 322568,
     "speaker": "sys",
     "text": "Left, keep the names, so the missing can be found. Right, destroy them, so nobody can use them against their families.",
     "manifest": "pass11/takes.json",
     "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
     "class": "locally generated original dialogue",
-    "source_pack": 182,
-    "encoded_sha256": "83411d2c2e6c541efe2b06b374fd763f397181f19729da5e13e4497e22f59bd8"
+    "source_pack": 193,
+    "encoded_sha256": "98c6b1ec3eb26fe41fdc13a8afcf6579fc4ef7fca9d5024c58e8f8da81b48e22"
   },
   "v_sy_epd40": {
     "made_by": "pass11/voices.py",
     "rate": 48000,
     "channels": 1,
-    "frames": 179040,
+    "frames": 164160,
     "speaker": "sys",
     "text": "Left, slip out through the hatch. Right, confront the warden.",
     "manifest": "pass11/takes.json",
     "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
     "class": "locally generated original dialogue",
+    "source_pack": 193,
+    "encoded_sha256": "a70d7391dc49437df3852a00efaef30bb4b8b1b988ce6948da2e1671f4aa6838"
+  },
+  "v_sy_nu_k_keys": {
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
+    "channels": 1,
+    "frames": 126720,
+    "speaker": "sys",
+    "text": "Left is low, middle is middle, right is high.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
     "source_pack": 182,
-    "encoded_sha256": "d00f42d7b93c2ca8e5b79513d23bc23ede1ebf6de2491f7ef3ad579d09b867a4"
+    "encoded_sha256": "14803e83d3c26f94d25c533e9128c61ad2a91c36978d842b9d06f91d4eb7e359"
+  },
+  "v_sy_epc_t8": {
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
+    "channels": 1,
+    "frames": 236640,
+    "speaker": "sys",
+    "text": "Tap Crouch for quiet footsteps. Left and Right move you across. Hold Forward to go on.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 182,
+    "encoded_sha256": "97658e7c214e20a29aed950024bed219609b65df45ff00b9da12585b504a3c39"
+  },
+  "v_sy_nb_w03": {
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
+    "channels": 1,
+    "frames": 283680,
+    "speaker": "sys",
+    "text": "A whistle means too much pressure. A knock means too little. Fill or drain until both go quiet.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 182,
+    "encoded_sha256": "dfd062d5c54f9364ec53f1a3a7b3fd46e2f99f8e471574a375b2943646092df0"
+  },
+  "v_sy_nb_r08": {
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
+    "channels": 1,
+    "frames": 167528,
+    "speaker": "sys",
+    "text": "Two seals. Match each bell pattern to the clerk's status.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 182,
+    "encoded_sha256": "4f216d4fe7246955fbe10d1239aedef4a40f92c2e4a567ce9214a77d90ce9067"
+  },
+  "v_sy_nb_w_branches": {
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
+    "channels": 1,
+    "frames": 101760,
+    "speaker": "sys",
+    "text": "Left is the street. Right is below.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 182,
+    "encoded_sha256": "7d9673d2ebbf555b274391e69b244a3d933ee81bcce5b8c0168b95c644becff4"
+  },
+  "v_sy_nb_w06": {
+    "made_by": "pass11/voices.py",
+    "rate": 48000,
+    "channels": 1,
+    "frames": 253920,
+    "speaker": "sys",
+    "text": "Left is the street. Right is below. Give the quieter pipe more water, then let go.",
+    "manifest": "pass11/takes.json",
+    "source": "openbmb/VoxCPM2 (Apache-2.0), a designed voice",
+    "class": "locally generated original dialogue",
+    "source_pack": 182,
+    "encoded_sha256": "0745635bb2f3693e2a1c515626af5800416d8047a4edfbe7804a34efa9f0c7e6"
   }
 }

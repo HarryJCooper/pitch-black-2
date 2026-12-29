@@ -2,7 +2,7 @@
 
 - **Corners block sound in open places as they do everywhere else.** Acoustic engine 2.26.3. In the streets, the yard and most of the guarded crossings, sound came round corners up to about 20 dB too clearly. Sound in plain sight is unchanged.
 - **What you have to find is still easy to find.** The wheel in the yard, the pouch and the chain in the porch, the draught and the finds in the crypt gallery, and the noises that hide your steps at guarded crossings are now heard from the way to them (`guide`), as Finn already was.
-- **No lines are left in Finn's old voice.** Four of his are recorded again. Five that only explained a control or a choice are now said by the game's own voice, and two of its older lines are recorded again to match.
+- **No lines are left in Finn's old voice.** Four of his are recorded again. Five that only explained a control or a choice are now said by the game's own voice, and eight of its older lines, which were in another voice, are recorded again to match.
 - Nothing else has changed: no places, guards, events or controls.
 
 # Version 1.15.0 (29 December 2026)

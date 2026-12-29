@@ -10,7 +10,7 @@ hf|s|Ahead of you.
 hb|s|Behind you.
 hl|s|To your left.
 hr|s|To your right.
-nu_k_keys|s
+nu_k_keys|s|Left is low, middle is middle, right is high.
 nr_cover_stone|s
 op_title|s
 na_f01|f|Can you hear me? Good. They took our papers out through this gate. There'll be a docket. Find it.|low, urgent, over a radio
@@ -109,7 +109,7 @@ nb_exit|s|The way out. Press Interact when you're ready.
 nb_use|s|Something here. Press Interact.
 nb_r_chain|-
 epbr12|-
-nb_r08|s
+nb_r08|s|Two seals. Match each bell pattern to the clerk's status.
 epbr14|s|Three signatures. Count the strokes in each group, and match them.
 nb_r_replay|s|Count the gaps between the groups.
 nb_r_decision|s|Left, take a rubbing of the names. Right, leave the book as it was.
@@ -119,12 +119,12 @@ nu_c_radio|f|Agent? You're breaking up. Listen to me, don't drink the water! Do 
 nr_three_again|s|A long echo means a big room. If you hear breathing, let it shut.
 n3b_w_open|-
 epbw04|-
-nb_w03|s
+nb_w03|s|A whistle means too much pressure. A knock means too little. Fill or drain until both go quiet.
 epbw07|s|Too high. Drain it.
 epbw08|s|Too low. Fill it.
 epbw11|-
-nb_w06|s
-nb_w_branches|s
+nb_w06|s|Left is the street. Right is below. Give the quieter pipe more water, then let go.
+nb_w_branches|s|Left is the street. Right is below.
 epbw17|s|The lower pipe needs more.
 epbw18|s|The street pipe needs more.
 epbw21|-
@@ -162,7 +162,7 @@ epd34|-
 dr_vault_gate|s|The safe. Press Interact.
 navvault|s
 nu_v_route|-
-epc_t8|s
+epc_t8|s|Tap Crouch for quiet footsteps. Left and Right move you across. Hold Forward to go on.
 nr_pipes_done|-
 epc_t31|s|There's one loose bolt in each passage. Throw it, and he'll go to the noise.
 nc_p_trace|f|They're looking for that list. They're already down there!|urgent whisper

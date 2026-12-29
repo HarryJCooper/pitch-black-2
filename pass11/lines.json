@@ -195,5 +195,11 @@
 "sy_lw_intro":["sys", "Walk where you like. Press Interact when someone calls to you.", ""],
 "sy_epd06":["sys", "Follow the ticking through the first doorway.", ""],
 "sy_epd31":["sys", "Left, keep the names, so the missing can be found. Right, destroy them, so nobody can use them against their families.", ""],
-"sy_epd40":["sys", "Left, slip out through the hatch. Right, confront the warden.", ""]
+"sy_epd40":["sys", "Left, slip out through the hatch. Right, confront the warden.", ""],
+"sy_nu_k_keys":["sys", "Left is low, middle is middle, right is high.", ""],
+"sy_epc_t8":["sys", "Tap Crouch for quiet footsteps. Left and Right move you across. Hold Forward to go on.", ""],
+"sy_nb_w03":["sys", "A whistle means too much pressure. A knock means too little. Fill or drain until both go quiet.", ""],
+"sy_nb_r08":["sys", "Two seals. Match each bell pattern to the clerk's status.", ""],
+"sy_nb_w_branches":["sys", "Left is the street. Right is below.", ""],
+"sy_nb_w06":["sys", "Left is the street. Right is below. Give the quieter pipe more water, then let go.", ""]
 }
