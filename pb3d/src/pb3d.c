@@ -40,7 +40,7 @@ typedef struct { float itd[EL][AZ], h[EL][AZ][T]; } Head;
 typedef struct { f4 a0,a1,d0,d1; } Sinc4;
 static Src S[NS]; static float sinc[SQ+1][SP]; static Sinc4 sinc4[SQ+1];
 static float V[NV][3]; static f4 Vx[8],Vy[8],Vz[8]; static float vf[2][NV][R]; static int vd[2][NV]; static float bus[2][NG][NV][B], rtail[NG][2*B]; static int used[2][NG][NV];
-static int deep=24; static float upto[B]; /* 1 to 128 */ static float fs=48000, wall[6]={3,3,3,3,1.8f,1.6f}, goal[6]={3,3,3,3,1.8f,1.6f}, way[6]={3,3,3,3,1.8f,1.6f}, back[6][3], keepA=.09f, keepB=.3f, cy=1, sy=0, M[9]={1,0,0,0,1,0,0,0,1}, MR[9]={1,0,0,0,1,0,0,0,1}, headsize=1; static int ver=1, order=18;
+static int deep=24; static float upto[B]; /* 1 to 128 */ static float fs=48000, wall[6]={3,3,3,3,1.8f,1.6f}, goal[6]={3,3,3,3,1.8f,1.6f}, way[6]={3,3,3,3,1.8f,1.6f}, back[6][3], keepA=.09f, keepB=.3f, cA=.91f, cB=.7f, cA2=.8281f, cB2=.49f, cy=1, sy=0, M[9]={1,0,0,0,1,0,0,0,1}, MR[9]={1,0,0,0,1,0,0,0,1}, headsize=1; static f4 pA, pB; static int ver=1, order=18;
 API Head table[1]; API short pack[EL*AZ*T]; API float packitd[EL*AZ], in[B], out[2*B], gout[NG][2*B];
 API int tablesize(void){ return sizeof(Head)/4; }
 
@@ -144,6 +144,8 @@ static void shared(void){  /* filters for the 30 shared directions */
       PQP[p][j].pr1=(g[0].re[m]+g[1].im[m])*k; PQP[p][j].pi1=(g[0].im[m]-g[1].re[m])*k; PQP[p][j].qr1=(g[0].re[m]-g[1].im[m])*k; PQP[p][j].qi1=(g[0].im[m]+g[1].re[m])*k; } }
 }
 API void start(float rate,float size){ for(int n=0;n<B;n++) upto[n]=n+1; { float far=0; for(int e=0;e<EL;e++) for(int a=0;a<AZ;a++){ float d=fabsf(table->itd[e][a])*size*.5f; if(d>far) far=d; } deep=far>23?(int)far+2:24; } fs=rate; headsize=size; keepA=1-expf(-2*PI*500/fs); keepB=1-expf(-2*PI*2000/fs);  /* after table is filled */
+  cA=1-keepA; cB=1-keepB; cA2=cA*cA; cB2=cB*cB;
+  pA=(f4){cA,cA2,cA2*cA,cA2*cA2}; pB=(f4){cB,cB2,cB2*cB,cB2*cB2};
   for(int i=0;i<=SQ;i++){ double s=0; for(int k=0;k<SP;k++){ double t=k-(SP/2-1)-(double)i/SQ, w=fabs(t)<SP/2.?.5+.5*cos(PI*t/(SP/2.)):0; sinc[i][k]=(fabs(t)<1e-9?1:sin(PI*.92*t)/(PI*.92*t))*w; s+=sinc[i][k]; } for(int k=0;k<SP;k++) sinc[i][k]/=s; }
   for(int i=0;i<=SQ;i++){ int ni=i<SQ?i+1:i; for(int k=0;k<4;k++){ sinc4[i].a0[k]=sinc[i][k]; sinc4[i].a1[k]=sinc[i][k+4]; sinc4[i].d0[k]=sinc[ni][k]-sinc[i][k]; sinc4[i].d1[k]=sinc[ni][k+4]-sinc[i][k+4]; } }
   memset(rtail,0,sizeof rtail); shared(); ver++; }
@@ -446,14 +448,34 @@ static void spread_fade(float (*bg)[B],int *ug,const float*tmp,const unsigned ch
     }
   }
 }
-static void put(float*ring,int wr,const float*x){ memcpy(ring+wr,x,B*4); memcpy(ring+wr+RING,x,B*4); }
 /* in -> out[0..B) left, out[B..2B) right; echoes and width -> shared directions of this group. half: which of two buffers to fill, alternating
    every block; the host plays the other. Returns 0 once the sound has rung out. */
 API int run(int id,int group,int half,int silent,float x,float y,float z,float echo,float width,float travel){
   if(id<0||id>=NS){ memset(out,0,sizeof out); return 0; }
   Src*s=&S[id]; s->idle=silent?s->idle+1:0; if(s->idle>RING/B){ memset(out,0,sizeof out); return 0; } group&=NG-1; half&=1;
-  static const float zero[B]; const float*x0=silent?zero:in; put(s->ring[0],s->wr,x0);
-  { float a[B],b[B],q=s->lp1,r=s->lp2; for(int n=0;n<B;n++){ q+=keepB*(x0[n]-q)+1e-20f; r+=keepA*(x0[n]-r)+1e-20f; a[n]=q; b[n]=r; } s->lp1=q; s->lp2=r; put(s->ring[1],s->wr,a); put(s->ring[2],s->wr,b); }
+  static const float zero[B]; const float*x0=silent?zero:in;
+  {
+    int wr=s->wr;
+    float*r0a=s->ring[0]+wr,*r0b=r0a+RING,*r1a=s->ring[1]+wr,*r1b=r1a+RING,*r2a=s->ring[2]+wr,*r2b=r2a+RING;
+    float q=s->lp1, r=s->lp2;
+    const f4 kB={keepB,keepB,keepB,keepB}, kA={keepA,keepA,keepA,keepA}, eps={1e-20f,1e-20f,1e-20f,1e-20f};
+    const f4 z4={0,0,0,0}, s1B={0,cB,0,cB}, s2B={0,0,cB,cB2}, s1A={0,cA,0,cA}, s2A={0,0,cA,cA2};
+    for(int n=0;n<B;n+=4){
+      f4 vx=L4(x0+n);
+      *(f4u*)(r0a+n)=vx; *(f4u*)(r0b+n)=vx;
+      f4 uB=vx*kB+eps;
+      f4 tB=uB+s1B*__builtin_shufflevector(z4,uB,0,4,0,6);
+      f4 wB=tB+s2B*__builtin_shufflevector(z4,tB,0,0,5,5);
+      f4 yB=wB+pB*q; q=yB[3];
+      *(f4u*)(r1a+n)=yB; *(f4u*)(r1b+n)=yB;
+      f4 uA=vx*kA+eps;
+      f4 tA=uA+s1A*__builtin_shufflevector(z4,uA,0,4,0,6);
+      f4 wA=tA+s2A*__builtin_shufflevector(z4,tA,0,0,5,5);
+      f4 yA=wA+pA*r; r=yA[3];
+      *(f4u*)(r2a+n)=yA; *(f4u*)(r2b+n)=yA;
+    }
+    s->lp1=q; s->lp2=r;
+  }
   /* the distance used for travel time glides, because games move things in steps and steps would warble */
   float go=travel*sqrtf(x*x+y*y+z*z), off=go-s->far, dt=B/fs; if(s->fresh||fabsf(off)>12){ s->far=go; s->vel=0; off=0; } else { s->vel+=dt*25*(25*off-2*s->vel); s->far+=dt*s->vel; }
   if(fabsf(off)<.002f&&fabsf(s->vel)<.01f){ s->far=go; s->vel=0; }
