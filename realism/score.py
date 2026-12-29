@@ -2,7 +2,9 @@
 Puts one click through a model of each measured room at push 0 (as in life) and compares what comes out with the recording.
 Every difference is counted in steps a listener could just notice, so 1 is the edge of hearing and 0 is perfect. Lower is better.
 Then the rooms as the games use them (push 1) are held against what real rooms of the same length do."""
-import sys,os,json,subprocess,numpy as np,soundfile as sf
+import os;os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
+import sys,json,subprocess,multiprocessing,numpy as np,soundfile as sf
+from concurrent.futures import ProcessPoolExecutor,ThreadPoolExecutor
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H)
 from measure import look,band,repeat,smear,B
 # one step: 10% of a decay, 1.5 dB of direct against reverberant, .1 of agreement between the ears, .1 of echo thickness, 1 dB of clarity
@@ -20,14 +22,23 @@ def heads(d,k):
     x,sr=sf.read(os.path.join(d,k+'.wav'));i=int(np.argmax((x**2).sum(1)));p=np.zeros(sr);p[sr//2]=1;o=[]
     for f in B:o.append(10*np.log10((band(np.pad(x[:sr//2],((sr//4,0),(0,0))),f,sr)**2).sum()/(band(p,f,sr)**2).sum()))
     return [v-np.mean(o[1:4]) for v in o]
+N=max(1,min(4,os.cpu_count() or 1))                                        # parts worked on at once
+def click(places,root,f,d):
+    """Clicks through every place, shared out between a few browsers."""
+    keys=list(places)
+    def part(i):
+        q=f'{f}.{i}';json.dump({k:places[k] for k in keys[i::N]},open(q,'w'));subprocess.run(['node',os.path.join(H,'ir.cjs'),q,d],check=True,env={**os.environ,'ROOT':root},stdout=subprocess.DEVNULL);os.remove(q)
+    os.makedirs(d,exist_ok=True)
+    with ThreadPoolExecutor(N) as t:list(t.map(part,range(min(N,len(keys)))))
+def seen(a):d,k,h=a;return look(*sf.read(os.path.join(d,k+'.wav')),h)
+def apart(a):return heads(*a)
+def pool():return ProcessPoolExecutor(N,mp_context=multiprocessing.get_context('fork'))
 def run(places,root,out,name,ref=None):
-    f=os.path.join(out,name+'.json');json.dump(places,open(f,'w'));d=os.path.join(out,name)
-    subprocess.run(['node',os.path.join(H,'ir.cjs'),f,d],check=True,env={**os.environ,'ROOT':root},stdout=subprocess.DEVNULL)
-    head={}
-    if ref:
-        plain={k:dict(v,part='straight',secs=1) for k,v in places.items() if not ref[v['ref']].get('iacc')};json.dump(plain,open(f,'w'));e=d+'-straight'
-        subprocess.run(['node',os.path.join(H,'ir.cjs'),f,e],check=True,env={**os.environ,'ROOT':root},stdout=subprocess.DEVNULL);head={k:heads(e,k) for k in plain}
-    json.dump(head,open(os.path.join(out,name+'-head.json'),'w'));return {k:look(*sf.read(os.path.join(d,k+'.wav')),head.get(k)) for k in places}
+    f=os.path.join(out,name+'.json');d=os.path.join(out,name);click(places,root,f,d);head={}
+    with pool() as t:
+        if ref:
+            plain={k:dict(v,part='straight',secs=1) for k,v in places.items() if not ref[v['ref']].get('iacc')};e=d+'-straight';click(plain,root,f,e);head=dict(zip(plain,t.map(apart,[(e,k) for k in plain])))
+        json.dump(head,open(os.path.join(out,name+'-head.json'),'w'));return dict(zip(places,t.map(seen,[(d,k,head.get(k)) for k in places])))
 def main():
     a=sys.argv[1:];out='/tmp/realism'
     if '--out' in a:i=a.index('--out');out=a[i+1];del a[i:i+2]
@@ -61,4 +72,4 @@ def main():
     mean['treble']=float(np.mean(g));mean['thin']=float(np.mean(thin));mean['air']=float(np.mean(over));mean['repeat']=float(np.mean([min(CAP,max(0,v-.17)/.05) for v,_ in E.values()]));mean['walk']=min(CAP,max(0,jump+36)/3);total=float(np.mean(list(mean.values())))
     print('\nsteps away from real: '+'  '.join(f'{k} {v:.2f}' for k,v in mean.items())+f'\nSCORE {total:.2f}   (0 is real, lower is better)')
     json.dump(dict(mean,score=total),open(out+'/score.json','w'))
-main()
+if __name__=='__main__':main()

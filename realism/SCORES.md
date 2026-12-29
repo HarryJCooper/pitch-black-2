@@ -8,6 +8,7 @@ From 2.3 on there are two more columns, both found after Harry heard a strange s
 
 | version | date | score | decay | direct | ears | thickness | clarity | treble | thin | air | repeat | walk | what changed |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2.11 | 29 Dec 2026 | 0.66 | 0.72 | 1.50 | 0.37 | 0.72 | 0.90 | 1.16 | 0.14 | 0.15 | 0.00 | 0.91 | loudness no longer jumps as you walk (tests/jumps.cjs): jumps over 8 dB fall from 1.14 to 0.10 in every 1000 steps of 4 cm, over 4 dB from 2.29 to 0.57. doors.py 3.32 dB out of sight, 2.26 in sight |
 | 2.10 | 29 Dec 2026 | 0.66 | 0.72 | 1.50 | 0.37 | 0.72 | 0.90 | 1.17 | 0.14 | 0.15 | 0.00 | 0.91 | told apart from real rooms 80 times in 100 on the tuning places, from 89. Echoes start sooner, come in clumps, a few stand out, walls are not the same all over. Stretched rooms keep the treble of the real room they stand for, on purpose, which costs a little in treble here |
 | 2.9 | 28 Dec 2026 | 0.67 | 0.72 | 1.33 | 0.36 | 0.64 | 1.54 | 1.00 | 0.06 | 0.22 | 0.00 | 0.81 | on a longer ruler, see below, where 2.8 is 0.82. Treble lasts as long as it does in 55 real places; a tank starts as dull as a real mausoleum |
 | 2.8 | 28 Dec 2026 | 0.79 | 0.72 | 1.33 | 0.36 | 0.64 | 1.54 | 2.45 | 0.06 | 0.03 | 0.00 | 0.81 | doors.py: 3.2 dB out of sight (2.5: 4.2), 2.6 dB in sight (2.5: 2.6, 2.7: 3.3). 2.7 took the bass lost in an open doorway off everything, so people in plain sight through one were too quiet. Moving sounds are heard where they are, not half a metre behind at 15 metres a second |
@@ -31,3 +32,5 @@ corners.py and doors.py are separate from the score above, because the rooms it 
 The walks in sight were set aside until 2.8. They showed up the fault in 2.7, which was then fixed by its cause, not by turning a number until they fitted. Still, they have been looked at once, so new recordings should take over as the unseen test.
 
 From 2.9 the treble column is judged against 55 places instead of 37 (places.json holds the 18 new ones). The first 37 had hardly anything that rings over 3 seconds, so the old curve was a guess there. On the new ruler 2.8 scores 0.82 with 2.70 for treble; on the old one 2.9 scores 0.79, the same as 2.8. The engine's own curve was fitted to the same 55, so treble is not an unseen test. The sound tools thread keeps places back for that.
+
+2.10 was told apart from real rooms 83 times in 100 on the places it was tuned on (88 for 2.9), and 87 on places never looked at (88 for 2.9). So most of what 2.10 gained is on the places it was tuned on.
