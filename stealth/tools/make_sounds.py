@@ -105,7 +105,7 @@ for name,secs,rate in(('skylight',15,5.5),('skylight2',13,4.5)):
     write(O/f'{name}.wav',sr,(y/abs(y).max()*.6*32767).astype('<i2'))
 n=sr*14;y=np.zeros(n)
 for a in q.uniform(0,14,14*420):
-    m=int(.012*sr);u=np.arange(m)/sr;put(y,np.sin(2*np.pi*q.uniform(900,5200)*u)*np.exp(-u/q.uniform(.0008,.003))*10**(q.uniform(-26,0)/20),a*sr)
+    m=int(.012*sr);u=np.arange(m)/sr;put(y,np.sin(2*np.pi*q.uniform(600,2900)*u)*np.minimum(1,u/.0006)*np.exp(-u/q.uniform(.0012,.004))*10**(q.uniform(-26,0)/20),a*sr)
 write(O/'drizzle.wav',sr,(y/abs(y).max()*.6*32767).astype('<i2'))
 # Water in a brick gutter, close by: a thin run with a hollow gulp in it now and then, and never the same gulp twice.
 q=np.random.default_rng(31);n=sr*17;y=np.zeros(n)
