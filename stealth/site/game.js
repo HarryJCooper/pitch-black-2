@@ -281,7 +281,7 @@ class Game{
   async radio(g,list,up=1){
     const ok=()=>!['alert','search','caught'].includes(g.state);if(!ok())return false;this.onAir=true;try{
     for(const k of list){const far=this.lines[k][0]!==g.who;if(far){this.fx('radio_open'+Math.floor(rnd(0,3)),{follow:g,y:-.2,g:.5,ref:4,wet:.5});await this.wait(.3);}
-      const done=await this.talk([[k,g,{radio:far,g:(far?1.5:1)*up,gap:far?.25:.55,ref:5}]]);if(far)this.fx('radio_cut'+Math.floor(rnd(0,3)),{follow:g,y:-.2,g:.4,ref:4,wet:.5});if(!done)return false;}
+      const done=await this.talk([[k,g,{radio:far,g:(far?2.1:1)*up,gap:far?.25:.55,ref:5}]]);if(far)this.fx('radio_cut'+Math.floor(rnd(0,3)),{follow:g,y:-.2,g:.4,ref:4,wet:.5});if(!done)return false;}
     return true;}finally{this.onAir=false;}
   }
   event(e){

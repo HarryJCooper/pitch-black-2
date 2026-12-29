@@ -64,6 +64,10 @@ L+=[ # 2 boards
 ('y_stone','li',"There's gravel by the wall. Pick some up, and throw it at something that isn't you.","A whisper, in rain, dry."),
 ('y_nice','li',"Lovely throw. Come on.","A whisper, delighted."),
 ('ms_1','moss',"Filthy night, Bishop.","A huge slow man talking to his old dog, in rain. Tender."),('ms_2','moss',"You had your dinner. Don't look at me.","To his dog. Everyone here is blind, so it is a joke he always makes."),('ms_3','moss',"Sit. Sit. ...Have it your own way.","To his dog, giving up."),
+("ms_4","moss","Twelve years on this door. Not one visitor.","To the dog. Mild, a grievance he enjoys."),
+("ms_5","moss","Don't shake it on me. ...Thank you. Thank you very much.","The wet dog has just shaken itself over him."),
+("ms_6","moss","My mother had a stove. Did I tell you about the stove?","Wistful, cold, rain running off him."),
+("ms_7","moss","No, you can't go in. You smell.","Fond."),
 ('ms_huh','moss',"What's that, boy?","Alert, to the dog."),('ms_no','moss',"Rats. Leave it.","To the dog, letting it go."),('ms_got','moss',"Gotcha. Good boy, Bishop.","Catching somebody, gently pleased with the dog."),
 # 4 bell
 ('n_rope','li',"You know this place. You've pulled that rope every night of your life. You've just never heard it.","At the door of an enormous church. Quiet, moved."),
