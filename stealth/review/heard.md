@@ -1,0 +1,367 @@
+# What is heard, a6a7c38
+
+SPOILERS: the whole story. One playthrough by the test player, who never gets lost, so a person would take longer. Times are minutes and seconds into the recording.
+Lines are what is said, with who says it (li is the Listener). [Square brackets] are other events: his click, his radio going on or off, you finding him, a new room, a guard noticing.
+
+
+## The undercroft (starts 0:00, lasts 10:46)
+
+- 0:00 [room room=dorm rev=dorm]
+- 0:04 li: Keep still. This will hurt a little.
+- 0:12 li: There. That was wax. You've had it in your ears since you were small.
+- 0:21 li: And that is what the world sounds like.
+- 0:31 li: I am the Listener. Follow my voice, and I will teach you to find your way.
+- 0:39 li: Turn until I'm straight in front of you. Then walk to me.
+- 0:45 [found who=li]
+- 0:47 li: You found me.
+- 0:50 li: Good. That's all it is. Somebody calls, and you go.
+- 0:56 li: That's my radio. Wherever it is, I am.
+- 1:03 li: Don't mind the others. They've all got wax in. You could drop a bell in here.
+- 1:11 li: I'll always go first. One pair of feet is a mouse. Two is a search party.
+- 1:26 li: Over here.
+- 1:26 [room room=lobby rev=cell]
+- 1:29 [found who=li]
+- 1:31 li: You found me.
+- 1:34 li: Don't walk at my voice. Walk to where it gets clear.
+- 1:44 [room room=refectory rev=hall]
+- 1:48 li: Now there's a wall between us. Hear how dull I've gone?
+- 1:57 li: This way. To me.
+- 2:05 li: There. Hear that? That's the way open.
+- 2:13 li: Come on. I'm still here.
+- 2:18 [room room=servery rev=hall]
+- 2:22 [found who=li]
+- 2:25 li: You found me.
+- 2:28 li: I'll say nothing about this one. Find the way round.
+- 2:42 [room room=kitchen rev=tile]
+- 2:55 li: Over here.
+- 3:02 [room room=scullery rev=tile]
+- 3:11 li: This way. To me.
+- 3:13 [room room=wash rev=tile]
+- 3:23 [found who=li]
+- 3:25 li: You found me.
+- 3:31 li: When it isn't safe to talk, I'll do this.
+- 3:35 [tongue n=2]
+- 3:42 li: That was at a wall. Now away from it.
+- 3:46 [tongue n=2]
+- 3:49 li: You try. Click, and turn, and click again. When it comes back hard and quick, walk at it till you touch it.
+- 4:08 [bump ]
+- 4:09 li: Stone. Soon you'll hear it before you feel it.
+- 4:16 li: There's a doorway along here. Click your way down the wall. Where it goes hollow, that's the gap.
+- 4:28 [room room=neck rev=cell]
+- 4:28 [tongue n=1]
+- 4:29 li: That's it. Hollow. A wall answers. A doorway hardly bothers.
+- 4:37 [found who=li]
+- 4:38 [tongue n=1]
+- 4:40 li: You found me.
+- 4:43 li: Listen to what comes back. This is a small room.
+- 4:47 [tongue n=2]
+- 4:54 [room room=vault rev=undercroft]
+- 4:59 [tongue n=2]
+- 5:02 li: And this is a big one.
+- 5:05 [tongue n=2]
+- 5:10 [tongue n=1]
+- 5:19 [tongue n=1]
+- 5:26 [found who=li]
+- 5:30 li: Now you. Click.
+- 5:38 li: That's the whole trade. Click, and a place tells you its size.
+- 5:46 [tongue n=1]
+- 5:46 li: Follow the clicks. If they go dull, there's a pillar between us.
+- 5:54 [tongue n=1]
+- 6:02 [found who=li]
+- 6:04 li: You found me.
+- 6:08 [tongue n=1]
+- 6:22 [found who=li]
+- 6:22 [tongue n=1]
+- 6:26 li: On we go. Stay on the music.
+- 6:36 li: There's a door between us, open a crack. I'm coming round the edge of it.
+- 6:39 [door open=True eased=True]
+- 6:40 [room room=stores rev=archive]
+- 6:45 [tongue n=1]
+- 6:54 [tongue n=1]
+- 6:54 [found who=li]
+- 6:57 li: You found me.
+- 7:03 [tongue n=1]
+- 7:11 [found who=li]
+- 7:31 pike: Cells. Then the stores. Then the cells.
+- 7:35 li: Stop there. Is somebody whistling?
+- 7:42 li: That'll be Pike. He walks this floor all night.
+- 7:49 pike: My feet.
+- 7:50 li: He's as blind as we are. He goes by noise. Keep still, and you're a wall.
+- 7:58 li: I turn it off when there's one near. So when the music stops, you stop.
+- 8:04 pike: Whoever puts wax in the soup, I'll have them.
+- 8:04 [radio on=False]
+- 8:06 li: No more talking. Follow the clicks.
+- 8:19 pike: Four hours. Four hours and a sausage.
+- 8:37 [lull k=o_here2 hide=False]
+- 8:37 li: This way. To me.
+- 8:39 sister: Pike. You haven't reported.
+- 8:42 pike: There's nothing to report, Sister.
+- 8:45 sister: Then report that.
+- 8:47 pike: Nothing to report, Sister.
+- 8:54 li: How close was he? I lost him.
+- 8:57 pike: Cells. Then the stores. Then the cells.
+- 8:58 [radio on=True]
+- 8:59 [dial n=uneasy]
+- 9:01 li: I'll go on. Come when I click.
+- 9:06 [tongue n=1]
+- 9:14 sister: Go round again. Slowly.
+- 9:16 [room room=walk rev=marble]
+- 9:17 pike: I am going round again. Slowly.
+- 9:20 pike: My feet.
+- 9:21 [tongue n=1]
+- 9:30 [tongue n=1]
+- 9:32 [found who=li]
+- 9:35 li: You found me.
+- 9:39 [tongue n=1]
+- 9:39 pike: Whoever puts wax in the soup, I'll have them.
+- 9:48 [tongue n=1]
+- 9:52 [found who=li]
+- 9:54 li: Next one. Come on.
+- 9:56 pike: Four hours. Four hours and a sausage.
+- 9:59 [tongue n=1]
+- 10:08 [tongue n=1]
+- 10:17 [tongue n=1]
+- 10:19 [room room=stairs rev=stair]
+- 10:20 [found who=li]
+- 10:23 li: You found me.
+- 10:27 li: Up here. There's a stair. Mind, it's old.
+- 10:36 sister: Pike. There's a bed empty.
+- 10:41 pike: Which one?
+
+## Under the boards (starts 10:46, lasts 3:42)
+
+- 10:46 [room room=landing rev=cell]
+- 10:48 [tongue n=1]
+- 10:51 li: On we go. Stay on the music.
+- 10:56 [room room=press rev=linen]
+- 10:58 [tongue n=1]
+- 11:11 li: That's Pike, over our heads. They've sent him up to count beds.
+- 11:16 pike: Eleven. Twelve. ...Did I count you?
+- 11:19 [tongue n=1]
+- 11:22 [found who=li]
+- 11:25 li: You found me.
+- 11:27 li: These boards talk. When he walks, you walk. When he stops, you stop.
+- 11:33 pike: Eight beds. No. Nine.
+- 11:36 [tongue n=1]
+- 11:44 li: You'll have to go by your own ears for this one.
+- 11:48 [found who=li]
+- 11:50 li: You found me.
+- 11:54 pike: My feet.
+- 11:56 [tongue n=1]
+- 12:10 [tongue n=1]
+- 12:13 [found who=li]
+- 12:16 li: You found me.
+- 12:21 pike: Snoring. Snoring. Snoring. Empty.
+- 12:26 sister: Well?
+- 12:28 pike: Left rope, Sister. Bed's still warm.
+- 12:31 sister: Then come down and find them.
+- 12:34 pike: My feet.
+- 12:50 li: Is he coming down? ...Get against the wall.
+- 13:04 pike: My feet.
+- 13:18 li: Up the stairs. Quick and quiet. He's down here, so we'll be up there.
+- 13:25 [lull k=o_here2 hide=False]
+- 13:27 [tongue n=1]
+- 13:31 li: This way. To me.
+- 13:34 [room room=steps rev=stair]
+- 13:36 [tongue n=1]
+- 13:43 [room room=beds rev=loft]
+- 13:46 [tongue n=1]
+- 13:48 [found who=li]
+- 13:50 li: You found me.
+- 13:55 [tongue n=1]
+- 13:57 li: Now you know how a floor sounds from underneath.
+- 14:04 [tongue n=1]
+- 14:18 [tongue n=1]
+- 14:18 [room room=loft rev=cell]
+- 14:21 [found who=li]
+- 14:23 li: You found me.
+- 14:28 [tongue n=1]
+
+## The yard (starts 14:29, lasts 2:30)
+
+- 14:29 [room room=door rev=cell]
+- 14:32 [tongue n=1]
+- 14:37 moss: Filthy night, Bishop.
+- 14:39 li: Rain. Good. Stand still a minute and let it draw you the yard.
+- 14:46 [tongue n=1]
+- 14:51 moss: You had your dinner. Don't look at me.
+- 14:56 li: On we go. Stay on the music.
+- 15:01 [room room=yard rev=street]
+- 15:03 [tongue n=1]
+- 15:08 moss: Twelve years on this door. Not one visitor.
+- 15:09 [found who=li]
+- 15:10 [dial n=wistful]
+- 15:12 li: You found me.
+- 15:12 [tongue n=1]
+- 15:17 li: Tell me, is that tin over there? ...No. Of course. You go on, I'll click.
+- 15:24 moss: Don't shake it on me. ...Thank you. Thank you very much.
+- 15:27 [tongue n=1]
+- 15:38 [found who=li]
+- 15:40 li: You found me.
+- 15:42 moss: My mother had a stove. Did I tell you about the stove?
+- 15:46 [tongue n=1]
+- 15:46 li: There's a man on the chapel door. With a dog.
+- 15:59 moss: Sit. Sit. ...Have it your own way.
+- 16:02 li: There's gravel by the wall. Pick some up, and throw it at something that isn't you.
+- 16:02 [tongue n=1]
+- 16:08 [throw side=F]
+- 16:12 moss: No, you can't go in. You smell.
+- 16:16 [throw side=F]
+- 16:25 [throw side=F]
+- 16:28 li: Next one. Come on.
+- 16:30 moss: Filthy night, Bishop.
+- 16:33 [tongue n=1]
+- 16:42 [tongue n=1]
+- 16:47 moss: You had your dinner. Don't look at me.
+- 16:49 [room room=porch rev=chapel]
+- 16:51 [tongue n=1]
+- 16:52 [found who=li]
+- 16:54 li: You found me.
+
+## The bell (starts 17:00, lasts 3:29)
+
+- 17:00 [room room=porch rev=chapel]
+- 17:06 li: You know this place. You've pulled that rope every night of your life. You've just never heard it.
+- 17:28 li: On we go. Stay on the music.
+- 17:35 [room room=nave rev=nave]
+- 17:35 [found who=li]
+- 17:37 [dial n=church]
+- 17:37 li: You found me.
+- 17:43 li: Nobody can hear you under the bell. Walk while it rings. Be still before it dies.
+- 17:52 nun: Keep us from the quiet.
+- 17:54 [tongue n=1]
+- 17:56 nun: Keep the bell in our bones.
+- 18:00 li: Next one. Come on.
+- 18:07 nun: Forgive the ones who listen.
+- 18:09 [tongue n=1]
+- 18:11 nun: Keep us from the quiet.
+- 18:18 [found who=li]
+- 18:18 [tongue n=1]
+- 18:20 li: You found me.
+- 18:22 nun: Keep the bell in our bones.
+- 18:26 nun: Forgive the ones who listen.
+- 18:29 li: On we go. Stay on the music.
+- 18:36 [tongue n=1]
+- 18:37 nun: Keep us from the quiet.
+- 18:38 nun: Who is walking?
+- 18:38 [alert by=kneel]
+- 18:41 nun: Forgive me.
+- 18:43 nun: Keep the bell in our bones.
+- 18:45 [tongue n=1]
+- 18:46 [found who=li]
+- 18:48 li: You found me.
+- 18:52 nun: Forgive the ones who listen.
+- 18:54 [tongue n=1]
+- 18:56 li: There's a sister praying by the pillar, and one who walks. I'll be at the far door.
+- 19:01 nun: Keep us from the quiet.
+- 19:05 nun: Keep the bell in our bones.
+- 19:08 [tongue n=1]
+- 19:09 nun: Forgive the ones who listen.
+- 19:09 [tongue n=2]
+- 19:18 nun: Keep us from the quiet.
+- 19:22 nun: Keep the bell in our bones.
+- 19:24 [tongue n=1]
+- 19:30 [caught by=walks]
+- 19:30 nun: Here! Here, by the pew!
+- 19:34 nun: Forgive the ones who listen.
+- 19:35 [tongue n=1]
+- 19:37 nun: Keep us from the quiet.
+- 19:44 [tongue n=1]
+- 19:46 nun: Keep the bell in our bones.
+- 19:50 nun: Forgive the ones who listen.
+- 19:53 [tongue n=1]
+- 20:00 nun: Keep us from the quiet.
+- 20:02 [room room=vestry rev=cell]
+- 20:02 [tongue n=1]
+- 20:04 nun: Keep the bell in our bones.
+- 20:05 nun: Who is walking?
+- 20:05 [alert by=walks]
+- 20:08 [found who=li]
+- 20:08 nun: Forgive me.
+- 20:10 li: You found me.
+- 20:15 [tongue n=1]
+- 20:20 li: Has it stopped? ...Yes. Yes, it has.
+- 20:29 [tongue n=1]
+
+## The wool room (starts 20:29, lasts 2:20)
+
+- 20:29 [room room=lobby rev=cell]
+- 20:35 li: This next room is where they teach people not to listen. It gives you nothing back. Don't stop in there.
+- 20:45 [tongue n=1]
+- 20:47 [room room=wool rev=dead]
+- 20:52 li: On we go. Stay on the music.
+- 21:07 li: Where's the wall gone? ...I had a wall.
+- 21:14 li: Are you there? Click for me.
+- 21:22 li: I'm by the... I don't know what I'm by.
+- 21:31 li: Are you there? Click for me.
+- 21:39 li: Keep coming.
+- 21:39 [found who=li]
+- 21:41 li: There you are. There you are.
+- 21:46 li: Did the music stop? ...I never heard it stop.
+- 21:55 li: I rang that bell for thirty years with nothing in my ears. It took the high things first. Keys. Rain. Then Pike.
+- 22:06 li: I didn't come for you to be kind. I needed somebody who could hear.
+- 22:15 li: I can still hear a click, if it's near. I know the way from here. You tell me when.
+- 22:23 [found who=li]
+- 22:24 [dial n=wistful]
+- 22:25 [dial n=hopeful]
+- 22:26 [radio on=True]
+- 22:26 [tongue n=1]
+- 22:29 [tongue n=1]
+- 22:40 [room room=back rev=cell]
+- 22:42 [found who=li]
+- 22:43 [tongue n=1]
+- 22:45 li: You found me.
+
+## The long way out (starts 22:50, lasts 4:22)
+
+- 22:50 [room room=step rev=cell]
+- 22:50 [tongue n=1]
+- 22:56 li: Straight on, and it comes out at the sea. I walk it in my sleep. Come to me when it's clear.
+- 23:06 [tongue n=1]
+- 23:08 [room room=drain rev=tunnel]
+- 23:20 [tongue n=1]
+- 23:21 [found who=li]
+- 23:23 [dial n=uneasy]
+- 23:23 li: You found me.
+- 23:29 [tongue n=1]
+- 23:34 li: Somebody with us?
+- 23:36 pike: I know you're in here. I'm not cross.
+- 23:52 pike: She won't let me sit down till I've found you.
+- 24:13 li: On we go. Stay on the music.
+- 24:20 [tongue n=1]
+- 24:28 [found who=li]
+- 24:29 [tongue n=1]
+- 24:30 li: You found me.
+- 24:32 pike: I know you're in here. I'm not cross.
+- 24:43 [tongue n=1]
+- 24:45 [room room=well rev=cistern]
+- 24:49 pike: She won't let me sit down till I've found you.
+- 24:52 [tongue n=1]
+- 24:58 [found who=li]
+- 25:00 li: You found me.
+- 25:05 [tongue n=1]
+- 25:12 [room room=bore rev=tunnel]
+- 25:19 [tongue n=1]
+- 25:23 [found who=li]
+- 25:25 li: You found me.
+- 25:28 pike: ...Left rope? You always kept good time, you know.
+- 25:31 [tongue n=1]
+- 25:36 li: Next one. Come on.
+- 25:43 [found who=li]
+- 25:45 [tongue n=1]
+- 25:46 li: You found me.
+- 25:51 li: Stop. Is that it? Is that the sea?
+- 25:56 [dial n=hopeful]
+- 25:59 li: I can't tell where it is. You go first. Click, and I'll follow.
+- 26:11 li: Coming.
+- 26:11 [room room=shore rev=lake]
+- 26:29 li: I hear you.
+- 26:37 li: On we go. Stay on the music.
+- 26:44 li: There. Feel that? No walls.
+- 26:53 li: There were other beds in that room.
+- 27:00 [radio on=False]
+
+## Another bed (starts 27:13, lasts 0:36)
+
+- 27:13 [room room=dorm rev=dorm]
+- 27:26 li: Go on, then. They'll follow you.
