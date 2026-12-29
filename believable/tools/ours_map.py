@@ -1,0 +1,17 @@
+# game sound name (regex, whole) -> kind. Only sounds meant to be a real thing in the world; menu tones, music and invented creatures are left out.
+import re
+M=[(r'bell\d|memorial_bell','bell'),(r'valve_bell|clerk_bell\d|ping','small bell'),(r'(warden|courier)_keys\d|room_keys|key_touch\d|ns3_brass_key','keys'),
+(r'boot\d|st_stone\d|platform_step\d|step\d|room_shoe\d|pass_shoe\d|step(_v\d)?','steps hard'),(r'st_wood\d|wood(_v\d)?|room_boards','steps wood'),(r'st_metal\d|steel(_v\d)?|sole_grate\d','steps metal'),(r'st_grit\d','steps gravel'),(r'st_wet\d|slap\d+|room_wet\d|sole_film\d|stepm(_v\d)?','steps wet'),
+(r'door|doorc|doorb|lesson_door|vaultopen|door_var\d|doorc_var\d','door'),(r'ep_hatch(_var\d)?|ep_shutter(_var\d)?|grate_lifting|ward_gate|room_gate|roller_\d|roof_roller_\d|ns3_shutter_slide|yard_latch','gate'),(r'creak|lw_creak|ep_platform_creak(_var\d)?|room_hinge|grind','creak'),
+(r'cistern_knock\d|worker_knock\d|room_knock|hatch_rap','knock'),(r'ns_survey_knock\d|tower_knock\d|pass_tap\d|pipe_close|bolt_strike\d','pipe tap'),(r'clang|ep_valve_clunk(_var\d)?|clunk|crunch|clunk_var\d','metal'),
+(r'drip\d|lw_drip|ns_pipe_drip|chapel_drops|room_seep','drip'),(r'cistern_run|ns5_water_steady|fountain|gutter|weir|plughole|lw_crypt|ep_flood_amb|air_sluice','stream'),(r'pour|pail_fill|last_water|room_tea|pail_empty','pour'),(r'ns3_sluice_release|ep_water_rise','splash'),
+(r'drizzle|skylight2?|air_rain|room_rain','rain'),(r'gust|draft|wind|ns_wind_shear|ep_wind_tower|wire|tower_air|air_howl|air_wires','wind'),(r'fire|air_fire','fire'),(r'pipe_steam|ns4_pressure_high|vent_opening','steam'),
+(r'pump|ep_factory|washdrum|ep_waterpump|ns_pump_cavitation|room_motor|air_turbine|air_gears','machine'),(r'ward_clock|watch|ep_clockwork|safe_clock|tick','clock'),(r'ns3_wheel_ratchet|works_tooth\d|pawl_return|safe_tooth\d','ratchet'),(r'ns3_screen_latch|cylinder_set|room_latch|desk_catch|chapel_key|vault_latch','latch'),
+(r'chain|ns4_chain_tension|censer|room_links|duel_snare','chain'),(r'coins|coin_roll\d|coins_taken|coin','coins'),(r'glass','glass'),(r'crowd|market|lw_market|bar','crowd'),(r'breath|catch_breath|worker_air|cistern_settle','breath'),(r'queue_cough\d','cough'),(r'siren|ep_alarm_distant|last_alarm|yard_buzz|air_alarm','alarm'),
+(r'ep_train_pass|ns4_train_roll|ep_rail_amb|air_rail','train'),(r'whistle|captain_whistle|wh[ab]\d','whistle'),(r'ep_archive_paper(_var\d)?|docket_touch|pie_paper|room_paper|ward_destroy','paper'),(r'cloth|coat_(up|down)|cloth_var\d|room_fabric','cloth'),(r'lw_throw(_var\d)?|bolt_toss|pebble_pouch','stone'),(r'settle|crash|air_rubble|fall','rubble'),(r'boom','explosion'),
+(r'ep_comms_static|ns6_radio_carrier|radio_open|radio_cut|ns_relay_chatter|room_radio|chatter\d|air_radio','radio'),(r'tapeon|cylinder_trip','coin/tape'),(r'thud\d(_v\d)?|twacks?(_v\d)?|sock(_v\d)?|smash(_v\d)?|wallk(_v\d)?','racket')]
+def kind(n):
+    for r,k in M:
+        if re.fullmatch(r,n):return k
+# made entirely in code (no recording anywhere in it), or by a sound-making model
+SYN=set('air_alarm air_howl air_wires air_rain air_rubble air_sluice air_rail air_radio air_turbine air_gears ns_survey_knock0 ns_survey_knock1 ns_survey_knock2 ns_pipe_drip ns_wind_shear ep_wind_tower ns_relay_chatter ns3_brass_key door_var0 door_var1 doorc_var0 doorc_var1 cloth_var0 cloth_var1 settle washdrum gust pump weir censer skylight skylight2 drizzle gutter humtune plughole whistle wire watch'.split())

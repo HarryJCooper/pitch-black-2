@@ -17,3 +17,41 @@ Changing the files alone will not fix it. The ringing has to change too, or the 
 - Never stop a bell that is ringing (`s.stop(.35)` in `levels.js`). Let each die by itself, about 11 seconds. If a peal must end on a cue, stop striking and make the sound of the catch, but leave the ring.
 - Cover should follow the ring: full for about 2 seconds after a strike, then falling as the bell dies, gone about 5 seconds after the last one. Fewer strikes, further apart, cover the same time as before. Set the number of strikes from the time wanted: two or three where there were five.
 - `bell2` is about 2 dB quieter than the other two: turn it up if it matters.
+
+## Sent to Harry 29 Dec 2026, 07:49, not judged yet
+
+| New | Replaces | How to use |
+|---|---|---|
+| `whistle_a0-4`, `b0-3`, `c0-3`, `d0-2`, `e0-1`, `f0-2` | `wha*`, `whb*`, `whistle` (all made in code) | Six real people. One letter per guard, never shared, so a guard is known by who is whistling. Do not change the pitch. Mix the phrases with pauses of 2 to 8 seconds. |
+| `radio_open0-2`, `radio_cut0-2`, `radio_hiss` (loops), `talk_button0-2` | `radio_open`, `radio_cut`, `chatter0-3` | Real button and real hiss from a handheld radio. For a caller's voice, record the line dry, then `python3 tools/walkie.py line.wav out.wav`: it opens, speaks and closes. Real words are better than the old babble. |
+| `guard_leather0-9` | `boot0-9` on stone | Leather soles on concrete. Differs from your steps by 5.2 dB in tone; two of your own steps differ by about 2.6. Still not enough to tell a guard by alone: whistling, talk and radio do that. |
+| `guard_boots0-9` | a second guard's steps | Closer to yours (3.2 dB), so only with another cue. |
+| `you_stone0-9` | `st_stone0-9` (these passed; swap only if you want softer steps) | Light shoes on concrete. |
+| `keys_jangle0-3` | `warden_keys*`, `courier_keys*`, `room_keys` (Pong) | 1.5 to 3 s each. Now and then, not on every step. |
+
+## Water, weather and machines (all loops, joined end to end)
+
+| New | Replaces |
+|---|---|
+| `rain_street` | `drizzle`, `air_rain` |
+| `rain_glass` | `skylight`, `skylight2` |
+| `gutter` | `gutter`, `air_sluice` (still the weakest: little real gutter water to compare it with) |
+| `weir` | `weir` |
+| `water_run` | `cistern_run`, `lw_crypt` |
+| `plughole` | `plughole` |
+| `drip` | `ns_pipe_drip`, `chapel_drops` |
+| `gust` | `gust`, `ns_wind_shear`, `ep_wind_tower` |
+| `draught` | `draft`, `air_howl` |
+| `pump` | `pump`, `ns_pump_cavitation` |
+| `washdrum` | `washdrum` |
+| `turbine` | `air_turbine`, `air_gears` |
+| `crowd` | `crowd` |
+| `watch` | `watch` |
+
+Set levels by ear or by loudness against the sound replaced: peaks are all near 0.6 here. If a sound covers your steps, check it still covers them as it did.
+
+## Limits
+
+- Everything here was chosen by measurement. Only the bells have been judged by a person.
+- The made-or-real check cannot judge radio: it calls 10 of 24 real radio recordings made. The radio sounds are here because their parts are real, not because they scored well.
+- Nobody recognised a known tune in the whistling, but nobody has checked by ear either. Listen before release. The phrases are short, and the people who recorded them called them random or their own where they said anything.

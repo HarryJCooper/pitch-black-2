@@ -1,4 +1,412 @@
 [
- {"files":["bell0","bell1","bell2"],"freesound_id":329324,"title":"funeral bell-cloche funèbre.wav","by":"aoristos","licence":"CC0 1.0","link":"https://freesound.org/people/aoristos/sounds/329324/","got_from":"FSD50K, https://zenodo.org/records/4060432","what":"A funeral toll on three church bells, Coupiac, France","edit":"One strike of each bell, slowed to 0.6 (a bell about 1.7 times as big), birds and hiss turned down"},
- {"files":["bell_run"],"freesound_id":56926,"title":"sorana bells_sette_casa.wav","by":"dADDoiT","licence":"CC0 1.0","link":"https://freesound.org/people/dADDoiT/sounds/56926/","got_from":"FSD50K, https://zenodo.org/records/4060432","what":"Seven strikes of one church bell in one take, Sorana, Italy","edit":"Slowed to 0.7, birds and hiss turned down"}
+ {
+  "files": [
+   "bell0",
+   "bell1",
+   "bell2"
+  ],
+  "freesound_id": 329324,
+  "title": "funeral bell-cloche funèbre.wav",
+  "by": "aoristos",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/aoristos/sounds/329324/",
+  "got_from": "FSD50K, https://zenodo.org/records/4060432",
+  "what": "A funeral toll on three church bells, Coupiac, France",
+  "edit": "One strike of each bell, slowed to 0.6 (a bell about 1.7 times as big), birds and hiss turned down"
+ },
+ {
+  "files": [
+   "bell_run"
+  ],
+  "freesound_id": 56926,
+  "title": "sorana bells_sette_casa.wav",
+  "by": "dADDoiT",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/dADDoiT/sounds/56926/",
+  "got_from": "FSD50K, https://zenodo.org/records/4060432",
+  "what": "Seven strikes of one church bell in one take, Sorana, Italy",
+  "edit": "Slowed to 0.7, birds and hiss turned down"
+ },
+ {
+  "files": [
+   "crowd"
+  ],
+  "freesound_id": 266191,
+  "title": "chattering crowd.",
+  "by": "cognito perceptu",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/cognito%20perceptu/sounds/266191/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "12 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
+   "draught"
+  ],
+  "freesound_id": 327771,
+  "title": "Wind Heulen Wind howling 2.",
+  "by": "Jeffreys2",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Jeffreys2/sounds/327771/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "12 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
+   "drip"
+  ],
+  "freesound_id": 433887,
+  "title": "Kitchen sink - dripping faucet.",
+  "by": "jodybruchon",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/jodybruchon/sounds/433887/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "8 seconds from 8 s, joined end to end"
+ },
+ {
+  "files": [
+   "guard_boots0",
+   "guard_boots1",
+   "guard_boots2",
+   "guard_boots3",
+   "guard_boots4",
+   "guard_boots5",
+   "guard_boots6",
+   "guard_boots7",
+   "guard_boots8",
+   "guard_boots9"
+  ],
+  "freesound_id": 272319,
+  "title": "concrete 17d boots onoff.",
+  "by": "sturmankin",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/sturmankin/sounds/272319/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Single steps, levels evened a little"
+ },
+ {
+  "files": [
+   "guard_leather0",
+   "guard_leather1",
+   "guard_leather2",
+   "guard_leather3",
+   "guard_leather4",
+   "guard_leather5",
+   "guard_leather6",
+   "guard_leather7",
+   "guard_leather8",
+   "guard_leather9"
+  ],
+  "freesound_id": 546827,
+  "title": "Footsteps Leather Concrete.",
+  "by": "Kinoton",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Kinoton/sounds/546827/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Single steps, levels evened a little"
+ },
+ {
+  "files": [
+   "gust"
+  ],
+  "freesound_id": 45642,
+  "title": "whislingwind.",
+  "by": "stomachache",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/stomachache/sounds/45642/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "10 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
+   "gutter"
+  ],
+  "freesound_id": 398742,
+  "title": "rain - gutter - outside laudry room window.",
+  "by": "Anthousai",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Anthousai/sounds/398742/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "16 seconds from 8 s, joined end to end"
+ },
+ {
+  "files": [
+   "keys_jangle0",
+   "keys_jangle1",
+   "keys_jangle2",
+   "keys_jangle3"
+  ],
+  "freesound_id": 157916,
+  "title": "Keys jangling then dropped.",
+  "by": "lolamadeus",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/lolamadeus/sounds/157916/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One jangle, trimmed"
+ },
+ {
+  "files": [
+   "plughole"
+  ],
+  "freesound_id": 382646,
+  "title": "Bathtub Water Turn On Run and Drain.",
+  "by": "bbrocer",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/bbrocer/sounds/382646/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "14 seconds from 4 s, joined end to end"
+ },
+ {
+  "files": [
+   "pump"
+  ],
+  "freesound_id": 253628,
+  "title": "Compressors #2.",
+  "by": "KingBowser",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/KingBowser/sounds/253628/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "14 seconds from 12 s, joined end to end"
+ },
+ {
+  "files": [
+   "radio_cut0",
+   "radio_cut1",
+   "radio_cut2",
+   "radio_hiss",
+   "radio_open0",
+   "radio_open1",
+   "radio_open2"
+  ],
+  "freesound_id": 235431,
+  "title": "Radio Static.",
+  "by": "stondi",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/stondi/sounds/235431/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Button and a moment of hiss"
+ },
+ {
+  "files": [
+   "radio_cut0",
+   "radio_cut1",
+   "radio_cut2",
+   "radio_open0",
+   "radio_open1",
+   "radio_open2",
+   "talk_button0",
+   "talk_button1",
+   "talk_button2"
+  ],
+  "freesound_id": 267459,
+  "title": "Talk Button.",
+  "by": "Guardian2433",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Guardian2433/sounds/267459/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One press, trimmed"
+ },
+ {
+  "files": [
+   "rain_glass"
+  ],
+  "freesound_id": 236292,
+  "title": "Rain on window.",
+  "by": "mffm",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/mffm/sounds/236292/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "14 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
+   "rain_street"
+  ],
+  "freesound_id": 398739,
+  "title": "rain - garage - back door.",
+  "by": "Anthousai",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Anthousai/sounds/398739/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "14 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
+   "turbine"
+  ],
+  "freesound_id": 31571,
+  "title": "Wood Mill (Ventilation).",
+  "by": "Walter_Odington",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Walter_Odington/sounds/31571/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "14 seconds from 8 s, joined end to end"
+ },
+ {
+  "files": [
+   "washdrum"
+  ],
+  "freesound_id": 384119,
+  "title": "washing machine Slow Spin .",
+  "by": "afnan808",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/afnan808/sounds/384119/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "9 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
+   "watch"
+  ],
+  "freesound_id": 418216,
+  "title": "WATCH.",
+  "by": "SamuelGremaud",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/SamuelGremaud/sounds/418216/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "8 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
+   "water_run"
+  ],
+  "freesound_id": 398960,
+  "title": "KitchenFaucetOnWashingOff.",
+  "by": "bobgon55",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/bobgon55/sounds/398960/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "14 seconds from 4 s, joined end to end"
+ },
+ {
+  "files": [
+   "weir"
+  ],
+  "freesound_id": 179361,
+  "title": "Small Falling Water Onto Stones.",
+  "by": "lolamadeus",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/lolamadeus/sounds/179361/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "16 seconds from 4 s, joined end to end"
+ },
+ {
+  "files": [
+   "whistle_a0",
+   "whistle_a1",
+   "whistle_a2",
+   "whistle_a3",
+   "whistle_a4"
+  ],
+  "freesound_id": 457967,
+  "title": "Me Whistling.",
+  "by": "Fabrizio84",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Fabrizio84/sounds/457967/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One phrase from 16.785 s, rumble below 420 Hz taken out"
+ },
+ {
+  "files": [
+   "whistle_b0",
+   "whistle_b1",
+   "whistle_b2",
+   "whistle_b3"
+  ],
+  "freesound_id": 369296,
+  "title": "Whistling Tunes.",
+  "by": "georgisound",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/georgisound/sounds/369296/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One phrase from 16.04 s, rumble below 420 Hz taken out"
+ },
+ {
+  "files": [
+   "whistle_c0",
+   "whistle_c1",
+   "whistle_c2",
+   "whistle_c3"
+  ],
+  "freesound_id": 561051,
+  "title": "whistling.",
+  "by": "AWESOMETRAINMASTER1",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/AWESOMETRAINMASTER1/sounds/561051/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One phrase from 11.81 s, rumble below 420 Hz taken out"
+ },
+ {
+  "files": [
+   "whistle_d0",
+   "whistle_d1",
+   "whistle_d2"
+  ],
+  "freesound_id": 532754,
+  "title": "Human Happy Whistle.",
+  "by": "schinew.de",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/schinew.de/sounds/532754/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One phrase from 6.025 s, rumble below 420 Hz taken out"
+ },
+ {
+  "files": [
+   "whistle_e0",
+   "whistle_e1"
+  ],
+  "freesound_id": 594635,
+  "title": "whistling.",
+  "by": "TshepangNcwane_200253",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/TshepangNcwane_200253/sounds/594635/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One phrase from 5.14 s, rumble below 420 Hz taken out"
+ },
+ {
+  "files": [
+   "whistle_f0"
+  ],
+  "freesound_id": 390865,
+  "title": "Whistling03.",
+  "by": "nickyg11p",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/nickyg11p/sounds/390865/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One phrase from 1.54 s, rumble below 420 Hz taken out"
+ },
+ {
+  "files": [
+   "whistle_f1",
+   "whistle_f2"
+  ],
+  "freesound_id": 390810,
+  "title": "Whistling04.",
+  "by": "nickyg11p",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/nickyg11p/sounds/390810/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One phrase from 2.22 s, rumble below 420 Hz taken out"
+ },
+ {
+  "files": [
+   "you_stone0",
+   "you_stone1",
+   "you_stone2",
+   "you_stone3",
+   "you_stone4",
+   "you_stone5",
+   "you_stone6",
+   "you_stone7",
+   "you_stone8",
+   "you_stone9"
+  ],
+  "freesound_id": 545543,
+  "title": "light footsteps on concrete walking.",
+  "by": "rsellick",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/rsellick/sounds/545543/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Single steps, levels evened a little"
+ }
 ]
