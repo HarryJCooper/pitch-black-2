@@ -29,8 +29,8 @@ class Game{
   length(k){const b=this.M.clips['v:'+k];return b?b.duration:.5+(this.lines[k]?.[1].length||20)*.062;}
   speak(k,o={}){
     const [who,text]=this.lines[k]||['?',k],R=this.guide,up=R?.on&&(R.lv||0)>.05&&this.t>=(R.down||0),delay=up?.38:0,dur=this.length(k)+delay,b=this.M.clips['v:'+k];let src=null;if(R)R.down=this.t+dur+1; // his radio goes right down first, whoever is about to talk
-    const F=who==='li'&&!o.at&&this.guide;if(F)o={at:F,guide:!F.plain,ref:2,wet:.6,maxOcc:.9,...o,g:(o.g||1)*this.loud(F)*(o.low?.62:1)};
-    if(b)src=this.M.play('v:'+k,{follow:o.at,guide:o.guide,x:o.x,z:o.z,room:o.room,y:.1,g:2.35*(o.g||1)*(LIFT[k]||1),ref:o.ref||5,wet:o.wet??.55,voice:true,...(delay?{delay}:{}),maxOcc:o.maxOcc??.8,...(o.travel!==undefined?{travel:o.travel}:{})});
+    const F=who==='li'&&!o.at&&this.guide;if(F)o={at:F,guide:!F.plain,ref:2,wet:.6,maxOcc:.9,...o,g:(o.g||1)*this.loud(F)*(o.low?.95:1.3),clear:true};
+    if(b)src=this.M.play('v:'+k,{follow:o.at,guide:o.guide,x:o.x,z:o.z,room:o.room,y:.1,g:2.35*(o.g||1)*(LIFT[k]||1),ref:o.ref||5,wet:o.wet??.55,voice:true,...(o.clear?{clear:true}:{}),...(delay?{delay}:{}),maxOcc:o.maxOcc??.8,...(o.travel!==undefined?{travel:o.travel}:{})});
     this.caption(who,text,dur);this.note('say',{k,dur:+dur.toFixed(2)});
     return {k,who,src,at:o.at,end:this.t+dur,dur};
   }
@@ -109,7 +109,7 @@ class Game{
   /* You have reached him. Always the same: his hand on your shoulder, twice, and then he winds his radio, and it comes up bright beside you. A word with it, if it is safe to talk. */
   async found(){
     const G=this.guide;G.away=false;this.note('found',{who:'li'});this.own('hand_pat',.95,{x:.12,z:.05,y:-.2,wet:.3});await this.wait(.75);if(G.dead)return;this.fx('radio_wind',{follow:G,y:-.3,g:G.on?1.5:.8,ref:2.4,wet:.4});
-    G.bright=this.t+3.2;if(!G.tuned){G.tuned=true;if(this.L.from)this.wait(.9).then(()=>this.dial(this.L.radio),()=>{});}await this.wait(1.35);G.finds=(G.finds||0)+1;if(G.on&&!G.dumb&&(G.finds<5||G.finds%2)){await this.say(this.cycle(['fd_1','fd_2']),{low:true,gap:.5});G.told=this.t;}}
+    G.bright=this.t+3.2;if(!G.tuned){G.tuned=true;if(this.L.from)this.wait(.9).then(()=>this.dial(this.L.radio),()=>{});}await this.wait(1.35);G.finds=(G.finds||0)+1;if(G.on&&!G.dumb&&(G.finds<5||G.finds%2)){await this.say(this.cycle(['fd_1','fd_1b','fd_1c','fd_1d']),{low:true,gap:.5});G.told=this.t;}}
   /* His radio. A small one, on his belt, and it is on whenever nobody who minds could hear it: so while it plays, come. He hears a warden before you do, and turns it off. When the music stops, you stop.
      What a warden could hear is worked out like everything else, so a bell hides it too. */
   /* What the radio sounds like is how it is going. Well: a clear station. Nowhere nearer him for a while: it drifts. A warden after you: hardly there. It only colours the tune, and it takes its time. */
