@@ -135,5 +135,7 @@
 "b_tank2": 1.71,
 "f_tank_out": 1.65,
 "h_tank": 3.89,
-"f_knock": 4.84
+"f_knock": 4.84,
+"f_ease": 8.11,
+"h_ease": 4.99
 }
