@@ -42,6 +42,13 @@ for f in sorted([*D.glob('*.pcm'),*D.glob('*.wav')],key=lambda f:int(f.stem) if 
         e=e or t+6
         if t<n-.5:X.append(resample_poly(x[int(max(0,t-3)*48000):int((e+4)*48000)].mean(1),1,3).astype(np.float32));M.append((int(k),t,w,c))
 for q,(m,h) in enumerate(zip(M,voices.heard(X,a.jobs))):M[q]=(share(m[3],h),*m,h.strip())
+again=[q for q,m in enumerate(M) if m[0]<.6]                # a second listen, 10 seconds either side, before calling anything lost
+def cut(k,t):
+    f=D/f'{k}.pcm';r=lambda:np.fromfile(f,np.int16,count=int(24*48000)*2,offset=int(max(0,t-10)*48000)*4).reshape(-1,2)/32768
+    y=r() if f.exists() else sf.read(D/f'{k}.wav',start=int(max(0,t-10)*48000),frames=24*48000)[0];return resample_poly(y.mean(1),1,3).astype(np.float32)
+for q,h in zip(again,voices.heard([cut(*M[q][1:3]) for q in again],a.jobs)):
+    v=share(M[q][4],h)
+    if v>M[q][0]:M[q]=(v,*M[q][1:5],h.strip())
 M.sort(key=lambda m:m[0]);low=[m for m in M if m[0]<.6]
 print(len(M),'lines,',len(low),'where under 6 words in 10 came through')
 for s,k,t,w,c,h in low:print(f'{s:4.0%}  part {k} {int(t)//60}:{int(t)%60:02}  {w}: {c}  | heard: {h[:90]}')
