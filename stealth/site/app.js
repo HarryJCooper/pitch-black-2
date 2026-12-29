@@ -45,7 +45,7 @@ async function start(i){
   for(;i<Hush.levels.length;i++){
     const s=save.at?.[i]||{stones:0,boots:1,heard:[]};game.store={...s};game.heard=new Set(s.heard);game.falls=0;save.level=i;(save.at||={})[i]=s;keep();
     $('place').textContent=(i+1)+'. '+Hush.levels[i].title;$('where').textContent=$('place').textContent;$('say').textContent=$('place').textContent;
-    mixer.fader.gain.setTargetAtTime(1,ctx.currentTime,.1);if(!save.taught)await teach(mine);if(mine!==token)return;const p=game.load(i);loop();
+    mixer.fader.gain.setTargetAtTime(1,ctx.currentTime,.1);if(!save.taught)await teach(mine);if(mine!==token)return;await game.prepare(i);if(mine!==token)return;const p=game.load(i);loop();
     await p;if(mine!==token)return;
     save.at[i+1]={stones:game.store.stones,boots:game.store.boots,heard:game.store.heard};keep();
   }

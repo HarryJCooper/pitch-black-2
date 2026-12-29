@@ -9,12 +9,18 @@ const {clamp,hyp}=typeof W!=='undefined'?W:{},EAR=1.6;
 class Mixer{
   constructor(ctx,clips,pb,o){Object.assign(this,{ctx,clips,pb,...o});this.srcs=new Set();this.zoom=0;this.focus=0;this.doors=[];}
   G(v=1,to){const g=this.ctx.createGain();g.gain.value=v;if(to)g.connect(to);return g;}
-  enter(world){
-    for(const s of [...this.srcs])s.stop(.3);
-    this.world=world;const S=world.scene(),m=world.me;
+  // The place as the engine wants it: made once, so that what it worked out beforehand still counts when you get there.
+  scene(world){
+    if(world.asked)return world.asked;const S=world.scene(),m=world.me;
     // Holding your breath: what you face comes forward and the rest drops back.
     const own=S.rule;S.rule=(a,q,e)=>{own?.(a,q,e);const z=this.zoom;if(!z||!a.air||q.voice)return;const t=Math.atan2(q.x-m.x,-(q.z-m.z))-m.h,off=Math.abs(Math.atan2(Math.sin(t),Math.cos(t))),k=Math.exp(-Math.pow(off/.55,2));a.air.loss=a.air.loss.map(l=>l+z*(7-13*k));if(a.wall)a.wall.loss=a.wall.loss.map(l=>l+z*(7-11*k));};
-    this.pb.load({...S,listener:{x:m.x,z:m.z,h:m.h}});this.doors=world.doors.map(d=>d.ajar);this.under=0;this.pb.dive(0);
+    return world.asked={...S};
+  }
+  prepare(world){return this.pb.prepare?.(this.scene(world));}
+  enter(world){
+    for(const s of [...this.srcs])s.stop(.3);
+    this.world=world;const S=this.scene(world),m=world.me;
+    S.listener={x:m.x,z:m.z,h:m.h};this.pb.load(S);this.doors=world.doors.map(d=>d.ajar);this.under=0;this.pb.dive(0);
     // Rain falls on whatever is under the sky, and draws it: the walls, the kerb, a tin roof on a shed.
     const r=world.L.rain;this.rain?.stop(.4);this.rain=r?PBRain.fall(this.pb,{hard:r.hard??.5,g:r.g??1,cover:0}):null;this.rainG=r?.g??1;
   }
