@@ -1094,5 +1094,21 @@
   "engine": "voxcpm",
   "seconds": 5.24,
   "similar": 0.992
+ },
+ "f_ease": {
+  "speaker": "finn",
+  "text": "That's a shut door. Walk into it, slowly, and it'll give. When the hinge starts to climb, stop. Let it settle, then push on.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 8.25,
+  "similar": 0.991
+ },
+ "h_ease": {
+  "speaker": "finn",
+  "text": "Face the door and keep walking. When the hinge complains, wait a second, then push again.",
+  "take": 2,
+  "engine": "voxcpm",
+  "seconds": 5.31,
+  "similar": 0.993
  }
 }
