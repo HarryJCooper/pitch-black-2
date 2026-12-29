@@ -343,3 +343,14 @@ Checked directly and **excluded** under the licence, availability, or measured-d
 - **PhD Thesis Data (`https://zenodo.org/records/3923081`) & Singing in Virtual Spaces (`https://zenodo.org/records/25213820`):** Simulated BRIRs/RIRs.
 - **Freesound `Tim_Verberne` pack `30310` (`IR_ST_Courtyard_02`, `IR_ST_Street_03`, `IR_ST_Tunnel_02`):** Explicitly described on Freesound as *"A digitally modelled impulse response of a location."*
 - **OpenSLR SLR28 (`https://www.openslr.org/28/`):** Listed as Apache 2.0 on OpenSLR, but mixes simulated RIRs with repackaged third-party corpora (RWCP, REVERB Challenge, AIR) whose individual upstream licences were not all independently cleared here (AIR itself is listed directly under MIT in #5).
+
+## Wide, low open places
+
+An agent looked for a real road, yard or square about 30 m across with walls about 9 m high. Nothing fits closely. No open recordings with sizes were found, and the well-known papers on wide streets are behind paywalls.
+
+- **Palace of Charles V, Granada.** Round court, 30 m across, open part 13.7 m high on average, two storeys of galleries. T30 2.25 s at 500 Hz and 2.24 s at 1 kHz (Almagro-Pastor et al. 2022, Acoustics 4, 800, CC BY 4.0). Best of what was found; check-round.py uses it.
+- **Ronda bullring.** Ring 60 m across. T30 1.99 s at 500 Hz and 1.96 s at 1 kHz (Buildings 2024, 14, 298, table 3). The wall height is not published.
+- **Shenyang palace courtyards.** 105 by 25 m with 2.7 m walls, 115 by 21 m with 3.8 m walls, 69 by 68 m with 2.5 m walls. Early decay about .8 to 1.2 s at 500 Hz and 1 kHz, with a wide spread (Applied Sciences 2020, 10, 1279, figure 4, by eye). Taller halls stand round them, so the walls alone don't describe them.
+- **Korean flats, zone Z2-3.** Two short blocks 12 m high, about 17 m apart on the paper's plan, open at both ends. Decay about .96, 1.07, .92 and .79 s at 500 Hz to 4 kHz (Yang, Kang and Kim 2017, figure 8, by eye). Not wide and low.
+
+Only the numbers above were checked against the papers. **The agent's report can't be trusted without the paper:** its table of levels for the Granada court has nothing in common with the printed one, some of its other rows aren't in the paper at all, and it quoted captions that don't exist. Check every number an agent copies.
