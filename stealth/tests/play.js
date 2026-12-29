@@ -48,7 +48,7 @@ class Player{
     if(this.waitT>0){this.waitT-=dt;if(this.z===undefined)this.z=world.rand()<.4;if(this.z&&m.air>.45&&this.waitT>.4)k.Z=true;return;}this.z=undefined;
     const q=this.plan[0];if(!q){k.F=false;return;}
     if(q.until){if(q.until(g))this.plan.shift();return;}
-    if(q.door!==undefined){const d=w.doors[q.door];
+    if(q.door!==undefined){const d=w.doors[q.door];if(g.now?.who==='finn')return;
       // Most people lean on it, and stop when they hear the hinge wind up.
       if(!d.open&&(q.ease??=world.rand()<(this.o.ease??.8))&&(q.tried=(q.tried||0)+dt)<12){const a=this.turnTo(d.dir==='ns'?m.x:d.x,d.dir==='ns'?d.z:m.z);if(Math.abs(a)>.4){if(!g.turning)k[a<0?'L':'R']=true;return;}if(g.turning)return;
         if(this.rest?d.tight>.12:d.tight>(q.nerve??=rnd(.72,1.04))){this.rest=true;k.Z=m.air>.5;}else{this.rest=false;k.F=true;}return;}
