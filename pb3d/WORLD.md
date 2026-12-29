@@ -80,6 +80,37 @@ world.play('clicks', {follow: listener, guide: true, clear: true});
 
 In `tests/follow.cjs` a walker who can't see goes towards the voice and does nothing else, wrong by up to 20 degrees each time. They reach an ordinary voice from 26 of 75 hidden places, and one with `guide` from all 75.
 
+## Clicks that show you the room
+
+```js
+world.click();                                    // the player's own tongue click
+world.click({x: 4, z: -6, facing: 0, guide: true, clear: true});   // somebody else's
+```
+
+One click brings back one answer from each surface in plain view: from where it really is, at its own time, with what it is made of taken off. It returns `{sound, answers}`, nearest and loudest first, each with `x`, `z`, `len` (there and back, in metres), `wait` in seconds and `mat`, so a lesson can ask "which side is the wall?" and know.
+
+- An open doorway is not silent. The wall on either side still answers, about 14 dB weaker and duller, and whatever is through it answers later. A door easing open goes from one to the other.
+- Cloth sends back about 13 dB less than plaster. A room with `dead: true` sends back nothing.
+- The player's click goes where they face, so turning to a wall makes it louder.
+- What the room does afterwards is still there, underneath, and tells its size.
+
+`easy` is one setting for the whole thing: 1, where it starts, for somebody new, 0 for as in life, and anything between as they learn. In life a wall you could touch answers after 6 thousandths of a second and some 20 dB under your own click, and beginners hear next to nothing in it. Each part can be set by itself:
+
+| | at `easy: 1` | what it does |
+|---|---|---|
+| `stretch` | 4 | every answer waits this many times longer. One number for all, so nearer is always sooner |
+| `lift` | 17 dB (6 for somebody else's click) | answers louder |
+| `self` | 8 dB | the player's own click quieter |
+| `dip` | 9 dB | everything else quieter around 4 kHz until the last answer is in, a tenth of a second or two |
+
+The direction is never touched, because that is the lesson.
+
+`skill` is how good the clicker is: 1 is a blind expert's click, sharp and high, 0 a beginner's, longer, lower and 10 dB quieter. The player starts at 0, everybody else at 1. `sound` puts a recording in its place. `PBWorld.tongue(ctx, skill)` gives the click by itself.
+
+Leave about a second between clicks. Guards hear it only if you ask `world.hears` as for any other sound.
+
+To teach it: one big bare wall within two metres, there and then gone, in a plain room and not a dead one. Then which side it is on, then doorways and the size of rooms. Leave posts, and hard against soft, for later. The figures are in `realism/PAPERS.md`; checked in `tests/click.cjs` and `tests/faces.cjs`, not yet by ear.
+
 ## Rain
 
 Rain lets a blind person hear the shape of a place all at once: the path, the hedge, the car, the roof overhead. `rain.js` (load it after `world.js`) does this from the map you already have.

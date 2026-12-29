@@ -1,0 +1,12 @@
+/* What a click brings back, over twelve places from the games: the nearest wall is where it is, and nothing leaps as you walk.   node tests/faces.cjs [WORLD_JS] */
+const fs=require('fs'),path=require('path'),assert=require('assert');global.document={currentScript:{src:'file:///x/a.js'}};global.location={href:'file:///x/'};
+const Space=new Function(fs.readFileSync(process.argv[2]||path.join(__dirname,'../pb3d/world.js'),'utf8')+';return PBSpace.Space')();
+let seed=5;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,places=require('./places.json');let N=0,far=0,worstD=0,steps=0,over=0,worst=[0],T=0,slow=0,most=0;
+places.forEach((world,k)=>{const s=new Space(world,1);for(const d of s.doors)if(k%2)s.door(d.id,1);
+  const side=p=>{const t=process.hrtime.bigint(),L=s.clicked(p,p,1),ms=Number(process.hrtime.bigint()-t)/1e6;T+=ms;slow=Math.max(slow,ms);most=Math.max(most,L.length);const S={};let all=0;for(const a of L){assert(a.loss.every(Number.isFinite)&&a.len>0);const e=(10**(-a.loss[1]/20)/Math.hypot(1.5,a.len))**2,q=a.ax+a.s;S[q]=(S[q]||0)+e;all+=e}return{L,S,all}};
+  for(let i=0;i<14;i++){const r=s.rooms[Math.floor(rnd()*s.rooms.length)],p={x:r.x[0]+.4+(r.x[1]-r.x[0]-.8)*rnd(),z:r.z[0]+.4+(r.z[1]-r.z[0]-.8)*rnd()};if(!s.clear(p.x,p.z,.3)||r.round||r.dead||r.open)continue;
+    /* straight ahead on each side: as far as looking says */
+    const F=s.faces(p),A=s.around(p.x,p.z);for(const [ax,sg,n] of [['x',-1,'left'],['x',1,'right'],['z',-1,'front'],['z',1,'back']]){const w=ax==='x'?'z':'x',f=F.filter(f=>f.ax===ax&&f.s===sg&&p[w]>=f.lo&&p[w]<=f.hi&&(!f.by||f.k>.99)&&!(f.by&&f.high<2)).map(f=>(f.at-p[ax])*sg).sort((a,b)=>a-b)[0];if(f===undefined||A[n]>20||A[n]<.35)continue;N++;const d=Math.abs(f-A[n]);if(d>.25)far++;worstD=Math.max(worstD,d)}
+    const t=rnd()*6.283;let was=null;for(let j=0;j<120;j++){const q={x:p.x+Math.sin(t)*j*.02,z:p.z+Math.cos(t)*j*.02};if(!s.clear(q.x,q.z,.3))break;const v=side(q);if(was){steps++;const loud=Math.max(v.all,was.all),c=Math.max(...['x-1','x1','z-1','z1'].map(o=>Math.abs((v.S[o]||0)-(was.S[o]||0))/loud));if(c>.12){over++}if(c>worst[0])worst=[c,k,q.x.toFixed(2),q.z.toFixed(2)]}was=v}}});
+console.log(`${N} walls straight ahead, ${far} not where they should be (worst ${worstD.toFixed(2)} m); ${steps} steps of 2 cm, ${over} change a side by over an eighth of the whole, worst ${worst.join(' ')}; ${(T/steps).toFixed(2)} ms a click, slowest ${slow.toFixed(1)}, most answers ${most}`);
+assert(N>300&&!far&&!over&&T/steps<3);console.log('ok');

@@ -12,4 +12,9 @@ for(let m=0;m<40;m++){const cover=[];let x=0,z=0;for(let i=0;i<7;i++){const w=ha
   const s=new Space({cover,rooms,doors},1),air=q=>cover.some(r=>q.x>r[0]&&q.x<r[1]&&q.z>r[2]&&q.z<r[3]);
   for(const way of ['x','z'])for(let n=0;n<700;n++){const a={x:half(all[0],all[1]),z:half(all[2],all[3])},b={...a};b[way]+=half(1,12);let ok=true;const len=Math.hypot(a.x-b.x,a.z-b.z);for(let k=0;k<=len*5&&ok;k++)for(const [i,j] of [[-.4,-.4],[-.4,.4],[.4,-.4],[.4,.4]])if(!air({x:a.x+(b.x-a.x)*k/(len*5)+i,z:a.z+(b.z-a.z)*k/(len*5)+j})){ok=false;break}
     if(!ok)continue;const r=s.route(s.from(a),b),L=r?r.loss[1]+20*Math.log10(Math.max(1,r.len)/Math.max(1,len)):99;N++;if(L>8)bad++;if(L>worst){worst=L;at=`map ${m}: ${a.x},${a.z} to ${b.x},${b.z}`}}}
-console.log(`${N} pairs in plain sight, ${bad} too quiet, worst ${worst.toFixed(1)} dB (${at})`);assert(N>2000&&!bad);console.log('ok');
+console.log(`${N} pairs in plain sight, ${bad} too quiet, worst ${worst.toFixed(1)} dB (${at})`);assert(N>2000&&!bad);
+/* and a real one, the market of episode 2: the listening post in the lane, where the sound clips several corners in a row, each only just */
+{const m=require('./market.json');for(const r of Object.values(m.rooms))r.test=new Function('x','z','return '+r.where);const s=new Space(m,1),post={x:-22,z:-1};let deep=0;
+  for(let x=-21.5;x<=-19.5;x+=.25)for(let z=-22;z<=-20;z+=.25){const r=s.route(s.from({x,z}),post);if(!r)continue;const l=r.loss.map(v=>v+20*Math.log10(r.len/Math.hypot(x-post.x,z-post.z)));if(x===-20.5&&z===-21)console.log('the listening post loses',l.map(v=>v.toFixed(1)).join(' '),'dB');if(s.see({x,z},post))deep=Math.max(deep,l[0])}
+  console.log('and at most',deep.toFixed(1),'dB of its bass from anywhere near there in plain sight');assert(deep<10.5)}
+console.log('ok');
