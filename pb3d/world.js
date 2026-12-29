@@ -134,7 +134,7 @@ const PBSpace=(()=>{
       for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const v=this.see(N[i],N[j])||this.#alongside(N[i],N[j]);if(v){N[i].to.push(edge(N[i],N[j],v));N[j].to.push(edge(N[j],N[i],v))}}}
     in(b,x,z,m=0){return x>=b.x[0]+m&&x<=b.x[1]-m&&z>=b.z[0]+m&&z<=b.z[1]-m}
     /* the room at a point; the nearest one if the point is in a wall */
-    at(x,z){if(this.cover)return this.rooms.find(r=>r.test(x,z))||this.rooms.at(-1);let best=null,far=1e9;for(const r of this.rooms){const d=hyp(Math.max(r.x[0]-x,0,x-r.x[1]),Math.max(r.z[0]-z,0,z-r.z[1]));if(d<far-1e-6){far=d;best=r}}return best}
+    at(x,z){if(this.cover)return this.rooms.find(r=>r.test(x,z))||this.rooms.at(-1);let best=null,far=1e9;for(let i=0,R=this.rooms,n=R.length;i<n;i++){const r=R[i],rx=r.x,rz=r.z,dx=x<rx[0]?rx[0]-x:x>rx[1]?x-rx[1]:0,dz=z<rz[0]?rz[0]-z:z>rz[1]?z-rz[1]:0;if(!dx&&!dz){if(far>1e-6)return r;continue}const d=!dx?dz:!dz?dx:hyp(dx,dz);if(d<far-1e-6){far=d;best=r}}return best}
     ground(x,z){for(const p of this.patches){if(Array.isArray(p.x)?this.in(p,x,z):hyp(p.x-x,p.z-z)<=(p.r??.8))return p.floor}return this.at(x,z)?.floor}
     /* does a body fit here? Doors less than half open are in the way */
     clear(x,z,body=.25){if(this.props.some(p=>!p.leaf&&this.in(p,x,z,-body)))return false;if(this.rooms.some(r=>r.round?((x-(r.x[0]+r.x[1])/2)/((r.x[1]-r.x[0])/2-body))**2+((z-(r.z[0]+r.z[1])/2)/((r.z[1]-r.z[0])/2-body))**2<=1:this.in(r,x,z,body)))return true;return this.doors.some(d=>d.open>=.5&&this.in({x:d.across==='x'?d.span:[d.deep[0]-body,d.deep[1]+body],z:d.across==='x'?[d.deep[0]-body,d.deep[1]+body]:d.span},x,z,0)&&Math.abs((d.across==='x'?x:z)-d.at[d.across])<=Math.max(.1,d.w/2-body))}
@@ -178,8 +178,12 @@ const PBSpace=(()=>{
       else{if(!this.#between(a,o,b,dx,dz,d)||!this.#facing(a,o,b,true,dx,dz,d))return out;x0=fLoX;z0=fLoZ;x1=fHiX;z1=fHiZ;u=clamp((((o.x[0]+o.x[1])/2-ax)*dx+((o.z[0]+o.z[1])/2-az)*dz)/d/d,.02,.98)}
       /* how far round each edge is, in the measure the sum uses. Less than nothing on the other side of the straight line */
       /* exactly in line with a wall's edge, and past the end of it: the wall is not in the way */const lit=o.wall&&dx*o.wall.z-dz*o.wall.x<=0?-1:1;
-      let k0=dx*(z0-az)-dz*(x0-ax),r0=hyp(x0-ax,z0-az)+hyp(x0-bx,z0-bz)-d,v0=(k0>-1e-6&&k0<1e-6?lit:k0>0?1:k0<0?-1:0)*Math.sqrt(r0>0?r0:0),v1;
-      if(o.wall){v1=dx*o.wall.z-dz*o.wall.x>0?99:-99}else{let k1=dx*(z1-az)-dz*(x1-ax),r1=hyp(x1-ax,z1-az)+hyp(x1-bx,z1-bz)-d;v1=(k1>-1e-6&&k1<1e-6?lit:k1>0?1:k1<0?-1:0)*Math.sqrt(r1>0?r1:0)}
+      let v0,v1;
+      if(!door&&!o.wall){const k0=dx*(z0-az)-dz*(x0-ax),k1=dx*(z1-az)-dz*(x1-ax);
+        if(k0<=-1e-6||k0>=1e-6)v0=fLoF;else{const r0=hyp(x0-ax,z0-az)+hyp(x0-bx,z0-bz)-d;v0=lit*Math.sqrt(r0>0?r0:0)}
+        if(k1<=-1e-6||k1>=1e-6)v1=fHiF;else{const r1=hyp(x1-ax,z1-az)+hyp(x1-bx,z1-bz)-d;v1=lit*Math.sqrt(r1>0?r1:0)}}
+      else{let k0=dx*(z0-az)-dz*(x0-ax),r0=hyp(x0-ax,z0-az)+hyp(x0-bx,z0-bz)-d;v0=(k0>-1e-6&&k0<1e-6?lit:k0>0?1:k0<0?-1:0)*Math.sqrt(r0>0?r0:0);
+        if(o.wall){v1=dx*o.wall.z-dz*o.wall.x>0?99:-99}else{let k1=dx*(z1-az)-dz*(x1-ax),r1=hyp(x1-ax,z1-az)+hyp(x1-bx,z1-bz)-d;v1=(k1>-1e-6&&k1<1e-6?lit:k1>0?1:k1<0?-1:0)*Math.sqrt(r1>0?r1:0)}}
       /* a door leaf hangs on the wall, so nothing gets round that end of it */if(o.leaf?.across){const lx=o.leaf.across==='x',lm=o.leaf.mid,e0=lx?z0-lm:x0-lm,e1=lx?z1-lm:x1-lm,i=(e0<0?-e0:e0)<(e1<0?-e1:e1)?0:1,t=i?v0:v1,w=i?v1:v0;if(w*t>0&&(w<0?-w:w)<(t<0?-t:t)&&!on)return out;if(i)v1=w<t?-99:99;else v0=w<t?-99:99}
       if(v0>v1){const t=v0;v0=v1;v1=t}if(only==='top'){v0=-99;v1=99}if(!door&&!o.wall&&(v0>1.5||v1<-1.5))return out;
       const top=o.high??99,A=u*d,B=d-A,up=top-(ay+(by-ay)*u);let h=99;if(!(top>50||only==='side'||only==='beside')){const rh=hyp(A,top-ay)+hyp(B,top-by)-hyp(d,ay-by);h=(up>0?1:up<0?-1:0)*Math.sqrt(rh>0?rh:0)}
@@ -472,10 +476,13 @@ const PBSpace=(()=>{
         for(const p of this.props){if(p.high<1.4||p[w][1]-p[w][0]<1.2||e[w]<p[w][0]||e[w]>p[w][1])continue;const f=p[ax][s<0?1:0],d=(f-e[ax])*s;if(d>.05&&d<o.d)o={ax,s,at:f,d,lo:p[w][0],hi:p[w][1],mat:p.mat,prop:p}}
         return o})}
     /* how much of each of them one sound can use: the place it would bounce has to be there, and in plain view of both. The edge of an opening is a blend a few tens of centimetres wide, as it is for real sound */
-    bounce(sides,e,q){return sides.map(o=>{const {ax,s,at}=o,w=ax==='x'?'z':'x',a=(at-e[ax])*s,b=(at-q[ax])*s;if(b<=0||a<=0)return 0;const u=a/(a+b),c=e[w]+(q[w]-e[w])*u,m=.35,hit=(lo,hi)=>clamp((Math.min(c-lo,hi-c)+m)/(2*m),0,1);let k=o.prop?hit(o.lo,o.hi):1;
-        if(!o.prop){for(const d of this.doors)if(d.across===w&&Math.abs(d.at[ax]-at)<=Math.abs(d.deep[1]-d.deep[0])/2+.3)k*=1-d.open*hit(d.span[0],d.span[1]);
-          for(const r of this.rooms)if(r!==this.at(e.x,e.z)&&this.in(r,ax==='x'?at+s*.3:c,ax==='x'?c:at+s*.3))if(!this.doors.some(d=>d.a===r.id||d.b===r.id))k=0} /* rooms that run into each other have no wall there */
-        if(k<.02)return 0;const P={[ax]:at-s*.06,[w]:clamp(c,o.lo+.05,o.hi-.05),y:EAR},hide=(x,y)=>this.props.some(p=>p!==o.prop&&this.#blocks(p,x,y));return hide(e,P)||hide(q,P)?0:k})}
+    bounce(sides,e,q){const here=this.at(e.x,e.z),D=this.doors,R=this.rooms,P0=this.props,out=new Array(sides.length);
+      for(let i=0;i<sides.length;i++){const o=sides[i],ax=o.ax,s=o.s,at=o.at,xAx=ax==='x',w=xAx?'z':'x',a=(at-(xAx?e.x:e.z))*s,b=(at-(xAx?q.x:q.z))*s;if(b<=0||a<=0){out[i]=0;continue}
+        const ew=xAx?e.z:e.x,c=ew+((xAx?q.z:q.x)-ew)*(a/(a+b)),m=.35,d1=c-o.lo,d2=o.hi-c;let k=o.prop?clamp(((d1<d2?d1:d2)+m)/(2*m),0,1):1;
+        if(!o.prop){for(let j=0;j<D.length;j++){const d=D[j];if(d.across===w){const da=d.at[ax]-at,dd=d.deep[1]-d.deep[0];if((da<0?-da:da)<=(dd<0?-dd:dd)/2+.3){const s1=c-d.span[0],s2=d.span[1]-c;k*=1-d.open*clamp(((s1<s2?s1:s2)+m)/(2*m),0,1)}}}
+          const px=xAx?at+s*.3:c,pz=xAx?c:at+s*.3;for(let j=0;j<R.length;j++){const r=R[j];if(r!==here&&this.in(r,px,pz)){let hasD=false;for(let l=0;l<D.length;l++)if(D[l].a===r.id||D[l].b===r.id){hasD=true;break}if(!hasD)k=0}}} /* rooms that run into each other have no wall there */
+        if(k<.02){out[i]=0;continue}const cw=clamp(c,o.lo+.05,o.hi-.05),P=xAx?{x:at-s*.06,z:cw,y:EAR}:{x:cw,z:at-s*.06,y:EAR};let hid=false;
+        for(let j=0;j<P0.length;j++){const p=P0[j];if(p!==o.prop&&(this.#blocks(p,e,P)||this.#blocks(p,q,P))){hid=true;break}}out[i]=hid?0:k}return out}
     /* What a single click brings back: every flat surface in plain view of p, as strips. A door standing open is a gap between two of them, and what is beyond it a strip of its own */
     faces(p){const key=[p.x,p.z,this.version].join();if(this.seen?.key===key)return this.seen.F;
       const far=60,e={x:p.x,z:p.z},ray=t=>{const X=Math.sin(t),Z=-Math.cos(t),b={x:e.x+X*far,z:e.z+Z*far},parts=[];
