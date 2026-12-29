@@ -101,7 +101,7 @@ const PBSpace=(()=>{
     #nodes(){const N=[],add=(x,z,door,edge)=>N.push({x,z,door,edge:edge||door});this.edges=this.props.filter(p=>p.high>.3&&p.part!==0);
       for(const d of this.doors){const i=Math.min(.12,d.w*.2),deep=d.deep[1]-d.deep[0]>.5?[d.deep[0]+.08,d.deep[1]-.08]:[d.mid];for(const s of [d.span[0]+i,d.span[1]-i])for(const m of deep)d.across==='x'?add(s,m,d):add(m,s,d)}
       for(const p of this.props)if(p.high>1.4&&p.part!==0)for(const x of [p.x[0]-.15,p.x[1]+.15])for(const z of [p.z[0]-.15,p.z[1]+.15])if(this.clear(x,z,0))add(x,z,null,p);
-      const air=this.cover||this.rooms;air.forEach((a,i)=>air.forEach((b,j)=>{if(i===j)return;for(const x of a.x)for(const z of b.z)if(x>b.x[0]&&x<b.x[1]&&z>a.z[0]&&z<a.z[1]){const sx=x===a.x[0]?1:-1,sz=z===b.z[0]?1:-1;/* no corner where a third space fills it in */if(air.some(c=>x-sx*.05>c.x[0]&&x-sx*.05<c.x[1]&&z-sz*.05>c.z[0]&&z-sz*.05<c.z[1]))continue;const o={x,z,wall:{x:-sx,z:-sz}};this.edges.push(o);add(x+sx*.12,z+sz*.12,null,o)}}));
+      const air=this.cover||this.rooms;air.forEach((a,i)=>air.forEach((b,j)=>{if(i===j)return;for(const x of a.x)for(const z of b.z)if(x>b.x[0]&&x<b.x[1]&&z>a.z[0]&&z<a.z[1]){const sx=x===a.x[0]?1:-1,sz=z===b.z[0]?1:-1;/* no corner where a third space fills it in */if(air.some(c=>x-sx*.05>c.x[0]&&x-sx*.05<c.x[1]&&z-sz*.05>c.z[0]&&z-sz*.05<c.z[1]))continue;if(this.edges.some(o=>o.wall&&o.x===x&&o.z===z&&o.wall.x===-sx&&o.wall.z===-sz))continue;const o={x,z,wall:{x:-sx,z:-sz}};this.edges.push(o);add(x+sx*.12,z+sz*.12,null,o)}}));
       this.nodes=N;N.forEach((n,i)=>{n.i=i;n.to=[]});for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const v=this.see(N[i],N[j]);if(v){N[i].to.push([N[j],v]);N[j].to.push([N[i],v])}}}
     in(b,x,z,m=0){return x>=b.x[0]+m&&x<=b.x[1]-m&&z>=b.z[0]+m&&z<=b.z[1]-m}
     /* the room at a point; the nearest one if the point is in a wall */
@@ -132,7 +132,7 @@ const PBSpace=(()=>{
       else if(o.wall){e=[o];u=clamp(((o.x-a.x)*dx+(o.z-a.z)*dz)/d/d,0,1)}
       else{if(!this.#between(a,o,b))return out;const E=this.#facing(a,o,b);if(!E)return out;e=E;u=clamp((((o.x[0]+o.x[1])/2-a.x)*dx+((o.z[0]+o.z[1])/2-a.z)*dz)/d/d,.02,.98)}
       /* how far round each edge is, in the measure the sum uses. Less than nothing on the other side of the straight line */
-      const v=e.map(c=>{const k=dx*(c.z-a.z)-dz*(c.x-a.x);return Math.sign(k||1)*Math.sqrt(Math.max(0,hyp(c.x-a.x,c.z-a.z)+hyp(c.x-b.x,c.z-b.z)-d))});
+      const v=e.map(c=>{const k=dx*(c.z-a.z)-dz*(c.x-a.x);/* exactly in line with a wall's edge, and past the end of it: the wall is not in the way */const lit=o.wall&&dx*o.wall.z-dz*o.wall.x<=0?-1:1;return(Math.abs(k)<1e-6?lit:Math.sign(k))*Math.sqrt(Math.max(0,hyp(c.x-a.x,c.z-a.z)+hyp(c.x-b.x,c.z-b.z)-d))});
       if(o.wall){const side=dx*o.wall.z-dz*o.wall.x>0;v[1]=side?99:-99}/* a door leaf hangs on the wall, so nothing gets round that end of it */if(o.leaf?.across){const n=o.leaf.across==='x'?'z':'x',i=Math.abs(e[0][n]-o.leaf.mid)<Math.abs(e[1][n]-o.leaf.mid)?0:1,t=v[1-i];if(v[i]*t>0&&Math.abs(v[i])<Math.abs(t)&&!on)return out;v[i]=v[i]<t?-99:99}if(v[0]>v[1])v.reverse();if(!door&&!o.wall&&(v[0]>1.5||v[1]<-1.5))return out;
       const top=o.high??99,A=u*d,B=d-A,up=top-(ay+(by-ay)*u),h=top>50?99:Math.sign(up)*Math.sqrt(Math.max(0,hyp(A,top-ay)+hyp(B,top-by)-hyp(d,ay-by)));
       /* a solid right-angled corner passes on more than a thin edge would, because sound also slides along its two faces (the wedge term of Kouyoumjian and Pathak) */
@@ -497,6 +497,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);return new World(ctx,o)}
-  return{create,World,ring,reply,wire,cutoff,version:'2.18.1'};
+  return{create,World,ring,reply,wire,cutoff,version:'2.18.2'};
 })();
 globalThis.PBWorld=PBWorld;
