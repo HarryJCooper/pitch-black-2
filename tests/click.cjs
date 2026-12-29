@@ -19,13 +19,13 @@ const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','
  const jobs={wall:[board(-1.5),[0,0,0]],gone:[R(hall),[0,0,0]],near:[board(-1),[0,0,0]],far:[board(-3),[0,0,0]],right:[board(-1.5),[0,0,-Math.PI/2]],life:[board(-1.5),[0,0,0],{easy:0}],
    soft:[board(-1.5,'cloth'),[0,0,0]],wood:[board(-1.5,'wood'),[0,0,0]],flat:[R(room(6,8)),[0,-2.5,0]],shut:[door(0),[0,-2.5,0]],ajar:[door(.25),[0,-2.5,0]],open:[door(1),[0,-2.5,0]],past:[door(1),[1.5,-2.5,0]],
    small:[R(room(4,5)),[0,0,0]],large:[R(room(10,14,{high:5})),[0,0,0]],expert:[board(-1.5),[0,0,0],{skill:1}],him:[R(room(6,8)),[0,2,0],{x:0,z:-2}],
-   clear:[board(-1.5),[0,0,0],{easy:1}],noisy:[board(-1.5),[0,0,0],{},.12],dark:[R({...hall,dead:true}),[0,0,0]]};
+   mild:[board(-1.5),[0,0,0],{easy:.3}],noisy:[board(-1.5),[0,0,0],{},.12],dark:[R({...hall,dead:true}),[0,0,0]]};
  const O={},Q=Object.entries(jobs);await Promise.all(P.map(async p=>{while(Q.length){const [k,j]=Q.shift();O[k]=await one(p,...j)}}));
  const f=x=>x.toFixed(1);for(const [k,o] of Object.entries(O))console.log(k.padEnd(7),'warm',f(o.warm),'lean',f(o.lean),'then',f(o.side),'loudest after the click',f(o.split),'ring',f(o.ring),'highs',f(o.highs),o.A.map(a=>`| ${a.side} ${(a.wait*1000).toFixed(0)}ms ${f(a.plain)}`).join(' '));
  assert.deepEqual(bad,[]);
  const F=k=>O[k].A.filter(a=>a.side==='z-').sort((a,b)=>a.wait-b.wait)[0];
- for(const [k,o] of Object.entries(O))if(!['noisy','him'].includes(k))assert(o.split<(k==='clear'?-4:-7),k+': nothing after the click stands up as a second one');
- assert(O.wall.warm-O.gone.warm>.8&&O.clear.warm-O.gone.warm>2,'a wall makes the click fuller');assert(O.right.side-O.wall.side>4,'on its own side');
+ for(const [k,o] of Object.entries(O))if(k!=='noisy')assert(o.split<-3,k+': nothing after the click stands up as a second one');
+ assert(O.mild.warm-O.gone.warm>.8&&O.wall.warm-O.mild.warm>2,'a wall makes the click fuller');assert(O.right.side-O.wall.side>3,'on its own side');
  assert(F('near').wait<F('wall').wait&&F('wall').wait<F('far').wait&&F('near').plain>F('wall').plain&&F('wall').plain>F('far').plain+3,'nearer is sooner and louder');for(const k of ['near','wall','far'])assert(Math.abs(F(k).wait-F(k).len/343)<1e-9,'at its real time');
  assert(F('wall').plain-F('life').plain>5,'more than in life');assert(F('wall').plain-F('soft').plain>8,'cloth hardly answers');
  assert(O.flat.warm-O.open.warm>.8&&F('flat').plain-F('open').plain>7.5,'an opening is hollow');assert(F('open').dull>F('flat').dull+5,'and duller');

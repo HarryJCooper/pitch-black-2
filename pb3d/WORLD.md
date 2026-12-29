@@ -97,17 +97,17 @@ One click brings back one answer from each surface in plain view: from where it 
 
 You hear one click, whose sound changes because of what is around you, and never a click and then a copy of it. (The first version made the answers later and louder than life. Harry: "it sounds like a bad delay effect".) So each answer comes at its real time, a few thousandths of a second for a wall in reach, is spread out as a rough wall spreads it, is warmer than the click, and stays under it. A wall close by makes the click fuller and firmer, a doorway hollow, open space thin.
 
-`easy` is one setting for the whole thing: 0 as in life, .6 where it starts, 1 as clear as it gets while staying one click. Each part can be set by itself:
+`easy` is one setting for the whole thing: 0 as in life, 1, where it starts, as clear as it gets while staying one click. Harry picked 1 by ear out of .3, .6 and 1. Each part can be set by itself:
 
-| | at .6 | what it does |
+| | at 1 | what it does |
 |---|---|---|
-| `lift` | 8 dB (2 for somebody else's click) | answers louder. Only those within about 30 thousandths of a second: walls further off, which could stand apart, stay as in life |
-| `self` | 2 dB | the player's own click quieter |
-| `ring` | 1.9 | how much of the click goes into the room, which is what tells its size |
+| `lift` | 14 dB (4 for somebody else's click) | answers louder. Only those within about 30 thousandths of a second: walls further off, which could stand apart, stay as in life |
+| `self` | 3 dB | the player's own click quieter |
+| `ring` | 2.5 | how much of the click goes into the room, which is what tells its size |
 | `stretch` | 1 | times longer that every answer waits. Leave it at 1: anything more pulls them loose |
 | `dip` | 0 dB | everything else quieter around 4 kHz until the last answer is in |
 
-A wall beside the player is brought up towards one they face, which in life is easier to hear. The direction is never touched.
+A wall beside the player is brought up towards one they face, which in life is easier to hear. In a small room, where answers add up, all of them together are held under the click, and so are those of somebody else's click. The direction is never touched.
 
 `skill` is how good the clicker is: 1 is a blind expert's click, sharp and high, 0 a beginner's, longer, lower and 10 dB quieter. The player starts at 0, everybody else at 1. `sound` puts a recording in its place. `PBWorld.tongue(ctx, skill)` gives the click by itself.
 
