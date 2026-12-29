@@ -5,7 +5,7 @@ const Hush={levels:[]};
 {
 const {World,Guard,RING,clamp,hyp,rnd,pick}=W;
 // Lines of Finn's that land on top of something loud.
-const LIFT={k_find:1.6,c_big:1.6,f_stair:1.2,v_water:1.2,b_edge:1.6,b_clear:2,x_last:1.6};// lines nobody can do without, 4 dB up
+const LIFT={k_find:1.6,c_big:1.6,f_stair:1.2,v_water:1.2,b_edge:1.6,b_clear:2,b_wall:2.6,x_last:1.6};// lines nobody can do without, 4 dB up
 class Stop extends Error{}
 /* What tells one warden from another, and from you. Nobody in this city can see, so people on their rounds make a noise of their own, to know where the walls are and not walk into each other.
    When it stops, they are listening. [how many phrases, shortest gap, longest gap, loudness] */
@@ -142,9 +142,9 @@ class Game{
       if((G.rub=(G.rub??0)-dt)<0){G.rub=.72/G.v*rnd(.96,1.04);this.fx(this.any('st_soft',10),{x:G.x,z:G.z,room:G.room,y:-1.4,g:1.1*Math.min(3,this.loud(G)),ref:2.4,wet:.8,rate:rnd(.9,.96)});if((G.rubs=(G.rubs||0)+1)%2)this.fx('cloth',{follow:G,y:-.5,g:.45*this.loud(G),ref:2,wet:.6,rate:rnd(.8,1)});}}
     else{const a=Math.atan2(m.x-G.x,-(m.z-G.z))-(G.facing||0);G.facing=(G.facing||0)+clamp(Math.atan2(Math.sin(a),Math.cos(a)),-dt*4,dt*4);}
     if(G.quiet||this.now||this.onAir||this.t<(G.hold||0))return;
-    if(G.answer&&this.t>G.answer){G.answer=0;if(G.clicks){this.tongue();G.next=this.t+2.3;}return;}
+    if(G.answer&&this.t>G.answer){G.answer=0;if(G.clicks){this.tongue(1,G,1.4);G.next=this.t+2.3;}return;}
     if(this.t<G.next)return;const d=hyp(G.x-m.x,G.z-m.z);
-    if(G.clicks){this.tongue();G.next=this.t+(G.on?(d<2.7?14:9):d<2.7?6:G.way.length?1.7:2.4);if(!G.calls||(G.n=(G.n||0)+1)%6)return;}
+    if(G.clicks){this.tongue(1,G,1.4);G.next=this.t+(G.on?(d<2.7?14:9):d<2.7?6:G.way.length?1.7:2.4);if(!G.calls||(G.n=(G.n||0)+1)%6)return;}
     if(G.way.length||d<3||this.queue.length)return;const k=this.cycle(G.calls||['o_here','o_here2','o_here3']);this.now=this.speak(k);if(!G.clicks)G.next=this.now.end+(G.on?rnd(13,17):rnd(5.5,8));
   }
   throwStone(side){
@@ -299,7 +299,7 @@ class Game{
     for(const e of w.events.splice(0))this.event(e);
     this.lead(dt);this.voices();this.L.tick?.(this,dt);
     // The world drops well back for Finn, in your ear. For someone who is really there it barely moves, because they are part of it.
-    this.M.frame(dt,0,!!this.now);
+    this.M.frame(dt,0,this.now?this.now.k==='b_wall'?2:1:0);
   }
   /* His own noise. It dulls when his back is turned and stops dead when he has heard something. */
   air(g,dt){
