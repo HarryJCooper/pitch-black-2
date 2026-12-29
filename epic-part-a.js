@@ -815,6 +815,14 @@ PB.epicParts.push(api=>{
     }
     await arch(4,.73,!pass);
     room.stop(.55);rattle.stop(.45);
+    // Out through the arches to the church, with nobody talking. The goods train runs behind the wall and covers you.
+    if(S.world)S.world.part='a';
+    await quietCrossing({
+      rects:[[-1.7,1.7,-9,2],[-9,3,-15,-8],[-9,-4.5,-31,-14],[-6,5,-38,-29.5]],
+      zones:[{name:'East arch',test:(x,z)=>z>-8.5,surface:'stone',stepWet:.3,wall:'brick',room:[.6,.3,2100,.014]},{name:'Covered walk',test:(x,z)=>z>-29.5,surface:'stone',stepWet:.5,room:[1.5,.42,3300,.03]},{name:'Church yard',test:()=>true,surface:'grit',stepWet:.05,open:true,room:[.3,.06,7000,.01]}],
+      start:{x:0,z:.8},goal:{x:3.2,z:-35.6},sound:'ep_bell_air',soundGain:1.5,every:4.6,
+      posts:[{x:-7.6,z:-13},{x:-6,z:-20},{x:-7.4,z:-27},{x:-6,z:-20}],cover:{sound:'ns4_train_roll',end:'ep_cross_signal',x:-13,z:-20,on:[5,6.4],off:[3.4,4.6],g:2},
+      inside:(x,z)=>z<-7&&z>-30,hint:null});
     // Let the last sound of the arch carry into Lantern House.
     w().phase='complete';
   }
@@ -822,7 +830,7 @@ PB.epicParts.push(api=>{
   return{chapters:[
     {id:'epA-flood',after:1,name:'The Floodline',need:()=>['pipe_script','pipe_worn',...V(...calls('f',4,27),/^da_f_/,/^na_f/,/^n3a_f_/,/^h[lrbf]$/,'da_near','dr_flood_gate','nr_cover_pump','nr_cover_stone','nr_watch_listen','nr_watch_there','nr_watch_reset'),...QUIET,'ep_rail_amb','ep_waterpump','ep_archive_paper','chain','tick','no','bump','zin','zout','step0','step1','step2','step3','step4','ep_valve_clunk','ep_flood_amb','ep_water_rise','ns5_water_steady','ep_hatch','lw_crypt','drip0','ns3_wheel_ratchet','ns3_sluice_release','valve_turn0','valve_turn1','valve_turn2','valve_bell','worker_knock0','worker_knock1','grate_lifting','worker_air','vent_opening','ok'],go:flood},
     {id:'epA-rail',after:1,name:'The last train',need:()=>[...V(...calls('r',17),/^na_r(?!0[89]$|_counter$)/,/^n3a_r_/,/^h[lrbf]$/,'da_near','dr_rail_gate','nr_rail_token','nr_cover_train','nr_cover_stone','nr_watch_listen','nr_watch_there','nr_watch_reset'),...QUIET,'platform_step0','paper_fare0','tin_jostle0','tin_open','tin_close','lantern_token','queue_cough0','queue_cough1','ep_rail_amb','ep_clockwork','ep_valve_clunk','medicine_tin0','medicine_tin1','whistle','no','zin','zout','step0','step1','step2','step3','step4','ep_train_pass','ns4_train_roll','ep_cross_signal','ep_platform_creak','market','boot0','boot1','boot2','boot3','boot4','tick','good','bump','ok','ep_archive_paper'],go:rail},
-    {id:'epA-listen',after:3,name:'The listening post',need:()=>[...V(...calls('l',4,5,9,10,15,17,20,21,22,25,26),/^da_l_/,/^na_l/,/^n3a_l_/,/^h[lrbf]$/,'da_near','lw_nearPerson'),
+    {id:'epA-listen',after:3,name:'The listening post',need:()=>[...QUIET,'ns4_train_roll','ep_cross_signal','ep_bell_air',...V('nr_cover_stone','nr_watch_listen','nr_watch_there','nr_watch_reset',...calls('l',4,5,9,10,15,17,20,21,22,25,26),/^da_l_/,/^na_l/,/^n3a_l_/,/^h[lrbf]$/,'da_near','lw_nearPerson'),
       'queue_brass0','queue_turn','queue_count0','queue_count1','paper_fare0','lantern_token','radio_catch','radio_open','radio_cut','radio_jack','blank_pass','queue_bench','tuner0','tuner1','warden_turn','warden_keys0','warden_keys1','ep_factory','ep_valve_clunk','tick','zin','zout','bump','no','ep_clockwork','ep_comms_static','ep_bell_air','ns6_radio_carrier','ep_shutter','ep_archive_paper','chime0','chime1','chime2','boot0','boot1','boot2','boot3','boot4','step0','step1','step2','step3','step4','dial','ok','good'],go:listen},
   ]};
 });

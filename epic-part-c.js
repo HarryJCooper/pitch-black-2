@@ -768,10 +768,19 @@ PB.epicParts.push(({LISTENER,walkTo,quietCrossing,PB,S,store,listenHere,releaseL
      await wait(.396);
    }
    await sayc('b27');await sayc('b28');
+   // Those boots are on the stair, and it is the only way down. The wind across the open landings covers you.
+   const before=S.world;S.world={part:'a',phase:'tower-stair',area:'Tower stair'};
+   await quietCrossing({
+     rects:[[-1.8,1.8,-8,2],[-8,1.8,-12,-7.5],[-8,-4,-24,-11],[-8,4,-29,-23.5],[1,4,-38,-28]],
+     zones:[{name:'Tower stair',test:(x,z)=>z>-7.6,surface:'metal',stepWet:.4,room:[1.5,.42,4300,.03]},{name:'Relay landing',test:(x,z)=>z>-23.6,surface:'metal',stepWet:.35,high:12,room:[2.6,.5,3600,.05]},{name:'Foot of the tower',test:()=>true,surface:'stone',stepWet:.4,room:[1.0,.34,2300,.02]}],
+     start:{x:0,z:.8},goal:{x:2.6,z:-36},sound:'ns6_hatch_locator',soundGain:1.3,every:4.4,
+     posts:[{x:-3,z:-10},{x:-6,z:-16},{x:-5,z:-26},{x:-6,z:-16}],cover:{sound:'ep_wind_tower',x:-9,z:-15,on:[5,6.4],off:[3,4.2],g:2.4},
+     inside:(x,z)=>z<-5.5&&z>-28.5,hint:null});
+   S.world=before;
  }
  const towerClips=['roof_roller_0','roof_roller_1','fountain','lw_market','tower_air','tower_panel','tower_brake0','tower_brake1','tower_plant',
    'ns6_hatch_locator','tower_scrape0','tower_knock0','tower_knock1','tower_knock2','radio_open','radio_cut','radio_jack'];
- const tower={id:'broken-signal-tower',after:7,name:'Broken Signal Tower',need:()=>[...need('b',[...common,...towerClips,'ep_bell_air','ep_comms_static','ns6_radio_carrier','ep_wind_tower','ep_rail_amb','ep_waterpump','tapeon','zin','zout']),...V(/^dc_tower_/,/^nc_b_/,'n3c_tower_flag','nl_tower_route','nb_use','da_near','hf','hl','hr','hb'),'ns_rope_tension','ns3_flag_snap'],async go(){
+ const tower={id:'broken-signal-tower',after:7,name:'Broken Signal Tower',need:()=>[...need('b',[...LISTENER,...common,...towerClips,'ep_bell_air','ep_comms_static','ns6_radio_carrier','ep_wind_tower','ep_rail_amb','ep_waterpump','tapeon','zin','zout']),...V(/^dc_tower_/,/^nc_b_/,'n3c_tower_flag','nl_tower_route','nb_use','da_near','hf','hl','hr','hb'),'ns_rope_tension','ns3_flag_snap'],async go(){
    store.set('epic.towerClamp',false);store.set('epic.towerWindFlag',false);store.set('epic.towerReturnKnown',false);store.set('epic.finnExposed',false);state('tower-intro');PB.setRoom(.4,.11,6900,.018);put(0,0);
    const air=play('ep_rail_amb',{loop:true,x:16,z:-18,y:-18,g:.075,ref:10,wet:.03,rate:.94}),radio=play('ns6_radio_carrier',{loop:true,fix:true,x:.5,z:-.2,g:.055,wet:.01});
    await nc('b_open');await deck();
