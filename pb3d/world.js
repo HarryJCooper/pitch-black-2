@@ -127,7 +127,9 @@ const PBSpace=(()=>{
       if(!far)for(const l of only){let i=0;const at=q=>hyp(q.x-a.x,q.z-a.z);while(i<L.length&&at(L[i].a)<at(l.a))i++;const c=this.#bend(L[i-1]?.b||a,l.o,L[i]?.a||b);for(let k=0;k<3;k++)loss[k]+=c[k]}return{loss,odd}}
     #passed(a,seen,skip,also){return seen.doors.filter(d=>d!==skip&&d!==also).sort((p,q)=>hyp(p.at.x-a.x,p.at.z-a.z)-hyp(q.at.x-a.x,q.at.z-a.z)).map(d=>({o:d,a:d.at,b:d.at}))}
     /* what a straight line loses to the doorways it goes through and the things it only just misses */
-    #graze(a,b,s){const loss=[0,0,0];for(const o of [...s.doors,...this.edges]){const l=this.#bend(a,o,b);for(let i=0;i<3;i++)loss[i]+=l[i]}return loss}
+    #graze(a,b,s){const loss=[0,0,0];for(const o of [...s.doors,...this.edges]){if(this.#aside(a,o,b))continue;const l=this.#bend(a,o,b);for(let i=0;i<3;i++)loss[i]+=l[i]}return loss}
+    /* a corner whose wall lies on the far side of a line that nothing blocks: the wall runs on past one end of the line, or stops short of it, so it takes nothing away */
+    #aside(a,o,b){if(!o.wall)return false;const dx=b.x-a.x,dz=b.z-a.z;return dx*(o.z-a.z)-dz*(o.x-a.x)>0!==dx*o.wall.z-dz*o.wall.x>0}
     #turn(a,n,b){let t=Math.atan2(b.x-n.x,b.z-n.z)-Math.atan2(n.x-a.x,n.z-a.z);t=Math.abs(t)%(2*Math.PI);return t>Math.PI?2*Math.PI-t:t}
     /* every way out from one pair of ears, worked out once and used for all sounds */
     from(p){const key=[p.x,p.z,this.version].join();if(p.tree?.key===key)return p.tree;const N=this.nodes,best=N.map(()=>null),open=[],start={x:p.x,z:p.z,y:p.y,under:p.under||0};
