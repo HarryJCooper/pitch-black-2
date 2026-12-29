@@ -9,6 +9,8 @@ const PBSpace=(()=>{
      A footstep on boards is as loud beneath as beside you in the bass and nearly gone at the top. On stone the knock itself comes through. Carpet leaves the thud */
   /* how much of what a corner takes is taken from the room's ring too */
   const round=l=>l<10?l:10+6*(1-Math.exp((10-l)/6));
+  /* what a shut wooden door stops, as hung. Sound leaks in round its edges, and treble best of all, so a voice behind one is quiet but crisp, where behind a wall it is dull. Between two measured doors: one with a 6 mm gap under it, 19 18 21, and one with seals, 15 18 29 */
+  const HUNG=[12,16,22];
   const FLOORS={wood:[[9,20,38],[-3,10,28]],stone:[[14,30,48],[5,11,18]],carpet:[[10,24,44],[2,24,50]]};
   /* What things are made of, at 250 Hz, 1 kHz and 4 kHz. soak: share of a sound lost each time it bounces. stop: decibels lost going through.
      rough: share of a 1 kHz sound scattered at a bounce instead of mirrored, half that at 250 Hz and twice at 4 kHz.
@@ -79,14 +81,15 @@ const PBSpace=(()=>{
       const n=d.across==='x'?'z':'x',c=d[d.across],lo=a[n][1]<=b[n][0]+.5?a[n][1]:b[n][1],hi=a[n][1]<=b[n][0]+.5?b[n][0]:a[n][0];
       d.span=[c-d.w/2,c+d.w/2];d.deep=[Math.min(lo,hi)-.08,Math.max(lo,hi)+.08];d.mid=(d.deep[0]+d.deep[1])/2}
       d.box=d.across==='x'?{x:d.span,z:d.deep}:{x:d.deep,z:d.span};d.at={x:d.across==='x'?d.x:d.mid,z:d.across==='x'?d.mid:d.z};
-      d.open=d.kind==='gap'?1:clamp(d.open??0,0,1);d.leaf=mat(d.mat??(d.kind==='curtain'?'cloth':'wood')).stop;this.#leaf(d);return d}
+      d.open=d.kind==='gap'?1:clamp(d.open??0,0,1);d.leaf=d.kind==='door'&&(d.mat??'wood')==='wood'?HUNG:mat(d.mat??(d.kind==='curtain'?'cloth':'wood')).stop;this.#leaf(d);return d}
     /* a door that swings into one of its rooms stands out from the wall when open, and is a thing in the way like any other. Bodies pass it: it is there to be heard, not bumped into */
     #hang(d){const r=this.byId[d.swing],n=d.across==='x'?'z':'x';if(!r||(d.swing!==d.a&&d.swing!==d.b))throw new Error(`Door ${d.id}: it can only swing into ${d.a} or ${d.b}`);
       const up=(r[n][0]+r[n][1])/2>d.mid,at=up?d.deep[1]-.06:d.deep[0]+.06,end=at+(up?1:-1)*d.w*.92,e=d.span[d.hinge?1:0]+(d.hinge?.025:-.025);
       return d.stand={leaf:d,high:d.high,mat:d.mat??'wood',[n]:[Math.min(at,end),Math.max(at,end)],[d.across]:[e-.02,e+.02],part:this.#stands(d)}}
     #stands(d){return clamp((d.open-.5)*2,0,1)}
-    /* How much a door lets by. Really it is the width of the gap that counts, and a narrow one holds back the bass least. The games hold back more, so that easing a door open is easier to follow. */
-    #leaf(d){const p=this.push;d.loss=[0,1,2].map(i=>{const shut=d.leaf[i]*(1+[-.12,.1,.4][i]*p);const game=Math.pow(d.open,.8),gap=d.kind==='curtain'?d.open:Math.min(1,2*Math.sin(d.open*Math.PI/4)),real=Math.pow(gap,[.27,.45,.5][i]),k=Math.min(1,p);return -20*Math.log10(Math.max(db(shut),Math.pow(game,k)*Math.pow(real,1-k)))})}
+    /* How much a door lets by: what goes through the leaf and what goes through the gap, added up. It is the width of the gap that counts, and a narrow one holds back the bass least, so the first crack makes the most difference. Pushed, the leaf stops more and the gap a little more, which keeps every step of easing a door open easy to hear.
+       (Up to 2.26 the pushed gap was held back so far that a door did nothing below 4 kHz until it was more than a tenth open) */
+    #leaf(d){const p=this.push,k=Math.min(1,p);d.loss=[0,1,2].map(i=>{const shut=db(d.leaf[i]*(1+.1*p)),gap=d.kind==='curtain'?d.open:Math.min(1,2*Math.sin(d.open*Math.PI/4)),by=Math.pow(Math.max(1e-6,gap),[.27,.45,.5][i]*(1+.3*k));return Math.max(0,-10*Math.log10(shut*shut*(1-gap)+by*by))})}
     door(id,open){const d=this.doors.find(d=>d.id===id);if(!d)throw new Error('No door called '+id);d.open=clamp(open,0,1);this.#leaf(d);if(d.stand){const was=d.stand.part;d.stand.part=this.#stands(d);if(was>0!==d.stand.part>0)this.#nodes()}this.version++;/* the ways a body can walk don't change with it */if(this.path?.of===this.version-1)this.path.of=this.version;return d}
     /* how a room answers: how long it rings, and how loud that is next to the sound itself at one metre. push drives each room away from an ordinary one */
     #sound(r){if(typeof r.open==='string')return outdoors(r,this.push);const p=this.push,X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],H=r.high,V=X*Z*H,walls=2*(X+Z)*H,fl=X*Z,S=walls+2*fl,w=mat(r.open?(r.wall_open??'sky'):r.wall).soak,f=mat(r.floor).soak,c=mat(r.open?'sky':r.roof??r.wall).soak,full=r.full??.03;
@@ -520,6 +523,9 @@ const PBWorld=(()=>{
   const spreads=new WeakMap();
   function spreadOut(ctx,b,i){let l=spreads.get(b);if(!l)spreads.set(b,l=[]);if(l[i])return l[i];const sr=b.sampleRate,x=b.getChannelData(0),K=Math.round(.012*sr),n=x.length+K,o=ctx.createBuffer(1,n,sr),y=o.getChannelData(0),h=new Float32Array(K);let s=17+i*71,low=0,deep=0,a=0,z=0;for(let j=0;j<K;j++){s=(Math.imul(1664525,s)+1013904223)>>>0;h[j]=(s/2147483648-1)*Math.exp(-j/(.0028*sr))*Math.min(1,j/(.0008*sr))}h[0]=.8;
     for(let j=0;j<x.length;j++)if(x[j])for(let k=0;k<K;k++)y[j+k]+=x[j]*h[k];const c=1-Math.exp(-2*Math.PI*800/sr);for(let j=0;j<n;j++){low+=c*(y[j]-low);deep+=c*(low-deep);y[j]=y[j]*.5+deep*6;z+=y[j]*y[j]}for(const v of x)a+=v*v;const g=Math.sqrt(a/(z||1));for(let j=0;j<n;j++)y[j]*=g;return l[i]=o}
+  /* how loud an answer may be next to the click, both by their loudest thousandth of a second, before the ear pulls them apart into two clicks: decibels, by how late it is. From studies of when an echo is first heard as one */
+  const FUSE=[[6,-3],[9,-7],[12,-11],[15,-14],[20,-20],[30,-25],[40,-30],[60,-36]],fused=t=>{t*=1000;if(t<=6)return .708;for(let i=1;i<8;i++)if(t<=FUSE[i][0]){const [a,u]=FUSE[i-1],[b,v]=FUSE[i];return db(-(u+(v-u)*(t-a)/(b-a)))}return .0158},
+    sharp=b=>{const x=b.getChannelData(0),n=Math.round(b.sampleRate/1000);let e=0,m=0;for(let i=0;i<x.length;i++){e+=x[i]**2-(i>=n?x[i-n]**2:0);m=Math.max(m,e)}return Math.sqrt(m)};
   /* how a click is thrown: even within 30 degrees of straight ahead, some 6 dB down at the side, 15 behind */
   const thrown=(x,z,h)=>{const d=Math.hypot(x,z);if(d<.05)return 0;const t=Math.acos(clamp((x*Math.sin(h)-z*Math.cos(h))/d,-1,1))*180/Math.PI;return t<30?0:t<90?(t-30)/10:6+(t-90)/10};
   class World{
@@ -559,12 +565,16 @@ const PBWorld=(()=>{
        You hear one click, changed by what is around it, and not a click and then another: each answer is spread out, comes at its real time and stays under the click. easy: 0 as in life, 1 as clear as it gets without falling apart into an echo. Each part can be set by itself, never which way they come from */
     click(o={}){if(!this.tree)throw new Error('Call load and listener before click');const c=this.ctx,e=this.ear,easy=clamp(o.easy??1,0,1),mine=o.x===undefined&&!o.follow,q=mine?e:{x:o.follow?.x??o.x,z:o.follow?.z??o.z},{stretch=1,lift=(mine?14:4)*easy,self=3*easy,dip=0,ring=1+1.5*easy,most=6,skill=mine?0:1,g=1,sound,easy:_,...rest}=o;
       const b=sound?this.buffer(sound):tongue(c,skill),face=mine?e.h:rest.facing==='follow'?o.follow?.facing:rest.facing,sees=mine||this.space.see({x:e.x,z:e.z},q),direct=mine?0:Math.hypot(q.x-e.x,q.z-e.z),L=this.here.dead||!sees?[]:this.space.clicked(e,mine?e:q,easy);
-      const s=mine?this.mine(b,{echo:0,wet:.35*ring/db(self),...rest,g:g*db(self)}):this.play(b,{ref:1,...rest,g,echo:L.length?0:1});
-      const out=[];let last=0,loudest=0;for(const a of L){const at=thrown(a.x-q.x,a.z-q.z,face??0),to=mine&&at>0&&at<=6?at*(1-easy):at,/* a wall beside you is hardest to hear, and matters as much as one ahead, so it is brought up to it */late=(a.len-direct)/343*stretch,amp=g*(mine?.4:o.ref??1)*db(a.loss[0]-lift*clamp(1.6-late/.02,0,1)/* the ones that come late enough to stand apart are left as they are in life */+(face==null||a.y>3?0:to))/Math.hypot(1.5,a.len)/* in life your own click is some 20 dB louder at your ears than the answer of a wall in reach */,plain=amp*db(Math.max(a.loss[1],a.loss[2]*.5+a.loss[1]*.5)-a.loss[0]);loudest=Math.max(loudest,plain);if(out.length>=most||plain<QUIET*2||plain<loudest*.03)continue;
-        const wait=Math.min(1.5,(a.len-direct)/343*stretch);last=Math.max(last,wait);out.push({...a,wait,g:amp,plain})}
+      const s=mine?this.mine(b,{echo:0,wet:.35*ring/db(self),...rest,g:g*db(self)}):this.play(b,{ref:1,/* somebody else's click has to be louder than what the walls send back, even when they face away: it is what you follow */turned:1-easy,...rest,g,echo:L.length?0:1});
+      const out=[];let last=0,loudest=0;for(const a of L){const at=thrown(a.x-q.x,a.z-q.z,face??0),to=mine&&at>0&&at<=6?at*(1-easy):mine?at:at*(1-easy),/* a wall beside you is hardest to hear, and matters as much as one ahead, so it is brought up to it */late=(a.len-direct)/343*stretch,up=lift*clamp(1.6-late/.02,0,1),amp=g*(mine?.4:o.ref??1)*db(a.loss[0]-up/* the ones that come late enough to stand apart are left as they are in life */+(face==null||a.y>3?0:to))/Math.hypot(1.5,a.len)/* in life your own click is some 20 dB louder at your ears than the answer of a wall in reach */,plain=amp*db(Math.max(a.loss[1],a.loss[2]*.5+a.loss[1]*.5)-a.loss[0]);loudest=Math.max(loudest,plain);if(out.length>=most||plain<QUIET*2||plain<loudest*.03)continue;
+        const wait=Math.min(1.5,(a.len-direct)/343*stretch);last=Math.max(last,wait);out.push({...a,wait,g:amp,plain,lift:up+(face==null||a.y>3?0:at-to)})}
       if(!out.length)return{sound:s,answers:[]};
-      /* in a small room they add up, and all together must still stay under the click: no more than one wall a metre ahead gives by itself */
-      {const all=Math.sqrt(out.reduce((u,a)=>u+a.plain**2,0)),top=mine?.65*g:.5*g*(o.ref??1)/Math.max(.5,direct),k=all>top?Math.pow(top/all,easy):1;for(const a of out){a.g*=k;a.plain*=k}}
+      /* What comes later has to be quieter, or it is heard as a second click. Answers that arrive together count as one. Never less than in life */
+      const own=g*(mine?1.41*db(self):(o.ref??1)/Math.max(.5,direct)*(face==null?1:db((1-easy)*thrown(e.x-q.x,e.z-q.z,face)))),peak=b.duration<.5?sharp(spreadOut(c,b,0))/sharp(b):1,beside=a=>{const d=Math.hypot(a.x-e.x,a.z-e.z)||1;return 1+.4*Math.abs(((a.x-e.x)*Math.cos(e.h)+(a.z-e.z)*Math.sin(e.h))/d)}/* the ear on its own side gets more of it */;
+      for(const a of out)a.most=Math.max(beside(a)*a.plain,out.reduce((u,o)=>u+(Math.abs(o.wait-a.wait)<.002?o.plain:0),0));
+      for(const a of out){const k=Math.min(1,Math.max(fused(a.wait)*own/peak/a.most,db(a.lift+self*mine)));a.g*=k;a.plain*=k;delete a.most;delete a.lift}
+      /* and in a small room, where they add up, all together must stay under the click */
+      {const all=Math.sqrt(out.reduce((u,a)=>u+a.plain**2,0)),top=own*(mine?.65:.5),k=all>top?Math.pow(top/all,easy):1;for(const a of out){a.g*=k;a.plain*=k}}
       const at=c.currentTime+(o.delay||0),N=[0,1,2].slice(0,out.length).map(i=>{const n=c.createBufferSource();n.buffer=b.duration<.5?spreadOut(c,b,i):b;return n});const V=out.map((a,i)=>{const n=N[i%3];const v=this.voice(this.clean()),d=c.createDelay(1.6);d.delayTime.value=a.wait;v.d=d;n.connect(d);d.connect(v.lp);v.g.gain.value=a.g;v.g.gain.want=a.g;this.aim(v,{x:a.x,z:a.z,seen:false},a.g,a.loss,0,true,a.y);v.pan.width.value=0;return v});
       for(const n of N)n.start(at);const over=Math.max(.02,at-c.currentTime+last+b.duration+.15);setTimeout(()=>{for(const v of V){v.d.disconnect();this.drop(v)}for(const n of N)n.disconnect()},over*1000);
       if(dip){const f=this.bell.gain,t=at+(mine?.004:direct/343);f.cancelScheduledValues(c.currentTime);f.setTargetAtTime(-dip,t,.004);f.setTargetAtTime(0,at+last+.03,.06)}
@@ -629,6 +639,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);return new World(ctx,o)}
-  return{create,World,ring,reply,wire,tongue,cutoff,version:'2.26'};
+  return{create,World,ring,reply,wire,tongue,cutoff,version:'2.27'};
 })();
 globalThis.PBWorld=PBWorld;
