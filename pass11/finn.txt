@@ -1,0 +1,226 @@
+# Every line the player could hear from Finn before 29 December 2026, and what became of it.
+#   key | f | new words | how      Finn, recorded again in his new voice
+#   key | s                         only explains a control or a sound: stays as it was, spoken by the game's own voice
+#   key | s | new words             the same, with new words
+#   key | -                         cut
+no_survey_hint|-
+no_survey_empty|s|Nothing else here.
+da_near|s|Something here. Press Interact.
+hf|s|Ahead of you.
+hb|s|Behind you.
+hl|s|To your left.
+hr|s|To your right.
+nu_k_keys|s
+nr_cover_stone|s
+op_title|s
+na_f01|f|Can you hear me? Good. They took our papers out through this gate. There'll be a docket. Find it.|low, urgent, over a radio
+na_f03|-
+n3a_l_intro|-
+na_r_island|-
+dr_flood_gate|s|The valves. Press Interact.
+n3a_l_main_gate|s|The receiver. Press Interact.
+lw_nearPerson|s
+dr_rail_gate|s|Somebody here. Press Interact to talk.
+da_f_chart2|s|The chart shows a bypass. The last valves will be easier.
+n3a_f_relief|-
+na_f05|-
+n3a_f_marks|-
+na_f06|s|Find the pipe that's rushing. Hold its valve, and let go when the bell rings.
+na_f07|s|Two pipes. Hold each one until the bell.
+nr_cover_pump|f|Somebody's down there with you! Walk while that pump's running. Freeze when it stops.|urgent whisper
+na_f09|s|Left, drain the tanks. It's slower, and it lifts the grate off them. Right, let the pressure out and go. The grate stays down.
+na_f12|f|I can't hear them now.|quiet, shaken
+na_f15|s|A cabinet. Press Interact.
+na_f14|f|That's it, that's the one! Don't touch the stamp. Slater can read it. Now get out of there!|urgent, excited
+na_f_chart_use|-
+epaf27|s|Three valves. Find the one that's rushing, and hold it until the bell.
+na_f_station|-
+nr_lake_finn|f|You're at the water? Stop and listen. Voices carry for miles over that at night.|low, tense
+na_r01|s
+na_r_foot_aid|s
+na_r02|-
+na_r04|-
+na_r_return|-
+n3a_r_wire|-
+n3a_r_wire_known|-
+n3a_r_wire_unknown|-
+na_r07|s|Left, carry the medicine for him. It's one more track to cross. Right, leave it with him.
+na_r05|s|Left, the narrow footway. Right, the public platform.
+nr_rail_token|-
+nr_cover_train|f|There's one of theirs on that platform. Move when the train goes by. Not before!|urgent whisper
+na_r10|-
+nr_road_wait|s|A patrol road. Let one go past, listen for the next, then walk straight over.
+nr_road_middle|s
+nm_market_arrival|f|That's District Five. Slater's place plays a stupid little tune. Follow it.|quick, tense
+pm|-
+n4m_tape_near|s|A tape. Press Interact.
+nm_post_prompt|s|A receiver, still live. Press Interact.
+lw_archive|-
+dr_market_gate|s|Slater's door. Press Interact.
+m2|-
+m2b|s|Hold Listen to shut out everything that isn't in front of you.
+lw_helpChoice|s
+nm_mid_seller_return|s|Found it. Follow the coins back to the stall.
+nm_post_tune|s|Face the receiver, and hold Listen until the message ends.
+pz|s|Hold Listen, and turn towards the whispering.
+nm_post_ack|-
+lw_useClue|s|You know the password. Left, use it now. Right, look round first.
+lw_courierChoice|s|Left, listen to the two lads at the fountain. Right, follow the man with the keys.
+mb4|f|He won't open to a stranger. His regulars hang about that fountain. Get close, and keep your mouth shut.|quick, tense
+lw_tail|s
+lw_courierEscape|-
+lw_courierOffer|s
+mb5|f|You have it? Back to the door. Go on!|quick, urgent
+nm_arcade_arrival|f|He'll be at the loudest machine in the place. He always is.|dry, tense
+nm_arcade_radio_unknown|-
+nr_door_hinge|s
+nr_door_ease|s
+na_l01|f|Stop! That's the number on our docket. They're reading it out. Get closer.|urgent whisper
+na_l12|-
+na_l02|s
+na_l05|s
+epal17|s|Not quite. Listen again.
+n3a_l_wire_gate|s|A receiver. Press Interact.
+n3a_l_wire_use|-
+da_l_quiet|-
+na_l07|-
+na_l08|s|Left, give her the pass and go round by the service arch. Right, keep it and walk straight through.
+na_l_arch_aid|s|Wait until he's gone past. Then forward.
+nm_church_entry|f|You're in the church? Mother of God. Keep your voice down. Take a minute, and get your bearings.|whispering, frightened
+dr_lantern_gate|s|The gate into the nave. Press Interact.
+n3m_church_latch_key|s|The key fits. Wait for the knock under the bell, then lift the latch.
+n3m_church_latch_radio|s|Wait for two knocks under the bell, then lift the latch.
+n3m_church_latch_blind|s|Wait for two knocks under the bell, then lift the latch.
+n3m_church_latch_success|-
+n3m_church_latch_exit|-
+nm_church_cache_known|s|The stair from the radio. There's a pouch of stones under it.
+nm_church_cache_unknown|s|A pouch under the stair. Stones.
+n3m_church_passage|-
+nm_church_threshold|f|Don't move till that bell's ringing. When it dies away, you stop dead. They hear everything in there!|whispering, urgent
+lw_churchIntro|s|You have two stones. Throw one left or right, and they'll go to look.
+lw_churchBonus|-
+nm_church_cache_payoff|-
+lw_churchEmpty|s|No stones left. Wait for the bell.
+n5m_lantern_help|s|Walk while the bells ring. Stop as they fade. In the quiet, throw a stone left or right.
+nr_dome_finn|f|I can hear you twice. That wall's carrying you! Get away from it, stay in the middle!|urgent whisper
+db_near|s|Something here. Press Interact.
+nb_r03|s|Three desks, each with its own bell. Start with the one that's ticking.
+nb_exit|s|The way out. Press Interact when you're ready.
+nb_use|s|Something here. Press Interact.
+nb_r_chain|-
+epbr12|-
+nb_r08|s
+epbr14|s|Three signatures. Count the strokes in each group, and match them.
+nb_r_replay|s|Count the gaps between the groups.
+nb_r_decision|s|Left, take a rubbing of the names. Right, leave the book as it was.
+nb_r11|f|They heard that! Shut the hatch behind you!|urgent
+epbr25|f|Wait. That second one. What was his name?|quiet, stricken
+nu_c_radio|f|Agent? You're breaking up. Listen to me, don't drink the water! Do you hear me? Agent!|shouting, frightened, over a bad radio
+nr_three_again|s|A long echo means a big room. If you hear breathing, let it shut.
+n3b_w_open|-
+epbw04|-
+nb_w03|s
+epbw07|s|Too high. Drain it.
+epbw08|s|Too low. Fill it.
+epbw11|-
+nb_w06|s
+nb_w_branches|s
+epbw17|s|The lower pipe needs more.
+epbw18|s|The street pipe needs more.
+epbw21|-
+epbw23|s|Pull while the chain's loud. Let go when it falls quiet.
+epbw24|s|It's slipping. Let go, and let it settle.
+epbw28|-
+nu_k_radio|f|There you are! I thought they had you. I can hear bells. Don't touch anything yet.|flooded with relief, breathless
+nr_lock_memory|s|It only gives you the start. You know the rest.
+nr_tank_finn|s
+nr_ward_soft|s|The padding swallows every sound. You won't hear him until he's close, and he won't hear you.
+dc_ward_service|-
+n3c_ward_post|-
+nc_w_pump|-
+epd25|-
+nc_w_tick|s|That ticking is a tape machine. Walk to it and hold Listen.
+nc_w_here|s|Hold Listen when it's straight ahead.
+nc_w_wrong|s|Listen once more.
+nc_w_alarm|s
+epd12|s
+epd17|s
+epd22|s
+epd27|s
+nc_w_false_two|f|He was already running. So they changed it. They're teaching people what to say!|angry, quiet
+nc_w_list|s|There's another sheet underneath.
+nc_w_rubbing|-
+dc_ward_names|-
+nc_w_trace|f|Put it away, quick. They'll have heard you take it.|urgent whisper
+nc_w_norecord|-
+epd39|-
+epd41|-
+epd45|f|He's down? Then move! He'll have friends!|urgent
+epd46|s|You don't have to win. Back away, and take the hatch.
+epd43|-
+epd34|-
+dr_vault_gate|s|The safe. Press Interact.
+navvault|s
+nu_v_route|-
+epc_t8|s
+nr_pipes_done|-
+epc_t31|s|There's one loose bolt in each passage. Throw it, and he'll go to the noise.
+nc_p_trace|f|They're looking for that list. They're already down there!|urgent whisper
+nc_p_rescue|f|Shaun worked those tunnels. He says the first blast of steam's the longest. Use it!|urgent
+nc_p_entry|s|Walk while the steam hisses. Crouch when it stops.
+epc_t9|-
+epc_t20|s|Stay near the running water. It covers you.
+epc_t27|s|Two clicks mark the hatch. Lose him before you try it.
+dc_tunnel_hint|s|There are recesses in the wall. He won't find you in one.
+nc_p_recovery|-
+epc_t14|-
+epc_t4|f|I don't know. I don't know.|quiet, shaken
+nc_p_shared|-
+nc_p_lower|-
+epc_t24|s|Left, take the capsule. Right, leave it where they hid it.
+nc_p_held|f|That woman you gave the pass to, she got through! She's told us where they come in.|quick, glad, urgent
+epc_t30|f|Get up out of there. Any stair, go up! I'll find you a way off the roof.|urgent
+nl_tower_route|-
+nc_b_enter|-
+nc_b_deck|-
+nc_b_door|-
+nc_b_match|s|Left, middle or right. Choose the one with the same number of clicks.
+epc_b6|s|Listen to the first one, then choose the one with the same number of clicks.
+epc_b8|-
+nc_b_again|s|Not that one.
+epc_b9|s|Not that one. Listen again.
+epc_b29|-
+epc_b11|-
+epc_b14|-
+nc_b_spans|-
+epc_b16|s|Go forward. When the wind pushes you, stop, and lean the other way.
+nc_b_catch|s|You're on the safety cable. Straighten up, and try again.
+epc_b24|f|That's the market, putting its shutters up. My da used to drag me out of bed at four for that.|suddenly gentle, tired
+nc_b_delivery|f|That medicine you carried got where it was going. They've found us a way to stop that brake quietly.|quick, glad
+nc_b_risk|f|I'll have to open the brake from here. They'll hear me do it. So don't hang about! Go when the wind drops!|urgent, frightened, resolved
+nc_b_reply|f|Bit late for that. Go on!|out of breath, half laughing
+epc_b26|f|That's the captain, on the floor below you! Let him go by, then get down those stairs, fast!|panicked, urgent
+epc_b28|f|Then don't you stop either!|fierce, urgent
+n3f_cap_guard|s|A rush of air. Hold Guard. When he rattles, strike.
+n3f_cap_charge|s|A crackle. You can't block that. Get out of its way.
+n4f_cap_mix|s|Rushing air, guard. Crackle or chains, move away. A rattle, get close and strike.
+nf_cap_finn|f|Don't say her name! Not on this radio!|urgent, frightened
+cf12|s|Again. Keep moving, guard when it's close, and listen for the rattle.
+cf13|s|He's open. Strike.
+nf_last_open|s|Crackle or chains, move away. A rattle, strike.
+nr_door_phone|f|Agent? The alarm's stopped. Take the tape and get out. Who's that? Who's with you?|urgent, suspicious
+e5|f|Agent! They know you're there! Take the tape and run! Who's that? Who's with you?|shouting, urgent, frightened
+nf_finn_motor|f|I'm outside the wall. I have a motor. Hurry, would you!|urgent, out of breath
+h2|f|Agent, that's the captain! That's the man himself! Get away from him!|horrified, urgent
+n2|f|Over here! Get on, get on! Have you got it?|shouting over an engine, urgent
+n3f_run_radio|f|I'd to rip the radio out. They were listening the whole time.|out of breath, tense
+nf_run_shaun_yes|f|Shaun'll know what the numbers mean.|low, tense
+n4|f|Go on, so. Play it.|low, tense
+n6|f|Turn it over. Try the other side.|low, impatient
+nf_run_finn|f|Give it here.|flat, cold
+n7|f|Archie. It's Finn. He's lying.|low, cold, into a radio
+c2|s
+c6|s
+x0|s
+lw_intro|s|Walk where you like. Press Interact when someone calls to you.
+epd06|s|Follow the ticking through the first doorway.

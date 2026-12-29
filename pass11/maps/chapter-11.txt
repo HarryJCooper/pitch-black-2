@@ -1,0 +1,67 @@
+CHAPTER 11
+
+PLACE 1: Overflow inspection passage (None, echo 1.15 s); Low service bay (None, echo 0.36 s); Narrow sluice walkway (None, echo 2.5 s)
+  16 m wide, 14 m deep, from 3 s
+
+  
+   .C.....A.
+   ..............D.
+   ...   ..........
+   B....E...
+   ....FJ.G. H
+        KINL.
+         ....
+  
+  
+  A (0,-10) ep_waterpump
+  B (-7,-4) ep_valve_clunk
+  C (-6,-10) ep_water_rise
+  D (7,-8) chain
+  E (-2,-4) v_nr_flood_blood
+  F (-3,-2) ep_waterpump_var, ns5_water_steady, v_tw_, ep_waterpump, grate_lifting
+  G (0,-2) ep_waterpump_var, ns5_water_steady
+  H (3,-2) ep_waterpump, ep_waterpump_var, ns5_water_steady
+  I (-1,-1) valve_turn, valve_bell
+  J (-2,-3) v_nr_flood_stuck
+  K (-2,-1) worker_air
+  L (1,-1) ep_valve_clunk_var
+  M (0,-1) ep_archive_paper
+  N (0,0) v_fi_na_f
+
+PLACE 2: Low service bay (wet, echo 0.7 s); Pump floor (metal, echo 2.4 s)
+  22 m wide, 27 m deep, from 85 s
+
+  
+       ....H.........
+       ..............
+       ..............
+   ..................
+   ..................
+   .........CDE.I..G.
+       ...AJ.............
+     P .........Q........ R
+       ...........B......
+       ..................
+       .........O....
+       ....K..L..M...
+       .......N......
+       ..............
+  
+  A (-4,-13) radio_open, v_rc_, radio_hiss
+  B (4,-9) ep_waterpump_var, pipe_close, ep_waterpump
+  C (-2,-14) warden_keys
+  D (-1,-14) radio_cut, v_mt_
+  E (0,-14) talk_button, v_ra_
+  F (0,0) v_fi_nr_cover_pump
+  G (5,-15) v_mt_
+  H (-3,-24) ep_valve_clunk, ep_valve_clunk_var
+  I (2,-14) warden_keys
+  J (-3,-13) v_mt_
+  K (-3,-2) ep_waterpump
+  L (0,-2) ep_waterpump_var, ns5_water_steady
+  M (3,-2) ep_waterpump_var, ns5_water_steady
+  N (0,-1) valve_turn, valve_bell, ep_hatch_var
+  O (2,-4) ep_rail_amb
+  P (-9,-10) ep_flood_amb_var
+  Q (2,-10) ep_flood_amb_var
+  R (12,-10) ep_flood_amb

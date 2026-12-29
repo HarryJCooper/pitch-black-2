@@ -26,6 +26,7 @@ done
 cp "$ROOT/overnight/voice-manifest.json" "$STAGE/rights/overnight-voice-manifest.json"
 cp "$ROOT/overnight/sfx-manifest.json" "$STAGE/rights/overnight-foley-manifest.json"
 python3 "$ROOT/rights/check_release.py" >"$OUT/rights.json"
+node "$ROOT/tests/market.cjs" >"$OUT/market.txt" || { cat "$OUT/market.txt"; exit 1; }
 find "$STAGE" -type f -print0 | sort -z | xargs -0 shasum -a 256 > "$OUT/staged-hashes.txt"
 cd "$IOS"
 xcodebuild -project PitchBlack.xcodeproj -target PitchBlackEpisode2 -configuration Release -sdk iphoneos -arch arm64 -allowProvisioningUpdates DEVELOPMENT_TEAM="${PB_TEAM:?set PB_TEAM to your Apple team ID}" WEB_SOURCE="$STAGE" SYMROOT="$BUILD_ROOT/dev-PitchBlackEpisode2" OBJROOT="$BUILD_ROOT/obj-dev-PitchBlackEpisode2" CLANG_MODULE_CACHE_PATH="$BUILD_ROOT/mc-PitchBlackEpisode2" MODULE_CACHE_DIR="$BUILD_ROOT/mc-PitchBlackEpisode2" CURRENT_PROJECT_VERSION="$BUILD" MARKETING_VERSION="$VERSION" > "$OUT/build.log" 2>&1

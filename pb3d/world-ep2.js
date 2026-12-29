@@ -9,6 +9,8 @@
    If anything here fails, the chapter carries on with the old sound by itself. */
 'use strict';
 (()=>{
+  /* the same as in world.js: Safari's engine forgets where a volume is heading unless the node points to it */
+  const held=n=>{n.held=[n.gain,n.frequency,n.positionX,n.positionY,n.positionZ];return n;};
   const CHAPTERS={nave:true,crypt:true,bells:true,ground:true};
   const KEY='pbcommercial.oldsound',{db}=PBSpace,{cutoff}=PBWorld,clamp=PB.clamp;
   const old=new Set((new URLSearchParams(location.search).get('oldsound')||(()=>{try{return localStorage.getItem(KEY)}catch{return ''}})()||'').split(',').filter(Boolean));
@@ -44,7 +46,7 @@
       if(speed)this.setLight(true);else throw new Error('this device cannot keep up');
     }
     voice(){
-      const c=this.ctx,lp=c.createBiquadFilter(),g=c.createGain(),pan=PBHRTF.create(c,{n:'room'})||PB.standardPanner(c);
+      const c=this.ctx,lp=slow(held(c.createBiquadFilter())),g=held(c.createGain()),pan=held(PBHRTF.create(c,{n:'room'})||PB.standardPanner(c));
       lp.type='lowpass';lp.Q.value=-3;g.gain.value=0;
       lp.connect(g);g.connect(pan.input||pan);pan.connect(this.out);this.voices++;
       return {lp,g,pan};
@@ -74,10 +76,43 @@
       this.listener(e.x,e.z,e.h||0);this.turn++;this.around();this.rings(this.ringing(),true);
       /* rooms step back while someone speaks */
       this.glide(this.out.gain,1-.6*PB.focus);
+      this.shower?.frame();
     }
-    end(){this.load({});setTimeout(()=>{this.late.disconnect();this.out.disconnect();},400);}
+    end(){this.shower?.end();this.load({});setTimeout(()=>{this.late.disconnect();this.out.disconnect();},400);}
   }
 
+  /* as in world.js: worked out once a block, not at every sample while something moves */
+  function slow(f){for(const p of [f.frequency,f.detune,f.Q,f.gain])try{p.automationRate='k-rate';}catch{}return f;}
+  /* The engine's rain, for a place entered with rain: .2 a few drops, .5 steady, 1 a downpour. rain.js asks a world to play its
+     sounds. This one plays them through whichever 3D sound the player has chosen, and along the way they really travel. */
+  class Shower{
+    constructor(world,hard){
+      const me=this;this.all=new Set();this.world=world;this.hard=hard;this.turn=0;
+      const w={ctx:world.ctx,space:world.space,push:1,weather:null,get ear(){return world.ear;},get here(){return world.here;},get light(){return speed<2;},play:(buffer,o)=>me.drop(buffer,o)};
+      this.rain=PBRain.fall(w,{hard});
+    }
+    drop(buffer,o){
+      const w=this.world,c=w.ctx,n=c.createBufferSource(),give=c.createGain(),wet=c.createGain(),v=w.voice(),all=this.all;
+      n.buffer=buffer;n.loop=true;n.connect(give);give.connect(v.lp);
+      give.connect(wet);wet.gain.value=0;n.start();
+      const s={x:o.x,y:o.y,z:o.z,g:o.g,give,v,wet,fresh:true,room:null,
+        volume(g){s.g=g;},
+        stop(secs=.5){if(s.gone)return;s.gone=true;all.delete(s);const t=c.currentTime;give.gain.setTargetAtTime(0,t,secs/4);n.stop(t+secs*1.5);n.onended=()=>{for(const q of [n,give,wet])q.disconnect();w.drop(v);};}};
+      all.add(s);return s;
+    }
+    frame(){
+      /* from indoors it comes in by the way out, so it is brought forward: it is what says where outside is */
+      const w=this.world,k=level.ambience*level.focus*(this.world.here.open?1:3);this.rain.frame();let i=0;this.turn++;
+      for(const s of this.all){
+        if(!s.fresh&&(this.turn+i++)%3)continue;
+        const a=w.space.arrive(w.tree,{x:s.x,z:s.z,y:1.6}).air;
+        if(s.room!==w.here){s.wet.disconnect();s.room=w.here;s.wet.connect(w.room(w.here).bus);}
+        w.set(s.wet.gain,a?k*s.g*(w.here.open?.1:.3)*db(a.loss[0])/Math.max(1,a.len):0,s.fresh);
+        w.aim(s.v,a&&{x:a.x,z:a.z},a?k*s.g*db(a.loss[0])/Math.max(1,a.len):0,a?a.loss:[0,0,0],0,s.fresh,a?.seen===false?1.2:s.y);s.fresh=false;
+      }
+    }
+    end(){this.rain.stop(.4);}
+  }
   const failed=error=>{console.warn('Acoustic world:',error);PB.acoustics.failed=String(error?.message||error);leave();};
   const guard=fn=>(...a)=>{if(!world)return null;try{return fn(...a);}catch(error){failed(error);return null;}};
 
@@ -105,6 +140,7 @@
     world=new Place(PB.ctx,PB.mixer.master,1);
     const e=place.ear?place.ear():PB.me;
     world.load({...spec,rooms,listener:{x:e.x,z:e.z,h:e.h||0}});world.tick();
+    if(place.rain&&globalThis.PBRain)world.shower=new Shower(world,place.rain);
     for(const s of PB.srcs)join(s,PB.ctx);
   }
   /* go into a place, or move to the next part of the same chapter. Says whether the new sound is on */
@@ -114,7 +150,7 @@
     try{
       const was=world;
       if(was){part(was);was.end();}
-      place={name,...make(options)};build();
+      place={name,...make(options),rain:options?.rain||0};build();
       if(!was)PB.classicRoom(false);
       return true;
     }catch(error){failed(error);return false;}
@@ -141,7 +177,9 @@
   /* the way in for one sound: where it seems to come from, how far it came, what was lost */
   const hear=guard(s=>{
     if(own(s)||phone(s)||place.direct?.(s))return null;
-    const q=where(s),a=world.space.arrive(world.tree,{x:q.x,z:q.z,y:1.6});
+    const q=where(s),p={x:q.x,z:q.z,y:1.6,...(s.storey?{storey:s.storey,impact:!!s.impact}:{})};let a=world.space.arrive(world.tree,p);
+    /* somebody to walk towards is heard from the way there, not through the wall he happens to be behind */
+    if(s.guide)a=world.space.lead(world.tree,p,a);
     const plain=s.voiceLane==='script'||s.voiceLane==='hint'||s.priority==='critical'||s.guided>0;
     const near=len=>s.ref/(s.ref+Math.max(0,len-1)),st=state(s);
     let best=null,most=0;
@@ -163,7 +201,7 @@
     return {r,f,d:Math.hypot(r,f),a:Math.atan2(r,f),len:path.gain??path.len,g:way*db(Math.max(0,loss[0])),
       /* open air dulls a sound gently, the way the rest of the game has it. Corners, doors and walls do the rest */
       cut:Math.min(20000/(1+path.len*.05),cutoff([loss[0],0,Math.max(loss[0],loss[2]-.17*path.len)])),
-      y:s.y*(path.seen===false?.4:1)};
+      y:s.storey?(path.y??1.6)-1.6:s.y*(path.seen===false?.4:1)};
   });
 
   function state(s){
@@ -175,8 +213,8 @@
     let send=st.sends.get(room);
     if(!send){
       if(g<8e-4)return;
-      send=world.ctx.createGain();send.gain.value=0;
-      const lp=send.lp=world.ctx.createBiquadFilter();lp.type='lowpass';lp.Q.value=-3;lp.frequency.value=20000;
+      send=held(world.ctx.createGain());send.gain.value=0;
+      const lp=send.lp=slow(held(world.ctx.createBiquadFilter()));lp.type='lowpass';lp.Q.value=-3;lp.frequency.value=20000;
       s.input.connect(lp);lp.connect(send);send.connect(world.room(room).bus);
       st.sends.set(room,send);joined.add(s);snap=true;
     }
@@ -375,6 +413,8 @@
   PB.acoustics={enter,leave,hear,send,join,end,quiet,frame,rebuild,prepare,
     get active(){return !!world;},get place(){return place;},get world(){return world;},
     chapters:CHAPTERS,allowed,places:PLACES,
+    /* how much of a footstep the rain hides at a point: 0 none, 1 what steady rain hides. 0 under a roof */
+    rainAt(x,z){return world?.shower&&world.space.at(x,z)?.open?Math.min(2,world.shower.hard*2):0;},
     door(id,open,secs=.4){if(world)guard(()=>world.door(id,open,secs))();},
     use(chapter,on){on?old.delete(chapter):old.add(chapter);try{localStorage.setItem(KEY,[...old].join());}catch{}},
     status:()=>({place:place?.name||null,room:world?.here?.id||null,ringing:world?[...world.rooms.values()].filter(r=>r.on).length:0,light:speed<2,speed,sounds:joined.size})};

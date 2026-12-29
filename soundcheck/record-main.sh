@@ -5,6 +5,12 @@ set -e; R="$(cd "$(dirname "$0")/.." && pwd)"; O="${1:?output folder}"; shift ||
 [ -d "$R/node_modules/playwright" ] && export PLAYWRIGHT_MODULE="$R/node_modules/playwright"
 rm -rf "$O/site"; mkdir -p "$O/site"; tar -C "$R" --exclude=./.git --exclude=./node_modules --exclude=./ios --exclude=./output --exclude=./overnight --exclude=./handover --exclude=./stealth -cf - . | tar -C "$O/site" -xf -
 cd "$O/site"
+# MAPS=1 also writes down the floor plan of every place, for pass11/maps.py
+if [ -n "$MAPS" ]; then python3 - <<'PY'
+t=open('game.js').read();a='function acousticMap(rects, zones = []) {\n';assert t.count(a)==1
+open('game.js','w').write(t.replace(a,a+"  try{fetch('/maps',{method:'POST',body:JSON.stringify({scene:S.scene,at:+(PB.ctx?.currentTime||0).toFixed(1),rects,zones:zones.map(z=>({name:z.name,room:z.room,surface:z.surface,test:String(z.test)}))})+'\\n'});}catch{}\n"))
+PY
+fi
 # the player has to know the newest chapters, and the log has to start with the sound
 for k in e f g; do [ -f tests/epic-$k-driver.js ] && ! grep -q "'$k'\]" tests/night-listening-driver.cjs && sed -i.bak "s/\(\['a','b','c','d'[^]]*\)\]/\1,'$k']/" tests/night-listening-driver.cjs; done
 [ -n "$DRIVER" ] && cp "$DRIVER" tests/night-listening-driver.cjs

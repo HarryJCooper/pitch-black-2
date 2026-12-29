@@ -1,0 +1,119 @@
+CHAPTER 10
+
+PLACE 1: The vault (stone, echo 1.8 s)
+  9 m wide, 13 m deep, from 16 s
+
+  
+   .........
+   ...A.....
+   .........
+   .........
+   ....B....
+   ....C....
+   .........
+  
+  A (-1,-8) last_shift
+  B (0,-1) last_reach, v_e, v_nf_charlie_stair, v_nf_charlie_leave
+  C (0,0) v_fi_e, last_case
+
+PLACE 2: The vault (stone, echo 1.8 s)
+  9 m wide, 13 m deep, from 48 s
+
+  
+   .......A.
+   .........
+   .........
+   .........
+   ....B....
+   ....D....
+   .........
+  
+  A (3,-9) pass_tap
+  B (0,-1) mbox, v_nr_back_save
+  C (0,1) v_e
+  D (0,0) last_grasp
+
+PLACE 3: The vault (stone, echo 1.8 s); Records corridor (stone, echo 1.1 s); Bell stair (metal, echo 2 s)
+  14 m wide, 40 m deep, from 60 s
+
+  
+             ....
+             ..J.
+             ....
+             ....
+             ....
+             ..I.
+    ....D.F...G..
+    ..B........H.
+    ...AC.E......
+    .............
+    ....
+    ....
+    ....
+    L...M
+   ........
+   ........
+   ........
+   ........
+   ...KNO..
+   ........
+  
+  
+  A (0,-21) hum_a
+  B (-1,-24) last_alarm, ep_waterpump, pipe_close, ep_waterpump_var
+  C (1,-21) warden_keys
+  D (1,-25) pass_tap
+  E (3,-21) v_mt_
+  F (3,-25) pass_tap
+  G (7,-26) pass_tap
+  H (8,-23) radio_open, v_rc_, radio_hiss
+  I (8,-27) radio_cut, warden_keys, talk_button, v_ra_
+  J (8,-36) pass_tap
+  K (-1,-1) v_nf_hand_bells, v_epc_h, pass_pull, v_nf_hand_load, ep_platform_creak, pass_tap, ep_valve_clunk
+  L (-3,-11) ep_bell_air
+  M (1,-11) ep_bell_air
+  N (0,-1) ep_rope
+  O (1,-1) pass_cupboard, pass_shoe
+
+PLACE 4: Under the frame (wood, echo 0.42 s); Water stair (stone, echo 1.35 s)
+  7 m wide, 20 m deep, from 111 s
+
+       A
+       .C.
+       ...
+       ...
+      S...
+   ...B...
+  M....R..
+   ... Q
+  K.TF P  Y
+  X... O
+  ZVU.
+    W
+  
+  A (3,-21) ns5_water_steady
+  B (2,-11) pass_tap
+  C (4,-18) pass_tap
+  D (1,-4) ns5_water_steady
+  E (-1,-1) v_nf_hand_scrape, v_nf_hand_rail, v_epc_h, last_steady, v_nr_credit_end, v_nr_credit_full
+  F (1,-5) ns5_water_steady
+  G (-3,-9) ep_rope
+  H (-3,-2) pass_tap
+  I (0,0) sole_grate, v_fi_h, last_offer, v_h
+  J (-3,-4) ns_rope_tension
+  K (-3,-5) pass_tap
+  L (-3,-8) pass_tap
+  M (-2,-9) pass_pull
+  N (3,-3) ep_rope
+  O (3,-2) pass_tap
+  P (3,-5) pass_tap
+  Q (3,-7) tower_pull
+  R (3,-8) pass_tap
+  S (2,-12) pass_pull
+  T (0,-5) bell
+  U (0,-1) v_n3f_hand_reply, last_release, last_glass, v_nf_hand_thirst, last_water, v_nf_hand_just, mbox
+  V (-1,0) captain_whistle
+  W (0,1) v_z
+  X (-2,-3) mbox
+  Y (6,-5) cab
+  Z (-2,-1) chime

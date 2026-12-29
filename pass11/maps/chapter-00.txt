@@ -1,0 +1,131 @@
+CHAPTER 0
+
+PLACE 1: Buried schoolroom (wood, echo 0.66 s)
+  8 m wide, 9 m deep, from 14 s
+
+  
+   ......A.
+   ........
+   ........
+   ........
+   ........
+  
+  A (2,-5) ep_clockwork, cylinder_set, cylinder_spin, v_nr_les_one
+
+PLACE 2: Low schoolroom (wood, echo 0.5 s)
+  8 m wide, 14 m deep, from 27 s
+
+  
+    .A   B.
+    ..   C.
+    ..   ..
+   ........
+   ........
+   ........
+   ........
+  
+  
+  A (-2,-10) clerk_bell
+  B (2,-10) clerk_bell
+  C (2,-9) chapel_slide
+
+PLACE 3: Stone stairwell (stone, echo 2.7 s)
+  8 m wide, 14 m deep, from 31 s
+
+  
+    .A   B.
+    ..   C.
+    ..   ..
+   ........
+   ........
+   ........
+   ........
+  
+  
+  A (-2,-10) clerk_bell
+  B (2,-10) clerk_bell
+  C (2,-9) chapel_slide
+
+PLACE 4: Music room (wood, echo 1.05 s)
+  8 m wide, 8 m deep, from 36 s
+
+  
+   ........
+   ....A...
+   ...BC...
+   ........
+  
+  
+  A (0,-3) v_nr_les_two, v_nr_les_three
+  B (-1,-1) key_touch, chime
+  C (0,-1) key_bar
+
+PLACE 5: Long classroom (wood, echo 0.85 s)
+  15 m wide, 11 m deep, from 66 s
+
+  
+          B
+          .
+      ........
+   .A.............
+      ........
+  
+  
+  A (-6,-2) chime
+  B (0,-7) chime, chapel_slide
+
+PLACE 6: Cloakroom (soft, echo 0.24 s)
+  15 m wide, 11 m deep, from 69 s
+
+  
+          B
+          .
+      ........
+   .A.............
+      ........
+  
+  
+  A (-6,-2) chime
+  B (0,-7) chime, chapel_slide
+
+PLACE 7: Swimming bath (wet, echo 3.4 s)
+  15 m wide, 11 m deep, from 73 s
+
+   D
+          B
+          .
+      ........
+   .A...........C.
+      ........
+  
+  
+  A (-6,-2) chime, chapel_slide
+  B (0,-7) chime
+  C (6,-2) chime
+  D (-7,-9) ep_clockwork
+
+PLACE 8: Punishment room (soft, echo 0.2 s); School corridor (stone, echo 2.1 s)
+  10 m wide, 18 m deep, from 76 s
+
+  
+         ..CE
+         .... G
+     J   ....
+   .A........
+         ....
+         ....
+         ....
+         ..F.
+         ..B.
+  
+  
+  A (-7,-9) ep_clockwork
+  B (0,0) sole_film, chapel_tap
+  C (0,-15) chapel_drops
+  D (5,-22) v_fn_up
+  E (1,-15) v_nb_c_tap, cylinder_trip
+  F (0,-1) chapel_key, lesson_door
+  G (3,-14) v_fn_out
+  H (6,-7) ns5_water_steady, ep_waterpump
+  I (-6,-20) fire
+  J (-6,-12) ep_comms_static

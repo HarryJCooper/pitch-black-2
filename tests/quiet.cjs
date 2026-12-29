@@ -13,6 +13,8 @@ phone(place,async({page})=>{
   await page.waitForFunction(()=>PB.state.world?.quiet&&PB.state.mode==='walk'&&!PB.isFrozen());
   const at=()=>page.evaluate(()=>{const q=PB.state.world.quiet;return {covered:q.covered,inside:q.inside,heard:q.heard,falls:q.falls,throws:q.throws,looking:q.looking,guard:{x:q.guard.x,z:q.guard.z},me:{x:PB.me.x,z:PB.me.z,h:PB.me.h},mode:PB.state.mode};});
   const put=(dx,dz)=>page.evaluate(([dx,dz])=>{const q=PB.state.world.quiet;PB.me.x=Math.max(-3,Math.min(3,q.guard.x+dx));PB.me.z=q.guard.z+dz;PB.me.h=0;},[dx,dz]);
+  // He can start to whistle as you set off, and then he can't hear you: go back and try again.
+  const noisy=async was=>{for(let i=0;i<8;i++){await put(0,5);await walk(true);const got=await page.waitForFunction(h=>PB.state.world.quiet.heard>h,was,{timeout:2600}).then(()=>true,()=>false);await walk(false);if(got)return;await bare();}throw Error('walking uncovered was never heard');};
   // Still, close to him, through a whole quiet spell.
   await put(1.2,3);await page.waitForTimeout(9000);let q=await at();
   assert.equal(q.heard,0,'heard while standing still');assert(q.inside);
@@ -21,7 +23,7 @@ phone(place,async({page})=>{
   const bare=async()=>{await page.waitForFunction(()=>{const q=PB.state.world.quiet;return !q.masked||q.covered;});await page.waitForFunction(()=>{const q=PB.state.world.quiet;return !q.covered&&!q.looking;});};
   await bare();
   const walk=on=>page.evaluate(on=>PB.input.press('F',on,'w'),on);
-  await put(0,5);await walk(true);await page.waitForFunction(()=>PB.state.world.quiet.heard===1);await walk(false);
+  await noisy(0);
   // Stop, and he gives up.
   await page.waitForTimeout(7000);q=await at();assert.equal(q.falls,0);
   // Throw behind: he goes to it.
@@ -35,7 +37,7 @@ phone(place,async({page})=>{
   await page.evaluate(()=>PB.input.press('R',false,'turn'));q=await at();assert.equal(q.heard,heard,'heard while turning on the spot');
   // Heard first, then a stone: once it lands your steps are covered while he goes to it.
   await bare();
-  await put(0,5);await walk(true);await page.waitForFunction(h=>PB.state.world.quiet.heard>h,heard);await walk(false);
+  await noisy(heard);
   await page.evaluate(()=>{PB.me.h=Math.PI;PB.input.press('I',true,'i');PB.input.press('I',false,'i');});
   await page.waitForTimeout(1500);q=await at();assert(q.looking&&q.covered,'a stone did not cover the steps after being heard');
   await page.evaluate(()=>{PB.me.h=0;});await put(0,5);heard=(await at()).heard;await walk(true);await page.waitForTimeout(1500);await walk(false);

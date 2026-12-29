@@ -2,7 +2,27 @@
  "*": {
   "e1": "Names the speaker or titles a note; never played from there",
   "e2": "Names the speaker or titles a note; never played from there",
-  "nr_les_song": "Names the speaker or titles a note; never played from there"
+  "nr_les_song": "Names the speaker or titles a note; never played from there",
+  "ra_1": "One of a table of lines: each chapter names the ones it uses, and loads those",
+  "ra_2": "One of a table of lines: each chapter names the ones it uses, and loads those",
+  "ra_3": "One of a table of lines: each chapter names the ones it uses, and loads those",
+  "ra_4": "One of a table of lines: each chapter names the ones it uses, and loads those",
+  "ra_5": "One of a table of lines: each chapter names the ones it uses, and loads those",
+  "rb_1": "One of a table of lines: each chapter names the ones it uses, and loads those",
+  "rb_2": "One of a table of lines: each chapter names the ones it uses, and loads those",
+  "rb_3": "One of a table of lines: each chapter names the ones it uses, and loads those",
+  "rc_1": "One of a table of lines: each chapter names the ones it uses, and loads those",
+  "rc_2": "One of a table of lines: each chapter names the ones it uses, and loads those",
+  "rc_3": "One of a table of lines: each chapter names the ones it uses, and loads those",
+  "rc_4": "One of a table of lines: each chapter names the ones it uses, and loads those",
+  "rc_5": "One of a table of lines: each chapter names the ones it uses, and loads those",
+  "rc_6": "One of a table of lines: each chapter names the ones it uses, and loads those",
+  "rc_7": "One of a table of lines: each chapter names the ones it uses, and loads those",
+  "st_call": "One of a table of lines: each chapter names the ones it uses, and loads those",
+  "st_pass": "One of a table of lines: each chapter names the ones it uses, and loads those",
+  "st_slater": "One of a table of lines: each chapter names the ones it uses, and loads those",
+  "st_ward": "One of a table of lines: each chapter names the ones it uses, and loads those",
+  "st_word": "One of a table of lines: each chapter names the ones it uses, and loads those"
  },
  "The Floodline": {
   "n3a_l_intro": "The shared walk picks this line for another chapter",
@@ -10,7 +30,8 @@
   "na_r_island": "The shared walk picks this line for another chapter",
   "n3a_l_main_gate": "The shared walk picks this line for another chapter",
   "lw_nearPerson": "The shared walk picks this line for another chapter",
-  "dr_rail_gate": "The shared walk picks this line for another chapter"
+  "dr_rail_gate": "The shared walk picks this line for another chapter",
+  "db_near": "The shared walk picks this line for another chapter"
  },
  "The last train": {
   "na_f03": "The shared walk picks this line for another chapter",
@@ -18,7 +39,8 @@
   "na_l_pass_offer": "The shared walk picks this line for another chapter",
   "dr_flood_gate": "The shared walk picks this line for another chapter",
   "n3a_l_main_gate": "The shared walk picks this line for another chapter",
-  "lw_nearPerson": "The shared walk picks this line for another chapter"
+  "lw_nearPerson": "The shared walk picks this line for another chapter",
+  "db_near": "The shared walk picks this line for another chapter"
  },
  "The listening post": {
   "na_f03": "The shared walk picks this line for another chapter",

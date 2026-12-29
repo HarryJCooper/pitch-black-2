@@ -1,0 +1,116 @@
+CHAPTER 18
+
+PLACE 1: Exposed rear gantry (None, echo 0.12 s); Sheltered winch and radio niches (None, echo 0.56 s); The open relay deck (None, echo 0.4 s)
+  36 m wide, 32 m deep, from 13 s
+
+                S
+   ....................................
+   ......R...........A.................
+   .....E............W.a...............
+   ....................................
+   .....             O            .....
+   .....           Q   Z          .....
+   .....                       ....C...
+   .....     ..U.........V...  ........
+   ....B...  ....b...D.......  ........
+   ........  ..N...Y...............G...
+   ....................................
+   ............F.............  ........
+   ...............I..J.XK....  ........
+   ........  ........TL...M..
+   ........  ..........c.....
+             ................
+  
+  
+  A (0,-24) ep_wind_tower, ns3_flag_snap
+  B (-14,-11) ep_wind_tower
+  C (14,-15) ep_wind_tower
+  D (0,-10) tower_panel
+  E (-13,-22) ep_rail_amb_var
+  F (-6,-4) ep_rope
+  G (14,-9) ep_comms_static
+  H (0,-1) radio_jack, tower_knock, tick
+  I (-3,-2) tower_knock
+  J (0,-3) tower_knock
+  K (3,-2) tower_knock
+  L (1,-1) radio_open
+  M (5,-1) ep_wind_tower
+  N (-6,-9) ep_rail_amb_var
+  O (0,-18) ep_rope, ep_shutter
+  P (2,-3) ep_platform_creak
+  Q (-2,-16) ep_platform_creak_var
+  R (-12,-25) roof_roller_
+  S (-5,-29) lw_market
+  T (0,0) v_fi_epc_b, v_fi_nc_b_risk, radio_cut, v_fi_nc_b_reply
+  U (-6,-12) ep_rail_amb
+  V (4,-13) ep_waterpump
+  W (0,-23) ep_rope, ep_shutter_var
+  X (2,-2) tower_brake
+  Y (-2,-9) ep_platform_creak_var
+  Z (2,-16) tower_brake, tower_brake
+  a (2,-22) ep_platform_creak_var
+  b (-4,-10) ns6_hatch_locator, ep_rail_amb_var
+  c (2,2) tower_air
+
+PLACE 2: Top of the stairs (stone, echo 0.82 s); Relay platform (metal, echo 0.38 s)
+  11 m wide, 14 m deep, from 89 s
+
+  
+   ...........
+   ....A......
+   ...........
+   ...........
+   ...........
+         ..C.
+         ..D.
+             B
+  A (-4,-10) ns6_hatch_locator, ep_rail_amb_var
+  B (2,2) tower_air
+  C (0,-1) ep_hatch
+  D (0,0) v_fi_epc_b
+
+PLACE 3: Tower stair (metal, echo 1.5 s); Relay landing (metal, echo 2.6 s); Foot of the tower (stone, echo 1 s)
+  12 m wide, 40 m deep, from 106 s
+
+  
+            ...
+            ..P
+            ...
+            ...
+   ..........M.
+   ...I........
+   ...N........
+   ...Q
+   ...L
+   ..J.
+   ..H.
+  B....    O
+   ...FK
+   .G..CAD...
+   ..........
+         ....
+         ....
+         ....
+         ..S.
+         ....
+  
+  
+  A (-3,-11) radio_open, v_rc_, radio_hiss
+  B (-9,-15) ep_wind_tower, pipe_close
+  C (-4,-12) warden_keys
+  D (-2,-11) ns6_hatch_locator
+  E (-5,-14) radio_cut, talk_button, v_rb_
+  F (-5,-13) ns6_hatch_locator
+  G (-7,-11) captain_whistle
+  H (-6,-18) hum_b
+  I (-5,-28) ns6_hatch_locator
+  J (-6,-20) warden_keys, hum_b
+  K (-4,-13) captain_whistle
+  L (-5,-22) hum_b
+  M (2,-29) ns6_hatch_locator
+  N (-5,-26) radio_open, v_rc_, radio_hiss, warden_keys
+  O (0,-16) captain_whistle
+  P (3,-36) ns6_hatch_locator
+  Q (-5,-24) radio_cut
+  R (1,6) captain_whistle
+  S (0,-1) breath

@@ -1,0 +1,70 @@
+CHAPTER 13
+
+PLACE 1: The waiting bench (None, echo 0.36 s); The pass desk (None, echo 0.62 s)
+  8 m wide, 9 m deep, from 68 s
+
+  
+      ..A..
+      H....
+   .B..ECF.
+   ........
+  
+  
+  A (0,-5) blank_pass
+  B (-4,-2) queue_bench
+  C (0,-1) ep_archive_paper
+  D (-1,-1) queue_brass, ep_archive_paper_var
+  E (-1,-2) v_nr_mum_daughter
+  F (1,-1) v_na_l_arch, v_na_l_call
+  G (4,-4) warden_keys
+  H (-2,-4) queue_brass
+
+PLACE 2: East arch (stone, echo 0.6 s); Covered walk (stone, echo 1.5 s); Church yard (grit, echo 0.3 s)
+  14 m wide, 40 m deep, from 110 s
+
+  
+      ...........
+      .PQ......S.
+      ...........
+   ..............
+   .....
+   ..N..
+   ..J..
+   ..O..
+   ...R.
+   ...G.
+   ..E..
+   ..L.F....T..
+   .MA....D....
+   ............
+   ............
+  U       ....
+          ....
+          ....
+          ....
+          ....
+            W
+  
+  A (-7,-14) hum_b
+  B (-13,-20) ns4_train_roll, ep_cross_signal
+  C (-7,-15) warden_keys
+  D (-2,-14) ep_bell_air
+  E (-7,-17) radio_open, v_rc_, radio_hiss, v_mu_
+  F (-5,-15) ep_bell_air
+  G (-6,-20) radio_cut, talk_button, v_rb_, v_mu_, warden_keys
+  H (-7,-24) hum_b
+  I (-7,-25) warden_keys, radio_open, v_rc_, radio_hiss
+  J (-7,-26) v_mu_
+  K (-6,-22) hum_b
+  L (-7,-16) radio_open, v_rc_, radio_hiss, v_mu_
+  M (-8,-13) radio_cut, talk_button, v_rb_, warden_keys
+  N (-7,-27) hum_b
+  O (-7,-23) radio_cut, talk_button, v_rb_
+  P (-5,-36) ep_bell_air
+  Q (-4,-36) ep_bell_air
+  R (-6,-21) radio_open, v_rc_, radio_hiss
+  S (3,-36) ep_bell_air
+  T (0,-15) lw_church
+  U (-10,-7) lw_vault
+  V (10,-9) wind
+  W (0,2) creak

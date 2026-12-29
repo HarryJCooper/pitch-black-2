@@ -253,7 +253,7 @@ PB.epicParts.push(api => {
       zones:[{name:'The rotunda',test:()=>true,surface:'stone',stepWet:.6,room:[4.2,.62,4200,.045]}],
       start:{x:0,z:.8},goal:{x:0,z:-27.4},sound:'ep_hatch',soundGain:1.2,
       posts:Array.from({length:8},(_,i)=>({x:Math.sin(i*Math.PI/4+.4)*10.2,z:cz+Math.cos(i*Math.PI/4+.4)*10.2})),
-      cover:{sound:'ep_factory',x:0,z:cz,on:[4.5,5.6],off:[4,5.4],g:1.7},gallery:{x:0,z:cz,r:R},hearing:8.5,
+      cover:{sound:'ep_factory',x:0,z:cz,on:[4.5,5.6],off:[4,5.4],g:1.7},gallery:{x:0,z:cz,r:R},hearing:8.5,manners:['mutter_a','hum_a'],
       inside:(x,z)=>z<-3&&z>-25.4,hint:'nr_dome_finn'});
     const map=compactMap([
       [-7,7,-8,6],[-25,-5,-5,2],[-18,-13,0,10],[-22,-9,8,15],[-33,-22,-14,5],[-29,-24,-37,-12],[-29,-7,-42,-32],

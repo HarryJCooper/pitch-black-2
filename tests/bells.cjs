@@ -9,6 +9,13 @@ for(const place of list)await phone(place,async({page})=>{
     setInterval(()=>{const G=PB.state;if(!G.world?.quiet||G.mode!=='walk'||G.world.phase!=='quiet'){if(was)release();was=false;return;}was=true;
       const src=[...PB.srcs].filter(s=>s.g>0&&!s.dead),fresh=src.filter(s=>!seen.has(s));fresh.forEach(s=>seen.add(s));
       window.epicQADrivers?.a({G,held:PB.held,src,fresh,t:PB.now(),tap:k=>{press(k,true);press(k,false);},set:(k,on)=>{if(!!PB.held[k]!==on)press(k,on);},release,PB});},40);});
+  // District Five starts with a road to cross.
+  await page.evaluate(()=>{const set=(k,on)=>{if(!!PB.held[k]!==on)PB.input.press(k,on,'road'+k);},clear=()=>set('F',false);let on=false;
+   setInterval(()=>{const G=PB.state,mode=G.mode;if(mode!=='road'){if(on)clear();on=false;return;}on=true;
+   if(mode==='road'&&G.world?.road){const q=G.world.road,W=PB.roadway,v=2.2,z=q.z,lane=z>W.near-W.half?W.near:W.far,inside=Math.abs(z-lane)<W.half;
+   const enter=(z-lane-W.half)/v-.3,leave=(z-lane+W.half)/v+.35;
+   set('F',inside||z<W.far-W.half||!q.cars.some(c=>{if(c.z!==lane)return false;const a=-c.x*c.way,arrive=(a-W.long)/c.v,gone=(a+W.long)/c.v;return arrive<leave&&gone>enter;}));}
+   },40);});
   const ready=()=>page.evaluate(i=>{const b=PB.bells[i],m=PB.map;return PB.state.mode==='walk'&&!!m&&m.clear(b.x,b.z)&&!PB.isFrozen();},place);
   await page.waitForFunction(i=>{const b=PB.bells[i],m=PB.map;return PB.state.mode==='walk'&&!!m&&m.clear(b.x,b.z)&&!PB.isFrozen();},place,{timeout:80000});
   assert(await ready());

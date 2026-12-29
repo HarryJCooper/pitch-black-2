@@ -472,7 +472,9 @@ async function fetchAll(names, prog) {
 // Native lossless FLAC slices; optional permissively licensed libFLAC fallback for browsers with unavailable decoding.
 function bounded(p,ms,label){let timer;return Promise.race([p,new Promise((_,no)=>timer=setTimeout(()=>no(new Error(label+' timed out')),ms))]).finally(()=>clearTimeout(timer));}
 let useFallback=/Firefox\//.test(navigator.userAgent);
-async function decode(n){if(!useFallback){try{return await bounded(new Promise((ok,no)=>ctx.decodeAudioData(raw[n].slice(0),ok,no)),3500,'Native FLAC decode '+n)}catch(e){useFallback=true}}return await PBFLAC.decode(ctx,raw[n]);}
+async function decode(n){if(!useFallback){try{return await bounded(new Promise((ok,no)=>ctx.decodeAudioData(raw[n].slice(0),ok,no)),3500,'Native FLAC decode '+n)}catch(e){useFallback=true}}
+  try{return await PBFLAC.decode(ctx,raw[n]);}catch(e){   // a busy phone can be too slow for the first try: the browser's own decoder gets as long as it needs
+    console.warn('Second decoder failed on '+n);return await bounded(new Promise((ok,no)=>ctx.decodeAudioData(raw[n].slice(0),ok,no)),20000,'Native FLAC decode '+n);}}
 async function need(names) {
   names=expandVariants(names); const keep=new Set(names),r=run; pinned=keep;
   // Previous scene has stopped its sources; old nodes retain any buffers still
@@ -888,7 +890,7 @@ function until(fn, max = 1e9) {
   const r = run;
   return new Promise((ok, no) => { waits.add({ fn, t: now() + max, ok: v => run === r ? ok(v) : no(new Stop()), r }); });
 }
-let last = 0, lastSpatial = -1; const ticks = new Set();
+let last = 0, lastSpatial = -1, mem = 0; const ticks = new Set();
 function frame() {
   requestAnimationFrame(frame); watchClock();
   if (!ctx || isFrozen() || ctx.state !== 'running') return;
@@ -896,7 +898,9 @@ function frame() {
   for (const f of [...ticks]) f(dt, t);
   const z = PB.zoomOn ? 1 : 0; PB.zoom += clamp(z - PB.zoom, -dt * 4, dt * 4);
   PB.focus += clamp((t < PB.focusEnd ? 1 : 0) - PB.focus, -dt * 2.2, dt * 6);
-  const worldTone=20000*Math.pow(420/20000,PB.zoom),worldFocus=(1-.45*PB.zoom)*(1-(.55+.19*levels.clarity)*PB.focus)*(1-.09*levels.clarity);
+  // PB.memory: Mother is speaking, so the place you are really in goes dull and far off
+  mem+=clamp((PB.memory?1:0)-mem,-dt*1.1,dt*1.8);
+  const worldTone=20000*Math.pow(420/20000,Math.max(PB.zoom,mem*.95)),worldFocus=(1-.6*mem)*(1-.45*PB.zoom)*(1-(.55+.19*levels.clarity)*PB.focus)*(1-.09*levels.clarity);
   busTarget(worldLP.frequency,worldTone,.03);
   busTarget(worldG.gain,worldFocus,.03);
   // One shared wet convolver, but a separate world send filter/fader before
@@ -915,7 +919,7 @@ function frame() {
   }
 }
 requestAnimationFrame(frame);
-function cancel(immediate=false) { run++; pinned=new Set();pruneRaw(); variationState.clear(); for (const w of [...waits]) { waits.delete(w); w.ok(); } ticks.clear(); if(immediate){for(const s of [...srcs])s.cut();}else silence(.1); PB.zoomOn = false; PB.focusEnd = 0; PB.focus = 0; PB.map=null; PB.acoustics?.leave(); }
+function cancel(immediate=false) { run++; pinned=new Set();pruneRaw(); variationState.clear(); for (const w of [...waits]) { waits.delete(w); w.ok(); } ticks.clear(); PB.memory=false; if(immediate){for(const s of [...srcs])s.cut();}else silence(.1); PB.zoomOn = false; PB.focusEnd = 0; PB.focus = 0; PB.map=null; PB.acoustics?.leave(); }
 
 Object.assign(PB, { start, resumeAudio, reconnectAudio, freezeGame, thawGame, isFrozen, prepareSpeech, busy: () => waits.size > 0, setRoom, setLevels, need, fetchAll, play, silence, wait, until, cancel, Stop, me, rel, clamp, rnd, pick, ticks, srcs, now,
   mixSnapshot:()=>({voiceFocus:PB.focus,scoreVoiceGain:musicSpeech?.gain?.value??1,scoreSceneGain:music?.gain?.value??.5,playerMusic:levels.music,worldSpeechGain:worldG?.gain?.value??1,ambientWetGain:ambientRoomGain?.gain?.value??1,clarity:levels.clarity,renderTrimDb:-2.5}),

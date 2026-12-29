@@ -1,0 +1,86 @@
+CHAPTER 5
+
+PLACE 1: Dry service conduit (None, echo 0.39 s); Sluice chamber (None, echo 0.72 s); Old sleeping alcove (None, echo 0.45 s); Abandoned drainage room (None, echo 1.48 s); Names gallery (None, echo 1.85 s); Water gallery (None, echo 0.92 s)
+  34 m wide, 17 m deep, from 25 s
+
+  
+                  ..........  ....
+                  .....E........B.
+                  .......K..  ....
+                  ...L...M..  .......
+   ..D.  ......   ...T...R...........
+   ..................AIJ.S.........F.
+   ........C......W...XU.Y..    .....
+   ....  ......   ..........    .....
+                  .....NPO..
+                       V
+  A (-2,-2) drip, draft
+  B (9,-10) ep_flood_amb
+  C (-12,1) lw_vault
+  D (-18,-3) ep_waterpump
+  E (0,-10) draft
+  F (12,-2) stone_names
+  G (0,-1) mbox, tapeon, tapehiss, v_x, v_nr_three_doors, lw_creak
+  H (0,0) v_nu_c_step, v_nu_c_husk_mum, v_u4c, v_nu_c_run, v_nu_c_tradeoff, v_nu_c_choose
+  I (-1,-2) lw_drip
+  J (0,-2) creak
+  K (2,-7) husk
+  L (-2,-5) mbox
+  M (2,-6) drip, ns_pipe_drip, lw_drip, drip, ns_pipe_drip
+  N (0,4) captain_whistle
+  O (2,4) cistern_alert
+  P (1,4) v_u
+  Q (0,9) cistern_run
+  R (2,-3) drip
+  S (2,-2) draft
+  T (-2,-3) drip
+  U (0,1) doorc, cistern_knock, v_u, cistern_bolt
+  V (0,7) v_uo
+  W (-5,0) husk, drip
+  X (-1,0) creak
+  Y (2,0) drip
+
+PLACE 2: Bone store (grit, echo 0.42 s); Long ossuary (wet, echo 2.5 s); Foot of the stairs (stone, echo 1.1 s)
+  16 m wide, 41 m deep, from 194 s
+
+  
+               ....
+               ..Q.
+               ....
+               ....
+     ...........N..
+     .JK..M........
+     .C...D..G..PL.
+   ................
+   ....
+   ....
+   ....
+   ....
+   ...H.....
+   ......FE.
+   ...............
+          ........
+          ........
+          ....A.BO
+          ........
+          ........
+          ....R...
+  
+  A (0,-5) drip
+  B (2,-5) drip
+  C (-8,-27) ep_waterpump_var, pipe_close, ep_waterpump
+  D (-4,-26) cistern_settle
+  E (-4,-13) safe_clock
+  F (-5,-13) safe_clock
+  G (-1,-26) cistern_settle
+  H (-8,-14) safe_clock
+  I (3,-26) cistern_settle
+  J (-8,-29) safe_clock
+  K (-7,-29) safe_clock
+  L (3,-27) cistern_settle
+  M (-4,-29) safe_clock
+  N (2,-30) safe_clock
+  O (3,-5) lw_drip
+  P (2,-26) cistern_settle
+  Q (3,-37) safe_clock
+  R (0,1) ep_hatch

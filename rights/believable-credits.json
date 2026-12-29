@@ -1,0 +1,1259 @@
+[
+ {
+  "files": [
+   "bell0",
+   "bell1",
+   "bell2"
+  ],
+  "freesound_id": 329324,
+  "title": "funeral bell-cloche funèbre.wav",
+  "by": "aoristos",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/aoristos/sounds/329324/",
+  "got_from": "FSD50K, https://zenodo.org/records/4060432",
+  "what": "A funeral toll on three church bells, Coupiac, France",
+  "edit": "One strike of each bell, slowed to 0.6 (a bell about 1.7 times as big), birds and hiss turned down"
+ },
+ {
+  "files": [
+   "bell_run"
+  ],
+  "freesound_id": 56926,
+  "title": "sorana bells_sette_casa.wav",
+  "by": "dADDoiT",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/dADDoiT/sounds/56926/",
+  "got_from": "FSD50K, https://zenodo.org/records/4060432",
+  "what": "Seven strikes of one church bell in one take, Sorana, Italy",
+  "edit": "Slowed to 0.7, birds and hiss turned down"
+ },
+ {
+  "files": [
+   "bar_crowd0"
+  ],
+  "freesound_id": 484056,
+  "title": "NoisyPubCzech.",
+  "by": "Dr. Macak",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Dr.%20Macak/sounds/484056/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "20 seconds from 56 s, joined end to end"
+ },
+ {
+  "files": [
+   "bar_crowd1"
+  ],
+  "freesound_id": 455712,
+  "title": "crowd int medium active bar club NYC.",
+  "by": "kyles",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/kyles/sounds/455712/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "20 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
+   "bolt0",
+   "bolt1",
+   "bolt2",
+   "bolt3"
+  ],
+  "freesound_id": 537740,
+  "title": "Locking Metal Deadbolt on Wood Door.",
+  "by": "steeltowngaming",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/steeltowngaming/sounds/537740/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A deadbolt. One event, trimmed"
+ },
+ {
+  "files": [
+   "brick_tumble0",
+   "brick_tumble1",
+   "brick_tumble2",
+   "brick_tumble3"
+  ],
+  "freesound_id": 475283,
+  "title": "Brick tumble on concrete.",
+  "by": "kragdigital",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/kragdigital/sounds/475283/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A brick tumbling on concrete. One event, trimmed"
+ },
+ {
+  "files": [
+   "bricks_fall"
+  ],
+  "freesound_id": 542330,
+  "title": "BricksFalling OWI.",
+  "by": "JamesCato101",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/JamesCato101/sounds/542330/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Bricks falling. One event, trimmed"
+ },
+ {
+  "files": [
+   "chain_drag0",
+   "chain_drag1",
+   "chain_drag2",
+   "chain_drag3"
+  ],
+  "freesound_id": 455078,
+  "title": "heavy-metal-chain-dragging-handling.",
+  "by": "audioninja001",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/audioninja001/sounds/455078/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A heavy chain dragged. One event, trimmed"
+ },
+ {
+  "files": [
+   "chain_handle0",
+   "chain_handle1",
+   "chain_handle2",
+   "chain_handle3",
+   "chain_handle4"
+  ],
+  "freesound_id": 162156,
+  "title": "metal chain.",
+  "by": "Mediapaja2009",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Mediapaja2009/sounds/162156/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A metal chain handled. One event, trimmed"
+ },
+ {
+  "files": [
+   "chain_rattle"
+  ],
+  "freesound_id": 209380,
+  "title": "chains 7rattle.",
+  "by": "coffeeflan",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/coffeeflan/sounds/209380/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A chain rattled. One event, trimmed"
+ },
+ {
+  "files": [
+   "cloth_move0",
+   "cloth_move1",
+   "cloth_move2",
+   "cloth_move3",
+   "cloth_move4"
+  ],
+  "freesound_id": 584888,
+  "title": "cloth moving close.",
+  "by": "krypaw",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/krypaw/sounds/584888/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One movement, trimmed"
+ },
+ {
+  "files": [
+   "coin_metal"
+  ],
+  "freesound_id": 91481,
+  "title": "coin falls.",
+  "by": "skynproduction",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/skynproduction/sounds/91481/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One event, trimmed"
+ },
+ {
+  "files": [
+   "coin_pouch"
+  ],
+  "freesound_id": 575580,
+  "title": "Pouch of Gold Coins, Drop on Soft Surface.",
+  "by": "The_Frisbee_of_Peace",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/The_Frisbee_of_Peace/sounds/575580/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One event, trimmed"
+ },
+ {
+  "files": [
+   "coin_wood"
+  ],
+  "freesound_id": 235481,
+  "title": "coin drop wood floor 3.",
+  "by": "ekfink",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/ekfink/sounds/235481/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One event, trimmed"
+ },
+ {
+  "files": [
+   "coins_drop"
+  ],
+  "freesound_id": 485752,
+  "title": "Coins Drop - 3.",
+  "by": "SpaceJoe",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/SpaceJoe/sounds/485752/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One event, trimmed"
+ },
+ {
+  "files": [
+   "crowd"
+  ],
+  "freesound_id": 266191,
+  "title": "chattering crowd.",
+  "by": "cognito perceptu",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/cognito%20perceptu/sounds/266191/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "12 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
+   "crunch_glass0",
+   "crunch_glass1",
+   "crunch_glass2",
+   "crunch_glass3",
+   "crunch_glass4"
+  ],
+  "freesound_id": 69911,
+  "title": "Crushed Glass2.",
+  "by": "subunit23",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/subunit23/sounds/69911/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One crunch, trimmed"
+ },
+ {
+  "files": [
+   "desk_bell"
+  ],
+  "freesound_id": 532751,
+  "title": "hotel bell.",
+  "by": "iwanPlays",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/iwanPlays/sounds/532751/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One event, trimmed"
+ },
+ {
+  "files": [
+   "desk_bell_angry0",
+   "desk_bell_angry1",
+   "desk_bell_angry2",
+   "desk_bell_angry3"
+  ],
+  "freesound_id": 325193,
+  "title": "Service Bell ringing (Angry).",
+  "by": "EpicWizard",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/EpicWizard/sounds/325193/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One burst, trimmed"
+ },
+ {
+  "files": [
+   "door_church0"
+  ],
+  "freesound_id": 392232,
+  "title": "Church Door (Exterior) Throwleigh.",
+  "by": "gropkcor",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/gropkcor/sounds/392232/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Latch, then a heavy old wooden church door. One event, trimmed"
+ },
+ {
+  "files": [
+   "door_church1"
+  ],
+  "freesound_id": 392233,
+  "title": "Church Door (Interior) Throwleigh sel.",
+  "by": "gropkcor",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/gropkcor/sounds/392233/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "The same kind of door from inside, opened and shut hard. One event, trimmed"
+ },
+ {
+  "files": [
+   "door_prison0",
+   "door_prison1",
+   "door_prison2"
+  ],
+  "freesound_id": 407318,
+  "title": "metal heavy dungeon prison door latch unlatch open close thud rattle nice int perspective on offmic.",
+  "by": "kyles",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/kyles/sounds/407318/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A heavy metal cell door: latch, swing, thud. One event, trimmed"
+ },
+ {
+  "files": [
+   "door_shut0"
+  ],
+  "freesound_id": 614574,
+  "title": "Heavy Door Closing - 1.",
+  "by": "derneuere",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/derneuere/sounds/614574/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A heavy door closing. One event, trimmed"
+ },
+ {
+  "files": [
+   "door_wood0",
+   "door_wood1",
+   "door_wood2",
+   "door_wood3"
+  ],
+  "freesound_id": 451837,
+  "title": "door wood gnarly apartment interior heavy uneven open close shake rattle.",
+  "by": "kyles",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/kyles/sounds/451837/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "An ill-fitting heavy wooden door pulled and shut. One event, trimmed"
+ },
+ {
+  "files": [
+   "draught"
+  ],
+  "freesound_id": 327771,
+  "title": "Wind Heulen Wind howling 2.",
+  "by": "Jeffreys2",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Jeffreys2/sounds/327771/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "12 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
+   "drip"
+  ],
+  "freesound_id": 433887,
+  "title": "Kitchen sink - dripping faucet.",
+  "by": "jodybruchon",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/jodybruchon/sounds/433887/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "8 seconds from 8 s, joined end to end"
+ },
+ {
+  "files": [
+   "ear_rub0"
+  ],
+  "freesound_id": 623010,
+  "title": "microphone touch.",
+  "by": "DETONsith",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/DETONsith/sounds/623010/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Something touching a microphone, trimmed"
+ },
+ {
+  "files": [
+   "ear_rub1"
+  ],
+  "freesound_id": 352415,
+  "title": "mic scratching.",
+  "by": "joseph.larralde",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/joseph.larralde/sounds/352415/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A microphone scratched with nails, about a second"
+ },
+ {
+  "files": [
+   "gate_metal0",
+   "gate_metal1"
+  ],
+  "freesound_id": 476122,
+  "title": "Metal Gate (Open and Close).",
+  "by": "Sheyvan",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Sheyvan/sounds/476122/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A metal gate. One event, trimmed"
+ },
+ {
+  "files": [
+   "guard_boots0",
+   "guard_boots1",
+   "guard_boots2",
+   "guard_boots3",
+   "guard_boots4",
+   "guard_boots5",
+   "guard_boots6",
+   "guard_boots7",
+   "guard_boots8",
+   "guard_boots9"
+  ],
+  "freesound_id": 272319,
+  "title": "concrete 17d boots onoff.",
+  "by": "sturmankin",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/sturmankin/sounds/272319/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Single steps, levels evened a little"
+ },
+ {
+  "files": [
+   "guard_leather0",
+   "guard_leather1",
+   "guard_leather2",
+   "guard_leather3",
+   "guard_leather4",
+   "guard_leather5",
+   "guard_leather6",
+   "guard_leather7",
+   "guard_leather8",
+   "guard_leather9"
+  ],
+  "freesound_id": 546827,
+  "title": "Footsteps Leather Concrete.",
+  "by": "Kinoton",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Kinoton/sounds/546827/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Single steps, levels evened a little"
+ },
+ {
+  "files": [
+   "gust"
+  ],
+  "freesound_id": 45642,
+  "title": "whislingwind.",
+  "by": "stomachache",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/stomachache/sounds/45642/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "10 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
+   "gutter"
+  ],
+  "freesound_id": 398742,
+  "title": "rain - gutter - outside laudry room window.",
+  "by": "Anthousai",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Anthousai/sounds/398742/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "16 seconds from 8 s, joined end to end"
+ },
+ {
+  "files": [
+   "hatch_metal0",
+   "hatch_metal1",
+   "hatch_metal2",
+   "hatch_metal3"
+  ],
+  "freesound_id": 488221,
+  "title": "Opening and closing a small metal hatch.",
+  "by": "Irolan",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Irolan/sounds/488221/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A small old metal hatch in a basement. One event, trimmed"
+ },
+ {
+  "files": [
+   "hum_a0"
+  ],
+  "freesound_id": 469603,
+  "title": "Voice Male humming - Thinking.",
+  "by": "bolkmar",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/bolkmar/sounds/469603/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A man humming to himself for a moment, no tune, trimmed"
+ },
+ {
+  "files": [
+   "hum_a1"
+  ],
+  "freesound_id": 469605,
+  "title": "Voice Male humming - Doubting.",
+  "by": "bolkmar",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/bolkmar/sounds/469605/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A man humming to himself for a moment, no tune, trimmed"
+ },
+ {
+  "files": [
+   "hum_a2"
+  ],
+  "freesound_id": 469602,
+  "title": "Voice Male humming - Negative A.",
+  "by": "bolkmar",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/bolkmar/sounds/469602/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A man humming to himself for a moment, no tune, trimmed"
+ },
+ {
+  "files": [
+   "hum_a3"
+  ],
+  "freesound_id": 469606,
+  "title": "Voice Male humming - Negative B.",
+  "by": "bolkmar",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/bolkmar/sounds/469606/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A man humming to himself for a moment, no tune, trimmed"
+ },
+ {
+  "files": [
+   "hum_a4"
+  ],
+  "freesound_id": 469604,
+  "title": "Voice Male humming - Positive.",
+  "by": "bolkmar",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/bolkmar/sounds/469604/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A man humming to himself for a moment, no tune, trimmed"
+ },
+ {
+  "files": [
+   "hum_b0",
+   "hum_b1",
+   "hum_b2"
+  ],
+  "freesound_id": 557373,
+  "title": "Voice Man mmh proud closed-mouth.",
+  "by": "ValentinPetiteau",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/ValentinPetiteau/sounds/557373/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A man going mmh, no tune, trimmed"
+ },
+ {
+  "files": [
+   "hum_b3",
+   "hum_b4",
+   "hum_b5"
+  ],
+  "freesound_id": 557374,
+  "title": "Voice Man mmh calling closed-mouth.",
+  "by": "ValentinPetiteau",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/ValentinPetiteau/sounds/557374/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A man going mmh, no tune, trimmed"
+ },
+ {
+  "files": [
+   "jacket0",
+   "jacket1",
+   "jacket2",
+   "jacket3",
+   "jacket4"
+  ],
+  "freesound_id": 188222,
+  "title": "fabric movement suit .",
+  "by": "Yuval",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Yuval/sounds/188222/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One movement, trimmed"
+ },
+ {
+  "files": [
+   "keys_jangle0",
+   "keys_jangle1",
+   "keys_jangle2",
+   "keys_jangle3"
+  ],
+  "freesound_id": 157916,
+  "title": "Keys jangling then dropped.",
+  "by": "lolamadeus",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/lolamadeus/sounds/157916/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One jangle, trimmed"
+ },
+ {
+  "files": [
+   "knock_door0",
+   "knock_door1",
+   "knock_door2",
+   "knock_door3",
+   "knock_door4",
+   "knock_door5"
+  ],
+  "freesound_id": 181923,
+  "title": "Door Knocks.",
+  "by": "CapsLok",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/CapsLok/sounds/181923/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Knuckles on a door. One event, trimmed"
+ },
+ {
+  "files": [
+   "latch_lever"
+  ],
+  "freesound_id": 322432,
+  "title": "Lever Latch Open 02.",
+  "by": "Glitchedtones",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Glitchedtones/sounds/322432/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A lever latch opening. One event, trimmed"
+ },
+ {
+  "files": [
+   "lock_key"
+  ],
+  "freesound_id": 393986,
+  "title": "Keys locking door.",
+  "by": "Areti18",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Areti18/sounds/393986/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A key turned in a lock and pulled out. One event, trimmed"
+ },
+ {
+  "files": [
+   "metal_open"
+  ],
+  "freesound_id": 469628,
+  "title": "Opening Metal Door.",
+  "by": "Fabrizio84",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Fabrizio84/sounds/469628/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A metal door being opened. One event, trimmed"
+ },
+ {
+  "files": [
+   "metal_unlock"
+  ],
+  "freesound_id": 469627,
+  "title": "Unlocking Metal Door.",
+  "by": "Fabrizio84",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Fabrizio84/sounds/469627/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A metal door being unlocked. One event, trimmed"
+ },
+ {
+  "files": [
+   "old_dog0"
+  ],
+  "freesound_id": 420200,
+  "title": "09-Dog breathing.",
+  "by": "14FPanskaBartakova_Tereza",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/14FPanskaBartakova_Tereza/sounds/420200/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Deep breaths of a dog, slowed to 0.87 for a bigger dog"
+ },
+ {
+  "files": [
+   "old_dog1"
+  ],
+  "freesound_id": 547563,
+  "title": "Dog - Snif - Sniffing - Animal - Breathing - Search.",
+  "by": "td6d",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/td6d/sounds/547563/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A dog breathing and sniffing about, slowed to 0.87 for a bigger dog"
+ },
+ {
+  "files": [
+   "old_dog2"
+  ],
+  "freesound_id": 528938,
+  "title": "Dog sniff 2.",
+  "by": "fthgurdy",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/fthgurdy/sounds/528938/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A dog sniffing, slowed to 0.87 for a bigger dog"
+ },
+ {
+  "files": [
+   "old_dog3",
+   "old_dog4"
+  ],
+  "freesound_id": 134820,
+  "title": "A dog groaning, moaning, sniffing, panting and grunting.",
+  "by": "felix.blume",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/felix.blume/sounds/134820/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A dog grumbling, low, slowed to 0.87 for a bigger dog"
+ },
+ {
+  "files": [
+   "pail_creak"
+  ],
+  "freesound_id": 433750,
+  "title": "creaky bucket on the USS North Carolina.",
+  "by": "ChrisReierson",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/ChrisReierson/sounds/433750/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A creaky bucket. One event, trimmed"
+ },
+ {
+  "files": [
+   "pail_set0",
+   "pail_set1",
+   "pail_set2",
+   "pail_set3"
+  ],
+  "freesound_id": 451901,
+  "title": "mop bucket empty pickup and put down on hard surface.",
+  "by": "kyles",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/kyles/sounds/451901/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "An empty metal mop bucket picked up and put down. One event, trimmed"
+ },
+ {
+  "files": [
+   "paper0",
+   "paper1",
+   "paper2",
+   "paper3",
+   "paper4"
+  ],
+  "freesound_id": 367506,
+  "title": "Paper Rustling 2.",
+  "by": "Macif",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Macif/sounds/367506/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One rustle, trimmed"
+ },
+ {
+  "files": [
+   "paper_long"
+  ],
+  "freesound_id": 497135,
+  "title": "Multiple paper rustles.",
+  "by": "cpick",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/cpick/sounds/497135/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One rustle, trimmed"
+ },
+ {
+  "files": [
+   "pipe_tap0",
+   "pipe_tap1",
+   "pipe_tap2",
+   "pipe_tap3",
+   "pipe_tap4",
+   "pipe_tap5",
+   "pipe_tap6",
+   "pipe_tap7"
+  ],
+  "freesound_id": 104370,
+  "title": "Metal Radiator Tapped.",
+  "by": "RutgerMuller",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/RutgerMuller/sounds/104370/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One tap on a metal radiator, trimmed"
+ },
+ {
+  "files": [
+   "plughole"
+  ],
+  "freesound_id": 382646,
+  "title": "Bathtub Water Turn On Run and Drain.",
+  "by": "bbrocer",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/bbrocer/sounds/382646/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "14 seconds from 4 s, joined end to end"
+ },
+ {
+  "files": [
+   "pour_sink"
+  ],
+  "freesound_id": 367689,
+  "title": "Water Pour Into Sink.",
+  "by": "FunWithSound",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/FunWithSound/sounds/367689/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Water poured into a sink. One event, trimmed"
+ },
+ {
+  "files": [
+   "pump"
+  ],
+  "freesound_id": 253628,
+  "title": "Compressors #2.",
+  "by": "KingBowser",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/KingBowser/sounds/253628/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "14 seconds from 12 s, joined end to end"
+ },
+ {
+  "files": [
+   "radio_cut0",
+   "radio_cut1",
+   "radio_cut2",
+   "radio_hiss",
+   "radio_open0",
+   "radio_open1",
+   "radio_open2"
+  ],
+  "freesound_id": 235431,
+  "title": "Radio Static.",
+  "by": "stondi",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/stondi/sounds/235431/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Button and a moment of hiss"
+ },
+ {
+  "files": [
+   "radio_cut0",
+   "radio_cut1",
+   "radio_cut2",
+   "radio_open0",
+   "radio_open1",
+   "radio_open2",
+   "talk_button0",
+   "talk_button1",
+   "talk_button2"
+  ],
+  "freesound_id": 267459,
+  "title": "Talk Button.",
+  "by": "Guardian2433",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Guardian2433/sounds/267459/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One press, trimmed"
+ },
+ {
+  "files": [
+   "rain_glass"
+  ],
+  "freesound_id": 236292,
+  "title": "Rain on window.",
+  "by": "mffm",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/mffm/sounds/236292/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "14 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
+   "rain_street"
+  ],
+  "freesound_id": 398739,
+  "title": "rain - garage - back door.",
+  "by": "Anthousai",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Anthousai/sounds/398739/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "14 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
+   "rocks_fall0",
+   "rocks_fall1",
+   "rocks_fall2",
+   "rocks_fall3"
+  ],
+  "freesound_id": 461430,
+  "title": "5. Rock falling.",
+  "by": "15F_Panska_SnajdarFilip",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/15F_Panska_SnajdarFilip/sounds/461430/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Rocks falling. One event, trimmed"
+ },
+ {
+  "files": [
+   "shutter_roll"
+  ],
+  "freesound_id": 202666,
+  "title": "Automatic Garage Roller Door Opening.",
+  "by": "freesoundjon01",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/freesoundjon01/sounds/202666/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A motor-driven roller door, trimmed"
+ },
+ {
+  "files": [
+   "shutter_shop"
+  ],
+  "freesound_id": 350641,
+  "title": "Van/shop Shutter.",
+  "by": "darranambler",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/darranambler/sounds/350641/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One event, trimmed"
+ },
+ {
+  "files": [
+   "siren0",
+   "siren1",
+   "siren2"
+  ],
+  "freesound_id": 22370,
+  "title": "Civil Defence Siren.",
+  "by": "druidus",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/druidus/sounds/22370/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One rise and fall of a Swedish civil defence siren, trimmed"
+ },
+ {
+  "files": [
+   "sleeper0"
+  ],
+  "freesound_id": 207116,
+  "title": "man breathing asleep.",
+  "by": "harleto",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/harleto/sounds/207116/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A man in deep sleep, whole breaths, hiss turned down, joined end to end"
+ },
+ {
+  "files": [
+   "sleeper1"
+  ],
+  "freesound_id": 554074,
+  "title": "breathingsleeping.",
+  "by": "christophe1138",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/christophe1138/sounds/554074/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Somebody asleep, whole breaths, hiss turned down, joined end to end"
+ },
+ {
+  "files": [
+   "steps_metal0",
+   "steps_metal1",
+   "steps_metal2",
+   "steps_metal3",
+   "steps_metal4",
+   "steps_metal5",
+   "steps_metal6",
+   "steps_metal7",
+   "steps_metal8",
+   "steps_metal9"
+  ],
+  "freesound_id": 463665,
+  "title": "footsteps boots metal.",
+  "by": "alec_mackay",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/alec_mackay/sounds/463665/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Single steps, trimmed"
+ },
+ {
+  "files": [
+   "steps_wet0",
+   "steps_wet1",
+   "steps_wet2",
+   "steps_wet3",
+   "steps_wet4",
+   "steps_wet5",
+   "steps_wet6",
+   "steps_wet7",
+   "steps_wet8",
+   "steps_wet9"
+  ],
+  "freesound_id": 501048,
+  "title": "Walking on a wet surface.",
+  "by": "Hope-Sounds",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Hope-Sounds/sounds/501048/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Single steps, trimmed"
+ },
+ {
+  "files": [
+   "stone_debris0"
+  ],
+  "freesound_id": 569505,
+  "title": "Stone Impact Rubble Debris 9.",
+  "by": "Sheyvan",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Sheyvan/sounds/569505/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Stone breaking up. One event, trimmed"
+ },
+ {
+  "files": [
+   "stone_debris1"
+  ],
+  "freesound_id": 569506,
+  "title": "Stone Impact Rubble Debris 10.",
+  "by": "Sheyvan",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Sheyvan/sounds/569506/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Stone breaking up. One event, trimmed"
+ },
+ {
+  "files": [
+   "tape_button0",
+   "tape_button1",
+   "tape_button2"
+  ],
+  "freesound_id": 423870,
+  "title": "Cassette Tape Button.",
+  "by": "albertomarun",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/albertomarun/sounds/423870/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One press, trimmed"
+ },
+ {
+  "files": [
+   "tape_eject"
+  ],
+  "freesound_id": 154756,
+  "title": "Cassette Player Ejecting.",
+  "by": "jpkweli",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/jpkweli/sounds/154756/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One event, trimmed"
+ },
+ {
+  "files": [
+   "train_pass0"
+  ],
+  "freesound_id": 380679,
+  "title": "S-Bahn City Train Passing Close1.",
+  "by": "simgo",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/simgo/sounds/380679/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A train passing close, trimmed"
+ },
+ {
+  "files": [
+   "train_pass1"
+  ],
+  "freesound_id": 482197,
+  "title": "Trains passing in Helsinki - xy -1.",
+  "by": "jakobhandersen",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/jakobhandersen/sounds/482197/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A train passing, trimmed"
+ },
+ {
+  "files": [
+   "turbine"
+  ],
+  "freesound_id": 31571,
+  "title": "Wood Mill (Ventilation).",
+  "by": "Walter_Odington",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Walter_Odington/sounds/31571/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "14 seconds from 8 s, joined end to end"
+ },
+ {
+  "files": [
+   "washdrum"
+  ],
+  "freesound_id": 384119,
+  "title": "washing machine Slow Spin .",
+  "by": "afnan808",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/afnan808/sounds/384119/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "9 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
+   "watch"
+  ],
+  "freesound_id": 418216,
+  "title": "WATCH.",
+  "by": "SamuelGremaud",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/SamuelGremaud/sounds/418216/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "8 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
+   "water_run"
+  ],
+  "freesound_id": 398960,
+  "title": "KitchenFaucetOnWashingOff.",
+  "by": "bobgon55",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/bobgon55/sounds/398960/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "14 seconds from 4 s, joined end to end"
+ },
+ {
+  "files": [
+   "weir"
+  ],
+  "freesound_id": 179361,
+  "title": "Small Falling Water Onto Stones.",
+  "by": "lolamadeus",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/lolamadeus/sounds/179361/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "16 seconds from 4 s, joined end to end"
+ },
+ {
+  "files": [
+   "whistle_f0"
+  ],
+  "freesound_id": 390865,
+  "title": "Whistling03.",
+  "by": "nickyg11p",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/nickyg11p/sounds/390865/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One phrase from 1.54 s, rumble below 420 Hz taken out"
+ },
+ {
+  "files": [
+   "whistle_f1",
+   "whistle_f2"
+  ],
+  "freesound_id": 390810,
+  "title": "Whistling04.",
+  "by": "nickyg11p",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/nickyg11p/sounds/390810/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One phrase from 2.22 s, rumble below 420 Hz taken out"
+ },
+ {
+  "files": [
+   "whistle_f3"
+  ],
+  "freesound_id": 390815,
+  "title": "Whistling01.",
+  "by": "nickyg11p",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/nickyg11p/sounds/390815/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One phrase from 0.915 s, rumble below 420 Hz taken out"
+ },
+ {
+  "files": [
+   "whistle_f4"
+  ],
+  "freesound_id": 390816,
+  "title": "Whistling02.",
+  "by": "nickyg11p",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/nickyg11p/sounds/390816/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One phrase from 0.1 s, rumble below 420 Hz taken out"
+ },
+ {
+  "files": [
+   "whistle_g0",
+   "whistle_g1",
+   "whistle_g2",
+   "whistle_g3",
+   "whistle_g4",
+   "whistle_g5",
+   "whistle_g6",
+   "whistle_g7",
+   "whistle_g8",
+   "whistle_g9"
+  ],
+  "freesound_id": 98195,
+  "title": "whistling.",
+  "by": "grrlrighter",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/grrlrighter/sounds/98195/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One phrase from 39.595 s, rumble below 420 Hz taken out"
+ },
+ {
+  "files": [
+   "whistle_h0",
+   "whistle_h1",
+   "whistle_h2",
+   "whistle_h3",
+   "whistle_h4",
+   "whistle_h5",
+   "whistle_h6",
+   "whistle_h7",
+   "whistle_h8",
+   "whistle_h9"
+  ],
+  "freesound_id": 542692,
+  "title": "Whistling.",
+  "by": "BonginkosiMakhubu190225",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/BonginkosiMakhubu190225/sounds/542692/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One phrase from 51.99 s, rumble below 420 Hz taken out"
+ },
+ {
+  "files": [
+   "wire_howl0"
+  ],
+  "freesound_id": 147777,
+  "title": "Wind blowing and howling in a barbed fence on the ground (Desert, Chile).",
+  "by": "felix.blume",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/felix.blume/sounds/147777/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "14 seconds from 64 s, joined end to end"
+ },
+ {
+  "files": [
+   "wire_howl1"
+  ],
+  "freesound_id": 138158,
+  "title": "Wind is blowing in the barbed wire fence (Tierra del Fuego, Argentina).",
+  "by": "felix.blume",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/felix.blume/sounds/138158/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "14 seconds from 60 s, joined end to end"
+ },
+ {
+  "files": [
+   "you_stone0",
+   "you_stone1",
+   "you_stone2",
+   "you_stone3",
+   "you_stone4",
+   "you_stone5",
+   "you_stone6",
+   "you_stone7",
+   "you_stone8",
+   "you_stone9"
+  ],
+  "freesound_id": 545543,
+  "title": "light footsteps on concrete walking.",
+  "by": "rsellick",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/rsellick/sounds/545543/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Single steps, levels evened a little"
+ }
+]

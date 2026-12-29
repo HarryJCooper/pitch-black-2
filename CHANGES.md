@@ -1,3 +1,16 @@
+# Version 1.15.0 (29 December 2026)
+
+- **Slower, with one new thing at a time.** The first ten minutes stay in one area: the school, then the hall and the yard over it. Finn is above you from the first minute, holding something up, and getting to him is the goal. The controls lesson is taught once, by the game's own voice. Every place has a few seconds of its own sound before anybody speaks (`later` in `game.js`).
+- **You can tell a guard from yourself.** Every round-walker whistles, hums, talks to himself or answers a radio (`MANNERS` and `manner`), with a different habit for each place, and says everything he has before repeating any of it. A guard who whistles can't hear you over himself. The captain's tune is his alone.
+- **Finn is recast and says about 60 lines instead of 236.** `pass11/finn.txt` lists every line he had and what became of it. Whatever only explained a control is said by the game's own voice. He carries a tin you can always hear, and it snaps shut when you reach him (`reached`).
+- **Mother is unmistakable.** Whenever she speaks the real place goes dull and far off and her music box starts (`PB.memory`, and `say` in `game.js`).
+- The guards in the Pressure Tunnels and the captain have sounds of their own too. The captain stops whistling when he means to hit you.
+- **Real recordings** for bells, keys, boots, chains, shutters, coins, crowds and more, all CC0 (`rights/believable-credits.json`, `pass11/real.py`). Bells ring slowly and are left to ring, and the cover they give fades with them.
+- **Nobody knocks on pipes any more.** Trapped people shout. Several lines have a better reason to be said where they are said: the arcade, the listening post and the ward most of all.
+- Acoustic engine 2.26.1. Somebody on another floor is heard through it (`storey` and `impact` on any sound), and a voice to walk towards is heard from the way there (`guide`). Rain on a roof or open ground with Standard as well.
+- **Fixed:** a line replaced twice stopped its chapter from loading, and a phone too busy for the first try at decoding a sound now gets a second.
+- `tests/market.cjs` listens from every half metre of the market, and runs in every build. The release check fails while any line is still a stand-in. `pass11/maps.py` draws every place for whoever is building the game; the maps spoil it, so don't show them to anyone who means to play.
+
 # Version 1.14.0 (29 December 2026)
 
 - **A hint for anyone standing still.** When the game waits for you and you press nothing for 30 seconds, it says what Repeat would say. If you still do nothing it tries again after one, two and four minutes. Where someone is listening for you, the hint about them comes first. `STILL=1` on `tests/night-playthrough.cjs` stands still in every place and says what it heard.

@@ -47,7 +47,7 @@ PB.epicParts.push(api=>{
   await quietCrossing({
    rects:[[-4,4,-30,2],[-9,-3.5,-13,-8],[3.5,9,-23,-17]],zones:[{name:'Padded hall',test:()=>true,surface:'soft',stepWet:0,room:[.10,.012,2600,.003]}],
    start:{x:0,z:.8},goal:{x:0,z:-28.6},sound:'chime0',soundGain:1.5,every:3.6,
-   posts:[{x:-2.6,z:-9},{x:2.6,z:-15},{x:-2.6,z:-22},{x:2.6,z:-15}],cover:null,hearing:5.6,inside:(x,z)=>z<-3&&z>-27,hint:'nr_ward_soft'});
+   posts:[{x:-2.6,z:-9},{x:2.6,z:-15},{x:-2.6,z:-22},{x:2.6,z:-15}],cover:null,manners:['hum_a'],hearing:5.6,inside:(x,z)=>z<-3&&z>-27,hint:'nr_ward_soft'});
   put(0,0);PB.setRoom(.28,.055,5200,.009);
   const map=acousticMap([
    [-5,5,-5,5],[-13,-3,-4,1],[-14,-7,-15,-2],[-11,3,-16,-11],[-2,5,-23,-13],[2,15,-26,-19],

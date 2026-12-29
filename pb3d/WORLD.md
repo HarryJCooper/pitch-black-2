@@ -33,7 +33,7 @@ A door with `swing: 'nave'` opens into that room (one of its two), and past half
 
 `open: true` is a field: nothing comes back but what the other rooms and props send. Three places have a sound of their own, taken from recordings and measurements of real ones:
 
-- `open: 'courtyard'`: walls all round and no roof. The wall echoes come from each side, and it rings a little, less than a room as large.
+- `open: 'courtyard'`: walls all round and no roof. The wall echoes come from each side. A deep, narrow yard rings a little, less than a room as large. A wide one rings longer, because sound flies low from wall to wall, but faintly: since 2.21 a hard yard 30 m across rings for about two seconds. `secs` holds it to a length of your own.
 - `open: 'street'`: walls along the two long sides, open at the ends. Echoes come from left and right as you walk down it.
 - `open: 'wood'`: a soft wash from the trunks and leaves, no walls. `trees` is how many stand in a square metre (.18), `trunk` how thick they are in metres (.18).
 
@@ -44,6 +44,76 @@ yard: {x: [-10, 10], z: [4, 24], high: 12, open: 'courtyard', wall: 'brick', flo
 `high` is how tall the walls are, and matters. `secs` and `wet` work as they do indoors.
 
 A place at least 7 times as long as it is wide and high carries sound along its walls, so somebody far down a tunnel is louder than they would be in a hall.
+
+## Upstairs and down
+
+Give a sound `storey: 1` and it is on the floor above, over the point `x, z` of the map you already have. `-1` is the floor beneath. The map stays flat: nothing else needs to change.
+
+```js
+world.play('boot', {x: 2, z: -3, storey: 1, impact: true});    // somebody walking overhead
+world.play(line, {follow: guard, storey: 1});                  // and talking
+world.load({rooms: {hall: {…, above: 'wood'}}, stairs: [{x: -3, z: -4, w: 1.2, top: {x: -3, z: -1}}], …});
+```
+
+- `impact: true` is for anything that strikes the floor: footsteps, a dropped cup, furniture. On boards it comes through as a thud, on stone the knock itself comes through, and on carpet only the bass does. Without it a sound is in the air up there, and comes through faint and muffled.
+- `above` on a room says what the floor overhead is made of, and `below` the one under yours: `wood`, `stone` or `carpet`. Leave them out and the roof and the floor are used.
+- `stairs` are where the storeys meet, and sound comes down them: `x, z` is the foot, `top` the head, `to: -1` for a flight that goes down. Without any, everything comes through the ceiling.
+- **Climbing.** Set `s.storey` to anything between 0 and 1 for somebody on the stairs, .5 half way. Move `s.x` and `s.z` as well, and change nothing else as they arrive. Their footsteps fade out of the ceiling over the first few steps and come from the stairs after that.
+- **Guards hear it too**: `world.hears({x, z, storey: 1}, {from: {x, z, impact: true}})` is somebody upstairs listening to your footstep.
+- Put footsteps and the voice of one person in separate sounds, as only the feet are `impact`.
+
+A bare timber floor stops speech by about 45 dB and a concrete one by about 53 in a laboratory, which would leave a game with silence, so ours let more through. How a footstep comes through is drawn from the ratings of such floors, not from a recording, and nobody has judged it by ear.
+
+## Somebody to follow
+
+`guide: true` on a sound makes it something to walk towards. It comes from the way you would go on foot to reach it, a couple of metres ahead: down the middle of the next doorway, round the pillar, to the foot of the stairs. It never comes from the wall it happens to be behind.
+
+```js
+world.play('clicks', {follow: listener, guide: true, clear: true});
+```
+
+- Each corner between you still takes something off, so you hear it open up as you round one. It is never lost, however far off it is.
+- When you can see each other it is an ordinary voice, at its true place.
+- It leads through shut doors too, so the player hears which one to open. `pass: false` on a door or a gap says nobody can go that way.
+- With `storey` on the sound it leads to the foot of the nearest way up, then up the flight, then on. While the player is climbing, set the sound's `storey` to how much of the climb is left; the maps can change over anywhere on the stairs. It gets some dB quieter or louder as you step off, when the walls up there start to count.
+- Guards don't follow it. `hears` still gives them the truth.
+
+In `tests/follow.cjs` a walker who can't see goes towards the voice and does nothing else, wrong by up to 20 degrees each time. They reach an ordinary voice from 26 of 75 hidden places, and one with `guide` from all 75. In `tests/climb.cjs` they start a floor below, and find it 60 times out of 60.
+
+## Clicks that show you the room
+
+```js
+world.click();                                    // the player's own tongue click
+world.click({x: 4, z: -6, facing: 0, guide: true, clear: true});   // somebody else's
+```
+
+One click brings back one answer from each surface in plain view: from where it really is, at its own time, with what it is made of taken off. It returns `{sound, answers}`, nearest and loudest first, each with `x`, `z`, `len` (there and back, in metres), `wait` in seconds and `mat`, so a lesson can ask "which side is the wall?" and know.
+
+- An open doorway is not silent. The wall on either side still answers, about 14 dB weaker and duller, and whatever is through it answers later. A door easing open goes from one to the other.
+- Cloth sends back about 13 dB less than plaster. A room with `dead: true` sends back nothing.
+- The player's click goes where they face, so turning to a wall makes it louder.
+- A `round` room gathers its answers: up to 10 dB louder in the middle, from both sides at once. Under the middle of one of the `domes` a click comes straight back down.
+- What the room does afterwards is still there, underneath, and tells its size.
+
+You hear one click, whose sound changes because of what is around you, and never a click and then a copy of it. (The first version made the answers later and louder than life. Harry: "it sounds like a bad delay effect".) So each answer comes at its real time, a few thousandths of a second for a wall in reach, is spread out as a rough wall spreads it, is warmer than the click, and stays under it. A wall close by makes the click fuller and firmer, a doorway hollow, open space thin.
+
+`easy` is one setting for the whole thing: 0 as in life, 1, where it starts, as clear as it gets while staying one click. Harry picked 1 by ear out of .3, .6 and 1. Each part can be set by itself:
+
+| | at 1 | what it does |
+|---|---|---|
+| `lift` | 14 dB (4 for somebody else's click) | answers louder. Only those within about 30 thousandths of a second: walls further off, which could stand apart, stay as in life |
+| `self` | 3 dB | the player's own click quieter |
+| `ring` | 2.5 | how much of the click goes into the room, which is what tells its size |
+| `stretch` | 1 | times longer that every answer waits. Leave it at 1: anything more pulls them loose |
+| `dip` | 0 dB | everything else quieter around 4 kHz until the last answer is in |
+
+A wall beside the player is brought up towards one they face, which in life is easier to hear. In a small room, where answers add up, all of them together are held under the click, and so are those of somebody else's click. The direction is never touched.
+
+`skill` is how good the clicker is: 1 is a blind expert's click, sharp and high, 0 a beginner's, longer, lower and 10 dB quieter. The player starts at 0, everybody else at 1. `sound` puts a recording in its place. `PBWorld.tongue(ctx, skill)` gives the click by itself.
+
+Leave about a second between clicks. Guards hear it only if you ask `world.hears` as for any other sound.
+
+To teach it: one big bare wall within two metres, there and then gone, in a plain room and not a dead one. Then which side it is on, then doorways and the size of rooms. Leave posts, and hard against soft, for later. The figures are in `realism/PAPERS.md`; checked in `tests/click.cjs` and `tests/faces.cjs`, not yet by ear.
 
 ## Rain
 

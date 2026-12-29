@@ -3,7 +3,7 @@
    No changes to the canonical final choice or epilogue. */
 'use strict';
 PB.epicParts ||= [];
-PB.epicParts.push(({threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,take,registerMode,clearInput,say,bark,play,fx,footstep,strides,me_,put,tick,wait,until,choose,clamp,rnd,pick,soft,pace,V,rel,acousticMap,navigateMap,routeCue,setConfirmGoal,confirmArrival})=>{
+PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,take,registerMode,clearInput,say,bark,play,fx,footstep,strides,me_,put,tick,wait,until,choose,clamp,rnd,pick,soft,pace,V,rel,acousticMap,navigateMap,routeCue,setConfirmGoal,confirmArrival})=>{
  const dc=(id,pos)=>say(id,pos),nc=(id,pos)=>say('nc_'+id,pos),ncb=(id,pos)=>bark('nc_'+id,pos),journal=(id,title,line)=>{const j=store.get('discoveries',[]);if(!j.some(x=>x.id===id))store.set('discoveries',[...j,{id,title,line}]);};
  const id=k=>'epc_'+k, sayc=(k,pos)=>say(id(k),pos), barkc=(k,pos)=>bark(id(k),pos);
  const boot=['boot0','boot1','boot2','boot3','boot4'];
@@ -79,6 +79,7 @@ PB.epicParts.push(({threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,S,store
    const gait=tunnelGait(),hatch=play('ns6_hatch_locator',{loop:true,x:0,z:-len,g:.91,ref:10,mode:'poi',wet:.26,sync:true});
    const tools=play('toolbox',{loop:true,x:-1.1,z:-len*.72,g:.62,ref:4,mode:'poi',wet:.1});
    let y=0,x=0,quiet=false,impact=null,ready=0,blocked=-1,saidThrow=false,clink=false,done=false;
+   await wait(5.5);ready=0;
    S.aid=id('t8');mode('epc-hunt',['Move left','Forward','Move right','Back','Crouch','Try throw','Hear hatch']);
    const directions=barkc('t8');
    // Leave space for the player to walk, crouch and hear the traction
@@ -144,6 +145,8 @@ PB.epicParts.push(({threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,S,store
    let serviceGate=false,onService=false,serviceOrigin=null,serviceMid=false,serviceUsed=false,serviceSound=-99,serviceHinted=false,serviceLine=null;
    const gait=tunnelGait();
    let contact=0,notice=0,keyTime=0,turnTime=0,turnHold=0,guardFoot=0;
+   // He talks to himself, hums, and answers his radio, until he thinks he has heard you.
+   const spot={x:gx,z:-gy},own=manner(spot,['mutter_b','hum_b','radio_b'],{reach:24,first:4});
    let keys=null;
    const turn=()=>{
      fx('warden_turn',{x:gx,z:-gy,y:-.27,g:.89,ref:5.4,wet:still?.09:.23,mode:'poi',rate:rnd(.946,1.06)});
@@ -327,6 +330,7 @@ PB.epicParts.push(({threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,S,store
        else if(delta>.13){gx+=(dx-gx)/delta*Math.min(delta,guardSpeed*dt);gy+=(dy-gy)/delta*Math.min(delta,guardSpeed*dt);}
        gy=clamp(gy,4,len-2);const lim=galleryWidth(gy)-.3;gx=clamp(gx,-lim,lim);
        const covered=Math.hypot(gx-guardOldX,gy-guardOldY);
+       spot.x=gx;spot.z=-gy;if((search||susp>.3)&&own.sounding)own.hush(3);own.tick(t,search||susp>.3||PB.focus>.2);
        guardFoot-=covered;
        if(t>=gt&&guardFoot<=0&&covered>.001){
          const gain=search?1.03:.84;
@@ -369,7 +373,7 @@ PB.epicParts.push(({threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,S,store
      try{await until(()=>passed);}finally{off();}
      mode('none');pulse('ep_hatch',0,-len,.9);await wait(.22);const tail=Math.max(0,(PB.focusEnd||0)-PB.now());if(tail>.1)await wait(tail);if(pendingDiscovery){await dc(pendingDiscovery.line,{fix:true,x:.3,z:-.6,g:1.1,wet:.04});journal(pendingDiscovery.id,pendingDiscovery.title,pendingDiscovery.line);pendingDiscovery=null;}
      if(serviceLine&&serviceUsed){await dc(serviceLine);if(serviceLine==='n3c_pressure_exit')journal('pressure-walkway','The elevated service walkway',serviceLine);}
-   }finally{help.close();silenceLocal([...vents.flatMap(v=>[v.src,v.hissSrc]),...waters,hatch,clue,machine,waterFlow]);S.surveyLandmarks=[];mode('none');}
+   }finally{own.stop();help.close();silenceLocal([...vents.flatMap(v=>[v.src,v.hissSrc]),...waters,hatch,clue,machine,waterFlow]);S.surveyLandmarks=[];mode('none');}
  }
  // Once the patrol is behind the hatch, a hand can stay on the rail.
  // Recognise Tern only if this journey reached the second desk.
@@ -772,17 +776,26 @@ PB.epicParts.push(({threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,S,store
    await sayc('b27');await sayc('b28');
    // Those boots are on the stair, and it is the only way down. The wind across the open landings covers you.
    const before=S.world;S.world={part:'a',phase:'tower-stair',area:'Tower stair'};
+   // The captain crosses on the floor below, once. You hear him through the iron: his tune, and his weight on the plates.
+   let along=0,due=PB.now()+7,foot=PB.now()+7;const under=tick((dt,t)=>{
+     if(S.mode!=='walk'||PB.isFrozen())return;const at={x:-7+along*8,z:-11-along*6,storey:-1,mode:'poi'};
+     if(t<foot&&t<due||along>=1)return;
+     if(t>=due){due=t+5.4;fx('captain_whistle',{...at,g:2.2,ref:6,wet:.3});}
+     if(t>=foot){foot=t+.62;along+=.045;fx('boot'+(Math.floor(along*40)%4),{...at,impact:true,g:1.5,ref:5,wet:.3});}
+   });
+   try{
    await quietCrossing({
      rects:[[-1.8,1.8,-8,2],[-8,1.8,-12,-7.5],[-8,-4,-24,-11],[-8,4,-29,-23.5],[1,4,-38,-28]],
      zones:[{name:'Tower stair',test:(x,z)=>z>-7.6,surface:'metal',stepWet:.4,room:[1.5,.42,4300,.03]},{name:'Relay landing',test:(x,z)=>z>-23.6,surface:'metal',stepWet:.35,high:12,room:[2.6,.5,3600,.05]},{name:'Foot of the tower',test:()=>true,surface:'stone',stepWet:.4,room:[1.0,.34,2300,.02]}],
      start:{x:0,z:.8},goal:{x:2.6,z:-36},sound:'ns6_hatch_locator',soundGain:1.3,every:4.4,
      posts:[{x:-3,z:-10},{x:-6,z:-16},{x:-5,z:-26},{x:-6,z:-16}],cover:{sound:'ep_wind_tower',x:-9,z:-15,on:[5,6.4],off:[3,4.2],g:2.4},
-     inside:(x,z)=>z<-5.5&&z>-28.5,hint:null});
+     manners:['hum_b','radio_b'],inside:(x,z)=>z<-5.5&&z>-28.5,hint:null});
+   }finally{under();}
    S.world=before;
  }
  const towerClips=['roof_roller_0','roof_roller_1','fountain','lw_market','tower_air','tower_panel','tower_brake0','tower_brake1','tower_plant',
    'ns6_hatch_locator','tower_scrape0','tower_knock0','tower_knock1','tower_knock2','radio_open','radio_cut','radio_jack'];
- const tower={id:'broken-signal-tower',after:7,name:'Broken Signal Tower',need:()=>[...need('b',[...LISTENER,...common,...towerClips,'ep_bell_air','ep_comms_static','ns6_radio_carrier','ep_wind_tower','ep_rail_amb','ep_waterpump','tapeon','zin','zout']),...V(/^dc_tower_/,/^nc_b_/,'n3c_tower_flag','nl_tower_route','nb_use','da_near','hf','hl','hr','hb'),'ns_rope_tension','ns3_flag_snap'],async go(){
+ const tower={id:'broken-signal-tower',after:7,name:'Broken Signal Tower',need:()=>[...need('b',[...LISTENER,...common,...towerClips,'ep_bell_air','ep_comms_static','ns6_radio_carrier','ep_wind_tower','ep_rail_amb','ep_waterpump','tapeon','zin','zout']),'captain_whistle',...V(/^dc_tower_/,/^nc_b_/,'n3c_tower_flag','nl_tower_route','nb_use','da_near','hf','hl','hr','hb'),'ns_rope_tension','ns3_flag_snap'],async go(){
    store.set('epic.towerClamp',false);store.set('epic.towerWindFlag',false);store.set('epic.towerReturnKnown',false);store.set('epic.finnExposed',false);state('tower-intro');PB.setRoom(.4,.11,6900,.018);put(0,0);
    const air=play('ep_rail_amb',{loop:true,x:16,z:-18,y:-18,g:.075,ref:10,wet:.03,rate:.94}),radio=play('ns6_radio_carrier',{loop:true,fix:true,x:.5,z:-.2,g:.055,wet:.01});
    await nc('b_open');await deck();
@@ -1153,7 +1166,7 @@ PB.epicParts.push(({threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,S,store
         zones:[{name:'The vault',test:(x,z)=>z>-9.5,surface:'stone',stepWet:.6,room:[1.8,.4,2800,.03]},{name:'Records corridor',test:(x,z)=>z>-25.5,surface:'stone',stepWet:.4,room:[1.1,.38,3400,.018]},{name:'Bell stair',test:()=>true,surface:'metal',stepWet:.4,room:[2,.52,3500,.09]}],
         start:{x:0,z:-6.5},goal:{x:8,z:-36.2},sound:'pass_tap0',soundGain:1.6,every:3.4,
         posts:[{x:-1,z:-21},{x:8,z:-21},{x:8,z:-29},{x:8,z:-21}],cover:{sound:'last_alarm',low:'ep_waterpump',x:-1,z:-24,on:[5.2,6.8],off:[3,4.4],g:1.7},
-        inside:(x,z)=>z<-11&&z>-32,back:{x:0,z:-7,h:0},hint:null});
+        manners:['mutter_a','hum_a','radio_a'],inside:(x,z)=>z<-11&&z>-32,back:{x:0,z:-7,h:0},hint:null});
       PB.setRoom(2,.52,3500,.09);
       await underBells();await catches(knockGap);
       const charPos={fix:true,x:-.63,z:-.89,g:1.15,wet:.115};

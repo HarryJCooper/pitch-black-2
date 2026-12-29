@@ -1,0 +1,74 @@
+CHAPTER 12
+
+PLACE 1: Covered maintenance spur (None, echo 1.25 s); Covered ticket bay (None, echo 0.62 s); Open station island (None, echo 2.1 s)
+  24 m wide, 18 m deep, from 26 s
+
+          N         Q
+   ..F.....         U
+   ............A....
+   ....   .....J...........
+   ........................
+   ......................E.
+   ..C...G.V...............
+   .....B....OHK.R..
+   ...........LW....
+          .....S....
+  
+  
+  A (0,-12) ep_clockwork, medicine_tin, ns4_train_roll
+  B (-7,-3) paper_fare
+  C (-10,-4) ep_archive_paper, ep_archive_paper_var
+  D (-6,-4) platform_step
+  E (10,-7) ep_platform_creak
+  F (-10,-14) ep_valve_clunk
+  G (-6,-5) platform_step
+  H (-1,-2) v_na_r
+  I (-1,0) medicine_tin
+  J (0,-10) ep_train_pass_var
+  K (0,-2) ep_cross_signal
+  L (-1,-1) ep_valve_clunk
+  M (-5,-16) ep_train_pass
+  N (-5,-18) ns4_train_roll
+  O (-2,-2) ep_cross_signal, medicine_tin
+  P (5,-16) ep_train_pass_var
+  Q (5,-18) ns4_train_roll
+  R (2,-2) ep_cross_signal
+  S (0,2) ep_train_pass_var
+  T (0,-1) ns4_train_roll
+  U (5,-15) ep_train_pass
+  V (-4,-4) platform_step
+  W (0,0) lantern_token
+
+PLACE 2: Covered ticket bay (wood, echo 0.34 s); Open platform (stone, echo 2 s)
+  19 m wide, 32 m deep, from 65 s
+
+  
+        .....K....
+        ........I.
+        ..........
+        ..............
+        ..............
+        ........H.....
+   ..........JE...
+   ..B.....CD.....
+   .......A.......
+   ...............
+        ..........
+        ..........
+        ..........
+        ..........
+        ..........
+        .....F....
+  
+  
+  A (-3,-14) hum_a, hum_a
+  B (-8,-15) ns4_train_roll, ep_cross_signal
+  C (-2,-15) warden_keys
+  D (-1,-16) hum_a
+  E (1,-18) hum_a
+  F (0,0) v_fi_nr_cover_train
+  G (3,-19) hum_a
+  H (3,-20) hum_a
+  I (3,-28) ep_platform_creak_var
+  J (0,-17) warden_keys
+  K (0,-30) lw_market
