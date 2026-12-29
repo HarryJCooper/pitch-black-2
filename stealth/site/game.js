@@ -5,7 +5,7 @@ const Hush={levels:[]};
 {
 const {World,Guard,RING,clamp,hyp,rnd,pick}=W;
 // Lines of Finn's that land on top of something loud.
-const LIFT={k_find:1.6,c_big:1.2,f_stair:1.2,v_water:1.2,b_edge:1.6,b_clear:1.6,x_last:1.6};// lines nobody can do without, 4 dB up
+const LIFT={k_find:1.6,c_big:1.6,f_stair:1.2,v_water:1.2,b_edge:1.6,b_clear:1.6,x_last:1.6};// lines nobody can do without, 4 dB up
 class Stop extends Error{}
 /* What tells one warden from another, and from you. Nobody in this city can see, so people on their rounds make a noise of their own, to know where the walls are and not walk into each other.
    When it stops, they are listening. [how many phrases, shortest gap, longest gap, loudness] */

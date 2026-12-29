@@ -26,9 +26,9 @@ S.push({title:'The undercroft',id:0,make(){
     sounds:[{n:'sleeper0',x:-3.8,z:-5,y:-1,g:.55,ref:2},{n:'sleeper1',x:3.8,z:-8.5,y:-1,g:.5,ref:2},{n:'drip',x:12.6,z:-40.2,y:-.4,g:.7,ref:3},
       {n:'water_run',x:11,z:-88,y:-1.2,g:.72,ref:5,wet:.9},{n:'gust',x:-48,z:-78,y:2.4,g:.42,ref:5},
       /* the ringers live by the clock: one on the wall wherever they sleep, eat and work, and the great slow one that drives the bell, whose weights hang down through the vault */
-      {n:'clock',x:-4.7,z:-12,y:.3,g:.5,ref:2.2,wet:1},{n:'clock',x:20.7,z:-23,y:.5,g:.6,ref:3,wet:1},{n:'clock',x:13.7,z:-46,y:.4,g:.55,ref:2.4,wet:1},{n:'clock',x:1.5,z:-88,y:4,g:1.5,ref:7,wet:1.2,rate:.5,cut:3200},
+      {n:'clock',x:-4.7,z:-12,y:.3,g:.5,ref:2.2,wet:1},{n:'clock',x:20.7,z:-23,y:.5,g:.6,ref:3,wet:1},{n:'clock',x:13.7,z:-46,y:.4,g:.55,ref:2.4,wet:1},{n:'clock',x:1.5,z:-88,y:4,g:.75,ref:7,wet:1.1,rate:.5,cut:3200},
       /* and the river goes by under every floor. Through that much stone only the deep of it comes up */
-      {n:'river',fix:true,x:0,z:-.1,y:-2,g:.5,ref:1,wet:.4}],
+      /* once in the open, at the scullery drain, before you reach the culvert it comes from */{n:'water_run',x:13.2,z:-44.6,y:-1.4,g:.3,ref:1.8,wet:1},{n:'river',fix:true,x:0,z:-.1,y:-2,g:.5,ref:1,wet:.4}],
     items:[],
     guards:[{id:'pike',who:'pike',x:-60,z:-104,off:true,keys:1,air:'wa',loud:1.9,tread:.42,mutter:['pk_m1','pk_m2','pk_m3','pk_m4'],speed:1,ears:.9,route:[{x:-60,z:-104},{x:-46,z:-104}],wait:[1.5,3]}],
     checks:[[0,.6,0]],
