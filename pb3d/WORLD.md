@@ -179,7 +179,7 @@ Real effects, exaggerated by `push` like everything else. Guards are fooled by t
 | `curves: [{x, z, r}]` | A whispering wall. Within a metre of it, whoever is against it anywhere else is close, and so are you to them. Give the room `round: true` so its walls are where the curve is |
 | `domes: [{x, z, r}]` | What is said at one spot lands at the same distance on the other side of the middle |
 | `dishes: [{x, z, h, wide}]` | A listening dish. Stand on the spot: far things in line with `h` come close, and the rest drops away |
-| `answers: [{id, kind: 'pipe', x, z, length, wide, block}]` | A long narrow pipe. A tap comes back as a falling whistle. `world.answer(id, {block: 12})` when somebody is 12 m along it |
+| `answers: [{id, kind: 'pipe', x, z, length, wide, block}]` | A long narrow pipe. A tap comes back as a falling whistle. The wider its mouth, the louder. `world.answer(id, {block: 12})` when somebody is 12 m along it |
 | `answers: [{kind: 'stairs', x, z, steps}]` | A clap comes back as a chirp |
 | `answers: [{kind: 'cliff', x, z, far}]` | A plain, separate echo, `far` metres beyond that point |
 | `world.dive(1)` | Head under water: no left or right, and the air is a murmur. Sounds with `under: 1` are clear. `dive(0)` comes up |
