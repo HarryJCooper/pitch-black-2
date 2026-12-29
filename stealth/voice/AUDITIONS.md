@@ -139,3 +139,14 @@ Sixties, precise, only ever heard over a walkie-talkie.
 | rd_1 | Listener | That's my radio. Wherever it is, I am. | Close. Fond of the thing, a bit proud. |
 | rd_2 | Listener | I turn it off when there's one near. So when the music stops, you stop. | A whisper. The most useful thing he will ever tell you. |
 | rd_dead | Listener | Did the music stop? ...I never heard it stop. | Very quiet. He has only just understood it himself. |
+
+## Recorded, 29 December 2026: the Listener
+
+Harry picked take 5, Cumbria. All 78 of his lines are in `picks/`, spoken by that one designed voice (it copies no real person;
+VoxCPM2, Apache 2.0). Each line was read at least three times, checked word for word by a transcriber, and compared with the audition;
+the closest clean take was kept (likeness 0.959 to 0.992, where the same speaker usually scores over 0.9).
+
+"You found me." has four takes that differ a little: `fd_1` is the one in use, and `fd_1b` (quick), `fd_1c` (slow) and `fd_1d` (light) are
+beside it in `picks/`. To use them, give each its own entry in `lines.json` and run `tools/fit_voices.py`.
+
+Still stand-ins: Moss, the nun and the controls.
