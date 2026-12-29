@@ -55,7 +55,7 @@ class Player{
     if(q.hide){this.next(q);return;}
     if(q.answer){if(!g.heard.has('f8_choice')||g.queue.length||g.now)return;this.askT=(this.askT||0)+dt;if(this.askT>2.2){if(this.o.answer){this.ck=(this.ck||0)+1;g.taps.push('C');this.waitT=.6;if(this.ck<3)return;}this.next(q);}return;}
     if(q.follow){if(!this.o.answer){this.next(q);return;}if(m.room==='street'){this.next(q);return;}if(!L.lead&&!L.moving)return;const C=g.G.charlie;this.lag=L.moving?(this.lag||0)+dt:0;if(this.lag<.35)return;this.walk({x:C.x+(C.z>-31?.0:0),z:C.z+.9},dt,k,true);return;}
-    if(q.to){const G=g.guide,d=hyp(G.x-m.x,G.z-m.z);if(d<2.1&&g.open()){this.waitT=rnd(.8,2);this.way=null;return;}
+    if(q.to){const G=g.guide,d=hyp(G.x-m.x,G.z-m.z);if(d<2.1&&g.open()){const a=this.turnTo(G.x,G.z);if(Math.abs(a)>.45&&d>.4){if(!g.turning)k[a<0?'L':'R']=true;return;}this.waitT=rnd(.8,2);this.way=null;return;}
       const s=w.doors.findIndex(d=>d.kind==='door'&&!d.open&&(d.a===m.room||d.b===m.room)&&hyp(d.x-m.x,d.z-m.z)<1.3);if(s>=0){this.plan.unshift({door:s});return;}
       this.re=Math.min(this.re||0,1);this.walk({x:G.x,z:G.z},dt,k);return;}
     if(q.wait&&!q.p){this.waitT=q.wait*this.o.pause;this.next(q);return;}

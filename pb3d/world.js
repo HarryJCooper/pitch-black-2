@@ -239,9 +239,11 @@ const PBSpace=(()=>{
     /* everything that arrives. Gains are for a sound of 1 at one metre, before its own loudness */
     /* In a tunnel or a long corridor sound runs along the walls and carries much further than that. Add up its mirror images in the four long walls, each a little weaker for every wall it met and for the air on its way (Kang 1996, Building and Environment 31, 245; Li and Iu 2005, JASA 117, 1138, measured in a road tunnel).
        Leaves out the sound itself and its first echo off each wall, which are heard on their own. It is set against what the usual rule would make the whole room, so push still quietens it as it does any room. Worked out once for a room, and never quieter than the usual rule. Nothing changes until a room is 7 times as long as it is wide and high */
-    #carry(r,d){const rule=Math.exp(-6.91*d/343/r.T[1]);if(r.tube===undefined){const X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],L=Math.max(X,Z),W=Math.min(X,Z),H=r.high,k=clamp((L/Math.sqrt(W*H)-7)/3,0,1);r.tube=null;
-        if(k&&!r.round&&!r.dead){const keep=Math.exp(-.161*W*H/(2*(W+H)*r.T[1])+4*W*H*AIR9[4]/4.343/(2*(W+H))),S=2*(W*H+(W+H)*L),a=1-Math.exp(-.161*W*H*L/r.T[1]/S),all=16*Math.PI*(1-a)/(S*a),N=Math.min(60,Math.ceil(-9/Math.log(Math.min(.95,keep)))),at=[];for(let i=0;i<20;i++){const z=1.5**i;let e=0;for(let m=0;m<=N;m++)for(let n=0;n<=N-m;n++){if(m+n<2)continue;const q=z*z+(m*W)**2+(n*H)**2;e+=(m?2:1)*(n?2:1)*keep**(m+n)*Math.pow(10,-AIR9[4]*Math.sqrt(q)/10)/q}at.push(Math.log(e/all)/2)}r.tube={k,at}}}
-      if(!r.tube)return rule;const {k,at}=r.tube,u=clamp(Math.log(Math.max(1,d))/Math.log(1.5),0,18.999),i=Math.floor(u),run=Math.exp(at[i]+(at[i+1]-at[i])*(u-i));return run>rule?rule*Math.pow(run/rule,k):rule}
+    #carry(r,d,b=1){const rule=Math.exp(-6.91*d/343/r.T[b]);if(r.tube===undefined){const X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],L=Math.max(X,Z),W=Math.min(X,Z),H=r.high,k=clamp((L/Math.sqrt(W*H)-7)/3,0,1);r.tube=null;
+        if(k&&!r.round&&!r.dead)r.tube={k,at:[0,1,2].map(b=>{const T=r.T[b],air=AIR9[2*b+2],keep=Math.min(.999,Math.exp(-.161*W*H/(2*(W+H)*T)+4*W*H*air/4.343/(2*(W+H)))),S=2*(W*H+(W+H)*L),a=1-Math.exp(-.161*W*H*L/T/S),all=16*Math.PI*(1-a)/(S*a),N=Math.min(60,Math.ceil(-9/Math.log(Math.min(.95,keep)))),at=[];for(let i=0;i<20;i++){const z=1.5**i;let e=0;for(let m=0;m<=N;m++)for(let n=0;n<=N-m;n++){if(m+n<2)continue;const q=z*z+(m*W)**2+(n*H)**2;e+=(m?2:1)*(n?2:1)*keep**(m+n)*Math.pow(10,-air*Math.sqrt(q)/10)/q}
+          /* or, once it is some way along, as one wave filling the tunnel from wall to wall, fading as fast as that pitch does */
+          const pipe=2*Math.PI/(W*H)*Math.exp(-13.8155*z/343/T)*clamp((z-2*Math.max(W,H))/(4*Math.max(W,H)),0,1);at.push(Math.log(Math.max(e,pipe)/all)/2)}return at})}}
+      if(!r.tube)return b===1?rule:null;const {k}=r.tube,at=r.tube.at[b],u=clamp(Math.log(Math.max(1,d))/Math.log(1.5),0,18.999),i=Math.floor(u),run=Math.exp(at[i]+(at[i+1]-at[i])*(u-i)),one=Math.exp(-6.91*d/343/r.T[1]);return run>rule?rule*Math.pow(run/rule,k):b===1?rule:one*Math.pow(rule/one,k)}
     /* another storey. storey: 1 is the floor above your head, -1 the one beneath. The floor passes what is said up there faintly, mostly bass, but a footstep shakes it, and the ceiling is what you hear. It also comes down the stairs, if there are any (stairs: [{x, z, to: 1}]) */
     #loud(x){return x?Math.max(db(x.loss[0])*.5,db(x.loss[1]))/Math.max(.5,x.gain??x.len):0}
     /* only two ways in are heard on their own, the loudest. The rest is added to the second, so nothing goes missing when they change places */
@@ -265,7 +267,9 @@ const PBSpace=(()=>{
       if(home!==here&&air){let cur=home,I=0;const D=air.doors.length?[...air.doors].reverse():[null];D.forEach((d,i)=>{I=i?this.leak(I,cur,d,hyp(d.at.x-q.x,d.at.z-q.z)):this.leak(1,home,d,air.rest);if(d&&(d.a===cur.id||d.b===cur.id))cur=this.byId[d.a===cur.id?d.b:d.a];rung.set(cur,I)});into=I}
       /* the further off a sound is, the more of the room's answer is already over when it reaches you (Barron and Lee 1988) */
       const long=air?.len||1,far=home!==here?1:here.open&&!here.outdoor?Math.min(1,5/Math.max(1,long)):here.tank?1:here.outdoor?.reach?(1+long/here.outdoor.reach)**-1.2:this.#carry(here,long);
-      return this.#strange(t,q,{home,here,air,wall,into,far,rung})}
+      /* down a tunnel each pitch carries as far as its own echo lasts: the bass goes on when the rest has gone */
+      let fade=null,most=far;if(home===here&&!here.open&&!here.tank&&!here.outdoor){const g=[0,2].map(b=>this.#carry(here,long,b));if(g[0]!=null){most=Math.max(g[0],far);fade=[0,20*Math.log10(most/far),20*Math.log10(most/Math.min(most,g[1]))]}}
+      return this.#strange(t,q,{home,here,air,wall,into,far:most,fade,rung})}
     /* A voice to follow. It comes from the way you would walk to reach it, a couple of metres along, never from the wall it happens to be behind. Every corner between you still takes something off, so it is clear when you have rounded one, but it is never lost.
        The way is the shortest on foot: down the middle of doorways, shut ones too (`pass: false` on a door says you can't go that way), and by the stairs to another storey */
     #room(x,z,body=.27){if(this.props.some(p=>!p.leaf&&p.part!==0&&this.in(p,x,z,-body)))return false;if(this.cover)return this.cover.some(r=>this.in(r,x,z))&&[[body,0],[-body,0],[0,body],[0,-body]].every(([i,j])=>this.cover.some(r=>this.in(r,x+i,z+j)));
@@ -276,19 +280,22 @@ const PBSpace=(()=>{
       for(const p of this.props)if(!p.leaf&&p.part!==0)for(const x of [p.x[0]-o,p.x[1]+o])for(const z of [p.z[0]-o,p.z[1]+o])add(x,z);
       for(const e of this.edges)if(e.wall)add(e.x-e.wall.x*o,e.z-e.wall.z*o);
       N.forEach((a,i)=>{a.i=i;for(let j=0;j<i;j++)if(this.#stroll(a,N[j])){const l=hyp(a.x-N[j].x,a.z-N[j].z);a.to.push([N[j],l]);N[j].to.push([a,l])}});this.path={of:this.version,N};return N}
-    lead(t,q,a){const e=t.start,N=this.#feet();let to=this.#inside(q),up=q.storey||0,stair=null;
-      if(up){stair=(this.stairs||[]).filter(h=>(h.to??1)*up>0).sort((m,n)=>hyp(m.x-e.x,m.z-e.z)-hyp(n.x-e.x,n.z-e.z))[0];if(!stair)return a;if(Math.abs(up)>=1)to=stair}
+    lead(t,q,a){const e=t.start,N=this.#feet();const up=q.storey||0,part=Math.min(1,Math.abs(up)),flights=up?(this.stairs||[]).map(h=>(h.to??1)*up>0?h:part<1?{...h,...h.top,top:{x:h.x,z:h.z}}:null).filter(Boolean):[];let to=this.#inside(q),stair=null;if(up&&!flights.length)return a;
       let T=t.walk;if(!T){const D=N.map(()=>1e9),P=N.map(()=>null),done=new Set,reach=ok=>{let any=false;for(const n of N)if(ok(n)){D[n.i]=hyp(n.x-e.x,n.z-e.z);any=true}return any};reach(n=>this.#stroll(e,n))||reach(n=>this.see(e,n));
         for(;;){let k=-1;for(let i=0;i<N.length;i++)if(!done.has(i)&&D[i]<1e9&&(k<0||D[i]<D[k]))k=i;if(k<0)break;done.add(k);for(const [n,l] of N[k].to)if(D[k]+l<D[n.i]){D[n.i]=D[k]+l;P[n.i]=N[k]}}T=t.walk={D,P}}
-      let way=[to],len=hyp(to.x-e.x,to.z-e.z);const sight=!!this.see(e,to);
-      if(!this.#stroll(e,to)){const by=ok=>{let best=1e9,n=null;for(const m of N)if(T.D[m.i]<best){const l=T.D[m.i]+hyp(m.x-to.x,m.z-to.z);if(l<best&&ok(m)){best=l;n=m}}return n&&[n,best]},near=()=>{let n=null,far=1e9;for(const m of N)if(T.D[m.i]<1e9){const l=hyp(m.x-to.x,m.z-to.z);if(l<far){far=l;n=m}}return n&&[n,T.D[n.i]+far]},f=by(m=>this.#stroll(m,to))||by(m=>this.see(m,to))||near();if(f&&!(sight&&f[1]>len*1.6+3)){let n=f[0];len=f[1];for(;n;n=T.P[n.i])way.unshift(n)}else if(!sight)return a}
-      if(stair)len+=3.5*Math.min(1,Math.abs(up))+(Math.abs(up)>=1?hyp(q.x-(stair.top||stair).x,q.z-(stair.top||stair).z):0);
+      const go=to=>{let way=[to],len=hyp(to.x-e.x,to.z-e.z);const sight=!!this.see(e,to);
+        if(!this.#stroll(e,to)){const by=ok=>{let best=1e9,n=null;for(const m of N)if(T.D[m.i]<best){const l=T.D[m.i]+hyp(m.x-to.x,m.z-to.z);if(l<best&&ok(m)){best=l;n=m}}return n&&[n,best]},near=()=>{let n=null,far=1e9;for(const m of N)if(T.D[m.i]<1e9){const l=hyp(m.x-to.x,m.z-to.z);if(l<far){far=l;n=m}}return n&&[n,T.D[n.i]+far]},f=by(m=>this.#stroll(m,to))||by(m=>this.see(m,to))||near();if(f&&!(sight&&f[1]>len*1.6+3)){let n=f[0];len=f[1];for(;n;n=T.P[n.i])way.unshift(n)}else if(!sight)return null}
+        return{way,len,sight}};
+      /* to another storey: by whichever flight makes the shortest way, to its foot and then up it. Whoever is on the stairs is at the foot of them until you can see them, and if it is you who is climbing, the top comes first */
+      const along=(h,p)=>{const b=h.top||h,X=b.x-h.x,Z=b.z-h.z,l=X*X+Z*Z,u=l?clamp(((p.x-h.x)*X+(p.z-h.z)*Z)/l,0,1):0;return{u,off:hyp(h.x+X*u-p.x,h.z+Z*u-p.z)}},me=h=>{const l=along(h,e);return l.off<.6&&Math.abs(l.u-1+part)<.25},on=h=>along(h,q).off<1&&!me(h),mid=h=>part<1&&!on(h);let g=null,climb=null;
+      if(up){let best=1e9;for(const h of flights){const top=h.top||h,w=mid(h)?{way:[],len:hyp(top.x-e.x,top.z-e.z),sight:true}:go(h);if(!w)continue;const l=w.len+(part<1&&on(h)?0:hyp(q.x-top.x,q.z-top.z));if(l<best){best=l;g=w;stair=h}}if(!g)return a;const top=stair.top||stair;if(part<1&&on(stair)){climb=[q];g={...g,len:g.len+hyp(q.x-stair.x,q.z-stair.z)}}else{climb=[top,q];g={...g,len:g.len+(mid(stair)?0:3.5)+1.4*hyp(q.x-top.x,q.z-top.z)/* the walls up there aren't on this map, and the way is never straight */}}}else g=go(to);if(!g)return a;
+      const {way,sight}=g,len=g.len;
       /* what the turns take, and any shut door, but only so much */
-      let turn=0,shut=[0,0,0];const pts=[e,...way];if(!sight)for(let i=1;i<pts.length-1;i++)turn+=Math.min(1.2,this.#turn(pts[i-1],pts[i],pts[i+1]));if(stair)turn+=.8*Math.min(1,Math.abs(up));for(const d of a.air?.doors||[])for(let i=0;i<3;i++)shut[i]+=d.loss[i];
+      let turn=0,shut=[0,0,0];const pts=[e,...way];if(!sight)for(let i=1;i<pts.length-1;i++)turn+=Math.min(1.2,this.#turn(pts[i-1],pts[i],pts[i+1]));if(stair)turn+=1.6*part;for(const d of a.air?.doors||[])for(let i=0;i<3;i++)shut[i]+=d.loss[i];
       const soft=(v,top)=>top*(1-Math.exp(-v/top)),air=this.#air(len),loss=[3,5,9].map((v,i)=>soft(v*turn*(.5+.5*this.push)+shut[i]*.6+air[i]*.5,[8,12,20][i]));
       /* as far along the way as two and a half metres, if you could walk straight there */
-      let left=2.5,at=way[0],p=e;for(const n of way){const l=hyp(n.x-p.x,n.z-p.z),k=Math.min(1,left/(l||1e-6)),c={x:p.x+(n.x-p.x)*k,z:p.z+(n.z-p.z)*k};if(p!==e&&!this.#stroll(e,c)){const h={x:p.x+(c.x-p.x)*.4,z:p.z+(c.z-p.z)*.4};if(this.#stroll(e,h))at=h;break}at=c;left-=l;p=n;if(left<=0)break}
-      const far=hyp(at.x-e.x,at.z-e.z)||1e-6,d=Math.max(.6,len),seen=way.length===1&&!stair,y=stair?1.6+Math.sign(up)*Math.min(1,Math.abs(up))*clamp(1-(len-6)/10,0,1)*.9:undefined;
+      let left=2.5,at=way[0]||climb[0],p=e;/* the flight itself only once you are at its foot, or you would walk in under it */const foot=way.length&&climb?2.5*clamp((.6-hyp(stair.x-e.x,stair.z-e.z))/.3,0,1):2.5;for(const n of [...way,...climb||[]]){if(n===climb?.[0])left=Math.min(left,foot);else if(n===climb?.[1])break;/* nor past the top before you are up there */if(left<=0)break;const l=hyp(n.x-p.x,n.z-p.z),k=Math.min(1,left/(l||1e-6)),c={x:p.x+(n.x-p.x)*k,z:p.z+(n.z-p.z)*k};if(p!==e&&!climb?.includes(n)&&!this.#stroll(e,c)){const h={x:p.x+(c.x-p.x)*.4,z:p.z+(c.z-p.z)*.4};if(this.#stroll(e,h))at=h;break}at=c;left-=l;p=n;if(left<=0)break}
+      const far=hyp(at.x-e.x,at.z-e.z)||1e-6,d=Math.max(.6,len),seen=way.length===1&&!stair,y=stair?1.6+Math.sign(up)*part*clamp(1-(len-6)/10,0,1)*.9:undefined;
       return{...a,wall:null,more:[],air:{...a.air,doors:a.air?.doors||[],len,loss,seen,corner:seen?null:{x:at.x,z:at.z},gain:len<6?len:6*Math.pow(len/6,.55),x:seen?to.x:e.x+(at.x-e.x)/far*d,z:seen?to.z:e.z+(at.z-e.z)/far*d,...(y===undefined?{}:{y})},way}}
     /* how much of a sound that rings I in a room gets through one of its doors, for a sound this far from the door */
     leak(I,r,d,far){const k=Math.min(1,this.push);return Math.min(1,I,Math.sqrt((d?d.w*d.high:4)*(1+k)/(4*Math.PI)*(1/Math.max(.8,far)**2+I*I*r.E[1]*(.25+.15*k))))}
@@ -307,6 +314,44 @@ const PBSpace=(()=>{
         if(!o.prop){for(const d of this.doors)if(d.across===w&&Math.abs(d.at[ax]-at)<=Math.abs(d.deep[1]-d.deep[0])/2+.3)k*=1-d.open*hit(d.span[0],d.span[1]);
           for(const r of this.rooms)if(r!==this.at(e.x,e.z)&&this.in(r,ax==='x'?at+s*.3:c,ax==='x'?c:at+s*.3))if(!this.doors.some(d=>d.a===r.id||d.b===r.id))k=0} /* rooms that run into each other have no wall there */
         if(k<.02)return 0;const P={[ax]:at-s*.06,[w]:clamp(c,o.lo+.05,o.hi-.05),y:EAR},hide=(x,y)=>this.props.some(p=>p!==o.prop&&this.#blocks(p,x,y));return hide(e,P)||hide(q,P)?0:k})}
+    /* What a single click brings back: every flat surface in plain view of p, as strips. A door standing open is a gap between two of them, and what is beyond it a strip of its own */
+    faces(p){const key=[p.x,p.z,this.version].join();if(this.seen?.key===key)return this.seen.F;
+      const far=60,e={x:p.x,z:p.z},ray=t=>{const X=Math.sin(t),Z=-Math.cos(t),b={x:e.x+X*far,z:e.z+Z*far},parts=[];
+          /* where it leaves a box, and through which side */
+          const side=(o,u,out,m=0)=>{for(const [ax,v] of [['x',X],['z',Z]])for(const i of [0,1])if(Math.abs(v)>1e-9&&(v>0)===(out?i===1:i===0)&&Math.abs((o[ax][i]+(i?-m:m)-e[ax])/v/far-u)<1e-7)return{ax,s:Math.sign(v),at:o[ax][i]};return null};
+          const thin=this.cover?0:EPS;for(const r of this.cover||this.rooms){const c=r.round&&!this.cover?this.#arc(r,e,b):this.#cut(e,b,r.x,r.z,thin);if(c)parts.push([...c,r,thin])}
+          let hit={u:9};for(const d of this.doors){const c=this.#cut(e,b,d.box.x,d.box.z,0);if(!c)continue;const n=d.across==='x'?'z':'x',v=n==='x'?X:Z,shut=clamp(1-2*d.open,0,1);if(shut>0){const u=(d.mid-e[n])/v/far;if(u>1e-4&&u<hit.u&&u>=c[0]-1e-9&&u<=c[1]+1e-9)hit={u,ax:n,s:Math.sign(v),at:d.mid,mat:d.mat??(d.kind==='curtain'?'cloth':'wood'),k:shut,by:d}}parts.push([...c,d.box,0])}
+          for(const o of this.props){if(o.part===0||o.high<1.2)continue;const c=this.#cut(e,b,o.x,o.z,0);if(c&&c[0]>1e-6&&c[0]<hit.u){const f=side(o,c[0],false);if(f)hit={u:c[0],...f,mat:o.mat,k:o.part??1,by:o,high:o.high}}}
+          parts.sort((a,b)=>a[0]-b[0]);let at=0,last=null,m=0;for(const [s,z,o,n] of parts){if(s>at+EPS/far+(at===0?.06/far:0))break;if(z>at){at=z;last=o;m=n}}
+          if(at<hit.u&&last&&at<1){const f=last.round?{ax:'x',s:0,at:0,curve:last}:side(last,at,true,m);if(f){const r=this.at(e.x+X*(at*far-.02),e.z+Z*(at*far-.02)),o=r.outdoor;hit={u:at,...f,at:+f.at.toFixed(3),k:r.dead?0:1,mat:r.open&&!this.cover&&!(o?.walls?.includes(f.ax))?'sky':r.wall,high:r.open?r.outdoor?.high??r.high:r.high,room:r}}}
+          if(hit.u>1)return null;hit.x=e.x+X*hit.u*far;hit.z=e.z+Z*hit.u*far;return hit},
+        same=(a,b)=>a&&b&&a.ax===b.ax&&a.s===b.s&&Math.abs(a.at-b.at)<.02&&a.curve===b.curve&&a.by===b.by&&a.mat===b.mat,N=180,H=[];
+      for(let i=0;i<N;i++)H.push([(i+.013)*2*Math.PI/N]);for(const h of H)h[1]=ray(h[0]);
+      const F=[];let run=null;const first=H.findIndex((h,i)=>!same(h[1],H[(i+N-1)%N][1])),close=(a,b,want)=>{let lo=a[0],hi=b[0],best=want;if(hi<lo)hi+=2*Math.PI;for(let i=0;i<9;i++){const m=(lo+hi)/2,h=ray(m);if(same(h,want)===(want===a[1])){if(same(h,want))best=h;lo=m}else{if(same(h,want))best=h;hi=m}}return best};
+      for(let j=0;j<N;j++){const i=(Math.max(0,first)+j)%N,h=H[i],was=H[(i+N-1)%N],next=H[(i+1)%N];if(!h[1])continue;
+        if(!same(h[1],was[1])||!run){const b=close(was,h,h[1]);run={...h[1],pts:[b]};F.push(run)}run.pts.push(h[1]);if(!same(h[1],next[1])){run.pts.push(close(h,next,h[1]));run=null}}
+      for(const f of F){if(f.curve){/* a curved wall: from which bearing, seen from its middle, to which */const r=f.curve,X=(r.x[0]+r.x[1])/2,Z=(r.z[0]+r.z[1])/2,l=f.pts.map(q=>Math.atan2(q.x-X,q.z-Z));for(let i=1;i<l.length;i++)l[i]=l[i-1]+Math.atan2(Math.sin(l[i]-l[i-1]),Math.cos(l[i]-l[i-1]));f.lo=Math.min(...l);f.hi=Math.max(...l);if(first<0){f.lo=-1e3;f.hi=1e3}delete f.pts;continue}const w=f.w=f.ax==='x'?'z':'x',l=f.pts.map(q=>q[w]);f.lo=Math.min(...l);f.hi=Math.max(...l);delete f.pts}
+      const out=F.filter(f=>f.k>.02&&f.hi-f.lo>(f.curve?.02:.08));this.seen={key,F:out};return out}
+    /* the part of a line inside a round room */
+    #arc(r,a,b){const X=(r.x[1]-r.x[0])/2,Z=(r.z[1]-r.z[0])/2,x=(a.x-r.x[0]-X)/X,z=(a.z-r.z[0]-Z)/Z,u=(b.x-a.x)/X,v=(b.z-a.z)/Z,A=u*u+v*v,B=x*u+z*v,C=x*x+z*z-1,D=B*B-A*C;if(D<=0)return null;const w=Math.sqrt(D),s=Math.max(0,(-B-w)/A),e=Math.min(1,(-B+w)/A);return s<e?[s,e]:null}
+    /* What a curved wall sends back: from each place on it where a mirror would show you, louder the nearer you are to where it gathers sound, up to 10 dB in the middle of the room */
+    #curved(f,e,q,wide){const r=f.curve,X=(r.x[1]-r.x[0])/2,Z=(r.z[1]-r.z[0])/2,cx=r.x[0]+X,cz=r.z[0]+Z,R=Math.sqrt(X*Z),at=t=>{const s=Math.sin(t),c=Math.cos(t),k=1/Math.hypot(s/X,c/Z);return{x:cx+s*k,z:cz+c*k}},way=t=>{const p=at(t);return hyp(p.x-e.x,p.z-e.z)+hyp(p.x-q.x,p.z-q.z)},N=48,L=[...Array(N)].map((_,i)=>way(i*2*Math.PI/N)),out=[],m=mat(f.mat),even=Math.max(...L)-Math.min(...L)<.05/* in the very middle it comes from all round */;
+      const best=(t,far)=>{let lo=t-2*Math.PI/N,hi=t+2*Math.PI/N;for(let i=0;i<18;i++){const a=lo+(hi-lo)*.382,b=lo+(hi-lo)*.618;if(way(a)<way(b)!==far)hi=b;else lo=a}return(lo+hi)/2};
+      for(let i=0;i<N;i++){const p=L[(i+N-1)%N],n=L[(i+1)%N],low=L[i]<p&&L[i]<=n,top=L[i]>p&&L[i]>=n;let T=null;if(even){if(i%(N/2))continue;T=i*2*Math.PI/N}else if(low||top)T=best(i*2*Math.PI/N,top);else continue;const P=at(T),a=hyp(P.x-e.x,P.z-e.z),b=hyp(P.x-q.x,P.z-q.z),mid=(f.lo+f.hi)/2,t=mid+Math.atan2(Math.sin(T-mid),Math.cos(T-mid)),gather=Math.min(3.2,1/Math.sqrt(Math.max(1e-3,Math.abs(1-2*a*b/((a+b)*R))))),strip=f.lo<-99?null:{lo:f.lo*R,hi:f.hi*R};if(a<.05||b<.05)continue;
+        const loss=[1.372,.343,.0858].map((lam,i)=>-20*Math.log10(Math.max(1e-3,strip?this.#strip(strip,t*R,Math.max(.12,a),Math.max(.12,b),lam):1)*gather)-10*Math.log10(Math.max(.001,1-m.soak[i]))*(1+2*wide)+.13*(i===2)*(a+b));if(strip&&(t<f.lo-.3||t>f.hi+.3)||!f.k)continue;
+        out.push({x:P.x+(cx-P.x)*.05/R,z:P.z+(cz-P.z)*.05/R,y:EAR,len:a+b,far:(a+b)/2,loss,mat:f.mat,round:true})}
+      return out}
+    /* How much of a whole wall's answer a strip gives, 0 to 1, at one pitch: all of it when the place a mirror would show you is well inside, half when that is right on the end, and less and less, the low notes last to go, as it moves off. That is why a doorway sounds hollow and dull, and not silent (Fresnel's sums) */
+    #strip(f,c,a,b,lam){const k=Math.sqrt(2/lam*(1/a+1/b)),E=y=>{const v=Math.abs(y)*k;return Math.hypot((1+.926*v)/(2+1.792*v+3.104*v*v),1/(2+4.142*v+3.492*v*v+6.67*v**3))/Math.SQRT2},l=c-f.lo,h=f.hi-c;return l>=0&&h>=0?Math.max(0,1-E(l)-E(h)):l<0?Math.max(0,E(l)-E(h)):Math.max(0,E(h)-E(l))}
+    /* the answers to a click made at q and heard at e: which way each comes from, how far the sound went, and what it lost on the way at 250 Hz, 1 kHz and 4 kHz. wide: how far apart hard and soft are pushed */
+    clicked(e,q=e,wide=1){const out=[];for(const f of this.faces(e)){if(f.curve){for(const o of this.#curved(f,e,q,wide))if(this.see(q,o))out.push(o);continue}const {ax,s,w}=f,a=Math.max(.12,(f.at-e[ax])*s),b=(f.at-q[ax])*s;if(b<=.05)continue;const m=mat(f.mat),c=e[w]+(q[w]-e[w])*a/(a+b),x=clamp(c,f.lo,f.hi),P={[ax]:f.at-s*.05,[w]:clamp(x,Math.min(f.lo+.05,x),Math.max(f.hi-.05,x)),y:EAR},len=hyp(a,x-e[w])+hyp(b,x-q[w]);
+        if(q!==e&&hyp(q.x-e.x,q.z-e.z)>.3&&!this.see(q,P))continue;
+        const loss=[1.372,.343,.0858].map((lam,i)=>{let g=this.#strip(f,c,a,b,lam);if(f.by&&!f.by.across&&f.high<3)g*=this.#strip({lo:-EAR,hi:f.high-EAR},0,a,b,lam);return Math.min(60,-20*Math.log10(Math.max(1e-3,g*f.k))-10*Math.log10(Math.max(.001,1-m.soak[i]))*(1+2*wide)+.13*(i===2)*len)});
+        out.push({x:P.x,z:P.z,y:EAR,len,far:len/2,loss,mat:f.mat,ax,s,at:f.at,lo:f.lo,hi:f.hi,by:f.by})}
+      /* a dome over your head gathers a click and sends it straight back down, if you are under the middle of it */
+      for(const o of this.domes){const h=this.at(e.x,e.z),off=Math.max(hyp(e.x-o.x,e.z-o.z),hyp(q.x-o.x,q.z-o.z)),k=clamp(((o.spot??.7)+1.3-off)/1.3,0,1),up=(h.high??6)-EAR;if(k<.05||up<.5)continue;const m=mat(h.roof??h.wall);out.push({x:o.x,z:o.z,y:h.high,len:2*up,far:up,mat:h.roof??h.wall,round:true,loss:[0,1,2].map(i=>-10-20*Math.log10(k)-10*Math.log10(Math.max(.001,1-m.soak[i]))+.13*(i===2)*2*up)})}
+      return out.sort((x,y)=>this.#strong(y)-this.#strong(x))}
+    #strong(o){return db((o.loss[1]+o.loss[2])/2)/Math.max(.3,o.len)}
     /* metres to the first surface on each side, looking through open doorways */
     around(x,z){const step=(dx,dz)=>{let d=0;const a={x,z};while(d<28){const n=d+.5;const s=this.see(a,{x:x+dx*n,z:z+dz*n});if(!s||s.doors.some(o=>o.open<.5))break;d=n}let lo=d,hi=d+.5;for(let i=0;i<8;i++){const m=(lo+hi)/2,s=this.see(a,{x:x+dx*m,z:z+dz*m});if(s&&!s.doors.some(o=>o.open<.5))lo=m;else hi=m}return Math.max(.3,lo)};return{left:step(-1,0),right:step(1,0),front:step(0,-1),back:step(0,1)}}
   }
@@ -459,13 +504,24 @@ const PBWorld=(()=>{
       const ring=(r,I)=>{this.send(r,more*I);const f=this.sends.get(r)?.lp;if(f)w.set(f.frequency,cutoff(lost),snap)};if(a.home!==a.here)ring(a.here,a.into);
       /* standing in a doorway you hear the room on the other side too, so it has to be ringing already */
       for(const [r,d] of w.beside)if(!side.has(r)){side.add(r);ring(r,a.rung.get(r)??w.space.leak(a.home===a.here?1:a.into,a.here,d,a.air?a.air.len:99))} /* the room rings with what got through the door, not with what was said */
-      const back=this.sends.get(a.home)?.lp;if(back)w.set(back.frequency,a.dull?cutoff(a.dull):20000,snap);for(const r of this.sends.keys())if(!side.has(r))this.send(r,0)}
+      const back=this.sends.get(a.home)?.lp;if(back)w.set(back.frequency,a.dull?cutoff(a.dull):a.fade?cutoff(a.fade):20000,snap);for(const r of this.sends.keys())if(!side.has(r))this.send(r,0)}
     way(v,at,g,loss,echo,snap){const w=this.w,on=g*this.g>QUIET*(v?.6:1)&&!this.cull;if(on&&!v){v=w.voice();v.g.gain.value=snap?g:0;this.level.connect(v.lp);v.new=true}if(!v)return null;if(!on){v.idle=(v.idle||0)+1;w.glide(v.g.gain,0);if(v.idle>30){this.level.disconnect(v.lp);w.drop(v);return null}return v}
       v.idle=0;const s=v.new;v.new=false;w.aim(v,at,g,loss,echo,s,at.y??this.y,snap);if(s){v.pan.width.value=this.width;v.pan.travel.value=this.travel}return v}
     stop(fade=.05){if(this.ended||this.going)return;this.going=true;const t=this.w.ctx.currentTime;this.level.gain.cancelScheduledValues(t);this.level.gain.setTargetAtTime(0,t,Math.max(.003,fade/4));if(this.node.stop)this.node.stop(t+Math.max(.02,fade*1.4));else setTimeout(()=>this.end(),fade*1500)}
     end(){if(this.ended)return;this.ended=true;this.w.sources.delete(this);for(const v of [this.air,this.through,...(this.extras?.values()||[])])if(v){if(v.loop)setTimeout(()=>{for(const n of [v.hp,v.d,v.loop,v.keep])n.disconnect()},1500);this.w.drop(v,v.loop?1500:0)}for(const s of this.asks?.values()||[])s.disconnect();for(const s of this.sends.values())try{s.disconnect();setTimeout(()=>s.wait.disconnect(),100)}catch(e){}try{this.level.disconnect();this.give.disconnect();this.node.disconnect()}catch(e){}this.onend?.()}
   }
 
+  /* A tongue click. skill 1 is a blind expert's, three thousandths of a second long and strongest near 3.5 kHz (Thaler 2017, expert 1); 0 is a beginner's, longer, lower and 10 dB quieter (Thaler and Castillo-Serrano 2016) */
+  const tongues=new WeakMap();
+  function tongue(ctx,skill=1){skill=clamp(skill,0,1);const key=Math.round(skill*20);let m=tongues.get(ctx);if(!m)tongues.set(ctx,m=new Map);if(m.has(key))return m.get(key);const sr=ctx.sampleRate,u=1-skill,n=Math.ceil(.02*sr),b=ctx.createBuffer(1,n,sr),d=b.getChannelData(0),down=Math.pow(1807/3505,u),fall=1570*Math.pow(560/1570,u);let top=0;
+    [[3540,6.58,1.59],[5300,2.68,1.60],[6930,2.49,1.65],[9970,.868,1.72],[11880,1,1.39]].forEach(([f,g,p],i)=>{for(let j=0;j<n;j++)d[j]+=g*Math.cos(2*Math.PI*f*down*j/sr+p)*Math.exp(-(i?1570:fall)*j/sr)});
+    for(let j=0;j<n;j++){d[j]*=Math.min(1,(j+1)/4)*Math.min(1,(n-j)/60);top=Math.max(top,Math.abs(d[j]))}for(let j=0;j<n;j++)d[j]*=.8*db(10*u)/top;m.set(key,b);return b}
+  /* A wall doesn't hand a click back as it was. Rough and never quite flat, it spreads it over a few thousandths of a second, so the answer changes the click you hear instead of repeating it. Three of them, so that two walls are never the same. Warmer than the click, as the top scatters away */
+  const spreads=new WeakMap();
+  function spreadOut(ctx,b,i){let l=spreads.get(b);if(!l)spreads.set(b,l=[]);if(l[i])return l[i];const sr=b.sampleRate,x=b.getChannelData(0),K=Math.round(.012*sr),n=x.length+K,o=ctx.createBuffer(1,n,sr),y=o.getChannelData(0),h=new Float32Array(K);let s=17+i*71,low=0,deep=0,a=0,z=0;for(let j=0;j<K;j++){s=(Math.imul(1664525,s)+1013904223)>>>0;h[j]=(s/2147483648-1)*Math.exp(-j/(.0028*sr))*Math.min(1,j/(.0008*sr))}h[0]=.8;
+    for(let j=0;j<x.length;j++)if(x[j])for(let k=0;k<K;k++)y[j+k]+=x[j]*h[k];const c=1-Math.exp(-2*Math.PI*800/sr);for(let j=0;j<n;j++){low+=c*(y[j]-low);deep+=c*(low-deep);y[j]=y[j]*.5+deep*6;z+=y[j]*y[j]}for(const v of x)a+=v*v;const g=Math.sqrt(a/(z||1));for(let j=0;j<n;j++)y[j]*=g;return l[i]=o}
+  /* how a click is thrown: even within 30 degrees of straight ahead, some 6 dB down at the side, 15 behind */
+  const thrown=(x,z,h)=>{const d=Math.hypot(x,z);if(d<.05)return 0;const t=Math.acos(clamp((x*Math.sin(h)-z*Math.cos(h))/d,-1,1))*180/Math.PI;return t<30?0:t<90?(t-30)/10:6+(t-90)/10};
   class World{
     constructor(ctx,{out=ctx.destination,flat=out,bank,push=1}={}){this.ctx=ctx;this.dest=out;this.flat=flat;this.bank=bank;this.push=push;this.out=ctx.createGain();this.out.connect(out);this.late=slow(ctx.createBiquadFilter());this.late.type='lowpass';this.late.frequency.value=20000;this.late.Q.value=-3;this.swell=[0,1].map(()=>{const f=slow(ctx.createBiquadFilter());f.type='lowshelf';f.frequency.value=20;f.gain.value=0;return f});this.late.connect(this.swell[0]);this.swell[0].connect(this.swell[1]);this.swell[1].connect(this.out);this.answers=new Map;this.sources=new Set;this.rooms=new Map;this.moving=new Map;this.voices=0;this.ear={x:0,z:0,h:0,y:EAR};this.space=new Space({},push);this.turn=0;this.spills=new Map;this.shares=new Map;this.beside=new Map;this.sill=1;this.said=new Set}
     /* go somewhere. Rooms are worked out now, so nothing is slow later */
@@ -482,7 +538,7 @@ const PBWorld=(()=>{
     near(){return true}
     glide(p,v){this.set(p,v,false)}
     set(p,v,snap){if(!snap&&p.want!==undefined&&Math.abs(p.want-v)<=Math.abs(v)*.004+1e-5)return;const t=this.ctx.currentTime;if(snap||p.want===undefined){p.cancelScheduledValues(t);p.setValueAtTime(v,t)}else p.setTargetAtTime(v,t,.028);p.want=v}
-    voice(){const c=this.ctx,lp=slow(c.createBiquadFilter()),mid=slow(c.createBiquadFilter()),g=c.createGain(),pan=PB3D.create(c);mid.type='highshelf';mid.frequency.value=600;if(!pan)throw new Error('Load the 3D sound first');lp.type='lowpass';lp.Q.value=-3;lp.frequency.value=20000;lp.connect(mid);mid.connect(g);g.connect(pan.input);pan.connect(this.out);this.voices++;return{lp,mid,g,pan}}
+    voice(to=this.out){const c=this.ctx,lp=slow(c.createBiquadFilter()),mid=slow(c.createBiquadFilter()),g=c.createGain(),pan=PB3D.create(c);mid.type='highshelf';mid.frequency.value=600;if(!pan)throw new Error('Load the 3D sound first');lp.type='lowpass';lp.Q.value=-3;lp.frequency.value=20000;lp.connect(mid);mid.connect(g);g.connect(pan.input);pan.connect(to);this.voices++;return{lp,mid,g,pan}}
     drop(v,wait=0){this.voices--;if(wait)setTimeout(()=>v.pan.disconnect(),wait);else v.pan.disconnect();setTimeout(()=>{v.lp.disconnect();v.mid?.disconnect();v.g.disconnect()},wait+260)}
     /* Everything glides to where it should be, so nothing clicks, and a glide always runs a little late: 36 thousandths of a second, which is half a metre for a fast ball. So a thing on the move is aimed at where it is about to be, and is heard where it is */
     lead(v,X,Z,first){const dt=this.dt,o=v.was;v.was={X,Z,x:0,z:0,n:this.count};if(first||!o||o.n!==this.count-1)return[X,Z];const w=v.was;w.x=(X-o.X)/dt;w.z=(Z-o.Z)/dt;const sp=Math.hypot(w.x,w.z);if(sp>50){w.x=w.z=0;return[X,Z]}
@@ -497,6 +553,22 @@ const PBWorld=(()=>{
     carry(room,v){this.space.byId[room].carry=v}
     /* change something that answers: a pipe blocked at 12 metres, world.answer('culvert', {block: 12}) */
     answer(id,o){this.answers.get(id).set(o)}
+    /* A click, and what comes back. One answer from each surface in plain view, from where it really is.
+       You hear one click, changed by what is around it, and not a click and then another: each answer is spread out, comes at its real time and stays under the click. easy: 0 as in life, 1 as clear as it gets without falling apart into an echo. Each part can be set by itself, never which way they come from */
+    click(o={}){if(!this.tree)throw new Error('Call load and listener before click');const c=this.ctx,e=this.ear,easy=clamp(o.easy??1,0,1),mine=o.x===undefined&&!o.follow,q=mine?e:{x:o.follow?.x??o.x,z:o.follow?.z??o.z},{stretch=1,lift=(mine?14:4)*easy,self=3*easy,dip=0,ring=1+1.5*easy,most=6,skill=mine?0:1,g=1,sound,easy:_,...rest}=o;
+      const b=sound?this.buffer(sound):tongue(c,skill),face=mine?e.h:rest.facing==='follow'?o.follow?.facing:rest.facing,sees=mine||this.space.see({x:e.x,z:e.z},q),direct=mine?0:Math.hypot(q.x-e.x,q.z-e.z),L=this.here.dead||!sees?[]:this.space.clicked(e,mine?e:q,easy);
+      const s=mine?this.mine(b,{echo:0,wet:.35*ring/db(self),...rest,g:g*db(self)}):this.play(b,{ref:1,...rest,g,echo:L.length?0:1});
+      const out=[];let last=0,loudest=0;for(const a of L){const at=thrown(a.x-q.x,a.z-q.z,face??0),to=mine&&at>0&&at<=6?at*(1-easy):at,/* a wall beside you is hardest to hear, and matters as much as one ahead, so it is brought up to it */late=(a.len-direct)/343*stretch,amp=g*(mine?.4:o.ref??1)*db(a.loss[0]-lift*clamp(1.6-late/.02,0,1)/* the ones that come late enough to stand apart are left as they are in life */+(face==null||a.y>3?0:to))/Math.hypot(1.5,a.len)/* in life your own click is some 20 dB louder at your ears than the answer of a wall in reach */,plain=amp*db(Math.max(a.loss[1],a.loss[2]*.5+a.loss[1]*.5)-a.loss[0]);loudest=Math.max(loudest,plain);if(out.length>=most||plain<QUIET*2||plain<loudest*.03)continue;
+        const wait=Math.min(1.5,(a.len-direct)/343*stretch);last=Math.max(last,wait);out.push({...a,wait,g:amp,plain})}
+      if(!out.length)return{sound:s,answers:[]};
+      /* in a small room they add up, and all together must still stay under the click: no more than one wall a metre ahead gives by itself */
+      {const all=Math.sqrt(out.reduce((u,a)=>u+a.plain**2,0)),top=mine?.65*g:.5*g*(o.ref??1)/Math.max(.5,direct),k=all>top?Math.pow(top/all,easy):1;for(const a of out){a.g*=k;a.plain*=k}}
+      const at=c.currentTime+(o.delay||0),N=[0,1,2].slice(0,out.length).map(i=>{const n=c.createBufferSource();n.buffer=b.duration<.5?spreadOut(c,b,i):b;return n});const V=out.map((a,i)=>{const n=N[i%3];const v=this.voice(this.clean()),d=c.createDelay(1.6);d.delayTime.value=a.wait;v.d=d;n.connect(d);d.connect(v.lp);v.g.gain.value=a.g;v.g.gain.want=a.g;this.aim(v,{x:a.x,z:a.z,seen:false},a.g,a.loss,0,true,a.y);v.pan.width.value=0;return v});
+      for(const n of N)n.start(at);const over=Math.max(.02,at-c.currentTime+last+b.duration+.15);setTimeout(()=>{for(const v of V){v.d.disconnect();this.drop(v)}for(const n of N)n.disconnect()},over*1000);
+      if(dip){const f=this.bell.gain,t=at+(mine?.004:direct/343);f.cancelScheduledValues(c.currentTime);f.setTargetAtTime(-dip,t,.004);f.setTargetAtTime(0,at+last+.03,.06)}
+      return{sound:s,answers:out}}
+    /* the answers go round the dip that makes room for them */
+    clean(){if(!this.plain){const c=this.ctx;this.plain=c.createGain();this.plain.connect(this.dest);const f=this.bell=c.createBiquadFilter();f.type='peaking';f.frequency.value=4200;f.Q.value=.6;f.gain.value=0;this.out.disconnect(this.dest);this.out.connect(f);f.connect(this.dest)}return this.plain}
     /* sounds the player's own body makes. x right, y up from the ears, z behind */
     mine(sound,{x=0,y=-.2,z=-.12,...o}={}){return this.play(sound,{...o,mine:{x,y,z},follow:this.ear})}
     step(side,sound,o={}){return this.mine(sound,{x:side*.13,y:-1.55,z:-.1,...o,g:(o.g??1)*1.5})}
@@ -555,6 +627,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);return new World(ctx,o)}
-  return{create,World,ring,reply,wire,cutoff,version:'2.22'};
+  return{create,World,ring,reply,wire,tongue,cutoff,version:'2.25.1'};
 })();
 globalThis.PBWorld=PBWorld;

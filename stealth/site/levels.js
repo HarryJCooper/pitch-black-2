@@ -24,9 +24,9 @@ S.push({title:'The undercroft',id:0,make(){
     patches:[{...box(8,13,-100,-64),floor:'wet'}],
     // One or two things to hear in each room, and in some of them nothing but him.
     sounds:[{n:'snuffle',x:-3.8,z:-5,y:-1,g:.55,ref:2,rate:.86},{n:'snuffle',x:3.8,z:-8.5,y:-1,g:.5,ref:2,rate:1.07},{n:'drip_real',x:12.6,z:-40.2,y:-.4,g:.7,ref:3},
-      {n:'stream_real',x:11,z:-88,y:-1.2,g:1,ref:5,wet:.9},{n:'gust',x:-48,z:-78,y:2.4,g:.42,ref:5}],
+      {n:'stream_real',x:11,z:-88,y:-1.2,g:.72,ref:5,wet:.9},{n:'gust',x:-48,z:-78,y:2.4,g:.42,ref:5}],
     items:[],
-    guards:[{id:'pike',who:'pike',x:-60,z:-104,off:true,keys:1,air:'wha',tone:.94,tread:.42,mutter:['pk_m1','pk_m2','pk_m3','pk_m4'],speed:1,ears:.9,route:[{x:-60,z:-104},{x:-46,z:-104}],wait:[1.5,3]}],
+    guards:[{id:'pike',who:'pike',x:-60,z:-104,off:true,keys:1,air:'wha',tone:.94,loud:1.9,tread:.42,mutter:['pk_m1','pk_m2','pk_m3','pk_m4'],speed:1,ears:.9,route:[{x:-60,z:-104},{x:-46,z:-104}],wait:[1.5,3]}],
     checks:[[0,.6,0]],
     look:{dorm:[[-1.6,-6.4]],refectory:[[9,-22.4],[18.6,-24]],kitchen:[[9.6,-40.4]],servery:[[14,-35]],vault:[[7,-83]],stores:[[-24.6,-88]]}};
   L.hint=(g,hide)=>hide?'h_wait':!g.open()?'h_dull':g.cycle(['o_here','o_here2','o_here3']);
@@ -34,7 +34,7 @@ S.push({title:'The undercroft',id:0,make(){
     const m=g.w.me,G=g.guide,P=g.G.pike,M=g.M,mark=(x,z,h)=>{g.checks.push([x,z,h]);g.check=g.checks.length-1;};
     const settle=async(r,s)=>{await g.until(()=>m.room===r);await g.wait(s);};
     // ---- wax
-    L.pinned=true;M.wax?.(true);g.fx('bell2',{x:2,z:-16,y:6,g:1.1,ref:6,wet:1});await g.wait(4);
+    g.heard.add('d_lean');L.pinned=true;M.wax?.(true);g.fx('bell2',{x:2,z:-16,y:6,g:1.1,ref:6,wet:1});await g.wait(4);
     await g.say('o_still',{gap:.6});g.own('cloth',.6);await g.wait(.7);g.own('unwax',.7,{x:-.1});M.wax?.(false,0);await g.wait(2.2);g.own('unwax',.7,{x:.1});M.wax?.(false,1);await g.wait(1.6);M.unplug?.();
     await g.say('o_wax',{gap:.8,low:true});await g.wait(3.5);await g.say('o_world',{low:true});await g.wait(1.5);
     g.go(-.6,-7.5,1.6);await g.until(()=>!G.way.length);await g.wait(.6);
@@ -66,7 +66,7 @@ S.push({title:'The undercroft',id:0,make(){
     // ---- across the vault by clicks alone
     G.quiet=false;await g.say('v_water',{gap:.3});g.go(4,-82.5,1.5);await g.meet();g.go(9.6,-95,1.5);await g.meet();await g.wait(3);g.go(-6,-95.6,1.6);await g.meet();await g.wait(2);
     // ---- a door, open a crack
-    g.w.ghosts=true;g.go(-19.4,-91.6,1.6);await g.until(()=>!G.way.length);await g.until(()=>hyp(m.x+17,m.z+92)<9);await g.wait(1.5);g.heard.add('d_lean');await g.say('d_crack');await g.wait(3);if(!g.w.doors[8].open)await g.say('d_lean');
+    g.w.ghosts=true;g.go(-19.4,-91.6,1.6);await g.until(()=>!G.way.length);await g.until(()=>hyp(m.x+17,m.z+92)<9);await g.wait(1.5);await g.say('d_crack',{low:true});await g.wait(3);if(!g.w.doors[8].open)await g.say('d_lean');
     await g.until(()=>m.room==='stores');mark(-18.4,-92,-PI/2);await g.meet();await g.wait(3);g.go(-24.4,-97.6,1.3);await g.meet();G.quiet=true;
     // ---- and only now, somebody else
     await g.wait(9);P.off=P.startOff=false;await g.until(()=>P.airT>g.t,8);await g.wait(9);await g.say('e_hear',{low:true});await g.wait(4.5);await g.say('e_pike',{low:true});await g.wait(3.5);
@@ -75,9 +75,8 @@ S.push({title:'The undercroft',id:0,make(){
     const come=()=>go([{x:-35,z:-92},{x:-25,z:-91.8},{x:-13,z:-92.4},{x:-12.4,z:-80}],[1.2,2.4]);
     L.onReset=come;P.home={x:-46,z:-104,i:0};come();await g.say('e_still',{low:true});await g.wait(2.5);mark(-24.6,-96,-PI/2);await g.say('e_quiet',{low:true});
     // He walks straight past you, and is told off for it.
-    await g.until(()=>P.room==='vault');const t0=g.t;await g.wait(3);await g.say('f_close',{low:true});await g.wait(2);P.keep=true;
-    await g.radio(P,['sr_1','pk_1','sr_2','pk_2']);await g.say('g_on',{low:true});G.quiet=false;g.go(-37,-97,1.5);
-    await g.until(()=>g.t-t0>32);await g.radio(P,['sr_3','pk_3']);P.home={x:-12.4,z:-86,i:0};L.onReset=()=>go(round,[1.4,3]);go(round,[1.4,3]);
+    await g.until(()=>P.room==='vault');const t0=g.t;P.keep=true;await g.until(()=>P.pause>0,6);P.pause=60;await g.wait(1);await g.radio(P,['sr_1','pk_1','sr_2','pk_2'],1.8);P.pause=1;await g.wait(5);await g.say('f_close',{low:true});await g.wait(2);await g.say('g_on',{low:true});G.quiet=false;g.go(-37,-97,1.5);
+    await g.until(()=>g.t-t0>40);P.loud=1.2;await g.radio(P,['sr_3','pk_3'],2.2);P.home={x:-12.4,z:-86,i:0};L.onReset=()=>go(round,[1.4,3]);go(round,[1.4,3]);
     await g.until(()=>m.room==='walk');mark(-34.4,-92,-PI/2);await g.meet(3.2);g.go(-46,-107,1.6);
     await g.meet(3.2);g.go(-60.4,-103,1.6);await g.meet(3.2);mark(-59.6,-104,0);g.go(-60.6,-80.4,1.6);await g.meet(3.2);g.go(-66.6,-79.6,1.3);
     await g.until(()=>m.room==='stairs');await g.meet(3.4);G.quiet=true;P.mutter=null;P.off=P.startOff=true;await g.wait(1.6);await g.say('f_stair',{low:true});L.pinned=true;

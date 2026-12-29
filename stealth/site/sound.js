@@ -26,6 +26,7 @@ class Mixer{
       const s=new Src(this,n,{...o,upper:0}),t=new Src(this,n,{...o,x:q.x,z:q.z,follow:g||undefined,storey:q.storey,upper:1});s.twin=t;t.from=at;return s;}
     return new Src(this,n,o);
   }
+  click(o){return this.pb.click(o);}
   /* Wax in your ears: everything reaches you, and nothing gets in. It comes out one ear at a time. */
   wax(on,ear){
     const c=this.ctx,t=c.currentTime;

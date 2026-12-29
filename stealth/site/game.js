@@ -88,14 +88,15 @@ class Game{
   }
   click(){
     if(this.t<(this.clickAt||0))return;this.clickAt=this.t+.42;const w=this.w,m=w.me;
-    this.fx('click'+Math.min(2,Math.floor((this.store.clicks||0)/25)),{fix:true,x:0,z:-.25,y:-.2,g:1,ref:4,wet:1.3});this.store.clicks=(this.store.clicks||0)+1; // the walls answer it through the acoustic world, like everything else
-    this.clicks=(this.clicks||0)+1;this.lastClick=this.t;w.noise(m.x,m.z,5,'click');this.L.onClick?.(this);if(this.guide)this.guide.answer=this.t+.95;
+    const n=this.store.clicks=(this.store.clicks||0)+1;this.heardBack=this.M.click({skill:Math.min(.9,n/90),g:1,wet:1})?.answers||[]; // every wall in plain view answers from where it is
+    this.clicks=(this.clicks||0)+1;this.lastClick=this.t;w.noise(m.x,m.z,5,'click');this.L.onClick?.(this);if(this.guide)this.guide.answer=this.t+1.3;
   }
   /* The Listener. He is a man in the room like anyone else: his voice and his clicks go through the same air as everything, so a wall dulls him and a hall carries him.
      He speaks up with distance, the way people do, and a little more when there is a wall between you, but never enough to hide it. */
   loud(G,least=.45){const w=this.w,m=w.me,d=hyp(G.x-m.x,G.z-m.z),c=w.floors(G,m)?w.boards(G,m):w.carries(G,m);return clamp(Math.max(least,.095*d,G.plain?0:Math.min(.15*d,.035/Math.max(1e-4,c))),least,30);}
   async say(k,o={}){const {gap=.35,...q}=o;await this.until(()=>!this.now&&!this.onAir&&!this.busy,25);const s=this.now=this.speak(k,q);await this.until(()=>this.now!==s||this.t>=s.end);if(this.now===s)this.now=null;this.quietAt=this.t;if(this.guide)this.guide.next=Math.max(this.guide.next,this.t+3);await this.wait(gap);}
-  tongue(n=2,at=this.guide,g=1){for(let i=0;i<n;i++)this.fx('click_li',{follow:at,guide:!at.plain,y:0,g:1.5*g*this.loud(at,.6),ref:2,wet:1.3,delay:i*.42,rate:.9});this.note('tongue',{n});}
+  // His click, always the same one. The walls round him answer it too.
+  tongue(n=1,at=this.guide,g=1){for(let i=0;i<n;i++)this.wait(i*1.15).then(()=>this.M.click({follow:at,x:at.x,z:at.z,facing:'follow',guide:!at.plain,ref:2,g:1.25*g*this.loud(at,.6),wet:1}),()=>{});this.note('tongue',{n});}
   // Goes on ahead. You can hear him go: cloth, and a click every so often once he has shown you those.
   go(x,z,v=1.5){const G=this.guide;G.way=this.w.route(G,{x,z});if(!G.way.length)G.way=[{x,z}];G.v=v;return this.until(()=>!G.way.length);}
   meet(r=2.7){const G=this.guide;return this.until(()=>{const m=this.w.me;return !G.way.length&&hyp(G.x-m.x,G.z-m.z)<r&&this.open()&&!this.busy;});}
@@ -106,9 +107,9 @@ class Game{
       if((G.rub=(G.rub??0)-dt)<0){G.rub=rnd(.7,.95);this.fx('cloth',{follow:G,y:-.5,g:.5*this.loud(G),ref:2,wet:.6,rate:rnd(.8,1)});}}
     else{const a=Math.atan2(m.x-G.x,-(m.z-G.z))-(G.facing||0);G.facing=(G.facing||0)+clamp(Math.atan2(Math.sin(a),Math.cos(a)),-dt*4,dt*4);}
     if(G.quiet||this.now||this.onAir)return;
-    if(G.answer&&this.t>G.answer){G.answer=0;if(G.clicks){this.tongue(2);G.next=this.t+rnd(3.4,4.4);}return;}
+    if(G.answer&&this.t>G.answer){G.answer=0;if(G.clicks){this.tongue();G.next=this.t+2.3;}return;}
     if(this.t<G.next)return;const d=hyp(G.x-m.x,G.z-m.z);
-    if(G.clicks){this.tongue(2);G.next=this.t+(G.way.length?1.9:d<2.7?rnd(7,9):rnd(3.4,4.6));if(!G.calls||(G.n=(G.n||0)+1)%4)return;}
+    if(G.clicks){this.tongue();G.next=this.t+(d<2.7?6:G.way.length?1.7:2.4);if(!G.calls||(G.n=(G.n||0)+1)%6)return;}
     if(G.way.length||d<3||this.queue.length)return;const k=this.cycle(G.calls||['o_here','o_here2','o_here3']);this.now=this.speak(k);if(!G.clicks)G.next=this.now.end+rnd(5.5,8);
   }
   throwStone(side){
@@ -276,10 +277,10 @@ class Game{
     if(g.mutter?.length&&on&&g.state==='patrol'&&!this.now&&!this.onAir&&!this.queue.length&&!this.later?.length&&!this.hinge()){g.mutT??=this.t+rnd(6,11);if(this.t>g.mutT){const k=g.mutter[g.mutI=((g.mutI??-1)+1)%g.mutter.length];g.mutT=this.t+rnd(...(g.mutI===g.mutter.length-1?[30,45]:[13,22]));g.src?.stop(.08);this.now=this.speak(k,{at:g,ref:5});}}
   }
   /* Two people on the radio, one of them on a warden's belt. */
-  async radio(g,list){
+  async radio(g,list,up=1){
     const ok=()=>!['alert','search','caught'].includes(g.state);if(!ok())return false;this.onAir=true;try{
     for(const k of list){const far=this.lines[k][0]!==g.who;if(far){this.fx('sq_on',{follow:g,y:-.2,g:.5,ref:4,wet:.5});await this.wait(.3);}
-      const done=await this.talk([[k,g,{radio:far,g:far?1.5:1,gap:far?.25:.55,ref:5}]]);if(far)this.fx('sq_off',{follow:g,y:-.2,g:.4,ref:4,wet:.5});if(!done)return false;}
+      const done=await this.talk([[k,g,{radio:far,g:(far?1.5:1)*up,gap:far?.25:.55,ref:5}]]);if(far)this.fx('sq_off',{follow:g,y:-.2,g:.4,ref:4,wet:.5});if(!done)return false;}
     return true;}finally{this.onAir=false;}
   }
   event(e){

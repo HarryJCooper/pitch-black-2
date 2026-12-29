@@ -77,9 +77,3 @@ u,y=static(.30,lambda u:np.exp(-((u-.05)/.05)**2)*1.0+.8*np.exp(-u/.03));k=int(.
 # Wax coming out of an ear: a sticky rub, then the pop as the air gets in.
 n=int(.9*sr);u=np.arange(n)/sr;y=band(n,250,2200,3)*.35*np.exp(-((u-.3)/.17)**2)*(1+.8*np.sign(np.sin(2*np.pi*(23+30*u)*u)));k=int(.55*sr);v=np.arange(n-k)/sr
 y[k:]+=np.sin(2*np.pi*(190+520*np.exp(-v/.016))*v)*np.exp(-v/.022)*3+band(n-k,1500,6000,3)*np.exp(-v/.006)*.7;save('unwax',y,.6)
-# Clicks of the tongue. His is an expert's, short and bright and always the same. Yours starts long and dull and sharpens with use.
-def tut(f,ms,noise,seed):
-    q=np.random.default_rng(seed);n=int(.06*sr);u=np.arange(n)/sr;e=np.minimum(1,u/.0003)*np.exp(-u/(ms/1000/2.6));h=np.fft.rfftfreq(n,1/sr)
-    z=np.fft.irfft(np.fft.rfft(q.standard_normal(n))*np.exp(-((h-f)/(.55*f))**2),n);y=(np.sin(2*np.pi*f*u*(1-1.5*u))+.45*np.sin(2*np.pi*f*1.62*u)+noise*z/z.std())*e;y[-300:]*=np.linspace(1,0,300);return y
-save('click_li',tut(3500,3,.5,1),.75)
-for i,(f,ms,g) in enumerate(((1800,9,.5),(2300,6,.6),(2900,4,.7))):save(f'click{i}',tut(f,ms,.6,2),g)
