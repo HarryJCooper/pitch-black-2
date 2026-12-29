@@ -29,7 +29,7 @@ world.load({
 
 A shut wooden door is quiet but crisp, and a wall is dull, so the two can be told apart by tone alone. From the first crack a door lets more by, and every step of easing it open is heard. In numbers, a voice through a wooden door at push 1 loses about this much at 250 Hz, 1 kHz and 4 kHz: shut 16, 18, 25; a tenth open 8, 9, 11; a third open 4, 3, 4; wide open 3, 0, 1.
 
-`load` works out how every room rings, up to a third of a second for a dozen rooms. To hide that, call `world.prepare(map)` while the player is still in the last place, then `world.load(map)` with the same object: it does the work a room at a time between frames, and `load` is then next to instant. Starting the same place again is always quick.
+`load` works out how every room rings, up to a third of a second for a dozen rooms. To hide that, call `world.prepare(map)` while the player is still in the last place, then `world.load(map)` with the same object: it does the work a room at a time between frames, and `load` is then next to instant. Starting the same place again is always quick. In a place with rain, say how hard it falls and every surface's drops are made too: `world.prepare(map, { rain: .5 })`. While rain is already falling it knows by itself. Without this, each surface takes up to a fifth of a second in one go the first time it is rained on.
 
 Coming from 2.26 or before: guards hear by the same sums. The player is about 3 dB safer behind a shut door, and up to 5 dB easier to hear through one that is ajar, so run the guard tests again.
 
