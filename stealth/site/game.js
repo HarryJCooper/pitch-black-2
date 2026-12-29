@@ -5,7 +5,7 @@ const Hush={levels:[]};
 {
 const {World,Guard,RING,clamp,hyp,rnd,pick}=W;
 // Lines of Finn's that land on top of something loud.
-const LIFT={f_ease:1.3,h_ease:1.3,f3_stone:2.6,b_huh2:1.6,d8_loft:1.7,d1_d:8,c6_a:3.6,c6_b:5,r4_b:7,r4_a:1.8,d4_b:1.5,d5_a:1.4,d_stone:1.3,f6_tape:2.6,f2_edge:4.2,f2_pipes:1.9,f2_in:2.2,d3_a:1.6,d3_c:2.6,w3_c:2.6,f0_good:1.45,f_stones:1.55,f_found:1.3,f5_focus:1.4,c_d3:8,e_d3:1.6,b_tank:1.8,b_tank2:1.8,d7_b:2.2,d_no2:1.6,d7_a:1.5,c8_walk:1.5,lk_d3:1.9,lk_d2:1.9,lk_e2:1.9,h_again:1.6,b_no:1.9,b_huh:1.35,f6_after:1.6,f_tank_in:1.4,e7_a:1.7};
+const LIFT={f_ease:1.3,h_ease:1.3,f3_stone:2.6,b_huh2:1.6,d8_loft:1.7,d1_d:8,c6_a:3.6,c6_b:5,r4_b:7,r4_a:1.8,d4_b:1.5,d5_a:1.4,d_stone:1.3,f6_tape:2.6,f2_edge:4.2,f2_pipes:1.9,f2_in:2.2,d3_a:1.6,d3_c:2.6,w3_c:2.6,f0_good:1.45,f_stones:1.55,f_found:1.3,f5_focus:1.4,c_d3:8,e_d3:1.6,b_tank:1.8,b_tank2:1.8,d7_b:2.2,d7_c:2.4,d_no2:2.4,d7_a:2.2,c8_walk:1.5,lk_d3:1.9,lk_d2:1.9,lk_e2:1.9,h_again:1.6,b_no:1.9,b_huh:1.35,f6_after:1.6,f_tank_in:1.4,e7_a:1.7};
 class Stop extends Error{}
 const OUTSIDE=new Set(['heart','ring','woosh','radio_open','radio_cut']);
 const STEP={stone:['st_stone',10],grit:['st_grit',10],wet:['st_wet',10],metal:['st_metal',10],wood:['st_wood',10],tile:['st_stone',10],glass:['st_grit',10],soft:['st_soft',10],deep:['slap',8],mesh:['st_metal',10],mud:['st_soft',10],wrapped:['st_wrapped',10]};
@@ -53,7 +53,9 @@ class Game{
     else if(this.now)this.now.src?.stop(.06);
     this.now=this.speak(k,{at:g,ref:6});
   }
+  hinge(){return this.t<(this.din||0)||this.w.doors.some(d=>this.t-(d.eased??-9)<2.2);}
   voices(){
+    if(this.later?.length){this.later=this.later.filter(q=>q.run===this.run&&this.t<q.by&&!q.g.off&&!['alert','caught'].includes(q.g.state));if(this.later.length&&!(this.now&&this.t<this.now.end+.25)&&!this.hinge()&&!this.busy){const q=this.later.shift();this.bark(q.g,q.k);return;}}
     if(this.now&&this.t>=this.now.end){this.now=null;this.quietAt=this.t;}
     const q=this.queue[0];if(!q)return;
     if(q.r!==this.run){this.queue.shift();return;}
@@ -132,7 +134,7 @@ class Game{
   shut(d,open,who){
     if(d.open===open)return;d.open=open;d.ajar=open?Math.max(.5,d.ajar):0;d.tight=0;const w=this.w;
     if(!open&&hyp(d.x-w.me.x,d.z-w.me.z)<.5){const k=w.me.room===d.b?1:-1;/* step clear of the frame */const r=w.rooms[w.me.room];if(d.dir==='ns')w.me.z=clamp(w.me.z,r.z[0]+.4,r.z[1]-.4);else w.me.x=clamp(w.me.x,r.x[0]+.4,r.x[1]-.4);}
-    this.fx(open?'ep_hatch':'lesson_door',{x:d.x,z:d.z,room:w.me.room===d.b?d.b:d.a,g:.9,ref:4,wet:.7});if(!who)w.noise(d.x,d.z,5.5,'door');
+    this.fx(open?'ep_hatch':'lesson_door',{x:d.x,z:d.z,room:w.me.room===d.b?d.b:d.a,g:who?2.6:.9,ref:who?5:4,wet:.7});if(!who)w.noise(d.x,d.z,5.5,'door');
     this.note('door',{open});
   }
   /* Lean on a shut door and it eases open, and the room behind comes in round its edge. The hinge winds up while you push:
@@ -147,7 +149,7 @@ class Game{
   }
   // ---- a level
   load(i){
-    this.cancel();const def=Hush.levels[i],L=def.make();this.i=i;this.L=L;L.def=def;const w=this.w=new World(L);this.ended=false;this.clicks=0;this.breathT=1.5;this.near=null;this.dist=0;this.throwAt=0;this.stone=null;this.held=null;this.stuck=0;this.failsHere=0;
+    this.cancel();const def=Hush.levels[i],L=def.make();this.i=i;this.L=L;L.def=def;const w=this.w=new World(L);this.ended=false;this.clicks=0;this.breathT=1.5;this.near=null;this.dist=0;this.throwAt=0;this.stone=null;this.held=null;this.stuck=0;this.failsHere=0;this.din=0;this.later=[];
     w.stones=L.stones??this.store.stones??0;w.boots=this.store.boots||1;if(L.stones===undefined)w.stones=Math.max(w.stones,L.least||0);
     w.put(...L.start);this.items=(L.items||[]).map(o=>({...o}));
     for(const g of L.guards||[]){const G=new Guard(w,{stride:[.74,.63,.82,.69][w.guards.length%4],...g}); /* no two people walk in step: that sounds like an echo */ G.off=G.startOff=!!g.off;w.guards.push(G);}
@@ -250,7 +252,8 @@ class Game{
       const k=g.bark?.(e.kind,this)??({huh:D?this.cycle(['d_huh2','d_huh1','d_huh3']):this.cycle(['b_huh','b_huh2']),near:D?'d_near':null,no:D?this.cycle(['d_no2','d_no1']):'b_no',stone:D?'d_stone':this.cycle(['b_huh2','b_huh'])}[e.kind]);
       // Their feet and their turning say most of it. The words come now and then.
       if(k&&/^(b|d_huh|d_no)/.test(k)){const w=this.t-((this.barked||={})[g.who+e.kind]??-99);if(w<({no:40,huh:14,stone:20}[e.kind]||0))return;this.barked[g.who+e.kind]=this.t;}
-      if(k)this.bark(g,k);
+      // Being startled cannot wait. Anything else a warden says lets the last person finish, and lets a hinge stop crying.
+      if(k&&e.kind!=='huh'&&e.kind!=='near'&&(this.now||this.hinge()))(this.later||=[]).push({g,k,by:this.t+6,run:this.run});else if(k)this.bark(g,k);
     }
   }
   cycle(a){const k=a.join();this.cy||={};this.cy[k]=((this.cy[k]??-1)+1)%a.length;return a[this.cy[k]];}

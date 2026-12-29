@@ -394,7 +394,7 @@ S.push({title:'The tank',make(){
 // ------------------------------------------------------------ 11. make your own cover
 S.push({title:'Make some noise',make(){
   const mk=(id,x,z,loop,room,g=.75)=>({id,x,z,room,ref:13,loop,g,hearRef:8,level:0});
-  const start=(id)=>(g,it)=>{const k=g.masks[id];if(k.level)return;k.level=1;k.until=g.t+24;g.own('ns3_wheel_ratchet',.9);g.w.noise(k.x,k.z,45,'decoy');g.note('machine',{id});L.queue.push(id);};
+  const start=(id)=>(g,it)=>{const k=g.masks[id];if(k.level)return;k.level=1;k.until=g.t+24;g.own('ns3_wheel_ratchet',.9);g.din=g.t+1.3;/* they speak once the lever has stopped */g.w.noise(k.x,k.z,45,'decoy');g.note('machine',{id});L.queue.push(id);};
   const L={least:1,way:{x:6,z:-53,room:'out'},start:[0,3.5,0],hint:'h_machine',queue:[],
     rooms:{cell:room(box(-2,2,1,5),'chapel','stone','metal'),press:room(box(-8,8,-14,1),'works','stone','metal'),engine:room(box(-8,8,-31,-14),'boiler','metal','metal'),loft:room(box(-8,8,-46,-31),'stair','wood','wood'),out:{...room(box(4,8,-54,-46),'marble','stone'),air:{secs:0.7}}},
     doors:[{a:'cell',b:'press',x:0,z:1,dir:'ns',w:1,high:.8},{a:'press',b:'engine',x:5,z:-14,dir:'ns',w:1.7,kind:'door',open:false,mat:'metal',swing:'engine',hinge:0},{a:'engine',b:'loft',x:-5,z:-31,dir:'ns',w:1.7,kind:'door',open:false,swing:'loft',hinge:1},{a:'loft',b:'out',x:6,z:-46,dir:'ns',w:1.7}],

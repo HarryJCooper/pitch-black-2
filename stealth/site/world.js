@@ -226,7 +226,11 @@ class Guard{
     }
     if(this.state==='search'){
       if(this.react>0){this.react-=dt;return;}
-      if(this.way.length){if(this.travel(dt,this.why==='step'?1.75:1.6))this.timer=0;return;}
+      if(this.way.length){
+        if((this.stallT=(this.stallT??0)+dt)>3){ // no nearer after three seconds, with somebody silent in the doorway perhaps: he gives it up
+          const got=this.stall?hyp(this.x-this.stall.x,this.z-this.stall.z):9;this.stallT=0;this.stall={x:this.x,z:this.z};if(got<.4){this.stall=null;this.way=[];this.timer=2;return;}}
+        if(this.travel(dt,this.why==='step'?1.75:1.6))this.timer=0;return;}
+      this.stall=null;this.stallT=0;
       if(!this.timer&&hyp(m.x-this.x,m.z-this.z)<2.2&&this.why==='step')this.say('near');
       this.timer+=dt;if(this.timer>(this.why==='step'?3.4:4.6)){if(hyp(m.x-this.x,m.z-this.z)>1||this.why!=='step')this.say('no');this.back();}
       return;
