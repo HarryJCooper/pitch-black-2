@@ -546,5 +546,7 @@
  "f_knock": [
   "finn",
   "Hear that? You clicked, and somebody knocked. Three knocks. That'll be the way on."
- ]
+ ],
+ "f_ease": ["finn", "That's a shut door. Walk into it, slowly, and it'll give. When the hinge starts to climb, stop. Let it settle, then push on."],
+ "h_ease": ["finn", "Face the door and keep walking. When the hinge complains, wait a second, then push again."]
 }

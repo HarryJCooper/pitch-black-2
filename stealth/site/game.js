@@ -142,7 +142,7 @@ class Game{
     if(hurry){this.fx('lesson_door',{...at,g:1.3,ref:6,rate:.8});this.shut(d,true);w.noise(d.x,d.z,9,'door');this.note('shove');return;}
     if(!d.ajar)this.note('ease');d.eased=this.t;d.ajar=Math.min(1,d.ajar+dt/3.2);d.tight+=dt/1.5;
     if((d.tickT=(d.tickT||0)-dt)<0){d.tickT=.3-.14*d.tight;this.fx('creak',{...at,g:.45+1.1*d.tight*d.tight,ref:3.5,rate:(iron?1.25:.85)+.45*d.tight+rnd(-.03,.03)});}
-    if(d.tight>=1){d.tight=.3;d.tickT=.5;this.fx('creak',{...at,g:1.7,ref:7,rate:iron?.8:.6,wet:1});w.noise(d.x,d.z,8,'door');this.note('creak');}
+    if(d.tight>=1){d.tight=.3;d.tickT=.5;this.fx('creak',{...at,g:1.7,ref:7,rate:iron?.8:.6,wet:1});w.noise(d.x,d.z,8,'door');this.note('creak');d.cried=(d.cried||0)+1;}
     if(d.ajar>=.6){d.open=true;d.tight=0;this.note('door',{open:true,eased:true});}
   }
   // ---- a level
@@ -207,6 +207,10 @@ class Game{
         else this.bumpT=0;
         this.fresh=true;this.dist=0;this.stuck+=dt;
       }
+      // The first shut door you ever come to, Finn says how. After that, only if you stand at one and get nowhere, or keep making it cry out.
+      const shut=w.doors.find(d=>d.kind==='door'&&!d.open&&!d.locked&&(d.a===m.room||d.b===m.room)&&hyp(d.x-m.x,d.z-m.z)<2);
+      if(shut&&!this.heard.has('f_ease')&&!this.queue.some(q=>q.k==='f_ease'))this.finn('f_ease',{within:25,gap:1});
+      if(shut&&this.heard.has('f_ease')&&!this.now){this.atDoor=(this.atDoor||0)+dt;if((this.atDoor>16||(shut.cried||0)>=2)&&this.t>(this.easeTold||0)){this.easeTold=this.t+45;this.atDoor=0;shut.cried=0;this.finn('h_ease',{once:false,within:8});}}else if(!shut)this.atDoor=0;
       for(const d of w.doors)if(d.tight&&d.eased!==this.t)d.tight=Math.max(0,d.tight-dt/.7);
       // your own breath, when the place is quiet enough for it to matter
       this.breathT-=dt;if(this.breathT<=0&&!hold&&!m.under){this.breathT=rnd(3,3.6);if(m.still>.8||this.L.breath){this.own('breath',this.L.breath?.17:.05,{rate:rnd(.95,1.05),wet:this.L.breath?.5:.1});if(this.L.breath)w.noise(m.x,m.z,3.4,'breath');}}
