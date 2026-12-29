@@ -6,7 +6,7 @@ const Hush={levels:[]};
 const {World,Guard,RING,clamp,hyp,rnd,pick}=W;
 // Lines of Finn's that land on top of something loud.
 const RADIO=14;// how loud his radio is to a warden: like somebody talking
-const LIFT={c_big:1.6,f_stair:1.2,v_water:1.2,b_edge:1.6,b_clear:2,b_wall:2.6,x_last:1.6};// lines nobody can do without, 4 dB up
+const LIFT={c_big:1.6,f_stair:1.2,v_water:1.2,b_edge:1.6,b_clear:2,b_wall:3.2,o_turn:1.4,x_last:1.6};// lines nobody can do without, 4 dB up
 class Stop extends Error{}
 /* What tells one warden from another, and from you. Nobody in this city can see, so people on their rounds make a noise of their own, to know where the walls are and not walk into each other.
    When it stops, they are listening. [how many phrases, shortest gap, longest gap, loudness] */
@@ -99,7 +99,7 @@ class Game{
   async say(k,o={}){const {gap=.35,...q}=o;await this.until(()=>!this.now&&!this.onAir&&!this.busy,25);const s=this.now=this.speak(k,q);await this.until(()=>this.now!==s||this.t>=s.end);if(this.now===s)this.now=null;this.quietAt=this.t;if(this.guide){this.guide.next=Math.max(this.guide.next,this.t+3);if(s.who==='li')this.guide.told=this.t;}await this.wait(gap);}
   // His click, always the same one. The walls round him answer it too.
   tongue(n=1,at=this.guide,g=1){const G=this.guide,on=at===G&&G?.on&&(G.lv||0)>.05;if(on){G.thumb=this.t+n*1.15+.35;g*=1.35;} // his thumb is on the dial while he listens for the answer
-    for(let i=0;i<n;i++)this.wait(i*1.15+(on?.28:0)).then(()=>this.M.click({follow:at,x:at.x,z:at.z,facing:Math.atan2(this.w.me.x-at.x,-(this.w.me.z-at.z)),guide:!at.plain,ref:2,g:1.25*g*this.loud(at,.75)*clamp(hyp(at.x-this.w.me.x,at.z-this.w.me.z)/1.8,.62,1)/* right beside you, a click needs no help */,wet:1}),()=>{});this.note('tongue',{n});}
+    for(let i=0;i<n;i++)this.wait(i*1.15+(on?.28:0)).then(()=>this.M.click({follow:at,x:at.x,z:at.z,facing:Math.atan2(this.w.me.x-at.x,-(this.w.me.z-at.z)),guide:!at.plain,ref:2,g:1.25*g*this.loud(at,.75)*clamp(hyp(at.x-this.w.me.x,at.z-this.w.me.z)/2.4,.48,1)/* right beside you, a click needs no help */,wet:1}),()=>{});this.note('tongue',{n});}
   /* Goes on ahead. He never just leaves: he has always either said where he is off to, or says so now, and if it isn't safe to talk he gives two clicks. Then you hear him go:
      his feet, and his radio going with him. */
   go(x,z,v=1.35,o={}){
