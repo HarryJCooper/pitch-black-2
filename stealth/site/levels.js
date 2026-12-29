@@ -24,7 +24,9 @@ S.push({title:'The undercroft',id:0,make(){
     patches:[{...box(8,13,-100,-64),floor:'wet'}],
     // One or two things to hear in each room, and in some of them nothing but him.
     sounds:[{n:'sleeper0',x:-3.8,z:-5,y:-1,g:.55,ref:2},{n:'sleeper1',x:3.8,z:-8.5,y:-1,g:.5,ref:2},{n:'drip',x:12.6,z:-40.2,y:-.4,g:.7,ref:3},
-      {n:'water_run',x:11,z:-88,y:-1.2,g:.72,ref:5,wet:.9},{n:'gust',x:-48,z:-78,y:2.4,g:.42,ref:5}],
+      {n:'water_run',x:11,z:-88,y:-1.2,g:.72,ref:5,wet:.9},{n:'gust',x:-48,z:-78,y:2.4,g:.42,ref:5},
+      /* the culvert runs under all of it, and every room with a floor drain lets a little of it up */
+      {n:'water_run',x:4,z:-21,y:-1.4,g:.3,ref:1.8,wet:1},{n:'water_run',x:4,z:-37,y:-1.4,g:.3,ref:1.8,wet:1},{n:'water_run',x:13.2,z:-47.6,y:-1.4,g:.34,ref:1.8,wet:1},{n:'water_run',x:-36,z:-107,y:-1.4,g:.4,ref:2.2,wet:1}],
     items:[],
     guards:[{id:'pike',who:'pike',x:-60,z:-104,off:true,keys:1,air:'wa',loud:1.9,tread:.42,mutter:['pk_m1','pk_m2','pk_m3','pk_m4'],speed:1,ears:.9,route:[{x:-60,z:-104},{x:-46,z:-104}],wait:[1.5,3]}],
     checks:[[0,.6,0]],
@@ -94,7 +96,7 @@ S.push({title:'Under the boards',id:1,make(){
     doors:[{a:'landing',b:'press',x:0,z:-5,dir:'ns',w:1.8},{a:'press',b:'steps',x:0,z:-27,dir:'ns',w:1.8},{a:'steps',b:'beds',x:0,z:-39,dir:'ns',w:1.8},{a:'beds',b:'loft',x:0,z:-61,dir:'ns',w:1.8}],
     props:[{...box(-4.6,-3.4,-13,-9),mat:'wood',high:1.6},{...box(2,3.2,-17,-12),mat:'wood',high:1.6},{...box(-5,-1.6,-21.6,-20.4),mat:'soft',high:2.4}],
     patches:[{...box(5,8,-27,-5),floor:'soft'}],
-    sounds:[{n:'rain_glass',x:7.8,z:-10,y:.4,g:.5,ref:3.4,width:4},{n:'rain_glass',x:7.8,z:-22,y:.4,g:.5,ref:3.4,width:4},{n:'rain_glass',x:-7.8,z:-44,y:.4,g:.55,ref:3.4,width:4},{n:'rain_glass',x:7.8,z:-56,y:.4,g:.55,ref:3.4,width:4},{n:'gust',x:0,z:-66,y:.6,g:.25,ref:4},{n:'sleeper0',x:-6,z:-46,y:-1,g:.5,ref:2},{n:'sleeper1',x:6,z:-55,y:-1,g:.5,ref:2}],
+    sounds:[{n:'rain_glass',x:7.8,z:-10,y:.4,g:.5,ref:3.4,width:4},{n:'rain_glass',x:7.8,z:-22,y:.4,g:.5,ref:3.4,width:4},{n:'rain_glass',x:-7.8,z:-44,y:.4,g:.55,ref:3.4,width:4},{n:'rain_glass',x:7.8,z:-56,y:.4,g:.55,ref:3.4,width:4},{n:'gust',x:0,z:-66,y:.6,g:.25,ref:4},{n:'sleeper1',x:6,z:-55,y:-1,g:.5,ref:2}],
     items:[],guards:[{id:'pike',who:'pike',x:5,z:-43,off:true,keys:1,air:'wa',loud:1.7,tread:1.25,mutter:['pk_u1','pk_u2','pk_m2'],speed:.9,ears:1,route:[{x:-5,z:-43},{x:5,z:-48},{x:-5,z:-53},{x:5,z:-58},{x:-5,z:-58},{x:5,z:-53},{x:-5,z:-48},{x:5,z:-43}],wait:[2.6,4.6]}],
     checks:[[0,1,0]],look:{press:[[5.6,-9]],beds:[[-4,-49]]}};
   L.hint=(g,hide)=>g.w.me.room==='press'&&g.G.pike.room==='beds'?'u_walk':hide?'h_wait':!g.open()?'h_dull':g.cycle(['o_here','o_here2']);
@@ -161,9 +163,9 @@ S.push({title:'The bell',id:3,make(){
       L.left--;const k=L.k=((L.k??-1)+1)%3;L.struck=g.t;g.fx('bell'+k,{x:0,z:-26,y:9,room:'nave',g:(k===2?1.25:1)*rnd(.88,1.05),ref:9,wet:.7});L.next=L.left>0?rnd(2.1,2.4):rnd(9,11.5);}};
   L.script=async g=>{
     const m=g.w.me,G=g.guide,A=g.G.kneel,B=g.G.walks,mark=(x,z,h)=>{g.checks.push([x,z,h]);g.check=g.checks.length-1;};
-    const pray=async()=>{let i=0;for(;;){await g.wait(rnd(2,3.4));const W=!B.off&&B.state==='patrol'&&i%4!==3?B:A;if(['post','patrol'].includes(W.state)&&!g.now&&!g.onAir&&!(L.ringing&&g.masks.bell.level>.5)&&!g.queue.length)await g.talk([[['pr_1','pr_2','pr_3'][i++%3],W,{g:W===B?1.5:.9}]]);}};
+    const pray=async()=>{let i=0;for(;;){await g.wait(rnd(1.2,2.4));const W=!B.off&&B.state==='patrol'&&i%5!==4?B:A;if(!W.off&&['post','patrol'].includes(W.state)&&!g.now&&!g.onAir&&!(L.ringing&&g.masks.bell.level>.7)&&!g.queue.length)await g.talk([[['pr_1','pr_2','pr_3'][i++%3],W,{g:W===B?1.15:.8}]]);}};
     G.quiet=true;await g.meet();await g.wait(2.5);await g.say('n_rope');await g.wait(3);L.next=0;L.ringing=true;await g.wait(12);g.go(0,-8.6,1.2);await g.until(()=>m.room==='nave');await g.meet(3.6);await g.wait(3);mark(0,-8,0);
-    pray().catch(()=>{});await g.until(()=>g.masks.bell.level<.05&&!g.now,20);await g.say('n_bell',{low:true});await g.wait(2);G.clicks=true;G.quiet=false;
+    await g.until(()=>g.masks.bell.level<.05&&!g.now,20);await g.say('n_bell',{low:true});pray().catch(()=>{});await g.wait(2);G.clicks=true;G.quiet=false;
     // He only ever moves on the first stroke of a peal
     const peal=()=>g.until(()=>L.left>0&&g.t-L.struck<.4),leg=async(x,z,r=3.2)=>{await peal();await g.wait(.5);g.go(x,z,1.7);await g.until(()=>g.guide.way.length===0&&hyp(g.guide.x-x,g.guide.z-z)<.6,20);await g.meet(r);mark(x+(x>1?-.8:x<-1?.8:0),z+.5,0);await g.wait(1.5);};
     await leg(-9,-12.6);await leg(0,-17);B.off=B.startOff=false;await leg(-9.2,-26);await g.until(()=>!g.now);await g.say('n_two',{low:true});await leg(0,-30.8);await leg(9,-36.6);await peal();await g.wait(.5);g.go(0,-49.6,1.8);
@@ -181,7 +183,7 @@ S.push({title:'The wool room',id:4,make(){
   L.tick=(g,dt)=>{if(g.w.me.room==='wool'&&g.w.me.still>1&&(L.pulse=(L.pulse||0)-dt)<0){L.pulse=.92;g.own('heart',.07,{wet:0});}}; // with no room to listen to, you hear yourself
   L.script=async g=>{
     const m=g.w.me,G=g.guide;await g.meet();await g.wait(2.5);await g.say('w_room',{low:true});await g.wait(1);G.clicks=true;G.quiet=false;g.go(.5,-9,1.3);await g.until(()=>m.room==='wool');await g.wait(5);
-    G.quiet=true;await g.go(-6.8,-15.5,1.5);await g.wait(3);L.lost=true;await g.say('w_lost',{low:true});await g.wait(4);await g.say('w_there',{low:true});L.ask=true;const n=g.clicks;await g.until(()=>g.clicks>n,14);L.ask=false;await g.wait(2.5);await g.say('w_here',{low:true});
+    G.quiet=true;await g.go(-3.6,-16.5,1.5);await g.wait(3);L.lost=true;await g.say('w_lost',{low:true});await g.wait(4);await g.say('w_there',{low:true});L.ask=true;const n=g.clicks;await g.until(()=>g.clicks>n,14);L.ask=false;await g.wait(2.5);await g.say('w_here',{low:true});
     // He wanders, once, as lost people do. Then he keeps still, and it is you who does the finding
     g.go(6.6,-26,1);let k=0;(async()=>{while(L.lost){await g.wait(rnd(4.5,6));if(L.lost&&!g.now)await g.say(['w_there','w_keep','w_keep'][k++%3],{low:true});}})().catch(()=>{});
     await g.meet(1.9);L.lost=false;await g.wait(.6);await g.until(()=>!g.now);await g.say('w_hand',{low:true});await g.wait(4);await g.say('w_true',{low:true});await g.wait(3);await g.say('w_need',{low:true});await g.wait(4);await g.say('w_yours',{low:true});await g.wait(1);
