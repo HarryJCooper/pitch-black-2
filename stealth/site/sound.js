@@ -105,6 +105,8 @@ async function create(ctx,clips,o={}){
   const lim=ctx.createWaveShaper(),k=new Float32Array(2049);for(let i=0;i<2049;i++){const x=i/1024-1,a=Math.abs(x);k[i]=.84*Math.sign(x)*(a<.6?a:.6+.36*Math.tanh((a-.6)/.36));}lim.curve=k;
   const g=(v,to)=>{const n=ctx.createGain();n.gain.value=v;n.connect(to);return n;};
   lim.connect(o.to||ctx.destination);const fader=g(1,lim),master=g(o.volume??.9,fader);c.connect(master);const sum=g(1,c),direct=g(1,c),world=g(o.gain??1,sum);
+  // How each room answers, traced from what it is made of. Without the file the engine works it out as before
+  if(PBWorld.echoes&&!Snd.echoes)Snd.echoes=PBWorld.echoes('pb3d/echoes-listener').catch(()=>[]);Snd.traced=await Snd.echoes;
   const pb=await PBWorld.create(ctx,{out:world,flat:direct,push:1});
   return new Mixer(ctx,clips,pb,{sum,direct,master,fader,lim});
 }

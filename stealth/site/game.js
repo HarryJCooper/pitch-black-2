@@ -324,13 +324,13 @@ class Game{
       else if(this.t>(g.airT??0)){let k;do k=Math.floor(rnd(0,a[0]));while(k===g.airK);g.airK=k;g.src=this.fx((WH[g.air]||g.air)+k,{follow:g.dog||g,y:.1,g:a[3]*(g.loud||1),ref:4,wet:.7,facing:true,rate:(g.tone||1)*rnd(.985,1.015)});g.airT=this.t+(g.src.dur||3)+rnd(a[1],a[2]);}
       if(g.src&&!g.src.dead)g.src.level=v;}
     // Now and then he says something to himself, or into his radio.
-    if(g.mutter?.length&&on&&g.state==='patrol'&&!this.now&&!this.onAir&&!this.queue.length&&!this.later?.length&&!this.hinge()){g.mutT??=this.t+rnd(6,11);if(this.t>g.mutT){const k=g.mutter[g.mutI=((g.mutI??-1)+1)%g.mutter.length];g.mutT=this.t+rnd(...(g.talks||(g.mutI===g.mutter.length-1?[30,45]:[13,22])));g.src?.stop(.08);this.now=this.speak(k,{at:g,ref:5});}}
+    if(g.mutter?.length&&on&&g.state==='patrol'&&!this.now&&!this.onAir&&!this.queue.length&&!this.later?.length&&!this.hinge()){g.mutT??=this.t+rnd(6,11);if(this.t>g.mutT){const k=g.mutter[g.mutI=((g.mutI??-1)+1)%g.mutter.length];g.mutT=this.t+rnd(...(g.talks||(g.mutI===g.mutter.length-1?[30,45]:[13,22])));g.src?.stop(.08);this.now=this.speak(k,{at:g,ref:5,g:1.2,wet:.38});}}
   }
   /* Two people on the radio, one of them on a warden's belt. */
   async radio(g,list,up=1){
     const ok=()=>!['alert','search','caught'].includes(g.state);if(!ok())return false;this.onAir=true;try{
     for(const k of list){const far=this.lines[k][0]!==g.who;if(far){this.fx('radio_cut'+Math.floor(rnd(0,3)),{follow:g,y:-.2,g:.55,ref:4,wet:.5});await this.wait(.3);}
-      const done=await this.talk([[k,g,{radio:far,g:(far?2.1:1)*up,gap:far?.25:.55,ref:5}]]);if(far)this.fx('radio_cut'+Math.floor(rnd(0,3)),{follow:g,y:-.2,g:.4,ref:4,wet:.5});if(!done)return false;}
+      const done=await this.talk([[k,g,{radio:far,g:(far?2.3:1.25)*up,gap:far?.25:.55,ref:5,wet:.28}]]);if(far)this.fx('radio_cut'+Math.floor(rnd(0,3)),{follow:g,y:-.2,g:.4,ref:4,wet:.5});if(!done)return false;}
     return true;}finally{this.onAir=false;}
   }
   event(e){
