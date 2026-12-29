@@ -48,7 +48,8 @@
    },
    "sounds": {
     "drip": "a dripping mangle",
-    "snuffle": "ringer asleep"
+    "snuffle": "ringer asleep",
+    "rain_glass": "rain on the windows: the yard comes next"
    },
    "items": {}
   },
@@ -122,7 +123,8 @@
     "pike": "told not to sit down till he has found you"
    },
    "sounds": {
-    "water_run": "water in the well"
+    "water_run": "water in the well",
+    "draught": "air coming up from the sea"
    },
    "items": {}
   },

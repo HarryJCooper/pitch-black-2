@@ -275,7 +275,7 @@ class Game{
       else if(this.t>(g.airT??0)){let k;do k=Math.floor(rnd(0,a[0]));while(k===g.airK);g.airK=k;g.src=this.fx((WH[g.air]||g.air)+k,{follow:g,y:.1,g:a[3]*(g.loud||1),ref:4,wet:.7,facing:true,rate:(g.tone||1)*rnd(.985,1.015)});g.airT=this.t+(g.src.dur||3)+rnd(a[1],a[2]);}
       if(g.src&&!g.src.dead)g.src.level=v;}
     // Now and then he says something to himself, or into his radio.
-    if(g.mutter?.length&&on&&g.state==='patrol'&&!this.now&&!this.onAir&&!this.queue.length&&!this.later?.length&&!this.hinge()){g.mutT??=this.t+rnd(6,11);if(this.t>g.mutT){const k=g.mutter[g.mutI=((g.mutI??-1)+1)%g.mutter.length];g.mutT=this.t+rnd(...(g.mutI===g.mutter.length-1?[30,45]:[13,22]));g.src?.stop(.08);this.now=this.speak(k,{at:g,ref:5});}}
+    if(g.mutter?.length&&on&&g.state==='patrol'&&!this.now&&!this.onAir&&!this.queue.length&&!this.later?.length&&!this.hinge()){g.mutT??=this.t+rnd(6,11);if(this.t>g.mutT){const k=g.mutter[g.mutI=((g.mutI??-1)+1)%g.mutter.length];g.mutT=this.t+rnd(...(g.talks||(g.mutI===g.mutter.length-1?[30,45]:[13,22])));g.src?.stop(.08);this.now=this.speak(k,{at:g,ref:5});}}
   }
   /* Two people on the radio, one of them on a warden's belt. */
   async radio(g,list,up=1){

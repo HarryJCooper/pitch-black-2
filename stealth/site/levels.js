@@ -94,7 +94,7 @@ S.push({title:'Under the boards',id:1,make(){
     doors:[{a:'landing',b:'press',x:0,z:-5,dir:'ns',w:1.8},{a:'press',b:'steps',x:0,z:-27,dir:'ns',w:1.8},{a:'steps',b:'beds',x:0,z:-39,dir:'ns',w:1.8},{a:'beds',b:'loft',x:0,z:-61,dir:'ns',w:1.8}],
     props:[{...box(-4.6,-3.4,-13,-9),mat:'wood',high:1.6},{...box(2,3.2,-17,-12),mat:'wood',high:1.6},{...box(-5,-1.6,-21.6,-20.4),mat:'soft',high:2.4}],
     patches:[{...box(5,8,-27,-5),floor:'soft'}],
-    sounds:[{n:'drip',x:-7.4,z:-24,y:-.6,g:.4,ref:2.4},{n:'snuffle',x:-6,z:-46,y:-1,g:.5,ref:2,rate:.9},{n:'snuffle',x:6,z:-55,y:-1,g:.5,ref:2,rate:1.05}],
+    sounds:[{n:'drip',x:-7.4,z:-24,y:-.6,g:.4,ref:2.4},{n:'rain_glass',x:7.8,z:-15,y:.4,g:.3,ref:3,width:4},{n:'rain_glass',x:-7.8,z:-50,y:.4,g:.4,ref:3,width:4},{n:'snuffle',x:-6,z:-46,y:-1,g:.5,ref:2,rate:.9},{n:'snuffle',x:6,z:-55,y:-1,g:.5,ref:2,rate:1.05}],
     items:[],guards:[{id:'pike',who:'pike',x:5,z:-43,off:true,keys:1,air:'wa',loud:1.7,tread:1.25,mutter:['pk_u1','pk_u2','pk_m2'],speed:.9,ears:1,route:[{x:-5,z:-43},{x:5,z:-48},{x:-5,z:-53},{x:5,z:-58},{x:-5,z:-58},{x:5,z:-53},{x:-5,z:-48},{x:5,z:-43}],wait:[2.6,4.6]}],
     checks:[[0,1,0]],look:{press:[[5.6,-9]],beds:[[-4,-49]]}};
   L.hint=(g,hide)=>g.w.me.room==='press'&&g.G.pike.room==='beds'?'u_walk':hide?'h_wait':!g.open()?'h_dull':g.cycle(['o_here','o_here2']);
@@ -125,7 +125,7 @@ S.push({title:'The yard',id:2,make(){
     patches:[{...box(-16,-4,-44,-32),floor:'mud'},{...box(6,18,-14,-5),floor:'grit'}],
     sounds:[{n:'water_run',x:-14.6,z:-13,y:-.8,g:.6,ref:3}],
     items:[{id:'gravel',x:9,z:-11,auto:true,stones:5,r:3,use(g){g.w.stones+=5;g.own('pebble_pouch',.8);}}],
-    guards:[{id:'moss',who:'moss',air:'snuffle',tone:1.9,loud:1.1,tread:.8,x:8,z:-41,off:false,mutter:['ms_1','ms_2','ms_3'],speed:.8,ears:1,route:[{x:4.6,z:-41.6},{x:11.6,z:-41.6}],wait:[3,5],
+    guards:[{id:'moss',who:'moss',talks:[7,11],air:'snuffle',tone:1.9,loud:1.1,tread:.8,x:8,z:-41,off:false,mutter:['ms_1','ms_2','ms_3'],speed:.8,ears:1,route:[{x:4.6,z:-41.6},{x:11.6,z:-41.6}],wait:[3,5],
       bark:kind=>({huh:'ms_huh',no:'ms_no',stone:'ms_huh'})[kind],got:'ms_got'}],
     checks:[[0,1,0]],look:{yard:[[-9,-12],[4,-13]]}};
   L.onStone=g=>{L.thrown=(L.thrown||0)+1;};
@@ -151,7 +151,7 @@ S.push({title:'The bell',id:3,make(){
     patches:[{...box(-11,-9.2,-38,-8),floor:'soft'}],masks:[{id:'bell',x:0,z:-26,ref:60}],
     sounds:[{n:'fire',x:9.8,z:-10,y:-.4,g:.3,ref:2}],
     guards:[{id:'kneel',who:'nun',x:5,z:-17.6,mutter:null,ears:1.6,keys:undefined,looks:[PI,PI*.6],route:[],bark:k=>({huh:'pr_huh',no:'pr_no',stone:'pr_huh'}[k]),got:'pr_got'},
-      {id:'walks',who:'nun',x:-6,z:-40.5,off:true,tone:1.1,tread:.7,ears:1.5,mutter:['pr_1','pr_2','pr_3'],route:[{x:-8,z:-40.5},{x:8,z:-40.5}],wait:[2,3.6],speed:.8,bark:k=>({huh:'pr_huh',no:'pr_no',stone:'pr_huh'}[k]),got:'pr_got'}],
+      {id:'walks',who:'nun',x:-6,z:-40.5,off:true,tone:1.1,tread:.7,ears:1.5,mutter:null,route:[{x:-8,z:-40.5},{x:8,z:-40.5}],wait:[2,3.6],speed:.8,bark:k=>({huh:'pr_huh',no:'pr_no',stone:'pr_huh'}[k]),got:'pr_got'}],
     checks:[[0,1,0]],look:{nave:[[-3.4,-8.6]]}};
   L.hint=(g,hide)=>L.ringing?'n_bell':'o_here';
   /* Two or three strikes, a little uneven, each left to ring itself out. Full cover for two seconds after a stroke, gone about five after the last. */
@@ -161,7 +161,7 @@ S.push({title:'The bell',id:3,make(){
       L.left--;const k=L.k=((L.k??-1)+1)%3;L.struck=g.t;g.fx('bell'+k,{x:0,z:-26,y:9,room:'nave',g:(k===2?1.25:1)*rnd(.88,1.05),ref:9,wet:.7});L.next=L.left>0?rnd(2.1,2.4):rnd(9,11.5);}};
   L.script=async g=>{
     const m=g.w.me,G=g.guide,A=g.G.kneel,B=g.G.walks,mark=(x,z,h)=>{g.checks.push([x,z,h]);g.check=g.checks.length-1;};
-    const pray=async()=>{let i=0;for(;;){await g.wait(rnd(4,6.5));if(A.state==='post'&&!g.now&&!g.onAir&&!(L.ringing&&g.masks.bell.level>.3)&&!g.queue.length)await g.talk([[['pr_1','pr_2','pr_3'][i++%3],A,{g:.9}]]);}};
+    const pray=async()=>{let i=0;for(;;){await g.wait(rnd(2,3.4));const W=!B.off&&B.state==='patrol'&&i%4!==3?B:A;if(['post','patrol'].includes(W.state)&&!g.now&&!g.onAir&&!(L.ringing&&g.masks.bell.level>.5)&&!g.queue.length)await g.talk([[['pr_1','pr_2','pr_3'][i++%3],W,{g:W===B?1.5:.9}]]);}};
     G.quiet=true;await g.meet();await g.wait(2.5);await g.say('n_rope');await g.wait(3);L.next=0;L.ringing=true;await g.wait(12);g.go(0,-8.6,1.2);await g.until(()=>m.room==='nave');await g.meet(3.6);await g.wait(3);mark(0,-8,0);
     pray().catch(()=>{});await g.until(()=>g.masks.bell.level<.05&&!g.now,20);await g.say('n_bell',{low:true});await g.wait(2);G.clicks=true;G.quiet=false;
     // He only ever moves on the first stroke of a peal
@@ -196,7 +196,7 @@ S.push({title:'The long way out',id:5,make(){
     doors:[{a:'step',b:'drain',x:0,z:-6,dir:'ns',w:1.8},{a:'drain',b:'well',x:0,z:-48,dir:'ns',w:2},{a:'well',b:'bore',x:0,z:-68,dir:'ns',w:2},{a:'bore',b:'shore',x:0,z:-96,dir:'ns',w:3}],
     props:[{...box(-3,-1.4,-20,-17),mat:'stone',high:9},{...box(1.4,3,-33,-30),mat:'stone',high:9},{...box(-5,-2.6,-60,-55),mat:'stone',high:9},{...box(2.6,5,-62,-57),mat:'stone',high:9}],
     patches:[{...box(-9,-6,-68,-48),floor:'wet'}],
-    sounds:[{n:'water_run',x:-7.6,z:-58,y:-1,g:.7,ref:4,wet:.8}],items:[],
+    sounds:[{n:'water_run',x:-7.6,z:-58,y:-1,g:.7,ref:4,wet:.8},{n:'draught',x:0,z:-47,y:.4,g:.5,ref:6,wet:1},{n:'draught',x:0,z:-94,y:.4,g:.5,ref:6,wet:1}],items:[],
     guards:[{id:'pike',who:'pike',x:0,z:-52,off:true,keys:1,air:'wa',loud:1.3,tread:.5,mutter:['pk_x1','pk_x2'],speed:.95,ears:.95,route:[{x:0,z:-51},{x:0,z:-9}],wait:[2.4,4]}],
     checks:[[0,1,0]]};
   L.hint=(g,hide)=>L.sea?'x_com':hide?'h_wait':'o_here';
@@ -210,7 +210,7 @@ S.push({title:'The long way out',id:5,make(){
     await g.wait(1.5);G.quiet=false;g.go(2,-35,1.5);await g.meet(3.4);mark(2.1,-35,0);g.go(-3.8,-62.4,1.5);await g.until(()=>m.room==='well');back();await g.meet(3.4);mark(-3.8,-62.4,0);await g.wait(2);g.go(0,-84,1.5);
     await g.until(()=>m.room==='bore'&&m.z<-74);mark(0,-75,0);P.mutter=null;P.off=P.startOff=false;P.keep=false;go([{x:0,z:-60},{x:0,z:-66}],[4,6]);P.home={x:0,z:-60,i:0};L.onReset=null;await g.meet(3);await g.until(()=>P.state==='patrol'&&!g.now,20);await g.wait(1);await g.talk([['pk_x3',P,{g:2,ref:7}]]);await g.wait(4);P.off=P.startOff=true;
     // The sea. He can't tell where it is
-    const sea=g.fx('sea',{loop:true,x:6,z:-131,room:'shore',y:-1,g:2.6,ref:14,wet:.4,width:9,fadeIn:4});L.sea=true;g.go(0,-92,1.4);await g.meet();G.quiet=true;await g.wait(3);await g.say('x_sea');await g.wait(3);await g.say('x_lead');await g.wait(1);
+    const sea=g.fx('sea',{loop:true,x:6,z:-131,room:'shore',y:-1,g:1.5,ref:12,wet:.4,width:9,fadeIn:4});L.sea=true;g.go(0,-92,1.4);await g.meet();G.quiet=true;await g.wait(3);await g.say('x_sea');await g.wait(3);await g.say('x_lead');await g.wait(1);
     L.pathto={x:3,z:-124};let n=g.clicks,c=0;L.ask=true;
     // Now it is the other way round: every click of yours brings him on to where you were
     const t=g.t;while(!(m.room==='shore'&&m.z<-119)){await g.until(()=>g.clicks>n||m.room==='shore'&&m.z<-119);n=g.clicks;await g.wait(.5);g.go(m.x+(G.x>m.x?.8:-.8),m.z+1.6,1.7);if(c++%4===0){await g.wait(.8);await g.say(c%8===1?'x_com':'x_com2');}}
