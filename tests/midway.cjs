@@ -16,4 +16,6 @@ const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','
  let bad=0;const say=async(n,o)=>{const [v,at]=await go(o),no=v>.15;bad+=no;console.log((n+', '+o.d+' m away').padEnd(34),v.toFixed(3),'at',at.toFixed(1),'ms',no?'  heard twice':'')};
  for(const d of [2.5,3.5,5])await say('simple room, 8.4 m wide',{d,room:{left:4.2,right:4.2,front:5.5,back:3.6,up:5.3,down:1.5,walls:.588,floor:.6,hz:5760}});
  for(const wall of ['wood','stone','tile'])for(const d of [2.5,3.5])await say('full room, '+wall,{d,world:{rooms:{a:{x:[-4.2,4.2],z:[-5,5],high:3.2,wall,floor:'stone'}}}});
+ /* corridors: until 2.37 most of these were heard twice */
+ for(const [w,wall] of [[3.2,'wood'],[3.2,'stone'],[3.2,'tile'],[5,'wood']])for(const d of [3,4.5])await say('corridor '+w+' m, '+wall,{d,world:{rooms:{a:{x:[-w/2,w/2],z:[-6,6],high:3.2,wall,floor:'stone'}}}});
  console.log(bad?bad+' wrong':'ok');if(bad)process.exitCode=1;await b.close();srv.close()});

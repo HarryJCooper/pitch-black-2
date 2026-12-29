@@ -716,7 +716,7 @@ const PBWorld=(()=>{
         const S=this.sides=sp.sides(e),a=S?{left:S[0].d,right:S[1].d,front:S[2].d,back:S[3].d}:sp.around(e.x,e.z),p=this.push,fl=sp.ground(e.x,e.z),k=.62+.17*p,none=L.open&&!L.outdoor?.walls||L.dead;
         /* what a surface sends straight back: what it doesn't soak up, less what its roughness scatters. The scattered part is in the room's own sound */
         const give=(m,k)=>{const M=PBSpace.materials[m]||(typeof m==='object'&&m)||PBSpace.materials.stone,r=M.rough??.15;return (M.soak.length===9?[M.soak[2],M.soak[4],M.soak[6]]:M.soak).map((v,i)=>Math.sqrt(Math.max(0,1-Math.min(1,v+(L.full??.03)*.5))*(1-Math.min(.9,r*[.5,1,2][i])))*k)},zero=[0,0,0];
-        const d=[a.left,a.right,a.front,a.back,Math.max(.4,L.high-e.y),e.y],w=[0,1,2,3].map(i=>none?zero:give(S?S[i].mat:L.wall,k)),v=[...d,...w.flat(),...(none||L.open?zero:give(L.roof??L.wall,k)),...(L.dead?zero:give(fl,.66))],key=v.map(x=>x.toFixed(2)).join();
+        /* nobody stands in the very middle, and no wall is quite flat. With both sides just as far off their echoes land together, in both ears at once, and a voice straight ahead is heard twice (tests/midway.cjs) */const d=[a.left*.97,a.right*1.03,a.front*.98,a.back*1.03,Math.max(.4,L.high-e.y),e.y],w=[0,1,2,3].map(i=>none?zero:give(S?S[i].mat:L.wall,k)),v=[...d,...w.flat(),...(none||L.open?zero:give(L.roof??L.wall,k)),...(L.dead?zero:give(fl,.66))],key=v.map(x=>x.toFixed(2)).join();
         if(key!==this.box){this.box=key;this.walls(v)}}
       /* near an open doorway you begin to hear the next room as if you were in it */
       const {share,beside}=sp.share(L,e);this.beside=beside;this.shares=share;
@@ -749,6 +749,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);/* the clicks are made now, so that the first one in play costs no more than the rest */for(const k of [0,1]){const b=tongue(ctx,k);for(let i=0;i<3;i++)spreadOut(ctx,b,i)}return new World(ctx,o)}
-  return{create,World,ring,reply,wire,tongue,cutoff,version:'2.36'};
+  return{create,World,ring,reply,wire,tongue,cutoff,version:'2.37'};
 })();
 globalThis.PBWorld=PBWorld;
