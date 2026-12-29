@@ -164,10 +164,10 @@ S.push({title:'The overflow',make(){
 // ------------------------------------------------------------ 4. rooms that ring, rooms that swallow, doors, and stones
 S.push({title:'The wash house',make(){
   const sheets=[];for(let i=0;i<3;i++)sheets.push({...box(-18.6+i*2.8,-17.6+i*2.8,i%2?-18:-14.6,i%2?-11.4:-8),mat:'cloth',occ:.5});
-  const L={least:2,way:{x:13.6,z:-20,room:'yard'},start:[0,1,0],hint:'h_stone',
+  const L={least:2,rain:{hard:.5,g:2.2},way:{x:13.6,z:-20,room:'yard'},start:[0,1,0],hint:'h_stone',
     rooms:{lobby:room(box(-3,3,-4,2),'stair','stone'),wash:room(box(-8,8,-18,-4),'tile','tile','tile'),sheets:room(box(-20,-8,-18,-8),'cloth','soft','cloth'),boiler:room(box(-22,-12,-28,-18),'boiler','grit','metal'),passage:room(box(-12,9,-22,-18),'stair','wood'),yard:{...room(box(9,15,-24,-16),'street','stone'),air:{open:'courtyard',high:7}}},
     doors:[{a:'lobby',b:'wash',x:0,z:-4,dir:'ns',w:1.6,kind:'door'},{a:'wash',b:'sheets',x:-8,z:-13,dir:'ew',w:1.6,kind:'curtain',open:true},{a:'sheets',b:'boiler',x:-17,z:-18,dir:'ns',w:1.5,kind:'door',open:false,mat:'metal',swing:'boiler',hinge:1},{a:'boiler',b:'passage',x:-12,z:-20,dir:'ew',w:1.5,kind:'door',open:false,mat:'metal',swing:'passage',hinge:0},{a:'wash',b:'passage',x:4.5,z:-18,dir:'ns',w:1.6,kind:'door'},{a:'passage',b:'yard',x:9,z:-20,dir:'ew',w:1.6}],
-    props:[...sheets,{...box(2.6,4.6,-11.5,-10.3),mat:'tile',low:true}],
+    props:[...sheets,{...box(2.6,4.6,-11.5,-10.3),mat:'tile',low:true},/* an upturned tin bath in the yard, which the rain finds for you */{...box(9.8,11.2,-23.6,-22.8),mat:'metal',low:true}],
     patches:[{...box(-4,2,-16,-6.5),floor:'wet'}],
     masks:[{id:'mangle',x:-18.6,z:-24.5,ref:11,loop:'ep_factory',g:2.4,hearRef:8,sound:{y:-.3}}],
     sounds:[{n:'ns5_water_steady',x:7,z:-15,y:0,g:.35,ref:2.4},{n:'cistern_run',x:-19,z:-9,y:1,g:.6,ref:4},{n:'gust',x:14.5,z:-20,y:2,g:.6,ref:6},{n:'pipe_steam',x:-21,z:-19.5,y:.6,g:.5,ref:3},{n:'fire',x:-13.4,z:-27,y:-.8,g:.7,ref:4},{n:'drip0',x:-14,z:-9,y:-1,g:0,ref:2}],
@@ -440,15 +440,15 @@ S.push({title:'Make some noise',make(){
 
 // ------------------------------------------------------------ 12. no cover at all
 S.push({title:'Quiet',make(){
-  const L={stones:0,start:[0,1.5,0],hint:'h_stop',breath:true,
+  const L={stones:0,start:[0,1.5,0],hint:'h_stop',breath:true,rain:{hard:.5,g:2.2},
     rooms:{door:room(box(-2,2,-2,3),'cloth','soft','cloth'),great:{...room(box(-10,10,-32,-2),'marble','tile','stone'),air:{secs:1.5}},street:room(box(-6,6,-48,-32),'street','grit')},
     doors:[{a:'door',b:'great',x:0,z:-2,dir:'ns',w:1.6},{a:'great',b:'street',x:0,z:-32,dir:'ns',w:2}],
-    props:[{...box(-5.6,-4.2,-9,-7.6),mat:'stone'},{...box(4.2,5.6,-9,-7.6),mat:'stone'},{...box(-5.6,-4.2,-20,-18.6),mat:'stone'},{...box(4.2,5.6,-20,-18.6),mat:'stone'}],
+    props:[{...box(-5.6,-4.2,-9,-7.6),mat:'stone'},{...box(4.2,5.6,-9,-7.6),mat:'stone'},{...box(-5.6,-4.2,-20,-18.6),mat:'stone'},{...box(4.2,5.6,-20,-18.6),mat:'stone'},/* a car at the kerb outside */{...box(3,4.8,-43.6,-39.6),mat:'metal',low:true}],
     // One strip of carpet, with a turn in it. Your feet tell you when you have left it.
     patches:[{...box(-1.3,1.3,-13,-2),floor:'soft'},{...box(-1.3,8.2,-15.4,-13),floor:'soft'},{...box(5.8,8.2,-26,-13),floor:'soft'}],
     masks:[],items:[],sounds:[{n:'gust',x:0,z:-44,y:2,g:.2,ref:9},{n:'crowd',x:0,z:-47,y:0,g:.3,ref:9},
       // The only place with a glass roof, and it has just started to rain. Each drop rings the hall.
-      {n:'skylight',x:-5,z:-12,y:7,g:.5,ref:7,room:'great'},{n:'skylight2',x:5,z:-25,y:7,g:.5,ref:7,room:'great'},{n:'drizzle',x:-2,z:-41,y:-1,g:.4,ref:6,room:'street'}],
+      {n:'skylight',x:-5,z:-12,y:7,g:.5,ref:7,room:'great'},{n:'skylight2',x:5,z:-25,y:7,g:.5,ref:7,room:'great'}],
     guards:[{id:'examiner',who:'examiner',x:-7.4,z:-13.5,silent:true,mute:true,ears:.8,got:'b_got'},{id:'dunn',who:'dunn',x:-3.2,z:-23,keys:1,pitch:1.06,ears:.8},{id:'gate',who:'brute',x:2.6,z:-29.6,keys:0,pitch:.86,weight:1.15,ears:.65},{id:'charlie',who:'charlie',x:3.5,z:-20.8,deaf:true,mute:true,silent:true,keep:true}],
     checks:[[0,1.5,0],[0,-9.5,0,m=>m.z<-9&&m.room==='great'],[7,-15,0,m=>m.x>5.8&&m.z<-14&&m.room==='great']]};
   L.tick=(g,dt)=>{L.idle=(L.idle??3)-dt;if(L.idle<0){L.idle=rnd(4,8);const q=pick([g.G.dunn,g.G.gate,g.G.examiner]);if(!q.off&&!g.now)g.fx(pick(['cloth','last_shift','breath']),{follow:q,g:.2,ref:4,wet:1.2,maxOcc:.5});}

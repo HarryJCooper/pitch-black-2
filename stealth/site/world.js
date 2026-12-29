@@ -87,7 +87,8 @@ class World{
   }
   // Someone with their back to you hears a little less.
   back(at,g){return 1-.2*(1-Math.cos(Math.atan2(at.x-g.x,-(at.z-g.z))-(g.facing||0)));}
-  reach(at,g,loud){return loud*W.keen*(g.ears||1)*this.back(at,g)*this.carries(at,g)/(1+7*this.cover(g));} // above 1: heard. The number says how clearly
+  reach(at,g,loud){return loud*W.keen*(g.ears||1)*this.back(at,g)*this.carries(at,g)/(1+7*this.cover(g))/(this.wet(g)?1.8:1);}
+  wet(g){return !!this.L.rain&&!!REV[this.rooms[g.room||this.roomAt(g.x,g.z)]?.rev]?.open;} // rain in his ears // above 1: heard. The number says how clearly
   noise(x,z,loud,kind='step',o={}){
     const mine=x===this.me.x&&z===this.me.z,at={x,z,room:this.roomAt(x,z,this.me.room),under:mine?this.me.under||0:0};
     this.noiseLog.push({t:this.t,x,z,loud,kind});if(this.noiseLog.length>40)this.noiseLog.shift();

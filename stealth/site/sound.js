@@ -15,13 +15,15 @@ class Mixer{
     // Holding your breath: what you face comes forward and the rest drops back.
     const own=S.rule;S.rule=(a,q,e)=>{own?.(a,q,e);const z=this.zoom;if(!z||!a.air||q.voice)return;const t=Math.atan2(q.x-m.x,-(q.z-m.z))-m.h,off=Math.abs(Math.atan2(Math.sin(t),Math.cos(t))),k=Math.exp(-Math.pow(off/.55,2));a.air.loss=a.air.loss.map(l=>l+z*(7-13*k));if(a.wall)a.wall.loss=a.wall.loss.map(l=>l+z*(7-11*k));};
     this.pb.load({...S,listener:{x:m.x,z:m.z,h:m.h}});this.doors=world.doors.map(d=>d.ajar);this.under=0;this.pb.dive(0);
+    // Rain falls on whatever is under the sky, and draws it: the walls, the kerb, a tin roof on a shed.
+    const r=world.L.rain;this.rain?.stop(.4);this.rain=r?PBRain.fall(this.pb,{hard:r.hard??.5,g:r.g??1,cover:0}):null;this.rainG=r?.g??1;
   }
   play(n,o={}){return new Src(this,n,o);}
   frame(dt,talking,others){
     const w=this.world;if(!w)return;const t=this.ctx.currentTime,m=w.me;
     this.zoom+=clamp((this.zoomOn?1:0)-this.zoom,-dt*4,dt*3);this.focus+=clamp(+talking-this.focus,-dt*1.6,dt*6);
     // While people talk to each other, everything that drones gives them room.
-    const room=(this.room??1)+clamp((others?.42:1)-(this.room??1),-dt*2,dt*.8);if(room!==this.room){this.room=room;for(const s of this.srcs)if(s.loop&&!s.flat)s.level=s.level;}
+    const room=(this.room??1)+clamp((others?.42:1)-(this.room??1),-dt*2,dt*.8);if(room!==this.room){this.room=room;if(this.rain)this.rain.g=this.rainG*room;for(const s of this.srcs)if(s.loop&&!s.flat)s.level=s.level;}
     const duck=1-.76*this.focus;if(Math.abs(duck-(this.ducked??1))>.005){this.ducked=duck;this.sum.gain.setTargetAtTime(duck,t,.05);}
     w.doors.forEach((d,i)=>{if(d.kind!=='curtain'&&d.ajar!==this.doors[i]&&(Math.abs(d.ajar-this.doors[i])>.04||d.ajar===0||d.ajar===1)){const far=Math.abs(d.ajar-this.doors[i]);this.doors[i]=d.ajar;this.pb.door('d'+i,d.ajar,far>.5?.5:.12);}});
     if((m.under||0)!==this.under){this.under=m.under||0;this.pb.dive(this.under);}

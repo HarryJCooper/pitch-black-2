@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),pat
 const [,,out='/tmp/hush.wav',which='0',seed='1']=process.argv,site=path.join(__dirname,'../site');
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.wasm':'application/wasm'};
 const srv=http.createServer((q,r)=>{const p=q.url.split('?')[0],f=p==='/play.js'?path.join(__dirname,'play.js'):p.startsWith('/pb3d/')?path.join(__dirname,'../..',p):path.join(site,p==='/'?'index.html':path.basename(p));
-  if(p==='/blank'){r.writeHead(200,{'content-type':'text/html'});return r.end('<title>rec</title>'+['pb3d/pb3d.js','pb3d/world.js','world.js','sound.js','data.js','game.js','levels.js','play.js'].map(x=>`<script src="/${x}"></script>`).join(''));}
+  if(p==='/blank'){r.writeHead(200,{'content-type':'text/html'});return r.end('<title>rec</title>'+['pb3d/pb3d.js','pb3d/world.js','pb3d/rain.js','world.js','sound.js','data.js','game.js','levels.js','play.js'].map(x=>`<script src="/${x}"></script>`).join(''));}
   fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':types[path.extname(f)]||'application/octet-stream'});r.end(b);});});
 srv.listen(0,async()=>{
   const b=await chromium.launch({args:['--js-flags=--max-old-space-size=4096']}),page=await b.newPage();page.on('console',m=>console.log(m.text()));page.on('pageerror',e=>{console.log('PAGE',e.stack);process.exit(1);});
