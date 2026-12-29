@@ -1,6 +1,6 @@
 """Pillars, thick walls and furniture past a doorway against a wave simulation that solves the sound pressure itself. python realism/blocks.py [WORLD.JS] [-v]
 Pillars and walls: seen from above, hard all through and endlessly tall. --solve works those answers out again (a few minutes).
-Past a doorway: in three dimensions, 2.1 m high, hard faces, kept in blocks.json as solved on 29 December 2026.
+Past a doorway: in three dimensions, 2.1 m high, hard faces, kept in blocks.json as solved on 29 December 2026. And 24 more layouts, drawn at random, of a screen, cupboard or block past a doorway, seen from above.
 Decibels lost against the open air, over an octave round 250 Hz and 1 kHz."""
 import json, os, subprocess, sys
 import numpy as np
@@ -47,11 +47,11 @@ if __name__=='__main__':
     def ask(name,f,m,s,R,t):maps.append(m);asks.append([len(maps)-1,s,R]);true.append((name,f,t))
     for k,i,f,t in kept['above']:
         b,s=SETS[k][0][i];ask(k,f,{'rooms':{'a':{'x':[-30,30],'z':[-30,30],'high':60,'dead':True}},'props':[{'x':b[:2],'z':b[2:],'high':60,'mat':'stone'}]},s,SETS[k][1](b),t)
-    for w in kept['doorway']:ask(w['name'],w['f'],w['map'],w['from'],w['at'],w['lost'])
+    for w in kept['doorway']+kept['above a doorway']:ask(w['name'],w['f'],w['map'],w['from'],w['at'],w['lost'])
     O=json.loads(subprocess.run(['node','-e',JS,world],input=json.dumps({'maps':maps,'asks':asks}),capture_output=True,text=True,check=True).stdout)
     G={}
     for (name,f,t),o in zip(true,O):
         o=np.array(o)[:,0 if f==250 else 1];G.setdefault((name,f),[]).extend(o-np.array(t))
         if '-v' in sys.argv:print(f'{name:26} {f:5} exact',' '.join('%5.1f'%v for v in t),'  ours',' '.join('%5.1f'%v for v in o))
     for (name,f),d in G.items():print(f'{name:26} {f:5} Hz   typical miss {np.abs(d).mean():4.1f} dB   on average {np.mean(d):+5.1f}')
-    for n,g in (('blocks',lambda k:k in SETS),('past a doorway',lambda k:k not in SETS)):d=np.concatenate([v for k,v in G.items() if g(k[0])]);print(f'{n}: typical miss {np.abs(d).mean():.2f} dB, on average {d.mean():+.2f}')
+    for n,g in (('blocks',lambda k:k in SETS),('past a doorway, 24 layouts from above',lambda k:k=='seen from above'),('past a doorway in three dimensions, 5 layouts',lambda k:k not in SETS and k!='seen from above')):d=np.concatenate([v for k,v in G.items() if g(k[0])]);print(f'{n}: typical miss {np.abs(d).mean():.2f} dB, on average {d.mean():+.2f}')
