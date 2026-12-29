@@ -13,12 +13,13 @@ os.makedirs(OUT,exist_ok=True);rng=np.random.default_rng(1)
 # rooms whose size nobody published get a likely one for their kind: width, length, height
 LIKELY={'church':(12,30,12),'concert hall':(12,22,9),'panelled hall':(11,22,9),'stone hall':(9,25,10),'lecture hall':(14,18,6),'classroom':(6,9,3),'small meeting room':(4.5,7,2.8),'corridors and rooms, round corners':(6,9,3),
  'atrium and stairs':(12,20,9),'tunnel':(6,300,4.5),'long stone vault':(5,80,3),'mine':(2,40,2),'stone passage tomb':(2,12,2.5),'stone dome':(16,16,36),'small stone tower':(3,3,5),'deep hard hall':(12,24,14),'sports hall':(18,33,9),'empty factory':(15,40,6),'stairs':(3,6,9)}
+from steady import steady
 def cases():
     X=[]
     for half in('tuning','kept-back'):
         S={}
         for r in json.load(open(f'{LIB}/{half}/index.json')):
-            if r["set"]=="arni":continue # came later: leaving it out keeps new scores comparable with old ones
+            if r["set"] in ("arni","koln"):continue # came later: leaving them out keeps new scores comparable with old ones
             if r['kind'].startswith('outdoors') or 'doorway' in r['kind']:continue
             g='ecirs' if r['set']=='ecirs' else r['space'];S.setdefault(g,[]).append(r)
         for g,R in S.items():
@@ -75,12 +76,6 @@ def auc(y,p,w=None):
     from sklearn.metrics import roc_auc_score;return 100*roc_auc_score(y,p,sample_weight=w)
 def even(S):
     S=np.array(S);n={s:(S==s).sum() for s in set(S)};return np.array([1/n[s] for s in S])
-def steady(root,out):
-    """The engine tells its sound thread about the walls by message, and a render faster than life can begin before they land: the same
-    place then comes out a little different each time. So the render waits a moment first. Engines from 2.12 do this themselves."""
-    s=open(root+'/realism/ir.cjs').read();a='await c.startRendering()';i=s.index(a)
-    if 'suspend(.005)' not in s:s=s[:i]+'await(c.suspend(.005).then(()=>setTimeout(()=>c.resume(),60)),c.startRendering())'+s[i+len(a):]
-    f=root+'/realism/ir-steady.cjs';open(f,'w').write(s);return f
 def main():
     from sklearn.model_selection import GroupKFold
     X=cases();ours(X);R=[marks(load(c['f'])) for c in X];O=[marks(load(f'{OUT}/ours/c{i:03d}.wav')) for i in range(len(X))];K=list(R[0]);R=np.array([[r[k] for k in K] for r in R]);O=np.array([[r[k] for k in K] for r in O]);R[~np.isfinite(R)]=np.nan;O[~np.isfinite(O)]=np.nan

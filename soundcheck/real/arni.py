@@ -4,6 +4,7 @@ So nothing here depends on how a loudspeaker is aimed. For each octave: the room
 (Sabine, less what the first echo takes), and from the engine, which is given the room's size and its measured fade."""
 import sys,os,json,glob,re,subprocess,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfiltfilt,resample_poly
+from steady import steady
 W,OUT,ROOTS=os.path.abspath(sys.argv[1]),os.path.abspath(sys.argv[2]),[os.path.abspath(a) for a in sys.argv[3:]];SR=48000;B=[31.25*2**i for i in range(9)];LOOK=[500,1000,2000,4000,8000]
 SIZE=(8.91,6.30,3.6);S=(2.40,1.80,1.43);M={1:(7.16,2.00,1.35),2:(6.91,4.81,1.39),3:(4.45,3.80,1.44),4:(1.30,3.15,1.54),5:(3.81,1.45,1.54)};V=np.prod(SIZE)
 sos={f:butter(4,[f/2**.5,min(f*2**.5,.49*SR)],'band',fs=SR,output='sos') for f in B}
@@ -33,7 +34,7 @@ def say(n,x):
     d=x-real;print(f'{n:9s} against real, dB: '+'  '.join(f'{f}: {np.median(d[:,i]):+.1f} (spread {np.std(d[:,i]):.1f})' for i,f in enumerate(LOOK))+'  | by distance, 1 to 4 kHz: '+'  '.join(f'{np.median(far[far==q]):.1f} m {np.median(d[far==q][:,1:4]):+.1f}' for q in sorted(set(far))))
 say('textbook',book)
 for r in ROOTS:
-    v=subprocess.run(['git','-C',r,'log','-1','--format=%h'],capture_output=True,text=True).stdout.strip();f=next(p for p in (r+'/realism/ir-steady.cjs',r+'/realism/ir.cjs') if os.path.exists(p));os.path.exists(f'{OUT}/{v}') or subprocess.run(['node',f,OUT+'/places.json',f'{OUT}/{v}'],check=True,env={**os.environ,'ROOT':r},stdout=subprocess.DEVNULL)
+    v=subprocess.run(['git','-C',r,'log','-1','--format=%h'],capture_output=True,text=True).stdout.strip();f=steady(r,OUT);os.path.exists(f'{OUT}/{v}') or subprocess.run(['node',f,OUT+'/places.json',f'{OUT}/{v}'],check=True,env={**os.environ,'ROOT':r},stdout=subprocess.DEVNULL)
     # a head hears straight ahead differently from the sides and behind, and the room comes from all round. The real microphones don't have a head, so take that out
     N=36;az=np.arange(N)*2*np.pi/N;up=np.zeros(N);Q={f'd{n}':dict(world=dict(rooms=dict(r=dict(x=[-20,20],z=[-20,20],high=8,wall='plaster',floor='wood'))),**{'from':dict(x=float(2*np.sqrt(1-u*u)*np.sin(a)),z=float(-2*np.sqrt(1-u*u)*np.cos(a)),y=float(1.6+2*u))},ear=dict(x=0,z=0,h=0),push=0,secs=1,part='straight') for n,(u,a) in enumerate(zip(up,az))}
     Q['front']=dict(Q['d0'],**{'from':dict(x=0,z=-2,y=1.6)});json.dump(Q,open(OUT+'/round.json','w'));subprocess.run(['node',f,OUT+'/round.json',f'{OUT}/{v}r'],check=True,env={**os.environ,'ROOT':r},stdout=subprocess.DEVNULL)

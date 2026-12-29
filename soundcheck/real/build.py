@@ -93,6 +93,19 @@ def arni():
     for f in sorted(glob.glob(str(D/'e/arni/*.wav'))):
         c,k,m=map(int,re.match(r'c(\d+)_(\d+)_m(\d)',Path(f).name).groups());x,sr=wav(f);s.add(f'hard{c:02d}of55_set{k}_mic{m}',x[:,0],sr,'aalto_arni','small room',distance=float(np.linalg.norm(np.subtract(P,M[m]))),size=[8.91,6.3,3.6],source=list(P),ear=list(M[m]),made=f'all-round source, sweep, plain microphone; {c} of 55 wall panels turned hard, the rest soft; places read off a drawing')
     s.done()
+def koln():
+    s=Set('koln') # places from the floor plans, metres: x from the speakers towards the listener, y up the plan, height
+    R=dict(Audiolab=('small room',dict(size=[6.53,3.78,3.0]),dict(LSL=(0,.79,1.4),LSC=(0,1.62,1.4),LSR=(0,2.45,1.4)),dict(P1=(3.23,1.8,1.4),P2=(3.28,1.16,1.4))),
+        Classroom=('lecture room',dict(size=[17.9,8.3,3.0]),dict(LSL=(0,2.7,1.4),LSC=(0,0,1.4),LSR=(0,-2,1.4)),dict(P1=(4.43,0,1.4),P2=(12.55,-1.45,1.4))),
+        Audimax=('auditorium',dict(volume=2560,high=9.81),dict(LSL=(0,-4.35,1.4),LSC=(0,0,1.4),LSR=(0,4.35,1.4)),dict(P1=(10.68,0,5.52),P2=(4.83,0,2.14))))
+    for room,(kind,dims,S,P) in R.items():
+        for spk in S:
+            for p in P:
+                a,b=np.array(S[spk],float),np.array(P[p],float);m=dict(distance=float(np.linalg.norm(a-b)),source=a.tolist(),ear=b.tolist(),**dims);at=f'cologne_{room.lower()}'
+                x,sr=wav(D/f'e/koln/Omni_ir_earthworksM30_{room}_{spk}_{p}.wav');s.add(f'{room}_{spk}_{p}_mic',x[:,0]*.5,sr,at,kind,made='studio speaker, sweep, plain microphone',**m)
+                with np.load(D/f'e/koln/{room}_{spk}_{p}.npz') as z:
+                    for y,t in zip(z['x'],z['turn']):s.add(f'{room}_{spk}_{p}_head{int(t)%360:03d}',y.T,float(z['sr']),at,kind,turned_left=int(t)%360,made='studio speaker, sweep, Neumann KU100 dummy head, which at 0 faces straight at the line of speakers',**m)
+    s.done()
 def berlin():
     s=Set('berlin_auditorium')
     with sofa(D/'a/QU_KEMAR_Auditorium3.sofa') as h:
@@ -247,7 +260,7 @@ def finish():
     scenes();print(len(X),'clips',len({r['space'] for r in X}),'spaces;',sum(r['use']=='kept back' for r in X),'kept back')
 if __name__=='__main__':
     only=sys.argv[3:]
-    for f in(openair,tyndaris,aachen,ecirs,commons,ilmenau_turn,flair,arni,berlin,mrtd,huddersfield,arvedi,adream,diffrir,inout,maida,ilmenau_rooms,locata,facing,starss):
+    for f in(openair,tyndaris,aachen,ecirs,commons,ilmenau_turn,flair,arni,koln,berlin,mrtd,huddersfield,arvedi,adream,diffrir,inout,maida,ilmenau_rooms,locata,facing,starss):
         if only and f.__name__ not in only:continue
         try:f()
         except Exception as e:print('ERR',f.__name__,repr(e)[:300],flush=True)

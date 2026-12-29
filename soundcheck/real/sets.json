@@ -56,6 +56,13 @@
   "link": "https://zenodo.org/records/6985104",
   "checked": "the record and its text on Zenodo, 29 Dec 2026"
  },
+ "koln": {
+  "title": "A High-Resolution Spatial Room Impulse Response Database",
+  "by": "Lübeck, Arend, Pörschmann, TH Köln",
+  "licence": "CC BY 4.0",
+  "link": "https://zenodo.org/records/5031335",
+  "checked": "the record on Zenodo and the licence inside the files, 29 Dec 2026"
+ },
  "berlin_auditorium": {
   "title": "KEMAR in a mid-size lecture hall",
   "by": "Wierstorf, Geier",
