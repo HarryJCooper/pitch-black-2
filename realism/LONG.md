@@ -10,6 +10,6 @@ Typical miss over 125 Hz to 4 kHz:
 | with the tunnel work (antigravity/tunnels-outdoors) | 1.51 s | 24.8 dB | 0.36 s |
 
 - **The tunnel work should not be used.** It assumes sound spreads by scattering. In these places the walls are smooth and sound runs along them, so it carries much further than that.
-- **2.12 gets the corridor right.** In the tunnel it is 6 to 13 dB too quiet at 250 and 350 m.
+- **2.12 gets the corridor right.** In the tunnel it is 5 to 14 dB too quiet at 250 and 350 m.
 - The authors' own sum of mirror images, level only, follows the tunnel to within about 6 dB, which makes it the next thing to try.
 - One tunnel and one corridor, both smooth. A rough cave or mine could behave differently.
