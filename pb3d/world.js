@@ -222,26 +222,46 @@ const PBSpace=(()=>{
       if(o.wall)return(dx*(o.z-a.z)-dz*(o.x-a.x))/d*Math.sign(dx*o.wall.z-dz*o.wall.x)<.02;
       return this.#facing(a,o,b,false,dx,dz,d)&&fLoK<.02&&fHiK>-.02}
     /* a path by a corner that is not in the way of the straight line: only for when nothing better is open. Charged for how far out of its way it goes */
-    #astray(a,n,b){const more=Math.max(0,hyp(a.x-n.x,a.z-n.z)+hyp(b.x-n.x,b.z-n.z)-hyp(a.x-b.x,a.z-b.z));return F.map(f=>Math.min(34,6+10*Math.log10(1+40*more*f/343)))}
+    #astray(a,n,b){const r=hyp(a.x-n.x,a.z-n.z)+hyp(b.x-n.x,b.z-n.z)-hyp(a.x-b.x,a.z-b.z),more=r>0?r:0;
+      const v0=6+10*Math.log10(1+40*more*250/343),v1=6+10*Math.log10(1+40*more*1000/343),v2=6+10*Math.log10(1+40*more*4000/343);
+      return[v0<34?v0:34,v1<34?v1:34,v2<34?v2:34]}
     /* The loss along a whole path: every opening it goes through and every thing it goes round, each worked out between the one before and the one after. A thing that turns out not to be in the way of its neighbours only counts for how closely it is missed.
        links: {o: the thing, a: where the path meets it, b: where it leaves it}. stays: leave it in, though the line may just clear it. odd: the path goes a silly way round, so use it only if there is no other */
-    #along(a,links,b,all){links=this.#faces(a,links,b);const L=links.filter(l=>!l.o.bare),only=[],rim=[],near=[],leaf=[0,0,0];let odd=0,far=null;
-      /* how far along the way each thing on it is, for things that sound can also go over */
-      let upto=null,total=0;if(L.some(l=>!l.o.span&&!l.o.wall)){upto=new Map;let c=a;for(const l of links){total+=hyp(l.a.x-c.x,l.a.z-c.z);const s=total;total+=hyp(l.b.x-l.a.x,l.b.z-l.a.z);upto.set(l,[s,total]);c=l.b}total+=hyp(b.x-c.x,b.z-c.z)}
-      /* a way that turns in the middle of an opening, to keep clear of something past it, bends in thin air: charged for how far out of its way it goes, the more so the higher the sound */
-      const air=[0,0,0],veer=(p,m,n,o,x)=>{if(!m)return;const u=x?'x':'z',w=x?'z':'x',t=n[w]-p[w],c=Math.abs(t)<1e-6?p[u]:p[u]+(n[u]-p[u])*clamp((o.mid-p[w])/t,0,1),s=m[u]<(o.span[0]+o.span[1])/2?1:-1,on=clamp((s>0?o.span[1]-c:c-o.span[0])/.3,0,1);if((c-m[u])*s<=0||!on)return;const more=Math.max(0,hyp(p.x-m.x,p.z-m.z)+hyp(n.x-m.x,n.z-m.z)-hyp(p.x-n.x,p.z-n.z));for(let i=0;i<3;i++)air[i]=Math.min(34,air[i]+on*10*Math.log10(1+40*more*F[i]/343))};
-      for(let i=0;i<L.length;i++){const o=L[i].o,p=L[i-1]?.b||a,n=L[i+1]?.a||b;/* out to an opening and back into the same room is no way at all */if(o.span){const x=o.across==='x';if(((x?p.z:p.x)-o.mid)*((x?n.z:n.x)-o.mid)<=1e-6){veer(p,L[i].by,n,o,x);continue}
+    #veer(air,p,m,n,o,x){if(!m)return;const u=x?'x':'z',w=x?'z':'x',t=n[w]-p[w],c=(t>-1e-6&&t<1e-6)?p[u]:p[u]+(n[u]-p[u])*clamp((o.mid-p[w])/t,0,1),s=m[u]<(o.span[0]+o.span[1])/2?1:-1,on=clamp((s>0?o.span[1]-c:c-o.span[0])/.3,0,1);if((c-m[u])*s<=0||!on)return;const r=hyp(p.x-m.x,p.z-m.z)+hyp(n.x-m.x,n.z-m.z)-hyp(p.x-n.x,p.z-n.z),more=r>0?r:0;for(let i=0;i<3;i++){const v=air[i]+on*10*Math.log10(1+40*more*F[i]/343);air[i]=v<34?v:34}}
+    #along(a,links,b,all){if(!links.length)return{loss:[0,0,0],odd:0,turns:[],far:null,near:[]};
+      if(links.length>1)links=this.#faces(a,links,b);
+      const L=[];for(let i=0,n=links.length;i<n;i++)if(!links[i].o.bare)L.push(links[i]);
+      let only=null,rim=null,near=null,leaf0=0,leaf1=0,leaf2=0,odd=0,far=null;
+      const air=[0,0,0];
+      for(let i=0;i<L.length;i++){const li=L[i],o=li.o,p=i?L[i-1].b:a,n=i+1<L.length?L[i+1].a:b;/* out to an opening and back into the same room is no way at all */if(o.span){const x=o.across==='x';if(((x?p.z:p.x)-o.mid)*((x?n.z:n.x)-o.mid)<=1e-6){if(li.by)this.#veer(air,p,li.by,n,o,x);continue}
           /* unless one of the two is standing in it. Then it is the rim that is in the way, more of it the further in, up to what the whole opening takes at the middle */
-          const q=p===a&&this.in(o.box,a.x,a.z)?a:n===b&&this.in(o.box,b.x,b.z)?b:null;if(q){const m=x?'z':'x',s=Math.sign(q[m]-o.mid),k=1-Math.abs(q[m]-o.mid)/Math.max(.01,(o.box[m][1]-o.box[m][0])/2),r=q===a?this.#rim(a,o,n,true,8,m,o.mid-s*.004):this.#rim(p,o,b,true,9,m,o.mid-s*.004);rim.push([k*r[0],k*r[1],k*r[2]]);for(let j=0;j<3;j++)leaf[j]+=k*(o.loss?.[j]||0);near.push(o);veer(p,L[i].by,n,o,x);L.splice(i,1);i=-1;continue}
-          odd+=58;far=[p,L[i].a,n];L.splice(i,1);i=-1;continue}if(L[i].stays||this.#needs(p,o,n))continue;odd+=8;if(!this.#canSee(p,n)){odd+=50;far=[p,L[i].a,n]}only.push(L.splice(i,1)[0]);i=-1}
-      const loss=far?this.#astray(...far):air;for(let j=0;j<3;j++)loss[j]+=leaf[j];const turns=[];const turn=(l,i)=>{const p=L[i-1]?.b||a,n=L[i+1]?.a||b,o=l.o,near=L[i-1]?.o.span||L[i+1]?.o.span;if(o.span||o.wall)return this.#bend(p,o,n,true);if(!near){const s=L[i-1]?upto.get(L[i-1])?.[1]:0,e=L[i+1]?upto.get(L[i+1])?.[0]:total;return this.#bend(p,o,n,true,undefined,s===undefined||e===undefined||!(e>s)?null:{len:total,rest:total-(e-s)})}
-          /* Something that stands past a doorway. Going round its side and going over it leave the doorway in different directions, and the way over has to turn further in the doorway than the way round, which is counted already */
-          const edge=this.#bend(p,o,n,true,'side'),side=[...edge],over=this.#bend(p,o,n,true,'top'),x=[0,0,0];let once=0;for(const [d,q,far,l1] of [[L[i-1],L[i-2]?.b||a,n,l.a],[L[i+1],L[i+2]?.a||b,p,l.b]])if(d?.o.span){const m=d.o.across==='x'?'z':'x';if((q[m]-d.o.mid)*(far[m]-d.o.mid)>=0){for(let k=0;k<3;k++)x[k]+=34;continue}const A=this.#bend(q,d.o,far,true),B=this.#bend(q,d.o,l1,true);for(let k=0;k<3;k++)x[k]+=Math.max(0,A[k]-B[k])}
-          const plain=[...side];let met=false;if(!o.leaf&&!far)for(const [d,q,far,l1] of [[L[i-1],L[i-2]?.b||a,n,l.a],[L[i+1],L[i+2]?.a||b,p,l.b]])if(d?.o.span&&d.o.w<=4&&!d.o.bare){const w=this.#beyond(q,d.o,o,far),D=this.#bend(q,d.o,l1,true);if(!w)continue;
-            /* standing in the doorway itself, there is only the thing */const m=d.o.across==='x'?'z':'x',t=clamp((Math.abs(q[m]-d.o.mid)-.05)/.15,0,1),alone=t<1?this.#bend(p,o,n,true,'beside'):side;once=Math.max(once,t);/* between two doorways, whichever of them makes more of it */for(let k=0;k<3;k++){const v=(1-t)*alone[k]+t*(k<2?Math.max(0,w[k]-D[k]):Math.max(plain[k],w[1]-D[1]));side[k]=met?Math.max(side[k],v):v}met=true}
-          const v=side.map((s,k)=>-10*Math.log10(10**(-s/10)+(k<2?1-once:1)*10**(-(over[k]+x[k])/10)+1e-9));for(let k=0;k<3;k++)v[k]=clamp(v[k],0,side[k]);v.body=edge.body;return v};
-        L.forEach((l,i)=>{turns.push(turn(l,i));for(let k=0;k<3;k++)loss[k]+=l.o.loss?.[k]||0});
-      if(!far)for(const l of only){let i=0;const at=q=>hyp(q.x-a.x,q.z-a.z);while(i<L.length&&at(L[i].a)<at(l.a))i++;const p=L[i-1]?.b||a,n=L[i]?.a||b;turns.push(this.#bend(p,l.o,n));if(all&&odd<9&&links.some(l=>l.o.span&&!l.o.bare))for(const [e,w] of this.#brush(p,n,links))if(!e.wall)turns.push(w)}turns.push(...rim);return{loss,odd,turns,far,near}}
+          const q=p===a&&this.in(o.box,a.x,a.z)?a:n===b&&this.in(o.box,b.x,b.z)?b:null;if(q){const m=x?'z':'x',qm=q[m]-o.mid,s=qm>0?1:qm<0?-1:0,hb=(o.box[m][1]-o.box[m][0])/2,k=1-(qm<0?-qm:qm)/(hb>.01?hb:.01),r=q===a?this.#rim(a,o,n,true,8,m,o.mid-s*.004):this.#rim(p,o,b,true,9,m,o.mid-s*.004);(rim||=[]).push([k*r[0],k*r[1],k*r[2]]);if(o.loss){leaf0+=k*o.loss[0];leaf1+=k*o.loss[1];leaf2+=k*o.loss[2]}(near||=[]).push(o);if(li.by)this.#veer(air,p,li.by,n,o,x);L.splice(i,1);i=-1;continue}
+          odd+=58;far=[p,li.a,n];L.splice(i,1);i=-1;continue}if(li.stays||this.#needs(p,o,n))continue;odd+=8;if(!this.#canSee(p,n)){odd+=50;far=[p,li.a,n]}(only||=[]).push(L.splice(i,1)[0]);i=-1}
+      const loss=far?this.#astray(far[0],far[1],far[2]):air;if(leaf0||leaf1||leaf2){loss[0]+=leaf0;loss[1]+=leaf1;loss[2]+=leaf2}
+      const turns=[];let upto=null,total=0;
+      for(let i=0,ln=L.length;i<ln;i++){const l=L[i],p=i?L[i-1].b:a,n=i+1<ln?L[i+1].a:b,o=l.o;
+        let tv;if(o.span||o.wall)tv=this.#bend(p,o,n,true);
+        else if(!(i&&L[i-1].o.span)&&!(i+1<ln&&L[i+1].o.span)){
+          if(!upto){upto=new Map;let c=a;for(let j=0,m=links.length;j<m;j++){const lk=links[j];total+=hyp(lk.a.x-c.x,lk.a.z-c.z);const s=total;total+=hyp(lk.b.x-lk.a.x,lk.b.z-lk.a.z);upto.set(lk,[s,total]);c=lk.b}total+=hyp(b.x-c.x,b.z-c.z)}
+          const s=i?upto.get(L[i-1])?.[1]:0,e=i+1<ln?upto.get(L[i+1])?.[0]:total;
+          tv=this.#bend(p,o,n,true,undefined,s===undefined||e===undefined||!(e>s)?null:{len:total,rest:total-(e-s)})}
+        else{/* Something that stands past a doorway. Going round its side and going over it leave the doorway in different directions, and the way over has to turn further in the doorway than the way round, which is counted already */
+          const edge=this.#bend(p,o,n,true,'side'),over=this.#bend(p,o,n,true,'top');let s0=edge[0],s1=edge[1],s2=edge[2],x0=0,x1=0,x2=0,once=0;
+          const p0=s0,p1=s1,p2=s2;let met=false;
+          for(let side=0;side<2;side++){const d=side?(i+1<ln?L[i+1]:null):(i?L[i-1]:null);if(!d?.o.span)continue;
+            const q=side?(i+2<ln?L[i+2].a:b):(i>1?L[i-2].b:a),farP=side?p:n,l1=side?l.b:l.a,m=d.o.across==='x'?'z':'x';
+            if((q[m]-d.o.mid)*(farP[m]-d.o.mid)>=0){x0+=34;x1+=34;x2+=34}else{const A=this.#bend(q,d.o,farP,true),B=this.#bend(q,d.o,l1,true);if(A[0]>B[0])x0+=A[0]-B[0];if(A[1]>B[1])x1+=A[1]-B[1];if(A[2]>B[2])x2+=A[2]-B[2]}
+            if(!o.leaf&&!far&&d.o.w<=4&&!d.o.bare){const w=this.#beyond(q,d.o,o,farP),D=this.#bend(q,d.o,l1,true);if(w){
+              /* standing in the doorway itself, there is only the thing */const qd=q[m]-d.o.mid,t=clamp(((qd<0?-qd:qd)-.05)/.15,0,1),alone=t<1?this.#bend(p,o,n,true,'beside'):null;if(t>once)once=t;/* between two doorways, whichever of them makes more of it */
+              const a0=alone?alone[0]:s0,a1=alone?alone[1]:s1,a2=alone?alone[2]:s2;
+              const u0=w[0]-D[0],u1=w[1]-D[1],u2=w[1]-D[1];
+              const v0=(1-t)*a0+t*(u0>0?u0:0),v1=(1-t)*a1+t*(u1>0?u1:0),v2=(1-t)*a2+t*(p2>u2?p2:u2);
+              if(met){if(v0>s0)s0=v0;if(v1>s1)s1=v1;if(v2>s2)s2=v2}else{s0=v0;s1=v1;s2=v2;met=true}}}}
+          const v=[clamp(-10*Math.log10(10**(-s0/10)+(1-once)*10**(-(over[0]+x0)/10)+1e-9),0,s0),clamp(-10*Math.log10(10**(-s1/10)+(1-once)*10**(-(over[1]+x1)/10)+1e-9),0,s1),clamp(-10*Math.log10(10**(-s2/10)+10**(-(over[2]+x2)/10)+1e-9),0,s2)];v.body=edge.body;tv=v}
+        turns.push(tv);if(o.loss){loss[0]+=o.loss[0];loss[1]+=o.loss[1];loss[2]+=o.loss[2]}}
+      if(!far&&only){let hasDoor=false;if(all&&odd<9)for(let j=0,m=links.length;j<m;j++)if(links[j].o.span&&!links[j].o.bare){hasDoor=true;break}
+        for(let j=0;j<only.length;j++){const l=only[j],dl=hyp(l.a.x-a.x,l.a.z-a.z);let i=0;while(i<L.length&&hyp(L[i].a.x-a.x,L[i].a.z-a.z)<dl)i++;const p=i?L[i-1].b:a,n=i<L.length?L[i].a:b;turns.push(this.#bend(p,l.o,n));if(hasDoor){const br=this.#brush(p,n,links);for(let k=0;k<br.length;k++)if(!br[k][0].wall)turns.push(br[k][1])}}}
+      if(rim)for(let j=0;j<rim.length;j++)turns.push(rim[j]);return{loss,odd,turns,far,near:near||[]}}
     /* A thing standing just past a doorway: only a strip beside it can be seen through the opening, so the two together stop more than each by itself. One sum over the width of the opening, each part of it getting what passes the thing (Kirchhoff's sum, with Fresnel's inside it). Checked by realism/blocks.py */
     #beyond(q,d,o,n){const m=this.#memo(),k=this.#keep(q,n),i=k&&m.id.get(d),j=k&&m.id.get(o);if(!i||!j)return this.#past(q,d,o,n);const key=-(((m.i*2048+i)*2048+j)*2048+m.j);let v=k.get(key);if(v===undefined)k.set(key,v=this.#past(q,d,o,n));return v}
     #past(q,d,o,n){const x=d.across==='x',Q=x?q.x:q.z,qd=Math.max(.05,Math.abs((x?q.z:q.x)-d.mid)),N=x?n.x:n.z,nd=Math.abs((x?n.z:n.x)-d.mid);if(nd<.05)return null;const M=Math.max(8,Math.min(20,Math.ceil((d.span[1]-d.span[0])/.12))),W=(d.span[1]-d.span[0])/M,len=hyp(q.x-n.x,q.z-n.z),out=[0,0];
