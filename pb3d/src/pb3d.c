@@ -29,12 +29,16 @@ typedef struct { float d[2]; int from, n; } Dl;
 typedef struct { float dl, r[3], vw[MV]; unsigned int vmask; unsigned char vi[MV], nw; } Echo;
 #define N 256
 typedef float f4 __attribute__((vector_size(16)));
+typedef float f4u __attribute__((vector_size(16),aligned(4)));
 typedef int i4 __attribute__((vector_size(16)));
+#define L4(p) (*(const f4u*)(p))
+#define TURN(a,b,c,d) { f4 l=__builtin_shufflevector(a,b,0,4,1,5),m=__builtin_shufflevector(a,b,2,6,3,7),n=__builtin_shufflevector(c,d,0,4,1,5),o=__builtin_shufflevector(c,d,2,6,3,7); a=__builtin_shufflevector(l,n,0,1,4,5); b=__builtin_shufflevector(l,n,2,3,6,7); c=__builtin_shufflevector(m,o,0,1,4,5); d=__builtin_shufflevector(m,o,2,3,6,7); }
 typedef struct { f4 a,b,p,q; } Pz4;
 typedef struct { Pz4 v[N/4]; } Pz; /* the two ears' filters of one sound, as pitches */
 typedef struct { int on, fresh, wr, idle, ver; float far, vel; int still, glide; int held, ci, hi; float vis[6][3], see[6][3]; float ring[3][2*RING], lp1, lp2, p[5], sh[2][2], shz[2], dl[2], h[2][2][B]; Pz c[2]; Echo e[NE]; } Src;
 typedef struct { float itd[EL][AZ], h[EL][AZ][T]; } Head;
-static Src S[NS]; static float sinc[SQ+1][SP];
+typedef struct { f4 a0,a1,d0,d1; } Sinc4;
+static Src S[NS]; static float sinc[SQ+1][SP]; static Sinc4 sinc4[SQ+1];
 static float V[NV][3]; static f4 Vx[8],Vy[8],Vz[8]; static float vf[2][NV][R]; static int vd[2][NV]; static float bus[2][NG][NV][B], rtail[NG][2*B]; static int used[2][NG][NV];
 static int deep=24; static float upto[B]; /* 1 to 128 */ static float fs=48000, wall[6]={3,3,3,3,1.8f,1.6f}, goal[6]={3,3,3,3,1.8f,1.6f}, way[6]={3,3,3,3,1.8f,1.6f}, back[6][3], keepA=.09f, keepB=.3f, cy=1, sy=0, M[9]={1,0,0,0,1,0,0,0,1}, MR[9]={1,0,0,0,1,0,0,0,1}, headsize=1; static int ver=1, order=18;
 API Head table[1]; API short pack[EL*AZ*T]; API float packitd[EL*AZ], in[B], out[2*B], gout[NG][2*B];
@@ -141,6 +145,7 @@ static void shared(void){  /* filters for the 30 shared directions */
 }
 API void start(float rate,float size){ for(int n=0;n<B;n++) upto[n]=n+1; { float far=0; for(int e=0;e<EL;e++) for(int a=0;a<AZ;a++){ float d=fabsf(table->itd[e][a])*size*.5f; if(d>far) far=d; } deep=far>23?(int)far+2:24; } fs=rate; headsize=size; keepA=1-expf(-2*PI*500/fs); keepB=1-expf(-2*PI*2000/fs);  /* after table is filled */
   for(int i=0;i<=SQ;i++){ double s=0; for(int k=0;k<SP;k++){ double t=k-(SP/2-1)-(double)i/SQ, w=fabs(t)<SP/2.?.5+.5*cos(PI*t/(SP/2.)):0; sinc[i][k]=(fabs(t)<1e-9?1:sin(PI*.92*t)/(PI*.92*t))*w; s+=sinc[i][k]; } for(int k=0;k<SP;k++) sinc[i][k]/=s; }
+  for(int i=0;i<=SQ;i++){ int ni=i<SQ?i+1:i; for(int k=0;k<4;k++){ sinc4[i].a0[k]=sinc[i][k]; sinc4[i].a1[k]=sinc[i][k+4]; sinc4[i].d0[k]=sinc[ni][k]-sinc[i][k]; sinc4[i].d1[k]=sinc[ni][k+4]-sinc[i][k+4]; } }
   memset(rtail,0,sizeof rtail); shared(); ver++; }
 /* metres from the listener to each surface; how much walls and floor give back (0 = open air); treble they keep, Hz */
 /* a game measures the walls a few times a second. Walking towards one, they glide between measurements, because a step of ten centimetres is a chirp in every echo.
@@ -178,18 +183,43 @@ static void shelf(float d,float lat,float g[2]){ /* lat: cosine of the angle bet
 }
 /* read a ring this many samples ago, gliding; a jump too big to glide is a crossfade */
 static void tap(const float*ring,int wr,float from,float to,float*o){
-  const float*base=ring+RING+wr; if(fabsf(to-from)>B*.3f){ float a[B],b[B]; tap(ring,wr,from,from,a); tap(ring,wr,to,to,b); for(int n=0;n<B;n++){ float u=upto[n]*(1.f/B); o[n]=a[n]*(1-u)+b[n]*u; } return; }
+  const float*base=ring+RING+wr;
+  if(fabsf(to-from)>B*.3f){
+    float a[B],b[B]; tap(ring,wr,from,from,a); tap(ring,wr,to,to,b);
+    const f4 invB={1.f/B,1.f/B,1.f/B,1.f/B};
+    for(int n=0;n<B;n+=4){ f4 u=L4(upto+n)*invB, va=L4(a+n); *(f4u*)(o+n)=va+(L4(b+n)-va)*u; }
+    return;
+  }
   float st=(to-from)/B;
-  if(fabsf(st)<1e-6f){ int di=(int)to; float f=(1-(to-di))*SQ; int k=(int)f; f-=k; float c[SP]; for(int j=0;j<SP;j++) c[j]=sinc[k][j]+f*(sinc[k<SQ?k+1:k][j]-sinc[k][j]); const float*p=base-di-1-(SP/2-1); for(int n=0;n<B;n++) o[n]=p[n]*c[0]+p[n+1]*c[1]+p[n+2]*c[2]+p[n+3]*c[3]+p[n+4]*c[4]+p[n+5]*c[5]+p[n+6]*c[6]+p[n+7]*c[7]; return; }
-  for(int n=0;n<B;n++){ float d=from+st*(n+1); int di=(int)d; float f=(1-(d-di))*SQ; int k=(int)f; f-=k; const float*p=base+n-di-1-(SP/2-1),*a=sinc[k],*b=sinc[k<SQ?k+1:k]; float s=0; for(int j=0;j<SP;j++) s+=p[j]*(a[j]+f*(b[j]-a[j])); o[n]=s; }
+  if(fabsf(st)<1e-6f){
+    int di=(int)to; float f=(1-(to-di))*SQ; int k=(int)f; f-=k;
+    const Sinc4*sc=sinc4+k;
+    f4 c0=sc->a0+f*sc->d0, c1=sc->a1+f*sc->d1;
+    const float*p=base-di-1-(SP/2-1);
+    float w0=c0[0],w1=c0[1],w2=c0[2],w3=c0[3],w4=c1[0],w5=c1[1],w6=c1[2],w7=c1[3];
+    for(int n=0;n<B;n+=4){
+      *(f4u*)(o+n)=L4(p+n)*w0+L4(p+n+1)*w1+L4(p+n+2)*w2+L4(p+n+3)*w3
+                  +L4(p+n+4)*w4+L4(p+n+5)*w5+L4(p+n+6)*w6+L4(p+n+7)*w7;
+    }
+    return;
+  }
+  const float*b0=base-1-(SP/2-1);
+  for(int n=0;n<B;n+=4){
+    f4 s[4];
+    for(int m=0;m<4;m++){
+      int nm=n+m;
+      float d=from+st*(nm+1); int di=(int)d; float f=(1-(d-di))*SQ; int k=(int)f; f-=k;
+      const float*p=b0+nm-di; const Sinc4*sc=sinc4+k;
+      s[m]=L4(p)*(sc->a0+f*sc->d0)+L4(p+4)*(sc->a1+f*sc->d1);
+    }
+    TURN(s[0],s[1],s[2],s[3])
+    *(f4u*)(o+n)=(s[0]+s[1])+(s[2]+s[3]);
+  }
 }
 /* The sound itself goes through its two ears' filters the same way, as pitches. One transform holds both ears, and is worked out four samples at a time: a step of 256 down to four times 64, then all four together. y: the pitch in lane r of place i is 4 times what i stands for, plus r */
 typedef struct { f4 re[N/4], im[N/4]; } Fz;
 static float t1[3][2][N/4]; static unsigned char low[N/4];
 static void plan2(void){ for(int j=1;j<4;j++) for(int k=0;k<N/4;k++){ t1[j-1][0][k]=tw[j-1][k][0]; t1[j-1][1][k]=tw[j-1][k][1]; } int slot[64],pitch[64]; for(int i=0;i<64;i++){ int k=0; for(int b=0,m=i;b<3;b++,m>>=2) k=k<<2|(m&3); pitch[i]=k; slot[k]=i; } for(int i=0;i<64;i++) low[i]=slot[(64-pitch[i])&63]; }
-#define L4(p) (*(const f4u*)(p))
-#define TURN(a,b,c,d) { f4 l=__builtin_shufflevector(a,b,0,4,1,5),m=__builtin_shufflevector(a,b,2,6,3,7),n=__builtin_shufflevector(c,d,0,4,1,5),o=__builtin_shufflevector(c,d,2,6,3,7); a=__builtin_shufflevector(l,n,0,1,4,5); b=__builtin_shufflevector(l,n,2,3,6,7); c=__builtin_shufflevector(m,o,0,1,4,5); d=__builtin_shufflevector(m,o,2,3,6,7); }
-typedef float f4u __attribute__((vector_size(16),aligned(4)));
 static void whole2(const float*x0,const float*x1,const float*y0,const float*y1,Fz*z){ for(int j=0;j<64;j+=4){ f4 a0=L4(x0+j),a1=L4(x0+64+j),a2=L4(x1+j),a3=L4(x1+64+j),b0=L4(y0+j),b1=L4(y0+64+j),b2=L4(y1+j),b3=L4(y1+64+j);
     f4 p=a0+a2,P1=b0+b2,m=a0-a2,M1=b0-b2,r=a1+a3,R1=b1+b3,d=a1-a3,D1=b1-b3, X=m+D1,Y=M1-d; a0=p+r; b0=P1+R1; a1=X*L4(t1[0][0]+j)-Y*L4(t1[0][1]+j); b1=X*L4(t1[0][1]+j)+Y*L4(t1[0][0]+j);
     X=p-r; Y=P1-R1; a2=X*L4(t1[1][0]+j)-Y*L4(t1[1][1]+j); b2=X*L4(t1[1][1]+j)+Y*L4(t1[1][0]+j); X=m-D1; Y=M1+d; a3=X*L4(t1[2][0]+j)-Y*L4(t1[2][1]+j); b3=X*L4(t1[2][1]+j)+Y*L4(t1[2][0]+j);
