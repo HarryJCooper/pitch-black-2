@@ -1,0 +1,68 @@
+{
+ "source": "Yang, Kang and Kim 2017, Applied Acoustics 127, 147-159, doi 10.1016/j.apacoust.2017.05.037. Open share, plan area (m2) and height (m) from table 3. Lowest and highest reverberation time at 500 Hz beyond about 10 m, read off figure 9 by eye. Bass was too noisy to be published",
+ "zones": {
+  "Z2-2": [
+   0.03,
+   643,
+   12,
+   1.4,
+   1.62
+  ],
+  "Z2-1": [
+   0.07,
+   896,
+   21,
+   1.55,
+   1.85
+  ],
+  "Z1-4": [
+   0.15,
+   3065,
+   39,
+   3.05,
+   3.4
+  ],
+  "Z3-1": [
+   0.15,
+   2154,
+   36,
+   2.45,
+   2.75
+  ],
+  "Z4-2": [
+   0.24,
+   1542,
+   70,
+   2.5,
+   2.95
+  ],
+  "Z1-1": [
+   0.28,
+   2685,
+   39,
+   2.65,
+   3.35
+  ],
+  "Z1-2": [
+   0.33,
+   2733,
+   39,
+   3.3,
+   3.9
+  ],
+  "Z4-3": [
+   0.34,
+   2833,
+   45,
+   1.9,
+   2.4
+  ],
+  "Z6-1": [
+   0.39,
+   3448,
+   40,
+   1.75,
+   2.4
+  ]
+ }
+}
