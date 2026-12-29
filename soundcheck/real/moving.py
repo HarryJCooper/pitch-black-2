@@ -12,9 +12,11 @@ JSON.parse(fs.readFileSync(root+'/tests/places.json')).forEach((w,k)=>{const s=n
   J[k+'_'+n]={path:{step:.05,ears,talkers:[[{x:q.x,z:q.z,y:0}]]},dry:['hiss.f32'],secs:+secs,push:1,world:w}}});fs.writeFileSync(out,JSON.stringify(J))'''
 open(OUT+'/gen.cjs','w').write(GEN);subprocess.run(['node',OUT+'/gen.cjs',ROOT,OUT+'/jobs.json',str(SECS),str(N)],check=True)
 rng=np.random.default_rng(3);h=np.fft.rfft(rng.standard_normal(SECS*SR));h/=np.maximum(1,np.arange(len(h))/800)**.5;x=np.fft.irfft(h);(x/abs(x).max()*.5).astype('<f4').tofile(OUT+'/hiss.f32')
-P=[subprocess.Popen(['node',H+'/walk.cjs',r,OUT+'/jobs.json',f'{OUT}/{i}'],stdout=subprocess.DEVNULL) for i,r in enumerate(ROOTS)]
-for p in P:
-    if p.wait():sys.exit('a render failed')
+A=json.load(open(OUT+'/jobs.json'));PARTS=4
+for q in range(PARTS):json.dump({k:A[k] for k in list(A)[q::PARTS]},open(f'{OUT}/jobs{q}.json','w'))
+for i,r in enumerate(ROOTS):
+    P=[subprocess.Popen(['node',H+'/walk.cjs',r,f'{OUT}/jobs{q}.json',f'{OUT}/{i}'],stdout=subprocess.DEVNULL) for q in range(PARTS)]
+    if any([p.wait() for p in P]):sys.exit('a render failed')
 S=[butter(3,b,'band',fs=SR,output='sos') for b in((250,1000),(1000,6000))];w=SR//20
 D=[(b[0],np.convolve(sosfilt(s,np.fromfile(OUT+'/hiss.f32','<f4'))**2,np.ones(w)/w,'valid')[::w]) for s,b in zip(S,((250,),(1000,)))]
 for i,r in enumerate(ROOTS):

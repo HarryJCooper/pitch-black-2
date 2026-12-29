@@ -66,7 +66,7 @@ def ours(X):
         v=np.array(last);ok=np.isfinite(v)&(v>.05)&(v<15);v=np.interp(range(9),np.flatnonzero(ok),v[ok]);c['T']=v[4];d=c['dist'] or .3*np.hypot(w,l)*rng.uniform(.5,1.3);d=float(np.clip(d,.6,.85*np.hypot(w,l)))
         a=np.arctan2(w,l)*rng.uniform(.3,.9);dx,dz=min(d*np.sin(a),w-.8),0;dz=min(np.sqrt(max(.1,d*d-dx*dx)),l-1);x0=(w-dx)*rng.uniform(.35,.65);z0=(l-dz)*rng.uniform(.3,.6)
         P[f'c{i:03d}']=dict(world=dict(rooms=dict(r=dict(x=[0,w],z=[0,l],high=h,wall='plaster' if w*l*h<400 else 'stone',floor='wood',lasts=[float(min(12,q)) for q in v]))),**{'from':dict(x=x0,z=z0,y=1.5)},ear=dict(x=x0+dx,z=z0+dz,h=0),push=0,secs=float(np.clip(v.max()*1.1,1.5,8)))
-    json.dump(P,open(OUT+'/places.json','w'));subprocess.run(['node',ROOT+'/realism/ir.cjs',OUT+'/places.json',OUT+'/ours'],check=True,env={**os.environ,'ROOT':ROOT},stdout=subprocess.DEVNULL)
+    json.dump(P,open(OUT+'/places.json','w'));subprocess.run(['node',steady(ROOT,OUT),OUT+'/places.json',OUT+'/ours'],check=True,env={**os.environ,'ROOT':ROOT},stdout=subprocess.DEVNULL)
 def model():
     from sklearn.pipeline import make_pipeline;from sklearn.impute import SimpleImputer;from sklearn.ensemble import ExtraTreesClassifier
     return make_pipeline(SimpleImputer(),ExtraTreesClassifier(400,min_samples_leaf=3,class_weight='balanced',random_state=0,n_jobs=4))
@@ -74,6 +74,12 @@ def auc(y,p,w=None):
     from sklearn.metrics import roc_auc_score;return 100*roc_auc_score(y,p,sample_weight=w)
 def even(S):
     S=np.array(S);n={s:(S==s).sum() for s in set(S)};return np.array([1/n[s] for s in S])
+def steady(root,out):
+    """The engine tells its sound thread about the walls by message, and a render faster than life can begin before they land: the same
+    place then comes out a little different each time. So the render waits a moment first. Engines from 2.12 do this themselves."""
+    s=open(root+'/realism/ir.cjs').read();a='await c.startRendering()';i=s.index(a)
+    if 'suspend(.005)' not in s:s=s[:i]+'await(c.suspend(.005).then(()=>setTimeout(()=>c.resume(),60)),c.startRendering())'+s[i+len(a):]
+    f=root+'/realism/ir-steady.cjs';open(f,'w').write(s);return f
 def main():
     from sklearn.model_selection import GroupKFold
     X=cases();ours(X);R=[marks(load(c['f'])) for c in X];O=[marks(load(f'{OUT}/ours/c{i:03d}.wav')) for i in range(len(X))];K=list(R[0]);R=np.array([[r[k] for k in K] for r in R]);O=np.array([[r[k] for k in K] for r in O]);R[~np.isfinite(R)]=np.nan;O[~np.isfinite(O)]=np.nan

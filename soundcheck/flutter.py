@@ -25,7 +25,10 @@ def peak(a):
 def click(y):
     """One click's echo. The first 25 ms are the nearest walls, which are meant to be separate."""
     p=(y**2).sum(1);at=int(np.argmax(p>.1*p.max()));w=y[at+int(.025*SR):at+int(.025*SR)+int(.34*SR)]
-    if len(w)<8000 or (w**2).mean()<1e-11:return None
+    # stop once the echo is 60 dB under the click: nobody hears a pattern down there, and flattening would blow the near silence up into one
+    loud=p[at:at+1500].mean();gone=np.flatnonzero(uniform_filter1d((w**2).sum(1),1500)<loud*GONE)
+    if len(gone):w=w[:gone[0]]
+    if len(w)<SHORT or (w**2).mean()<1e-11:return None
     # flattened, so late repeats count as much as early ones
     e=np.sqrt(np.maximum(uniform_filter1d((w**2).sum(1),1500),0))[:,None];w=w/(e+e.max()*1e-3);a=sum(self_alike(w[:,c]) for c in range(w.shape[1]))/w.shape[1];return peak(a)
 def scan(x,win=3.0,hop=.5):
@@ -38,6 +41,7 @@ def scan(x,win=3.0,hop=.5):
         g=A[i:i+k];g=g[np.isfinite(g[:,0])]
         if len(g)>k//2:out.append(((i+k/2)*h/SR,*peak(g.mean(0))))
     return out
+GONE,SHORT=1e-6,4000   # 60 dB down, as power; and 83 ms, the least echo that can hold a pattern
 CLICK,CLEAR=.1,9   # a click: above this it is heard as a brrr. play: the spike this many times the usual
 PLAY=.045;HEARD=.06
 def runs(S):
@@ -77,7 +81,8 @@ def test():
             g=rng.standard_normal(200)*np.exp(-np.arange(200)/40)
             for h in range(1,int(secs/gap*1000)-1):i=int(h*gap/1000*SR);y[i:i+200]+=(g*amp*keep**h)[:len(y)-i,None]
         return y
-    for what,y,want in(('smooth 1 s',echo(1),None),('smooth .4 s',echo(.4),None),('brrr every 27 ms',echo(.8,27),27),('brrr every 62 ms',echo(1.2,62,.88),62),('brrr every 15 ms',echo(.8,15,.86),15)):
+    dead=echo(.2);dead[int(.25*SR):]=0;tick=np.zeros_like(dead);tick[::int(.0233*SR)]=3e-6;dead=dead+tick     # a pattern far too faint to hear
+    for what,y,want in(('nearly dead, with a pattern under -60 dB',dead,None),('smooth 1 s',echo(1),None),('smooth .4 s',echo(.4),None),('brrr every 27 ms',echo(.8,27),27),('brrr every 62 ms',echo(1.2,62,.88),62),('brrr every 15 ms',echo(.8,15,.86),15)):
         l,h,z=click(y);ok=(h<CLICK) if want is None else abs(l-want)<.3 and h>CLICK;bad+=not ok;print('ok ' if ok else 'BAD',what,f'{l:.1f} ms, comb {h:.2f}, clear {z:.0f}')
     from scipy.signal import fftconvolve
     n=8*SR;dry=np.zeros(n)
