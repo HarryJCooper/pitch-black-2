@@ -1,7 +1,7 @@
 """How fast does an open courtyard empty?   python realism/courts.py [--fit]
 Traces sound ray by ray between four walls and a floor under an open sky, and holds two rules against it: sound flying every way alike (Eyring), and the slower one for sound that stays low between the walls. The engine takes whichever is slower.
 Walls send a share s of what they return off at random, the rest like a mirror. --fit fits the slow rule again on half the wide courts and tests it on the other half.
-Then eleven real places at 500 Hz: Granada's palace of Charles V and Corral del Carbon (T30, from the papers' tables) and nine yards between Korean flats (yards.json). In the engine a wall scatters .25 more than its material says; that figure was chosen on these same places, and only two of them, Granada and Korea Z2-2, are wide enough for the slow rule to matter. So they show it can fit, not that it must."""
+Then eleven real places at 500 Hz: Granada's palace of Charles V and Corral del Carbon (T30, from the papers' tables) and nine yards between Korean flats (yards.json). In the engine a wall scatters .25 more than its material says; that figure was chosen on these same places, and only two of them, Granada and Korea Z2-2, are wide enough for the slow rule to matter. So they show it can fit, not that it must. The bullring in Ronda, looked at only afterwards, is the fair test: check-ronda.py."""
 import sys,json,os,numpy as np
 from multiprocessing import Pool
 c=343.;ln=lambda q:-np.log(1-q);FIT=(.675,.793,.893,.565)
