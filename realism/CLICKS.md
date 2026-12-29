@@ -42,7 +42,9 @@ Experts against beginners (Thaler and Castillo-Serrano 2016, click table):
 | strongest pitch | 2903 and 3487 Hz | 1807 Hz (1015 to 3149) |
 | peak level, relative to full scale | -3.6 dB | -13.7 dB (-17.7 to -3.4) |
 
-This study measures length differently from Thaler 2017, so compare only within the table. The study had 27 sighted people. The copy read lists clicks for 14, and the averages are ours.
+Level in the real world: trained sighted people and one blind expert made clicks of about 75 to 95 dB SPL, at a headset microphone close to the mouth (Wallmeier 2014, p. 11). That is not the level at 1 m.
+
+The Thaler and Castillo-Serrano study measures length differently from Thaler 2017, so compare only within the table. The study had 27 sighted people. The copy read lists clicks for 14, and the averages are ours.
 
 ## 2. What people can hear
 
@@ -54,10 +56,13 @@ This study measures length differently from Thaler 2017, so compare only within 
 | obstacle noticed at all | 75% sighted, 96% blind non-echolocators | 100% | Kolarik 2017, p. 9 |
 | direction | | 4 and 9 degrees in one test; 1.2, 1.4 and 7.6 in a finer one | Thaler 2017, p. 6 |
 | telling wall shapes apart, 50% is guessing | 71% at 0.8 m, 79% at 5 m (14 sighted) | | Kritly 2021, p. 12 |
+| a 31 cm gap between two 47 cm slabs, told apart from other walls, 50% is guessing | 79% at 0.8 m, 83% at 5 m (14 sighted, untrained) | | Kritly 2021, Fig 3 and p. 17 |
+| change in room size | as small as 10% (sighted, trained) | | Schoernich 2013, abstract |
 | a 60 cm disc there or not, 50% is guessing | 58% in session 1, 65% in session 2 (27 sighted) | much better | Thaler and Castillo-Serrano 2016 |
 
 Cues:
 
+- An opening is not silent. The slabs either side still answer, more than 7.5 dB weaker than a curved wall did, and duller, because high sounds slip through the gap. Listeners called it "hollow, empty, weak" (Kritly pp. 6, 15, 17).
 - Loudness of the echo matters for distance. The expert and some trained people beat what loudness alone allows, probably by also using the delay (Wallmeier p. 20).
 - Up close, the click hides its own echo. This is the authors' explanation for walls being easier to tell apart at 5 m (Kritly pp. 12, 17).
 - Free head turning helped in a virtual corridor (Wallmeier p. 18).
@@ -103,16 +108,15 @@ Caution: the course says to start somewhere not echoey, but sighted beginners ju
 2. Make echoes louder. Adding 6 dB helped untrained listeners tell walls apart (Kritly, abstract).
 3. Turn down the player's own click against the echo. Removing it also helped in that study.
 4. Dip the background around 4 to 5 kHz for a moment after each click.
-5. Widen the gap between hard and soft walls, and make openings properly silent.
+5. Widen the gap between hard and soft walls, and make openings clearly weaker and duller than wall.
 6. Never change the direction an echo comes from.
 
 Ease 1 to 3 back towards life as the player improves.
 
-## Not found yet
+## Not found
 
-- Room size: Flanagin 2017 trained sighted people to hear small changes, but only its abstract could be read.
-- Doorways: no measured figure for how small an opening can be heard.
-- The level of a click in real-world decibels.
+- The narrowest opening people can hear. One gap of 31 cm was tested, and no study was found that made it smaller step by step.
+- Whether untrained people can hear room size. Both studies trained their listeners first, and only the abstracts could be read.
 
 ## Sources
 
@@ -128,4 +132,5 @@ Ease 1 to 3 back towards life as the player improves.
 - Kritly et al. 2021, PLOS ONE, doi 10.1371/journal.pone.0251397 (abstract and quoted results)
 - Tonelli et al. 2016, PLOS ONE, doi 10.1371/journal.pone.0156654
 - Flanagin et al. 2017, "Human Exploration of Enclosed Spaces through Echolocation", PMC6705675 (abstract)
+- Schoernich et al. 2013, "Psychophysics of human echolocation", doi 10.1007/978-1-4614-1590-9_35 (abstract)
 - EchoProVIP 2019, training curriculum in active echolocation, based partly on Kish and Hook 2017
