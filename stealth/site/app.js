@@ -39,7 +39,7 @@ let capT,between=false;// between: on the way from one place to the next, where 
 function caption(who,text,dur){if($('caps').checked){$('cap').innerHTML='';const b=document.createElement('b');b.textContent=names[who]||who;$('cap').append(b,text);clearTimeout(capT);capT=setTimeout(()=>$('cap').textContent='',dur*1000+900);}}
 async function start(i){
   if(playing)return;playing=true;const mine=++token;$('begin').disabled=$('cont').disabled=true;
-  try{await ready();}catch(e){playing=false;$('begin').disabled=$('cont').disabled=false;$('ready').textContent='Sound could not start. Press Play again.';console.error(e);return;}
+  try{await ready();}catch(e){playing=false;$('begin').disabled=$('cont').disabled=false;$('ready').textContent='Sound could not start. Press Play again.';console.error(e);try{speechSynthesis.speak(new SpeechSynthesisUtterance('Sound could not start. Press Play again.'));}catch{}return;}
   $('begin').disabled=$('cont').disabled=false;$('home').hidden=true;$('game').hidden=false;EF.playing(true);EF.page?.leave();
   if(!game){game=new Hush.Game({mixer,lines:D.lines,caption,store:{}});window.HUSH=game;}
   for(;i<Hush.levels.length;i++){
