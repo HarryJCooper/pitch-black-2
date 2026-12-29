@@ -23,12 +23,13 @@
     "pike": "night warden: cells, stores, cells"
    },
    "sounds": {
-    "snuffle": "a ringer asleep",
+    "sleeper0": "a ringer asleep",
     "drip_real": "scullery tap over the stone sink",
     "stream_real": "the culvert",
     "gust": "air down the grating",
     "drip": "scullery tap",
-    "water_run": "the culvert"
+    "water_run": "the culvert",
+    "sleeper1": "ringer asleep"
    }
   },
   {
@@ -47,8 +48,9 @@
     "pike": "sent up to count beds, then sent down"
    },
    "sounds": {
-    "snuffle": "ringer asleep",
-    "rain_glass": "rain on the windows: the yard comes next"
+    "sleeper0": "ringer asleep",
+    "rain_glass": "rain on the windows: the yard comes next",
+    "sleeper1": "ringer asleep"
    },
    "items": {}
   },
@@ -137,7 +139,8 @@
    },
    "people": {},
    "sounds": {
-    "snuffle": "ringer asleep"
+    "sleeper0": "ringer asleep",
+    "sleeper1": "ringer asleep"
    },
    "items": {}
   }

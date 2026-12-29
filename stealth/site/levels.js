@@ -23,7 +23,7 @@ S.push({title:'The undercroft',id:0,make(){
       ...[[-41,-99],[-41,-85],[-50,-99],[-50,-85]].map(([x,z])=>({...box(x-1.2,x+1.2,z-1.2,z+1.2),mat:'stone',high:12})),{...box(-58,-56.8,-98,-84),mat:'stone',high:12}],
     patches:[{...box(8,13,-100,-64),floor:'wet'}],
     // One or two things to hear in each room, and in some of them nothing but him.
-    sounds:[{n:'snuffle',x:-3.8,z:-5,y:-1,g:.55,ref:2,rate:.86},{n:'snuffle',x:3.8,z:-8.5,y:-1,g:.5,ref:2,rate:1.07},{n:'drip',x:12.6,z:-40.2,y:-.4,g:.7,ref:3},
+    sounds:[{n:'sleeper0',x:-3.8,z:-5,y:-1,g:.55,ref:2},{n:'sleeper1',x:3.8,z:-8.5,y:-1,g:.5,ref:2},{n:'drip',x:12.6,z:-40.2,y:-.4,g:.7,ref:3},
       {n:'water_run',x:11,z:-88,y:-1.2,g:.72,ref:5,wet:.9},{n:'gust',x:-48,z:-78,y:2.4,g:.42,ref:5}],
     items:[],
     guards:[{id:'pike',who:'pike',x:-60,z:-104,off:true,keys:1,air:'wa',loud:1.9,tread:.42,mutter:['pk_m1','pk_m2','pk_m3','pk_m4'],speed:1,ears:.9,route:[{x:-60,z:-104},{x:-46,z:-104}],wait:[1.5,3]}],
@@ -35,7 +35,7 @@ S.push({title:'The undercroft',id:0,make(){
     const settle=async(r,s)=>{await g.until(()=>m.room===r);await g.wait(s);};
     // ---- wax
     g.heard.add('d_lean');L.pinned=true;M.wax?.(true);g.fx('bell2',{x:2,z:-16,y:6,g:1.1,ref:6,wet:1});await g.wait(4);
-    await g.say('o_still',{gap:.6});g.own('cloth',.6);await g.wait(.7);g.own('unwax',.7,{x:-.1});M.wax?.(false,0);await g.wait(2.2);g.own('unwax',.7,{x:.1});M.wax?.(false,1);await g.wait(1.6);M.unplug?.();
+    await g.say('o_still',{gap:.6});g.own('cloth',.6);await g.wait(.7);g.own('ear_rub0',.7,{x:-.1});M.wax?.(false,0);await g.wait(2.2);g.own('ear_rub1',.7,{x:.1});M.wax?.(false,1);await g.wait(1.6);M.unplug?.();
     await g.say('o_wax',{gap:.8,low:true});await g.wait(3.5);await g.say('o_world',{low:true});await g.wait(1.5);
     g.go(-.6,-7.5,1.6);await g.until(()=>!G.way.length);await g.wait(.6);
     // ---- the line the whole game hangs on
@@ -94,7 +94,7 @@ S.push({title:'Under the boards',id:1,make(){
     doors:[{a:'landing',b:'press',x:0,z:-5,dir:'ns',w:1.8},{a:'press',b:'steps',x:0,z:-27,dir:'ns',w:1.8},{a:'steps',b:'beds',x:0,z:-39,dir:'ns',w:1.8},{a:'beds',b:'loft',x:0,z:-61,dir:'ns',w:1.8}],
     props:[{...box(-4.6,-3.4,-13,-9),mat:'wood',high:1.6},{...box(2,3.2,-17,-12),mat:'wood',high:1.6},{...box(-5,-1.6,-21.6,-20.4),mat:'soft',high:2.4}],
     patches:[{...box(5,8,-27,-5),floor:'soft'}],
-    sounds:[{n:'rain_glass',x:7.8,z:-15,y:.4,g:.3,ref:3,width:4},{n:'rain_glass',x:-7.8,z:-50,y:.4,g:.4,ref:3,width:4},{n:'snuffle',x:-6,z:-46,y:-1,g:.5,ref:2,rate:.9},{n:'snuffle',x:6,z:-55,y:-1,g:.5,ref:2,rate:1.05}],
+    sounds:[{n:'rain_glass',x:7.8,z:-15,y:.4,g:.3,ref:3,width:4},{n:'rain_glass',x:-7.8,z:-50,y:.4,g:.4,ref:3,width:4},{n:'sleeper0',x:-6,z:-46,y:-1,g:.5,ref:2},{n:'sleeper1',x:6,z:-55,y:-1,g:.5,ref:2}],
     items:[],guards:[{id:'pike',who:'pike',x:5,z:-43,off:true,keys:1,air:'wa',loud:1.7,tread:1.25,mutter:['pk_u1','pk_u2','pk_m2'],speed:.9,ears:1,route:[{x:-5,z:-43},{x:5,z:-48},{x:-5,z:-53},{x:5,z:-58},{x:-5,z:-58},{x:5,z:-53},{x:-5,z:-48},{x:5,z:-43}],wait:[2.6,4.6]}],
     checks:[[0,1,0]],look:{press:[[5.6,-9]],beds:[[-4,-49]]}};
   L.hint=(g,hide)=>g.w.me.room==='press'&&g.G.pike.room==='beds'?'u_walk':hide?'h_wait':!g.open()?'h_dull':g.cycle(['o_here','o_here2']);
@@ -125,7 +125,7 @@ S.push({title:'The yard',id:2,make(){
     patches:[{...box(-16,-4,-44,-32),floor:'mud'},{...box(6,18,-14,-5),floor:'grit'}],
     sounds:[{n:'water_run',x:-14.6,z:-13,y:-.8,g:.6,ref:3}],
     items:[{id:'gravel',x:9,z:-11,auto:true,stones:5,r:3,use(g){g.w.stones+=5;g.own('pebble_pouch',.8);}}],
-    guards:[{id:'moss',who:'moss',talks:[7,11],air:'snuffle',tone:1.9,loud:1.1,tread:.8,x:8,z:-41,off:false,mutter:['ms_1','ms_2','ms_3'],speed:.8,ears:1,route:[{x:4.6,z:-41.6},{x:11.6,z:-41.6}],wait:[3,5],
+    guards:[{id:'moss',who:'moss',talks:[7,11],air:'dog',loud:1.1,tread:.8,x:8,z:-41,off:false,mutter:['ms_1','ms_2','ms_3'],speed:.8,ears:1,route:[{x:4.6,z:-41.6},{x:11.6,z:-41.6}],wait:[3,5],
       bark:kind=>({huh:'ms_huh',no:'ms_no',stone:'ms_huh'})[kind],got:'ms_got'}],
     checks:[[0,1,0]],look:{yard:[[-9,-12],[4,-13]]}};
   L.onStone=g=>{L.thrown=(L.thrown||0)+1;};
@@ -224,9 +224,9 @@ S.push({title:'The long way out',id:5,make(){
 S.push({title:'Another bed',id:6,make(){
   const L={start:[0,-12.4,PI],guide:[4,-15],alone:true,end:{x:0,z:-5},
     rooms:{dorm:room(box(-5,5,-17,2.2),'dorm','wood')},doors:[],props:[],items:[],guards:[],
-    sounds:[{n:'snuffle',x:-3.8,z:-5,y:-1,g:.55,ref:2,rate:.86},{n:'snuffle',x:3.8,z:-8.5,y:-1,g:.5,ref:2,rate:1.07}],checks:[[0,-12.4,PI]]};
+    sounds:[{n:'sleeper0',x:-3.8,z:-5,y:-1,g:.55,ref:2},{n:'sleeper1',x:3.8,z:-8.5,y:-1,g:.5,ref:2}],checks:[[0,-12.4,PI]]};
   L.hint=()=>'z_1';
-  L.script=async g=>{const G=g.guide;G.quiet=true;L.pinned=true;g.M.fader.gain.setTargetAtTime(1,g.M.ctx.currentTime,.5);await g.wait(5);g.fx('cloth',{x:.4,z:-4.4,y:-.6,g:.8,ref:3});await g.wait(1.6);g.fx('unwax',{x:.4,z:-4.4,y:-.4,g:1,ref:3});await g.wait(1.8);g.fx('catch_breath',{x:.4,z:-4.4,y:-.4,g:1,ref:3});await g.wait(2.4);
+  L.script=async g=>{const G=g.guide;G.quiet=true;L.pinned=true;g.M.fader.gain.setTargetAtTime(1,g.M.ctx.currentTime,.5);await g.wait(5);g.fx('cloth',{x:.4,z:-4.4,y:-.6,g:.8,ref:3});await g.wait(1.6);g.fx('ear_rub1',{x:.4,z:-4.4,y:-.4,g:1,ref:3});await g.wait(1.8);g.fx('catch_breath',{x:.4,z:-4.4,y:-.4,g:1,ref:3});await g.wait(2.4);
     await g.say('z_1',{low:true});const n=g.clicks;L.ask=true;await g.until(()=>g.clicks>n);await g.wait(2.6);g.fx('st_wood3',{x:.3,z:-5.4,y:-1.5,g:.9,ref:3,cut:1300});await g.wait(.9);g.fx('st_wood6',{x:.2,z:-6.4,y:-1.5,g:.9,ref:3,cut:1300});await g.until(()=>g.clicks>n+1,9);L.ask=false;await g.wait(2);
     g.fx('bell2',{x:2,z:-16,y:6,g:.9,ref:6,wet:1});await g.wait(9);g.done();};
   return L;}});

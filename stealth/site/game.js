@@ -9,8 +9,8 @@ const LIFT={};
 class Stop extends Error{}
 /* What tells one warden from another, and from you. Nobody in this city can see, so people on their rounds make a noise of their own, to know where the walls are and not walk into each other.
    When it stops, they are listening. [how many phrases, shortest gap, longest gap, loudness] */
-const WH={wa:'whistle_g'};
-const AIR={wa:[10,2,6,1.6],wha:[6,.3,1.3,.62],whb:[5,.6,2,.62],huma:[4,.5,1.8,.75],chatter:[4,2.5,7,.6],snuffle:[0,0,0,.9],trolley:[0,0,0,.75],pail:[0]};
+const WH={dog:'old_dog',wa:'whistle_g'};
+const AIR={dog:[2,3,7,1.1],wa:[10,2,6,1.6],wha:[6,.3,1.3,.62],whb:[5,.6,2,.62],huma:[4,.5,1.8,.75],chatter:[4,2.5,7,.6],snuffle:[0,0,0,.9],trolley:[0,0,0,.75],pail:[0]};
 const OUTSIDE=new Set(['heart','ring','woosh']);
 const STEP={stone:['st_stone',10],grit:['st_grit',10],wet:['st_wet',10],metal:['st_metal',10],wood:['st_wood',10],tile:['st_stone',10],glass:['st_grit',10],soft:['st_soft',10],deep:['slap',8],mesh:['st_metal',10],mud:['st_soft',10],wrapped:['st_wrapped',10]};
 const HARD={stone:.8,grit:.5,wet:.6,metal:1,wood:.6,tile:1,glass:.9,soft:.12,mud:.2,cloth:.05,deep:.1,mesh:.1,paper:.12,iron:1};
@@ -30,7 +30,7 @@ class Game{
   speak(k,o={}){
     const [who,text]=this.lines[k]||['?',k],dur=this.length(k),b=this.M.clips['v:'+k];let src=null;
     const F=who==='li'&&!o.at&&this.guide;if(F)o={at:F,guide:!F.plain,ref:2,wet:.6,maxOcc:.9,...o,g:(o.g||1)*this.loud(F)*(o.low?.62:1)};
-    if(b)src=this.M.play('v:'+k,{follow:o.at,guide:o.guide,x:o.x,z:o.z,room:o.room,y:.1,g:2.35*(o.g||1)*(LIFT[k]||1),ref:o.ref||5,wet:o.wet??.55,voice:true,maxOcc:o.maxOcc??.8,...(o.radio?{hp:480,cut:3100}:{}),...(o.travel!==undefined?{travel:o.travel}:{})});
+    if(b)src=this.M.play('v:'+k,{follow:o.at,guide:o.guide,x:o.x,z:o.z,room:o.room,y:.1,g:2.35*(o.g||1)*(LIFT[k]||1),ref:o.ref||5,wet:o.wet??.55,voice:true,maxOcc:o.maxOcc??.8,...(o.travel!==undefined?{travel:o.travel}:{})});
     this.caption(who,text,dur);this.note('say',{k,dur:+dur.toFixed(2)});
     return {k,who,src,at:o.at,end:this.t+dur,dur};
   }
@@ -281,7 +281,7 @@ class Game{
   async radio(g,list,up=1){
     const ok=()=>!['alert','search','caught'].includes(g.state);if(!ok())return false;this.onAir=true;try{
     for(const k of list){const far=this.lines[k][0]!==g.who;if(far){this.fx('radio_open'+Math.floor(rnd(0,3)),{follow:g,y:-.2,g:.5,ref:4,wet:.5});await this.wait(.3);}
-      const bed=far&&this.fx('radio_hiss',{follow:g,y:-.2,g:.22*up,ref:4,wet:.5,loop:true});const done=await this.talk([[k,g,{radio:far,g:(far?1.5:1)*up,gap:far?.25:.55,ref:5}]]);bed&&bed.stop(.06);if(far)this.fx('radio_cut'+Math.floor(rnd(0,3)),{follow:g,y:-.2,g:.4,ref:4,wet:.5});if(!done)return false;}
+      const done=await this.talk([[k,g,{radio:far,g:(far?1.5:1)*up,gap:far?.25:.55,ref:5}]]);if(far)this.fx('radio_cut'+Math.floor(rnd(0,3)),{follow:g,y:-.2,g:.4,ref:4,wet:.5});if(!done)return false;}
     return true;}finally{this.onAir=false;}
   }
   event(e){
