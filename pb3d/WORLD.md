@@ -45,6 +45,24 @@ yard: {x: [-10, 10], z: [4, 24], high: 12, open: 'courtyard', wall: 'brick', flo
 
 A place at least 7 times as long as it is wide and high carries sound along its walls, so somebody far down a tunnel is louder than they would be in a hall.
 
+## Rain
+
+Rain lets a blind person hear the shape of a place all at once: the path, the hedge, the car, the roof overhead. `rain.js` (load it after `world.js`) does this from the map you already have.
+
+```js
+const rain = PBRain.fall(world, {hard: .5});   // 0 none, .2 a few drops, .5 steady, 1 a downpour
+rain.set(.9); rain.stop();                     // it moves with the player and into the next map by itself
+```
+
+- It falls on every `open` place, on whatever floor, patch or prop is there. What you pass near comes forward and what is under your own feet drops back, more so the higher `push` is.
+- Surfaces with a sound of their own: stone, grit, earth, wood, leaves, metal, glass, cloth, tile and water. `top: 'metal'` on a prop says what its top is made of if that differs. `leaves` is a new material, for hedges.
+- **Under a roof.** `top: 'metal'` on a room says there is sky above it and what its roof is made of. You hear the rain overhead inside: loud under tin, canvas or glass, faint under tiles, nothing under stone. Leave it out and the room is silent, as a cellar is. Other rooms hear the rain through any door that leads outside.
+- `dry: true` on an open place or a prop keeps the rain off it, for a bandstand or a bridge. A dry patch in the rain is heard as a gap.
+- **It covers footsteps.** Guards out in the rain, or under a tin roof, hear less. Steady rain roughly halves how far off they hear you. `cover: 0` turns that off.
+- A line with `clear: true` is given room above the rain like anything else.
+
+How each surface is coloured comes from 41 recordings of real rain (realism/rain.py), though water and wood rest on one each. How loud they are beside one another is our judgement, not a measurement. It uses at most ten sounds, six on a slow phone, without echoes of their own. The first shower on a surface takes a tenth of a second or so to make, up to about half a second on tin, so call `PBRain.patter(ctx, 'metal', 1)` while loading if that matters (0 a few drops, 1 steady, 2 a downpour).
+
 Metres. x is right, z is towards you, north is -z. Heading 0 faces north and positive turns right. Rooms that share a side need a door to join them; rooms that overlap are one space, which is how to make an L.
 
 Materials: stone, brick, concrete, tile, metal, glass, wood, plaster, earth, grit, cloth, carpet, books, water, or your own `{soak: [bass, middle, treble], stop: [dB, dB, dB], rough: 0 to 1}`. A room can also take `secs` (how long it rings) and `wet` (how loudly) to overrule the sums.
@@ -53,9 +71,9 @@ Materials: stone, brick, concrete, tile, metal, glass, wood, plaster, earth, gri
 |---|---|
 | `world.frame(dt)` | Once per frame |
 | `world.listener(x, z, h)` | Where the player is and faces |
-| `s = world.play(sound, {x, z, y, g, ref, loop, rate, delay, fade, follow, facing, loud, masks, plain, width, wet, echo, travel})` | **The one way to make a sound.** Move it with `s.x`, `s.z`, or give `follow`, anything with x and z. `s.volume(g)`, `s.stop(fade)`, `s.ended`, `s.onend` |
+| `s = world.play(sound, {x, z, y, g, ref, loop, rate, delay, fade, follow, facing, loud, masks, plain, width, wet, echo, travel, clear, keep, clip})` | **The one way to make a sound.** Move it with `s.x`, `s.z`, or give `follow`, anything with x and z. `s.volume(g)`, `s.stop(fade)`, `s.ended`, `s.onend` |
 | `world.step(side, sound, o)`, `world.mine(sound, {x, y, z})` | The player's own foot (beneath them) and body. They set off the room like anything else |
-| `world.outside(sound, {g, loop})` | Only for what is outside the world: music, a narrator, the player's own earpiece. `play(…, {flat: true})` is the same |
+| `world.outside(sound, {g, loop, clear})` | Only for what is outside the world: music, a narrator, the player's own earpiece. `play(…, {flat: true})` is the same |
 | `world.door(id, open, secs)` | 0 shut, 1 open |
 | `world.at(x, z)`, `world.ground(x, z)`, `world.clear(x, z)` | The room, the floor material, and whether a body fits |
 | `world.hears({x, z}, {from: {x, z}, loud})` | `{level, noise, heard, from}` for a guard. `from` is where it seemed to come from, often a doorway |
@@ -93,6 +111,8 @@ Real effects, exaggerated by `push` like everything else. Guards are fooled by t
 - Clap or tap with `world.mine(sound, {echo: 2})` to bring the first echoes forward.
 - Sound across a lake really takes time: `world.path(...).d / 343` seconds. The engine doesn't delay it, so delay the reply yourself.
 - Loops don't set off pipes and stairs unless you say `answered: true`.
+- **Making room for a line.** `clear: true` on the line, in the world or `outside` it, turns everything else down while it lasts, by just as much as it takes for the line to stand 6 dB above the rest where speech is (500 Hz to 4 kHz). It never takes off more than 10 dB, or 4 from the player's own feet, and gives it back within a second. In a quiet room nothing moves. `clear: 9` asks for more. A line behind a wall or far away stays as faint as it is: raise its own level if the player must catch it. `keep: true` on a sound leaves it alone, for the alarm that is meant to drown somebody out. Other lines are never turned down, and guards hear what they always did.
+- If you play a node of your own and not a clip, tell the engine which clip is behind it: `clip: buffer`, with `delay`, `offset`, `rate` and `loop` if it has them. Without it the sound can neither be a clear line nor be turned down for one.
 - For guards, pass `from: world.ear` when the sound is the player's, so being under water counts.
 
 `PBSpace.Space` is the same sums with no sound, for tests: `node tests/world-paths.cjs`.
@@ -106,7 +126,7 @@ Real effects, exaggerated by `push` like everything else. Guards are fooled by t
 - `push: 0` is as in life, loudness of rooms included. Games use 1, where rooms are longer but quieter than life so that you can still tell where things are.
 - `PBWorld.version` names the engine. `realism/` scores it against measured rooms and lists what to do next. Take a new version only if its score is better.
 
-- Since 2.10 no wall is the same all over: what it throws back changes as you move along it, and every room fades a little unevenly in its own way, worked out from its shape. `uneven` on a room says how much, 1 as it comes, 0 for bare concrete that is the same everywhere, 2 for a cluttered store.
+- Since 2.10 no wall is the same all over: what it throws back changes as you move along it, and every room fades a little unevenly in its own way, worked out from its shape. `uneven` on a room says how much, 1 as it comes, 0 for bare concrete that is the same everywhere, 2 for a cluttered store. Since 2.18 a stronger setting no longer makes the walls brighter as well.
 
 ## Small fast things
 

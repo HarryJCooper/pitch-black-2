@@ -122,3 +122,12 @@ for k,(semi,long) in enumerate(((0,.9),(3,.7),(5,1.2),(3,.6),(0,1.5),(-2,.8),(0,
     v=sum(np.sin(h*ph)*a for h,a in((1,1),(2,.8),(3,.55),(4,.34),(5,.26),(6,.2),(8,.12),(10,.08),(13,.05)))+.05*band(m,900,4200,2)
     put(y,v*np.minimum(1,u/.09)*np.minimum(1,(long-u)/.16)*q.uniform(.75,1),at*sr);at+=long+(.28 if k in(4,6) else .05)
 write(O/'humtune.wav',sr,(y/abs(y).max()*.6*32767).astype('<i2'))
+# Everything in the overflow goes down one great plughole. A hollow note with water turning in it, once round a second, and it swallows as it turns.
+q=np.random.default_rng(53);n=sr*17;t=np.arange(n)/sr;hz=np.fft.rfftfreq(n,1/sr);y=np.zeros(n);turn=2*np.pi*17/17*t
+for f,a,w in((147,1,7),(196,.55,8),(311,.5,11),(523,.22,16)):
+    v=np.fft.irfft(np.fft.rfft(q.standard_normal(n))*np.exp(-((hz-f)/w)**2),n);y+=a*v/v.std()*(.55+.45*np.sin(turn+f))
+y+=.22*band(n,500,1900,4)*(.4+.6*np.sin(turn+1.1)**2);y/=y.std()
+for k in range(17):
+    for j in range(int(q.integers(2,5))):
+        d=q.uniform(.05,.12);m=int(d*sr);u=np.arange(m)/sr;f=q.uniform(210,430);put(y,np.sin(2*np.pi*f*(u+2.1*u*u/d))*np.sin(np.pi*u/d)**1.2*q.uniform(1.6,3.4),(k+.28+j*q.uniform(.08,.14)+q.uniform(-.03,.03))*sr)
+write(O/'plughole.wav',sr,(y/abs(y).max()*.6*32767).astype('<i2'))
