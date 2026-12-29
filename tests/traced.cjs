@@ -1,0 +1,17 @@
+/* node tests/traced.cjs : where the traced player thinks you are among its points. Nothing jumps as you walk, nothing comes through a wall, and a doorway hands one room over to the next */
+const fs=require('fs'),vm=require('vm'),path=require('path'),R=path.join(__dirname,'..','pb3d'),c={document:{},location:{href:'file:///'},URL,WeakMap,console,Math,performance,TextEncoder,TextDecoder};c.globalThis=c;vm.createContext(c);for(const f of ['world.js','traced.js'])vm.runInContext(fs.readFileSync(path.join(R,f),'utf8'),c);
+const {Space}=c.PBSpace,{Field,read,write}=c.PBTraced;let bad=0;const ok=(b,t)=>{console.log((b?'ok   ':'FAIL ')+t);if(!b)bad++};
+let s=3;const r=()=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296};
+/* two rooms side by side with a doorway in the wall between them, points 2 m apart in each */
+const door=open=>({rooms:{a:{x:[0,8],z:[0,10],high:4},b:{x:[8,16],z:[0,10],high:4}},doors:open?[{id:'d',a:'a',b:'b',x:8,z:8,w:1.2}]:[]}),points=[],at=[];
+for(let x=1;x<16;x+=2)for(let z=1;z<10;z+=2){points.push({x,y:1.6,z});const n=2400,w=new Float32Array(n);for(let i=0;i<n;i++)w[i]=(r()-.5)*Math.exp(-i/600);at.push({events:[{id:'0',x:2,y:1.6,z:2,g:[1,1,1]},...(x<8?[{id:'wall',x:-2,y:1.6,z:2,g:[.8,.8,.6]}]:[])],rest:[w,w,w,w],tail:x<8?1:.3})}
+const d={rate:48000,points,at};
+for(const open of [0,1]){const sp=new Space(door(open)),f=new Field(d,{way:(a,b)=>{const q=sp.route(sp.from(a),b);return q?q.len:Infinity}}),side=N=>N.reduce((u,[i,a])=>u+(points[i].x>8?a:0),0);const walk=n=>{let jump=0,old=null;for(let i=0;i<=n;i++){const g=new Map(f.rest(f.near({x:1+6.7*i/n,y:1.6,z:8-3*Math.sin(i/n*Math.PI)})));if(old)for(const k of new Set([...g.keys(),...old.keys()]))jump=Math.max(jump,Math.abs((g.get(k)||0)-(old.get(k)||0)));old=g}return jump};
+  ok(Math.abs(f.near({x:3.3,y:1.6,z:4.1}).reduce((u,n)=>u+n[1],0)-1)<1e-9,`shares add up to 1 (${open?'doorway':'solid wall'})`);
+  /* a real jump is as big however small the step. A slope gets ten times smaller */const J=[600,6000].map(walk);ok(J[1]<J[0]*.13&&J[0]<.05,`no jumps: the largest change is ${J[0].toFixed(4)} in steps of 1 to 2 cm and ${J[1].toFixed(4)} in steps ten times smaller`);
+  /* along the wall, well away from the doorway */let leak=0;for(let i=0;i<200;i++)leak=Math.max(leak,side(f.near({x:7.7,y:1.6,z:.3+4.5*i/200})));ok(leak===0,`nothing from the other room .3 m from the wall: ${leak.toFixed(3)}`);
+  if(open){let j=0,o=null,t=[];for(let i=0;i<=400;i++){const v=side(f.near({x:6+4*i/400,y:1.6,z:8}));if(o!==null)j=Math.max(j,Math.abs(v-o));o=v;if(i%80===0)t.push(v.toFixed(2))}ok(o>.95&&j<.05,`through the doorway the next room takes over by degrees: ${t.join(' ')}, largest step ${j.toFixed(3)}`)}}
+{const f=new Field(d),q=f.single(f.near({x:4,y:1.6,z:5}),f.events.find(e=>e.id==='wall'));ok(Math.abs(q.x+2)<1e-9&&Math.abs(q.g[2]-.6)<1e-6,'a bounce stays where the wall puts it');
+ const u=f.near({x:4,y:1.6,z:5}),g=f.rest(u);let p=0;for(let i=0;i<2400;i++){let v=0;for(const [k,a] of g)v+=a*at[k].rest[0][i];p+=v*v}let want=0;for(const [k,a] of u)want+=a*f.same(k,k);ok(Math.abs(10*Math.log10(p/want))<.05,`the blend is as loud as its parts: ${(10*Math.log10(p/want)).toFixed(3)} dB`);
+ const b=read(write({...d,tail:at[0].rest}));ok(b.at[7].rest[2][100]===at[7].rest[2][100]&&b.tail[3][9]===at[0].rest[3][9]&&b.at[3].events[0].id==='0','what is written reads back the same')}
+console.log(bad?bad+' failed':'all fine');process.exit(bad?1:0);
