@@ -9,7 +9,7 @@ const lines=JSON.parse(fs.readFileSync(path.join(ROOT,'stealth/voice/lines.json'
 const none={gain:{setTargetAtTime(){}}},rows=[],r1=v=>+v.toFixed(2);
 (async()=>{for(let i=0;i<ctx.Hush.levels.length;i++)for(let s=1;s<=seeds;s++){
   ctx.W.seed(s*7919+i);let g;const at=o=>{const f=o.follow;if(f&&f.id)return f.id;let b=null,d=.6;for(const q of g.w?.guards||[]){const e=Math.hypot(q.x-(f||o).x,q.z-(f||o).z);if(!q.off&&e<d){d=e;b=q.id;}}return b;};
-  const mixer={clips:Object.fromEntries(Object.entries(ready).map(([k,v])=>['v:'+k,{duration:v}])),ctx:{currentTime:0},fader:none,srcs:new Set(),enter(){},frame(){},
+  const mixer={clips:Object.fromEntries(Object.entries(ready).map(([k,v])=>['v:'+k,{duration:v}])),ctx:{currentTime:0},fader:none,srcs:new Set(),click(o={}){const m=g.w.me,p=o.follow||o;rows.push({k:'play',lv:i,seed:s,t:r1(g.t),n:'click',own:p.x===undefined,flat:false,x:r1(p.x??m.x),z:r1(p.z??m.z),g:o.g,ref:o.ref,skill:o.skill,facing:o.facing,h:m.h??m.a,me:[r1(m.x),r1(m.z)],who:null,by:p.x===undefined?'me':'listener',dur:.02});return{answers:[]}},enter(){},frame(){},
     play(n,o={}){const w=g.w,p=o.follow||o;const e={k:'play',lv:i,seed:s,t:r1(g.t),n,own:!!o.fix,flat:!!o.flat,x:r1(p.x||0),z:r1(p.z||0),g:o.g,rate:o.rate,who:o.fix||o.flat?null:at(o),dur:mixer.clips[n]?.duration,loop:!!o.loop};rows.push(e);return {stop(){e.end=r1(g.t);},dur:1,set level(v){},get level(){return 1;}};}};
   g=new ctx.Hush.Game({mixer,lines,store:{stones:i>1?2:0,boots:i>2?.6:1}});const p=new ctx.Player(g,{care:.8,slip:.25,wander:1,ease:1});
   let done=false,err=null,next=0;g.load(i).then(()=>done=true,e=>err=e);const dt=1/30;

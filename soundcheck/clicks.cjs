@@ -14,6 +14,9 @@ for(const [n,r] of Object.entries({cupboard:box(1.2,1.2),small:box(3,4),room:box
   if(Z>1)for(const d of [1.5,4,12])if(Z*.9>d/2){add(`${n}, somebody ${d} m off`,R(r),0,d/2,0,{x:0,z:-d/2})}}
 let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
 for(const M of MAPS)for(const [name,world] of Object.entries(JSON.parse(fs.readFileSync(M))))for(let k=0;k<EACH;k++)jobs.push({name:`${path.basename(M,'.json')} ${name} #${k+1}`,world,pick:[rnd(),rnd(),rnd(),rnd()],o:k%4===3?{him:true}:k%4===2?{skill:1}:{}});
+/* CUES: what cues-hush.cjs wrote, with the first map file from the same game: every click where it was really made in play, 40 from each place */
+if(process.env.CUES){jobs.length=0;const W=Object.entries(JSON.parse(fs.readFileSync(MAPS[0]))),B={};for(const l of fs.readFileSync(process.env.CUES,'utf8').trim().split('\n')){const r=JSON.parse(l);if(r.n==='click')(B[r.lv+r.by]||=[]).push(r)}
+  for(const L of Object.values(B)){const n=Math.max(1,L.length/+(process.env.EACH||40));for(let k=0;k<L.length;k+=n){const r=L[Math.floor(k)],[name,world]=W[r.lv],his=r.by!=='me';jobs.push({name:`${name} ${r.seed}:${Math.round(r.t)} s, ${Math.hypot(r.x-r.me[0],r.z-r.me[1]).toFixed(1)} m`,world,at:[...r.me,r.h||0],o:his?{x:r.x,z:r.z,facing:r.facing,guide:true,ref:r.ref,g:r.g,wet:1}:{skill:r.skill,g:r.g,wet:1}})}}}
 const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','text/html');return r.end('<script src="pb3d/pb3d.js"></script><script src="pb3d/world.js"></script>')}
   fs.readFile(path.join(DIR,path.normalize(q.url.split('?')[0]).replace(/^\/pb3d/,'')),(e,b)=>{r.statusCode=e?404:200;r.setHeader('content-type',type[path.extname(q.url)]||'application/octet-stream');r.end(b)})}).listen(0,async()=>{
   const b=await chromium.launch(),rows=[];let next=0;

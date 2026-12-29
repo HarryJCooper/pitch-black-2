@@ -6,13 +6,13 @@
    and what is the longest you wait for one? Keys count for little: they are short, quiet and come with the steps.
    FAIL  steps (and keys) only, or a voice only once they have heard you.   WEAK  something, but under half the time or a wait of over 12 s."""
 import json,sys,re,collections as C
-STEP=re.compile(r'^(boot\d|slap\d|st_|step\d)');KEYS=re.compile(r'^(warden_keys|warden_turn)');FRESH,WAIT=6,12;NEAR=float(sys.argv[sys.argv.index('--near')+1]) if '--near' in sys.argv else 16
+STEP=re.compile(r'^(boot\d|guard_leather|slap\d|st_|step\d)');KEYS=re.compile(r'^(warden_keys|keys_jangle|warden_turn)');FRESH,WAIT=6,12;NEAR=float(sys.argv[sys.argv.index('--near')+1]) if '--near' in sys.argv else 16
 def load(f):
     runs=C.defaultdict(list)
     for l in open(f):
         r=json.loads(l);runs[(r['lv'],r['seed'])].append(r)
     return runs
-def ident(n):return bool(re.match(r'v:|v_',n) or re.search(r'whistle|hum|radio|cough|static|chatter',n))
+def ident(n):return bool(re.match(r'v:|v_',n) or re.search(r'whistle|hum|radio|dog|cough|static|chatter',n))
 def grp(w):return re.sub(r' \d+$','',w)   # episode 2: the same place, whichever warden
 def study(runs):
     G=C.defaultdict(lambda:C.Counter());meta={};waits=C.defaultdict(list);kinds=C.defaultdict(C.Counter)
