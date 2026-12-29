@@ -73,7 +73,7 @@ class World{
     const L=this.L;
     return {rooms,doors:this.doors.map((d,i)=>({id:'d'+i,a:d.a,b:d.b,x:d.x,z:d.z,w:d.w,...(d.high?{high:d.high}:{}),kind:d.kind,open:d.kind==='curtain'?0:d.ajar,mat:d.kind==='curtain'?'cloth':mat(d.mat||'wood'),...(d.swing?{swing:d.swing,hinge:d.hinge||0}:{})})),
       props:this.props.map(p=>({x:p.x,z:p.z,mat:mat(p.mat),occ:p.occ,high:p.low?1:p.high||2.6})),patches:this.patches.map(p=>({x:p.x,z:p.z,floor:mat(p.floor)})),
-      curves:L.curves||[],domes:L.domes||[],answers:L.answers||[],rule:L.rule||null};
+      curves:L.curves||[],domes:L.domes||[],answers:L.answers||[],rule:L.rule||null,...(L.over?{stairs:[{x:L.over.x,z:L.over.foot,w:L.over.w,top:L.over.spot({x:L.over.x,z:L.over.head})}]}:{})};
   }
   get space(){ // the same sums with no sound, for everybody who listens
     const s=this._s||(this._s=new PBSpace.Space(this.scene(),1),this._o=this.doors.map(d=>d.ajar),this._s);
@@ -81,24 +81,21 @@ class World{
   }
   // How much of a sound of 1 at a metre gets from one point to another, echoes and all.
   carries(q,p,rooms=.2){const s=this.space;return Math.sqrt(s.level(s.from(p),{x:q.x,z:q.z,under:q.under||0},rooms).e);}
-  /* A room upstairs. The map is flat, so a floor above is a room further on, and L.over says what is under it: {up: the room, spot: p => the point below}.
-     The stair doubles back, so the way on is back over the room you came from. spot works both ways. */
-  up(p){const o=this.L.over;return !!o&&(p.room||this.roomAt(p.x,p.z))===o.up;}
-  through(a,b){ // where a is, through the boards, for somebody at b. 1: over his head, -1: under his feet
-    const o=this.L.over;if(!o)return null;const A=this.up(a),B=this.up(b);if(A===B)return null;
-    const p=o.spot(A?a:b),k=this.roomAt(p.x,p.z);if(!k||!o.down.includes(k)||!o.down.includes((A?b:a).room||this.roomAt((A?b:a).x,(A?b:a).z)))return null;
-    const q=A?p:o.spot(a);return{x:q.x,z:q.z,storey:A?1:-1};
-  }
-  boards(at,g,foot){ // the same sums from below, whichever of them is up there. Only a foot on the boards shakes them
-    const t=this.through(at,g);if(!t)return 0;const s=this.space,up=t.storey>0,q=up?t:this.L.over.spot(g),b=up?g:at;return s.level(s.from({x:b.x,z:b.z}),{x:q.x,z:q.z,storey:1,impact:up&&foot},.2).e;
-  }
+  /* A room upstairs. The map is flat, so a floor above is a room further on: L.over says which, and spot(p) gives the point under it on the floor below, or the other way round.
+     The stair doubles back, so the way on is over the room you came from. Its last few steps, from z: foot to z: head, are where one floor turns into the other. */
+  climb(p){ // 0: below, 1: above
+    const o=this.L.over;if(!o)return 0;const k=p.room||this.roomAt(p.x,p.z);return k===o.up?1:k===o.stair?clamp((o.foot-p.z)/(o.foot-o.head),0,1):0;}
+  below(p){const n=this.climb(p),o=this.L.over;return n?{...o.spot(n<1?{x:p.x,z:o.head-.5}:p),storey:n}:{x:p.x,z:p.z,storey:0};} // where somebody is, as heard from downstairs
+  boards(a,b,foot){ // between somebody upstairs and somebody down: the same sums whichever of them listens. Only a foot on the boards shakes them
+    const up=this.climb(a)>this.climb(b),hi=up?a:b,lo=up?b:a,s=this.space;return Math.sqrt(s.level(s.from({x:lo.x,z:lo.z}),{...this.below(hi),impact:up&&!!foot},.2).e);}
+  floors(a,b){const o=this.L.over;if(!o)return false;const A=this.climb(a),B=this.climb(b);return !A&&B>0||!B&&A>0;}
   // ---- being heard
   cover(at){ // how much louder noises hide a small one, at this pair of ears
     let m=0;for(const k of this.masks)if(k.level){const c=k.ref*this.carries(k,at,.8);m+=k.level*c/(c+1);}return m;
   }
   // Someone with their back to you hears a little less.
   back(at,g){return 1-.2*(1-Math.cos(Math.atan2(at.x-g.x,-(at.z-g.z))-(g.facing||0)));}
-  reach(at,g,loud){return loud*W.keen*(g.ears||1)*this.back(at,g)*(this.L.over?Math.hypot(this.carries(at,g),Math.sqrt(this.boards(at,g,true))):this.carries(at,g))/(1+7*this.cover(g))/(this.wet(g)?1.8:1);}
+  reach(at,g,loud,kind){return loud*W.keen*(g.ears||1)*this.back(at,g)*(this.floors(at,g)?this.boards(at,g,kind!=='click')*(kind==='stone'?this.L.over.knock:1):this.carries(at,g))/(1+7*this.cover(g))/(this.wet(g)?1.8:1);}
   wet(g){return !!this.L.rain&&!!REV[this.rooms[g.room||this.roomAt(g.x,g.z)]?.rev]?.open;} // rain in his ears // above 1: heard. The number says how clearly
   noise(x,z,loud,kind='step',o={}){
     const mine=x===this.me.x&&z===this.me.z,at={x,z,room:this.roomAt(x,z,this.me.room),under:mine?this.me.under||0:0};
@@ -177,7 +174,7 @@ class World{
   update(dt){
     this.t+=dt;for(const d of this.doors)if(d.open&&d.ajar<1)d.ajar=Math.min(1,d.ajar+dt*.5);for(const k of this.masks)k.update?.(dt,this);
     // One pair of ears a frame: working out what reaches somebody across a big echoing room is not quick on a phone.
-    for(let n=this.todo.length>6?3:1;n>0&&this.todo.length;n--){const {g,at,loud,kind}=this.todo.shift();if(g.off)continue;const s=this.reach(at,g,loud);if(s>1)g.hear({x:at.x,z:at.z,room:at.room,s,kind});}
+    for(let n=this.todo.length>6?3:1;n>0&&this.todo.length;n--){const {g,at,loud,kind}=this.todo.shift();if(g.off)continue;const s=this.reach(at,g,loud,kind);if(s>1)g.hear({x:at.x,z:at.z,room:at.room,s,kind});}
     for(const g of this.guards)if(!g.off)g.update(dt);
   }
 }

@@ -19,11 +19,11 @@ class Mixer{
     const r=world.L.rain;this.rain?.stop(.4);this.rain=r?PBRain.fall(this.pb,{hard:r.hard??.5,g:r.g??1,cover:0}):null;this.rainG=r?.g??1;
   }
   play(n,o={}){
-    // Somebody on another floor is heard twice: down the stairs, like anyone, and through the boards.
+    /* Somebody upstairs is one sound over your head and down the stairs. Once you are up there too it is an ordinary sound in the room, and as you climb the one gives way to the other. */
     const w=this.world,f=o.follow,at=f||o;
-    if(w?.L.over&&!o.flat&&!o.fix&&(f||!o.loop)&&(o.loop||w.through(at,w.me))){
-      const spot=w.L.over.spot,t=w.through(at,w.me)||{...spot(at),storey:1},g=f&&{get x(){return spot(f).x;},get z(){return spot(f).z;},get facing(){return f.facing==null?undefined:f.facing+Math.PI;}};
-      const twin=new Src(this,n,{...o,x:t.x,z:t.z,follow:g||undefined,storey:t.storey,plain:false}),s=new Src(this,n,o);s.twin=twin;twin.twinOf=s;twin.real=f;return s;}
+    if(w?.L.over&&!o.flat&&!o.fix&&(f||!o.loop&&w.climb(at))&&(f&&o.loop||w.climb(w.me)<1)){
+      const spot=()=>w.below(at),q=spot(),g=f&&{get x(){return spot().x;},get z(){return spot().z;},get facing(){return f.facing==null?undefined:f.facing+Math.PI*(w.climb(f)>.5?1:0);}};
+      const s=new Src(this,n,{...o,upper:0}),t=new Src(this,n,{...o,x:q.x,z:q.z,follow:g||undefined,storey:q.storey,upper:1});s.twin=t;t.from=at;return s;}
     return new Src(this,n,o);
   }
   frame(dt,talking,others){
@@ -39,7 +39,7 @@ class Mixer{
 }
 class Src{
   constructor(M,n,o){
-    Object.assign(this,{n,x:0,z:0,y:0,g:1,ref:3,wet:.6,rate:1,loop:false},o);this.M=M;this._level=o.level??1;this.at=undefined;
+    Object.assign(this,{n,x:0,z:0,y:0,g:1,ref:3,wet:.6,rate:1,loop:false},o);this.M=M;this._level=o.level??1;this.at=undefined;const sh=this.share();this.shared=sh;
     const ctx=M.ctx,b=M.clips[n];if(!b){this.dur=0;this.dead=true;if(!n.startsWith('v:'))(M.missing||=new Set()).add(n);return;}
     this.dur=b.duration/this.rate;const s=this.s=ctx.createBufferSource();s.buffer=b;s.playbackRate.value=this.rate;let node=s;
     if(this.loop){s.loop=true;const l=b.loop||b.duration;if(l<b.duration-.02){s.loopStart=.12;s.loopEnd=.12+l;}}
@@ -47,7 +47,7 @@ class Src{
     const at=ctx.currentTime+(o.delay||0),off=this.loop?W.rand()*(b.loop||b.duration)*.9:(o.offset||0);
     if(this.flat){this.vol=M.G(this.g,M.direct);node.connect(this.vol);}
     else{
-      const near=Math.max(1,this.ref*.55),say=!!o.voice,p={x:this.x,z:this.z,y:EAR+this.y,g:this.g*.8*this._level,ref:near,wet:this.wet*1.15,plain:say&&(o.maxOcc??.8)<.85&&o.plain!==false,voice:say,under:o.under,echo:o.echo??1,hum:o.hum,answered:o.answered,width:o.width||0,travel:o.travel||0,...(o.storey?{storey:o.storey,impact:o.impact}:{})};
+      const near=Math.max(1,this.ref*.55),say=!!o.voice,p={x:this.x,z:this.z,y:EAR+this.y,g:this.g*.8*this._level*sh,ref:near,wet:this.wet*1.15,plain:say&&(o.maxOcc??.8)<.85&&o.plain!==false,voice:say,under:o.under,echo:o.echo??1,hum:o.hum,answered:o.answered,width:o.width||0,travel:o.travel||0,...(o.storey?{storey:o.storey,impact:o.impact}:{})};
       const tap=M.G(1);node.connect(tap);node=tap;
       if(this.fix)this.e=M.pb.mine(node,{...p,ref:1,x:this.x,y:this.y,z:this.z,g:this.g*.62});
       else{if(this.follow){p.x=this.follow.x;p.z=this.follow.z;if((say||this.facing)&&this.follow.facing!=null){p.follow=this.follow;p.facing='follow';p.turned=this.turned??(say?.35:1);}}this.e=M.pb.play(node,p);}
@@ -55,10 +55,11 @@ class Src{
     }
     M.srcs.add(this);s.onended=()=>{this.dead=this.done=true;M.srcs.delete(this);this.e?.end();this.vol?.disconnect();};s.start(at,off);
   }
+  share(){if(this.upper===undefined)return 1;const c=this.M.world.climb(this.M.world.me);return this.upper?Math.cos(c*Math.PI/2):Math.sin(c*Math.PI/2);}
   get level(){return this._level;}
-  set level(v){const at=v*(this.loop?this.M?.room??1:1);if(v&&Math.abs(at-(this.at??-1))<.004||!v&&!this.at&&this.at!==undefined)return;this._level=v;this.at=at;if(!this.dead)this.e?.volume(this.g*.8*at,.1);}
+  set level(v){const at=v*(this.loop?this.M?.room??1:1)*this.share();if(this.twin)this.twin.level=v;if(v&&Math.abs(at-(this.at??-1))<.004||!v&&!this.at&&this.at!==undefined)return;this._level=v;this.at=at;if(!this.dead)this.e?.volume(this.g*.8*at,.1);}
   get d(){const m=this.M.world.me;return this.fix?0:hyp(this.x-m.x,this.z-m.z);}
-  follow_(){const f=this.follow;if(this.twinOf&&this.loop&&this.real){const t=this.M.world.through(this.real,this.M.world.me);if(t)this.e.storey=t.storey;this.level=t?this.twinOf.level:0;}if(f){this.x=f.x;this.z=f.z;}if(this.e&&!this.fix){this.e.x=this.x;this.e.z=this.z;}}
+  follow_(){const f=this.follow;if(this.upper!==undefined&&this.e){if(this.from)this.e.storey=this.M.world.below(this.from).storey;const k=this.share();if(Math.abs(k-(this.shared??-1))>.01){this.shared=k;const v=this._level;this.at=undefined;this.level=v;}}if(f){this.x=f.x;this.z=f.z;}if(this.e&&!this.fix){this.e.x=this.x;this.e.z=this.z;}}
   stop(f=.08){this.twin?.stop(f);if(this.dead||this.stopping)return;this.stopping=true;const t=this.M.ctx.currentTime,g=(this.e?.level||this.vol).gain;g.cancelScheduledValues(t);g.setTargetAtTime(0,t,f/3);try{this.s.stop(t+f*1.7+.02);}catch{}this.dead=true;this.M.srcs.delete(this);}
 }
 /* The way out to your ears: a little gluing, then a ceiling nothing goes through. */

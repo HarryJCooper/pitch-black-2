@@ -10,7 +10,7 @@ class Player{
   goals(){ // where to go in each place, in order. Anything marked extra is worth finding, not needed
     return [
       [{p:[0,.2],wait:5},{p:[2.6,-.9],wait:2},{p:[0,-3.2]},{p:[0,-6.4],wait:7},{p:[-4,-8.5],extra:1,wait:1},{p:[7.4,-8.5],wait:2},{p:[8,-15.4],wait:8},{p:[9.6,-28.2],extra:1},{p:[4.4,-18.2],wait:7},{p:[-5,-18.4],wait:1},{p:[-14.4,-18.2],wait:2},{p:[-17.4,-18.4]},{p:[-20.8,-18.6],wait:5},{p:[-22,-10.4],wait:1},{p:[-26.6,-9.8],extra:1,wait:1},{p:[-35,-10.4]},{p:[-35.6,-20.6],wait:1},{p:[-41,-21]}],
-      [{p:[-2,-6.6],click:2,wait:2},{p:[9.8,-7.2],extra:1,click:1},{p:[-11,-10.8],extra:1},{p:[-3,-14],click:1},{p:[.5,-15]},{until:g=>g.L.digging,still:1},{wait:2.5},{p:[0,-20]},{p:[-.6,-21],wait:3},{p:[-.7,-27.6]},{p:[0,-30.6],click:1,wait:3},{p:[1.4,-41.4],wait:1},{p:[-5,-42]},{p:[-12.4,-42]},{p:[-13.6,-48]}],
+      [{p:[-2,-6.6],click:2,wait:2},{p:[9.8,-7.2],extra:1,click:1},{p:[-11,-10.8],extra:1},{p:[-3,-14],click:1},{p:[.5,-15]},{until:g=>g.L.digging,still:1},{wait:2.5},{lure:1,extra:1},{p:[0,-20]},{p:[-.6,-21],wait:3},{p:[-.7,-27.6]},{p:[0,-30.6],click:1,wait:3},{p:[1.4,-41.4],wait:1},{p:[-5,-42]},{p:[-12.4,-42]},{p:[-13.6,-48]}],
       [{p:[0,-15.6],click:1,wait:4},{p:[0,-18.2],wait:3},{p:[8.4,-20.4]},{p:[12,-26.5],extra:1},{p:[8.4,-27]},{p:[8.4,-34]},{p:[-5.6,-34.4]},{p:[-6,-42],wait:1},{p:[-6,-47.8],wait:5},{p:[-6,-50.6]},{p:[-10.6,-56],click:1},{p:[-10.6,-64]},{p:[-3,-68]},{p:[0,-74.5]}],
       [{p:[0,-5.6],wait:9},{p:[-5.5,-8.4],wait:2},{p:[-6.6,-13]},{p:[-9.4,-13],wait:3},{p:[-17,-9.4],extra:1},{p:[-17,-17.2]},{door:2},{p:[-17,-20.4]},{p:[-17.6,-24.2],wait:1},{use:'mangle'},{p:[-13.2,-20.2]},{door:3},{p:[-13.4,-26.6],wait:3},{until:g=>g.w.guards.some(q=>q.id==='gate'&&q.x<-12)||g.t>(g.w0??=g.t+25)},{p:[-10.6,-21]},{p:[0,-21.3]},{p:[5.6,-21.4]},{p:[12.4,-20]}],
       [{p:[0,-1.4],wait:7},{p:[1,-4.6]},{p:[2,-13],wait:1},{under:1},{p:[3,-26.5]},{under:0},{p:[4.6,-29.4],wait:4},{p:[5,-32]},{p:[5,-41.6],wait:5,click:1},{p:[5,-47.4]},{under:1},{p:[6,-61.4]},{under:0},{wait:5},{under:1},{p:[14.2,-73.4]},{p:[17.6,-74]},{p:[25,-74]}],
@@ -57,6 +57,8 @@ class Player{
     if(q.under!==undefined){if(!!m.under===!!q.under)this.next(q);else if(!q.under||m.air>.9){g.taps.push('I');this.waitT=.4;}return;}
     if(q.ring&&g.i===9&&!this.going&&(this.idle||0)>2.5&&!g.stone&&g.masks.ring.level<.12&&g.t>(this.thrown||0)+4){this.thrown=g.t;g.taps.push(w.stones?'T':'I');this.waitT=1.2;return;}
     if(q.stone){if(w.stones){const a=this.turnTo(m.x-4,m.z);if(Math.abs(a)>.5){k[a<0?'L':'R']=true;return;}g.taps.push('T');}this.waitT=2.4;this.next(q);return;}
+    if(q.lure){this.next(q);if(w.stones)this.plan.unshift({p:[-1.5,-12.4]},{south:1},{p:[-5.4,-15.4]},{until:g=>{const N=g.G.night;q.t??=g.t;return N.room==='hall'&&N.z>-11||g.t-q.t>30;}});return;}
+    if(q.south){this.aim={h:Math.PI};this.next(q);return;}
     if(q.click&&!q.p){g.taps.push('C');this.next(q);return;}
     if(q.hide){this.next(q);return;}
     if(q.answer){if(!g.heard.has('f8_choice')||g.queue.length||g.now)return;this.askT=(this.askT||0)+dt;if(this.askT>2.2){if(this.o.answer){this.ck=(this.ck||0)+1;g.taps.push('C');this.waitT=.6;if(this.ck<3)return;}this.next(q);}return;}
