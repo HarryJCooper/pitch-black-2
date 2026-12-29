@@ -255,7 +255,7 @@ class Game{
     const g=e.guard;
     if(e.type==='boot'){
       if(g.silent)return;if(g.boat){this.fx(this.any('slap',8),{x:g.x,z:g.z,room:g.room,y:-1.4,g:.9,ref:6,rate:rnd(.55,.7)});this.fx('creak',{x:g.x,z:g.z,room:g.room,y:-1,g:.35,ref:5,rate:rnd(.8,1),delay:.5});return;}const quiet=e.floor==='soft'||e.floor==='mud';
-      this.fx(quiet?this.any('st_soft',10):this.any('boot',10),{x:g.x,z:g.z,room:g.room,y:-1.3,g:(quiet?.8:1.25)*(e.fast?1.2:1)*(g.weight||1),ref:4.4,wet:.8,rate:(g.pitch||1)*rnd(.97,1.03),maxOcc:.85});
+      this.fx(quiet?this.any('st_soft',10):this.any('boot',10),{x:g.x,z:g.z,room:g.room,y:-1.3,g:(quiet?.8:1.25)*(e.fast?1.2:1)*(g.weight||1),ref:4.4,wet:.8,rate:(g.pitch||1)*rnd(.97,1.03),maxOcc:.85,impact:true});
       if(e.floor==='wet')this.fx(this.any('slap',8),{x:g.x,z:g.z,room:g.room,y:-1.3,g:.7,ref:4,wet:.8,rate:rnd(.8,.95)});
       g.keyT=(g.keyT||2)-1;if(g.keyT<=0&&g.keys!==undefined){g.keyT=Math.floor(rnd(2,4));this.fx('warden_keys'+g.keys,{x:g.x,z:g.z,room:g.room,y:-.4,g:.55,ref:3.6,wet:.4});}
     }else if(e.type==='turn')this.fx('warden_turn',{x:g.x,z:g.z,room:g.room,y:-1,g:e.soft?.35:.9,ref:4.5,wet:.6});

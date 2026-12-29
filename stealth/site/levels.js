@@ -4,7 +4,7 @@
 {
 const {hyp,rnd,clamp,pick}=W,S=Hush.levels,PI=Math.PI;
 const box=(x0,x1,z0,z1)=>({x:[x0,x1],z:[z0,z1]});
-const room=(a,rev,floor,wall='stone')=>({...a,rev,floor,wall});
+const room=(a,rev,floor,wall='stone',air)=>({...a,rev,floor,wall,...(air?{air}:{})});
 /* The one sound that says which place this is, a source of it in every room, so no doorway takes it away. */
 const theme=(n,g,ref,rooms,o={})=>Object.entries(rooms).filter(([k])=>!(o.skip||[]).includes(k)).map(([k,q],i)=>({n,room:k,x:(q.x[0]+q.x[1])/2+.3,z:(q.z[0]+q.z[1])/2-.4,y:2,g:g*(o.per?.[k]??1),ref,wet:.7}));
 /* A machine that breathes: loud, then quiet, over and over. */
@@ -72,13 +72,15 @@ S.push({title:'Under the rubble',make(){
 // ------------------------------------------------------------ 2. a space, an echo, and standing still
 S.push({title:'The fallen hall',make(){
   const L={way:{x:-13.6,z:-48.6,room:'ramp'},start:[0,2.6,0],hint:'h_stop',
-    rooms:{pocket:room(box(-2,2,0,4),'rubble','grit'),hall:room(box(-7,7,-17,0),'hall','grit'),office:room(box(7,12,-9,-4),'chapel','wood','wood'),store:room(box(-13,-7,-15,-9),'tile','tile','tile'),stair:room(box(-2.2,2.2,-29,-17),'stair','stone'),desks:room(box(-16,4,-43,-29),'archive','wood','wood'),ramp:room(box(-16,-11,-51,-43),'tunnel','stone')},
+    // The desks are upstairs, over the hall: the stair doubles back, and somebody is walking about up there.
+    over:{up:'desks',down:['hall','office','stair','store','pocket'],spot:p=>({x:-p.x-2.2,z:-p.z-46})},
+    rooms:{pocket:room(box(-2,2,0,4),'rubble','grit'),hall:room(box(-7,7,-17,0),'hall','grit','stone',{above:'wood'}),office:room(box(7,12,-9,-4),'chapel','wood','wood',{above:'wood'}),store:room(box(-13,-7,-15,-9),'tile','tile','tile'),stair:room(box(-2.2,2.2,-29,-17),'stair','stone'),desks:room(box(-16,4,-43,-29),'archive','wood','wood'),ramp:room(box(-16,-11,-51,-43),'tunnel','stone')},
     doors:[{a:'stair',b:'desks',x:0,z:-29,dir:'ns',w:1.8},{a:'desks',b:'ramp',x:-13.6,z:-43,dir:'ns',w:1.8},{a:'pocket',b:'hall',x:0,z:0,dir:'ns',w:1,high:.7},{a:'hall',b:'office',x:7,z:-6.5,dir:'ew',w:1.4},{a:'hall',b:'store',x:-7,z:-12,dir:'ew',w:1.4},{a:'hall',b:'stair',x:0,z:-17,dir:'ns',w:2}],
     props:[{...box(-3.6,-1.2,-9.2,-7.6),mat:'stone'},{...box(2.4,4.2,-13.4,-12),mat:'stone'},{...box(-4.6,-3,-40,-32),mat:'wood',occ:.75},{...box(-10.6,-9,-40.4,-31),mat:'wood',occ:.75}],
     patches:[{...box(-9,-4.6,-34,-29),floor:'glass'},{...box(-16,-10.6,-37,-34),floor:'glass'}],
     sounds:[{n:'ns_pipe_drip',x:4.5,z:-3,y:-1,g:.35,ref:2},{n:'pipe_steam',x:-6.4,z:-4,y:.4,g:.42,ref:2.2},{n:'draft',x:-13.6,z:-50,y:1,g:0.17,ref:7},{n:'ward_clock',x:3.4,z:-41,y:.6,g:.6,ref:4},{n:'gust',x:-13.6,z:-52,y:2,g:.16,ref:5},{n:'chapel_drops',x:-11,z:-13,y:-1,g:.6,ref:2.6},{n:'ward_clock',x:11.4,z:-5,y:.6,g:.7,ref:3}],
     items:[stone('tin',10.6,-7.6,2),stone('gravel',-11.4,-10.4,2)],
-    guards:[{id:'dunn',who:'dunn',x:.6,z:-27,off:true,keys:1,pitch:1.06,speed:1.15,grace:1},{id:'listener',who:'charlie',x:1.5,z:-23.4,off:true,silent:true,mute:true,deaf:true},{id:'night',who:'brute',tune:'whistle',off:true,x:-6.8,z:-36,keys:0,pitch:.86,weight:1.1,ears:.9,route:[{x:-6.8,z:-31},{x:-6.8,z:-41.6},{x:-1.4,z:-41.6},{x:-6.8,z:-41.6}],wait:[1.6,3]}],
+    guards:[{id:'dunn',who:'dunn',x:.6,z:-27,off:true,keys:1,pitch:1.06,speed:1.15,grace:1},{id:'listener',who:'charlie',x:1.5,z:-23.4,off:true,silent:true,mute:true,deaf:true},{id:'night',who:'brute',tune:'whistle',off:true,x:-6.8,z:-36,keys:0,pitch:.86,weight:1.1,ears:.9,route:[{x:-1.4,z:-31.2},{x:-6.8,z:-31.2},{x:-6.8,z:-41.6},{x:-1.4,z:-41.6}],wait:[1.6,3]}],
     masks:[{id:'dig',x:-.6,z:2.6,ref:9}],
     checks:[[0,2.6,0]]};
   L.tick=(g,dt)=>{
@@ -111,8 +113,11 @@ S.push({title:'The fallen hall',make(){
     D.home={x:-.4,z:1.8,i:0};D.brain=()=>{L.digging=D.state==='post';if(!L.digging)g.masks.dig.level=0;return false;};D.state='post';D.route=[];
     await g.talk([['d1_d',D]]);L.shovel=.2;L.beat=0;L.digging=true;await g.wait(3.2);
     C.off=false;g.nudge('f_dig',7,()=>m.room==='hall');
+    /* Boots overhead. They come to the head of the stairs and go away again, and that is when to climb. If you are heard from up there, or throw something, this one comes down to look, and passes you.
+       It is only the second place, so nobody is caught by a sound below, only by walking into them. */
+    const N=g.G.night;N.off=N.startOff=false;N.state='patrol';
+    N.onHear=n=>{if(n.kind==='stone'||w.up({x:n.x,z:n.z,room:n.room})||hyp(n.x-N.x,n.z-N.z)>2.1)return false;if(N.state==='search'&&!N.nearly){N.nearly=true;N.say('near');}return true;};
     await g.until(()=>m.room==='stair'&&m.z<-18.2);g.checks.push([0,-18.4,0]);g.check=g.checks.length-1;
-    g.G.night.off=g.G.night.startOff=false;
     // Someone who doesn't walk, or talk, or dig.
     for(let k=0;k<3;k++)g.fx('click3',{follow:C,y:.2,g:.8,ref:4,wet:1.2,delay:k*.30});
     await g.wait(1.4);await g.finn('f_stairs',{urgent:true});
