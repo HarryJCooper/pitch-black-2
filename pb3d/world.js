@@ -125,7 +125,7 @@ const PBSpace=(()=>{
     #cut(a,b,x,z,m){let s=0,e=1;for(const [p,q,lo,hi] of [[a.x,b.x,x[0]+m,x[1]-m],[a.z,b.z,z[0]+m,z[1]-m]]){const d=q-p;if(Math.abs(d)<1e-9){if(p<lo||p>hi)return null}else{const u=(lo-p)/d,v=(hi-p)/d;s=Math.max(s,Math.min(u,v));e=Math.min(e,Math.max(u,v));if(s>e)return null}}return[s,e]}
     #blocks(p,a,b){if(p.part===0)return null;const c=this.#cut(a,b,p.x,p.z,0);if(!c)return null;const y=(u=>(a.y??EAR)+((b.y??EAR)-(a.y??EAR))*u);return Math.min(y(c[0]),y(c[1]))<p.high?c:null}
     /* a line that only clips the edge of an opening is not behind a wall yet. How much of one it meets, 0 to 1 */
-    #whole(x,z,deep){let near=3,by=null;for(const d of this.doors){if(Math.abs((d.across==='x'?z:x)-d.mid)>deep/2+.4)continue;const k=hyp(Math.max(d.box.x[0]-x,0,x-d.box.x[1]),Math.max(d.box.z[0]-z,0,z-d.box.z[1]));if(k<near){near=k;by=d}}for(const o of this.edges)if(o.wall){const k=hyp(o.x-x,o.z-z);if(k<near){near=k;by=o}}return{w:Math.min(1,Math.max(deep/.6,near/.3)),by,more:15*Math.max(0,near-1)}}
+    #whole(x,z,deep){let near=3,by=null;for(const d of this.doors){if(d.bare||Math.abs((d.across==='x'?z:x)-d.mid)>deep/2+.4)continue;const k=hyp(Math.max(d.box.x[0]-x,0,x-d.box.x[1]),Math.max(d.box.z[0]-z,0,z-d.box.z[1]));if(k<near){near=k;by=d}}for(const o of this.edges)if(o.wall){const k=hyp(o.x-x,o.z-z);if(k<near){near=k;by=o}}return{w:Math.min(1,Math.max(deep/.6,near/.3)),by,more:15*Math.max(0,near-1)}}
     /* everything a straight line passes through: null if a wall or object is in the way, otherwise the doorways it uses. through: list the walls instead of giving up */
     see(a,b,through){const parts=[],doors=[],walls=[],len=hyp(a.x-b.x,a.z-b.z)||1e-6;
       for(const p of this.props){const c=this.#blocks(p,a,b);if(c){if(!through)return null;walls.push({mat:p.mat,deep:.4,k:(p.occ??1)*(p.part??1),by:p,w:clamp((c[1]-c[0])*len/Math.min(.4,p.x[1]-p.x[0],p.z[1]-p.z[0]),0,1)})}}
@@ -169,7 +169,7 @@ const PBSpace=(()=>{
     #astray(a,n,b){const more=Math.max(0,hyp(a.x-n.x,a.z-n.z)+hyp(b.x-n.x,b.z-n.z)-hyp(a.x-b.x,a.z-b.z));return F.map(f=>Math.min(34,6+10*Math.log10(1+40*more*f/343)))}
     /* The loss along a whole path: every opening it goes through and every thing it goes round, each worked out between the one before and the one after. A thing that turns out not to be in the way of its neighbours only counts for how closely it is missed.
        links: {o: the thing, a: where the path meets it, b: where it leaves it}. odd: the path goes a silly way round, so use it only if there is no other */
-    #along(a,links,b){const L=[...links],only=[];let odd=0,far=null;
+    #along(a,links,b){const L=links.filter(l=>!l.o.bare),only=[];let odd=0,far=null;
       for(let i=0;i<L.length;i++){const o=L[i].o,p=L[i-1]?.b||a,n=L[i+1]?.a||b;/* out to an opening and back into the same room is no way at all */if(o.span){const x=o.across==='x';if(((x?p.z:p.x)-o.mid)*((x?n.z:n.x)-o.mid)<=1e-6)continue;odd+=58;far=[p,L[i].a,n];L.splice(i,1);i=-1;continue}if(this.#needs(p,o,n))continue;odd+=8;if(!this.see(p,n)){odd+=50;far=[p,L[i].a,n]}only.push(L.splice(i,1)[0]);i=-1}
       const loss=far?this.#astray(...far):[0,0,0];const turns=[];L.forEach((l,i)=>{turns.push(this.#bend(L[i-1]?.b||a,l.o,L[i+1]?.a||b,true));for(let k=0;k<3;k++)loss[k]+=l.o.loss?.[k]||0});
       if(!far)for(const l of only){let i=0;const at=q=>hyp(q.x-a.x,q.z-a.z);while(i<L.length&&at(L[i].a)<at(l.a))i++;turns.push(this.#bend(L[i-1]?.b||a,l.o,L[i]?.a||b))}return{loss,odd,turns}}
