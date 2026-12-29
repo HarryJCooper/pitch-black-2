@@ -135,12 +135,15 @@
   /* Everything a place needs before anyone is in it. ready() does the slow part of it beforehand, a room at a time between frames. */
   let coming=null;
   function plan(name,options){
-    const p={name,...PLACES[name](options),rain:options?.rain||0},up=prepare(PB.ctx).up;
+    const p={name,...PLACES[name](options),map:options?.map,brief:options?.brief,key:options?.key,rain:options?.rain||0},up=prepare(PB.ctx).up;
     p.spec={...p.world,rooms:ringing(p.world.rooms,up),listener:{x:0,z:0,h:0}};p.up=up;return p;
   }
   async function ready(name,options){
     if(!PLACES[name]||!allowed(name.split('-')[0]))return;
-    try{const p=plan(name,options),stub={ctx:PB.ctx,push:1};await PBWorld.World.prototype.prepare.call(stub,p.spec);coming={name,options,p,next:stub.next};}
+    try{const p=plan(name,options),stub={ctx:PB.ctx,push:1};await PBWorld.World.prototype.prepare.call(stub,p.spec);
+      /* and the drops, for every surface that rain will land on */
+      if(p.rain&&globalThis.PBRain)for(const mat of new Set(Object.values(p.spec.rooms).filter(r=>r.open||r.top).flatMap(r=>[r.open?r.floor:r.top,...(r.open==='wood'?['leaves']:[])])))if(mat){await new Promise(r=>setTimeout(r,0));PBRain.patter(PB.ctx,mat,p.rain<.3?0:p.rain<.7?1:2);}
+      coming={name,options,p,next:stub.next};}
     catch(error){coming=null;console.warn('Acoustic world, getting ready:',error);}
   }
   function ringing(rooms,ready){
@@ -214,7 +217,9 @@
     const r=dx*c+dz*n,f=dx*n-dz*c;
     /* anything that never stops, breath and running feet included, gives way to words */
     const way=s.loop&&!s.voiceRole?1-.6*PB.focus:1;
-    return {r,f,d:Math.hypot(r,f),a:Math.atan2(r,f),len:path.gain??path.len,g:way*db(Math.max(0,loss[0])),
+    /* where you are walking to stays within hearing from the far end of a big place: half as quiet, in decibels, as it would be. It still grows all the way there */
+    const lost=db(Math.max(0,loss[0])),held=(place.map||place.brief)&&s.guided>0?Math.pow(Math.max(1e-4,lost*near(path.gain??path.len)),-.5*Math.min(1,s.guided)):1;
+    return {r,f,d:Math.hypot(r,f),a:Math.atan2(r,f),len:path.gain??path.len,g:way*lost*held,
       /* open air dulls a sound gently, the way the rest of the game has it. Corners, doors and walls do the rest */
       cut:Math.min(20000/(1+path.len*.05),cutoff([loss[0],0,Math.max(loss[0],loss[2]-.17*path.len)])),
       y:s.storey?(path.y??1.6)-1.6:s.y*(path.seen===false?.4:1)};
@@ -271,6 +276,8 @@
   }
   /* 30 times a second, before the sounds are placed */
   const frame=guard(mix=>{
+    /* a place that came with its map ends when the game puts the map away */
+    if(place.over||place.map&&PB.map!==place.map){leave();return true;}
     level=mix;world.tick();
     for(const s of PB.srcs)if(s.mode==='self'||s.mode==='bed')send(s,world.ctx);
     return true;
@@ -286,8 +293,9 @@
   /* Any stretch made of plain rectangles and named zones, which is how quietCrossing and walkTo describe theirs. Each zone
      becomes a room, with an opening wherever two of them meet. Walls are guessed from the floor and how bright the zone is
      meant to be; a zone can say better with wall, high, open or dead. */
-  function ground({rects,zones}){
-    const C=.5,cell=new Map(),at=(x,z)=>rects.some(([a,b,c,d])=>x>=a&&x<=b&&z>=c&&z<=d)?zones.findIndex(q=>q.test(x,z)):-1;
+  function ground({rects,zones:named}){
+    const C=.5,inside=(x,z)=>rects.some(([a,b,c,d])=>x>=a&&x<=b&&z>=c&&z<=d),first=(x,z)=>inside(x,z)?named.findIndex(q=>q.test(x,z)):-1;
+    const zones=apart(rects,named,first,C),at=(x,z)=>inside(x,z)?zones.findIndex(q=>q.test(x,z)):-1;
     const lo=[0,2].map(i=>Math.min(...rects.map(q=>q[i]))),hi=[1,3].map(i=>Math.max(...rects.map(q=>q[i])));
     const box=zones.map(()=>null),gaps=new Map();
     for(let x=lo[0]+C/2;x<hi[0];x+=C)for(let z=lo[1]+C/2;z<hi[1];z+=C){
@@ -301,11 +309,30 @@
     const rooms={},doors=[];
     zones.forEach((q,i)=>{if(!box[i])return;const [secs,wet,dark]=q.room,[a,b,c,d]=box[i];
       rooms['r'+i]={test:q.test,x:[a-C/2,b+C/2],z:[c-C/2,d+C/2],high:q.high||clamp(secs*4.5,2.2,16),floor:FLOOR[q.surface]||'stone',
-        wall:q.wall||(q.surface==='metal'||q.surface==='wood'?q.surface:dark<1700?'earth':dark<2200?'brick':'stone'),
-        ...(q.trees?{trees:q.trees}:{}),...(q.surfaceOf?{floor:q.surfaceOf}:{}),...(q.open?{open:q.open}:q.dead||wet<.03?{dead:true}:{secs:rings(secs),wet:clamp(Math.sqrt(wet/.36),.5,1.3)})};});
+        wall:q.wall||(q.surface==='soft'?'cloth':q.surface==='metal'||q.surface==='wood'?q.surface:dark<1700?'earth':dark<2200?'brick':'stone'),
+        ...(q.trees?{trees:q.trees}:{}),...(q.surfaceOf?{floor:q.surfaceOf}:{}),...(q.open?{open:q.open}:q.tank?{tank:q.tank,wet:.3}:q.dead||wet<.03?{dead:true}:{secs:rings(secs),wet:clamp(Math.sqrt(wet/.36),.5,1.3)})};});
     for(const [key,points] of gaps){const [a,b,way]=key.split(','),n=points.length,mid=i=>points.reduce((t,p)=>t+p[i],0)/n;
       if(rooms['r'+a]&&rooms['r'+b])doors.push(across('r'+a,'r'+b,mid(0),mid(1),n*C,way));}
     return {world:{cover:rects,rooms,doors}};
+  }
+  /* One name can cover two places that don't touch, such as a bay on each side of a hall. Each is a room of its own. */
+  function apart(rects,zones,first,C){
+    const lo=[0,2].map(i=>Math.min(...rects.map(q=>q[i]))),hi=[1,3].map(i=>Math.max(...rects.map(q=>q[i]))),nx=Math.ceil((hi[0]-lo[0])/C),nz=Math.ceil((hi[1]-lo[1])/C);
+    const kind=new Int16Array(nx*nz),piece=new Int16Array(nx*nz).fill(-1),pieces=zones.map(()=>[]);
+    for(let i=0;i<nx;i++)for(let j=0;j<nz;j++)kind[i*nz+j]=first(lo[0]+(i+.5)*C,lo[1]+(j+.5)*C);
+    for(let s=0;s<kind.length;s++){
+      if(kind[s]<0||piece[s]>=0)continue;
+      const k=kind[s],id=pieces[k].length,todo=[s];let n=0;piece[s]=id;
+      while(todo.length){const c=todo.pop(),i=Math.floor(c/nz),j=c%nz;n++;
+        for(const [a,b] of [[i+1,j],[i-1,j],[i,j+1],[i,j-1]])if(a>=0&&a<nx&&b>=0&&b<nz){const q=a*nz+b;if(kind[q]===k&&piece[q]<0){piece[q]=id;todo.push(q);}}}
+      pieces[k].push(n);
+    }
+    const cell=(x,z)=>{const i=Math.floor((x-lo[0])/C),j=Math.floor((z-lo[1])/C);return i<0||j<0||i>=nx||j>=nz?-1:i*nz+j;};
+    return zones.flatMap((q,k)=>{
+      const big=pieces[k].map((n,id)=>[n,id]).filter(([n])=>n*C*C>=1.5).sort((a,b)=>b[0]-a[0]);   // slivers along an edge belong to the largest
+      if(big.length<2)return [q];
+      return [...big.slice(1).map(([,id])=>({...q,test:(x,z)=>{const c=cell(x,z);return c>=0&&kind[c]===k&&piece[c]===id;}})),q];
+    });
   }
   const PLACES={
     'ground-map':ground,
@@ -326,7 +353,7 @@
     },
     /* two rooms and the door between them, for easeDoor */
     'ground-door':({near,far,mat='metal'})=>{
-      const room=(q,x,z)=>{const [secs,wet,dark]=q.room;return {x,z,high:q.high||clamp(secs*4.5,2.4,16),wall:q.wall||(q.surface==='metal'||q.surface==='wood'?q.surface:dark<2200?'brick':'stone'),
+      const room=(q,x,z)=>{const [secs,wet,dark]=q.room;return {x,z,high:q.high||clamp(secs*4.5,2.4,16),wall:q.wall||(q.surface==='soft'?'cloth':q.surface==='metal'||q.surface==='wood'?q.surface:dark<2200?'brick':'stone'),
         floor:q.surface||'stone',secs:rings(secs),wet:clamp(Math.sqrt(wet/.36),.5,1.3)};},deep=far.deep||14;
       return {world:{rooms:{near:room(near,[-1.6,1.6],[-1.15,3]),far:room(far,[-deep*.38,deep*.38],[-1.35-deep,-1.35])},
         doors:[{id:'way',a:'near',b:'far',x:0,z:-1.25,w:1.3,kind:'door',open:0,mat}]}};
@@ -425,6 +452,9 @@
       {x:[-4,4],z:[-len-2,2.5],high:6,wall:'metal',floor:'metal',secs:rings(1.8),wet:1.2}}}})
   };
   const STRIDE=.85;
+  /* A place where the player only stands, put up for one scene (stand() in game.js), lasts until the game names another room. */
+  const setRoom=PB.setRoom;
+  PB.setRoom=(...a)=>{if(place?.brief&&place.brief!==a.join())place.over=true;setRoom(...a);};
 
   PB.acoustics={enter,ready,leave,hear,send,join,end,quiet,frame,rebuild,prepare,
     get active(){return !!world;},get place(){return place;},get world(){return world;},

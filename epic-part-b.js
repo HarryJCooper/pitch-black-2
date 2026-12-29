@@ -2,7 +2,7 @@
 'use strict';
 PB.epicParts ||= [];
 PB.epicParts.push(api => {
-  const { PB, S, store, listenHere, proximityHint, mode, held, take, registerMode, clearInput, releaseLatch, caption, say, bark, play, fx, me_, put, tick, wait, until, rel, acousticMap, navigateMap, routeCue, choose, chosen, clamp, rnd, pick, soft, V, setConfirmGoal, confirmArrival } = api;
+  const { into, prep, around, PB, S, store, listenHere, proximityHint, mode, held, take, registerMode, clearInput, releaseLatch, caption, say, bark, play, fx, me_, put, tick, wait, until, rel, acousticMap, navigateMap, routeCue, choose, chosen, clamp, rnd, pick, soft, V, setConfirmGoal, confirmArrival } = api;
   const line = (p, i) => 'epb'+p+String(i).padStart(2,'0');
   // Each line gets a deliberate beat. A breath after a reveal or decision,
 // brisk short turn-taking in practical instructions, no fixed metronomic gap.
@@ -33,8 +33,9 @@ PB.epicParts.push(api => {
     const map={};
     for(const k of ['inside','clear','sight','route','sideRoute','zone'])
       map[k]=(...args)=>active[k](...args);
-    map.openAnnex=()=>{if(!opened&&annex.length){opened=true;active=layout([...rects,...annex]);}return opened;};
+    map.openAnnex=()=>{if(!opened&&annex.length){opened=true;active=layout([...rects,...annex]);if(PB.map===map)into(map);}return opened;};
     Object.defineProperty(map,'annexOpen',{get:()=>opened});
+    for(const k of ['rects','zones'])Object.defineProperty(map,k,{get:()=>active[k]});
     return map;
   };
   const foundLandmark=(id,title,x,z)=>S.surveyLandmarks?.push({id,title,x:x*SCALE,z:z*SCALE,found:true});
@@ -49,7 +50,7 @@ PB.epicParts.push(api => {
   registerMode('epb-echo',[['L','Clear on left'],['R','Clear on right'],['Z','Replay pair']],{space:'Z',ArrowUp:'Z'});
   registerMode('epb-bearing',[['L','Turn left'],['R','Turn right'],['Z','Hold to listen'],['A','Mark direction']],{space:'A',ArrowUp:'Z'});
   function makeWorld(area, map, start, room) {
-    PB.map=map; put(start[0]*SCALE,start[1]*SCALE,start[2]); PB.setRoom(...room);
+    put(start[0]*SCALE,start[1]*SCALE,start[2]);into(map); PB.setRoom(...room);
     const w=S.world={part:'b',area,task:'arrival',stage:0,errors:0,reached:[],evidence:[]};
     S.surveyLandmarks=[{id:'arrival-'+area,title:'Entrance',x:PB.me.x,z:PB.me.z,found:true}];
     return w;
@@ -64,7 +65,7 @@ PB.epicParts.push(api => {
   const mixAt=(w,z)=>{if(z)ZONE_MIXES.get(w)?.(z.name);};
   function discovery(w,map,def){
     const d={...def,found:false,voice:null,proxy:null},offer=proximityHint(.48);
-    const src=cue(d.sound,d.goal.x,d.goal.z,{g:d.gain??.42,ref:4,wet:d.wet??.26,rate:d.rate??1});
+    const src=cue(d.sound,d.goal.x,d.goal.z,{g:d.gain??.42,ref:4,wet:d.wet??.26,rate:d.rate??1,guide:true});
     w.optional={id:d.id,name:d.goal.name,found:false,near:false};
     const landmark={id:d.id,title:d.heardAs||'An unfamiliar sound',x:d.goal.x,z:d.goal.z,found:false};
     S.surveyLandmarks?.push(landmark);
@@ -86,7 +87,7 @@ PB.epicParts.push(api => {
       // Never let the optional source drown the primary route. Leakage keeps
       // the landmark local and makes the choice to investigate genuinely free.
       const pd=rel(portal.x,portal.z).d;
-      if(blocked&&actual.d<25&&pd<11){
+      if(blocked&&actual.d<25&&pd<11&&!around()){
         if(!d.proxy||d.proxy.dead)d.proxy=cue(d.sound,portal.x,portal.z,{g:.31,ref:4,wet:.18,rate:d.rate??1,skipMap:true});
         else {d.proxy.x=portal.x;d.proxy.z=portal.z;d.proxy.g=.31;}
       }else if(d.proxy){d.proxy.stop(.15);d.proxy=null;}
@@ -267,7 +268,7 @@ PB.epicParts.push(api => {
       zone((x,z)=>x>=-19&&x<=1&&z>=-25&&z<=-19,'Staff passage',[.23,.11,1800,.008],.8,.16),
       zone(()=>true,'Registry corridors',[.63,.24,2150,.014],1,.48)
     ],[[-19,-13,-35,-19],[-19,0,-24,-19]]);
-    const w=makeWorld('Register of the Lost',map,[0,2,0],[.56,.22,2050,.015]);
+    await prep(map);const w=makeWorld('Register of the Lost',map,[0,2,0],[.56,.22,2050,.015]);
     w.heardDesks=[false,false,false];w.catches=0;
     // These are campaign facts, not journal achievements. A replay must earn
     // the evidence again rather than falsely carrying a past attempt forward.
@@ -518,7 +519,7 @@ PB.epicParts.push(api => {
       zone((x,z)=>x<-21,'Pump galleries',[2.95,.72,2300,.053],1.02,.54),
       zone(()=>true,'Iron catwalk',[1.8,.55,4700,.031],1.10,.43)
     ],[[-26,-18,5,14],[-29,-22,1,13]]);
-    const w=makeWorld('The Drowned Works',map,[0,2,0],[1.3,.5,3100,.03]);
+    await prep(map);const w=makeWorld('The Drowned Works',map,[0,2,0],[1.3,.5,3100,.03]);
     store.set('epic.worksBypass',false);store.set('epic.waterAllocation',null);
     const pump=worldCue('ep_waterpump',-27,-14,{y:-4,mode:'world',g:.48,ref:11,wet:.65});
     fx('ns_pump_cavitation',pos(-27,-14,{y:-4,mode:'world',g:.43,ref:12,wet:.6}));
@@ -788,7 +789,7 @@ PB.epicParts.push(api => {
       zone((x,z)=>x>23,'Carved screen alcove',[.53,.28,3000,.014],.84,.42),
       zone(()=>true,'Silent vestry',[1.02,.33,2900,.023],.96,.54)
     ],[[-27,-6,-23,-18],[-2,18,-24,-18],[19,32,-25,-20],[25,30,3,11]]);
-    const w=makeWorld('The Listening Chapel',map,[0,2,0],[.95,.29,3100,.021]);
+    await prep(map);const w=makeWorld('The Listening Chapel',map,[0,2,0],[.95,.29,3100,.021]);
     store.set('epic.chapelLessonClue',false);store.set('epic.chapelPrivate',null);
     store.set('epic.chapelKnockMs',null);
     const chapelAir=worldCue('lw_church',-28,-34,{mode:'world',g:.22,ref:11,wet:.64});

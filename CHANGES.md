@@ -1,3 +1,16 @@
+# Version 1.17.0 (29 December 2026)
+
+- **Nearly every scripted scene is in the full simulation.** `stand(room, [x0,x1,z0,z1], more)` in `game.js` puts a scene in a real room for as long as it lasts, so talk, doors and falls are heard in the place they happen. The rotunda and the lake keep their own special sound on purpose.
+- **Acoustic engine 2.37**, with each place worked out before you get there (`prep`, then `into` or `arrive`).
+- **The directions no longer send you round in circles.** At the mouth of one passage in After the Fall, `route()` could point forward and back by turns.
+- **The first lesson** tells the open door from the shut one by what the walls do to the sound.
+- **The guard who passes the desk in the listening post hums**, and so does the one outside the tune lock, whose keys go with his feet. Their steps can't be taken for yours.
+- **Finn's calls in the first chapter** come from a place in the world, as 1.16.1 did for After the Fall.
+- **Padded rooms have cloth walls.** They had stone ones.
+- **The steel tank rings as a real tank**, 7.3 m high. At 6 m its echo repeated every 42 ms, a faint flutter.
+- `tests/doors.cjs`, `tests/phone.cjs` and `tests/voices.cjs` allow for a slower machine. `INIT` gives the recording driver a script to run in the page.
+- No event, choice or ending has changed.
+
 # Version 1.16.1 (29 December 2026)
 
 - **Finn's voice in After the Fall comes from where Finn is.** Its position was read as metres from the player's head, not as a place in the yard, so it came from the wrong side and his lines beside you were about 20 dB too quiet. `fix:false` on those five lines puts it right.

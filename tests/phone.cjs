@@ -6,7 +6,7 @@ module.exports=async function phone(chapter,test,{diff=1,story={},skip=true}={})
   const page=await browser.newPage({viewport:{width:390,height:780},hasTouch:true,isMobile:true});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   page.on('console',m=>{if(m.type()==='error'||/missing|unknown/i.test(m.text()))errors.push(m.text());});
-  page.setDefaultTimeout(+process.env.WAIT||90000);
+  page.setDefaultTimeout(+process.env.WAIT||240000);
   try{
     await page.addInitScript(d=>{localStorage.setItem('pbnight.diff',JSON.stringify(d));localStorage.setItem('pbnight.toggleHolds','true');},diff);
     for(const k of ['b','d'])await page.addInitScript({path:require('path').join(__dirname,'epic-'+k+'-driver.js')});

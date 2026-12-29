@@ -6,7 +6,7 @@
      The tank        an iron cistern where every sound joins the last one */
 PB.epicParts ||= [];
 PB.epicParts.push(api=>{
-  const {PB,S,store,bearing,quietGround,quietCrossing,callingFrom,proximityHint,manner,mannerClips,reached,mode,held,take,registerMode,clearInput,say,bark,caption,uncap,play,fx,footstep,me_,put,tick,wait,until,rel,acousticMap,navigateMap,clamp,rnd,pick,V,BOOTS,setConfirmGoal,confirmArrival}=api;
+  const {prep,into,spot,stand,PB,S,store,bearing,quietGround,quietCrossing,callingFrom,proximityHint,manner,mannerClips,reached,mode,held,take,registerMode,clearInput,say,bark,caption,uncap,play,fx,footstep,me_,put,tick,wait,until,rel,acousticMap,navigateMap,clamp,rnd,pick,V,BOOTS,setConfirmGoal,confirmArrival}=api;
   const now=PB.now,me=PB.me;
   const journal=(id,title,line)=>{const j=store.get('discoveries',[]);if(!j.some(x=>x.id===id))store.set('discoveries',[...j,{id,title,line}]);};
   const guide=(map,goal,near)=>()=>{if(near?.()){bark('da_near');return;}const g=goal(),p=map.route(g),a=rel(p.x,p.z).a;bark(Math.abs(a)<.45?'hf':Math.abs(a)>2.2?'hb':a<0?'hl':'hr');};
@@ -28,22 +28,22 @@ PB.epicParts.push(api=>{
     fx('crash',{x:-5,y:4,z:-3,g:1.5,ref:6,wet:.5});await wait(.35);fx('boom',{x:3,y:3,z:-5,g:1.7,ref:6,wet:.6});await wait(.5);
     fx('clang',{x:6,y:1,z:3,g:1,ref:5,wet:.5});fx('glass',{x:-4,y:2,z:4,g:.7,ref:5,wet:.5});await wait(.3);
     fx('fall',{fix:true,x:0,y:-1,z:-.4,g:1,wet:.3});PB.tone(240,.08);await wait(1.1);
-    PB.setRoom(.66,.34,2500,.014);
+    await stand([.66,.34,2500,.014],[-5.5,6.5,-5.5,6.5],{high:2.8,wall:'brick'});
     const above=play('ns5_water_steady',{x:-3,y:7,z:6,g:.5,ref:5,wet:.3,occ:.8,loop:true}),drop=play('lw_drip',{x:3,z:2,y:-1,g:.25,ref:3,wet:.3,loop:true});
     me_('heart',.34);await wait(1);me_('heart',.28);await wait(.9);me_('breath',.5);PB.tone(20000,3);await wait(2.4);
     await say('no_you');await wait(1.1);
     // The one thing to want, from the first minute: he is up there, a long way off, and he can't leave where he is.
-    const upstairs={x:7,y:6,z:-13,g:1.5,ref:6,wet:.5,occ:.86,skipMap:true};
+    const upstairs={fix:false,x:7,y:6,z:-13,g:1.5,ref:6,wet:.5,occ:.86,skipMap:true};
     await say('fn_up1',upstairs);await wait(1.6);
     const MACHINE={x:2.4,z:-4.6};
     let machine=null,free=true,map=null,walk=null,extra=null;
     const teacher=()=>({x:machine?.x??MACHINE.x,z:machine?.z??MACHINE.z,y:-.2,g:1.35,ref:4.5,wet:.2,radio:true,skipMap:true});
-    const enter=(rects,zones,from={x:0,z:0,h:0})=>{walk?.();map=acousticMap(rects,zones);PB.map=map;put(from.x,from.z,from.h||0);PB.acoustics?.enter('ground-map',{rects,zones});PB.setRoom(...map.zone(me.x,me.z).room);
+    const enter=async(rects,zones,from={x:0,z:0,h:0})=>{const next=acousticMap(rects,zones);await prep(next,{map:undefined});walk?.();map=next;PB.map=map;put(from.x,from.z,from.h||0);PB.acoustics?.enter('ground-map',spot(map));PB.setRoom(...map.zone(me.x,me.z).room);
       walk=navigateMap(map,{free:()=>free,speed:2.6,stepGain:.36,onZone:z=>{w.area=z.name;PB.setRoom(...z.room);}});};
     const step=(name,surface,room,stepWet=.3)=>[{name,test:()=>true,surface,stepWet,room}];
     try{
       // One room, one sound. Walk to it and touch it.
-      enter([[-4.2,4.2,-6,3]],step('Buried schoolroom','wood',[.66,.34,2500,.014]));
+      await enter([[-4.2,4.2,-6,3]],step('Buried schoolroom','wood',[.66,.34,2500,.014]));
       w.phase='wake';w.lesson=0;
       const clock=play('ep_clockwork',{...MACHINE,g:.95,ref:4,wet:.2,loop:true});
       setConfirmGoal(MACHINE,1.7,'da_near');S.nav={...MACHINE};S.goalCall={name:'ep_clockwork',rate:1,loop:true};S.replayAction=guide(map,()=>MACHINE);mode('walk');
@@ -56,12 +56,12 @@ PB.epicParts.push(api=>{
       const ROOMS=[['Low schoolroom','wood',[.5,.26,2600,.013]],['Stone stairwell','stone',[2.7,.6,2700,.05]]];
       for(let r=0;r<ROOMS.length;r++){
         const [name,surface,room]=ROOMS[r],clear=Math.random()<.5?-1:1;w.phase='clear';w.round=r+1;w.clear=clear;
-        enter([[-4.2,4.2,-5.6,3],[-3.6,-1.4,-11,-5],[1.4,3.6,-11,-5]],step(name,surface,room));
+        await enter([[-4.2,4.2,-5.6,3],[-3.6,-1.4,-11,-5],[1.4,3.6,-11,-5]],step(name,surface,room));
         machine.x=0;machine.z=2.4;machine.g=.16;
         const door={x:clear*2.5,z:-8.2};S.goal=door;S.nav=null;S.goalCall=null;
         let next=now()+.5,side=-1,heard=0;
         const bells=tick((dt,t)=>{if(S.mode!=='walk'||t<next||PB.focus>.2)return;next=t+1.75;const open=side===clear;heard++;
-          fx('clerk_bell0',{x:side*2.5,z:-10,mode:'poi',ref:5,skipMap:true,g:open?1.05:.8,occ:open?0:[.95,.85][r],wet:open?.6:.06,earlyReflections:open?.9:.1,invariant:true});side=-side;});
+          fx('clerk_bell0',{x:side*2.5,z:-10,mode:'poi',ref:5,skipMap:true,g:open?1.05:PB.acoustics?.active?.34:.8,occ:open?0:[.95,.85][r],wet:open?.6:.06,earlyReflections:open?.9:.1,invariant:true});side=-side;});
         S.replayAction=()=>{bark('nr_les_one',{...teacher(),priority:'critical'});};
         free=true;mode('walk');
         for(;;){
@@ -74,7 +74,7 @@ PB.epicParts.push(api=>{
       }
 
       // Lesson two. Three bars, low to high, left to right. The tune grows by its own notes.
-      enter([[-3.1,5.3,-5,3]],step('Music room','wood',[1.05,.42,3600,.024]));w.lesson=2;w.phase='notes';
+      await enter([[-3.1,5.3,-5,3]],step('Music room','wood',[1.05,.42,3600,.024]));w.lesson=2;w.phase='notes';
       Object.assign(machine,{x:1.3,z:-3.2,g:.2});   // against the wall, not dead centre: two side walls at one distance double every word
      S.aid='nr_les_two';await say('nr_les_two',teacher());
       const AT=[{x:-1.4,z:-.7},{x:0,z:-1.5},{x:1.4,z:-.7}];let ring=null;
@@ -102,7 +102,7 @@ PB.epicParts.push(api=>{
       for(let k=0;k<HUB.length;k++){
         const [name,surface,room]=HUB[k];w.step=k;machine.x=0;machine.z=2.2;machine.g=.1;
         const notes=[0,1,2].sort(()=>Math.random()-.5),want=notes.indexOf(TUNE[k]);w.want=want;
-        enter([[-4,4,-5,2.4],[-7.4,-3.6,-2.7,-.9],[3.6,7.4,-2.7,-.9],[-.9,.9,-8.6,-4.6]],step(name,surface,room,.42));
+        await enter([[-4,4,-5,2.4],[-7.4,-3.6,-2.7,-.9],[3.6,7.4,-2.7,-.9],[-.9,.9,-8.6,-4.6]],step(name,surface,room,.42));
         S.goal=DOOR[want];S.nav=null;S.goalCall=null;let next=now()+.5,d=0,asked=false;
         const chimes=tick((dt,t)=>{if(S.mode!=='walk'||t<next||PB.focus>.2)return;next=t+.92;const at=DOOR[d],c=fx('chime'+notes[d],{x:at.x*1.15,z:at.z*1.12,g:1.02,ref:4.6,wet:.35,mode:'poi',invariant:true});wait(.62).then(()=>c.stop(.16),()=>{});d=(d+1)%3;if(d===0)next+=.55;});
         S.replayAction=()=>{asked=true;clearInput();};free=true;mode('walk');
@@ -120,7 +120,7 @@ PB.epicParts.push(api=>{
 
       // The end of the corridor. Nothing is asked. There is a second machine, and a door with no handle.
       w.phase='hall';const EXIT={x:0,z:-15.4},PRIVATE={id:'private',x:-6.6,z:-8.6};
-      enter([[-2.4,2.4,-16,2],[-8,-2,-10,-7.2]],[{name:'Punishment room',test:x=>x<-2.6,surface:'soft',stepWet:.05,room:[.2,.05,1700,.007]},{name:'School corridor',test:()=>true,surface:'stone',stepWet:.5,room:[2.1,.5,3000,.045]}]);
+      await enter([[-2.4,2.4,-16,2],[-8,-2,-10,-7.2]],[{name:'Punishment room',test:x=>x<-2.6,surface:'soft',stepWet:.05,room:[.2,.05,1700,.007]},{name:'School corridor',test:()=>true,surface:'stone',stepWet:.5,room:[2.1,.5,3000,.045]}]);
       machine.stop(.6);machine=null;S.surveyLandmarks=[{id:'private',title:'A second machine',x:PRIVATE.x,z:PRIVATE.z,found:false}];
       const tock=play('ep_clockwork',{x:PRIVATE.x,z:PRIVATE.z,g:.62,ref:3.4,rate:.7,wet:.12,loop:true});
       const offer=proximityHint();extra=tick(()=>{w.near=S.mode==='walk'&&!w.private&&rel(PRIVATE.x,PRIVATE.z).d<2&&map.sight(me,PRIVATE)?'private':null;if(offer(w.near))bark('da_near');});
@@ -134,7 +134,7 @@ PB.epicParts.push(api=>{
         store.set('epic.chapelPrivate',true);journal('chapel-practice','The private cylinder','epbc22');free=true;mode('walk');
       }}finally{call();tock.stop(.4);}
       extra();extra=null;free=false;mode('none');S.goal=null;S.replayAction=null;S.surveyLandmarks=null;
-      await say('fn_up2',{...upstairs,x:5,z:-22,occ:.72});await wait(.7);
+      await say('fn_up2',{...upstairs,x:PB.me.x+5,z:PB.me.z-22,occ:.72});await wait(.7);
       if(!w.private)store.set('epic.chapelPrivate',false);
 
       // The last machine works the door, and it listens for two taps. The rhythm you tap is kept for the end of the story.
@@ -169,7 +169,7 @@ PB.epicParts.push(api=>{
       {name:'Way out',test:(x,z)=>z<-7.6&&z>-13.8,surface:'stone',stepWet:.3,room:LOBBY},
       {name:'Yard',test:(x,z)=>z<=-13.8,surface:'grit',stepWet:.05,open:'courtyard',high:8,wall:'brick',room:YARD},
       {name:'Fallen pump hall',test:()=>true,surface:'stone',stepWet:.5,room:HALL}],map=acousticMap(rects,zones);
-    PB.map=map;PB.acoustics?.enter('ground-map',{rects,zones,rain:.4});const w=S.world={part:'e',phase:'wake',near:null,found:[],water:true};
+    await prep(map,{rain:.4,map:undefined});PB.map=map;PB.acoustics?.enter('ground-map',spot(map));const w=S.world={part:'e',phase:'wake',near:null,found:[],water:true};
     S.saved=false;store.set('saved',false);put(0,2.4);PB.setRoom(...HALL);PB.tone(20000,.01);
     const main=play('ns5_water_steady',{x:5.6,z:-6.6,g:1.5,ref:4.2,wet:.4,loop:true}),spray=play('ep_waterpump',{x:5.6,z:-6.6,y:-.6,g:.45,ref:4,wet:.35,loop:true});
     const fire=play('fire',{x:-6,z:-20,g:.7,ref:5,wet:.12,loop:true}),sky=play('wind',{x:2,z:-30,y:6,g:.5,ref:9,wet:.05,loop:true}),alarm=play('siren',{x:30,z:-70,y:8,g:.8,ref:12,wet:.5,loop:true});
@@ -335,8 +335,8 @@ PB.epicParts.push(api=>{
     // If you sent the street's water below, this is where it went. It pours in, you wade, and he hears less.
     const flooded=store.get('epic.waterAllocation','shared')==='lower';
     const lanes=[[-12,-6.4],[-4.4,4.4],[6.4,12]],bays=[[-1,3],[-10,-6],[-20.5,-16],[-32,-27]];
-    const map=acousticMap([...lanes.map(([a,b])=>[a,b,-32,3]),...bays.map(([a,b])=>[-12,12,a,b])],[{name:'The tank',test:()=>true,surface:flooded?'wet':'metal',stepWet:.75,rate:.9,room:DARK}]);
-    const w=S.world={part:'e',phase:'tank',flooded,near:null,found:[],strikes:0};PB.map=map;put(0,2);PB.setRoom(...DARK);
+    const map=acousticMap([...lanes.map(([a,b])=>[a,b,-32,3]),...bays.map(([a,b])=>[-12,12,a,b])],[{name:'The tank',test:()=>true,surface:flooded?'wet':'metal',stepWet:.75,rate:.9,wall:'metal',high:7.3,tank:[14,7,1.2],room:DARK}]);
+    const w=S.world={part:'e',phase:'tank',flooded,near:null,found:[],strikes:0};await prep(map);into(map);put(0,2);PB.setRoom(...DARK);
     const PIPES=[{id:'pipe0',x:-10.4,z:-7.6,rate:.82},{id:'pipe1',x:10.4,z:-18,rate:1},{id:'pipe2',x:-10.4,z:-29,rate:.7}],HOOKS={id:'hooks',x:10.4,z:-30},LADDER={x:0,z:-31};
     const drips=PIPES.map((p,i)=>play('lw_drip',{x:p.x,z:p.z,g:.5,ref:4,rate:.8+.12*i,wet:.7,loop:true}));
     let free=true,struck=-99,hooks=now()+4;S.surveyLandmarks=[{id:'hooks',title:'Something hanging',x:HOOKS.x,z:HOOKS.z,found:false}];

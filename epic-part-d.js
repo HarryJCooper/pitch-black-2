@@ -1,7 +1,7 @@
 'use strict';
 PB.epicParts ||= [];
 PB.epicParts.push(api=>{
- const {PB,walkTo,quietCrossing,S,store,proximityHint,mode,held,take,registerMode,clearInput,releaseLatch,say,bark,caption,play,fx,me_,strides,put,tick,wait,until,rel,acousticMap,navigateMap,routeCue,choose,chosen,V,arena,FIGHTFX}=api;
+ const {into,prep,stand,around,PB,walkTo,quietCrossing,S,store,proximityHint,mode,held,take,registerMode,clearInput,releaseLatch,say,bark,caption,play,fx,me_,strides,put,tick,wait,until,rel,acousticMap,navigateMap,routeCue,choose,chosen,V,arena,FIGHTFX}=api;
  const line=n=>'epd'+String(n).padStart(2,'0');
  const {listenHere}=api;
  // A child in an adult chair, her bag where his feet couldn't reach
@@ -55,8 +55,8 @@ PB.epicParts.push(api=>{
    [-7,0,-23,-16],[0,9,-36,-23],[-3,7,-47,-36],
    [-22,-11,-11,-7],[-25,-18,-15,-5],[13,22,-28,-24],[19,26,-32,-22],
    [10,22,-66,-62],[19,27,-70,-58]
-  ],[{name:'Unlisted recording booth',test:(x,z)=>x<-18&&z>-15,room:[.48,.16,3000,.014],rate:.83,stepWet:.18},{name:'Maintenance correction office',test:(x,z)=>x>19&&z<-58,room:[.42,.12,3300,.012],rate:.89,stepWet:.13},{name:'Maintenance bypass',test:(x,z)=>x>19&&z<-22,room:[.8,.34,2200,.02],rate:.91,stepWet:.3},...SFX.map(p=>({name:p.name,test:(x,z)=>Math.hypot(x-p.x,z-p.z)<8,room:p.room,stepWet:.4,rate:p.rate})).concat([{name:'Padded passage',test:()=>true,room:[.28,.07,4600,.012],rate:.86,stepWet:.08}])]);
-  PB.map=map;S.surveyLandmarks=[];S.world={part:'d',chapter:'Examination Ward',phase:'arrival',stage:0,solved:0,errors:0,near:null,discoveries:[],optionalExams:[],corrections:[],evidencePlate:{x:24,z:-64,ready:false,posted:false}};store.set('epic.wardCorrectionRelay',false);store.set('epic.wardWitness',false);store.set('epic.wardBypass',false);store.set('epic.wardTrace',false);store.set('epic.wardOptional2',false);store.set('epic.wardOptional4',false);
+  ],[{name:'Unlisted recording booth',test:(x,z)=>x<-18&&z>-15,room:[.48,.16,3000,.014],rate:.83,stepWet:.18},{name:'Maintenance correction office',test:(x,z)=>x>19&&z<-58,room:[.42,.12,3300,.012],rate:.89,stepWet:.13},{name:'Maintenance bypass',test:(x,z)=>x>19&&z<-22,room:[.8,.34,2200,.02],rate:.91,stepWet:.3},...SFX.map(p=>({name:p.name,test:(x,z)=>Math.hypot(x-p.x,z-p.z)<8,room:p.room,stepWet:.4,rate:p.rate})).concat([{name:'Padded passage',wall:'cloth',test:()=>true,room:[.28,.07,4600,.012],rate:.86,stepWet:.08}])]);
+  await prep(map);into(map);S.surveyLandmarks=[];S.world={part:'d',chapter:'Examination Ward',phase:'arrival',stage:0,solved:0,errors:0,near:null,discoveries:[],optionalExams:[],corrections:[],evidencePlate:{x:24,z:-64,ready:false,posted:false}};store.set('epic.wardCorrectionRelay',false);store.set('epic.wardWitness',false);store.set('epic.wardBypass',false);store.set('epic.wardTrace',false);store.set('epic.wardOptional2',false);store.set('epic.wardOptional4',false);
   const ambience=play('lw_vault',{mode:'bed',loop:true,g:.06});
   const sides=[
    {id:'ward-witness',title:'An unofficial register',x:-22,z:-10,mouth:{x:-13,z:-9},n:'tapehiss',line:'dc_ward_testimony',flag:'epic.wardWitness'},
@@ -65,7 +65,7 @@ PB.epicParts.push(api=>{
    {id:'ward-exam-four',title:'Unscheduled examination: machinery',...SFX[3],mouth:{x:5,z:-46},n:SFX[3].sound,exam:3,flag:'epic.wardOptional4'},
    {id:'ward-correction',title:'Maintenance corrections',x:24,z:-64,mouth:{x:13,z:-64},n:'ep_valve_clunk',line:'n3c_ward_post',flag:'epic.wardCorrectionRelay',plate:true}
   ].map(v=>{
-    const src=play(v.n,{x:v.x,z:v.z,mode:'poi',loop:true,g:0,ref:4,wet:.18});
+    const src=play(v.n,{x:v.x,z:v.z,mode:'poi',loop:true,g:0,ref:4,wet:.18,guide:true});
     const leak=play(v.n,{...v.mouth,mode:'poi',loop:true,g:0,ref:3,wet:.15,routeFrom:src});
     return {...v,done:false,src,leak};
   });
@@ -73,8 +73,8 @@ PB.epicParts.push(api=>{
   const survey=goal=>{S.surveyLandmarks=[{id:'ward-main-'+S.world.stage,title:'Current examination',x:goal.x,z:goal.z,found:false},...sideSurvey];};
   S.world.discoveryClues=sides.filter(v=>v.exam===undefined&&!v.plate).map(v=>({id:v.id,x:v.x,z:v.z}));S.world.optionalClues=sides.filter(v=>v.exam!==undefined).map(v=>({id:v.id,x:v.x,z:v.z}));
   let nextLeak=0;const sideLeaks=tick((dt,t)=>{const freeWalk=S.mode==='walk'&&S.world.phase==='walk';if(freeWalk&&t<nextLeak)return;nextLeak=t+.12;for(const v of sides)if(!v.done){
-    v.src.g=freeWalk?(v.plate?.46:v.n==='tapehiss'?.52:.70):0;
-    v.leak.g=freeWalk&&!map.sight(PB.me,v)?(v.plate?.22:.32):0;
+    v.src.g=freeWalk?(v.plate?.46:v.n==='tapehiss'?.52:.70)*(around()?.5:1):0;   // heard through the doorways now, so quieter: what you were sent to find comes first
+    v.leak.g=freeWalk&&!around()&&!map.sight(PB.me,v)?(v.plate?.22:.32):0;
   }});
   
   async function discover(v){
@@ -299,7 +299,7 @@ PB.epicParts.push(api=>{
     if(i===2){await nc('false_two');await talk(19);}
   }
   stopMove();S.surveyLandmarks=[];sideLeaks();sides.forEach(v=>{v.src.stop(.15);v.leak.stop(.15);});
-  PB.map=null;S.goal=S.nav=null;S.world.phase='names';
+  PB.map=null;S.goal=S.nav=null;S.world.phase='names';put(0,0);await stand([.8,.32,2400,.024],[-4,4,-6,4],{high:3.2});
   await nc('list');fx('ep_archive_paper',{fix:true,x:.2,z:-.55,g:.55,wet:.03});await wait(.89);
   await talk(29,{fix:true,x:.15,z:-.6,g:1.18,wet:.025});await wait(.68);
   const rubbing=store.get('epic.registerRubbing',false),witness=store.get('epic.wardWitness',false);
@@ -336,7 +336,7 @@ PB.epicParts.push(api=>{
   const part=S.world.part;S.world.part='a';
   await walkTo({rects:[[-2.5,2.5,-10,2],[-10,2.5,-14,-8],[-10,-6,-25,-12]],zones:[{name:'Records corridor',test:(x,z)=>z>-8,surface:'soft',stepWet:.06,room:[.28,.07,4600,.012]},{name:'Tiled landing',test:()=>true,surface:'stone',stepWet:.4,room:[1.3,.4,4700,.022]}],
     start:{x:0,z:.8},goal:{x:-8,z:-23.4},sound:'ep_hatch',every:3.3,soundGain:1.15});
-  S.world.part=part;PB.setRoom(.28,.07,4600,.012);
+  S.world.part=part;await stand([.28,.07,4600,.012],[-6,6,-6,5],{high:2.6,surface:'soft'});
   await talk(39);
   const exit=await decide(40,'ward-exit',['Slip through the hatch','Confront the warden']);
  let fought=false;
@@ -348,13 +348,13 @@ PB.epicParts.push(api=>{
  if(!fought){
    S.world.phase='slip';put(0,0);PB.setRoom(.7,.36,2400,.022);const bypass=store.get('epic.wardBypass',false),hatch=bypass?{x:7,z:-10}:{x:9,z:-18};
    const escape=acousticMap(bypass?[[-4,4,-6,4],[1,10,-7,-3],[5,10,-12,-5]]:[[-4,4,-6,4],[1,10,-7,-3],[7,12,-19,-5]],[{name:'Maintenance passage',test:()=>true,room:[.7,.36,2400,.022],rate:.88,stepWet:.4}]);
-   PB.map=escape;const off=navigateMap(escape,{speed:3.35,free:()=>S.mode==='walk'});const h=play('ep_hatch',{...hatch,loop:true,mode:'poi',g:1.05,ref:5,wet:.3});await talk(43);S.aid=line(43);S.goal=hatch;mode('walk');const end=routeCue(escape,hatch,h,{name:'ep_hatch'});await until(()=>rel(hatch.x,hatch.z).d<2.2);end();off();h.stop(.15);mode('none');PB.map=null;S.goal=S.nav=S.aid=null;store.set('epic.wardExit',exit==='R'?'flee':'stealth');fx('ep_hatch',{fix:true,x:0,z:-1,g:.7});
+   await prep(escape);into(escape);const off=navigateMap(escape,{speed:3.35,free:()=>S.mode==='walk'});const h=play('ep_hatch',{...hatch,loop:true,mode:'poi',g:1.05,ref:5,wet:.3});await talk(43);S.aid=line(43);S.goal=hatch;mode('walk');const end=routeCue(escape,hatch,h,{name:'ep_hatch'});await until(()=>rel(hatch.x,hatch.z).d<2.2);end();off();h.stop(.15);mode('none');PB.map=null;S.goal=S.nav=S.aid=null;store.set('epic.wardExit',exit==='R'?'flee':'stealth');fx('ep_hatch',{fix:true,x:0,z:-1,g:.7});
  }
  // All routes have reached the same threshold. Let the chamber answer
  // the player's heels before Finn identifies it through the receiver.
  S.aid=null;PB.map=null;S.world.phase='threshold';ambience.fade(.013,.35);
  await wait(.59);
- PB.setRoom(3.9,.57,2200,.061);
+ put(0,0);await stand([3.9,.57,2200,.061],[-7,7,-14,4],{high:15});
  await strides(3,{surface:'stone',g:1.04,wet:.55,every:.56});
  await wait(.36);await talk(34);
  S.world.phase='complete';ambience.stop(.15);await wait(.4);

@@ -3,7 +3,7 @@
    No changes to the canonical final choice or epilogue. */
 'use strict';
 PB.epicParts ||= [];
-PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,take,registerMode,clearInput,say,bark,play,fx,footstep,strides,me_,put,tick,wait,until,choose,clamp,rnd,pick,soft,pace,V,rel,acousticMap,navigateMap,routeCue,setConfirmGoal,confirmArrival})=>{
+PB.epicParts.push(({arrive,into,prep,stand,around,manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,take,registerMode,clearInput,say,bark,play,fx,footstep,strides,me_,put,tick,wait,until,choose,clamp,rnd,pick,soft,pace,V,rel,acousticMap,navigateMap,routeCue,setConfirmGoal,confirmArrival})=>{
  const dc=(id,pos)=>say(id,pos),nc=(id,pos)=>say('nc_'+id,pos),ncb=(id,pos)=>bark('nc_'+id,pos),journal=(id,title,line)=>{const j=store.get('discoveries',[]);if(!j.some(x=>x.id===id))store.set('discoveries',[...j,{id,title,line}]);};
  const id=k=>'epc_'+k, sayc=(k,pos)=>say(id(k),pos), barkc=(k,pos)=>bark(id(k),pos);
  const boot=['boot0','boot1','boot2','boot3','boot4'];
@@ -75,8 +75,8 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
  }
  async function inlet(){
    const len=19.5,world=state('inlet',{section:0,len,x:0,y:0,crouch:false,bolt:true,practice:true});
-   PB.map=null;put(0,0);PB.setRoom(1.02,.23,3700,.036);S.surveyLandmarks=[];
-   const gait=tunnelGait(),hatch=play('ns6_hatch_locator',{loop:true,x:0,z:-len,g:.91,ref:10,mode:'poi',wet:.26,sync:true});
+   PB.map=null;put(0,0);await stand([1.02,.23,3700,.036],[-4.5,2.9,-20.5,2],{high:2.6,wall:'brick'});S.surveyLandmarks=[];
+   const gait=tunnelGait(),hatch=play('ns6_hatch_locator',{loop:true,guided:.8,x:0,z:-len,g:.91,ref:10,mode:'poi',wet:.26,sync:true});
    const tools=play('toolbox',{loop:true,x:-1.1,z:-len*.72,g:.62,ref:4,mode:'poi',wet:.1});
    let y=0,x=0,quiet=false,impact=null,ready=0,blocked=-1,saidThrow=false,clink=false,done=false;
    await wait(5.5);ready=0;
@@ -135,6 +135,13 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
    const world=state('hunt',{section:n,recess,len,x:0,y:0,crouch:false,alarm:0,checkpoint:0,guardX:-2.5,guardY:len*.57,cover:false,recoveries:0,bolt:true,boltCount:spare?2:1,spareBolt:spare,diverted:false,pressurePush:false,wide:big,trace:traced,quiet:still,serviceAvailable,serviceGate:false,inService:false,serviceUsed:false,
      serviceEntrance:serviceAvailable?{...serviceGeo.entrance}:null,serviceExit:serviceAvailable?{...serviceGeo.exit}:null});
    const hallRoom=big?[3.7,.67,1800,.085]:still?[.35,.07,3100,.018]:[1.65,.48,2300,.055];PB.setRoom(...hallRoom);put(0,0);PB.map=null;S.surveyLandmarks=[];
+   // The gallery, the narrow end of it, the drain you can hide in, and the walkway behind its chain, where there is one.
+   {const wide=big?[-7.3,6.7]:still?[-3,4.6]:[-4.6,3.2],near=recessSide>0?wide[1]:wide[0],away=recessSide*(section===1?6.6:6.9),neck=big?-22.3:-len-1.2;
+    await arrive('ground-map',{rects:[[...wide,neck,2],...(big?[[-3.2,3.2,-len-1.2,neck]]:[]),[Math.min(near,away),Math.max(near,away),-recessY-2.35,-recessY+2.35],...(serviceAvailable?[[3.2,8.7,-7.9,-5.1],[3.2,8.7,-23.4,-20.8],[7,8.7,-23.4,-5.1]]:[])],
+     zones:[{name:'Drain',test:(x,z)=>x*recessSide>(big?4.85:Math.abs(near))&&Math.abs(z+recessY)<2.35,surface:'wet',wall:'brick',high:1.9,room:[.28,.045,3200,.012]},
+      ...(serviceAvailable?[{name:'Service walkway',test:x=>x>3.2,surface:'metal',high:2.6,room:[.56,.15,3800,.02]}]:[]),
+      ...(big?[{name:'Narrow end',test:(x,z)=>z<neck,surface:'stone',wall:'brick',high:2.8,room:[.82,.25,2100,.023]}]:[]),
+      {name:'Gallery',test:()=>true,surface:section===1?'wet':'stone',wall:'brick',high:big?11:still?2.4:5,room:hallRoom}]});}
    const vents=(still?[.74]:[.24,.70]).map((p,i)=>({x:steamSide*(big?6.2:4),z:-len*p,offset:i*3.4,hiss:false,src:play('ep_waterpump',{loop:true,x:steamSide*(big?6.2:4),z:-len*p,y:big?-2:0,g:still?.02:.43,ref:big?7:5,wet:big?.72:still?.12:.42}),hissSrc:play('pipe_steam',{loop:true,mode:'poi',priority:'critical',x:steamSide*(big?6.2:4),z:-len*p,y:big?-2:0,g:0,ref:big?7:5,wet:big?.28:.14,rate:i?.96:1.03})}));
    const machine=big?play('ep_factory',{loop:true,x:-7,z:-len*.60,y:-3,g:.77,ref:9,wet:.78}):null;
    const waterFlow=section===1?play('ns5_water_steady',{loop:true,x:-3.5,z:-2,y:-.4,g:.18,ref:3.2,wet:.18,mode:'poi'}):null;
@@ -396,7 +403,7 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
    'hatch_rap','ns6_hatch_locator','bolt_take','bolt_toss','bolt_strike0','bolt_strike1',
    'toolbox','pipe_steam','pipe_close','coat_down','coat_up','warden_keys0','warden_keys1','warden_keys2','warden_turn','catch_breath'];
  const tunnels={id:'pressure-tunnels',after:7,name:'Pressure Tunnels',need:()=>[...need('t',[...DOORWAYS,'air_breath',...V('nr_watch_there'),...common,...huntSounds,'queue_brass0','radio_open','radio_cut','ep_comms_static','ns5_water_steady','ep_waterpump','ep_valve_clunk','ep_factory','lw_drip','lw_crypt','tapehiss']),...V(/^dc_tunnel_/,/^nc_p_/,/^n3c_pressure_/,'n3c_ward_post','da_near',/^h[lrbf]$/)],async go(){
-   state('tunnel-intro');store.set('epic.pressureWalkwayUsed',false);store.set('epic.pressureSpareBolt',false);put(0,0);PB.setRoom(3.3,.65,1650,.07);
+   state('tunnel-intro');store.set('epic.pressureWalkwayUsed',false);store.set('epic.pressureSpareBolt',false);put(0,0);await stand([3.3,.65,1650,.07],[-7,7,-19,4],{high:14,surface:'wet',wall:'brick'});
    const amb=play('lw_crypt',{loop:true,mode:'bed',g:.18});
    const whistle=pulse('captain_whistle',-4,-17,1.4,.54);
    await say(id('t1'));whistle.stop(.32);
@@ -406,13 +413,14 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
    await say('nc_p_entry',null,{gap:.15});
    await hunt(0,crouched);
    // The latch cuts the din. Give Finn a moment before he answers.
-   amb.fade(.028,.55);PB.setRoom(.55,.08,3200,.018);await wait(.55);
+   amb.fade(.028,.55);await stand([.55,.08,3200,.018],[-2.5,2.5,-4,3],{here:true,high:2.4,wall:'brick'});await wait(.55);
    await say(id('t15'));await strides(3,{wet:.10});await wait(.36);
    await say(id('t3'),null,{gap:.92});
    await say(id('t4'),null,{gap:.69});
    await strides(4,{surface:'wet',wet:.25});await wait(.35);
    const allocation=store.get('epic.waterAllocation',null);if(allocation==='shared')await nc('p_shared');else if(allocation==='lower')await nc('p_lower');else await sayc('t20');
    await hunt(1);
+   await stand([1.1,.3,2300,.04],[-2.8,2.8,-5,4],{here:true,high:2.8,wall:'brick',surface:'wet'});
    await railName();me_('bolt_take',.69);await say(id('t23'));
    await sayc('t24');state('capsule-choice');S.aid=id('t24');
    const takeIt=(await choose('Carry the hidden capsule','Leave it in place'))==='L';
@@ -433,18 +441,18 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
      fx('radio_cut',{...link,g:.38});await wait(.237);
    }
    await strides(3,{wet:.16});await wait(.35);await sayc('t27');
-   amb.fade(.010,.55);PB.setRoom(.32,.06,2900,.014);await wait(.6);await nc('p_still',{g:1.4});await wait(1.05);await hunt(2);
+   amb.fade(.010,.55);await stand([.32,.06,2900,.014],[-2,2,-4,3],{high:2.2,wall:'brick'});await wait(.6);await nc('p_still',{g:1.4});await wait(1.05);await hunt(2);
    // Three hatches off the last recess, and a man asleep behind one of them.
    S.world.part='a';
    await threeDoors({room:[.6,.3,3600,.012],surface:'metal',mat:'metal',big:[4.6,.6,3400,.05],small:[.3,.2,2600,.008],someone:'air_breath',stir:'nr_watch_there',drips:['ns_pipe_drip']});
    // Nobody says where the stair is. A chain swings on it, in the draught from the roof.
    await walkTo({rects:[[-2,2,-13,2],[-12,2,-17,-12],[-12,-8,-29,-16]],zones:[{name:'Under the street',test:(x,z)=>z>-12.5,surface:'wet',stepWet:.3,room:[.9,.3,2600,.02]},{name:'Pump gallery',test:x=>x>-7.8,surface:'stone',stepWet:.4,room:[2.2,.45,2400,.05]},{name:'Iron stair',test:()=>true,surface:'metal',stepWet:.4,room:[1.6,.42,4800,.07]}],
      start:{x:0,z:.8},goal:{x:-10,z:-27.4},sound:'chain',soundGain:1.2,every:3.6});
-   await say(id('t29'));await sayc('t30');store.set('epic.tunnelsComplete',true);amb.stop(.55);
+   await stand([2.2,.45,2400,.05],[-4,4,-7,4],{high:9,wall:'brick'});await say(id('t29'));await sayc('t30');store.set('epic.tunnelsComplete',true);amb.stop(.55);
  }};
  // The relay deck is a free-roam breather, not another forced corridor.
  async function deck(){
-   put(0,0);PB.setRoom(.40,.10,6900,.018);
+   put(0,0);await stand([.40,.10,6900,.018],[-16,18,-31,4],{high:6,surface:'metal',open:true});
    const world=state('tower-deck',{near:null,discoveries:[],deck:true});
    const goal={x:0,z:-10};const spaces=[
       {id:'tower-clamp',title:'A rail safety clamp',x:-14,z:-4,mouth:{x:-6,z:-4},n:'ep_rope',line:'dc_tower_clamp'},
@@ -456,14 +464,14 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
     [{name:'Exposed rear gantry',test:(x,z)=>z<-19,room:[.12,.025,7900,.006],rate:.81,stepWet:.035},
      {name:'Sheltered winch and radio niches',test:(x,z)=>Math.abs(x)>10&&z>-15,room:[.56,.18,3600,.028],rate:.92,stepWet:.17},
      {name:'The open relay deck',test:()=>true,room:[.4,.11,6900,.018],rate:.91,stepWet:.10}]);
-   PB.map=map;S.surveyLandmarks=[{id:'tower-panel',title:'Relay panel',...goal,found:false},...spaces.map(v=>({id:v.id,title:v.id==='tower-clamp'?'Rope rattling':v.id==='tower-transmission'?'Distant radio':'Wind beyond the rail',x:v.x,z:v.z,found:false}))];const sources=spaces.map((v,i)=>{const steady=v.id==='tower-wind-flag';return {...v,done:false,steady,nextCue:PB.now()+i*.83,src:steady?play(v.n,{x:v.x,z:v.z,loop:true,mode:'poi',g:0,ref:7,wet:.07}):null,leak:steady?play(v.n,{...v.mouth,loop:true,mode:'poi',g:0,ref:5,wet:.07}):null,leak2:v.mouth2?play(v.n,{...v.mouth2,loop:true,mode:'poi',g:0,ref:5,wet:.06}):null};});
-   world.discoveryClues=sources.map(v=>({id:v.id,x:v.x,z:v.z}));let nextFlagClue=0,nextLeak=0;const leaks=tick((dt,t)=>{if(t<nextLeak)return;nextLeak=t+.12;for(const v of sources)if(!v.done){const walking=S.mode==='walk',flag=v.id==='tower-wind-flag',occluded=walking&&!map.sight(PB.me,v);
+   await prep(map);into(map);S.surveyLandmarks=[{id:'tower-panel',title:'Relay panel',...goal,found:false},...spaces.map(v=>({id:v.id,title:v.id==='tower-clamp'?'Rope rattling':v.id==='tower-transmission'?'Distant radio':'Wind beyond the rail',x:v.x,z:v.z,found:false}))];const sources=spaces.map((v,i)=>{const steady=v.id==='tower-wind-flag';return {...v,done:false,steady,nextCue:PB.now()+i*.83,src:steady?play(v.n,{guide:true,x:v.x,z:v.z,loop:true,mode:'poi',g:0,ref:7,wet:.07}):null,leak:steady?play(v.n,{...v.mouth,loop:true,mode:'poi',g:0,ref:5,wet:.07}):null,leak2:v.mouth2?play(v.n,{...v.mouth2,loop:true,mode:'poi',g:0,ref:5,wet:.06}):null};});
+   world.discoveryClues=sources.map(v=>({id:v.id,x:v.x,z:v.z}));let nextFlagClue=0,nextLeak=0;const leaks=tick((dt,t)=>{if(t<nextLeak)return;nextLeak=t+.12;for(const v of sources)if(!v.done){const walking=S.mode==='walk',flag=v.id==='tower-wind-flag',occluded=walking&&!around()&&!map.sight(PB.me,v);
      if(v.steady){v.src.g=walking?.52:.04;v.leak.g=occluded?.27:0;if(v.leak2)v.leak2.g=occluded?.27:0;}
      else if(walking&&t>=v.nextCue&&PB.focus<.18){
-       v.src?.stop(.12);const q=occluded?v.mouth:v;v.src=play(v.n,{x:q.x,z:q.z,mode:'poi',skipMap:occluded,g:occluded?.42:1.12,ref:occluded?5:7,wet:.07});
+       v.src?.stop(.12);const q=occluded?v.mouth:v;v.src=play(v.n,{x:q.x,z:q.z,mode:'poi',guide:true,skipMap:occluded,g:occluded?.42:1.12,ref:occluded?5:7,wet:.07});
        v.nextCue=t+(v.src.dur||2.5)+rnd(1.1,2.3);
      }else if(!walking){v.src?.stop(.10);v.src=null;}
-     if(v.id==='tower-wind-flag'&&S.mode==='walk'&&t>=nextFlagClue&&(PB.focusEnd||0)<=t&&PB.focus<.18){nextFlagClue=t+3.6;fx('ns3_flag_snap',{x:v.x,z:v.z,y:1.7,g:1.02,ref:7,wet:.06,mode:'poi'});}
+     if(v.id==='tower-wind-flag'&&S.mode==='walk'&&t>=nextFlagClue&&(PB.focusEnd||0)<=t&&PB.focus<.18){nextFlagClue=t+3.6;fx('ns3_flag_snap',{guide:true,x:v.x,z:v.z,y:1.7,g:1.02,ref:7,wet:.06,mode:'poi'});}
    }});
    const panel=play('tower_panel',{...goal,loop:true,sync:true,mode:'poi',g:1.07,ref:6.5,wet:.052}),air=play('tower_air',{mode:'bed',loop:true,g:.38});
    const below=[play('ep_rail_amb',{loop:true,x:-13,z:-22,y:-20,g:.52,ref:10,wet:.04})];
@@ -508,7 +516,7 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
    // replies, or all four again without charging the player a mistake.
    const target=[2,3,1,2][index],order=[[3,1,2],[1,3,2],[1,2,3],[2,3,1]][index];
    const world=state('relay',{index:index+1,target,order,ready:false,tries:0,playing:null});
-   PB.setRoom(.64,.19,6100,.02);put(0,0);
+   put(0,0);await cabin();
    let requested=null;
    S.aid=id('b6');
    S.replayAction=()=>{if(S.mode==='epc-signal')requested='H';};
@@ -570,6 +578,8 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
      }
    }finally{world.ready=false;world.playing=null;S.aid=S.replayAction=null;}
  }
+ // The relay is in a tin hut on the deck, with its door open to the wind.
+ const cabin=()=>stand([.64,.19,6100,.02],[-3,3,-5,2.5],{high:2.5,surface:'metal',rects:[[-1,1,-6,-5],[-5,18,-20,-6]],zones:[{name:'Deck',test:(x,z)=>z<-5,surface:'metal',high:6,open:true,room:[.4,.11,6900,.018]}]});
  async function span(index){
    const secured=store.get('epic.towerClamp',false),flag=store.get('epic.towerWindFlag',false);
    const delivery=store.get('epic.rail.delivery',false),returnKnown=store.get('epic.towerReturnKnown',false);
@@ -578,7 +588,7 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
    const world=state('span',{index:index+1,len,y:0,lean:0,windSide:0,windOn:false,slips:0,
      brake:false,brakeWindows:0,windFlag:flag,flagWarning:false,secured,returnKnown,
      brakeEnd:remote?brakeEnd:0,checkpoint:0,bracing:false,recovering:false,scrapes:0,steps:0});
-   PB.setRoom(.45,.12,6500,.025);put(0,0);mode('epc-span');S.aid=id('b16');
+   put(0,0);await stand([.45,.12,6500,.025],[-16,18,-31,4],{high:6,surface:'metal',open:true});mode('epc-span');S.aid=id('b16');
    const air=play('tower_air',{loop:true,mode:'bed',g:.51});
    const wind=play('ep_wind_tower',{loop:true,x:4.8,z:-1,y:1.6,g:.13,ref:5,wet:.035,mode:'poi',priority:'critical'});
    const thrum=play('ep_rail_amb',{loop:true,x:-6,z:-len*.52,y:-21,g:.49,ref:10,wet:.03});
@@ -725,7 +735,7 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
      {name:'Top of the stairs',test:(x,z)=>z<=-3.57,room:[.82,.26,3550,.017],surface:'stone',stepWet:.22},
      {name:'Relay platform',test:()=>true,room:[.38,.073,5800,.011],surface:'metal',stepWet:.094}
    ]);
-   PB.map=map;put(0,0);S.surveyLandmarks=null;
+   await prep(map);put(0,0);into(map);S.surveyLandmarks=null;
    const door=play('ns6_hatch_locator',{...goal,g:1.19,loop:true,sync:true,mode:'poi',ref:7,wet:.21});
    const breeze=play('tower_air',{loop:true,x:1.6,z:2,y:.6,ref:3.5,wet:.14,g:.36});
    const shaft=play('ep_rail_amb',{loop:true,...goal,y:-7.2,ref:4,wet:.28,g:.26});
@@ -767,7 +777,7 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
      intro.stop(.073);handle();nav();go();mode('none');S.area=S.nav=S.goal=S.aid=S.replayAction=null;PB.map=null;
      door.stop(.13);breeze.stop(.51);shaft.stop(.44);
    }
-   put(0,0);PB.setRoom(1.79,.32,3100,.024);
+   put(0,0);await stand([1.79,.32,3100,.024],[-5,5,-12,3],{high:9,surface:'metal'});
    await sayc('b26');
    for(const [i,k] of ['boot2','boot3','boot1'].entries()){
      fx(k,{x:2.42-i*.36,z:-5.4+i*.47,y:-3.34+i*.21,ref:6,wet:.36,mode:'poi',g:.76+i*.069});
@@ -796,11 +806,11 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
  const towerClips=['roof_roller_0','roof_roller_1','fountain','lw_market','tower_air','tower_panel','tower_brake0','tower_brake1','tower_plant',
    'ns6_hatch_locator','tower_scrape0','tower_knock0','tower_knock1','tower_knock2','radio_open','radio_cut','radio_jack'];
  const tower={id:'broken-signal-tower',after:7,name:'Broken Signal Tower',need:()=>[...need('b',[...LISTENER,...common,...towerClips,'ep_bell_air','ep_comms_static','ns6_radio_carrier','ep_wind_tower','ep_rail_amb','ep_waterpump','tapeon','zin','zout']),'captain_whistle',...V(/^dc_tower_/,/^nc_b_/,'n3c_tower_flag','nl_tower_route','nb_use','da_near','hf','hl','hr','hb'),'ns_rope_tension','ns3_flag_snap'],async go(){
-   store.set('epic.towerClamp',false);store.set('epic.towerWindFlag',false);store.set('epic.towerReturnKnown',false);store.set('epic.finnExposed',false);state('tower-intro');PB.setRoom(.4,.11,6900,.018);put(0,0);
+   store.set('epic.towerClamp',false);store.set('epic.towerWindFlag',false);store.set('epic.towerReturnKnown',false);store.set('epic.finnExposed',false);state('tower-intro');put(0,0);await stand([.4,.11,6900,.018],[-16,18,-31,4],{high:6,surface:'metal',open:true});
    const air=play('ep_rail_amb',{loop:true,x:16,z:-18,y:-18,g:.075,ref:10,wet:.03,rate:.94}),radio=play('ns6_radio_carrier',{loop:true,fix:true,x:.5,z:-.2,g:.055,wet:.01});
    await nc('b_open');await deck();
    put(0,0);fx('radio_jack',{fix:true,x:.23,z:-.68,g:.77,wet:.041,mode:'poi'});await wait(.455);
-   await sayc('b3',{x:-3,z:-12,y:4,g:1.05,wet:.04});await sayc('b4');
+   await cabin();await sayc('b3',{x:-3,z:-12,y:4,g:1.05,wet:.04});await sayc('b4');
    await nc('b_door');await nc('b_match');await relay(0);
    // A player-chosen capsule still unlocks a separate suppressed circuit.
    // Two required relays suffice: the middle one is now Finn's engineering
@@ -856,7 +866,7 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
  }
  async function underBells(){
    const len=19.4,w=state('bell-frame',{y:0,len,following:false,steps:0,companionSteps:0});
-   S.area='Under the bells';put(0,0);PB.acoustics?.enter('bells-passage');mode('epc-passage');
+   S.area='Under the bells';put(0,0);await arrive('bells-passage');mode('epc-passage');
    const steps=passageSteps();
    let partner=.75,nextFoot=.32,side=-1,after=PB.now()+.61,ring=null,previous=-1;
    const charPos={fix:true,x:-.71,z:-1.09,g:1.16,wet:.14};
@@ -902,7 +912,7 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
  // weight in stages, so a one-finger player can release to recover.
  async function catches(knockGap){
    const world=state('hand-brace',{index:1,len:1,y:0,lean:0,windSide:-1,windOn:true,slips:0,weight:0,charlieLoad:0,knocks:0,ready:false});
-   S.area='The counterweight';put(0,0);PB.acoustics?.enter('bells-weight');PB.setRoom(.7,.23,2600,.018);
+   S.area='The counterweight';put(0,0);await arrive('bells-weight');PB.setRoom(.7,.23,2600,.018);
    const c={fix:true,x:-.78,z:-.56,g:1.12,wet:.085};
    fx('pass_pull0',{...c,g:.72,mode:'poi'});await wait(.19);
    await say('nf_hand_load',c,{gap:.065});
@@ -959,7 +969,7 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
    const sections=[{side:-1,len:9},{side:1,len:12}];
    for(let i=0;i<sections.length;i++){
      const {side,len}=sections[i],w=state('handrail',{section:i+1,side,len,x:0,y:0,ready:false,recoveries:0,stops:0,invited:false});
-     S.area=i?'Far rail':'Near rail';put(0,0);PB.acoustics?.enter('bells-rail',{far:!!i,len});
+     S.area=i?'Far rail':'Near rail';put(0,0);await arrive('bells-rail',{far:!!i,len});
      PB.setRoom(...(i===0?[1.35,.38,2700,.045]:[2.6,.57,1850,.07]));
      const water=play('ns5_water_steady',{loop:true,x:i===0?.8:-1.2,z:-len*.58,y:i===0?-1.8:-3.0,g:i===0?.24:.31,ref:5,wet:i===0?.28:.40});
      const gapStart=len*(i===0?.41:.57),gapEnd=gapStart+(i===0?1.25:1.75);
@@ -1039,11 +1049,12 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
      }
    }
  }
+ const inYard=()=>stand([.7,.17,5500,.035],[-12,12,-46,4],{high:9,wall:'brick',open:'courtyard'});
  async function yardLane(index,vehicle){
    const hold=index===2,len=[8,9,10][index],v=1.83;
    const clearLen=len/v+(hold?6.02:2.12)*pace(),closed=[5.15,4.95,5.27][index],cycle=closed+clearLen;
    const world=state('yard',{lane:index+1,len,y:0,open:false,cycle,stumbles:0,finnHolding:hold});
-   S.area='Loading lane '+(index+1);put(0,0);PB.setRoom(.6,.17,6000,.03);
+   S.area='Loading lane '+(index+1);put(0,0);await inYard();
    const left=index!==1,side=left?-1:1,depth=len*.61;
    const motor=play('yard_lift',{loop:true,x:side*7,z:-depth,y:4.6,g:.56,ref:6,mode:'poi',rate:[.91,.98,.86][index],wet:.19});
    const post=(name,x,g)=>fx(name,{mode:'poi',x,z:-depth,y:2.9,g,ref:6.8,wet:.14});
@@ -1120,7 +1131,7 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
  async function dispatch(quad){
    S.area='The loading ramp';const steps=passageSteps();
    const len=25,world=state('dispatch',{len,x:0,y:0,targetX:0});
-   put(0,0);PB.setRoom(1.1,.35,3800,.05);
+   put(0,0);await stand([1.1,.35,3800,.05],[-6.5,7,-27,3],{high:5.5,wall:'metal'});
    Object.assign(quad,{x:5.27,z:-len,g:.95,ref:10.24,wet:.122});
    const crane=play('yard_lift',{x:-5.4,z:-len*.57,y:3.86,g:.38,ref:4.3,loop:true,wet:.165});
    const awning=play('ep_rail_amb',{loop:true,mode:'bed',g:.25});
@@ -1180,7 +1191,7 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
       const under=play('ns5_water_steady',{x:3.4,z:-21,y:-2,loop:true,g:.5,ref:4,wet:.39});
       await walkTo({rects:[[-1.6,1.6,-8,1.5],[-1.6,5,-11.5,-7],[2,5,-19,-10.5]],zones:[{name:'Under the frame',test:(x,z)=>z>-7.5,surface:'wood',stepWet:.12,room:[.42,.14,2300,.01]},{name:'Water stair',test:()=>true,surface:'stone',stepWet:.4,room:[1.35,.38,2700,.045]}],
         start:{x:0,z:.6},goal:{x:3.5,z:-17.6},sound:'pass_tap0',soundGain:1.4,every:3.2,speed:2.3});
-      under.stop(.3);PB.setRoom(1.35,.38,2700,.045);
+      under.stop(.3);await stand([1.35,.38,2700,.045],[-2.5,3.5,-8,3],{high:5,surface:'wet'});
       const water=play('ns5_water_steady',{x:.85,z:-4,y:-2,loop:true,g:.21,ref:6,wet:.39});
       await say('nf_hand_scrape',charPos,{gap:.096});
       await say('nf_hand_rail',charPos,{gap:.15});water.stop(.25);
@@ -1188,7 +1199,7 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
       const sigh=fx('last_steady',{fix:true,x:-.73,z:-.58,g:.39,mode:'poi',wet:.115});
       await wait(.978);await sayc('h20',charPos);sigh.stop(.23);PB.acoustics?.leave();
     }else{
-      S.area='The bell yard';state('escape-run');PB.setRoom(.7,.17,5500,.035);
+      S.area='The bell yard';state('escape-run');await inYard();
       const yard=play('ep_rail_amb',{loop:true,mode:'bed',g:.19,rate:.95});
       // The same engine runs all the way from the first lane to
       // the awning. A loaded hoist crosses several metres above it.

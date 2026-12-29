@@ -12,7 +12,7 @@ const lines=JSON.parse(fs.readFileSync(path.join(root,'pass10/lines.json'),'utf8
     const a=await r.fetch(),rd=Object.fromEntries(Object.entries(lines).filter(([k])=>k.startsWith('rd_')));
     await r.fulfill({response:a,body:await a.text()+`\n;{const n=${JSON.stringify(rd)};for(const k in n)if(!PB.index['v_'+k]){PB.lines[k]=n[k];PB.index['v_'+k]=PB.index.v_i3;}}`});
   });
-  await p.goto(process.env.GAME_URL||'http://127.0.0.1:8772');await p.waitForTimeout(600);
+  await p.goto(process.env.GAME_URL||'http://127.0.0.1:8772',{waitUntil:'domcontentloaded'});await p.waitForTimeout(600);
   // The words of every control lesson and every choice in the running order.
   const source=['game.js',...'abcde'.split('').map(x=>`epic-part-${x}.js`)].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('\n');
   const CUT=['Hear private cylinder'];
