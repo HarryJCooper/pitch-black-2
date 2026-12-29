@@ -1,40 +1,122 @@
-"""Makes the listening test "Which one is real?".   python3 real/pairs.py ENGINE_ROOT LIBRARY OLD_ROOMS WALK_OUT OUTDIR
-Eight pairs. In each, the same dry sound: once in a real room, once in the engine's copy of that room (size, distance and ring given). The still rooms were
-recorded from a loudspeaker, which aims its sound more than a mouth does, and some sizes had to be guessed, so how loud the room is against the voice is matched too.
-Loudness and overall colour are matched, and both get the same faint hiss, so only the room itself can give it away. Run walk.py first: two pairs are its scenes."""
-import sys,os,json,subprocess,random,numpy as np,soundfile as sf
+"""How far is our reverb from the real room's, in the same room, at the same spots?
+     python3 real/pairs.py ENGINE_ROOT ROOMS.json OUT [--push 0] [--only a,b] [--say]
+     The rooms to work with: /mnt/project-files/acoustic-world/real-world/tuning/pairs.json. The kept-back list is only for the score of a finished version.
+     The fade is copied from the recordings, so this says nothing about how long the engine makes a room ring when left to itself.
+ROOMS.json: {"name": {"size": [across, along, high], "omni": true, "ears": true if made with a head, "spots": [{"file": "x.flac", "src": [x, z, y], "ear": [x, z, y]}]}}, metres, from any point; files beside ROOMS.json.
+For each spot in a real room the engine makes the same room: same size, same distance, and a fade copied from the recordings, so what is left is how the reverb behaves.
+Every part is given two ways:
+  off    ours less real, in its own unit, with a sign. For `heavy`, + means ours is heavier.
+  times  how far ours is from the recording made at that spot, divided by how far two real recordings in that room are from each other once distance is
+         taken out. 1: ours is as close as a second real recording. 2: twice as far. A reverb that never changes can score .7 here, so look at the next two.
+  moves  how much ours changes from spot to spot in one room, over how much the real one does. 1 is right. Near 0 is the same reverb everywhere.
+  apart  both at once: the whole spread of ours against the whole spread of the real room, 0 the same, 1 as far off as a real room's own spread.
+The one figure is the middle over rooms of `apart`, then the mean over parts. --check sets half of each room's real spots against the other half, which shows what is as good as real."""
+import sys,os,json,subprocess,warnings,numpy as np,soundfile as sf
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from scipy.signal import fftconvolve,firwin2,butter,sosfiltfilt
-ROOT,LIB,OLD,WALK,OUT=[os.path.abspath(a) for a in sys.argv[1:6]];sys.path.insert(0,ROOT+'/realism');from measure import band,T,B,look
-SR=48000;os.makedirs(OUT+'/clips',exist_ok=True);rng=np.random.default_rng(3)
-IL,DE=f'{LIB}/tuning/ilmenau_turned/',OLD+'/ears_'
-P=[('A small meeting room, someone facing you',IL+'Pos1_head0.flac',(4.5,7,2.8),2.5,1,0),('A small meeting room, someone with their back to you',next(str(p) for p in sorted(Path(IL).glob('*rev*_head0.flac'))),(4.5,7,2.8),2.5,0,2),
-   ('A music room, close',DE+'brahmssaal_near.wav',(7.7,18.3,5.5),4.93,1,1),('A music room, from the back',DE+'brahmssaal_far.wav',(7.7,18.3,5.5),10.45,1,3),('A concert hall',DE+'concerthall_a.wav',(15,28,10),9,1,0),('A small theatre',DE+'theatre_near.wav',(14,20,8),6,1,2)]
-def fit(real,ours):
-    """ours gets the real one's colour in thirds of an octave, as an equaliser would do it: no more than 12 dB, and never faster than the ear's own bands"""
-    n=1<<15;f=np.fft.rfftfreq(n,1/SR);S=lambda x:sum((abs(np.fft.rfft(x[i:i+n]*np.hanning(n)[:,None],axis=0))**2).sum(1) for i in range(0,len(x)-n,n//2));a,b=S(real),S(ours);c=[60*2**(k/3) for k in range(26)]
-    g=[10*np.log10(a[(f>q/1.12)&(f<q*1.12)].sum()/b[(f>q/1.12)&(f<q*1.12)].sum()) for q in c];g=np.array(g);g=np.clip(g-np.median(g),-12,12);q=np.r_[0,c,SR/2]/(SR/2);h=firwin2(4095,q,10**(np.r_[g[0],g,g[-1]]/20));return np.stack([fftconvolve(ours[:,i],h,'same') for i in(0,1)],1)
-def out(x,f):
-    x=sosfiltfilt(butter(2,[70,14000],'band',fs=SR,output='sos'),x,axis=0);x=x/np.sqrt((x**2).mean())*10**(-24/20);h=rng.standard_normal(x.shape);H=np.fft.rfft(h,axis=0);H/=np.maximum(1,np.sqrt(np.arange(len(H))))[:,None];h=np.fft.irfft(H,len(x),axis=0);x=x+h/h.std()*10**(-62/20);x*=min(1,.89/abs(x).max());k=int(.03*SR);w=np.linspace(0,1,k)[:,None];x[:k]*=w;x[-k:]*=w[::-1];sf.write(f+'.wav',x,SR);subprocess.run(['ffmpeg','-v','error','-y','-i',f+'.wav','-map_metadata','-1','-b:a','192k',f+'.mp3'],check=True);os.remove(f+'.wav')
+warnings.filterwarnings('ignore')
+A=[a for a in sys.argv[1:] if a[:2]!='--'];opt=lambda n,d=None:next((sys.argv[i+1] for i,a in enumerate(sys.argv[:-1]) if a=='--'+n),d)
+for n in('push','only'):
+    v=opt(n)
+    if v in A:A.remove(v)
+HERE=Path(__file__).parent;sys.path.insert(0,str(HERE))
+F=[125,250,500,1000,2000,4000,8000];SR=48000
+# a boxed loudspeaker sends less round the room than one that plays all ways. dB, by octave, for a two-way speaker of this size: a rule of thumb
+BEAM=np.array([.5,1.5,3,4.5,6,7,8.])
+PARTS=dict(fade='how long it rings, middle octaves (log2)',low_fade='the same, 125 and 250 Hz (log2)',heavy='reverb against the direct sound, 500 to 4,000 Hz (dB)',boom='reverb at 125 and 250 Hz against 1,000 and 2,000 (dB)',
+ late='sound after 50 ms against before (dB)',late_low='the same at 125 and 250 Hz (dB)',bend='first 10 dB of the fade against the rest (log2)',tail='last part of the fade against the middle (log2)',
+ grain='how thick the echoes are, 10 to 120 ms (1 is noise)',rough='bumps in the fade (dB)',spiky='how much single echoes stand out (log)',first='sound 5 to 20 ms after the first (dB)')
+def band(x,f):
+    from scipy.signal import butter,sosfiltfilt
+    return sosfiltfilt(butter(4,[f/2**.5,min(f*2**.5,SR*.49)],'band',fs=SR,output='sos'),x,axis=0)
+def slope(m,lo,hi,dt):
+    """decay time between two levels of the backwards sum, noise already off"""
+    s=np.cumsum(m[::-1])[::-1];s=10*np.log10(s/s[0]+1e-30);a=np.flatnonzero(s<lo);b=np.flatnonzero(s<hi)
+    if not len(a) or not len(b) or b[0]-a[0]<3:return np.nan
+    k=np.arange(a[0],b[0]);return -60/np.polyfit(k*dt,s[k],1)[0]
+def marks(x,head=None):
+    """head: dB by octave that a head adds to a sound straight ahead over one from all round; taken off, to stand beside a plain microphone"""
+    from scipy.ndimage import maximum_filter1d
+    x=x if x.ndim==2 else x[:,None];both=x;x=x[:,:1]   # one ear beside one microphone: two added together would smooth the fade
+    p=sum(band(x,f)**2 for f in(1000,2000,4000)).sum(1);p=np.convolve(p,np.ones(24)/24,'same');i0=int(np.argmax(p>.2*p[:int(.4*SR)].max()));x=x[max(0,i0-240):];both=both[max(0,i0-240):];i0=min(i0,240);o={};R={}
+    for j,f in enumerate(F):
+        e=(band(x,f)**2).sum(1);w=int(max(.0025,1.2/f)*SR);tail=e[-max(960,len(e)//10):];noise=float(np.mean(tail))
+        g=e[:len(e)//48*48].reshape(-1,48).mean(1);sm=np.convolve(g,np.ones(20)/20,'same');k0=int(np.argmax(sm));low=np.flatnonzero(sm[k0:]<noise*3);end=(k0+(low[0] if len(low) else len(sm)-k0))*48
+        q=np.maximum(e-noise,0)[:end] if end<len(e)*.9 else e;direct=q[max(0,i0-w):i0+w].sum()*(10**(-head[j]/10) if head is not None else 1);c=lambda a,b:q[min(len(q),i0+int(a*SR)):i0+int(b*SR)].sum()+1e-20;rv=q[i0+w:].sum()+1e-20
+        m=np.maximum(g[i0//48:end//48]-noise,0)
+        R[f]=dict(T=slope(m,-5,-25,.001),E=slope(m[2:],-.5,-10,.001),L=slope(m,-20,-32,.001),drr=10*np.log10(rv/direct),late=10*np.log10(c(.05,2)/(c(w/SR,.05)+direct)),first=10*np.log10(c(.005,.02)/direct) if f>=1000 else np.nan)
+        t=np.arange(len(m))*.001;w5=m[:len(m)//5*5].reshape(-1,5).mean(1);t5=np.arange(len(w5))*.005;u=(t5>.04)&(w5>w5.max()*1e-4)
+        if u.sum()>12:l=10*np.log10(w5[u]);R[f]['rough']=(l-np.polyval(np.polyfit(t5[u],l,2),t5[u])).std()
+        else:R[f]['rough']=np.nan
+    g=lambda k,fs:float(np.nanmean([R[f][k] for f in fs]));L2=np.log2
+    mid=[500,1000,2000,4000];lo=[125,250]
+    o['T']=[R[f]['T'] for f in F];o['fade']=float(np.nanmean([L2(R[f]['T']) for f in mid]));o['low_fade']=float(np.nanmean([L2(R[f]['T']) for f in lo]));o['heavy']=g('drr',mid);o['boom']=g('late',lo)-g('late',[1000,2000])
+    o['late']=g('late',mid);o['late_low']=g('late',lo);o['bend']=float(np.nanmean([L2(R[f]['E']/R[f]['T']) for f in mid]));o['tail']=float(np.nanmean([L2(R[f]['L']/R[f]['T']) for f in mid]));o['rough']=g('rough',mid);o['first']=g('first',[1000,2000,4000])
+    z=sum(band(x[:,0],f)/np.sqrt((band(x[:,0],f)[i0+240:i0+9600]**2).mean()+1e-30) for f in(1000,2000,4000))[i0:];D=[];K=[]
+    for a,b in((10,25),(25,50),(50,120)):
+        s=z[int(a*48):int(b*48)]
+        if len(s)<480:continue
+        h=np.sqrt(np.convolve(s**2,np.ones(480)/480,'same')+1e-20);q=s/h;D.append(np.mean(abs(q)>1)/.3173);K.append(np.log(np.mean(q**4)/np.mean(q**2)**2))
+    o['grain']=float(np.mean(D));o['spiky']=float(np.mean(K))
+    if both.shape[1]==2:
+        for n,a,b in(('ears_early',5,80),('ears_late',80,300)):
+            v=[]
+            for f in(500,1000,2000):
+                s=band(both,f)[i0+a*48:i0+b*48]
+                if len(s)<960:continue
+                c=[abs((s[48:-48,0]*s[48+k:len(s)-48+k,1]).sum()) for k in range(-48,49,3)];v.append(max(c)/np.sqrt((s[:,0]**2).sum()*(s[:,1]**2).sum()+1e-30))
+            o[n]=float(np.mean(v)) if v else np.nan
+    return o
+def read(f):
+    x,sr=sf.read(f);x=x if x.ndim==2 else x[:,None]
+    if sr!=SR:
+        from scipy.signal import resample_poly;x=resample_poly(x,SR,sr)
+    return x
+def one(a):f,h=a;return marks(read(f),h)
+def render(root,places,out):
+    """in pieces, side by side"""
+    from steady import steady
+    os.makedirs(out,exist_ok=True);ir=steady(root,out);K=list(places);P=[]
+    for i in range(3):
+        k=K[i::3]
+        if not k:continue
+        json.dump({n:places[n] for n in k},open(f'{out}/p{i}.json','w'));P.append(subprocess.Popen(['node',ir,f'{out}/p{i}.json',out],env={**os.environ,'ROOT':root},stdout=subprocess.DEVNULL))
+    assert not any(p.wait() for p in P)
 def main():
-    dry=[sf.read(f'{LIB}/scenes/tuning/{n}-dry.flac',always_2d=True)[0][:,0] for n in('locata_task3_1','locata_task3_2','locata_task5_4','locata_task5_5')];S={}
-    def talk(x,secs=6):  # the stretch of the dry voice with most speech in it
-        e=np.convolve(x**2,np.ones(480)/480,'same')[::480];on=(e>np.percentile(e,95)*.01).astype(float);c=np.convolve(on,np.ones(secs*100),'valid');i=int(np.argmax(c))*480;return x[i:i+secs*SR],i
-    for i,(t,f,(w,l,h),d,face,_) in enumerate(P):
-        x,sr=sf.read(f);v=[T((band(x,q,sr)[240:]**2).sum(1),sr) for q in B];v=np.array(v);ok=np.isfinite(v)&(v>.05);v=np.interp(range(9),np.flatnonzero(ok),v[ok]);z=(l-d)*.45
-        S[f'{i}a']=dict(part='straight',world=dict(rooms=dict(r=dict(x=[0,w],z=[0,l],high=h,wall='plaster',floor='wood',lasts=[float(q) for q in v]))),**{'from':dict(x=w*.45,z=z,y=1.4,facing=float(np.pi) if face else 0.)},ear=dict(x=w*.45,z=z+d,h=0),push=0,secs=float(max(1.5,v.max()*1.1)))
-    S|={k[0]+'b':dict(v,part='wet') for k,v in S.items()};json.dump(S,open(OUT+'/places.json','w'));subprocess.run(['node',ROOT+'/realism/ir.cjs',OUT+'/places.json',OUT+'/ir'],check=True,env={**os.environ,'ROOT':ROOT},stdout=subprocess.DEVNULL);Q=[]
-    for i,(t,f,_,_,_,k) in enumerate(P):
-        x,sr=sf.read(f);u,_=sf.read(f'{OUT}/ir/{i}a.wav');z,_=sf.read(f'{OUT}/ir/{i}b.wav');mid=lambda q:np.mean(look(q,SR)['drr'][2:8]);want=mid(x);y=u+z;tot=0
-        for _ in range(6):g=np.clip(mid(y)-want,-6,6);tot+=g;y=u+z*10**(tot/20)
-        print(t,'room moved %.1f dB'%tot,'left %.1f'%(mid(y)-want));a,_=talk(dry[k]);R=[np.stack([fftconvolve(a,q[:,c]) for c in(0,1)],1)[:len(a)+SR//2] for q in(x,y)];Q.append((t,R[0],R[1]))
-    for t,n in(('Someone walking about while they talk','locata_task3_2'),('You and someone else, both walking','locata_task5_5')):
-        a,i=talk(sf.read(f'{LIB}/scenes/tuning/{n}-dry.flac',always_2d=True)[0][:,0],8);x=sf.read(f'{LIB}/scenes/tuning/{n}.flac')[0][i:i+8*SR];y=np.fromfile(f'{WALK}/ours/{n}.f32','<f4').reshape(-1,2).astype(float)[i:i+8*SR];Q.append((t,x,y))
-    r=random.Random(11);r.shuffle(Q);L=[]
-    for i,(t,x,y) in enumerate(Q,1):
-        y=fit(x,y);real='AB'[r.random()<.5]
-        for s,z in((real,x),('AB'.replace(real,''),y)):out(z,f'{OUT}/clips/{i}{s}')
-        L.append(dict(place=t,real=real,A=f'clips/{i}A.mp3',B=f'clips/{i}B.mp3'));print(i,t,real)
-    json.dump(L,open(OUT+'/pairs.json','w'),indent=1);v=subprocess.run(['git','-C',ROOT,'log','-1','--format=%h'],capture_output=True,text=True).stdout.strip()
-    open(OUT+'/index.html','w').write((Path(__file__).parent/'pairs.html').read_text().replace('/*PAIRS*/[]',json.dumps(L)).replace('/*ENGINE*/',v))
-main()
+    root,rooms,out=[os.path.abspath(a) for a in A[:3]];push=float(opt('push','0'));J=json.load(open(rooms));base=os.path.dirname(rooms);only=opt('only');J={k:v for k,v in J.items() if not only or k in only.split(',')};pool=ProcessPoolExecutor(4)
+    jobs=[(n,i,os.path.join(base,s['file'])) for n,r in J.items() for i,s in enumerate(r['spots'])];real=dict(zip([(n,i) for n,i,_ in jobs],pool.map(one,[(f,None) for *_,f in jobs])))
+    P={};box=dict(x=[-60,60],z=[-60,60],high=60)
+    for k in range(12):P[f'head{k}']=dict(world=dict(rooms=dict(r=box)),**{'from':dict(x=0,z=-2,y=1.5)},ear=dict(x=0,z=0,h=k*np.pi/6),push=0,secs=.5,part='straight')
+    for n,r in J.items():
+        w,l,h=r['size'];p=np.array([s['src'] for s in r['spots']]+[s['ear'] for s in r['spots']],float);mid=np.array(r['middle']) if 'middle' in r else (p[:,:2].min(0)+p[:,:2].max(0))/2;m=np.array([[real[n,i]['T'][j] for j in range(7)] for i in range(len(r['spots']))]);T=np.nanmedian(m,0);ok=np.isfinite(T);T=np.interp(range(7),np.flatnonzero(ok),T[ok]);lasts=[float(v) for v in(T[0],*T,T[-1]*.8)]
+        for i,s in enumerate(r['spots']):
+            c=lambda q:(float(np.clip(q[0]-mid[0]+w/2,.3,w-.3)),float(np.clip(q[1]-mid[1]+l/2,.3,l-.3)));a,b=c(s['src']),c(s['ear'])
+            P[f'{n}~{i}']=dict(world=dict(rooms=dict(r=dict(x=[0,w],z=[0,l],high=h,wall='plaster' if w*l*h<600 else 'stone',floor='wood',lasts=lasts))),**{'from':dict(x=a[0],z=a[1],y=max(.3,s['src'][2]))},ear=dict(x=b[0],z=b[1],h=float(np.arctan2(a[0]-b[0],-(a[1]-b[1]))+s.get('head',0)*np.pi/180)),push=push,secs=float(np.clip(max(lasts)*1.3,1,5)))
+    render(root,P,out+'/w');H=[]
+    for k in range(12):
+        x=read(f'{out}/w/head{k}.wav');H.append([(band(x[:,:1],f)**2).sum() for f in F])
+    H=np.array(H);head=10*np.log10(H[0]/H.mean(0))
+    ours=dict(zip([(n,i) for n,i,_ in jobs],pool.map(one,[(f'{out}/w/{n}~{i}.wav',None if J[n].get('ears') else head) for n,i,_ in jobs])));res={}
+    check='--check' in sys.argv   # what is as good as real: every other real spot of a room against the ones between (half as many of each, so a little pessimistic)
+    if check:ours=real
+    for n,r in J.items():
+        N=len(r['spots']);d=np.array([np.linalg.norm(np.subtract(s['src'],s['ear'])) for s in r['spots']]);R={};bm=0 if r.get('omni') else BEAM
+        for k in [*PARTS,'ears_early','ears_late']:
+            if k not in real[n,0]:continue
+            a=np.array([real[n,i][k] for i in range(N)]);b=np.array([ours[n,i][k] for i in range(N)])
+            if k=='heavy' and not r.get('omni'):a=a+BEAM[2:6].mean();b=b+BEAM[2:6].mean()*check
+            if k=='first' and not r.get('omni'):a=a+BEAM[3:6].mean();b=b+BEAM[3:6].mean()*check
+            ok=np.isfinite(a)&np.isfinite(b)
+            if ok.sum()<5:continue
+            a,b,q=a[ok],b[ok],np.log(d[ok]);fit=lambda v:v-np.polyval(np.polyfit(q,v,1),q) if np.ptp(q)>.25 else v-v.mean()
+            if check:
+                e=fit(a)[np.argsort(q)];e,g=e[::2],e[1::2];sa=np.sqrt((fit(a)**2).sum()/max(1,len(a)-2));u=[float(np.sqrt((v**2).sum()/max(1,len(v)-1))) for v in(e,g)];off=float(g.mean()-e.mean())
+                R[k]=dict(off=off,times=1.,real_moves=u[0],ours_moves=u[1],apart=float(np.hypot(off,u[1]-u[0])/(sa+1e-9)));continue
+            ra,rb=fit(a),fit(b);dof=max(1,len(a)-2);sa,sb=np.sqrt((ra**2).sum()/dof),np.sqrt((rb**2).sum()/dof);R[k]=dict(off=float((b-a).mean()),times=float(np.sqrt(((b-a)**2).mean())/(sa*2**.5+1e-9)),real_moves=float(sa),ours_moves=float(sb),apart=float(np.hypot((b-a).mean(),sb-sa)/(sa+1e-9)))
+        res[n]=R
+    json.dump(res,open(out+'/pairs.json','w'));ks=[k for k in [*PARTS,'ears_early','ears_late'] if any(k in R for R in res.values())];gm=lambda v:float(np.exp(np.mean(np.log(np.maximum(v,1e-3))))) if len(v) else float('nan')
+    print(f"{'part':11s}{'off':>7s}{'times':>7s}{'moves':>7s}{'apart':>7s}");tot=[]
+    for k in ks:
+        V=[R[k] for R in res.values() if k in R];t=float(np.median([v['apart'] for v in V]));tot.append(t);print(f"{k:11s}{np.mean([v['off'] for v in V]):+7.2f}{gm([v['times'] for v in V]):7.2f}{gm([v['ours_moves']/(v['real_moves']+1e-9) for v in V]):7.2f}{t:7.2f}   {PARTS.get(k,'how alike the two ears are, 1 is the same')}"+('   '+'  '.join(f"{n} {R[k]['off']:+.2f}/{R[k]['ours_moves']/(R[k]['real_moves']+1e-9):.1f}" for n,R in res.items() if k in R) if '--say' in sys.argv else ''))
+    print(f'THE ONE FIGURE {np.mean(tot):.2f}   ({len(res)} rooms, {len(jobs)} spots, push {push:g}; 0 is the real room itself)')
+if __name__=='__main__':main()
