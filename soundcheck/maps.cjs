@@ -12,6 +12,9 @@ else{ // episode 2: every stretch of plain rectangles in the source, and the nam
   engine('pb3d/world.js');const w=rd('pb3d/world-ep2.js'),lit=(t,i)=>{let d=0,q=null;for(let k=i;k<t.length;k++){const c=t[k];if(q){if(c==='\\')k++;else if(c===q)q=null}else if('\'"`'.includes(c))q=c;else if('[{('.includes(c))d++;else if(']})'.includes(c)&&--d===0)return t.slice(i,k+1)}};
   const a=w.indexOf('const rings='),b=w.indexOf('\n  };',w.indexOf('const PLACES='))+5,P=vm.runInContext('(()=>{const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),STRIDE=1;'+w.slice(a,b)+';return PLACES})()',ctx),miss=[];
   const keep=(n,spec)=>{const t={};for(const [k,r] of Object.entries(spec.rooms))if(r.test)t[k]=r.test.toString();out[n]={...clean(spec),test:t}};
+  // names that a few maps use, with the values they have in play
+  vm.runInContext('var cz=-14,R=12.5,world={sluiceOpened:false},S={freed:false},nobody={name:"Causeway",test:()=>true,surface:"wood",stepWet:.02,room:[.22,.022,9500,.005]}',ctx);
+  {const m=rd('game.js').match(/const entryRects=(\[\[.*?\]\]),/);if(m)vm.runInContext('var entryRects='+m[1],ctx)}
   for(const f of fs.readdirSync(R).filter(f=>/^(game|epic-part-.)\.js$/.test(f)&&!/^$/.test(f))){const t=rd(f);for(const m of t.matchAll(/(rects|Rects)\s*[:=]\s*\[\[/g)){const line=t.slice(0,m.index).split('\n').length,n=f.replace(/\.js|epic-part-/g,'')+' line '+line;
     try{const rects=vm.runInContext(lit(t,m.index+m[0].length-2),ctx),z=t.slice(m.index).match(/[zZ]ones\s*[:=]\s*\[/);if(!z||z.index>4000)throw Error('no zones near');const zones=vm.runInContext('('+lit(t,m.index+z.index+z[0].length-1)+')',ctx);keep(n,P['ground-map']({rects,zones}).world)}catch(e){miss.push(n+': '+e.message)}}
     for(const [k,name] of [['entryRects','nave-porch'],['opened','nave-porch']]){const m=t.match(new RegExp('const '+k+'=\\['));if(m)try{keep(name+' '+k,P[name]({rects:vm.runInContext(lit(t,m.index+m[0].length-1),ctx)}).world)}catch(e){miss.push(name+' '+k+': '+e.message)}}}
