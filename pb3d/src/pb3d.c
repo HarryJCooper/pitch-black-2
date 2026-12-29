@@ -113,11 +113,6 @@ static void tap(const float*ring,int wr,float from,float to,float*o){
   if(fabsf(st)<1e-6f){ int di=(int)to; float f=(1-(to-di))*SQ; int k=(int)f; f-=k; float c[SP]; for(int j=0;j<SP;j++) c[j]=sinc[k][j]+f*(sinc[k<SQ?k+1:k][j]-sinc[k][j]); const float*p=base-di-1-(SP/2-1); for(int n=0;n<B;n++) o[n]=p[n]*c[0]+p[n+1]*c[1]+p[n+2]*c[2]+p[n+3]*c[3]+p[n+4]*c[4]+p[n+5]*c[5]+p[n+6]*c[6]+p[n+7]*c[7]; return; }
   for(int n=0;n<B;n++){ float d=from+st*(n+1); int di=(int)d; float f=(1-(d-di))*SQ; int k=(int)f; f-=k; const float*p=base+n-di-1-(SP/2-1),*a=sinc[k],*b=sinc[k<SQ?k+1:k]; float s=0; for(int j=0;j<SP;j++) s+=p[j]*(a[j]+f*(b[j]-a[j])); o[n]=s; }
 }
-static void tap2(const float*ring,int wr,float from,float to,float*o){ /* cheaper, for echoes, which are dull anyway */
-  const float*base=ring+RING+wr; float st=(to-from)/B; int jump=fabsf(to-from)>B*.3f;
-  if(jump||fabsf(st)<1e-6f){ int di=(int)to,dj=(int)from; float f=to-di,g=from-dj; const float*p=base-di,*q=base-dj; if(!jump) for(int n=0;n<B;n++) o[n]=p[n]*(1-f)+p[n-1]*f; else for(int n=0;n<B;n++){ float u=upto[n]*(1.f/B); o[n]=(p[n]*(1-f)+p[n-1]*f)*u+(q[n]*(1-g)+q[n-1]*g)*(1-u); } return; }
-  for(int n=0;n<B;n++){ float d=from+st*(n+1); int di=(int)d; float f=d-di; const float*p=base+n-di; o[n]=p[0]*(1-f)+p[-1]*f; }
-}
 /* The sound itself goes through its two ears' filters the same way, as pitches. One transform holds both ears, and is worked out four samples at a time: a step of 256 down to four times 64, then all four together. y: the pitch in lane r of place i is 4 times what i stands for, plus r */
 typedef struct { f4 re[N/4], im[N/4]; } Fz;
 static float t1[3][2][N/4]; static unsigned char low[N/4];
@@ -147,14 +142,136 @@ static void hearing(float h[2][N],const Pz*c0,const Pz*c1,int still,float*o){ Fz
   for(int t=0;t<(still?1:2);t++){ const Pz*c=t?c0:c1; for(int i=0;i<64;i++){ f4 a=z.re[i],b=z.im[i],A=FLIP(z.re,i),D=FLIP(z.im,i); w.re[i]=a*c->a[i]-b*c->b[i]+A*c->p[i]+D*c->q[i]; w.im[i]=a*c->b[i]+b*c->a[i]+A*c->q[i]-D*c->p[i]; } half2(&w,x,y);
     if(still) for(int n=0;n<B;n++){ o[n]+=x[n]; o[n+B]+=y[n]; } else if(!t) for(int n=0;n<B;n++){ float u=upto[n]*(1.f/B); o[n]+=x[n]*u; o[n+B]+=y[n]*u; } else for(int n=0;n<B;n++){ float u=1-upto[n]*(1.f/B); o[n]+=x[n]*u; o[n+B]+=y[n]*u; } } }
 /* one echo: the three rings in the shares that its walls leave */
+#define SHL1(a,b) __builtin_shufflevector(a,b,3,4,5,6)
+#define SHL2(a,b) __builtin_shufflevector(a,b,2,3,4,5)
 static void mix(Src*s,Echo*e,float from,float to,const float*r,float*o){ float far=fabsf(to-from);
+  const float*k=e->r;
   if(far<1.2f||far>B*.3f){ /* a slide of under a sample a block, which is anyone walking, is a fade from how it was to how it will be: the same sound to within a hair, four samples at a time, all three rings at once. So is a jump */
-    int di=(int)to,dj=(int)from; float f=to-di,g=from-dj; const float*p0=s->ring[0]+RING+s->wr,*p1=s->ring[1]+RING+s->wr,*p2=s->ring[2]+RING+s->wr,*q0=p0-dj,*q1=p1-dj,*q2=p2-dj; p0-=di;p1-=di;p2-=di;
-    const float a0=r[0]*(1-f),b0=r[0]*f,a1=r[1]*(1-f),b1=r[1]*f,a2=r[2]*(1-f),b2=r[2]*f; int same=far<1e-4f&&!memcmp(r,e->r,sizeof e->r);
-    if(same){ for(int n=0;n<B;n++) o[n]=p0[n]*a0+p0[n-1]*b0+p1[n]*a1+p1[n-1]*b1+p2[n]*a2+p2[n-1]*b2; return; }
-    const float*k=e->r,c0=k[0]*(1-g),d0=k[0]*g,c1=k[1]*(1-g),d1=k[1]*g,c2=k[2]*(1-g),d2=k[2]*g;
-    for(int n=0;n<B;n++){ float u=upto[n]*(1.f/B); float x=p0[n]*a0+p0[n-1]*b0+p1[n]*a1+p1[n-1]*b1+p2[n]*a2+p2[n-1]*b2, y=q0[n]*c0+q0[n-1]*d0+q1[n]*c1+q1[n-1]*d1+q2[n]*c2+q2[n-1]*d2; o[n]=y+(x-y)*u; } return; }
-  memset(o,0,B*4); for(int j=0;j<3;j++){ float a=e->r[j],u=(r[j]-a)/B; if(a==0&&r[j]==0) continue; float t[B]; tap2(s->ring[j],s->wr,from,to,t); for(int n=0;n<B;n++) o[n]+=t[n]*(a+u*(n+1)); } }
+    int di=(int)to,dj=(int)from; float f=to-di,g=from-dj;
+    const float*r0=s->ring[0]+RING+s->wr,*r1=s->ring[1]+RING+s->wr,*r2=s->ring[2]+RING+s->wr;
+    const float*p0=r0-di,*p1=r1-di,*p2=r2-di;
+    const float a0=r[0]*(1-f),b0=r[0]*f,a1=r[1]*(1-f),b1=r[1]*f,a2=r[2]*(1-f),b2=r[2]*f;
+    int one=(r[1]==0&&r[2]==0&&k[1]==0&&k[2]==0);
+    int same=far<1e-4f&&!memcmp(r,k,sizeof e->r);
+    if(same){
+      f4 v0=L4(p0-4);
+      if(one){
+        for(int n=0;n<B;n+=4){ f4 c0=L4(p0+n),pr0=SHL1(v0,c0); v0=c0; *(f4u*)(o+n)=c0*a0+pr0*b0; }
+        return;
+      }
+      f4 v1=L4(p1-4),v2=L4(p2-4);
+      for(int n=0;n<B;n+=4){
+        f4 c0=L4(p0+n),pr0=SHL1(v0,c0); v0=c0;
+        f4 c1=L4(p1+n),pr1=SHL1(v1,c1); v1=c1;
+        f4 c2=L4(p2+n),pr2=SHL1(v2,c2); v2=c2;
+        *(f4u*)(o+n)=c0*a0+pr0*b0+c1*a1+pr1*b1+c2*a2+pr2*b2;
+      }
+      return;
+    }
+    const float c0=k[0]*(1-g),d0=k[0]*g,c1=k[1]*(1-g),d1=k[1]*g,c2=k[2]*(1-g),d2=k[2]*g;
+    const f4 invB={1.f/B,1.f/B,1.f/B,1.f/B};
+    if(di==dj){
+      f4 v0=L4(p0-4);
+      if(one){
+        for(int n=0;n<B;n+=4){
+          f4 u=L4(upto+n)*invB, s0=L4(p0+n), pr0=SHL1(v0,s0); v0=s0;
+          f4 x=s0*a0+pr0*b0, y=s0*c0+pr0*d0; *(f4u*)(o+n)=y+(x-y)*u;
+        }
+        return;
+      }
+      f4 v1=L4(p1-4),v2=L4(p2-4);
+      for(int n=0;n<B;n+=4){
+        f4 u=L4(upto+n)*invB;
+        f4 s0=L4(p0+n),pr0=SHL1(v0,s0); v0=s0;
+        f4 s1=L4(p1+n),pr1=SHL1(v1,s1); v1=s1;
+        f4 s2=L4(p2+n),pr2=SHL1(v2,s2); v2=s2;
+        f4 x=s0*a0+pr0*b0+s1*a1+pr1*b1+s2*a2+pr2*b2;
+        f4 y=s0*c0+pr0*d0+s1*c1+pr1*d1+s2*c2+pr2*d2;
+        *(f4u*)(o+n)=y+(x-y)*u;
+      }
+      return;
+    }
+    if(di==dj-1){ /* q = p - 1: q[n] = p[n-1], q[n-1] = p[n-2] */
+      f4 v0=L4(p0-4);
+      if(one){
+        for(int n=0;n<B;n+=4){
+          f4 u=L4(upto+n)*invB, s0=L4(p0+n), m1=SHL1(v0,s0), m2=SHL2(v0,s0); v0=s0;
+          f4 x=s0*a0+m1*b0, y=m1*c0+m2*d0; *(f4u*)(o+n)=y+(x-y)*u;
+        }
+        return;
+      }
+      f4 v1=L4(p1-4),v2=L4(p2-4);
+      for(int n=0;n<B;n+=4){
+        f4 u=L4(upto+n)*invB;
+        f4 s0=L4(p0+n),p0m1=SHL1(v0,s0),p0m2=SHL2(v0,s0); v0=s0;
+        f4 s1=L4(p1+n),p1m1=SHL1(v1,s1),p1m2=SHL2(v1,s1); v1=s1;
+        f4 s2=L4(p2+n),p2m1=SHL1(v2,s2),p2m2=SHL2(v2,s2); v2=s2;
+        f4 x=s0*a0+p0m1*b0+s1*a1+p1m1*b1+s2*a2+p2m1*b2;
+        f4 y=p0m1*c0+p0m2*d0+p1m1*c1+p1m2*d1+p2m1*c2+p2m2*d2;
+        *(f4u*)(o+n)=y+(x-y)*u;
+      }
+      return;
+    }
+    if(di==dj+1){ /* q = p + 1: q[n] = p[n+1], q[n-1] = p[n] */
+      const float*q0=p0+1,*q1=p1+1,*q2=p2+1;
+      f4 v0=L4(q0-4);
+      if(one){
+        for(int n=0;n<B;n+=4){
+          f4 u=L4(upto+n)*invB, s0=L4(q0+n), m1=SHL1(v0,s0), m2=SHL2(v0,s0); v0=s0;
+          f4 x=m1*a0+m2*b0, y=s0*c0+m1*d0; *(f4u*)(o+n)=y+(x-y)*u;
+        }
+        return;
+      }
+      f4 v1=L4(q1-4),v2=L4(q2-4);
+      for(int n=0;n<B;n+=4){
+        f4 u=L4(upto+n)*invB;
+        f4 s0=L4(q0+n),q0m1=SHL1(v0,s0),q0m2=SHL2(v0,s0); v0=s0;
+        f4 s1=L4(q1+n),q1m1=SHL1(v1,s1),q1m2=SHL2(v1,s1); v1=s1;
+        f4 s2=L4(q2+n),q2m1=SHL1(v2,s2),q2m2=SHL2(v2,s2); v2=s2;
+        f4 x=q0m1*a0+q0m2*b0+q1m1*a1+q1m2*b1+q2m1*a2+q2m2*b2;
+        f4 y=s0*c0+q0m1*d0+s1*c1+q1m1*d1+s2*c2+q2m1*d2;
+        *(f4u*)(o+n)=y+(x-y)*u;
+      }
+      return;
+    }
+    const float*q0=r0-dj,*q1=r1-dj,*q2=r2-dj;
+    f4 vp0=L4(p0-4),vq0=L4(q0-4);
+    if(one){
+      for(int n=0;n<B;n+=4){
+        f4 u=L4(upto+n)*invB, sp0=L4(p0+n), pp0=SHL1(vp0,sp0); vp0=sp0;
+        f4 sq0=L4(q0+n), pq0=SHL1(vq0,sq0); vq0=sq0;
+        f4 x=sp0*a0+pp0*b0, y=sq0*c0+pq0*d0; *(f4u*)(o+n)=y+(x-y)*u;
+      }
+      return;
+    }
+    f4 vp1=L4(p1-4),vp2=L4(p2-4),vq1=L4(q1-4),vq2=L4(q2-4);
+    for(int n=0;n<B;n+=4){
+      f4 u=L4(upto+n)*invB;
+      f4 sp0=L4(p0+n),pp0=SHL1(vp0,sp0); vp0=sp0;
+      f4 sp1=L4(p1+n),pp1=SHL1(vp1,sp1); vp1=sp1;
+      f4 sp2=L4(p2+n),pp2=SHL1(vp2,sp2); vp2=sp2;
+      f4 sq0=L4(q0+n),pq0=SHL1(vq0,sq0); vq0=sq0;
+      f4 sq1=L4(q1+n),pq1=SHL1(vq1,sq1); vq1=sq1;
+      f4 sq2=L4(q2+n),pq2=SHL1(vq2,sq2); vq2=sq2;
+      f4 x=sp0*a0+pp0*b0+sp1*a1+pp1*b1+sp2*a2+pp2*b2;
+      f4 y=sq0*c0+pq0*d0+sq1*c1+pq1*d1+sq2*c2+pq2*d2;
+      *(f4u*)(o+n)=y+(x-y)*u;
+    }
+    return;
+  }
+  float st=(to-from)/B;
+  const float*r0=s->ring[0]+RING+s->wr,*r1=s->ring[1]+RING+s->wr,*r2=s->ring[2]+RING+s->wr;
+  float a0=k[0],u0=(r[0]-a0)/B,a1=k[1],u1=(r[1]-a1)/B,a2=k[2],u2=(r[2]-a2)/B;
+  if(a1==0&&r[1]==0&&a2==0&&r[2]==0){
+    for(int n=0;n<B;n++){ float d=from+st*(n+1); int di=(int)d; float f=d-di; const float*p=r0+n-di; o[n]=(p[0]*(1-f)+p[-1]*f)*(a0+u0*(n+1)); }
+    return;
+  }
+  for(int n=0;n<B;n++){
+    float d=from+st*(n+1); int di=(int)d; float f=d-di, fm=1-f; int idx=n-di; float nn=(float)(n+1);
+    float s0=r0[idx]*fm+r0[idx-1]*f, s1=r1[idx]*fm+r1[idx-1]*f, s2=r2[idx]*fm+r2[idx-1]*f;
+    o[n]=s0*(a0+u0*nn)+s1*(a1+u1*nn)+s2*(a2+u2*nn);
+  }
+}
 static void put(float*ring,int wr,const float*x){ memcpy(ring+wr,x,B*4); memcpy(ring+wr+RING,x,B*4); }
 /* in -> out[0..B) left, out[B..2B) right; echoes and width -> shared directions of this group. half: which of two buffers to fill, alternating
    every block; the host plays the other. Returns 0 once the sound has rung out. */
