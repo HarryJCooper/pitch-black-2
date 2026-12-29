@@ -29,7 +29,9 @@
     "gust": "air down the grating",
     "drip": "scullery tap",
     "water_run": "the culvert",
-    "sleeper1": "ringer asleep"
+    "sleeper1": "ringer asleep",
+    "river": "the river under the floors",
+    "clock": "wall clocks, and the tower clock through the vault"
    }
   },
   {

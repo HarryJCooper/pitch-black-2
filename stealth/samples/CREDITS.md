@@ -6,7 +6,9 @@ Real recordings, all CC0, from Freesound by way of FSDKaggle2019 (Zenodo 3612637
 | bell0, bell1, bell2 | church bells Harry chose, from branch believable-sounds | credits.json on that branch |
 | whistle, radio, guard_leather, keys_jangle, gust, drip, water_run, door_shut0, latch_lever, rain_glass, draught, sleeper, old_dog (3 and 4 there), ear_rub | from branch believable-sounds, all CC0 | believable/credits.json there |
 | rad_warm, rad_wistful, rad_uneasy, rad_hopeful, rad_church (the radio's music) | public domain recordings of public domain tunes, from branch believable-sounds; each one's makers, date and proof are in believable/radio.json there, copied here as radio.json | public domain |
-| rad_static, rad_dial0 to 2 | from the same branch | CC0 |
+| rad_static, rad_dial0, rad_dial2 | from the same branch | CC0 |
 | radio_wind | Carica03 by melarancida, Freesound 47365 | CC0 |
 | radio_sw | Radio Switch by Skardale, Freesound 336887 | CC0 |
-| hand_pat | Hits on people by Ranne_Madsen, Freesound 405400 | CC0 |
+| hand_pat | FOLEY pat on the jacket by krnfa, Freesound 413634 | CC0 |
+| clock | antique clock tick 2 by keweldog, Freesound 223131, nine beats, looped | CC0 |
+| river | water_run with only its deep part kept, as heard through a stone floor | CC0 |
