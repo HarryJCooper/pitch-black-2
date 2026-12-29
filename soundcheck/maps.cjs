@@ -1,0 +1,20 @@
+/* Every map of a game, as given to the engine, for sight.cjs.   node soundcheck/maps.cjs hush|pong|ep2 REPO > MAPS.json */
+const fs=require('fs'),path=require('path'),vm=require('vm'),[,,game,R]=process.argv,rd=f=>fs.readFileSync(path.join(R,f),'utf8'),ctx=vm.createContext({console,setTimeout,Math,Promise,performance});ctx.globalThis=ctx;
+const engine=f=>vm.runInContext(rd(f).split('const PBWorld=')[0],ctx),clean=o=>JSON.parse(JSON.stringify(o,(k,v)=>typeof v==='function'?undefined:v));
+(async()=>{const out={};
+if(game==='hush'){engine('pb3d/world.js');for(const f of ['world.js','game.js','levels.js'])vm.runInContext(rd('stealth/site/'+f).replace(/^const (W|Hush)=/m,'var $1=globalThis.$1='),ctx,{filename:f});
+  const none={gain:{setTargetAtTime(){}}},mixer={clips:{},ctx:{currentTime:0},fader:none,srcs:new Set(),play:()=>({stop(){},dur:1}),enter(){},frame(){}},H=ctx.Hush||vm.runInContext('Hush',ctx);
+  for(let i=0;i<H.levels.length;i++){const g=new H.Game({mixer,lines:{},store:{stones:2,boots:.6}});g.load(i).catch(()=>{});await null;out[H.levels[i].title]=clean(g.w.scene())}}
+else if(game==='pong'){engine('site/pb3d/world.js');const a=rd('site/arena.js');vm.runInContext('globalThis.PB=globalThis.PB||{};globalThis.window=globalThis',ctx);vm.runInContext(rd('site/spaces.js'),ctx);
+  const i=a.indexOf('const MADE'),j=a.indexOf('\n}',a.indexOf('function rooms('))+2,apart=a.match(/const [^;]*APART[^;]*;/)[0];
+  const all=vm.runInContext('(()=>{'+apart+a.slice(i,j)+';return rooms()})()',ctx);for(const k in all)out[k]=clean({rooms:{[k]:all[k]}})}
+else{ // episode 2: every stretch of plain rectangles in the source, and the named places that need nothing from play
+  engine('pb3d/world.js');const w=rd('pb3d/world-ep2.js'),lit=(t,i)=>{let d=0,q=null;for(let k=i;k<t.length;k++){const c=t[k];if(q){if(c==='\\')k++;else if(c===q)q=null}else if('\'"`'.includes(c))q=c;else if('[{('.includes(c))d++;else if(']})'.includes(c)&&--d===0)return t.slice(i,k+1)}};
+  const a=w.indexOf('const rings='),b=w.indexOf('\n  };',w.indexOf('const PLACES='))+5,P=vm.runInContext('(()=>{const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),STRIDE=1;'+w.slice(a,b)+';return PLACES})()',ctx),miss=[];
+  const keep=(n,spec)=>{const t={};for(const [k,r] of Object.entries(spec.rooms))if(r.test)t[k]=r.test.toString();out[n]={...clean(spec),test:t}};
+  for(const f of fs.readdirSync(R).filter(f=>/^(game|epic-part-.)\.js$/.test(f)&&!/^$/.test(f))){const t=rd(f);for(const m of t.matchAll(/(rects|Rects)\s*[:=]\s*\[\[/g)){const line=t.slice(0,m.index).split('\n').length,n=f.replace(/\.js|epic-part-/g,'')+' line '+line;
+    try{const rects=vm.runInContext(lit(t,m.index+m[0].length-2),ctx),z=t.slice(m.index).match(/[zZ]ones\s*[:=]\s*\[/);if(!z||z.index>4000)throw Error('no zones near');const zones=vm.runInContext('('+lit(t,m.index+z.index+z[0].length-1)+')',ctx);keep(n,P['ground-map']({rects,zones}).world)}catch(e){miss.push(n+': '+e.message)}}
+    for(const [k,name] of [['entryRects','nave-porch'],['opened','nave-porch']]){const m=t.match(new RegExp('const '+k+'=\\['));if(m)try{keep(name+' '+k,P[name]({rects:vm.runInContext(lit(t,m.index+m[0].length-1),ctx)}).world)}catch(e){miss.push(name+' '+k+': '+e.message)}}}
+  for(const k of Object.keys(P))if(!/^ground/.test(k)&&!out[k])try{keep(k,P[k]({moved:()=>0}).world)}catch(e){miss.push(k+': '+e.message)}
+  if(miss.length)console.error('left out:\n  '+miss.join('\n  '))}
+console.log(JSON.stringify(out))})();
