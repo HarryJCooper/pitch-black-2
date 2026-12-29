@@ -98,3 +98,6 @@ Set levels by ear or by loudness against the sound replaced: peaks are all near 
 | `steps_metal0-9` | `sole_grate*` | Boots on metal. |
 | `steps_wet0-9` | `sole_film*` | Shoes on a wet floor. |
 | `chain_handle1-2` | `duel_snare` | A short clink from the chains above. |
+| `sleeper0`, `sleeper1` | `snuffle` for people | Two people asleep, breathing slowly, loops of 20 and 12 s. Do not play them at other speeds: 0 is a man in deep sleep, 1 is lighter. |
+| `old_dog0-4` | `snuffle` for a dog | 0 deep breaths, 1 breathing and sniffing about, 2 a sniff, 3 groaning and breathing, 4 one low grumble. Cut from four different dogs, slowed to 0.87 so they sound bigger. Not loops: play 0, 1 and 3 in turn, with 2 and 4 now and then. |
+| `ear_rub0-1` | wax or fingers at the ear | A microphone being touched, and being scratched. Play in the head, not in the room. |

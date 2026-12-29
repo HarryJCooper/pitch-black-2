@@ -346,6 +346,30 @@
  },
  {
   "files": [
+   "ear_rub0"
+  ],
+  "freesound_id": 623010,
+  "title": "microphone touch.",
+  "by": "DETONsith",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/DETONsith/sounds/623010/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Something touching a microphone, trimmed"
+ },
+ {
+  "files": [
+   "ear_rub1"
+  ],
+  "freesound_id": 352415,
+  "title": "mic scratching.",
+  "by": "joseph.larralde",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/joseph.larralde/sounds/352415/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A microphone scratched with nails, about a second"
+ },
+ {
+  "files": [
    "gate_metal0",
    "gate_metal1"
   ],
@@ -624,6 +648,55 @@
  },
  {
   "files": [
+   "old_dog0"
+  ],
+  "freesound_id": 420200,
+  "title": "09-Dog breathing.",
+  "by": "14FPanskaBartakova_Tereza",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/14FPanskaBartakova_Tereza/sounds/420200/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Deep breaths of a dog, slowed to 0.87 for a bigger dog"
+ },
+ {
+  "files": [
+   "old_dog1"
+  ],
+  "freesound_id": 547563,
+  "title": "Dog - Snif - Sniffing - Animal - Breathing - Search.",
+  "by": "td6d",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/td6d/sounds/547563/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A dog breathing and sniffing about, slowed to 0.87 for a bigger dog"
+ },
+ {
+  "files": [
+   "old_dog2"
+  ],
+  "freesound_id": 528938,
+  "title": "Dog sniff 2.",
+  "by": "fthgurdy",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/fthgurdy/sounds/528938/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A dog sniffing, slowed to 0.87 for a bigger dog"
+ },
+ {
+  "files": [
+   "old_dog3",
+   "old_dog4"
+  ],
+  "freesound_id": 134820,
+  "title": "A dog groaning, moaning, sniffing, panting and grunting.",
+  "by": "felix.blume",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/felix.blume/sounds/134820/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A dog grumbling, low, slowed to 0.87 for a bigger dog"
+ },
+ {
+  "files": [
    "pail_creak"
   ],
   "freesound_id": 433750,
@@ -846,6 +919,30 @@
   "link": "https://freesound.org/people/druidus/sounds/22370/",
   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
   "edit": "One rise and fall of a Swedish civil defence siren, trimmed"
+ },
+ {
+  "files": [
+   "sleeper0"
+  ],
+  "freesound_id": 207116,
+  "title": "man breathing asleep.",
+  "by": "harleto",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/harleto/sounds/207116/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A man in deep sleep, whole breaths, hiss turned down, joined end to end"
+ },
+ {
+  "files": [
+   "sleeper1"
+  ],
+  "freesound_id": 554074,
+  "title": "breathingsleeping.",
+  "by": "christophe1138",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/christophe1138/sounds/554074/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Somebody asleep, whole breaths, hiss turned down, joined end to end"
  },
  {
   "files": [
