@@ -114,6 +114,70 @@
  },
  {
   "files": [
+   "cloth_move0",
+   "cloth_move1",
+   "cloth_move2",
+   "cloth_move3",
+   "cloth_move4"
+  ],
+  "freesound_id": 584888,
+  "title": "cloth moving close.",
+  "by": "krypaw",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/krypaw/sounds/584888/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One movement, trimmed"
+ },
+ {
+  "files": [
+   "coin_metal"
+  ],
+  "freesound_id": 91481,
+  "title": "coin falls.",
+  "by": "skynproduction",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/skynproduction/sounds/91481/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One event, trimmed"
+ },
+ {
+  "files": [
+   "coin_pouch"
+  ],
+  "freesound_id": 575580,
+  "title": "Pouch of Gold Coins, Drop on Soft Surface.",
+  "by": "The_Frisbee_of_Peace",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/The_Frisbee_of_Peace/sounds/575580/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One event, trimmed"
+ },
+ {
+  "files": [
+   "coin_wood"
+  ],
+  "freesound_id": 235481,
+  "title": "coin drop wood floor 3.",
+  "by": "ekfink",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/ekfink/sounds/235481/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One event, trimmed"
+ },
+ {
+  "files": [
+   "coins_drop"
+  ],
+  "freesound_id": 485752,
+  "title": "Coins Drop - 3.",
+  "by": "SpaceJoe",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/SpaceJoe/sounds/485752/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One event, trimmed"
+ },
+ {
+  "files": [
    "crowd"
   ],
   "freesound_id": 266191,
@@ -123,6 +187,33 @@
   "link": "https://freesound.org/people/cognito%20perceptu/sounds/266191/",
   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
   "edit": "12 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
+   "desk_bell"
+  ],
+  "freesound_id": 532751,
+  "title": "hotel bell.",
+  "by": "iwanPlays",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/iwanPlays/sounds/532751/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One event, trimmed"
+ },
+ {
+  "files": [
+   "desk_bell_angry0",
+   "desk_bell_angry1",
+   "desk_bell_angry2",
+   "desk_bell_angry3"
+  ],
+  "freesound_id": 325193,
+  "title": "Service Bell ringing (Angry).",
+  "by": "EpicWizard",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/EpicWizard/sounds/325193/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One burst, trimmed"
  },
  {
   "files": [
@@ -309,6 +400,22 @@
  },
  {
   "files": [
+   "jacket0",
+   "jacket1",
+   "jacket2",
+   "jacket3",
+   "jacket4"
+  ],
+  "freesound_id": 188222,
+  "title": "fabric movement suit .",
+  "by": "Yuval",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Yuval/sounds/188222/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One movement, trimmed"
+ },
+ {
+  "files": [
    "keys_jangle0",
    "keys_jangle1",
    "keys_jangle2",
@@ -413,6 +520,25 @@
   "link": "https://freesound.org/people/kyles/sounds/451901/",
   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
   "edit": "An empty metal mop bucket picked up and put down. One event, trimmed"
+ },
+ {
+  "files": [
+   "pipe_tap0",
+   "pipe_tap1",
+   "pipe_tap2",
+   "pipe_tap3",
+   "pipe_tap4",
+   "pipe_tap5",
+   "pipe_tap6",
+   "pipe_tap7"
+  ],
+  "freesound_id": 104370,
+  "title": "Metal Radiator Tapped.",
+  "by": "RutgerMuller",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/RutgerMuller/sounds/104370/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One tap on a metal radiator, trimmed"
  },
  {
   "files": [
@@ -529,6 +655,20 @@
  },
  {
   "files": [
+   "siren0",
+   "siren1",
+   "siren2"
+  ],
+  "freesound_id": 22370,
+  "title": "Civil Defence Siren.",
+  "by": "druidus",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/druidus/sounds/22370/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One rise and fall of a Swedish civil defence siren, trimmed"
+ },
+ {
+  "files": [
    "stone_debris0"
   ],
   "freesound_id": 569505,
@@ -550,6 +690,30 @@
   "link": "https://freesound.org/people/Sheyvan/sounds/569506/",
   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
   "edit": "Stone breaking up. One event, trimmed"
+ },
+ {
+  "files": [
+   "train_pass0"
+  ],
+  "freesound_id": 380679,
+  "title": "S-Bahn City Train Passing Close1.",
+  "by": "simgo",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/simgo/sounds/380679/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A train passing close, trimmed"
+ },
+ {
+  "files": [
+   "train_pass1"
+  ],
+  "freesound_id": 482197,
+  "title": "Trains passing in Helsinki - xy -1.",
+  "by": "jakobhandersen",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/jakobhandersen/sounds/482197/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A train passing, trimmed"
  },
  {
   "files": [
@@ -701,6 +865,30 @@
   "link": "https://freesound.org/people/BonginkosiMakhubu190225/sounds/542692/",
   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
   "edit": "One phrase from 51.99 s, rumble below 420 Hz taken out"
+ },
+ {
+  "files": [
+   "wire_howl0"
+  ],
+  "freesound_id": 147777,
+  "title": "Wind blowing and howling in a barbed fence on the ground (Desert, Chile).",
+  "by": "felix.blume",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/felix.blume/sounds/147777/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "14 seconds from 64 s, joined end to end"
+ },
+ {
+  "files": [
+   "wire_howl1"
+  ],
+  "freesound_id": 138158,
+  "title": "Wind is blowing in the barbed wire fence (Tierra del Fuego, Argentina).",
+  "by": "felix.blume",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/felix.blume/sounds/138158/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "14 seconds from 60 s, joined end to end"
  },
  {
   "files": [

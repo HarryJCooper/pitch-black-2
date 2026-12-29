@@ -68,7 +68,7 @@ Set levels by ear or by loudness against the sound replaced: peaks are all near 
 | `door_church0`, `door_church1`, `door_wood0-3` | `lesson_door`, `door_var1-2`, `doorc_var1-2` | Heavy wooden doors, 2.5 to 4 s. `door_church0` was recorded outdoors, so it has the least room on it. The slam is 1.2 s in on both church doors: line it up with the moment the door shuts. |
 | `door_shut0` | a door closing in one hit | |
 | `door_prison0-2`, `metal_unlock`, `metal_open` | metal doors, `ward_gate` | |
-| `hatch_metal0-3` | `ep_hatch`, `ep_shutter`, `roof_roller` | The slam is 0.6 s into 0, and 2.3 s into 1. 0 rings the longest. |
+| `hatch_metal0-3` | `ep_hatch`, and `ep_shutter` if a hatch will do | The slam is 0.6 s into 0, and 2.3 s into 1. 0 rings the longest. |
 | `gate_metal0-1` | `ward_gate` | |
 | `lock_key`, `latch_lever`, `bolt0-3` | `chapel_key`, latches | |
 | `chain_handle0-4`, `chain_drag0-3`, `chain_rattle` | `chain`, `censer` (its links) | |
@@ -77,4 +77,16 @@ Set levels by ear or by loudness against the sound replaced: peaks are all near 
 | `pail_creak`, `pail_set0-3` | `pail` | |
 | `pour_sink` | `pour`, `last_water` | |
 
-Not replaced yet: `siren`, `air_alarm`, `coins`, `coin`, `clerk_bell`, `ping`, `ep_shutter` if a real roller is wanted, the wire hum, the train, cloth, and tapping on a pipe.
+## The last few
+
+| New | Replaces | Notes |
+|---|---|---|
+| `pipe_tap0-7` | `bolt_strike*`, `ns_survey_knock0-2`, any tapping on pipes | Single taps on a real metal radiator. 0 and 6 are left to ring. Several takes, so never the same one twice running. |
+| `siren0-2` | `siren`, `air_alarm` | A Swedish civil defence siren, distant, 13 s each. |
+| `train_pass0-1` | `air_rail` | 12 and 15 s. |
+| `wire_howl0-1` | `wire`, `air_wires` | Wind in a real barbed wire fence, 14 s loops. The check calls 1 of the 2 made; both are real field recordings, so this is the check's weakness with steady tones. |
+| `coin_wood`, `coin_metal`, `coins_drop`, `coin_pouch` | `coin` (Pong), `coins`, `coin_roll0` | |
+| `desk_bell`, `desk_bell_angry0-3` | `clerk_bell0-1`, `ping` | |
+| `cloth_move0-4`, `jacket0-4` | `cloth_var1-2`, `coat_up` | |
+
+Not replaced: `ep_shutter` and `roof_roller` as a real roller shutter, `bar` (a crowd made by a sound model), `duel_snare`, `watch` if a pocket watch is wanted, humming, and the few failed single steps (`sole_*`), `crunch`, `ep_archive_paper`, `cylinder_trip`.
