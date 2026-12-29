@@ -578,7 +578,10 @@ class Src {
     }
     this.input=input;
     if (this.mode === 'self') { this.vol.gain.value = this.g*this.trim; input.connect(this.vol); this.vol.connect(self); this.tail(.5,graph); }
-    else if (this.mode === 'bed') { this.vol.gain.value = this.g; input.connect(this.vol); this.vol.connect(world); this.tail(.5,graph); }
+    else if (this.mode === 'bed') { this.vol.gain.value = this.g; input.connect(this.vol);
+      if(this.n?.startsWith('air_')){this.wall=[0,1].map(()=>{const f=ctx.createBiquadFilter();f.type='lowshelf';f.frequency.value=40;f.gain.value=0;return f;});this.vol.connect(this.wall[0]);this.wall[0].connect(this.wall[1]);this.wall[1].connect(world);}
+      else this.vol.connect(world);
+      this.tail(.5,graph); }
     else if (this.mode === 'music') { this.vol.gain.value = this.g; input.connect(this.vol); this.vol.connect(music); }
     else {
       this.lp = ctx.createBiquadFilter(); this.lp.type = 'lowpass'; this.lp.Q.value = .3;

@@ -94,7 +94,7 @@ function press(k,on,source) {
     presses.push({k,t:now()});
     if(presses.length>32)presses.shift();
   }
-  held[k]=active;
+  held[k]=active;if(on){idle.since=now();idle.told=0;}
   const b=$('k'+k);
   if(!b)return;
   b.classList.toggle('on',active);
@@ -375,6 +375,25 @@ setInterval(()=>{
   if(now()-p.open<16||activeSpeech().length||PB.focus>.15||S.world?.quiet)return;
   pending=null;bark(p.id,p.pos||undefined);
 },400);
+/* Nobody is left standing in the dark. When the game waits for you and you have done nothing for half a minute, it says what
+   you can do; if you still do nothing it says so again after one minute, then two, then four. Any control starts the count again.
+   A place's own hint, the choice being asked or the way to go: whatever Repeat would say. Where someone is listening for you
+   the hint about him comes first and the way after it. */
+const idle={since:0,told:0,spoke:-99,count:0,log:[]};PB.idle=idle;
+setInterval(()=>{
+  if(!PB.ctx||S.scene<0||PB.isFrozen?.())return;const t=now();
+  if(S.mode==='none'||S.mode==='skip'||PB.zoomOn||surveyActive||S.world?.repeating||Object.values(held).some(Boolean)){idle.since=t;return;}
+  if(activeSpeech().some(v=>v.voiceLane==='script'||v.voiceLane==='hint')){idle.spoke=t;return;}
+  if(t-idle.since<30*2**Math.min(3,idle.told)||t-idle.spoke<12||PB.focus>.15)return;
+  const watched=!!S.world?.quiet,first=idle.told%2===0,before=new Set(PB.srcs);idle.told++;idle.since=t;
+  if(watched&&first&&L[S.aid])bark(S.aid);
+  else if(S.mode==='choice'&&!S.replayAction&&!L[S.aid]&&L[lastSaid])bark(lastSaid,lastSaidPos||undefined);
+  else repeatImpl();
+  const spoken=()=>[...PB.srcs].find(s=>!before.has(s)&&s.n?.startsWith('v_'))?.n||null;
+  if(!first&&!spoken()&&L[S.aid])bark(S.aid);   // the sound again the first time, then what to do with it
+  const v=spoken();
+  idle.count++;idle.log.push({scene:S.scene,mode:S.mode,area:S.world?.area||S.area||'',phase:S.world?.phase||S.world?.task||'',said:v});if(idle.log.length>60)idle.log.shift();
+},500);
 async function say(id,pos,{gap=null,skip=true,answer=null}={}){
   const drop=answer?'':dropped(id);
   if(drop){
@@ -1102,7 +1121,7 @@ function quietGround(map,{posts,cover,inside,back,free=()=>true,hearing=11,galle
 /* One room to cross with someone listening in it. Stones and cover, no lines but the first hint.
    hint: null says nothing at all, for later in the story; aid is then what Repeat and a second failure give. */
 async function quietCrossing({rects,zones,start,goal,sound,every=4.4,soundGain=1.15,posts,cover,inside,back=start,hint,aid='nr_cover_stone',radius=2.1,speed=2.9,hearing=11,gallery=null,world=!gallery,...who}){
-  const map=acousticMap(rects,zones),w=S.world,before=w.phase,part=w.part;let free=true;w.part='a';
+  const map=acousticMap(rects,zones),w=S.world,before=w.phase,part=w.part,said=S.aid;let free=true;w.part='a';
   put(start.x,start.z,start.h||0);PB.map=map;w.phase='quiet';w.near=null;PB.setRoom(...map.zone(me.x,me.z).room);if(world)PB.acoustics?.enter('ground-map',{rects,zones});
   const quiet=quietGround(map,{posts,cover,inside,back,free:()=>free,hearing,gallery,...who});
   const walk=navigateMap(map,{free:()=>free,speed,stepGain:.34,onZone:z=>{w.area=z.name;PB.setRoom(...z.room);},onStep:({turn})=>{if(!turn)quiet.step();}});
@@ -1112,7 +1131,7 @@ async function quietCrossing({rects,zones,start,goal,sound,every=4.4,soundGain=1
   S.replayAction=()=>{const p=map.route(goal),a=rel(p.x,p.z).a;bark(Math.abs(a)<.45?'hf':Math.abs(a)>2.2?'hb':a<0?'hl':'hr');};
   const call=callingFrom(map,goal,sound,every,{g:soundGain,after:.5});
   try{await until(()=>{if(confirmArrival(goal,radius,map,'da_near'))return true;if(take('I'))quiet.toss();return false;});}
-  finally{free=false;call();quiet.stop();walk();S.replayAction=null;S.goal=null;S.nav=null;PB.map=null;mode('none');put(0,0,0);if(world)PB.acoustics?.leave();w.phase=before;w.part=part;}
+  finally{free=false;call();quiet.stop();walk();S.replayAction=null;S.goal=null;S.nav=null;PB.map=null;mode('none');put(0,0,0);if(world)PB.acoustics?.leave();w.phase=before;w.part=part;S.aid=said;}
 }
 /* A plain walk to something you can hear, with nobody talking. */
 async function walkTo({rects,zones,start,goal,sound,every=4,soundGain=1.1,radius=1.8,speed=2.9,world=true}){
@@ -1132,7 +1151,7 @@ async function walkTo({rects,zones,start,goal,sound,every=4,soundGain=1.1,radius
 registerMode('ease-door',[['F','Hold to move']],{space:'F',ArrowUp:'F'});
 const HINGES=['creak','lw_creak','grab','slap0','doorc','door_sill','heart','catch_breath','bump','warden_turn','warden_keys0','warden_keys1','warden_keys2',...V('nr_watch_listen','nr_watch_there','nr_watch_reset','nr_door_hinge','nr_door_ease')];
 async function easeDoor({near,far,posts,cover,beyond,hint=null,aid='nr_door_hinge',push=.19,mat='metal',voice={who:['nr_watch_listen','nr_watch_there'],calm:'nr_watch_reset'},feet=BOOTS}){
-  const w=S.world,before=w.phase,part=w.part,area=w.area,at={x:posts[0].x,z:posts[0].z,facing:0};
+  const w=S.world,before=w.phase,part=w.part,area=w.area,told=S.aid,at={x:posts[0].x,z:posts[0].z,facing:0};
   w.part='a';w.phase='door';w.near=null;put(0,0,0);PB.map=null;PB.setRoom(...near.room);
   const real=!!PB.acoustics?.enter('ground-door',{near,far,mat}),edge={x:0,y:-.2,z:-1.25,mode:'poi',skipMap:true};
   const d=w.door={open:0,covered:false,left:0,wary:false,falls:0};let shown=-1,noise=0,strain=0,busy=false,done=false,post=1%posts.length,pause=0,stepIn=.4,keys=now()+2,wary=0,calm=0,ring=now()+(cover.every?.9:1.4),over=0,roar=null,said=null;
@@ -1175,7 +1194,7 @@ async function easeDoor({near,far,posts,cover,beyond,hint=null,aid='nr_door_hing
   S.aid=hint||aid;
   try{await wait(1.1);if(hint)await say(hint);mode('ease-door');await until(()=>done);
     mode('none');fx('door_sill',{fix:true,x:-.1,y:-1.4,z:-.5,g:.5,wet:.2,mode:'poi'});await wait(.7);}
-  finally{done=true;off();roar?.stop(.4);there?.stop(.6);mode('none');PB.acoustics?.leave();w.door=null;w.phase=before;w.part=part;w.area=area;put(0,0,0);}
+  finally{done=true;off();roar?.stop(.4);there?.stop(.6);mode('none');PB.acoustics?.leave();w.door=null;S.aid=told;w.phase=before;w.part=part;w.area=area;put(0,0,0);}
 }
 /* A road with patrols on it, and only your ears to cross it by. Two lanes, one each way, with a grating to stand on between
    them. The floor says where you are: stone, road, iron, road, stone. Let one go past, listen for the next, then walk. */
@@ -1223,7 +1242,7 @@ async function crossRoad({beyond='lw_market',room=[.35,.05,8000,.012],speed=2.2,
 registerMode('doors',[['L','Left door'],['F','Middle door'],['R','Right door']],{ArrowLeft:'L',ArrowUp:'F',ArrowRight:'R'});
 const DOORWAYS=['creak','lw_creak','doorc','door_sill','slap0','bump','catch_breath','heart','drip0','drip1','lw_drip',...V('nr_three_doors','nr_three_again')];
 async function threeDoors({room=[.5,.3,2300,.012],surface='stone',big=[5,.6,2400,.05],small=[.26,.16,1800,.008],someone='husk',stir='uh3',mat='wood',hint=null,aid='nr_three_again',drips=['drip0','drip1']}={}){
-  const w=S.world,before=w.phase,part=w.part,roles=['big','small','someone'].sort(()=>Math.random()-.5),keys=['L','F','R'],area=w.area,placed=S.area;
+  const w=S.world,before=w.phase,part=w.part,roles=['big','small','someone'].sort(()=>Math.random()-.5),keys=['L','F','R'],told=S.aid,area=w.area,placed=S.area;
   const beds=[...PB.srcs].filter(s=>s.loop&&!s.air&&!s.stopping&&(s.mode==='bed'||s.mode==='world')).map(s=>[s,s.g]);for(const [s,g] of beds)s.fade(g*.08,.6);   // Quiet enough to hear a drip
   w.part='a';w.phase='doors';w.near=null;w.area=S.area='Three doors';put(0,0,0);PB.map=null;PB.setRoom(...room);
   const spec=roles.map(k=>k==='small'?{room:small,deep:1.5,wide:1.4}:{room:big,deep:15,wide:11});
@@ -1250,7 +1269,7 @@ async function threeDoors({room=[.5,.3,2300,.012],surface='stone',big=[5,.6,2400
   });
   S.aid=hint||aid;
   try{await wait(.9);if(hint)await say(hint);mode('doors');await until(()=>done);mode('none');await wait(1.1);}
-  finally{done=true;off();him.stop(.5);mode('none');PB.acoustics?.leave();w.doors=null;w.phase=before;w.part=part;w.area=area;S.area=placed;for(const [s,g] of beds)if(!s.dead&&!s.stopping)s.fade(g,.8);put(0,0,0);}
+  finally{done=true;off();him.stop(.5);mode('none');PB.acoustics?.leave();w.doors=null;S.aid=told;w.phase=before;w.part=part;w.area=area;S.area=placed;for(const [s,g] of beds)if(!s.dead&&!s.stopping)s.fade(g,.8);put(0,0,0);}
 }
 PB.threeDoors=threeDoors;PB.easeDoor=easeDoor;PB.crossRoad=crossRoad;PB.roadway=ROADWAY;PB.hinges=HINGES;   // for tests/door.cjs, tests/doors.cjs and tests/road.cjs
 /* A place you are looking for gives itself away now and then: at the thing itself
@@ -4326,7 +4345,7 @@ const AIR={
 for(const [i,places] of Object.entries(AIR)){const prior=SC[i].need,names=Object.values(places).map(p=>p[0]).filter(Boolean);SC[i].need=()=>[...new Set([...prior(),...names])];}
 /* Lines the sound report could not make out over what is going on around them. */
 for(const id of ['nr_door_private','nr_price_help','nr_les_two','nr_les_four','nr_les_finn','nr_yard_call','nr_slater_match','nr_slater_estimate','nr_slater_sharp','dr_crypt_gate','nr_flood_blood','dc_tower_testimony','nm_church_exit','l3','epc_b16','nu_c_mother','nc_w_door','epd03','seal_mark','n3c_tower_flag','nb_r05','nb_r09','da_f_chart1','nr_flood_stuck','nr_les_finn','dc_tower_testimony','nr_slater_nobody','nb_r06','nb_w09','nr_shaft_hatch','d1','nc_w_keep','nf_cap_tune','nf_learn_done','nu_v_enter','nu_k_entry','nu_c_husk_pro','nr_hand_back','epc_t11','av_epc_t11_1','av_epc_t11_2','epc_t19','l4','m1','e2','epc_h2','nf_hand_water','nc_w_false_one'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.4);
-for(const id of ['da_near','nr_cover_train','nb_c_tap','nb_w10','nu_c_run','nr_shaft_echo','nr_shaft_hatch','epc_b27','nb_r05','nr_yard_guard'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.25);
+for(const id of ['da_near','nr_cover_train','nb_c_tap','nb_w10','nu_c_run','nr_shaft_echo','nr_shaft_hatch','epc_b27','nb_r05','nr_yard_guard','nb_r09','epc_t19'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.25);
 /* One steady sound under each part of the story, made by pass10/airs.py and used nowhere else. It never stops, so a few
    seconds of any chapter say which one it is. [sound, level]; the rooms above change what is laid over it. */
 const GROUND={0:['school',.5],2:['street',.5],5:['tombs',.6],20:['rubble',.5],11:['sluice',.5],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.7],4:['organ',.42],14:['clerks',.5],15:['turbine',.65],
@@ -4336,9 +4355,19 @@ const GROUND={0:['school',.5],2:['street',.5],5:['tombs',.6],20:['rubble',.5],11
 const HUSH={'Three doors':.08,'Entrance gallery':.46,'Great nave':.46,'Side chapel':.46,'Stair gallery':.46,'Dry service conduit':.08,'Padded hall':.1,'Punishment room':.12,'Linen store':.15,'Cloakroom':.25,'Listening booth':.3,'Safe chamber':.75,'Lined receiver recess':.4,'Dry registry':.7,
   /* and where running feet and water would bury it */ 'Narrow passage':1.8,'Flooded chamber':1.8,'Ventilation passage':1.8,'Exit passage':1.8};
 for(const [i,[n]] of Object.entries(GROUND)){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),'air_'+n])];}
+/* The steady sound of a place fills out as you come up to a wall, and more in a corner, so a wall can be heard before you touch
+   it and a gap in it stays thin. In life this is only the bass (Waterhouse 1955). Here it reaches up to the middle of each
+   sound, whatever its pitch, so that every place has it. Hz, where half of what you hear lies below. */
+const MIDDLE={school:1481,rubble:2400,sluice:863,night:2400,rail:2400,arcade:776,radio:1514,organ:1147,clerks:959,turbine:604,breath:2277,locks:2067,howl:416,wires:703,rain:2400,alarm:391,gears:614,groan:391,tombs:701,street:2349},SWELL=5.1,ARM=1.2;
+function wallsNear(){
+  const m=PB.map;if(S.mode!=='walk'||!m?.clear||!m.clear(me.x,me.z)||m.zone?.(me.x,me.z)?.open)return [ARM,ARM];
+  const reach=(dx,dz)=>{let d=0;while(d<ARM&&m.clear(me.x+dx*(d+.1),me.z+dz*(d+.1)))d+=.1;return d;};
+  return [Math.min(reach(1,0),reach(-1,0)),Math.min(reach(0,1),reach(0,-1))];
+}
 function airOf(i){
-  const table=AIR[i]||{},ground=GROUND[i];if(!AIR[i]&&!ground)return;let key=null,own=null,left=ground?SHARED:1,base=null,hush=1,level=-1,next=0,listening=false,talk=0;const drift=rnd(0,90);
+  const table=AIR[i]||{},ground=GROUND[i];if(!AIR[i]&&!ground)return;let key=null,own=null,left=ground?SHARED:1,base=null,hush=1,level=-1,next=0,listening=false,talk=0,felt=0;const drift=rnd(0,90);
   tick(()=>{
+    if(base?.wall&&now()>felt){felt=now()+.1;const near=wallsNear(),t=PB.ctx.currentTime;S.walls=near;base.wall.forEach((f,k)=>{const d=near[k];f.frequency.setTargetAtTime(clamp(.25*MIDDLE[ground[0]]/(d+.25),30,2400),t,.08);f.gain.setTargetAtTime(d<ARM-.01?SWELL*(S.world?.quiet?.6:1):0,t,.12);});}
     const place=(PB.map&&S.place)||S.area||S.world?.area||'';
     if(place!==key){key=place;const a=table[place];own?.stop(.7);own=null;left=(a?a[3]:1)*(ground?SHARED:1);hush=HUSH[place]??1;level=-1;}
     // Where someone is listening for you, he is what you need to hear.

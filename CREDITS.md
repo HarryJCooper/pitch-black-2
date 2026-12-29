@@ -6,7 +6,7 @@ No open licence has been chosen for the game's own code, story, voices and sound
 
 | What | From | Licence |
 |---|---|---|
-| Ear measurements in `hrtf/` and `pb3d/heads/` | SADIE II database, University of York AudioLab, subjects D1 (Neumann KU100) and D2 (KEMAR), [10.5281/zenodo.12092466](https://doi.org/10.5281/zenodo.12092466). Converted; the changes are listed in each `NOTICE.txt`. | Apache 2.0 |
+| Ear measurements in `hrtf/` and `pb3d/heads/` | SADIE II database, University of York AudioLab, subjects D1 (Neumann KU100), D2 (KEMAR) and, in `pb3d/heads/`, eight people (H3, H5, H7, H10, H12, H13, H15 and H20), [10.5281/zenodo.12092466](https://doi.org/10.5281/zenodo.12092466). Converted; the changes are listed in each `NOTICE.txt`. | Apache 2.0 |
 | Voices | Synthetic cast created with Qwen3-TTS by Alibaba’s Qwen team. Revised performances use only this game’s original synthetic voices as references. See rights/retakes.json. | Model: Apache 2.0 |
 | Some sound effects | [game-sound-effects](https://github.com/ChrisWu132/game-sfx) 0.2.6 | CC0 1.0 |
 | Footsteps, sole scuffs, impacts, quad bike, Megapedes, station memory, hydraulics, clocks, switches, paperwork, Slater’s cabinet, patrol and pressure galleries | [Freesound and OpenGameArt contributors, recording links and checksums](rights/field-recordings.json). Edited in `pass9/foley.py`, `pass9/ride.py`, `pass9/creatures.py`, `pass9/memory.py`, `pass9/hydraulics.py`, `pass9/hardware.py`, `pass9/cabinet.py` and `pass9/patrol.py`. | CC0 1.0 |

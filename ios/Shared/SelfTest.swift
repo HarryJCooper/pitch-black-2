@@ -41,7 +41,8 @@ enum SelfTest {
     /// normal dialogue scene; both measured HRTF profiles and native are exercised.
     @MainActor static func performance(_ v: WKWebView) async {
         let requested = CommandLine.arguments.first(where: { $0.hasPrefix("--profile=") }).map { String($0.dropFirst(10)) } ?? "native"
-        let profiles = requested == "all" ? ["native", "D1", "D2"] : (["native", "D1", "D2", "pb3d"].contains(requested) ? [requested] : ["native"])
+        // --profile=heads: Standard against our own 3D sound with each of its heads, in the open market with its real walls
+        let profiles = requested == "heads" ? ["native", "pb3d:8", "pb3d:0"] : requested == "all" ? ["native", "D1", "D2"] : (["native", "D1", "D2", "pb3d"].contains(requested) ? [requested] : ["native"])
         let profileJSON = String(data: try! JSONSerialization.data(withJSONObject: profiles), encoding: .utf8)!
         print("PERFCHECK START \(requested)")
         let js = """
@@ -56,9 +57,9 @@ enum SelfTest {
           for(const i of scenes){const a=performance.now();PB.cancel();await PB.need(PB.scenes[i].need());out.loads=(out.loads||[]).concat([{scene:i,ms:Math.round(performance.now()-a),memory:PB.memorySnapshot()}]);}
           PB.cancel();await PB.need(market);
           const percentile=(a,p)=>{const t=[...a].sort((x,y)=>x-y);return t[Math.floor((t.length-1)*p)]||0};
-          for(const profile of requested){
-            await PBHRTF.select(profile,48000);
-            const evidence={profile,sides:[]};
+          for(const asked of requested){
+            const [profile,head]=asked.split(':');await PBHRTF.select(profile,48000);if(head)await PB3D.fit(PB.ctx,{profile:+head});
+            PB.me.x=PB.me.z=PB.me.h=0;const evidence={profile:asked,sides:[]};
             if(profile==='pb3d'){ // only runs live, so listen to the running engine, one side at a time
               evidence.ready=PB3D.ready(PB.ctx);const c=PB.ctx;PB.setRoom(.5,.05,5000,.02);
               for(const x of [-3,3]){const s=PB.play('market',{x,z:-.01,mode:'poi',loop:true,g:.5,ref:3,wet:0}),sp=c.createChannelSplitter(2),an=[0,1].map(i=>{const a=c.createAnalyser();a.fftSize=8192;sp.connect(a,i);return a});
@@ -77,10 +78,11 @@ enum SelfTest {
             evidence.correct=evidence.sides[0].left>evidence.sides[0].right*1.25&&evidence.sides[1].right>evidence.sides[1].left*1.25;out.directions.push(evidence);
             await PBHRTF.select(profile,PB.ctx.sampleRate);
             PB.setRoom(2.1,.38,3200,.04);
+            if(requested.length>1&&requested.some(q=>q.includes(':'))){PB.me.x=PB.me.z=0;const zones=[{name:'Passage',test:(x,z)=>z<-9,surface:'stone',room:[1.35,.34,3300,.032]},{name:'Market',test:()=>true,surface:'stone',open:'courtyard',high:7,wall:'brick',room:[.55,.16,4800,.014]}];PB.acoustics?.enter('ground-map',{rects:[[-12,12,-9,9],[-3,3,-24,-8],[-12,12,-34,-23]],zones});}
             const sources=[];
             for(let j=0;j<18;j++){const angle=j*Math.PI*2/18,d=2+(j%7)*1.7;const name=market[j%market.length];sources.push(PB.play(name,{x:Math.sin(angle)*d,z:Math.cos(angle)*d,mode:j%3===0?'poi':'world',loop:true,g:.16,ref:3,wet:.3,rate:1+(j%3)*.025}));}
             const metricsBefore=PBHRTF.metrics?.()||null;
-            const dt=[],audioAt=PB.ctx.currentTime,start=performance.now(),duration=3500;let prev=start,frames=0,stall=0;
+            const dt=[],audioAt=PB.ctx.currentTime,start=performance.now(),duration=requested.some(q=>q.includes(':'))?12000:3500;let prev=start,frames=0,stall=0;
             await new Promise(resolve=>{const frame=now=>{
               dt.push(now-prev);prev=now;frames++;PB.me.h=(now-start)*.0014;PB.me.x=Math.sin((now-start)*.001)*1.4;
               if(frames===60)PB.setRoom(.45,.17,5500,.012);
@@ -89,8 +91,8 @@ enum SelfTest {
               if(!document.hidden&&now-start<duration)requestAnimationFrame(frame);else resolve();
             };requestAnimationFrame(frame)});
             const wall=(performance.now()-start)/1000,clock=PB.ctx.currentTime-audioAt;
-            out.profiles.push({profile,frames,wall,clock,interrupted:document.hidden||wall<3.3,clockRatio:clock/wall,frameMedianMs:percentile(dt,.5),frameP95Ms:percentile(dt,.95),frameMaxMs:Math.max(...dt),framesOver50ms:dt.filter(x=>x>50).length,stall,sources:sources.length,memory:PB.memorySnapshot(),hrtfMetricsBefore:metricsBefore,hrtfMetricsAfter:PBHRTF.metrics?.()||null});
-            PB.silence(.08);await new Promise(r=>setTimeout(r,250));
+            out.profiles.push({profile:asked,rooms:PB.acoustics?{on:!!PB.acoustics.active,light:!!PB.acoustics.status?.().light,failed:PB.acoustics.failed||null}:null,frames,wall,clock,interrupted:document.hidden||wall<3.3,clockRatio:clock/wall,frameMedianMs:percentile(dt,.5),frameP95Ms:percentile(dt,.95),frameMaxMs:Math.max(...dt),framesOver50ms:dt.filter(x=>x>50).length,stall,sources:sources.length,memory:PB.memorySnapshot(),hrtfMetricsBefore:metricsBefore,hrtfMetricsAfter:PBHRTF.metrics?.()||null});
+            PB.silence(.08);PB.acoustics?.leave();await new Promise(r=>setTimeout(r,250));
           }
           out.totalSeconds=(performance.now()-t0)/1000;out.final=PB.memorySnapshot();await PB.ctx.suspend();
         }catch(e){out.error=String(e.stack||e);}
