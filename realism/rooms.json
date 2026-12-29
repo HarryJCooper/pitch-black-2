@@ -353,20 +353,20 @@
 },
 "building_corridor_second_floor": {
 "ref": "building_corridor_second_floor",
-"size": "guessed",
-"known": "size guessed from the kind of room; decay copied",
+"size": "measured",
+"known": "length, width and where they stood published (Zenodo 18622201, floor_plan.pdf); height published (Zenodo 7848561); decay copied",
 "world": {
 "rooms": {
 "r": {
 "x": [
 0,
-2.2
+4.52
 ],
 "z": [
 0,
-30
+18.36
 ],
-"high": 2.7,
+"high": 2.8,
 "wall": "plaster",
 "floor": "concrete",
 "out": [
@@ -397,32 +397,32 @@
 "push": 0,
 "secs": 7,
 "from": {
-"x": 1,
-"z": 12,
+"x": 2.2,
+"z": 14.61,
 "y": 1.5
 },
 "ear": {
-"x": 1.2,
-"z": 14,
+"x": 2.2,
+"z": 12.61,
 "h": 0
 }
 },
 "building_corridor_second_floor_2": {
 "ref": "building_corridor_second_floor_2",
-"size": "guessed",
-"known": "size guessed from the kind of room; decay copied",
+"size": "measured",
+"known": "length and width published (Zenodo 18622201, floor_plan.pdf); height as the same floor (Zenodo 7848561); decay copied",
 "world": {
 "rooms": {
 "r": {
 "x": [
 0,
-2.2
+3.05
 ],
 "z": [
 0,
-30
+13.62
 ],
-"high": 2.7,
+"high": 2.8,
 "wall": "plaster",
 "floor": "concrete",
 "out": [
@@ -453,32 +453,32 @@
 "push": 0,
 "secs": 7,
 "from": {
-"x": 1,
-"z": 12,
+"x": 1.6,
+"z": 5.15,
 "y": 1.5
 },
 "ear": {
-"x": 1.2,
-"z": 14,
+"x": 1.6,
+"z": 7.15,
 "h": 0
 }
 },
 "toilet": {
 "ref": "building_toilet_second_floor",
-"size": "guessed",
-"known": "size guessed; decay copied",
+"size": "measured",
+"known": "length and width published (Zenodo 18622201, floor_plan.pdf); height as the same floor (Zenodo 7848561); decay copied",
 "world": {
 "rooms": {
 "r": {
 "x": [
 0,
-2
+2.23
 ],
 "z": [
 0,
-2.4
+2.61
 ],
-"high": 2.7,
+"high": 2.8,
 "wall": "tile",
 "floor": "tile",
 "out": [
@@ -509,13 +509,13 @@
 "push": 0,
 "secs": 7,
 "from": {
-"x": 0.8,
-"z": 0.4,
+"x": 1.05,
+"z": 0.55,
 "y": 1.5
 },
 "ear": {
-"x": 1.1,
-"z": 1.87,
+"x": 1.11,
+"z": 2.05,
 "h": 0
 }
 },
@@ -689,20 +689,20 @@
 },
 "meeting": {
 "ref": "building_cyclops_meeting_room",
-"size": "guessed",
-"known": "size guessed; decay copied",
+"size": "measured",
+"known": "length and width published (Zenodo 18622201, floor_plan.pdf); height as the same floor (Zenodo 7848561); decay copied",
 "world": {
 "rooms": {
 "r": {
 "x": [
 0,
-4
+4.64
 ],
 "z": [
 0,
-5
+4.68
 ],
-"high": 2.7,
+"high": 2.8,
 "wall": "plaster",
 "floor": "carpet",
 "out": [
@@ -733,13 +733,13 @@
 "push": 0,
 "secs": 7,
 "from": {
-"x": 1.7,
-"z": 1.2,
-"y": 1.4
+"x": 2.18,
+"z": 1.34,
+"y": 1.5
 },
 "ear": {
-"x": 2,
-"z": 3.2,
+"x": 2.32,
+"z": 3.34,
 "h": 0
 }
 }
