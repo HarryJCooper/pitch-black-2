@@ -94,7 +94,7 @@ S.push({title:'Under the boards',id:1,make(){
     doors:[{a:'landing',b:'press',x:0,z:-5,dir:'ns',w:1.8},{a:'press',b:'steps',x:0,z:-27,dir:'ns',w:1.8},{a:'steps',b:'beds',x:0,z:-39,dir:'ns',w:1.8},{a:'beds',b:'loft',x:0,z:-61,dir:'ns',w:1.8}],
     props:[{...box(-4.6,-3.4,-13,-9),mat:'wood',high:1.6},{...box(2,3.2,-17,-12),mat:'wood',high:1.6},{...box(-5,-1.6,-21.6,-20.4),mat:'soft',high:2.4}],
     patches:[{...box(5,8,-27,-5),floor:'soft'}],
-    sounds:[{n:'drip',x:-7.4,z:-24,y:-.6,g:.4,ref:2.4},{n:'rain_glass',x:7.8,z:-15,y:.4,g:.3,ref:3,width:4},{n:'rain_glass',x:-7.8,z:-50,y:.4,g:.4,ref:3,width:4},{n:'snuffle',x:-6,z:-46,y:-1,g:.5,ref:2,rate:.9},{n:'snuffle',x:6,z:-55,y:-1,g:.5,ref:2,rate:1.05}],
+    sounds:[{n:'rain_glass',x:7.8,z:-15,y:.4,g:.3,ref:3,width:4},{n:'rain_glass',x:-7.8,z:-50,y:.4,g:.4,ref:3,width:4},{n:'snuffle',x:-6,z:-46,y:-1,g:.5,ref:2,rate:.9},{n:'snuffle',x:6,z:-55,y:-1,g:.5,ref:2,rate:1.05}],
     items:[],guards:[{id:'pike',who:'pike',x:5,z:-43,off:true,keys:1,air:'wa',loud:1.7,tread:1.25,mutter:['pk_u1','pk_u2','pk_m2'],speed:.9,ears:1,route:[{x:-5,z:-43},{x:5,z:-48},{x:-5,z:-53},{x:5,z:-58},{x:-5,z:-58},{x:5,z:-53},{x:-5,z:-48},{x:5,z:-43}],wait:[2.6,4.6]}],
     checks:[[0,1,0]],look:{press:[[5.6,-9]],beds:[[-4,-49]]}};
   L.hint=(g,hide)=>g.w.me.room==='press'&&g.G.pike.room==='beds'?'u_walk':hide?'h_wait':!g.open()?'h_dull':g.cycle(['o_here','o_here2']);
