@@ -21,7 +21,7 @@ S.push({title:'Under the rubble',make(){
     rooms:{pocket:room(box(-4,4,-4.4,2),'rubble','grit'),fork:room(box(-5,5,-13,-4.4),'hall','stone'),deadA:room(box(-11,-5,-12,-5.5),'rubble','grit'),crawl:room(box(5,11,-13,-5.5),'pipe','metal','metal'),
       three:room(box(3,13,-24,-13),'tunnel','wet'),deadB:room(box(13,18,-23,-16),'rubble','grit'),coats:room(box(4.5,11.5,-30,-24),'cloth','soft','cloth'),
       slabs:room(box(-13,3,-27,-16.4),'works','stone','metal'),out:room(box(-19,-13,-21,-16.4),'stair','stone'),
-      gallery:room(box(-37,-19,-30,-8),'marble','grit'),deadC:room(box(-32,-26,-8,-2.5),'rubble','grit'),climb:room(box(-44,-37,-23.4,-18.6),'stair','metal')},
+      gallery:{...room(box(-37,-19,-30,-8),'marble','grit'),air:{secs:1.15}},deadC:room(box(-32,-26,-8,-2.5),'rubble','grit'),climb:room(box(-44,-37,-23.4,-18.6),'stair','metal')},
     doors:[{a:'pocket',b:'fork',x:0,z:-4.4,dir:'ns',w:1.8},{a:'fork',b:'crawl',x:5,z:-8.5,dir:'ew',w:1.8},{a:'fork',b:'deadA',x:-5,z:-8.5,dir:'ew',w:1.8,kind:'door',open:false,locked:true,mat:'rubble'},
       {a:'crawl',b:'three',x:8,z:-13,dir:'ns',w:1.8},{a:'three',b:'slabs',x:3,z:-18.2,dir:'ew',w:1.8},{a:'three',b:'deadB',x:13,z:-19.6,dir:'ew',w:1.8,kind:'door',open:false,locked:true,mat:'rubble'},{a:'three',b:'coats',x:8,z:-24,dir:'ns',w:1.8,kind:'curtain',open:true},
       {a:'slabs',b:'out',x:-13,z:-18.2,dir:'ew',w:1.8},{a:'out',b:'gallery',x:-19,z:-18.6,dir:'ew',w:1.8},{a:'gallery',b:'deadC',x:-29,z:-8,dir:'ns',w:1.8,kind:'door',open:false,locked:true,mat:'rubble'},{a:'gallery',b:'climb',x:-37,z:-21,dir:'ew',w:1.8}],
@@ -259,7 +259,7 @@ S.push({title:'The Lantern House',make(){
 S.push({title:'The whispering dome',make(){
   const A={x:-7,z:-8},B={x:7,z:-21};
   const L={least:0,stones:0,way:{x:8,z:-59,room:'end'},start:[0,1.4,0],hint:g=>g.w.me.room==='dome'?'f5_focus':'h_stop',domes:[{x:0,z:-14.5,r:14}],curves:[{x:0,z:-14.5,r:12.2}],
-    rooms:{hall:room(box(-2,2,-2,3),'archive','soft','cloth'),dome:{...room(box(-12,12,-27,-2),'dome','tile','stone'),round:true},side:room(box(12,16,-18,-12),'chapel','wood','wood'),north:room(box(-2,2,-35,-27),'stair','stone'),cloister:room(box(-12,12,-53,-35),'marble','tile'),end:room(box(5,11,-61,-53),'chapel','wood','wood')},
+    rooms:{hall:room(box(-2,2,-2,3),'archive','soft','cloth'),dome:{...room(box(-12,12,-27,-2),'dome','tile','stone'),round:true},side:room(box(12,16,-18,-12),'chapel','wood','wood'),north:room(box(-2,2,-35,-27),'stair','stone'),cloister:{...room(box(-12,12,-53,-35),'marble','tile'),air:{secs:0.9}},end:room(box(5,11,-61,-53),'chapel','wood','wood')},
     doors:[{a:'hall',b:'dome',x:0,z:-2,dir:'ns',w:1.6},{a:'dome',b:'side',x:12,z:-15,dir:'ew',w:1.5,kind:'door',locked:true},{a:'dome',b:'north',x:0,z:-27,dir:'ns',w:1.7},{a:'north',b:'cloister',x:0,z:-35,dir:'ns',w:1.7},{a:'cloister',b:'end',x:8,z:-53,dir:'ns',w:1.7}],
     props:[{...box(-2.2,2.2,-16.7,-12.3),mat:'metal'},{...box(-7,-5.4,-41.6,-38.6),mat:'stone'},{...box(3.6,5.2,-41.6,-38.6),mat:'stone'},{...box(-7,-5.4,-49.6,-46),mat:'stone'},{...box(1.6,3.2,-49.6,-46),mat:'stone'}],patches:[{...box(-10.4,-8,-51.6,-37),floor:'soft'},{...box(-2,1,-45,-35),floor:'soft'},{...box(6.6,9.4,-53,-46),floor:'soft'},{...box(-12,-9,-27,-2),floor:'soft'},{...box(-9.4,-4.5,-10,-6),floor:'soft'},{...box(-9,-5.4,-26,-19.6),floor:'soft'}],
     sounds:[{n:'ep_bell_air',x:0,z:-14.5,y:5,g:.18,ref:8},{n:'ep_clockwork',x:0,z:-14.5,y:0,g:.55,ref:4},{n:'draft',x:8,z:-60,y:1,g:0.13,ref:7},{n:'chapel_drops',x:0,z:-44,y:-1,g:.7,ref:4}],
@@ -395,7 +395,7 @@ S.push({title:'Make some noise',make(){
   const mk=(id,x,z,loop,room,g=.75)=>({id,x,z,room,ref:13,loop,g,hearRef:8,level:0});
   const start=(id)=>(g,it)=>{const k=g.masks[id];if(k.level)return;k.level=1;k.until=g.t+24;g.own('ns3_wheel_ratchet',.9);g.w.noise(k.x,k.z,45,'decoy');g.note('machine',{id});L.queue.push(id);};
   const L={least:1,way:{x:6,z:-53,room:'out'},start:[0,3.5,0],hint:'h_machine',queue:[],
-    rooms:{cell:room(box(-2,2,1,5),'chapel','stone','metal'),press:room(box(-8,8,-14,1),'works','stone','metal'),engine:room(box(-8,8,-31,-14),'boiler','metal','metal'),loft:room(box(-8,8,-46,-31),'stair','wood','wood'),out:room(box(4,8,-54,-46),'marble','stone')},
+    rooms:{cell:room(box(-2,2,1,5),'chapel','stone','metal'),press:room(box(-8,8,-14,1),'works','stone','metal'),engine:room(box(-8,8,-31,-14),'boiler','metal','metal'),loft:room(box(-8,8,-46,-31),'stair','wood','wood'),out:{...room(box(4,8,-54,-46),'marble','stone'),air:{secs:0.7}}},
     doors:[{a:'cell',b:'press',x:0,z:1,dir:'ns',w:1,high:.8},{a:'press',b:'engine',x:5,z:-14,dir:'ns',w:1.7},{a:'engine',b:'loft',x:-5,z:-31,dir:'ns',w:1.7},{a:'loft',b:'out',x:6,z:-46,dir:'ns',w:1.7}],
     props:[{...box(-2.2,2.4,-9,-6.4),mat:'metal',occ:.5},{...box(-3,3,-25,-20.5),mat:'metal',occ:.5},{...box(-1.5,2,-40,-36.5),mat:'wood',occ:.5}],
     patches:[{...box(-8,-6,-31,-14),floor:'soft'},{...box(-8,-3.6,-34,-29.6),floor:'soft'},{...box(2,8,-37,-33),floor:'glass'}],
@@ -432,7 +432,7 @@ S.push({title:'Make some noise',make(){
 // ------------------------------------------------------------ 12. no cover at all
 S.push({title:'Quiet',make(){
   const L={stones:0,start:[0,1.5,0],hint:'h_stop',breath:true,
-    rooms:{door:room(box(-2,2,-2,3),'cloth','soft','cloth'),great:room(box(-10,10,-32,-2),'marble','tile','stone'),street:room(box(-6,6,-48,-32),'street','grit')},
+    rooms:{door:room(box(-2,2,-2,3),'cloth','soft','cloth'),great:{...room(box(-10,10,-32,-2),'marble','tile','stone'),air:{secs:1.5}},street:room(box(-6,6,-48,-32),'street','grit')},
     doors:[{a:'door',b:'great',x:0,z:-2,dir:'ns',w:1.6},{a:'great',b:'street',x:0,z:-32,dir:'ns',w:2}],
     props:[{...box(-5.6,-4.2,-9,-7.6),mat:'stone'},{...box(4.2,5.6,-9,-7.6),mat:'stone'},{...box(-5.6,-4.2,-20,-18.6),mat:'stone'},{...box(4.2,5.6,-20,-18.6),mat:'stone'}],
     // One strip of carpet, with a turn in it. Your feet tell you when you have left it.
