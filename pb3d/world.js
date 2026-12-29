@@ -100,7 +100,7 @@ const PBSpace=(()=>{
     #nodes(){const N=[],add=(x,z,door,edge)=>N.push({x,z,door,edge:edge||door});this.edges=this.props.filter(p=>p.high>.3&&p.part!==0);
       for(const d of this.doors){const i=Math.min(.12,d.w*.2),deep=d.deep[1]-d.deep[0]>.5?[d.deep[0]+.08,d.deep[1]-.08]:[d.mid];for(const s of [d.span[0]+i,d.span[1]-i])for(const m of deep)d.across==='x'?add(s,m,d):add(m,s,d)}
       for(const p of this.props)if(p.high>1.4&&p.part!==0)for(const x of [p.x[0]-.15,p.x[1]+.15])for(const z of [p.z[0]-.15,p.z[1]+.15])if(this.clear(x,z,0))add(x,z,null,p);
-      const air=this.cover||this.rooms;air.forEach((a,i)=>air.forEach((b,j)=>{if(i===j)return;for(const x of a.x)for(const z of b.z)if(x>b.x[0]&&x<b.x[1]&&z>a.z[0]&&z<a.z[1]){const sx=x===a.x[0]?1:-1,sz=z===b.z[0]?1:-1;const o={x,z,wall:{x:-sx,z:-sz}};this.edges.push(o);add(x+sx*.12,z+sz*.12,null,o)}}));
+      const air=this.cover||this.rooms;air.forEach((a,i)=>air.forEach((b,j)=>{if(i===j)return;for(const x of a.x)for(const z of b.z)if(x>b.x[0]&&x<b.x[1]&&z>a.z[0]&&z<a.z[1]){const sx=x===a.x[0]?1:-1,sz=z===b.z[0]?1:-1;/* no corner where a third space fills it in */if(air.some(c=>x-sx*.05>c.x[0]&&x-sx*.05<c.x[1]&&z-sz*.05>c.z[0]&&z-sz*.05<c.z[1]))continue;const o={x,z,wall:{x:-sx,z:-sz}};this.edges.push(o);add(x+sx*.12,z+sz*.12,null,o)}}));
       this.nodes=N;N.forEach((n,i)=>{n.i=i;n.to=[]});for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const v=this.see(N[i],N[j]);if(v){N[i].to.push([N[j],v]);N[j].to.push([N[i],v])}}}
     in(b,x,z,m=0){return x>=b.x[0]+m&&x<=b.x[1]-m&&z>=b.z[0]+m&&z<=b.z[1]-m}
     /* the room at a point; the nearest one if the point is in a wall */
@@ -159,13 +159,15 @@ const PBSpace=(()=>{
       const loss=far?this.#astray(...far):[0,0,0];L.forEach((l,i)=>{const c=this.#bend(L[i-1]?.b||a,l.o,L[i+1]?.a||b);for(let k=0;k<3;k++)loss[k]+=c[k]+(l.o.loss?.[k]||0)});
       if(!far)for(const l of only){let i=0;const at=q=>hyp(q.x-a.x,q.z-a.z);while(i<L.length&&at(L[i].a)<at(l.a))i++;const c=this.#bend(L[i-1]?.b||a,l.o,L[i]?.a||b);for(let k=0;k<3;k++)loss[k]+=c[k]}return{loss,odd}}
     #passed(a,seen,skip,also){return seen.doors.filter(d=>d!==skip&&d!==also).sort((p,q)=>hyp(p.at.x-a.x,p.at.z-a.z)-hyp(q.at.x-a.x,q.at.z-a.z)).map(d=>({o:d,a:d.at,b:d.at}))}
+    /* For two points in plain sight. A corner of the walls that would cross the line between them if it ran on for ever can only do so past one end, or they would not be in sight. So it is not in the way at all */
+    #aside(a,o,b){if(!o.wall)return false;const dx=b.x-a.x,dz=b.z-a.z;return dx*(o.z-a.z)-dz*(o.x-a.x)>0!==dx*o.wall.z-dz*o.wall.x>0}
     /* the things one stretch of a way only just misses. They count too, or a way would come out of nowhere the moment its first corner came into view */
-    #brush(a,b,links){const o=[];for(const e of this.edges){if(links?.some(l=>l.o===e))continue;const l=this.#bend(a,e,b);if(l[0]>.05||l[1]>.05||l[2]>.05)o.push([e,l])}return o}
+    #brush(a,b,links){const o=[];for(const e of this.edges){if(links?.some(l=>l.o===e)||this.#aside(a,e,b))continue;const l=this.#bend(a,e,b);if(l[0]>.05||l[1]>.05||l[2]>.05)o.push([e,l])}return o}
     #plus(loss,links,...lists){for(const g of lists)if(g)for(const [e,l] of g)if(!links.some(k=>k.o===e))for(let i=0;i<3;i++)loss[i]+=l[i];return loss}
     /* no sensible way goes through the same opening or round the same thing twice */
     #twice(links){for(let i=1;i<links.length;i++)for(let j=0;j<i;j++)if(links[i].o===links[j].o)return true;return false}
     /* what a straight line loses to the doorways it goes through and the things it only just misses */
-    #graze(a,b,s){const loss=[0,0,0];for(const o of [...s.doors,...this.edges]){const l=this.#bend(a,o,b);for(let i=0;i<3;i++)loss[i]+=l[i]}return loss}
+    #graze(a,b,s){const loss=[0,0,0];for(const o of [...s.doors,...this.edges]){if(this.#aside(a,o,b))continue;const l=this.#bend(a,o,b);for(let i=0;i<3;i++)loss[i]+=l[i]}return loss}
     #turn(a,n,b){let t=Math.atan2(b.x-n.x,b.z-n.z)-Math.atan2(n.x-a.x,n.z-a.z);t=Math.abs(t)%(2*Math.PI);return t>Math.PI?2*Math.PI-t:t}
     /* which way is best: short, and not losing much at 1 kHz: a metre more is worth 2 decibels. A silly way round only counts when there is no other */
     #dear(len,loss,odd=0){return 2.2*len+loss+odd*4}
@@ -474,6 +476,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);return new World(ctx,o)}
-  return{create,World,ring,reply,wire,cutoff,version:'2.13'};
+  return{create,World,ring,reply,wire,cutoff,version:'2.13.1'};
 })();
 globalThis.PBWorld=PBWorld;
