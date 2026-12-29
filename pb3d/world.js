@@ -125,12 +125,12 @@ const PBSpace=(()=>{
     #cut(a,b,x,z,m){let s=0,e=1;for(const [p,q,lo,hi] of [[a.x,b.x,x[0]+m,x[1]-m],[a.z,b.z,z[0]+m,z[1]-m]]){const d=q-p;if(Math.abs(d)<1e-9){if(p<lo||p>hi)return null}else{const u=(lo-p)/d,v=(hi-p)/d;s=Math.max(s,Math.min(u,v));e=Math.min(e,Math.max(u,v));if(s>e)return null}}return[s,e]}
     #blocks(p,a,b){if(p.part===0)return null;const c=this.#cut(a,b,p.x,p.z,0);if(!c)return null;const y=(u=>(a.y??EAR)+((b.y??EAR)-(a.y??EAR))*u);return Math.min(y(c[0]),y(c[1]))<p.high?c:null}
     /* a line that only clips the edge of an opening is not behind a wall yet. How much of one it meets, 0 to 1 */
-    #whole(x,z,deep){let near=3,by=null;for(const d of this.doors){if(Math.abs((d.across==='x'?z:x)-d.mid)>deep/2+.4)continue;const k=hyp(Math.max(d.box.x[0]-x,0,x-d.box.x[1]),Math.max(d.box.z[0]-z,0,z-d.box.z[1]));if(k<near){near=k;by=d}}for(const o of this.edges)if(o.wall){const k=hyp(o.x-x,o.z-z);if(k<near){near=k;by=o}}return{w:Math.min(1,Math.max(deep/.6,near/.3)),by,more:15*Math.max(0,near-1)}}
+    #whole(x,z,deep){let near=3,by=null;for(const d of this.doors){if(d.bare||Math.abs((d.across==='x'?z:x)-d.mid)>deep/2+.4)continue;const k=hyp(Math.max(d.box.x[0]-x,0,x-d.box.x[1]),Math.max(d.box.z[0]-z,0,z-d.box.z[1]));if(k<near){near=k;by=d}}for(const o of this.edges)if(o.wall){const k=hyp(o.x-x,o.z-z);if(k<near){near=k;by=o}}return{w:Math.min(1,Math.max(deep/.6,near/.3)),by,more:15*Math.max(0,near-1)}}
     /* everything a straight line passes through: null if a wall or object is in the way, otherwise the doorways it uses. through: list the walls instead of giving up */
     see(a,b,through){const parts=[],doors=[],walls=[],len=hyp(a.x-b.x,a.z-b.z)||1e-6;
       for(const p of this.props){const c=this.#blocks(p,a,b);if(c){if(!through)return null;walls.push({mat:p.mat,deep:.4,k:(p.occ??1)*(p.part??1),by:p,w:clamp((c[1]-c[0])*len/Math.min(.4,p.x[1]-p.x[0],p.z[1]-p.z[0]),0,1)})}}
       if(this.cover)for(const r of this.cover){const c=this.#cut(a,b,r.x,r.z,0);if(c)parts.push([...c,null])}else for(const r of this.rooms){const c=this.#cut(a,b,r.x,r.z,EPS);if(c)parts.push([...c,r])}
-      for(const d of this.doors){const c=this.#cut(a,b,d.box.x,d.box.z,0);if(c){parts.push([...c,null]);if(c[1]-c[0]>1e-4)doors.push(d)}}
+      for(const d of this.doors){const c=this.#cut(a,b,d.box.x,d.box.z,0);if(c){/* a line on an open floor is no opening: there is air there or there isn't */if(!d.bare)parts.push([...c,null]);if(c[1]-c[0]>1e-4)doors.push(d)}}
       parts.sort((p,q)=>p[0]-q[0]);let at=0,last=null,end=0;/* cutting across the corner of a third room doesn't make a second wall all at once */const gap=(from,to,r)=>{const m=(from+to)/2;let next=r;if(!next)for(const p of parts)if(p[2]&&p[0]>=to-1e-9){next=p[2];break}walls.push({mat:this.#heavier(last??next??(this.cover?this.at(a.x+(b.x-a.x)*m,a.z+(b.z-a.z)*m):null),next??last),deep:(to-from)*len,k:1,apart:end>0?clamp((from-end)*len/.6,0,1):1,...this.#whole(a.x+(b.x-a.x)*m,a.z+(b.z-a.z)*m,(to-from)*len)});end=to};
       for(const [s,e,r] of parts){if(s>at+1e-4+(at===0||s>=1?.06/len:0)){if(!through)return null;gap(at,s,r)}if(e>at){at=e;last=r??last}}
       if(at<1-.06/len-1e-4){if(!through)return null;gap(at,1,null)}
@@ -169,7 +169,7 @@ const PBSpace=(()=>{
     #astray(a,n,b){const more=Math.max(0,hyp(a.x-n.x,a.z-n.z)+hyp(b.x-n.x,b.z-n.z)-hyp(a.x-b.x,a.z-b.z));return F.map(f=>Math.min(34,6+10*Math.log10(1+40*more*f/343)))}
     /* The loss along a whole path: every opening it goes through and every thing it goes round, each worked out between the one before and the one after. A thing that turns out not to be in the way of its neighbours only counts for how closely it is missed.
        links: {o: the thing, a: where the path meets it, b: where it leaves it}. odd: the path goes a silly way round, so use it only if there is no other */
-    #along(a,links,b){const L=[...links],only=[];let odd=0,far=null;
+    #along(a,links,b){const L=links.filter(l=>!l.o.bare),only=[];let odd=0,far=null;
       for(let i=0;i<L.length;i++){const o=L[i].o,p=L[i-1]?.b||a,n=L[i+1]?.a||b;/* out to an opening and back into the same room is no way at all */if(o.span){const x=o.across==='x';if(((x?p.z:p.x)-o.mid)*((x?n.z:n.x)-o.mid)<=1e-6)continue;odd+=58;far=[p,L[i].a,n];L.splice(i,1);i=-1;continue}if(this.#needs(p,o,n))continue;odd+=8;if(!this.see(p,n)){odd+=50;far=[p,L[i].a,n]}only.push(L.splice(i,1)[0]);i=-1}
       const loss=far?this.#astray(...far):[0,0,0];const turns=[];L.forEach((l,i)=>{turns.push(this.#bend(L[i-1]?.b||a,l.o,L[i+1]?.a||b,true));for(let k=0;k<3;k++)loss[k]+=l.o.loss?.[k]||0});
       if(!far)for(const l of only){let i=0;const at=q=>hyp(q.x-a.x,q.z-a.z);while(i<L.length&&at(L[i].a)<at(l.a))i++;turns.push(this.#bend(L[i-1]?.b||a,l.o,L[i]?.a||b))}return{loss,odd,turns}}
@@ -182,7 +182,7 @@ const PBSpace=(()=>{
     /* Several edges in a row. Going deep behind one and then another, each takes its full share. Only just clearing them they hardly add up: a sound that grazes n edges keeps 1/(n+1) of itself, not 1/2 of a half of a half (Lee 1978, IEEE Trans. Antennas Propag. 26, 852). Two corners of one block, with a flat wall between them, count once, because the wall between holds the sound up */
     #mix(loss,all){for(let i=0;i<3;i++){let sum=0,prod=1,deep=0,most=null;for(const l of all){if(l[i]<=0)continue;const a=Math.pow(10,l[i]/20),u=a-1;if(l.body===undefined)sum+=u;else{const was=(most||=new Map).get(l.body)||0;if(u>was){sum+=u-was;most.set(l.body,u)}}prod*=a;deep=Math.max(deep,clamp((u-1)/2,0,1))}loss[i]+=20*Math.log10(1+sum+deep*(prod-1-sum))}return loss}
     /* no sensible way goes through the same opening or round the same thing twice */
-    #twice(links){for(let i=1;i<links.length;i++)for(let j=0;j<i;j++)if(links[i].o===links[j].o)return true;return false}
+    #twice(links){for(let i=1;i<links.length;i++)for(let j=0;j<i;j++)if(links[i].o===links[j].o&&!links[i].o.bare)return true;return false}
     /* what a straight line loses to the doorways it goes through and the things it only just misses */
     #graze(a,b,s){const all=[];for(const o of [...s.doors,...this.edges])if(!this.#aside(a,o,b))all.push(this.#bend(a,o,b));return this.#mix([0,0,0],all)}
     #turn(a,n,b){let t=Math.atan2(b.x-n.x,b.z-n.z)-Math.atan2(n.x-a.x,n.z-a.z);t=Math.abs(t)%(2*Math.PI);return t>Math.PI?2*Math.PI-t:t}
@@ -190,7 +190,7 @@ const PBSpace=(()=>{
     #dear(len,loss,odd=0){return 2.2*len+loss+odd*4}
     /* every way out from one pair of ears, worked out once and used for all sounds */
     from(p){const key=[p.x,p.z,this.version].join();if(p.tree?.key===key)return p.tree;const N=this.nodes,best=N.map(()=>null),open=[],start={x:p.x,z:p.z,y:p.y,under:p.under||0},loud=N.map(()=>null);
-      const reach=(n,prev,seen)=>{let links,loss,odd;const brush=prev?prev.brush:this.#brush(start,n);if(prev&&prev.n.edge===n.edge){const l=prev.links.at(-1);/* along a door leaf and back through its own doorway */if(!n.door&&seen.doors.some(d=>prev.links.some(k=>k.o===d)))return;links=[...prev.links.slice(0,-1),n.door?l:{...l,b:n}];({loss,odd}=prev)}
+      const reach=(n,prev,seen)=>{let links,loss,odd;const brush=prev?prev.brush:this.#brush(start,n);if(prev&&prev.n.edge===n.edge){const l=prev.links.at(-1);/* along a door leaf and back through its own doorway */if(!n.door&&seen.doors.some(d=>!d.bare&&prev.links.some(k=>k.o===d)))return;links=[...prev.links.slice(0,-1),n.door?l:{...l,b:n}];({loss,odd}=prev)}
         else{const via=[...(prev?.links||[]),...this.#passed(prev?.n||start,seen,prev?.n.door,n.door)];links=[...via,{o:n.edge,a:n.door?.at||n,b:n.door?.at||n}];if(this.#twice(links))return;const w=this.#along(start,via,n.door?.at||n);odd=w.odd;loss=this.#plus(w.loss,links,w.turns,brush)}
         const len=(prev?.len||0)+seen.len,cost=this.#dear(len,loss[1]+(n.door?.loss[1]||0),odd),noise=8.686*Math.log(Math.max(1,len))+loss[1]+(n.door?.loss[1]||0)+odd*4,o=best[n.i],q=loud[n.i],near=!o||cost<o.cost,most=!q||noise<q.noise-.01;if(!near&&!most)return;
         /* two are kept for each corner, the handiest and the loudest */const e={n,prev,len,loss,links,odd,cost,noise,brush,first:prev?prev.first:n};if(near)best[n.i]=e;if(most)loud[n.i]=e;open.push(e)};

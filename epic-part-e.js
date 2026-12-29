@@ -186,7 +186,7 @@ PB.epicParts.push(api=>{
       if(holding&&t>tin){tin=t+rnd(.75,1.35);fx('tin_jostle'+pick([0,1,2]),{x:FINN.x,z:FINN.z,y:-.5,g:1.15,ref:4.6,wet:.3,mode:'poi',guide:true});}
       if(holding&&t>strain){strain=t+rnd(7,12);fx('ep_platform_creak',{x:SHAUN.x,z:SHAUN.z,y:1.4,g:1,ref:5,wet:.3});fx(pick(['timber0','timber1','timber2']),{x:SHAUN.x,z:SHAUN.z,y:-1,g:.6,ref:4,wet:.2});}
       if(holding&&t>air&&!w.water){air=t+rnd(8,12);fx('worker_air',{x:SHAUN.x,z:SHAUN.z,y:-1.2,g:.9,ref:4,wet:.1});}
-      if(w.water&&t>rattle){rattle=t+rnd(2.6,4);fx('rattle',{x:WHEEL.x,z:WHEEL.z,g:.9,ref:4.2,wet:.4});}
+      if(w.water&&t>rattle){rattle=t+rnd(2.6,4);fx('rattle',{x:WHEEL.x,z:WHEEL.z,g:.9,ref:4.2,wet:.4,guide:true});}
       // The jet fills the mouth of the passage. You can walk up to it and no further.
       if(w.water&&me.x>6.5&&me.z>-7&&me.z<-3){me.x=6.4;if(t>blocked){blocked=t+2;fx('slap1',{fix:true,x:.2,y:.2,z:-.5,g:.7,wet:.2});me_('catch_breath',.3);w.stopped=true;}}
       const f=finds.find(f=>!w.found.includes(f.id)&&rel(f.x,f.z).d<2.1&&map.sight(me,f));w.near=f?.id||null;

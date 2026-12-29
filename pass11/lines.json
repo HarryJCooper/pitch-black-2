@@ -66,6 +66,8 @@
 "sy_epaf27":["sys", "Three valves. Find the one that's rushing, and hold it until the bell.", ""],
 "fi_nr_lake_finn":["ear", "You're at the water? Stop and listen. Voices carry for miles over that at night.", "low, tense"],
 "sy_na_r07":["sys", "Left, carry the medicine for him. It's one more track to cross. Right, leave it with him.", ""],
+"sy_na_r01":["sys", "Hold Forward to cross. Left and Right change lanes. Stop for the horn.", ""],
+"sy_na_r_foot_aid":["sys", "One track here. Wait for the low knock, then hold Forward.", ""],
 "sy_na_r05":["sys", "Left, the narrow footway. Right, the public platform.", ""],
 "fi_nr_cover_train":["ear", "There's one of theirs on that platform. Move when the train goes by. Not before!", "urgent whisper"],
 "fi_na_r10":["ear", "You're nearly under the market. Keep that docket out of sight!", "urgent"],
@@ -163,6 +165,13 @@
 "fi_nr_door_phone":["ear", "Agent? The alarm's stopped. Take the tape and get out. Who's that? Who's with you?", "urgent, suspicious"],
 "fi_e5":["ear", "Agent! They know you're there! Take the tape and run! Who's that? Who's with you?", "shouting, urgent, frightened"],
 "fi_nf_finn_motor":["ear", "I'm outside the wall. I have a motor. Hurry, would you!", "urgent, out of breath"],
+"fi_nf_run_help":["ear", "I'll hold the last crane! You go on the clear buzzer!", "urgent, over a radio"],
+"fi_nf_run_fork":["ear", "That's the motor, on your right! The crane's blocking the other way!", "urgent"],
+"fi_nf_run_reply":["ear", "I'm nearly with you!", "urgent, out of breath"],
+"fi_epc_r14":["ear", "I knew what the job was. That's all I knew, when this started.", "low, tense, out of breath"],
+"sy_nf_run_cross":["sys", "Cross one lane at a time. Wait for the clear buzzer, then hold Forward.", ""],
+"sy_nf_run_back":["sys", "Back to the post. The crane is passing.", ""],
+"sy_nf_run_wait":["sys", "Wait for the clear buzzer, then move.", ""],
 "fi_h2":["ear", "Agent, that's the captain! That's the man himself! Get away from him!", "horrified, urgent"],
 "fi_n2":["finn", "Over here! Get on, get on! Have you got it?", "shouting over an engine, urgent"],
 "fi_n3f_run_radio":["finn", "I'd to rip the radio out. They were listening the whole time.", "out of breath, tense"],
@@ -184,5 +193,7 @@
 "cv_2":["mask", "I can hear you breathing.", "quiet"],
 "cv_3":["mask", "No. Nothing.", "quiet"],
 "sy_lw_intro":["sys", "Walk where you like. Press Interact when someone calls to you.", ""],
-"sy_epd06":["sys", "Follow the ticking through the first doorway.", ""]
+"sy_epd06":["sys", "Follow the ticking through the first doorway.", ""],
+"sy_epd31":["sys", "Left, keep the names, so the missing can be found. Right, destroy them, so nobody can use them against their families.", ""],
+"sy_epd40":["sys", "Left, slip out through the hatch. Right, confront the warden.", ""]
 }

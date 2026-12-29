@@ -36,8 +36,6 @@ na_f_chart_use|-
 epaf27|s|Three valves. Find the one that's rushing, and hold it until the bell.
 na_f_station|-
 nr_lake_finn|f|You're at the water? Stop and listen. Voices carry for miles over that at night.|low, tense
-na_r01|s
-na_r_foot_aid|s
 na_r02|-
 na_r04|-
 na_r_return|-
@@ -45,6 +43,8 @@ n3a_r_wire|-
 n3a_r_wire_known|-
 n3a_r_wire_unknown|-
 na_r07|s|Left, carry the medicine for him. It's one more track to cross. Right, leave it with him.
+na_r01|s|Hold Forward to cross. Left and Right change lanes. Stop for the horn.
+na_r_foot_aid|s|One track here. Wait for the low knock, then hold Forward.
 na_r05|s|Left, the narrow footway. Right, the public platform.
 nr_rail_token|-
 nr_cover_train|f|There's one of theirs on that platform. Move when the train goes by. Not before!|urgent whisper
@@ -211,6 +211,13 @@ nf_last_open|s|Crackle or chains, move away. A rattle, strike.
 nr_door_phone|f|Agent? The alarm's stopped. Take the tape and get out. Who's that? Who's with you?|urgent, suspicious
 e5|f|Agent! They know you're there! Take the tape and run! Who's that? Who's with you?|shouting, urgent, frightened
 nf_finn_motor|f|I'm outside the wall. I have a motor. Hurry, would you!|urgent, out of breath
+nf_run_help|f|I'll hold the last crane! You go on the clear buzzer!|urgent, over a radio
+nf_run_fork|f|That's the motor, on your right! The crane's blocking the other way!|urgent
+nf_run_reply|f|I'm nearly with you!|urgent, out of breath
+epc_r14|f|I knew what the job was. That's all I knew, when this started.|low, tense, out of breath
+nf_run_cross|s|Cross one lane at a time. Wait for the clear buzzer, then hold Forward.
+nf_run_back|s|Back to the post. The crane is passing.
+nf_run_wait|s|Wait for the clear buzzer, then move.
 h2|f|Agent, that's the captain! That's the man himself! Get away from him!|horrified, urgent
 n2|f|Over here! Get on, get on! Have you got it?|shouting over an engine, urgent
 n3f_run_radio|f|I'd to rip the radio out. They were listening the whole time.|out of breath, tense
@@ -224,3 +231,5 @@ c6|s
 x0|s
 lw_intro|s|Walk where you like. Press Interact when someone calls to you.
 epd06|s|Follow the ticking through the first doorway.
+epd31|s|Left, keep the names, so the missing can be found. Right, destroy them, so nobody can use them against their families.
+epd40|s|Left, slip out through the hatch. Right, confront the warden.

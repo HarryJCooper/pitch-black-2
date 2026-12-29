@@ -1088,7 +1088,7 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
          post('ep_shutter',0,.7);post('yard_load',side*7,.7);
          if(y>.07&&y<len-.1){
            y=0;put(0,0);world.stumbles++;clearInput();
-           const voice=bark('nf_run_back',{radio:true,fix:true,x:0,z:-.5,g:1.32,priority:'critical'});
+           const voice=bark('nf_run_back',{priority:'critical'});
            blocked=t+(voice.dur||1)+.18;
          }
        }
@@ -1107,7 +1107,7 @@ PB.epicParts.push(({manner,threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,
      }
      if(early&&!warned&&open&&clock>closed+1.58){
        warned=true;early=false;clearInput();
-       const voice=bark('nf_run_wait',{radio:true,fix:true,x:0,z:-.5,g:1.32});
+       const voice=bark('nf_run_wait');
        if(voice.dur){blocked=t+voice.dur+.11;clock=closed-1.16;previous=false;clamped=false;}
      }
      steps(dt,t,Math.abs(y-before),'stone',.93);

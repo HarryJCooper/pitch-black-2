@@ -1121,7 +1121,7 @@ function quietGround(map,{posts,cover,inside,back,free=()=>true,hearing=11,galle
     own?.tick(t);
     // The covering noise. It winds down with a clank, and the last half second still hides you.
     if(t>=nextChange){
-      if(!covered){covered=true;roar=play(cover.sound,{x:cover.x,z:cover.z,y:cover.y||0,g:cover.g||1.6,ref:cover.ref||9,wet:.24,loop:true,mode:'poi',priority:'critical',skipMap:true});if(cover.low)under=play(cover.low,{x:cover.x,z:cover.z,g:(cover.g||1.6)*.8,ref:cover.ref||9,wet:.24,loop:true,mode:'poi',priority:'critical',skipMap:true});nextChange=t+span(cover.on)*soft();}
+      if(!covered){covered=true;roar=play(cover.sound,{x:cover.x,z:cover.z,y:cover.y||0,g:cover.g||1.6,ref:cover.ref||9,wet:.24,loop:true,mode:'poi',priority:'critical',guide:true,skipMap:true});if(cover.low)under=play(cover.low,{x:cover.x,z:cover.z,g:(cover.g||1.6)*.8,ref:cover.ref||9,wet:.24,loop:true,mode:'poi',priority:'critical',guide:true,skipMap:true});nextChange=t+span(cover.on)*soft();}
       else if(!coverEnds){coverEnds=t+.62;roar?.stop(.5);under?.stop(.5);fx(cover.end||'pipe_close',{x:cover.x,z:cover.z,g:1.35,ref:9,wet:.2,mode:'poi',skipMap:true,priority:'critical',invariant:true});}
     }
     if(coverEnds&&t>=coverEnds){covered=false;coverEnds=0;roar=null;nextChange=t+span(cover.off);}
@@ -2223,9 +2223,9 @@ SC.push({ name: 'The Lantern House', need: () => ['v_n5m_lantern_help','ns3_scre
     const r=rel(STAIR.x,STAIR.z).d,c=rel(CHAPEL.x,CHAPEL.z).d;
     world.near=world.serviceOpen&&!world.serviceUsed&&rel(LANDING.x,LANDING.z).d<2.5&&entryMap.sight(me,LANDING)?'service':!world.cache&&r<3.3&&entryMap.sight(me,STAIR)?'cache':!world.chapel&&c<3.3&&entryMap.sight(me,CHAPEL)?'chapel':null;
     if(PB.focus<.15&&!PB.zoomOn){
-      if(world.serviceOpen&&!world.serviceUsed&&t>landingAt){landingAt=t+rnd(3.2,5.5);if(rel(LANDING.x,LANDING.z).d<24)fx('chain',{...LANDING,mode:'poi',g:.74,ref:5,wet:.4,rate:.84});}
+      if(world.serviceOpen&&!world.serviceUsed&&t>landingAt){landingAt=t+rnd(3.2,5.5);if(rel(LANDING.x,LANDING.z).d<24)fx('chain',{...LANDING,mode:'poi',g:.74,ref:5,wet:.4,guide:true,rate:.84});}
       if(t>gateAt){gateAt=t+rnd(5.0,8.5);fx('bell0',{...GATE,y:8,mode:'poi',g:.83,ref:6,wet:.7});}
-      if(t>stairAt&&!world.cache){stairAt=t+rnd(4.2,7.6);fx('pebble_pouch',{...STAIR,mode:'poi',g:.92,ref:5,wet:.29});}
+      if(t>stairAt&&!world.cache){stairAt=t+rnd(4.2,7.6);fx('pebble_pouch',{...STAIR,mode:'poi',g:.92,ref:5,wet:.29,guide:true});}
       if(t>chapelAt&&!world.chapel){chapelAt=t+rnd(8.0,12.1);fx('bell2',{...CHAPEL,y:2,mode:'poi',g:.47,ref:4,wet:.8});}
     }
     if(offerLanding(world.near))bark('da_near');
@@ -2673,7 +2673,7 @@ SC.push({ name: 'The crypt', need: () => [...LISTENER,...DOORWAYS,'husk','safe_c
   const flood=play('ep_flood_amb',{x:8.8,z:-9.6,y:-1.2,loop:true,g:.29,ref:2.7,wet:.37});
   const alcove=play('lw_vault',{x:-11.5,z:1.4,loop:true,g:.105,ref:3,wet:.15,rate:.86});
   const servicePump=play('ep_waterpump',{x:-18.3,z:-2.7,loop:true,g:.32,ref:3.5,wet:.17,rate:.78});
-  let free=true;world.phase='search';const draught=play('draft',{...exit,loop:true,mode:'poi',g:.83,ref:4,wet:.23});
+  let free=true;world.phase='search';const draught=play('draft',{...exit,loop:true,mode:'poi',g:.83,ref:4,wet:.23,guide:true});
   let walk=null,endRoute=null;
   const attachGallery=()=>{
     walk?.();endRoute?.();PB.map=galleries;
@@ -2700,7 +2700,7 @@ SC.push({ name: 'The crypt', need: () => [...LISTENER,...DOORWAYS,'husk','safe_c
       n.next=t+rnd(d<6?3.7:5.3,d<6?6.2:9.5);nextObject=t+rnd(.85,1.6);
       // One source, never two simultaneous copies of an object. If
       // occluded, it radiates more softly at the doorway.
-      if(PB.acoustics?.active||galleries.sight(me,n))fx(n.sound,{x:n.x,z:n.z,g:gain,ref:3.2,wet:.27,mode:'poi',rate:rnd(.93,1.07)});
+      if(PB.acoustics?.active||galleries.sight(me,n))fx(n.sound,{x:n.x,z:n.z,g:gain,ref:3.2,wet:.27,mode:'poi',guide:true,rate:rnd(.93,1.07)});
       else if(d<15){const p=galleries.route(n);fx(n.sound,{...p,g:gain*.58,ref:3.6,wet:.43,mode:'poi',skipMap:true});}
       break;
     }
