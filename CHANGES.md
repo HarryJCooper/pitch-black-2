@@ -1,3 +1,8 @@
+# After play-three
+
+- **Places in the open air**: the market square, the high courtyard behind it, the workers' memorial, the patrol road, the yard after the fall and the church yard have no roof now. The two streets and squares give back what their walls do; the memorial and the church yard give back almost nothing.
+- The crypt's own sound is louder in the chase, where feet and water buried it, and the door at the end of it is a place of its own.
+
 # After play-two
 
 - **Doors you ease open** (`easeDoor`): at the top of Slater's stairs and at the hatch out of the vault. The hinges can be heard, so you push while a bell or a pump covers them. Shut, the door leaves the room beyond a murmur; it comes in round the edge as you push. Pushing at the wrong moment brings the listener to the door, and pushing again slams it. Two new lines from Finn. `tests/door.cjs` plays it the wrong way and then the right way.

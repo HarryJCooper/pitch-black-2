@@ -2876,7 +2876,7 @@ SC.push({ name: 'The crypt', need: () => [...LISTENER,...DOORWAYS,'husk','safe_c
   W.on=W.run=false;S.replayAction=null;world.phase='choice';mode('none');cue('');
   mus.stop(.35);water.fade(.07,.35);cryptBed.fade(.035,.4);runner.g=.42;
   await say('nu_c_door',null,{gap:.015});runner.stop(.21);fx('doorc',{fix:true,x:0,z:.8,g:1.36,wet:.18,mode:'poi'});await wait(.49);
-  const door={fix:true,x:0,z:1.3,wet:.22};PB.acoustics?.enter('crypt-door');
+  const door={fix:true,x:0,z:1.3,wet:.22};S.area=world.area='Behind the door';PB.acoustics?.enter('crypt-door');
   // Three very different knocks, then breath. The pursuing monster turns
   // back into a voice. Give the plea and the player a genuine quiet gap.
   for(const [i,space] of [.295,.818,1.12].entries()){
@@ -4333,7 +4333,8 @@ const GROUND={0:['school',.5],2:['street',.5],5:['tombs',.6],20:['rubble',.5],11
   6:['gears',.35],22:['groan',.55],19:['breath',.6],7:['locks',.8],17:['howl',.38],18:['wires',.62],8:['rain',.4],10:['alarm',.66]},SHARED=.55;
 /* Where wardens patrol the Lantern House the organ drops to four tenths. Louder, it hid their footsteps. */
 /* Where the chapter's own sound is shut out, or nearly. Everywhere else it carries on. */
-const HUSH={'Three doors':.08,'Entrance gallery':.46,'Great nave':.46,'Side chapel':.46,'Stair gallery':.46,'Dry service conduit':.08,'Padded hall':.1,'Punishment room':.12,'Linen store':.15,'Cloakroom':.25,'Listening booth':.3,'Safe chamber':.75,'Lined receiver recess':.4,'Dry registry':.7};
+const HUSH={'Three doors':.08,'Entrance gallery':.46,'Great nave':.46,'Side chapel':.46,'Stair gallery':.46,'Dry service conduit':.08,'Padded hall':.1,'Punishment room':.12,'Linen store':.15,'Cloakroom':.25,'Listening booth':.3,'Safe chamber':.75,'Lined receiver recess':.4,'Dry registry':.7,
+  /* and where running feet and water would bury it */ 'Narrow passage':1.8,'Flooded chamber':1.8,'Ventilation passage':1.8,'Exit passage':1.8};
 for(const [i,[n]] of Object.entries(GROUND)){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),'air_'+n])];}
 function airOf(i){
   const table=AIR[i]||{},ground=GROUND[i];if(!AIR[i]&&!ground)return;let key=null,own=null,left=ground?SHARED:1,base=null,hush=1,level=-1,next=0,listening=false,talk=0;const drift=rnd(0,90);
