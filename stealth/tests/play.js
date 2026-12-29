@@ -17,7 +17,7 @@ class Player{
   }
   update(dt){
     const g=this.g,w=g.w,m=w.me,k=g.keys;if(!w||g.ended)return;
-    if(this.level!==g.i||this.L!==g.L){this.level=g.i;this.L=g.L;this.plan=this.goals().filter(x=>!x.extra||this.o.wander&&world.rand()<(this.o.extra??.85));this.way=null;this.waitT=2.5;this.falls=g.falls;this.stepOK=true;this.lossT=g.t;}
+    if(this.level!==g.i||this.L!==g.L){this.level=g.i;this.L=g.L;this.thrown=undefined;this.plan=this.goals().filter(x=>!x.extra||this.o.wander&&world.rand()<(this.o.extra??.85));this.way=null;this.waitT=2.5;this.falls=g.falls;this.stepOK=true;this.lossT=g.t;}
     k.F=k.L=k.R=k.Z=k.H=false;
     if(g.L.ask&&g.L.pinned&&!g.now&&(this.askT=(this.askT||0)+dt)>4){this.askT=0;g.taps.push('C');}
     if(g.busy||g.L.pinned)return;

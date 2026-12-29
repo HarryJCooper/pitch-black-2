@@ -59,7 +59,7 @@ function tell(k,words){hushed();const b=clips['v:'+k];if(!b||ctx.state==='closed
   return new Promise(r=>{const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;g.gain.value=save.volume?save.volume/100:.9;s.connect(g).connect(ctx.destination);s.onended=()=>{if(telling===s)telling=null;r();};telling=s;s.start();$('say').textContent='';});}
 function hushed(){const s=telling;telling=null;try{s?.stop();}catch{}EF.hush();}
 async function teach(){
-  if(!EF.touched||!EF.spoken)return;save.taught=true;keep();game.frozen=true;await tell('c_touch',phrases.walk);game.frozen=false;
+  if(!EF.spoken)return;save.taught=true;keep();game.frozen=true;await tell(EF.touched?'c_touch':'c_keys',phrases.walk);game.frozen=false;
 }
 function pause(on){
   if(!on)quietAside();  if(!playing||$('game').hidden)return;paused=on;game.keys={};EF.dropFingers();
@@ -93,6 +93,7 @@ addEventListener('keydown',e=>{
   if(!playing||$('game').hidden)return;const k=e.key.toLowerCase();
   if(paused){if(k==='escape'||k==='p')pause(false);return;}
   if(k==='escape'||k==='p'){pause(true);e.preventDefault();return;}
+  if(game.frozen){if(!e.repeat)hushed();e.preventDefault();return;}// any key skips the lesson
   if(MAP[k]){if(!e.repeat&&/[LR]/.test(MAP[k])&&!game.keys[MAP[k]])game.taps.push('turn'+MAP[k]);game.keys[MAP[k]]=true;e.preventDefault();}else if(TAP[k]&&!e.repeat){if(e.target.closest?.('button')&&k==='enter')return;game.taps.push(TAP[k]);e.preventDefault();}
 });
 addEventListener('keyup',e=>{const k=MAP[e.key.toLowerCase()];if(k&&game)game.keys[k]=false;});
@@ -108,7 +109,7 @@ EF.surface($('game'),{
     if(!playing||paused||$('game').hidden||e.target.closest('#pause'))return null;
     if(game.frozen)return {id:'lesson',press(){},tap(){hushed();}};
     return {id:'walk',stick:{F:'F',L:'L',R:'R'},wait:130,still:'Z',stillMs:330,stillTurns:true,
-      press(k,on){game.keys[k]=on;},tap(){game.taps.push('I');},flick(d){game.taps.push({left:'Q',right:'E',up:'T',down:'C'}[d]);}};
+      press(k,on){game.keys[k]=on;if(k==='Z')game.keys.soft=on;},tap(){game.taps.push('I');},flick(d){game.taps.push({left:'Q',right:'E',up:'T',down:'C'}[d]);}};
   },
   both(w){if(w==='tap')pause(true);}
 });

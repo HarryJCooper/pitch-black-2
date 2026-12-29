@@ -5,6 +5,7 @@ const Hush={levels:[]};
 {
 const {World,Guard,RING,clamp,hyp,rnd,pick}=W;
 // Lines of Finn's that land on top of something loud.
+const RADIO=14;// how loud his radio is to a warden: like somebody talking
 const LIFT={k_find:1.6,c_big:1.6,f_stair:1.2,v_water:1.2,b_edge:1.6,b_clear:2,b_wall:2.6,x_last:1.6};// lines nobody can do without, 4 dB up
 class Stop extends Error{}
 /* What tells one warden from another, and from you. Nobody in this city can see, so people on their rounds make a noise of their own, to know where the walls are and not walk into each other.
@@ -90,7 +91,7 @@ class Game{
   click(){
     if(this.t<(this.clickAt||0))return;this.clickAt=this.t+.42;const w=this.w,m=w.me;
     const n=this.store.clicks=(this.store.clicks||0)+1;this.heardBack=this.M.click({skill:Math.min(.9,n/90),g:1,wet:1})?.answers||[]; // every wall in plain view answers from where it is
-    this.clicks=(this.clicks||0)+1;this.lastClick=this.t;w.noise(m.x,m.z,5,'click');this.L.onClick?.(this);if(this.guide)this.guide.answer=this.t+1.3;
+    this.clicks=(this.clicks||0)+1;this.lastClick=this.t;w.noise(m.x,m.z,5,'click');this.L.onClick?.(this);if(this.guide){const G=this.guide;if(!G.answer||this.t>G.answer+1)G.answer=this.t+1.3;/* click again and he still answers */if(this.t-(G.since??0)>18)this.asked=this.t;}
   }
   /* The Listener. He is a man in the room like anyone else: his voice and his clicks go through the same air as everything, so a wall dulls him and a hall carries him.
      He speaks up with distance, the way people do, and a little more when there is a wall between you, but never enough to hide it. */
@@ -113,6 +114,8 @@ class Game{
     G.bright=this.t+3.2;if(!G.tuned){G.tuned=true;if(this.L.from)this.wait(.9).then(()=>this.dial(this.L.radio),()=>{});}await this.wait(1.35);G.finds=(G.finds||0)+1;if(G.on&&!G.dumb&&(G.finds<5||G.finds%2)){await this.say(this.cycle(['fd_1','fd_1b','fd_1c','fd_1d']),{low:true,gap:.5});G.told=this.t;}}
   /* His radio. A small one, on his belt, and it is on whenever nobody who minds could hear it: so while it plays, come. He hears a warden before you do, and turns it off. When the music stops, you stop.
      What a warden could hear is worked out like everything else, so a bell hides it too. */
+  /* Too near for music: could a warden hear the set from where it is, or from where you are? Either will do, since it is you it warns. */
+  risky(){const w=this.w,m=w.me,G=this.guide;let n=0;for(const q of w.guards)if(!q.off&&!q.deaf&&!q.hushed)n=Math.max(n,w.reach(G,q,RADIO,'click'),w.reach(m,q,RADIO,'click'));return n;}
   /* What the radio sounds like is how it is going. Well: a clear station. Nowhere nearer him for a while: it drifts. A warden after you: hardly there. It only colours the tune, and it takes its time. */
   mood(dt){
     const G=this.guide,m=this.w.me,d=hyp(G.x-m.x,G.z-m.z);
@@ -129,10 +132,10 @@ class Game{
     const G=this.guide,w=this.w,L=this.L;if(!G||L.noRadio)return;
     if(!G.src){G.on=!L.radioOff;G.lv=G.on?1:0;G.src=(this.M.radio||((o)=>this.M.play('radio',o))).call(this.M,{follow:G,y:-.45,g:1,ref:2.2,wet:.7,loop:true,guide:true,level:0,bus:'amb'});G.src.set?.to(L.from||L.radio||'warm');G.fine=.8;}
     this.mood(dt);
-    if((G.ear=(G.ear||0)-dt)<0){G.ear=.2;G.c=w.floors(G,w.me)?w.boards(G,w.me):w.carries(G,w.me);let n=0;for(const q of w.guards)if(!q.off&&!q.deaf)n=Math.max(n,w.reach(G,q,1.9,'click'));
+    if((G.ear=(G.ear||0)-dt)<0){G.ear=.2;G.c=w.floors(G,w.me)?w.boards(G,w.me):w.carries(G,w.me);const n=this.risky();G.near=n>=.6;
       const want=G.dead||G.mute?false:n<(G.on?1:.6);if(!want)G.safe=0;else G.safe=(G.safe||0)+.2;
       if(G.on&&!want&&!G.dead||!G.on&&want&&G.safe>(w.masks.some(k=>k.level>.3)?.15:3.2)){G.on=!G.on;this.fx('radio_sw',{follow:G,y:-.4,g:1*Math.min(2,this.loud(G)),ref:2.4,wet:.5});this.note('radio',{on:G.on});}}
-    const near=this.t<(G.bright||0)?1.7:G.way.length&&this.t<(G.left||0)+7?1.45:1,dd=hyp(G.x-w.me.x,G.z-w.me.z),far=clamp(Math.max(.075*dd,G.plain||dd<4?0:.03/Math.max(1e-4,G.c||1)),.34,3),talk=this.now||this.onAir||this.t<(G.down||0)?.17:this.t<(G.thumb||0)?.42:1,/* he turns it right down to talk, or to listen */to=G.on?(G.low?.22:1)*near*far*talk*(L.radioG||1):0;
+    const near=this.t<(G.bright||0)?1.7:G.way.length&&this.t<(G.left||0)+7?1.45:1,dd=hyp(G.x-w.me.x,G.z-w.me.z),far=clamp(Math.max(.075*dd,G.plain||dd<4?0:.03/Math.max(1e-4,G.c||1)),.34,3),talk=this.now||this.onAir||this.t<(G.down||0)?.17:this.t<(G.thumb||0)?.42:1,/* he turns it right down to talk, or to listen */to=G.on&&!G.dead?(G.low?.22:1)*near*far*talk*(L.radioG||1):0;
     G.lv+=clamp(to-G.lv,-dt*(G.dead?.16:G.on?Math.max(1,G.lv)*4.5:9),dt*(this.t<(G.bright||0)?2.2:.7));if(G.src.e)G.src.e.guide=!G.plain;if(G.src.twin?.e)G.src.twin.e.guide=!G.plain;G.src.level=G.lv<.004?0:G.lv;
   }
   open(){const m=this.w.me,G=this.guide;return this.w.line(G,m,.08);} // nothing solid between you
@@ -145,7 +148,7 @@ class Game{
     if(G.answer&&this.t>G.answer){G.answer=0;if(G.clicks){this.tongue(1,G,1.4);G.next=this.t+2.3;}return;}
     if(this.t<G.next)return;const d=hyp(G.x-m.x,G.z-m.z);
     if(G.clicks){this.tongue(1,G,1.4);G.next=this.t+(G.on?(d<2.7?14:9):d<2.7?6:G.way.length?1.7:2.4);if(!G.calls||(G.n=(G.n||0)+1)%6)return;}
-    if(G.way.length||d<3||this.queue.length)return;const k=this.cycle(G.calls||['o_here','o_here2','o_here3']);this.now=this.speak(k);if(!G.clicks)G.next=this.now.end+(G.on?rnd(13,17):rnd(5.5,8));
+    if(G.way.length||d<3||this.queue.length)return;if(G.near&&!G.on&&!G.dead){/* not a word with somebody near */if(!G.clicks)G.next=this.t+4;return;}const k=this.cycle(G.calls||['o_here','o_here2','o_here3']);this.now=this.speak(k);if(!G.clicks)G.next=this.now.end+(G.on?rnd(13,17):rnd(5.5,8));
   }
   throwStone(side){
     const w=this.w,m=w.me;if(this.t<(this.throwAt||0)||this.stone)return;
@@ -189,6 +192,7 @@ class Game{
   /* Standing still is how you play, so nobody is nagged for it. But half a minute of it with nobody near enough to hide from,
      or a minute and a half with somebody always there, and Finn helps. Once. Then again, with something else, only if it goes on. */
   lull(dt,moved){
+    if(this.strayed(dt))return;
     if((this.roam=(this.roam||0)+moved)>1.5){this.roam=0;this.idle=0;this.helped=0;return;}
     if(moved||this.now||this.queue.length||this.L.pinned||this.L.alone)return;
     if((this.lullT=(this.lullT||0)+dt)<.5)return;dt=this.lullT;this.lullT=0;
@@ -198,6 +202,13 @@ class Game{
     const k=typeof this.L.hint==='function'?this.L.hint(this,hide):hide?'h_wait':this.L.hint||'h_dull';if(!k){this.idle=0;return;}if(this.guide?.quiet&&this.idle<50)return;
     this.idle=0;this.helped=(this.helped||0)+1;this.note('lull',{k,hide});
     this.tell(k,{once:false,within:12}).then(said=>{if(!said){this.helped--;this.idle=20;}},()=>{});
+  }
+  /* Lost is not the same as still. Walking about and getting no nearer to him for a while brings a word too, and clicking when you are lost asks for it. */
+  strayed(){
+    const G=this.guide;if(!G||G.dead||G.quiet&&!this.L.sea||this.L.pinned||this.L.alone||this.L.ask&&!this.L.sea||this.now||this.queue.length||G.way.length)return false;
+    const gone=this.t-Math.max(G.since??0,this.toldAt??0),asked=this.asked&&this.t-this.asked<3;if(!(gone>40||asked&&gone>12))return false;
+    if(G.near||this.w.guards.some(q=>!q.off&&(q.state==='alert'||q.state==='search')))return false;
+    const k=!this.open()?'h_dull':this.cycle(['o_here2','o_here3']);this.asked=0;this.toldAt=this.t;this.note('strayed',{k});this.tell(k,{once:false,within:6,gap:.4}).catch(()=>{});return true;
   }
   /* Lean on a shut door and it eases open, and the room behind comes in round its edge. The hinge winds up while you push:
      stop and it settles, keep on and it cries out. Push at a run and it bangs. */
@@ -214,7 +225,7 @@ class Game{
   // Work out how the next place rings a little at a time, so that arriving in it holds nothing up.
   async prepare(i){const p=this.made=this.make(i);await this.M.prepare(p.w);}
   load(i){
-    this.cancel();const {L,w}=this.made?.i===i?this.made:this.make(i);this.made=null;this.i=i;this.L=L;this.w=w;this.ended=false;this.clicks=0;this.breathT=1.5;this.near=null;this.dist=0;this.throwAt=0;this.stone=null;this.held=null;const gd=L.guide;this.guide=gd?{next:0,way:[],clicks:false,quiet:true,facing:Math.PI,x:gd[0],z:gd[1],room:w.roomAt(gd[0],gd[1])}:null;this.stuck=0;this.failsHere=0;this.din=0;this.later=[];this.idle=this.roam=this.helped=0;
+    this.cancel();/* every place has its own clock, so nothing in it depends on how long the ones before took */this.t=0;for(const k of ['quietAt','turnAt','clickAt','lastClick','gaspAt','puffAt','easeTold','toldAt'])this[k]=undefined;this.onAir=false;this.busy=false;this.lullT=0;this.asked=0;const {L,w}=this.made?.i===i?this.made:this.make(i);this.made=null;this.i=i;this.L=L;this.w=w;this.ended=false;this.clicks=0;this.breathT=1.5;this.near=null;this.dist=0;this.throwAt=0;this.stone=null;this.held=null;const gd=L.guide;this.guide=gd?{next:0,way:[],clicks:false,quiet:true,facing:Math.PI,x:gd[0],z:gd[1],room:w.roomAt(gd[0],gd[1])}:null;this.stuck=0;this.failsHere=0;this.din=0;this.later=[];this.idle=this.roam=this.helped=0;
     w.stones=L.stones??this.store.stones??0;w.boots=this.store.boots||1;if(L.stones===undefined)w.stones=Math.max(w.stones,L.least||0);
     w.put(...L.start);this.items=(L.items||[]).map(o=>({...o}));
     for(const g of L.guards||[]){const G=new Guard(w,{stride:[.74,.63,.82,.69][w.guards.length%4],...g}); /* no two people walk in step: that sounds like an echo */ G.off=G.startOff=!!g.off;w.guards.push(G);}
@@ -236,7 +247,7 @@ class Game{
     this.now=this.speak(k,{at:g,ref:9,maxOcc:.1});this.own('heart',.5);
     this.fx('coat_down',{fix:true,x:0,z:-.5,g:1,wet:.4});
     await this.wait(Math.max(1.3,this.now.dur*.9));this.own('woosh',.35);this.M.fader.gain.setTargetAtTime(0,this.M.ctx.currentTime,.12);await this.wait(.7);
-    const c=this.checks[this.check];w.put(c[0],c[1],c[2]||0);for(const q of w.guards)if(!q.keep)q.reset();for(const m of w.masks)m.reset?.(this,m);this.turning=0;this.dist=0;this.L.onReset?.(this);
+    const c=this.checks[this.check];w.put(c[0],c[1],c[2]||0);for(const q of w.guards){if(!q.keep){q.reset();continue;}/* somebody in the middle of something goes on with it, from the far end of it if it was he who got you */if(q===g||hyp(q.x-c[0],q.z-c[1])<6)Object.assign(q,{x:q.home.x,z:q.home.z,room:w.roomAt(q.home.x,q.home.z)});Object.assign(q,{state:'patrol',sus:0,pause:0,way:[],want:null});}for(const m of w.masks)m.reset?.(this,m);this.turning=0;this.dist=0;this.L.onReset?.(this);
     w.stones=Math.max(w.stones,this.L.least||0);
     this.M.fader.gain.setTargetAtTime(1,this.M.ctx.currentTime,.15);this.busy=false;await this.wait(.8);
     if(this.failsHere===1)this.tell('h_again',{once:true});
@@ -263,7 +274,7 @@ class Game{
       // However fast the key is tapped, one breath at a time.
       if(hold&&!this.held){this.held=true;if(this.t>(this.puffAt||0)){this.puffAt=this.t+1.1;this.own('catch_breath',.3);}this.M.zoomOn=true;}
       if(!hold&&this.held){this.held=false;this.M.zoomOn=false;if(m.air<.55&&this.t>(this.puffAt||0)){this.puffAt=this.t+1.1;this.own('catch_breath',.35,{rate:.95});}}
-      if(hold){m.held+=dt;m.air-=dt/11;if(m.air<=0){m.air=0;this.gaspAt=this.t+1.8;this.held=false;this.M.zoomOn=false;this.own('catch_breath',.8,{rate:.82});w.noise(m.x,m.z,4.5,'gasp');this.note('gasp');}}
+      if(hold){m.held+=dt;m.air-=dt/11;if(m.air<=(k.soft?.2:0)){this.held=false;this.M.zoomOn=false;if(k.soft){/* a finger at rest never meant to hold on that long, so it lets go in time, and quietly */this.gaspAt=this.t+4;this.own('breath',.12,{rate:.95});this.note('breathe');}else{m.air=0;this.gaspAt=this.t+1.8;this.own('catch_breath',.8,{rate:.82});w.noise(m.x,m.z,4.5,'gasp');this.note('gasp');}}}
       else if(m.under){m.air-=dt/13;if(m.air<=0){m.air=0;this.duck(false);this.own('catch_breath',.8,{rate:.82});w.noise(m.x,m.z,6,'gasp');this.note('gasp');}}
       else{m.held=0;m.air=Math.min(1,m.air+dt/5);}
       const go=k.F&&!this.L.pinned,moved=w.move(dt,go,k.H);
