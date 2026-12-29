@@ -104,7 +104,8 @@ const PBSpace=(()=>{
       const D=r.trunk??.18,rad=D/2,R=Math.sqrt(X*Z/Math.PI),rMin=1/Math.sqrt(Math.PI*N),t0=Math.max(.004,2*rMin/343),tv=Math.max(.01,(2-f[4])*H/(2*343));
       const sig=OCT.map(freq=>cylQ(2*Math.PI*freq*rad/343)*D);
       const raw=OCT.map((_,i)=>{const ls=1/(N*sig[i]+1e-12),gBal=6.91*343/R,gDiff=2.8915*343*ls/(R*R),gHor=1/(1/gBal+1/gDiff);
-        return 13.8155/(gHor+343*N*sig[i]*w[i]+343*AIR9[i]/4.343)});
+        return 13.8155/(gHor+343*N*sig[i]*w[i]+343*.007*(OCT[i]/4000)**2+343*AIR9[i]/4.343)});
+      /* .007 a metre at 4 kHz, four times that an octave up: twigs, needles and cold air. Set so that 4 kHz rings as in the Koli forest (figure 4 of Shelley et al.), as no paper read here gives it */
       const sf=t=>1/((1+t/t0)*(1+t/tv)),effMid=spreadDecay(raw[4],sf);
       const mid=r.secs??effMid,long=clamp(.7*Math.pow(mid/.7,1+.42*p),.08,5.5),k=long/effMid;
       tone=raw.map((t,i)=>Math.max(.05,Math.min(t*Math.pow(k,k>1?HOLD[i]:1),.8*60/343/AIR9[i])));
