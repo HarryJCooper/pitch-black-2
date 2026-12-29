@@ -1,7 +1,7 @@
 """How loud is a room against the sound itself?   python3 real/arni.py LIBRARY OUT ENGINE_ROOT [more ENGINE_ROOTs]
 Aalto's Arni room: a source that sends the same every way, five microphones at measured places, and walls that go from hard to soft.
 So nothing here depends on how a loudspeaker is aimed. For each octave: the room's energy over the direct sound's, real, by the textbook
-(Sabine, less what the first echo takes), and from the engine, which is given the room's size and its measured fade."""
+(Sabine, less what the first echo takes), and from the engine, which is given the room's size, its measured fade, and a source that is no mouth (out)."""
 import sys,os,json,glob,re,subprocess,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfiltfilt,resample_poly
 from steady import steady
@@ -23,9 +23,9 @@ def load(f):
 R={};T={}
 for f in sorted(glob.glob(W+'/tuning/arni/*.flac')):
     c,m=re.match(r'(.*)_mic(\d)\.flac',os.path.basename(f)).groups();x=load(f);R[c,int(m)]=parts(x);T.setdefault(c,[]).append([fade(x,b) for b in B])
-T={c:np.median(v,0) for c,v in T.items()};P={} # the engine's ear is always 1.6 m up, so the source moves instead
+T={c:np.median(v,0) for c,v in T.items()};P={} # the engine reads nine fades from 63 Hz to 16 kHz, ours here are 31 Hz to 8 kHz. Its ear is always 1.6 m up, so the source moves instead
 for c,m in R:
-    e=M[m];P[f'{c}_m{m}']=dict(world=dict(rooms=dict(r=dict(x=[0,SIZE[0]],z=[0,SIZE[1]],high=SIZE[2],wall='plaster',floor='wood',lasts=[float(np.clip(v,.1,6)) for v in T[c]]))),**{'from':dict(x=S[0],z=S[1],y=1.6+S[2]-e[2])},ear=dict(x=e[0],z=e[1],h=float(np.arctan2(S[0]-e[0],e[1]-S[1]))),push=0,secs=float(max(1,T[c].max()*1.1)))
+    e=M[m];P[f'{c}_m{m}']=dict(world=dict(rooms=dict(r=dict(x=[0,SIZE[0]],z=[0,SIZE[1]],high=SIZE[2],wall='plaster',floor='wood',lasts=[float(np.clip(v,.1,6)) for v in [*T[c][1:],T[c][8]*.6]],out=[0]*9))),**{'from':dict(x=S[0],z=S[1],y=1.6+S[2]-e[2])},ear=dict(x=e[0],z=e[1],h=float(np.arctan2(S[0]-e[0],e[1]-S[1]))),push=0,secs=float(max(1,T[c].max()*1.1)))
 os.makedirs(OUT,exist_ok=True);json.dump(P,open(OUT+'/places.json','w'));db=lambda a:10*np.log10(a)
 def text(c,m):
     r=np.linalg.norm(np.subtract(S,M[m]));t=np.array([T[c][B.index(f)] for f in LOOK]);A=.161*V/t;return 16*np.pi*r*r/A*np.exp(-13.8*r/343/t)*np.exp(-13.8*.0021/t)

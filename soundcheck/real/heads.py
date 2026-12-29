@@ -26,7 +26,7 @@ for v in F.values():ok=np.isfinite(v)&(v>.05);v[:]=np.interp(range(9),np.flatnon
 for r in R:
     if r['ears']!=2:continue
     n=os.path.basename(r['file'])[:-5];w,l,h,y0,z0=G[r['space'][8:]];S,E=r['source'],r['ear'];X[n]=(marks(sf.read(f"{LIB}/{r['file']}")[0]),r['turned_left'],r['space'][8:])
-    P[n]=dict(world=dict(rooms=dict(r=dict(x=[0,w],z=[0,l],high=h,wall='plaster',floor='wood',lasts=[float(v) for v in F[r['space']]]))),**{'from':dict(x=y0-S[1],z=z0,y=1.6+S[2]-E[2])},ear=dict(x=y0-E[1],z=z0+E[0],h=float(-np.radians(r['turned_left']))),push=0,secs=1.2 if 'audimax' not in r['space'] else 2)
+    P[n]=dict(world=dict(rooms=dict(r=dict(x=[0,w],z=[0,l],high=h,wall='plaster',floor='wood',lasts=[float(v) for v in [*F[r['space']][1:],F[r['space']][8]*.6]]))),**{'from':dict(x=y0-S[1],z=z0,y=1.6+S[2]-E[2])},ear=dict(x=y0-E[1],z=z0+E[0],h=float(-np.radians(r['turned_left']))),push=0,secs=1.2 if 'audimax' not in r['space'] else 2)
 json.dump(P,open(OUT+'/places.json','w'));K=list(X);real=np.stack([X[k][0] for k in K]);turn=np.array([X[k][1] for k in K]);room=np.array([X[k][2] for k in K]);side=np.isin(turn,[60,90,120,240,270,300])
 print(len(K),'clips; fade at 1 kHz',{k[8:]:round(float(v[5]),2) for k,v in F.items()});row=lambda a:'  '.join(f'{v:6.2f}' for v in a)
 def say(n,m):
