@@ -18,13 +18,15 @@ const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','
    board=(z,mat='plaster',w=4)=>R(hall,{props:[{x:[-w/2,w/2],z:[z-.2,z],high:3,mat}]}),door=(open,w=1)=>({rooms:{a:room(6,8),b:{x:[-3,3],z:[-12.2,-4.2],high:3,wall:'plaster',floor:'wood'}},doors:[{a:'a',b:'b',x:0,w,kind:'door',open}]});
  const jobs={wall:[board(-1.5),[0,0,0]],gone:[R(hall),[0,0,0]],near:[board(-1),[0,0,0]],far:[board(-3),[0,0,0]],right:[board(-1.5),[0,0,-Math.PI/2]],life:[board(-1.5),[0,0,0],{easy:0}],
    soft:[board(-1.5,'cloth'),[0,0,0]],wood:[board(-1.5,'wood'),[0,0,0]],flat:[R(room(6,8)),[0,-2.5,0]],shut:[door(0),[0,-2.5,0]],ajar:[door(.25),[0,-2.5,0]],open:[door(1),[0,-2.5,0]],past:[door(1),[1.5,-2.5,0]],
-   small:[R(room(4,5)),[0,0,0]],large:[R(room(10,14,{high:5})),[0,0,0]],expert:[board(-1.5),[0,0,0],{skill:1}],him:[R(room(6,8)),[0,2,0],{x:0,z:-2}],
+   small:[R(room(4,5)),[0,0,0]],large:[R(room(10,14,{high:5})),[0,0,0]],expert:[board(-1.5),[0,0,0],{skill:1}],him:[R(room(6,8)),[0,2,0],{x:0,z:-2}],beside:[R(room(6,8,{wall:'stone',floor:'stone'})),[0,2,Math.PI/2],{x:0,z:1.4,ref:1.5}],
+   /* out of sight, from a small dry room off a big stone one */nave:[{rooms:{a:{x:[-11,11],z:[-44,-6],high:18,wall:'stone',floor:'stone'},b:{x:[-4,4],z:[-53,-44],high:2.1,wall:'wood',floor:'wood'}},doors:[{a:'a',b:'b',x:0,z:-44,w:1.8}]},[-7.8,-33,.785],{x:0,z:-49.6,ref:6}],
    mild:[board(-1.5),[0,0,0],{easy:.3}],noisy:[board(-1.5),[0,0,0],{},.12],dark:[R({...hall,dead:true}),[0,0,0]]};
  const O={},Q=Object.entries(jobs);await Promise.all(P.map(async p=>{while(Q.length){const [k,j]=Q.shift();O[k]=await one(p,...j)}}));
  const f=x=>x.toFixed(1);for(const [k,o] of Object.entries(O))console.log(k.padEnd(7),'warm',f(o.warm),'lean',f(o.lean),'then',f(o.side),'loudest after the click',f(o.split),'ring',f(o.ring),'highs',f(o.highs),o.A.map(a=>`| ${a.side} ${(a.wait*1000).toFixed(0)}ms ${f(a.plain)}`).join(' '));
  assert.deepEqual(bad,[]);
  const F=k=>O[k].A.filter(a=>a.side==='z-').sort((a,b)=>a.wait-b.wait)[0];
  for(const [k,o] of Object.entries(O))if(k!=='noisy')assert(o.split<-3,k+': nothing after the click stands up as a second one');
+ assert(O.beside.peak<=1.02,'somebody clicking beside your ear stays within full level: '+O.beside.peak);assert(O.nave.split<-16,'out of sight, no echo off a far wall stands up as a second click: '+O.nave.split);
  assert(O.mild.warm-O.gone.warm>.8&&O.wall.warm-O.mild.warm>2,'a wall makes the click fuller');assert(O.right.side-O.wall.side>3,'on its own side');
  assert(F('near').wait<F('wall').wait&&F('wall').wait<F('far').wait&&F('near').plain>F('wall').plain&&F('wall').plain>F('far').plain+3,'nearer is sooner and louder');for(const k of ['near','wall','far'])assert(Math.abs(F(k).wait-F(k).len/343)<1e-9,'at its real time');
  assert(F('wall').plain-F('life').plain>5,'more than in life');assert(F('wall').plain-F('soft').plain>8,'cloth hardly answers');
