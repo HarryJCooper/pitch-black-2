@@ -104,15 +104,15 @@ Set levels by ear or by loudness against the sound replaced: peaks are all near 
 
 ## Music for a small radio
 
-Rights and proof for every piece are in `radio.json`. All are 48 kHz, mono, equally loud, dry, with no radio speaker sound added, and loop without a gap.
+Rights and proof for every piece are in `radio.json`. Three second options (`rad_warm_b`, `rad_uneasy_b`, `rad_church_b`) have an arranger still to confirm: see `not_settled` there before release. All are 48 kHz, mono, equally loud, dry, with no radio speaker sound added, and loop without a gap.
 
 | File | Length | What it is |
 |---|---|---|
 | `rad_warm`, `rad_warm_b` | 82, 88 s | Light orchestra, 1909. Accordion jigs. |
 | `rad_wistful`, `rad_wistful_b` | 88, 87 s | Slow orchestra, 1913. A slow show tune, 1909; it has a real pause of 0.6 s at 67 s. |
-| `rad_uneasy`, `rad_uneasy_b` | 97, 84 s | Low saxophone over a steady pulse. Dark solo piano. |
+| `rad_uneasy`, `rad_uneasy_b` | 84, 97 s | Dark solo piano. Low wind solo over a steady pulse. |
 | `rad_hopeful`, `rad_hopeful_b` | 79, 87 s | A swelling show tune, 1911. A lively dance band, 1915. |
-| `rad_church`, `rad_church_b` | 75, 91 s | Full orchestra, broad and grand. Slow solo piano. |
+| `rad_church`, `rad_church_b` | 91, 75 s | Slow solo piano. Full orchestra, broad and grand. |
 | `rad_static` | 8 s loop | A real radio between stations. |
 | `rad_dial0-2` | 1.2 to 1.4 s | Turns of the dial, with no voices or music found in them. |
 | `rad_switch_on`, `rad_switch_off` | 0.4 s | A real valve radio's switch. |

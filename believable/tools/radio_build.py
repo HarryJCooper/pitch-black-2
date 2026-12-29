@@ -10,8 +10,8 @@ def load(f,den):
     return np.frombuffer(subprocess.run(['ffmpeg','-v','quiet','-i',f,'-af',a,'-ac','1','-ar','48000','-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float)
 loud=lambda x:R.rms(sosfiltfilt(butter(2,[300,5000],'band',fs=SR,output='sos'),x))
 P={'rad_warm':('*Venetian_Love*',24.2,105.95,10),'rad_warm_b':('*Kimmel*',62.6,150.18,12),'rad_wistful':('*Chanson*',58.22,146.2,10),'rad_wistful_b':('*Rose_of*',97.95,184.58,10),
-'rad_uneasy':('*vecchio*',109.72,206.4,0),'rad_uneasy_b':('*BWV_853*',87.7,171.55,0),'rad_hopeful':('*Dream_Med*',173.73,252.38,10),'rad_hopeful_b':('*Edison_Prom*',89.82,176.5,8),
-'rad_church':('*Skid*_X_*',239.7,314.85,0),'rad_church_b':('*Sonata_No_32*II_Ar*',87.58,178.58,0)}
+'rad_uneasy_b':('*vecchio*',109.72,206.4,0),'rad_uneasy':('*BWV_853*',87.7,171.55,0),'rad_hopeful':('*Dream_Med*',173.73,252.38,10),'rad_hopeful_b':('*Edison_Prom*',89.82,176.5,8),
+'rad_church_b':('*Skid*_X_*',239.7,314.85,0),'rad_church':('*Sonata_No_32*II_Ar*',87.58,178.58,0)}
 if __name__=='__main__':
     for k,(g,a,b,d) in P.items():
         if len(sys.argv)>1 and k not in sys.argv[1:]:continue

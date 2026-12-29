@@ -1,81 +1,34 @@
 {
  "why_free": [
-  "Recordings published before 1926 are in the public domain in the United States (Music Modernization Act) and their UK term ended decades ago.",
+  "The old recordings: published before 1926, so public domain in the United States (Music Modernization Act). In the UK their 50 years ended decades ago, and the 2013 change to 70 years only covers recordings still in copyright on 1 November 2013 (SI 2013/1782, regulation 14).",
   "The tunes: every composer, and any writer of the words, died before 1956, so the UK and EU term of 70 years after death is over. In the US they are out of copyright by age.",
   "The modern recordings are free because their makers placed them in the public domain."
  ],
  "music": [
   {
-   "file": "rad_warm",
-   "piece": "Venetian Love Song",
-   "played_by": "Victor Herbert and his Orchestra",
-   "recorded": 1909,
-   "tune_by": "Ethelbert Nevin, died 1901",
-   "licence": "Public Domain Mark 1.0, as marked on the Free Music Archive and in the file itself",
-   "page": "http://freemusicarchive.org/music/Victor_Herbert_Orchestra/Edison_Cylinders/",
-   "proof": "An Edison cylinder of 1909 of this title is in The Henry Ford collection, item 324099.",
-   "got_from": "https://huggingface.co/datasets/SoundSafari/Public-Domain-Music",
-   "edit": "24.2 s to 105.95 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop"
-  },
-  {
-   "file": "rad_warm_b",
-   "piece": "Medley of Jigs",
-   "played_by": "John J. Kimmel, accordion",
-   "recorded": "1916 or 1920",
-   "tune_by": "Traditional: Geese in the Bog, Coleraine, Trip to the Cottage",
-   "licence": "Public domain, as marked on the Free Music Archive and in the file itself",
-   "page": "http://freemusicarchive.org/music/John_J_Kimmel/Antique_Phonograph_Music_Program_01132009/Medley_of_Jigs",
-   "proof": "Columbia A2283, matrix 46824, recorded 13 June 1916 with later takes on 26 March 1920: https://adp.library.ucsb.edu/index.php/matrix/refer/2000024107",
-   "got_from": "https://huggingface.co/datasets/SoundSafari/Public-Domain-Music",
-   "edit": "62.6 s to 150.18 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop"
-  },
-  {
-   "file": "rad_wistful",
-   "piece": "Chanson Triste",
-   "played_by": "Victor Herbert and his Orchestra",
-   "recorded": 1913,
-   "tune_by": "Tchaikovsky, died 1893",
-   "licence": "Public Domain Mark 1.0, as marked on the Free Music Archive and in the file itself",
-   "page": "http://freemusicarchive.org/music/Victor_Herbert_Orchestra/Edison_Cylinders/",
-   "proof": "Date from the archive listing.",
-   "got_from": "https://huggingface.co/datasets/SoundSafari/Public-Domain-Music",
-   "edit": "58.22 s to 146.2 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop"
-  },
-  {
-   "file": "rad_wistful_b",
-   "piece": "Rose of the World",
-   "played_by": "Victor Herbert and his Orchestra",
-   "recorded": 1909,
-   "tune_by": "Victor Herbert, died 1924; words (not heard) by Glen MacDonough, died 1924",
-   "licence": "Public Domain Mark 1.0, as marked on the Free Music Archive and in the file itself",
-   "page": "http://freemusicarchive.org/music/Victor_Herbert_Orchestra/Edison_Cylinders/",
-   "proof": "Date from the archive listing.",
-   "got_from": "https://huggingface.co/datasets/SoundSafari/Public-Domain-Music",
-   "edit": "97.95 s to 184.58 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop"
-  },
-  {
-   "file": "rad_uneasy",
-   "piece": "Pictures at an Exhibition: The Old Castle",
-   "played_by": "Skidmore College Orchestra",
+   "file": "rad_church",
+   "piece": "Piano Sonata No. 32, second movement",
+   "played_by": "Daniel Veesey, piano",
    "recorded": "modern",
-   "tune_by": "Mussorgsky, died 1881. No arranger is named. It has the same four promenades as the version by Ravel, died 1937, so it is taken to be that one",
+   "tune_by": "Beethoven, died 1827",
    "licence": "Public domain, as marked on the Free Music Archive and in the file itself",
-   "page": "http://freemusicarchive.org/music/Skidmore_College_Orchestra/Mussorgskys_Pictures_at_an_Exhibition/II_Il_vecchio_castello_Andante",
-   "proof": "Put on the archive by Musopen, which collects public domain recordings.",
-   "got_from": "https://huggingface.co/datasets/SoundSafari/Public-Domain-Music",
-   "edit": "109.72 s to 206.4 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop"
-  },
-  {
-   "file": "rad_uneasy_b",
-   "piece": "Prelude in E flat minor, BWV 853",
-   "played_by": "Carlos Gardels, piano",
-   "recorded": "modern",
-   "tune_by": "J. S. Bach, died 1750",
-   "licence": "Public domain, as marked on the Free Music Archive and in the file itself",
-   "page": "http://freemusicarchive.org/music/Carlos_Gardels/Bachs_Book_I_Prelude_and_Fugue_No_8_in_E_Flat_Minor_BWV_853/Bach_-_Book_I_Prelude_and_Fugue_No_8_in_E_Flat_Minor_BWV_853_Prelude",
+   "page": "http://freemusicarchive.org/music/Daniel_Veesey/Sonata_No_32_in_C_Minor/Sonata_No_32_in_C_Minor_Op_111_-_II_Arietta_Adagio_molto_semplice_e_cantabile",
    "proof": "",
    "got_from": "https://huggingface.co/datasets/SoundSafari/Public-Domain-Music",
-   "edit": "87.7 s to 171.55 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop"
+   "edit": "87.58 s to 178.58 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop"
+  },
+  {
+   "file": "rad_church_b",
+   "piece": "Pictures at an Exhibition: The Great Gate of Kiev",
+   "played_by": "Skidmore College Orchestra",
+   "recorded": "modern",
+   "tune_by": "Mussorgsky, died 1881. Orchestra version: taken to be by Maurice Ravel, died 1937, not named by the source",
+   "licence": "Public domain, as marked on the Free Music Archive and in the file itself",
+   "page": "http://freemusicarchive.org/music/Skidmore_College_Orchestra/Mussorgskys_Pictures_at_an_Exhibition",
+   "proof": "",
+   "got_from": "https://huggingface.co/datasets/SoundSafari/Public-Domain-Music",
+   "edit": "239.7 s to 314.85 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop",
+   "not_settled": "Nothing in writing names the arranger. What points to Ravel: the set has all ten pictures but lacks the fifth Promenade, which Ravel left out and the other complete versions checked (Funtek, Gorchakov, Ashkenazy) keep. If it is Ravel it is clear: UK and EU since 2008, US since 2025 (published 1929). Get it confirmed by the orchestra or Musopen before release."
   },
   {
    "file": "rad_hopeful",
@@ -87,7 +40,8 @@
    "page": "http://freemusicarchive.org/music/Victor_Herbert_Orchestra/Edison_Cylinders/",
    "proof": "Date from the archive listing.",
    "got_from": "https://huggingface.co/datasets/SoundSafari/Public-Domain-Music",
-   "edit": "173.73 s to 252.38 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop"
+   "edit": "173.73 s to 252.38 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop",
+   "arranged_by": "Not named. The band leader, Victor Herbert, died 1924, is credited with arrangements on the same record series."
   },
   {
    "file": "rad_hopeful_b",
@@ -99,31 +53,85 @@
    "page": "http://freemusicarchive.org/music/Edison_Promenade_Band/Antique_Phonograph_Music_Program_12292009/Edison_Promenade_Band_-_Castle_House_Rag",
    "proof": "Edison Blue Amberol cylinder 2407: https://wfmu.org/playlists/shows/34193",
    "got_from": "https://huggingface.co/datasets/SoundSafari/Public-Domain-Music",
-   "edit": "89.82 s to 176.5 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop"
+   "edit": "89.82 s to 176.5 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop",
+   "arranged_by": "Not named."
   },
   {
-   "file": "rad_church",
-   "piece": "Pictures at an Exhibition: The Great Gate of Kiev",
+   "file": "rad_uneasy",
+   "piece": "Prelude in E flat minor, BWV 853",
+   "played_by": "Carlos Gardels, piano",
+   "recorded": "modern",
+   "tune_by": "J. S. Bach, died 1750",
+   "licence": "Public domain, as marked on the Free Music Archive and in the file itself",
+   "page": "http://freemusicarchive.org/music/Carlos_Gardels/Bachs_Book_I_Prelude_and_Fugue_No_8_in_E_Flat_Minor_BWV_853/Bach_-_Book_I_Prelude_and_Fugue_No_8_in_E_Flat_Minor_BWV_853_Prelude",
+   "proof": "",
+   "got_from": "https://huggingface.co/datasets/SoundSafari/Public-Domain-Music",
+   "edit": "87.7 s to 171.55 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop"
+  },
+  {
+   "file": "rad_uneasy_b",
+   "piece": "Pictures at an Exhibition: The Old Castle",
    "played_by": "Skidmore College Orchestra",
    "recorded": "modern",
-   "tune_by": "Mussorgsky, died 1881; arranger as for rad_uneasy",
+   "tune_by": "Mussorgsky, died 1881. Orchestra version: taken to be by Maurice Ravel, died 1937, not named by the source",
    "licence": "Public domain, as marked on the Free Music Archive and in the file itself",
-   "page": "http://freemusicarchive.org/music/Skidmore_College_Orchestra/Mussorgskys_Pictures_at_an_Exhibition",
-   "proof": "",
+   "page": "http://freemusicarchive.org/music/Skidmore_College_Orchestra/Mussorgskys_Pictures_at_an_Exhibition/II_Il_vecchio_castello_Andante",
+   "proof": "Put on the archive by Musopen, which collects public domain recordings.",
    "got_from": "https://huggingface.co/datasets/SoundSafari/Public-Domain-Music",
-   "edit": "239.7 s to 314.85 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop"
+   "edit": "109.72 s to 206.4 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop",
+   "not_settled": "Nothing in writing names the arranger. What points to Ravel: the set has all ten pictures but lacks the fifth Promenade, which Ravel left out and the other complete versions checked (Funtek, Gorchakov, Ashkenazy) keep. If it is Ravel it is clear: UK and EU since 2008, US since 2025 (published 1929). Get it confirmed by the orchestra or Musopen before release."
   },
   {
-   "file": "rad_church_b",
-   "piece": "Piano Sonata No. 32, second movement",
-   "played_by": "Daniel Veesey, piano",
-   "recorded": "modern",
-   "tune_by": "Beethoven, died 1827",
-   "licence": "Public domain, as marked on the Free Music Archive and in the file itself",
-   "page": "http://freemusicarchive.org/music/Daniel_Veesey/Sonata_No_32_in_C_Minor/Sonata_No_32_in_C_Minor_Op_111_-_II_Arietta_Adagio_molto_semplice_e_cantabile",
-   "proof": "",
+   "file": "rad_warm",
+   "piece": "Venetian Love Song",
+   "played_by": "Victor Herbert and his Orchestra",
+   "recorded": 1909,
+   "tune_by": "Ethelbert Nevin, died 1901",
+   "licence": "Public Domain Mark 1.0, as marked on the Free Music Archive and in the file itself",
+   "page": "http://freemusicarchive.org/music/Victor_Herbert_Orchestra/Edison_Cylinders/",
+   "proof": "An Edison cylinder of 1909 of this title is in The Henry Ford collection, item 324099.",
    "got_from": "https://huggingface.co/datasets/SoundSafari/Public-Domain-Music",
-   "edit": "87.58 s to 178.58 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop"
+   "edit": "24.2 s to 105.95 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop",
+   "arranged_by": "Not named. The band leader, Victor Herbert, died 1924, is credited with arrangements on the same record series."
+  },
+  {
+   "file": "rad_warm_b",
+   "piece": "Medley of Jigs",
+   "played_by": "John J. Kimmel, accordion",
+   "recorded": "1916 or 1920",
+   "tune_by": "Traditional: Geese in the Bog, Coleraine, Trip to the Cottage",
+   "licence": "Public domain, as marked on the Free Music Archive and in the file itself",
+   "page": "http://freemusicarchive.org/music/John_J_Kimmel/Antique_Phonograph_Music_Program_01132009/Medley_of_Jigs",
+   "proof": "Columbia A2283, matrix 46824, recorded 13 June 1916 with later takes on 26 March 1920: https://adp.library.ucsb.edu/index.php/matrix/refer/2000024107",
+   "got_from": "https://huggingface.co/datasets/SoundSafari/Public-Domain-Music",
+   "edit": "62.6 s to 150.18 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop",
+   "not_settled": "The record credits Joe Linder as arranger and his date of death was not found. The tunes are traditional. Settle before release if this one is used."
+  },
+  {
+   "file": "rad_wistful",
+   "piece": "Chanson Triste",
+   "played_by": "Victor Herbert and his Orchestra",
+   "recorded": 1913,
+   "tune_by": "Tchaikovsky, died 1893",
+   "licence": "Public Domain Mark 1.0, as marked on the Free Music Archive and in the file itself",
+   "page": "http://freemusicarchive.org/music/Victor_Herbert_Orchestra/Edison_Cylinders/",
+   "proof": "Date from the archive listing.",
+   "got_from": "https://huggingface.co/datasets/SoundSafari/Public-Domain-Music",
+   "edit": "58.22 s to 146.2 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop",
+   "arranged_by": "Not named. The band leader, Victor Herbert, died 1924, is credited with arrangements on the same record series."
+  },
+  {
+   "file": "rad_wistful_b",
+   "piece": "Rose of the World",
+   "played_by": "Victor Herbert and his Orchestra",
+   "recorded": 1909,
+   "tune_by": "Victor Herbert, died 1924; words (not heard) by Glen MacDonough, died 1924",
+   "licence": "Public Domain Mark 1.0, as marked on the Free Music Archive and in the file itself",
+   "page": "http://freemusicarchive.org/music/Victor_Herbert_Orchestra/Edison_Cylinders/",
+   "proof": "Date from the archive listing.",
+   "got_from": "https://huggingface.co/datasets/SoundSafari/Public-Domain-Music",
+   "edit": "97.95 s to 184.58 s, hiss reduced on the old records, treble lifted, levels evened, joined into a loop",
+   "arranged_by": "Not named. The band leader, Victor Herbert, died 1924, is credited with arrangements on the same record series."
   }
  ],
  "noises": [
