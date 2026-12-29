@@ -14,6 +14,8 @@ python3 soundcheck/check.py RECORDING_OR_FOLDER     # prints the fixes, worst fi
 | How bright each echo is, against real rooms | `node soundcheck/bright-probe.cjs ep2\|pong\|hush REPO OUT` (full paths; needs `PLAYWRIGHT_MODULE`) | `bright.py ROOMS OUT` (`--test ROOMS` proves it; ROOMS = a folder of real room recordings) |
 | Audio Pong 2's arena echoes on their own, no browser | `node soundcheck/pong-rooms.cjs PONG_REPO OUT` (5 seconds) | `bright.py ROOMS OUT`, `flutter.py OUT` |
 | Does an echo flutter, brrrr, at one fixed spacing? | the same clicks, or any recording. `check.py` does it for every build | `flutter.py OUT`, `flutter.py --play RECORDING` (`--test` proves it) |
+| Can you tell a guard from yourself, and is there more to follow than footsteps? | `node soundcheck/cues-hush.cjs REPO CUES.jsonl` (Hush, no sound, about a minute), or `cues-ep2.py RECDIR > CUES.jsonl` | `guards.py CUES.jsonl` (`--near 32` for episode 2), `stepslike.py REPO hush` |
+| Does each sound sound like what it's meant to be? | nothing | `named.py REPO hush` or `ep2`; `--known` measures the listener itself on labelled real recordings: right in its first three 94% of the time |
 | Stealth version | `sh stealth/tests/all.sh OUT 1` (4 minutes) | `check.py OUT` |
 | Stealth, every room on its own | `TOUR=1 node stealth/tests/record.js OUT/t5.wav 5`, for each place | `rooms.py OUT` |
 | Any recording with chapters | | `check.py FILE.m4a` |
