@@ -160,14 +160,14 @@ PB.epicParts.push(api=>{
      the boiler house. With the water off you can hear who is under the wall. */
   async function yard(){
     const HALL=[2.9,.56,2300,.055],BOILER=[1.15,.5,5200,.012],OFFICE=[.34,.13,3400,.014],TUNNEL=[.24,.07,1500,.008],LOBBY=[.8,.4,2600,.022],YARD=[.36,.05,8000,.006];
-    const map=acousticMap([[-7,7,-8,4],[-11.5,-6,-4.5,-1.5],[-18,-10.5,-9,1.5],[-7.5,-3,-13,-7.4],[6.2,11.5,-6.5,-3.5],[10.5,17,-12,-1.5],[1,4.2,-14.2,-7.4],[-9,13,-33,-13.6],[6,12,-37,-32.5]],[
+    const rects=[[-7,7,-8,4],[-11.5,-6,-4.5,-1.5],[-18,-10.5,-9,1.5],[-7.5,-3,-13,-7.4],[6.2,11.5,-6.5,-3.5],[10.5,17,-12,-1.5],[1,4.2,-14.2,-7.4],[-9,13,-33,-13.6],[6,12,-37,-32.5]],zones=[
       {name:'Boiler house',test:(x,z)=>x<-8.5&&z>-10,surface:'metal',stepWet:.42,rate:.94,room:BOILER},
       {name:'Site office',test:(x,z)=>x<-2.5&&z<-7.6&&z>-13.4,surface:'wood',stepWet:.12,room:OFFICE},
       {name:'Fallen passage',test:(x,z)=>x>8.6&&z>-13,surface:'grit',stepWet:.05,rate:.92,room:TUNNEL},
       {name:'Way out',test:(x,z)=>z<-7.6&&z>-13.8,surface:'stone',stepWet:.3,room:LOBBY},
-      {name:'Yard',test:(x,z)=>z<=-13.8,surface:'grit',stepWet:.05,room:YARD},
-      {name:'Fallen pump hall',test:()=>true,surface:'stone',stepWet:.5,room:HALL}]);
-    PB.map=map;const w=S.world={part:'e',phase:'wake',near:null,found:[],water:true};
+      {name:'Yard',test:(x,z)=>z<=-13.8,surface:'grit',stepWet:.05,open:'courtyard',high:8,wall:'brick',room:YARD},
+      {name:'Fallen pump hall',test:()=>true,surface:'stone',stepWet:.5,room:HALL}],map=acousticMap(rects,zones);
+    PB.map=map;PB.acoustics?.enter('ground-map',{rects,zones});const w=S.world={part:'e',phase:'wake',near:null,found:[],water:true};
     S.saved=false;store.set('saved',false);put(0,2.4);PB.setRoom(...HALL);PB.tone(20000,.01);
     const main=play('ns5_water_steady',{x:5.6,z:-6.6,g:1.5,ref:4.2,wet:.4,loop:true}),spray=play('ep_waterpump',{x:5.6,z:-6.6,y:-.6,g:.45,ref:4,wet:.35,loop:true});
     const fire=play('fire',{x:-6,z:-20,g:.7,ref:5,wet:.12,loop:true}),sky=play('wind',{x:2,z:-30,y:6,g:.5,ref:9,wet:.05,loop:true}),alarm=play('siren',{x:30,z:-70,y:8,g:.8,ref:12,wet:.5,loop:true});
@@ -227,7 +227,7 @@ PB.epicParts.push(api=>{
     }finally{call?.();quiet?.stop();walk();life();S.replayAction=null;S.nav=null;S.surveyLandmarks=null;}
     if(!S.saved)await say('no_left');
     for(const s of [main,spray,fire,set])s.stop(.4);
-    fx('ep_hatch',{x:HATCH.x,z:HATCH.z,g:1.1,ref:4,wet:.2});sky.stop(1);alarm.stop(1);await wait(1.2);PB.map=null;
+    fx('ep_hatch',{x:HATCH.x,z:HATCH.z,g:1.1,ref:4,wet:.2});sky.stop(1);alarm.stop(1);await wait(1.2);PB.map=null;PB.acoustics?.leave();
     const theme=play('mdark',{mode:'music',g:.48,loop:false});
     await wait(1.1);await say('op_title');await wait(.4);theme.stop(.6);me_('woosh',.3);await wait(.6);silence_(.35);
   }

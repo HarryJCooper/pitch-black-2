@@ -1184,7 +1184,7 @@ const ROAD=['quad','quad_hard','quad_slide0','quad_slide1','slap0','catch_breath
 const ROADWAY={start:0,near:-3.2,middle:-5.3,far:-7.4,end:-10.2,half:1.35,long:2.4};
 async function crossRoad({beyond='lw_market',room=[.35,.05,8000,.012],speed=2.2,hint='nr_road_wait',beside=false}={}){
   const w=S.world={part:'a',phase:'road',area:'Patrol road',near:null},q=w.road={cars:[],falls:0,z:0,safe:0};
-  put(0,0,0);PB.map=null;PB.setRoom(...room);S.area='Patrol road';
+  put(0,0,0);PB.map=null;PB.setRoom(...room);S.area='Patrol road';PB.acoustics?.enter('ground-road',{});
   const ahead=play(beyond,{x:0,z:-30,g:.55,ref:9,wet:.05,loop:true,skipMap:true});
   const lanes=[{z:ROADWAY.near,way:-1,next:now()+.4},{z:ROADWAY.far,way:1,next:now()+2.6}];
   let busy=false,done=false,step=0,foot=1,twin=false,his=-.3,hisStep=0,hisFoot=1;   // his: how far someone at your side has walked
@@ -1215,7 +1215,7 @@ async function crossRoad({beyond='lw_market',room=[.35,.05,8000,.012],speed=2.2,
   });
   S.aid='nr_road_wait';
   try{await wait(2.4);if(hint)await say(hint);mode('road');await until(()=>done);mode('none');await wait(.6);}
-  finally{done=true;off();for(const c of q.cars)c.src.stop(.9);ahead.stop(.8);mode('none');S.aid=S.area=S.world=null;put(0,0,0);}
+  finally{done=true;off();for(const c of q.cars)c.src.stop(.9);ahead.stop(.8);mode('none');PB.acoustics?.leave();S.aid=S.area=S.world=null;put(0,0,0);}
 }
 /* Three shut doors. Hold a direction to ease that one open and hear what is behind it; let go and it swings to. The same drip
    falls in all three, so what differs is the room: one is a cupboard, one is large with somebody breathing in it, and one is
@@ -1319,14 +1319,14 @@ SC.push({ name:'District Five',need:()=>[...ROAD,'book_open','book_break','rolle
     [-22,-19,-10,-4],[-6,1,-36,-31],[-2,4,-34,-27]
   ], streetZones=[
     {test:(x,z)=>x<-20&&z<-18,name:'Covered works passage',room:[.46,.48,1850,.016],rate:.82,stepWet:.76},
-    {test:(x,z)=>z<-31,name:'Workers’ memorial',room:[1.6,.59,3000,.034],rate:.88,stepWet:.48},
+    {test:(x,z)=>z<-31,name:'Workers’ memorial',open:'wood',high:9,trees:.12,wall:'wood',surfaceOf:'grit',room:[1.6,.59,3000,.034],rate:.88,stepWet:.48},
     {test:(x,z)=>x<-17&&z>-6,name:'Disused listening post',room:[.36,.23,2050,.015],rate:1.08,stepWet:.32},
-    {test:(x,z)=>x>19,name:'Cart workshop',room:[.40,.34,6400,.010],rate:1.06,stepWet:.46},
+    {test:(x,z)=>x>19,name:'Cart workshop',wall:'wood',high:3,room:[.40,.34,6400,.010],rate:1.06,stepWet:.46},
     {test:(x,z)=>x<-16,name:'Forgotten archive',room:[2.0,.63,2200,.042],rate:.8,stepWet:.85},
-    {test:(x,z)=>z<-19,name:'Courtyard',room:[1.35,.34,3300,.032],rate:.92,stepWet:.58},
+    {test:(x,z)=>z<-19,name:'Courtyard',open:'courtyard',high:15,wall:'stone',room:[1.35,.34,3300,.032],rate:.92,stepWet:.58},
     {test:(x,z)=>z<-5,name:'Covered passage',room:[.86,.45,2700,.024],rate:1.05,stepWet:.66},
-    {test:()=>true,name:'Market square',room:[.55,.16,4800,.014],stepWet:.12}
-  ];const map=acousticMap(streetRects,streetZones);PB.map=map;
+    {test:()=>true,name:'Market square',open:'courtyard',high:7,wall:'brick',room:[.55,.16,4800,.014],stepWet:.12}
+  ];const map=acousticMap(streetRects,streetZones);PB.map=map;PB.acoustics?.enter('ground-map',{rects:streetRects,zones:streetZones});
   const world=S.world={area:'District Five',phase:'arrival',near:null,route:null,aid:store.get('marketAid',false),archive:false,archiveKnown:store.get('epic.market.archive',false),courier:{state:'idle',waits:0},events:0,conversations:0,post:false,memorial:false,discoveries:[],postHeard:false,postCanceled:0,propaganda:0,worksOpen:false,worksKey:false,worksVisited:false,tapeReady:false};
   const surveyLandmarks=[
     {id:'market-seller',title:'A seller calling for help',...STALL,get found(){return world.aid;}},
@@ -1341,7 +1341,7 @@ SC.push({ name:'District Five',need:()=>[...ROAD,'book_open','book_break','rolle
     if(world.worksOpen)return;world.worksOpen=true;
     // The archivist physically unlatches the shutter. Rebuild reverse BFS
     // caches without replacing the shared map object held by the navigator.
-    Object.assign(map,acousticMap([...streetRects,[-25,-20,-32,-16],[-25,-14,-35,-29],[-32,-24,-28,-22]],streetZones));
+    const wider=[...streetRects,[-25,-20,-32,-16],[-25,-14,-35,-29],[-32,-24,-28,-22]];Object.assign(map,acousticMap(wider,streetZones));PB.acoustics?.enter('ground-map',{rects:wider,zones:streetZones});
     surveyLandmarks.push({id:'market-works-bay',title:'A loose metal rattle in the works passage',...WORKS,get found(){return world.worksKey;}});
     worksAir=play('lw_vault',{...WORKS,loop:true,g:.48,ref:3.6,wet:.36,rate:1.18});
   }
@@ -1802,7 +1802,7 @@ SC.push({ name:'District Five',need:()=>[...ROAD,'book_open','book_break','rolle
   cab.fade(.4);
   const response=await branch('mb6','password',2.52,['The night has ears','The night has knees'],D);
   S.knees=response==='R';await say(S.knees?'mb7':'nm_market_password',D,{gap:.08});
-  world.phase='complete';S.surveyLandmarks=[];movement();fx('creak',{fix:true,x:0,z:-1.2,g:1});await wait(.54);
+  world.phase='complete';S.surveyLandmarks=[];movement();fx('creak',{fix:true,x:0,z:-1.2,g:1});await wait(.54);PB.acoustics?.leave();PB.setRoom(.6,.3,2600,.012);
   footstep(-1,{surface:'wood',g:.87,wet:.19});fx('door_sill',{fix:true,x:-.19,y:-1.37,z:-.46,g:.45,wet:.16});await wait(.422);
   footstep(1,{surface:'wood',g:.76,wet:.21});await wait(.44);fx('doorc',{fix:true,x:0,z:.8,g:1});silence(.5);PB.duck(1);PB.map=null;await wait(.6);
 } });

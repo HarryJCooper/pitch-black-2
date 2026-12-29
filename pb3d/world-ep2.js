@@ -248,13 +248,18 @@
     zones.forEach((q,i)=>{if(!box[i])return;const [secs,wet,dark]=q.room,[a,b,c,d]=box[i];
       rooms['r'+i]={test:q.test,x:[a-C/2,b+C/2],z:[c-C/2,d+C/2],high:q.high||clamp(secs*4.5,2.2,16),floor:FLOOR[q.surface]||'stone',
         wall:q.wall||(q.surface==='metal'||q.surface==='wood'?q.surface:dark<1700?'earth':dark<2200?'brick':'stone'),
-        ...(q.open?{open:true}:q.dead||wet<.03?{dead:true}:{secs:rings(secs),wet:clamp(Math.sqrt(wet/.36),.5,1.3)})};});
+        ...(q.trees?{trees:q.trees}:{}),...(q.surfaceOf?{floor:q.surfaceOf}:{}),...(q.open?{open:q.open}:q.dead||wet<.03?{dead:true}:{secs:rings(secs),wet:clamp(Math.sqrt(wet/.36),.5,1.3)})};});
     for(const [key,points] of gaps){const [a,b,way]=key.split(','),n=points.length,mid=i=>points.reduce((t,p)=>t+p[i],0)/n;
       if(rooms['r'+a]&&rooms['r'+b])doors.push(across('r'+a,'r'+b,mid(0),mid(1),n*C,way));}
     return {world:{cover:rects,rooms,doors}};
   }
   const PLACES={
     'ground-map':ground,
+    /* the patrol road: a long street with a wall along each side, and a gap in the far one that leads on */
+    'ground-road':()=>({world:{rooms:{
+      road:{x:[-62,62],z:[-11.4,2.6],high:9,wall:'brick',floor:'grit',open:'street'},
+      on:{x:[-14,14],z:[-42,-11.4],high:7,wall:'brick',floor:'stone',open:'courtyard'}},
+      doors:[across('road','on',0,-11.4,7)]}}),
     /* a lobby with a shut door left, ahead and right, for threeDoors */
     'ground-doors':({room,surface='stone',mat='wood',behind})=>{
       const box=([secs,wet,dark],x,z,s,lift=1)=>({x,z,high:clamp(secs*4.5,2.2,12),wall:s==='metal'?'metal':dark<2200?'brick':'stone',floor:s,secs:rings(secs),wet:clamp(Math.sqrt(wet/.36),.5,1.3)*lift}),B=1.5;

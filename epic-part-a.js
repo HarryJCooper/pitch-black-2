@@ -819,7 +819,7 @@ PB.epicParts.push(api=>{
     if(S.world)S.world.part='a';
     await quietCrossing({
       rects:[[-1.7,1.7,-9,2],[-9,3,-15,-8],[-9,-4.5,-31,-14],[-6,5,-38,-29.5]],
-      zones:[{name:'East arch',test:(x,z)=>z>-8.5,surface:'stone',stepWet:.3,wall:'brick',room:[.6,.3,2100,.014]},{name:'Covered walk',test:(x,z)=>z>-29.5,surface:'stone',stepWet:.5,room:[1.5,.42,3300,.03]},{name:'Church yard',test:()=>true,surface:'grit',stepWet:.05,open:true,room:[.3,.06,7000,.01]}],
+      zones:[{name:'East arch',test:(x,z)=>z>-8.5,surface:'stone',stepWet:.3,wall:'brick',room:[.6,.3,2100,.014]},{name:'Covered walk',test:(x,z)=>z>-29.5,surface:'stone',stepWet:.5,room:[1.5,.42,3300,.03]},{name:'Church yard',test:()=>true,surface:'grit',stepWet:.05,open:'wood',high:11,trees:.07,wall:'wood',room:[.3,.06,7000,.01]}],
       start:{x:0,z:.8},goal:{x:3.2,z:-35.6},sound:'ep_bell_air',soundGain:1.5,every:4.6,
       posts:[{x:-7.6,z:-13},{x:-6,z:-20},{x:-7.4,z:-27},{x:-6,z:-20}],cover:{sound:'ns4_train_roll',end:'ep_cross_signal',x:-13,z:-20,on:[5,6.4],off:[3.4,4.6],g:2},
       inside:(x,z)=>z<-7&&z>-30,hint:null});
