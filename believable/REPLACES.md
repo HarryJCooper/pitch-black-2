@@ -6,7 +6,8 @@ Drop-in: same names, mono, 48 kHz, close and dry (outdoors, no room on them), so
 
 | New | Replaces | Where |
 |---|---|---|
-| `sounds/bell0.flac`, `bell1.flac`, `bell2.flac` | `bell0`, `bell1`, `bell2` | Follow the Listener, Hush, episode 2, Audio Pong 2 |
+| `sounds/bell0.flac`, `bell1.flac`, `bell2.flac` | `bell0`, `bell1`, `bell2` | Follow the Listener, Hush, episode 2 |
+| any one of them, faded early if it must be short | `memorial_bell` (episode 2, 1.7 s, fails the check) and `bell` (Audio Pong 2) | only if a big church bell is what is meant there |
 | `sounds/bell_run.flac` | nothing yet: the second option Harry heard, seven strikes in one take | kept in case it is wanted |
 
 Changing the files alone will not fix it. The ringing has to change too, or the new bells get cut off like the old ones:
