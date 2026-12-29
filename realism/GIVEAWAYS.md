@@ -30,6 +30,17 @@ The averages are right: early shares are within 0.6 dB of the real ones from 500
 Each was tried in a private copy of the engine, all 226 rooms rendered again. Early means the 3 to 60 ms marks.
 
 1. **First wall echoes too alike. Best supported.** `r.uneven` 1.8 instead of 1: early 77 to 71, 4 kHz 74 to 68, all marks 84, no real change. The same gain came in all three versions that had it. In life each surface has its own soak, furniture and edges, so each bounce has its own strength and colour.
+   Five strengths on engine 2.15:
+
+   | `uneven` | all marks | early | 4 kHz | all four middling (real 44%) |
+   |---|---|---|---|---|
+   | 1 | 83 | 77 | 75 | 87% |
+   | 1.4 | 83 | 74 | 71 | 79% |
+   | 1.8 | 84 | 71 | 68 | 66% |
+   | 2.4 | 85 | 73 | 68 | 53% |
+   | 3.2 | 86 | 79 | 70 | 36% |
+
+   1.8 is best for the early marks. Beyond it the whole score gets worse.
 2. **Standout bounces too weak at the start.** `PROUD` 1.4: early 72, 4 kHz 67, all marks 85. `PROUD` 2.4 fading in 20 ms rather than 120: 72, 72, 85. Together with uneven walls it adds nothing, and the thickness and spike marks get worse, so the first is the better change.
 3. **The fade starts too evenly. Not tried.** With the direct sound left out, the early fade against the late one at 4 kHz varies by 8% between rooms and 11% between seats, against our 4 and 6. At 2 kHz it is 8 and 12 against 5 and 8. Rooms with a soft ceiling or carpet and hard walls fade at two speeds (the papers are in the agent's report, not checked by me).
 
