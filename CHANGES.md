@@ -1,9 +1,9 @@
-# After play-three
+# After 1.13.0
 
 - **Places in the open air**: the market square, the high courtyard behind it, the workers' memorial, the patrol road, the yard after the fall and the church yard have no roof now. The two streets and squares give back what their walls do; the memorial and the church yard give back almost nothing.
 - The crypt's own sound is louder in the chase, where feet and water buried it, and the door at the end of it is a place of its own.
 
-# After play-two
+# Version 1.13.0 (29 December 2026)
 
 - **Doors you ease open** (`easeDoor`): at the top of Slater's stairs and at the hatch out of the vault. The hinges can be heard, so you push while a bell or a pump covers them. Shut, the door leaves the room beyond a murmur; it comes in round the edge as you push. Pushing at the wrong moment brings the listener to the door, and pushing again slams it. Two new lines from Finn. `tests/door.cjs` plays it the wrong way and then the right way.
 - **A patrol road to cross by ear** (`crossRoad`): on the way into District Five, and near the end with Charlie beside you. Two lanes, one each way, and an iron grating to stand on between them. The quads change pitch as they pass. `tests/road.cjs`.
@@ -12,6 +12,10 @@
 - **Little brother's ending**: you choose whether to drink the water, the three bells of the first lesson are yours to play before the names, and two spoken credits are left to the title screen.
 - A guard's boots, keys and coat drop while someone speaks, your own steps drop by less, no bell starts over a line at a heavy door, and 24 lines that were covered are raised.
 - Acoustic engine 2.13.1. A room corner off to one side no longer hides a sound in plain sight. Bare pipe and tile are even, shelves and rough digging are not (`UNEVEN` in `pb3d/world-ep2.js`).
+
+# Version 1.12.1 (29 December 2026)
+
+- 1.12.0 with one repair to its acoustic engine: a room corner off to one side no longer hides a sound in plain sight.
 
 # Version 1.12.0 (29 December 2026)
 
