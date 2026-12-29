@@ -22,7 +22,7 @@ Changing the files alone will not fix it. The ringing has to change too, or the 
 
 | New | Replaces | How to use |
 |---|---|---|
-| `whistle_a0-4`, `b0-3`, `c0-3`, `d0-2`, `e0-1`, `f0-2` | `wha*`, `whb*`, `whistle` (all made in code) | Six real people. One letter per guard, never shared, so a guard is known by who is whistling. Do not change the pitch. Mix the phrases with pauses of 2 to 8 seconds. |
+| `whistle_f0-4`, `g0-9`, `h0-9` | `wha*`, `whb*`, `whistle` (all made in code) | Three real people. One letter per guard, never shared, so a guard is known by who is whistling. Do not change the pitch. Mix the phrases with pauses of 2 to 8 seconds. **Letters a to e are withdrawn: do not use them, see below.** |
 | `radio_open0-2`, `radio_cut0-2`, `radio_hiss` (loops), `talk_button0-2` | `radio_open`, `radio_cut`, `chatter0-3` | Real button and real hiss from a handheld radio. For a caller's voice, record the line dry, then `python3 tools/walkie.py line.wav out.wav`: it opens, speaks and closes. Real words are better than the old babble. |
 | `guard_leather0-9` | `boot0-9` on stone | Leather soles on concrete. Differs from your steps by 5.2 dB in tone; two of your own steps differ by about 2.6. Still not enough to tell a guard by alone: whistling, talk and radio do that. |
 | `guard_boots0-9` | a second guard's steps | Closer to yours (3.2 dB), so only with another cue. |
@@ -54,4 +54,9 @@ Set levels by ear or by loudness against the sound replaced: peaks are all near 
 
 - Everything here was chosen by measurement. Only the bells have been judged by a person.
 - The made-or-real check cannot judge radio: it calls 10 of 24 real radio recordings made. The radio sounds are here because their parts are real, not because they scored well.
-- Nobody recognised a known tune in the whistling, but nobody has checked by ear either. Listen before release. The phrases are short, and the people who recorded them called them random or their own where they said anything.
+- Whistling and other people's songs. A free recording does not cover a song somebody else wrote, so only whistling its maker describes as random is kept:
+  - `g`: "me, doing some random, tuneless whistling" (98195, grrlrighter). The safest, and the most phrases.
+  - `h`: "Sound of someone whistling randomly" (542692, BonginkosiMakhubu190225).
+  - `f`: "Whistling randomly", tagged "notune" (390865), and three more by the same person, "me whistling randomly" (390810, 390815, 390816).
+  - Withdrawn: `a` (457967), `b` (369296, "random whistling tunes", tagged "songs"), `c` (561051), `d` (532754, a regular melody), `e` (594635, "weird whistling song"). None was matched to a song; nothing rules one out.
+  - `tools/tunes.py` compared every kept phrase with about 60 well-known tunes, any key and speed. None came closer than its own notes in a shuffled order do. That is a short list written from memory, so it cannot prove a phrase is clear. Somebody should still listen before release.

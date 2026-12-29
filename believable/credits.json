@@ -292,79 +292,6 @@
  },
  {
   "files": [
-   "whistle_a0",
-   "whistle_a1",
-   "whistle_a2",
-   "whistle_a3",
-   "whistle_a4"
-  ],
-  "freesound_id": 457967,
-  "title": "Me Whistling.",
-  "by": "Fabrizio84",
-  "licence": "CC0 1.0",
-  "link": "https://freesound.org/people/Fabrizio84/sounds/457967/",
-  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
-  "edit": "One phrase from 16.785 s, rumble below 420 Hz taken out"
- },
- {
-  "files": [
-   "whistle_b0",
-   "whistle_b1",
-   "whistle_b2",
-   "whistle_b3"
-  ],
-  "freesound_id": 369296,
-  "title": "Whistling Tunes.",
-  "by": "georgisound",
-  "licence": "CC0 1.0",
-  "link": "https://freesound.org/people/georgisound/sounds/369296/",
-  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
-  "edit": "One phrase from 16.04 s, rumble below 420 Hz taken out"
- },
- {
-  "files": [
-   "whistle_c0",
-   "whistle_c1",
-   "whistle_c2",
-   "whistle_c3"
-  ],
-  "freesound_id": 561051,
-  "title": "whistling.",
-  "by": "AWESOMETRAINMASTER1",
-  "licence": "CC0 1.0",
-  "link": "https://freesound.org/people/AWESOMETRAINMASTER1/sounds/561051/",
-  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
-  "edit": "One phrase from 11.81 s, rumble below 420 Hz taken out"
- },
- {
-  "files": [
-   "whistle_d0",
-   "whistle_d1",
-   "whistle_d2"
-  ],
-  "freesound_id": 532754,
-  "title": "Human Happy Whistle.",
-  "by": "schinew.de",
-  "licence": "CC0 1.0",
-  "link": "https://freesound.org/people/schinew.de/sounds/532754/",
-  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
-  "edit": "One phrase from 6.025 s, rumble below 420 Hz taken out"
- },
- {
-  "files": [
-   "whistle_e0",
-   "whistle_e1"
-  ],
-  "freesound_id": 594635,
-  "title": "whistling.",
-  "by": "TshepangNcwane_200253",
-  "licence": "CC0 1.0",
-  "link": "https://freesound.org/people/TshepangNcwane_200253/sounds/594635/",
-  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
-  "edit": "One phrase from 5.14 s, rumble below 420 Hz taken out"
- },
- {
-  "files": [
    "whistle_f0"
   ],
   "freesound_id": 390865,
@@ -387,6 +314,72 @@
   "link": "https://freesound.org/people/nickyg11p/sounds/390810/",
   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
   "edit": "One phrase from 2.22 s, rumble below 420 Hz taken out"
+ },
+ {
+  "files": [
+   "whistle_f3"
+  ],
+  "freesound_id": 390815,
+  "title": "Whistling01.",
+  "by": "nickyg11p",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/nickyg11p/sounds/390815/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One phrase from 0.915 s, rumble below 420 Hz taken out"
+ },
+ {
+  "files": [
+   "whistle_f4"
+  ],
+  "freesound_id": 390816,
+  "title": "Whistling02.",
+  "by": "nickyg11p",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/nickyg11p/sounds/390816/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One phrase from 0.1 s, rumble below 420 Hz taken out"
+ },
+ {
+  "files": [
+   "whistle_g0",
+   "whistle_g1",
+   "whistle_g2",
+   "whistle_g3",
+   "whistle_g4",
+   "whistle_g5",
+   "whistle_g6",
+   "whistle_g7",
+   "whistle_g8",
+   "whistle_g9"
+  ],
+  "freesound_id": 98195,
+  "title": "whistling.",
+  "by": "grrlrighter",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/grrlrighter/sounds/98195/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One phrase from 39.595 s, rumble below 420 Hz taken out"
+ },
+ {
+  "files": [
+   "whistle_h0",
+   "whistle_h1",
+   "whistle_h2",
+   "whistle_h3",
+   "whistle_h4",
+   "whistle_h5",
+   "whistle_h6",
+   "whistle_h7",
+   "whistle_h8",
+   "whistle_h9"
+  ],
+  "freesound_id": 542692,
+  "title": "Whistling.",
+  "by": "BonginkosiMakhubu190225",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/BonginkosiMakhubu190225/sounds/542692/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One phrase from 51.99 s, rumble below 420 Hz taken out"
  },
  {
   "files": [
