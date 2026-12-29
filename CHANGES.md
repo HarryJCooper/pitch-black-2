@@ -1,3 +1,7 @@
+# After play-two
+
+- **Doors you ease open** (`easeDoor`): at the top of Slater's stairs and at the hatch out of the vault. The hinges can be heard, so you push while a bell or a pump covers them. Shut, the door leaves the room beyond a murmur; it comes in round the edge as you push. Pushing at the wrong moment brings the listener to the door, and pushing again slams it. Two new lines from Finn. `tests/door.cjs` plays it the wrong way and then the right way.
+
 # The version after 1.11.0
 
 - **Lara's lesson:** she walks off into the dark and you stay close enough to hear her breathe. It ends with a bout where nobody says what is coming.

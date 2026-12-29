@@ -1066,5 +1066,13 @@
  "rd_n20": [
   "ear",
   "Little brother."
+ ],
+ "nr_door_ease": [
+  "finn",
+  "Ease it open. Push while the bell covers the hinges, and let go before it fades."
+ ],
+ "nr_door_hinge": [
+  "finn",
+  "Push while the noise covers the hinges. Let go when it stops."
  ]
 }

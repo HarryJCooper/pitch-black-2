@@ -253,6 +253,13 @@
   }
   const PLACES={
     'ground-map':ground,
+    /* two rooms and the door between them, for easeDoor */
+    'ground-door':({near,far,mat='metal'})=>{
+      const room=(q,x,z)=>{const [secs,wet,dark]=q.room;return {x,z,high:q.high||clamp(secs*4.5,2.4,16),wall:q.wall||(q.surface==='metal'||q.surface==='wood'?q.surface:dark<2200?'brick':'stone'),
+        floor:q.surface||'stone',secs:rings(secs),wet:clamp(Math.sqrt(wet/.36),.5,1.3)};},deep=far.deep||14;
+      return {world:{rooms:{near:room(near,[-1.6,1.6],[-1.15,3]),far:room(far,[-deep*.38,deep*.38],[-1.35-deep,-1.35])},
+        doors:[{id:'way',a:'near',b:'far',x:0,z:-1.25,w:1.3,kind:'door',open:0,mat}]}};
+    },
     /* the Lantern House before the gate: rects is the chapter's own walkable map */
     'nave-porch':({rects})=>({world:{cover:rects,
       rooms:{

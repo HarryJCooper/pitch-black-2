@@ -56,7 +56,7 @@ function mode(m, labels) {
 // keyboard always follows physical key up/down, including two aliases.
 const SUSTAINED={
   walk:'LFRZ',nave:'F',spar:'LFRB',arena:'LFRBG',dial:'LR','vault-ring':'LR',
-  'epA-valve':'LMR','epA-rail':'F','epA-footway':'F','epA-tune':'Z','epA-arch':'F',
+  'ease-door':'F','epA-valve':'LMR','epA-rail':'F','epA-footway':'F','epA-tune':'Z','epA-arch':'F',
   'epb-pressure':'LR','epb-balance':'LR','epb-latch':'A','epb-bearing':'LRZ',
   'epc-hunt':'LFRB','epc-span':'LFR','epc-rail':'LFRB','epc-cross':'FB','epc-passage':'F'
 };
@@ -1125,6 +1125,59 @@ async function walkTo({rects,zones,start,goal,sound,every=4,soundGain=1.1,radius
   try{await until(()=>{if(confirmArrival(goal,radius,map,'da_near'))return true;if(now()>ask){ask=now()+16;S.replayAction();}return false;});}
   finally{free=false;call();walk();S.replayAction=null;S.goal=S.nav=null;PB.map=null;mode('none');put(0,0,0);if(world)PB.acoustics?.leave();}
 }
+/* A heavy door with someone on the other side. Hold to push it. The hinges can be heard, so push while something louder
+   covers them. As it opens you hear the room beyond arrive round its edge, which is the only thing that says how far it is.
+   near and far are {room,surface,wall}; far also takes deep, how many metres it goes back. cover is {sound,g,x,z,on,off},
+   or {sound,ring,every} for a bell, which covers for `ring` seconds each time. beyond is what you will hear in there. */
+registerMode('ease-door',[['F','Hold to move']],{space:'F',ArrowUp:'F'});
+const HINGES=['creak','lw_creak','grab','slap0','doorc','door_sill','heart','catch_breath','bump','warden_turn','warden_keys0','warden_keys1','warden_keys2',...V('nr_watch_listen','nr_watch_there','nr_watch_reset','nr_door_hinge','nr_door_ease')];
+async function easeDoor({near,far,posts,cover,beyond,hint=null,aid='nr_door_hinge',push=.19,mat='metal',voice={who:['nr_watch_listen','nr_watch_there'],calm:'nr_watch_reset'},feet=BOOTS}){
+  const w=S.world,before=w.phase,part=w.part,area=w.area,at={x:posts[0].x,z:posts[0].z,facing:0};
+  w.part='a';w.phase='door';w.near=null;put(0,0,0);PB.map=null;PB.setRoom(...near.room);
+  const real=!!PB.acoustics?.enter('ground-door',{near,far,mat}),edge={x:0,y:-.2,z:-1.25,mode:'poi',skipMap:true};
+  const d=w.door={open:0,covered:false,left:0,wary:false,falls:0};let shown=-1,noise=0,strain=0,busy=false,done=false,post=1%posts.length,pause=0,stepIn=.4,keys=now()+2,wary=0,calm=0,ring=now()+(cover.every?.9:1.4),over=0,roar=null,said=null;
+  const span=v=>Array.isArray(v)?rnd(...v):v,shut=()=>real?0:.8*(1-Math.min(1,d.open*1.6));
+  const there=beyond?play(beyond.sound,{x:beyond.x,z:beyond.z,y:beyond.y||0,g:beyond.g??1,ref:beyond.ref||4,wet:.3,loop:!!PB.loops[beyond.sound],mode:'poi',skipMap:true,occ:shut()}):null;
+  const his=(n,o)=>fx(n,{x:at.x,z:at.z,mode:'poi',skipMap:true,occ:shut(),...o});
+  const speak=id=>{said=bark(id,{x:at.x,z:at.z,g:1.8,ref:6,wet:.2,priority:'critical',facing:at});};
+  const slam=async()=>{
+    busy=true;d.falls++;S.falls++;clearInput();mode('none');fx('doorc',{...edge,g:1.5});fx('slap0',{fix:true,x:0,z:-.6,g:.7});me_('bump',.5);
+    d.open=0;PB.acoustics?.door('way',0,.12);await wait(1.7);noise=strain=0;wary=0;d.wary=false;Object.assign(at,posts[0]);post=1%posts.length;
+    if(d.falls%2===0&&!done)await say(aid);busy=false;if(!done)mode('ease-door');
+  };
+  const off=tick((dt,t)=>{
+    if(busy)return;
+    if(t>=ring){
+      if(cover.every){fx(cover.sound,{x:cover.x||0,z:cover.z,y:cover.y||0,g:cover.g||1.5,ref:cover.ref||9,wet:.4,mode:'poi',skipMap:true,priority:'critical',invariant:true});over=t+cover.ring;ring=t+span(cover.every);}
+      else if(!roar){over=t+span(cover.on);ring=over;roar=play(cover.sound,{x:cover.x||0,z:cover.z,g:cover.g||1.6,ref:cover.ref||8,wet:.24,loop:true,mode:'poi',priority:'critical',skipMap:true});}
+      else{roar.stop(.35);roar=null;fx('pipe_close',{x:cover.x||0,z:cover.z,g:1.2,ref:8,wet:.2,mode:'poi',skipMap:true});ring=t+span(cover.off);}
+    }
+    d.covered=t<over;d.left=Math.max(0,over-t);
+    // He walks his round. Once he has heard the hinge he comes to the door and listens there.
+    const to=wary?{x:0,z:-3.4}:posts[post],dx=to.x-at.x,dz=to.z-at.z,l=Math.hypot(dx,dz);
+    if(l>.2&&(wary||t>pause)){const v=Math.min(l,(wary?2:1.15)*dt);at.x+=dx/l*v;at.z+=dz/l*v;turnTo(at,Math.atan2(dx,-dz),dt);stepIn-=v;if(stepIn<=0){stepIn=rnd(.72,.8);his(pick(feet),{y:-1.3,g:wary?1.05:.85,ref:4.6,wet:.24});}}
+    else if(!wary&&t>pause){pause=t+rnd(1.1,2.4);post=(post+1)%posts.length;}
+    else if(wary)turnTo(at,Math.PI,dt);
+    if(t>keys){keys=t+rnd(2.4,4.1);his(pick(['warden_keys0','warden_keys1','warden_keys2']),{y:-.35,g:.5,ref:4.2,wet:.2});}
+    if(said&&!said.dead){said.x=at.x;said.z=at.z;}
+    if(wary&&t>calm){wary=0;d.wary=false;noise=0;his('warden_turn',{y:-.4,g:.7,ref:5.8});}
+    const pushing=S.mode==='ease-door'&&held.F&&!done;
+    if(pushing){
+      d.open=Math.min(1,d.open+push*dt);
+      if((strain-=dt)<=0){strain=rnd(.42,.62);fx(pick(['creak','lw_creak']),{...edge,x:.45,g:d.covered?.34:.62,ref:2.6,wet:.2,rate:rnd(.72,.86)+d.open*.22});}
+      if(!d.covered){noise+=dt;
+        if(wary&&t-wary>1*soft()&&noise>.35*soft()){slam();return;}
+        if(!wary&&noise>.6*soft()){noise=0;wary=t;d.wary=true;calm=t+4.6*soft();his('warden_turn',{y:-.4,g:1,ref:5.8});me_('catch_breath',.35);speak(voice.who[d.falls%voice.who.length]);releaseLatch('F');}}
+    }else{strain=0;noise=wary?0:Math.max(0,noise-dt*.35);}
+    if(Math.abs(d.open-shown)>.015){shown=d.open;if(real)PB.acoustics?.door('way',d.open,.08);else if(there)there.occ=shut();}
+    if(d.open>=1&&!done)done=true;
+  });
+  S.aid=hint||aid;
+  try{await wait(1.1);if(hint)await say(hint);mode('ease-door');await until(()=>done);
+    mode('none');fx('door_sill',{fix:true,x:-.1,y:-1.4,z:-.5,g:.5,wet:.2,mode:'poi'});await wait(.7);}
+  finally{done=true;off();roar?.stop(.4);there?.stop(.6);mode('none');PB.acoustics?.leave();w.door=null;w.phase=before;w.part=part;w.area=area;put(0,0,0);}
+}
+PB.easeDoor=easeDoor;PB.hinges=HINGES;   // for tests/door.cjs
 /* A place you are looking for gives itself away now and then: at the thing itself
    when nothing is in the way, otherwise at the opening that leads to it. */
 function callingFrom(map,goal,sound,every,opts={}){
@@ -1942,6 +1995,9 @@ SC.push({ name: "Slater's arcade", need: () => ['ep_bell_air',...V('da_near',/^h
   await walkTo({rects:[[-3,3,-9,2],[-1.5,8,-13,-8],[5,8,-21,-12]],zones:[
       {name:'Arcade stairs',test:(x,z)=>z<-12,surface:'metal',stepWet:.3,room:[.9,.36,4800,.012]},{name:"Slater's back room",test:()=>true,surface:'wood',stepWet:.15,room:[.5,.2,3200,.016]}],
     start:{x:0,z:.8},goal:{x:6.5,z:-19.4},sound:'ep_bell_air',every:4.2,soundGain:1.2});
+  // The street door at the top. The church bell is louder than its hinges.
+  await easeDoor({near:{room:[.9,.36,4800,.012],surface:'metal'},far:{room:[1.5,.3,3600,.05],surface:'stone',deep:18},mat:'wood',posts:[{x:-4,z:-7},{x:4,z:-10}],
+    cover:{sound:'ep_bell_air',x:2,z:-16,y:6,g:2.6,ref:12,ring:2.5,every:[4.6,5.4]},hint:'nr_door_ease',aid:'nr_door_ease'});
   await say('nm_arcade_vault',{x:-1.4,z:2.6,g:1.45,wet:.2},{gap:.3});
   PB.duck(.25,.45);cab.fade(.08,.25);bar.fade(.12,.40);patrons.fade(.025,.25);await wait(.43);
   await say('a6',{x:-1.4,z:3.2,g:1.5,wet:.2},{gap:.36});
@@ -3229,6 +3285,9 @@ SC.push({ name: 'The vault', need: () => [...LISTENER,'ep_waterpump','ns6_hatch_
     start:{x:0,z:.8},goal:{x:3.7,z:-40.4},sound:'ns6_hatch_locator',soundGain:1.3,every:4.6,
     posts:[{x:-5,z:-15},{x:5,z:-21},{x:-5,z:-28},{x:5,z:-21}],cover:{sound:'ep_factory',low:'ep_waterpump',x:9,z:-17,on:[5,6.6],off:[3.2,4.8],g:1.9},
     inside:(x,z)=>z<-9.5&&z>-33,back:{x:0,z:-6,h:0},hint:null});
+  // The hatch out. It hasn't been oiled, and somebody is on the other side of it.
+  await easeDoor({near:{room:[.7,.36,4600,.012],surface:'metal'},far:{room:[2.6,.5,2600,.05],surface:'stone',deep:16},posts:[{x:-3,z:-6},{x:3.2,z:-10}],
+    cover:{sound:'ep_waterpump',x:4,z:-8,g:2,on:[3.6,4.8],off:[2.8,3.8]},beyond:{sound:'ward_clock',x:-1.5,z:-11,g:.9}});
   play('captain_whistle',{fix:true,x:-.35,z:1.1,g:.73,ref:3,wet:.13,mode:'poi'});
   await wait(1.286);world.phase='complete';silence(.097);await wait(.42);
 } });
@@ -4097,7 +4156,7 @@ SC.push({name:'Little brother',need:()=>[...BOOTS,...V(/^e[1-57]$/,'h1','h2','h5
 const EPIC_ORDER=[]; const epicByAnchor=new Map();let epicFinalEscape=null,epicFinalEscapeNeed=null,epicWardCoda=null,epicWardCodaNeed=null;
 // Everything a listening guard is made of, for a chapter's list of sounds.
 const LISTENER=['bolt_toss','lw_throw','warden_turn','warden_keys0','warden_keys1','warden_keys2','pipe_close','catch_breath','grab','slap0','slap1','slap2','bump','ep_hatch',...BOOTS,...V('nr_cover_stone','nr_dome_finn','nr_ward_soft','nr_watch_listen','nr_watch_there','nr_watch_reset','hl','hr','hf','hb','da_near')];
-const epicAPI={walkTo,LISTENER,PB,SC,S,quietGround,quietCrossing,callingFrom,listenHere,releaseLatch,proximityHint,store,mode,held,take,registerMode,clearInput,say,bark,caption,uncap,play,fx,footstep,strides,me_,put,tick,wait,until,rel,acousticMap,navigateMap,routeCue,choose,chosen,clamp,rnd,pick,soft,pace,BOOTS,V,arena,FIGHTFX,combatSay,setConfirmGoal,confirmArrival};
+const epicAPI={walkTo,easeDoor,HINGES,LISTENER,PB,SC,S,quietGround,quietCrossing,callingFrom,listenHere,releaseLatch,proximityHint,store,mode,held,take,registerMode,clearInput,say,bark,caption,uncap,play,fx,footstep,strides,me_,put,tick,wait,until,rel,acousticMap,navigateMap,routeCue,choose,chosen,clamp,rnd,pick,soft,pace,BOOTS,V,arena,FIGHTFX,combatSay,setConfirmGoal,confirmArrival};
 for(const make of PB.epicParts||[]){const part=make(epicAPI);for(const ch of part.chapters||[]){if(!(ch.after>=0&&ch.after<=9)||typeof ch.go!=='function')throw Error('Invalid epic chapter '+ch.id);const id=SC.length;SC.push(ch);const list=epicByAnchor.get(ch.after)||[];list.push(id);epicByAnchor.set(ch.after,list);}
   if(part.opening)SC[0]=part.opening;
   if(part.finalEscape){epicFinalEscape=part.finalEscape;epicFinalEscapeNeed=part.finalEscapeNeed;}if(part.wardCoda){epicWardCoda=part.wardCoda;epicWardCodaNeed=part.wardCodaNeed;}}
@@ -4144,6 +4203,7 @@ for(const [key,stems] of Object.entries(chapterFeet)){
   const prior=SC[i].need;
   SC[i].need=()=>[...new Set([...prior(),...names])];
 }
+for(const i of [3,7]){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),...HINGES,...BOOTS,'ep_bell_air','ep_waterpump','ward_clock','pipe_close'])];}
 for(const i of [14,19]){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),...LISTENER,'ep_factory','chime0'])];}
 // Listen, the player's own breath and heart, and walking into something can happen in any chapter.
 const ANYWHERE=['zin','zout','bump','cloth','catch_breath','heart'];
