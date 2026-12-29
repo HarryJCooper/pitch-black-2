@@ -137,6 +137,19 @@ class Game{
     this.fx(open?'ep_hatch':'lesson_door',{x:d.x,z:d.z,room:w.me.room===d.b?d.b:d.a,g:who?2.6:.9,ref:who?5:4,wet:.7});if(!who)w.noise(d.x,d.z,5.5,'door');
     this.note('door',{open});
   }
+  /* Standing still is how you play, so nobody is nagged for it. But half a minute of it with nobody near enough to hide from,
+     or a minute and a half with somebody always there, and Finn helps. Once. Then again, with something else, only if it goes on. */
+  lull(dt,moved){
+    if((this.roam=(this.roam||0)+moved)>1.5){this.roam=0;this.idle=0;this.helped=0;return;}
+    if(moved||this.now||this.queue.length||this.L.pinned||this.L.alone)return;
+    const w=this.w,hide=w.audible(w.stepLoud())>=1||w.guards.some(g=>!g.off&&!g.deaf&&(g.state==='alert'||g.state==='search'));
+    this.idle=(this.idle||0)+(hide?dt/3:dt);if(this.idle<30*(1+(this.helped||0)*.5)||this.keys.Z)return;
+    // Never "stand still" to somebody who already is.
+    const own=typeof this.L.hint==='function'?this.L.hint(this):this.L.hint,way=this.L.way?'h_lost':null,go=own==='h_stop'?['h_go',w.stones>0?'h_stone':null]:[own];
+    const say=(this.L.lull?.(this,hide)||(hide?[...go,way]:[way,...go])).filter(q=>q&&this.M.clips['v:'+q]),k=say[(this.helped||0)%say.length];if(!k){this.idle=0;return;}
+    this.idle=0;this.helped=(this.helped||0)+1;this.note('lull',{k,hide});
+    this.finn(k,{once:false,within:12}).then(said=>{if(!said){this.helped--;this.idle=20;}},()=>{});
+  }
   /* Lean on a shut door and it eases open, and the room behind comes in round its edge. The hinge winds up while you push:
      stop and it settles, keep on and it cries out. Push at a run and it bangs. */
   ease(d,dt,hurry){
@@ -149,7 +162,7 @@ class Game{
   }
   // ---- a level
   load(i){
-    this.cancel();const def=Hush.levels[i],L=def.make();this.i=i;this.L=L;L.def=def;const w=this.w=new World(L);this.ended=false;this.clicks=0;this.breathT=1.5;this.near=null;this.dist=0;this.throwAt=0;this.stone=null;this.held=null;this.stuck=0;this.failsHere=0;this.din=0;this.later=[];
+    this.cancel();const def=Hush.levels[i],L=def.make();this.i=i;this.L=L;L.def=def;const w=this.w=new World(L);this.ended=false;this.clicks=0;this.breathT=1.5;this.near=null;this.dist=0;this.throwAt=0;this.stone=null;this.held=null;this.stuck=0;this.failsHere=0;this.din=0;this.later=[];this.idle=this.roam=this.helped=0;
     w.stones=L.stones??this.store.stones??0;w.boots=this.store.boots||1;if(L.stones===undefined)w.stones=Math.max(w.stones,L.least||0);
     w.put(...L.start);this.items=(L.items||[]).map(o=>({...o}));
     for(const g of L.guards||[]){const G=new Guard(w,{stride:[.74,.63,.82,.69][w.guards.length%4],...g}); /* no two people walk in step: that sounds like an echo */ G.off=G.startOff=!!g.off;w.guards.push(G);}
@@ -209,6 +222,7 @@ class Game{
         else this.bumpT=0;
         this.fresh=true;this.dist=0;this.stuck+=dt;
       }
+      this.lull(dt,moved||0);
       // The first shut door you ever come to, Finn says how. After that, only if you stand at one and get nowhere, or keep making it cry out.
       const shut=w.doors.find(d=>d.kind==='door'&&!d.open&&!d.locked&&(d.a===m.room||d.b===m.room)&&hyp(d.x-m.x,d.z-m.z)<3.2);
       if(shut&&!this.heard.has('f_ease')&&!this.queue.some(q=>q.k==='f_ease'))this.finn('f_ease',{urgent:true});

@@ -44,17 +44,19 @@ S.push({title:'Under the rubble',make(){
     if(g.w.doors.some(d=>d.locked&&hyp(d.x-m.x,d.z-m.z)<1.4))L.rock=(L.rock||0)+dt;
     if(L.rock>4&&g.t>(L.told||0)){L.told=g.t+30;L.rock=0;g.finn('h_dull',{once:false,within:6});}
   };
+  L.lull=(g,hide)=>g.w.me.room==='slabs'&&hide?['f0_wall','h_dull']:['h_dull','f_click'];
   L.script=async g=>{
     const m=g.w.me,ear=g.items[0],G=g.G.warden;
     L.pinned=true;g.own('boom',.7,{wet:.4});g.own('ring',.12,{wet:0});await g.wait(2.6);g.fx('crash',{x:0,z:-11,room:'fork',g:1.1,ref:7,rate:.7,wet:1.2});await g.wait(2.2);g.own('catch_breath',.5);await g.wait(1.6);L.pinned=false;
     // Finn, out of a tiny loudspeaker on the floor, with a slab in between.
-    const open=()=>!g.w.blocked(m,ear),calls=['f_call','f0_dull','f_call2','f0_dull'];let i=0,was=false;
+    const open=()=>!g.w.blocked(m,ear),calls=['f_call','f0_dull','f_call2','f0_dull'];let i=0,was=false,gap=1.6;L.alone=true;/* nobody can help before you have the earpiece */
     while(!ear.gone){
       const k=open()&&!was?(was=true,'f0_clear'):was&&open()?'f_call2':calls[i++%4];
       const s=g.now=g.speak(k,{x:ear.x,z:ear.z,room:'pocket',g:1,ref:3.6,wet:.7,maxOcc:.75});
       await g.until(()=>ear.gone||g.now!==s||g.t>=s.end);if(ear.gone){s.src?.stop?.(.03);if(g.now===s)g.now=null;break;}
-      g.fx('radio_cut',{x:ear.x,z:ear.z,y:-1,g:.35});const o=open();await g.until(()=>ear.gone||open()!==o&&!was,2.2);
+      g.fx('radio_cut',{x:ear.x,z:ear.z,y:-1,g:.35});const o=open();await g.until(()=>ear.gone||open()!==o&&!was,gap=Math.min(8,gap+.6));
     }
+    L.alone=false;
     await g.wait(.5);await g.finn('f_found',{urgent:true});
     await g.until(()=>m.room==='fork');await g.until(()=>m.room!=='fork',11);if(m.room==='fork')await g.finn('f0_two',{urgent:true});
     await g.until(()=>m.room==='crawl');g.finn('f0_good',{within:5});
@@ -353,6 +355,7 @@ S.push({title:'The Listener',make(){
     if(g.t>5)L.falls=(L.falls||0)+1;C.ears=1.15*Math.max(.6,1-.12*(L.falls||0));
     // Start him at the far end of his round, so nobody wakes up in his arms.
     const far=C.route.map((p,i)=>[hyp(p.x-m.x,p.z-m.z),i]).sort((a,b)=>b[0]-a[0]),f=pick(far.slice(0,3))[1];Object.assign(C,{x:C.route[f].x,z:C.route[f].z,i:(f+1)%C.route.length,room:'stacks'});};
+  L.lull=g=>['h_clicks','h_solid','f6_breath'];
   L.script=async g=>{
     const m=g.w.me,C=g.G.charlie;await g.wait(1.4);await g.finn('f6_in',{urgent:true});
     await g.until(()=>m.room==='stacks');g.finn('f6_breath',{within:25});
@@ -457,6 +460,7 @@ S.push({title:'Quiet',make(){
       if(far>5.5&&C.way.length&&!L.back){L.back=true;C.way=[];}if(far<3.2)L.back=false;
     }
     L.moving=!!L.lead&&L.step&&C.way.length>0;const k=g.masks.steps;if(k){k.x=C.x;k.z=C.z;k.level=L.moving?1:0;}};
+  L.lull=g=>L.lead?['h_step']:['h_soft','h_go'];
   L.script=async g=>{
     const m=g.w.me,{examiner:E,dunn:D,gate:B,charlie:C}=g.G;g.w.boots=1;await g.wait(1.6);await g.finn('f8_in',{urgent:true});
     await g.until(()=>m.room==='great');const a=g.now=g.speak('e8_a',{at:E,ref:9});await g.until(()=>g.t>=a.end);g.now=null;
