@@ -81,5 +81,13 @@
  "e_back": "Tired, dismissing everyone.",
  "c_d2": "As before: very soft and slow. Only 'gas pipe in the wall' is new.",
  "ra_6": "Over a walkie-talkie. An order.",
- "da_6": "Into a walkie-talkie, already getting up."
+ "da_6": "Into a walkie-talkie, already getting up.",
+ "fa_keep": "Shouting, steady, for somebody far below.",
+ "fa_heard": "Shouting, sudden hope.",
+ "fa_up": "A hissed whisper down through floorboards, thrilled and scared.",
+ "fa_stone": "A hissed whisper down through floorboards.",
+ "fa_go": "On the small radio in your ear. Making himself sound sure.",
+ "ra_7": "Over a walkie-talkie. As if granting a favour.",
+ "da_7": "Into a walkie-talkie, overjoyed.",
+ "dm_5": "Lowering himself on to a stair with a long sigh."
 }

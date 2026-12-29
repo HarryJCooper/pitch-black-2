@@ -1,4 +1,4 @@
-/* Pitch Black: Hush. Twelve places. Each one adds a way to use sound, or takes one away.
+/* Pitch Black: Hush. Eight places. The first takes a third of the game and teaches you to listen. Each one after it adds a way to use sound, or takes one away.
    Metres, north is -z. Rooms touch only at their doors. */
 'use strict';
 {
@@ -12,119 +12,78 @@ const cycle=(on,off,o)=>({loop:null,level:0,clock:0,...o,update(dt){this.clock+=
 const at=(g,x,z,r=1.5)=>hyp(g.w.me.x-x,g.w.me.z-z)<r;
 const stone=(id,x,z,n=1)=>({id,x,z,auto:true,stones:n,r:1.2,use(g){g.w.stones+=n;g.own('pebble_pouch',.8);if(!g.L.alone)g.finn('f_stones',{within:6});}});
 
-// ------------------------------------------------------------ 1. the lesson: clear means open, dull means something is in the way
-S.push({title:'Under the rubble',make(){
-  /* Finn is at the far end with a broken leg, shouting for you, and his voice comes by the way that is open. That is the whole map.
-     One warden is searching the wreck. You know him by his whistling, his muttering and his radio, and never by his feet, which would sound like yours. */
-  const F={x:-41.2,z:-21,room:'climb'};
-  const L={stones:0,start:[0,1.2,0],hint:'fa_hush',alone:true,end:F,
-    rooms:{pocket:room(box(-4,4,-4.4,2),'rubble','grit'),fork:room(box(-5,5,-13,-4.4),'hall','stone'),crawl:room(box(5,11,-13,-5.5),'pipe','metal','metal'),
-      three:room(box(3,13,-24,-13),'tunnel','wet'),coats:room(box(4.5,11.5,-30,-24),'cloth','soft','cloth'),
-      slabs:room(box(-13,3,-27,-16.4),'works','stone','metal'),out:room(box(-19,-13,-21,-16.4),'stair','stone'),
-      gallery:{...room(box(-37,-19,-30,-8),'marble','grit'),air:{secs:1.15}},climb:room(box(-44,-37,-23.4,-18.6),'stair','metal')},
-    doors:[{a:'pocket',b:'fork',x:0,z:-4.4,dir:'ns',w:1.8},{a:'fork',b:'crawl',x:5,z:-8.5,dir:'ew',w:1.8},
-      {a:'crawl',b:'three',x:8,z:-13,dir:'ns',w:1.8},{a:'three',b:'slabs',x:3,z:-18.2,dir:'ew',w:1.8},{a:'three',b:'coats',x:8,z:-24,dir:'ns',w:1.8,kind:'curtain',open:true},
-      {a:'slabs',b:'out',x:-13,z:-18.2,dir:'ew',w:1.8},{a:'out',b:'gallery',x:-19,z:-18.6,dir:'ew',w:1.8},{a:'gallery',b:'climb',x:-37,z:-21,dir:'ew',w:1.8}],
-    props:[{...box(-1.7,1.7,-1.5,-.9),mat:'stone'},{...box(-11,.6,-20.9,-20.2),mat:'stone'},{...box(-25.6,-24,-17.2,-12.6),mat:'stone'},{...box(-25.6,-24,-27.6,-21.4),mat:'stone'},{...box(-33,-31.4,-18,-12.6),mat:'stone'},{...box(-33,-31.4,-28,-22.6),mat:'stone'}],
-    patches:[{...box(-37,-19,-11,-8),floor:'mud'}],
-    sounds:[{n:'ns_pipe_drip',x:-3.4,z:-11.8,y:-1,g:.3,ref:2},{n:'ns5_water_steady',x:11,z:-22.6,y:-1,g:.4,ref:2.5},{n:'draft',x:-18,z:-18,y:1,g:0.15,ref:6}],
-    items:[stone('coat',9.8,-28.4,2)],
-    guards:[{id:'dunn',who:'dunn',x:-3,z:-24,off:true,keys:1,pitch:1.06,air:'wha',tread:0,mutter:['dm_1','dm_2','dm_3','dm_4'],speed:1,ears:.85,route:[{x:-1.4,z:-23.6},{x:-10,z:-23.6}],wait:[1,2]}],
-    checks:[[0,1.2,0],[0,-5.4,0,m=>m.room==='fork'],[8,-14.2,0,m=>m.room==='three'],[2,-18.2,-PI/2,m=>m.room==='slabs']]};
-  L.sounds.push(...theme('settle',.42,5,L.rooms,{per:{coats:.8}}));
-  /* How loud he has to shout to reach each place. Something solid still dulls him: this is only the distance. */
-  const REACH={pocket:26,fork:26,crawl:17,three:12,coats:14,slabs:6,out:4,gallery:2.4,climb:1.2},WHISPER={slabs:4.2,out:3,gallery:1.7,climb:1};
+// ------------------------------------------------------------ 1. one place, one voice to reach, one man in the way
+S.push({title:'The wreck',id:0,make(){
+  /* The pumping station has come down with you at the bottom of it. Finn is upstairs with a broken leg, shouting for you, and his voice comes by the way that is open. That is the whole map, and the whole aim.
+     It takes ten minutes, and things come one at a time: a voice; rock in the way of it; a pipe; falling water; then, a long way off, somebody whistling. One warden, and you know him by his whistling, his muttering and his radio, never by his feet, which would sound like yours.
+     You hide from him, you stand still while he passes, you go round him, and last of all you send him away with a stone. */
+  const F={x:-58.2,z:-50,room:'desks'};
+  const L={stones:0,ring:4,start:[0,1.2,0],hint:g=>g.w.me.room==='hall'?'fa_stone':null,alone:true,end:F,
+    over:{up:'desks',stair:'stair',x:-57,foot:-33.5,head:-41.5,w:1.8,knock:18,spot:p=>({x:-p.x-116.2,z:-p.z-71})},
+    rooms:{pocket:room(box(-4,4,-4.4,2),'rubble','grit'),passage:room(box(-5,5,-13,-4.4),'hall','stone'),main:room(box(5,33,-10.4,-6.6),'pipe','metal','metal'),
+      falls:room(box(22,38,-28,-10.4),'cistern','wet'),tunnel:room(box(3,22,-26,-22),'tunnel','wet'),coats:room(box(8,15,-32,-26),'cloth','soft','cloth'),
+      boilers:room(box(-19,3,-33,-16),'works','stone','metal'),out:room(box(-25,-19,-24,-18),'stair','stone'),
+      gallery:{...room(box(-43,-25,-31,-8),'marble','grit'),air:{secs:1.15}},climb:room(box(-50,-43,-23.4,-18.6),'stair','metal'),
+      hall:room(box(-64,-50,-29.5,-12.5),'hall','stone','stone',{above:'wood'}),store:room(box(-70,-64,-27.5,-21.5),'tile','tile','tile'),
+      stair:room(box(-59.2,-54.8,-41.5,-29.5),'stair','stone'),desks:room(box(-73,-53,-55.5,-41.5),'archive','wood','wood')},
+    doors:[{a:'pocket',b:'passage',x:0,z:-4.4,dir:'ns',w:1.8},{a:'passage',b:'main',x:5,z:-8.5,dir:'ew',w:1.8},{a:'main',b:'falls',x:30,z:-10.4,dir:'ns',w:1.8},{a:'falls',b:'tunnel',x:22,z:-24,dir:'ew',w:2},
+      {a:'tunnel',b:'coats',x:11.5,z:-26,dir:'ns',w:1.8,kind:'curtain',open:true},{a:'tunnel',b:'boilers',x:3,z:-24,dir:'ew',w:2},{a:'boilers',b:'out',x:-19,z:-20.6,dir:'ew',w:1.8},{a:'out',b:'gallery',x:-25,z:-20.6,dir:'ew',w:1.8},
+      {a:'gallery',b:'climb',x:-43,z:-21,dir:'ew',w:1.8},{a:'climb',b:'hall',x:-50,z:-21,dir:'ew',w:1.8},{a:'hall',b:'store',x:-64,z:-24.5,dir:'ew',w:1.4},{a:'hall',b:'stair',x:-57,z:-29.5,dir:'ns',w:2},{a:'stair',b:'desks',x:-57,z:-41.5,dir:'ns',w:1.8}],
+    props:[{...box(-1.7,1.7,-1.5,-.9),mat:'stone'},/* two boilers, lying where they fell */{...box(-15,-1,-26.4,-24.6),mat:'metal'},{...box(-14,-8,-30.6,-28.8),mat:'metal'},
+      {...box(-31.6,-30,-18.6,-13),mat:'stone'},{...box(-31.6,-30,-29,-23),mat:'stone'},{...box(-38.4,-36.8,-18.6,-13),mat:'stone'},{...box(-38.4,-36.8,-29,-23),mat:'stone'},{...box(-60.6,-58.2,-21.7,-20.1),mat:'stone'},{...box(-54.4,-52.6,-26,-24.4),mat:'stone'}],
+    patches:[{...box(-43,-25,-11,-8),floor:'mud'}],
+    // One thing to listen to in each room, and in some, nothing at all.
+    sounds:[{n:'ns_pipe_drip',x:-3.2,z:.6,y:-1,g:.4,ref:2.2},{n:'weir',x:30,z:-19,y:.5,g:1.5,ref:6,wet:.9},{n:'chapel_drops',x:7,z:-23,y:-1,g:.6,ref:3},{n:'pipe_steam',x:-17.6,z:-31.6,y:.4,g:.4,ref:2.6},{n:'gust',x:-34,z:-9,y:2,g:.5,ref:5},{n:'ns4_chain_tension',x:-62,z:-14.5,y:3,g:.5,ref:4},{n:'ward_clock',x:-71,z:-44,y:.6,g:.5,ref:4}],
+    items:[stone('coat',13.4,-30.4,2),stone('gravel',-52.4,-14.8,3),stone('tin',-68.6,-23,2)],
+    guards:[{id:'dunn',who:'dunn',x:-14,z:-31.8,off:true,keys:1,pitch:1.06,air:'wha',tread:0,mutter:['dm_1','dm_2','dm_3','dm_4'],speed:.95,ears:.85,route:[{x:0,z:-28},{x:-16.6,z:-27.6},{x:-16.6,z:-31.6},{x:0,z:-31.6}],wait:[1.4,2.6]}],
+    checks:[[0,1.2,0],[1.6,-23.8,-PI/2,m=>m.room==='boilers']]};
+  /* How loud he has to be to reach you, for the way on into each room. Something solid still dulls him, and stepping into the open still clears him: this is only the distance. */
+  const want={pocket:.075,passage:.085,main:.085,falls:.11,tunnel:.1,coats:.09,boilers:.055,out:.055,gallery:.06,climb:.08,hall:.12,stair:.16,store:.09,desks:.3},reach={};
+  const way={pocket:[1,-4],passage:[4,-8.5],main:[28,-8.6],falls:[23,-24],tunnel:[4,-24],coats:[11.5,-27],boilers:[-18,-20.6],out:[-24,-20.6],gallery:[-42,-21],climb:[-49,-21],hall:[-57,-28],store:[-65,-24.5],stair:[-57,-39],desks:[-58,-46]};
+  L.reach=(g,r)=>reach[r]??=(()=>{const w=g.w,p={x:way[r][0],z:way[r][1],room:r},c=w.floors(F,p)?w.boards(F,p):w.carries(F,p);return Math.min(400,want[r]/Math.max(1e-5,c));})();
   L.tick=(g,dt)=>{
-    L.low=(L.low??1)+clamp((g.now?.45:1)-(L.low??1),-dt*5,dt*.8);for(const s of L.sounds)if(s.src)s.src.level=L.low; // the wreck drops back while anyone speaks
-    const r=g.w.me.room||'pocket';L.finnAt={...F,g:(L.hushed?WHISPER[r]??4:REACH[r]??12),ref:3,wet:.6,maxOcc:.9};};
+    L.low=(L.low??1)+clamp((g.now?.55:1)-(L.low??1),-dt*5,dt*.8);for(const s of L.sounds)if(s.src)s.src.level=L.low; // the wreck drops back while anyone speaks
+    const r=g.w.me.room;if(r&&r!==L.was){L.was=r;L.finnAt={...F,g:L.reach(g,r),ref:2,wet:.6,maxOcc:.9};}};
   L.script=async g=>{
     const m=g.w.me,D=g.G.dunn;let calls=0;
-    L.pinned=true;g.own('boom',.7,{wet:.4});g.own('ring',.12,{wet:0});await g.wait(2.6);g.fx('crash',{x:0,z:-11,room:'fork',g:1.1,ref:7,rate:.7,wet:1.2});await g.wait(2.2);g.own('catch_breath',.5);await g.wait(1.2);L.pinned=false;
+    L.pinned=true;g.own('boom',.7,{wet:.4});g.own('ring',.12,{wet:0});await g.wait(3);g.own('catch_breath',.5);await g.wait(2.6);L.pinned=false;
     const say=async k=>{await g.until(()=>!g.now&&!g.onAir,25);const s=g.now=g.speak(k);await g.until(()=>g.now!==s||g.t>=s.end);if(g.now===s)g.now=null;g.quietAt=g.t;};
     // He shouts, and waits, and shouts. The gaps are yours to walk in.
-    (async()=>{await say('fa_hello');await g.wait(1.6);if(!L.hushed)await say('fa_dull');
-      while(!L.hushed){await g.wait(rnd(2.2,3.4)+Math.min(2,calls*.2));if(!L.hushed)await say(['fa_over','fa_come','fa_where'][calls++%3]);}
-      // Then he dare not, except in a whisper, when the whistling is well away from you.
-      while(!L.found){await g.wait(rnd(10,15));await g.until(()=>L.found||!g.now&&!g.onAir&&!['alert','search'].includes(D.state)&&hyp(D.x-m.x,D.z-m.z)>5.5);if(!L.found)await say(calls++%2?'fa_psst':'fa_psst2');}
+    (async()=>{await g.wait(6);await say('fa_hello');await g.wait(7);await say('fa_over');
+      (async()=>{await g.until(()=>m.room==='passage');await g.wait(7);L.tell='fa_dull';await g.until(()=>m.room==='falls'&&m.z<-20);L.tell='fa_heard';})().catch(()=>{});
+      while(!L.hushed){await g.wait(rnd(6.5,9.5));if(L.hushed)break;const k=L.tell||['fa_come','fa_where','fa_over','fa_keep'][calls++%4];L.tell=null;await say(k);}
+      // Then he dare not, except in a whisper, while the whistling is well away from you.
+      while(!L.found){await g.wait(rnd(13,19));await g.until(()=>L.found||!L.tell&&!g.now&&!g.onAir&&!['alert','search'].includes(D.state)&&hyp(D.x-m.x,D.z-m.z)>5.5);if(!L.found)await say(calls++%2?'fa_psst':'fa_psst2');}
     })().catch(()=>{});
-    await g.until(()=>m.room==='three'&&m.x<5.6||m.room==='slabs');
-    D.off=D.startOff=false;await g.until(()=>!g.now,6);L.hushed=true;await say('fa_hush');
-    await g.until(()=>m.room==='slabs');await g.wait(3);await g.radio(D,['ra_1','da_1','ra_2','da_2']);
+    // Long before you meet him, there is a man whistling somewhere ahead.
+    await g.until(()=>m.room==='tunnel'&&m.x<17);D.off=D.startOff=false;await g.wait(11);await g.until(()=>!g.now,6);L.hushed=true;await say('fa_hush');
+    await g.until(()=>m.room==='boilers');await g.wait(16);if(m.room==='boilers')await g.radio(D,['ra_1','da_1','ra_2','da_2']);
     // Sent on, he comes the same way as you, and walks straight past.
-    const on=()=>{D.route=[{x:-28.4,z:-20},{x:-28.4,z:-27.4},{x:-22,z:-20},{x:-28.4,z:-11.4},{x:-35,z:-13}];D.wait=[1.4,2.6];D.i=0;D.way=[];if(['patrol','post','return'].includes(D.state))D.state='patrol';};
-    await g.until(()=>m.room==='out'&&m.x<-14.2);g.checks.push([-15.4,-17.6,-PI/2]);g.check=g.checks.length-1;
-    D.home={x:-9,z:-18.4,i:0};L.onReset=()=>{on();};
-    await g.radio(D,['ra_3','da_3']);on();
-    await g.until(()=>D.room==='gallery'&&D.x<-21||m.room==='gallery'&&m.x<-22);D.home={x:-28.4,z:-20,i:1};
-    await g.until(()=>m.room==='gallery');if(m.x>-24)g.checks.push([-20.6,-18.6,-PI/2]),g.check=g.checks.length-1;
-    (async()=>{await g.wait(9);await g.until(()=>!g.now&&D.state==='patrol');await g.radio(D,['ra_4','da_4']);})().catch(()=>{});
-    await g.until(()=>m.room==='climb'&&m.x<-39.2);L.found=true;D.off=D.startOff=true;await g.wait(.5);
-    await say('fa_got');await g.wait(.6);await say('fa_ear');g.fx('cloth',{fix:true,x:.12,z:0,g:.5,wet:.1});await g.wait(.7);g.own('radio_open',.6,{wet:0});await g.wait(.5);
-    L.finnAt=null;L.tick=null;await say('fa_rec');await g.wait(1.4);g.done();
+    const go=(route,wait)=>{D.route=route;D.wait=wait;D.i=0;D.way=[];if(['patrol','post','return'].includes(D.state))D.state=route.length>1?'patrol':'return';};
+    const gallery=()=>go([{x:-34.2,z:-20.8},{x:-34.2,z:-29.4},{x:-27.4,z:-26},{x:-27.4,z:-12.4},{x:-34.2,z:-12.4}],[1.6,3]);
+    await g.until(()=>m.room==='out'&&m.x<-20.4);g.checks.push([-21.4,-19.2,-PI/2]);g.check=g.checks.length-1;D.home={x:-14,z:-20.6,i:0};L.onReset=gallery;
+    await g.wait(3);await g.radio(D,['ra_3','da_3']);gallery();
+    await g.until(()=>D.room==='gallery'&&D.x<-28||m.room==='gallery'&&m.x<-29);D.home={x:-34.2,z:-20.8,i:1};
+    await g.until(()=>m.room==='gallery');if(m.x>-30){g.checks.push([-26.4,-20.6,-PI/2]);g.check=g.checks.length-1;}
+    const t=g.t;await g.wait(20);await g.until(()=>!g.now&&D.state==='patrol');if(m.room==='gallery')await g.radio(D,['ra_4','da_4']);
+    // Then he is told he can sit down, and he picks the stairs you need.
+    await g.until(()=>g.t-t>55||m.x<-41);await g.until(()=>!g.now&&!['alert','search','caught'].includes(D.state));
+    const sit=()=>{D.route=[{x:-57,z:-28.9}];D.i=0;D.home={x:-57,z:-28.9,i:0};D.state='return';D.way=g.w.route(D,D.home);};
+    g.checks.push([m.x,m.z,m.h]);g.check=g.checks.length-1;await g.radio(D,['ra_7','da_7']);sit();L.onReset=()=>{D.state='post';};
+    (async()=>{await g.until(()=>D.state==='post'&&D.z<-28);await g.wait(1.5);await g.talk([['dm_5',D]]);D.mutter=['dm_4','dm_1'];})().catch(()=>{});
+    await g.until(()=>m.room==='hall');L.least=2;await g.wait(9);await say('fa_up');g.checks.push([-51.4,-20.8,-PI/2]);g.check=g.checks.length-1;
+    await g.until(()=>D.state==='post'&&D.z<-28||m.room==='desks',60);const t1=g.t;
+    (async()=>{await g.until(()=>g.t-t1>14);await g.until(()=>m.room!=='hall'||!g.now&&hyp(D.x-m.x,D.z-m.z)>5);if(m.room==='hall'&&D.state==='post'&&!L.sent)await say('fa_stone');})().catch(()=>{});
+    L.onStone=()=>{L.sent=true;};
+    await g.until(()=>m.room==='desks');g.checks.push([-57,-42.6,0]);g.check=g.checks.length-1;D.ears=.5;
+    await g.until(()=>hyp(m.x-F.x,m.z-F.z)<3.4);L.found=true;D.off=D.startOff=true;await g.wait(1.4);
+    await say('fa_got');await g.wait(1.8);await say('fa_ear');g.fx('cloth',{fix:true,x:.12,z:0,g:.5,wet:.1});await g.wait(1);g.own('radio_open',.6,{wet:0});await g.wait(.8);
+    L.finnAt=null;L.tick=null;await say('fa_rec');await g.wait(1.6);await say('fa_go');await g.wait(1);for(let i=0;i<4;i++)g.own('platform_step'+i,.6,{delay:i*.5,wet:1});await g.wait(2.6);g.done();
   };
   return L;}});
 
-// ------------------------------------------------------------ 2. a space, an echo, and standing still
-S.push({title:'The fallen hall',make(){
-  const L={way:{x:-13.6,z:-48.6,room:'ramp'},start:[0,2.6,0],hint:'h_stop',
-    // The desks are upstairs, over the hall: the stair doubles back, and somebody is walking about up there.
-    over:{up:'desks',stair:'stair',x:0,foot:-21,head:-29,w:1.8,knock:18,spot:p=>({x:-p.x-2.2,z:-p.z-46})},
-    rooms:{pocket:room(box(-2,2,0,4),'rubble','grit'),hall:room(box(-7,7,-17,0),'hall','grit','stone',{above:'wood'}),office:room(box(7,12,-9,-4),'chapel','wood','wood',{above:'wood'}),store:room(box(-13,-7,-15,-9),'tile','tile','tile'),stair:room(box(-2.2,2.2,-29,-17),'stair','stone'),desks:room(box(-16,4,-43,-29),'archive','wood','wood'),ramp:room(box(-16,-11,-51,-43),'tunnel','stone')},
-    doors:[{a:'stair',b:'desks',x:0,z:-29,dir:'ns',w:1.8},{a:'desks',b:'ramp',x:-13.6,z:-43,dir:'ns',w:1.8},{a:'pocket',b:'hall',x:0,z:0,dir:'ns',w:1,high:.7},{a:'hall',b:'office',x:7,z:-6.5,dir:'ew',w:1.4},{a:'hall',b:'store',x:-7,z:-12,dir:'ew',w:1.4},{a:'hall',b:'stair',x:0,z:-17,dir:'ns',w:2}],
-    props:[{...box(-3.6,-1.2,-9.2,-7.6),mat:'stone'},{...box(2.4,4.2,-13.4,-12),mat:'stone'},{...box(-4.6,-3,-40,-32),mat:'wood',occ:.75},{...box(-10.6,-9,-40.4,-31),mat:'wood',occ:.75}],
-    patches:[{...box(-9,-4.6,-34,-29),floor:'glass'},{...box(-16,-10.6,-37,-34),floor:'glass'}],
-    sounds:[{n:'ns_pipe_drip',x:4.5,z:-3,y:-1,g:.35,ref:2},{n:'pipe_steam',x:-6.4,z:-4,y:.4,g:.42,ref:2.2},{n:'draft',x:-13.6,z:-50,y:1,g:0.17,ref:7},{n:'ward_clock',x:3.4,z:-41,y:.6,g:.6,ref:4},{n:'gust',x:-13.6,z:-50.6,y:2,g:.16,ref:5},{n:'chapel_drops',x:-11,z:-13,y:-1,g:.6,ref:2.6},{n:'ward_clock',x:11.4,z:-5,y:.6,g:.7,ref:3}],
-    items:[stone('tin',10.6,-7.6,2),stone('gravel',-11.4,-10.4,2)],
-    guards:[{id:'dunn',who:'dunn',x:.6,z:-27,off:true,keys:1,pitch:1.06,speed:1.15,grace:1,air:'wha'},{id:'listener',who:'charlie',x:1.5,z:-20.4,off:true,silent:true,mute:true,deaf:true},{id:'night',who:'brute',air:'whb',tread:.8,mutter:['bm_1','bm_3'],off:true,x:-6.8,z:-36,keys:0,pitch:.86,weight:1.1,ears:.9,route:[{x:-1.4,z:-31.2},{x:-6.8,z:-31.2},{x:-6.8,z:-41.6},{x:-1.4,z:-41.6}],wait:[1.6,3]}],
-    masks:[{id:'dig',x:-.6,z:2.6,ref:9}],
-    checks:[[0,2.6,0]]};
-  L.tick=(g,dt)=>{
-    if(L.quake!==undefined&&(L.quake-=dt)<0&&!L.wardens){L.quake=rnd(13,22);g.fx(pick(['crash','grate_lifting']),{x:rnd(-6,6),z:rnd(-15,-3),room:'hall',y:1.5,g:.35,ref:4,rate:rnd(.6,.8),wet:1.2});}
-    if(L.digging){L.shovel-=dt;const m=g.masks.dig;
-      if(L.shovel<0){L.beat=(L.beat+1)%9;L.shovel=L.beat===8?3.1:.62;
-        if(L.beat<8){g.fx(L.beat%2?'crunch':'grate_lifting',{x:-.6,z:2.6,room:'pocket',y:-1,g:L.beat%2?1.6:1.15,ref:8,wet:.9,rate:rnd(.85,1.1)*(L.beat%2?.6:1.2)});L.loud=.75;}}
-      L.loud=Math.max(0,(L.loud||0)-dt);m.level=L.loud>0?1:Math.max(0,m.level-dt*2.5);}
-  };
-  L.script=async g=>{
-    const w=g.w,m=w.me,D=g.G.dunn,C=g.G.listener;
-    L.quake=9;await g.wait(3);
-    await g.finn('f_click',{urgent:true});const n=g.clicks;await g.until(()=>g.clicks>n,14);if(g.clicks>n){await g.wait(2.3);await g.finn('f_knock',{urgent:true});}
-    /* Boots overhead, long before you can climb. They come to the head of the stairs and go away again, and that is when to go up. Throw something in the hall and this one comes down to look, and passes you.
-       It is only the second place, so nobody up there catches you by ear while you are below, only by being walked into. */
-    const N=g.G.night;N.off=N.startOff=false;N.state='patrol';
-    N.onHear=n=>{if(!L.digging)return true;if(n.kind==='stone'||w.climb(n)===1||hyp(n.x-N.x,n.z-N.z)>2.1)return false;if(N.state==='search'&&!N.nearly){N.nearly=true;N.say('near');}return true;};
-    // Now it is yours for a while. Nobody comes until you have had a look round.
-    const t0=g.t;await g.until(()=>g.t-t0>16&&(m.z<-13.5||g.items.every(x=>x.gone))||g.t-t0>75,120);
-    if(m.z>-11)g.finn('f_wind',{within:5});
-    await g.until(()=>m.z<-11&&Math.abs(m.x)<6.5&&m.room==='hall'||g.t-t0>110);
-    L.wardens=true;D.off=false;D.startOff=false;D.state='script';D.brain=dt=>{if(D.state!=='script')return false;D.travel(dt,D.vel??1.15);return true;};
-    D.vel=1.15;D.way=w.route(D,{x:.4,z:-18.5});
-    const talk=g.talk([['d1_a',D]]);await g.finn('f_still',{urgent:true});await talk;await g.until(()=>!D.way.length,9);
-    // Straight towards you, and past.
-    await g.until(()=>D.state==='script'||D.state==='post',14);
-    const pass=()=>{D.state='script';const a={x:m.x+(m.x>0?-1:1)*.95,z:m.z};D.way=[...w.route(D,w.free(a.x,a.z,.25)?a:{x:m.x,z:m.z+1.1}),...w.route(w.free(a.x,a.z,.25)?a:D,{x:0,z:1.6})];};
-    pass();g.checks.push([m.x,m.z,m.h]);g.check=g.checks.length-1;
-    L.onReset=()=>{D.off=false;D.x=0;D.z=-18;D.room='stair';D.state='script';D.vel=1.15;pass();};
-    g.talk([['d1_b',D],['d1_c',D]]).catch(()=>{});
-    D.home={x:0,z:1.6,i:0};
-    await g.until(()=>(D.state==='script'&&!D.way.length||D.state==='post')&&D.room==='pocket');
-    L.onReset=()=>{D.x=-.4;D.z=1.8;D.room='pocket';D.state='post';D.off=false;L.digging=true;};
-    D.home={x:-.4,z:1.8,i:0};D.brain=()=>{L.digging=D.state==='post';if(!L.digging)g.masks.dig.level=0;return false;};D.state='post';D.route=[];
-    await g.talk([['d1_d',D]]);L.shovel=.2;L.beat=0;L.digging=true;await g.wait(3.2);
-    C.off=false;g.nudge('f_dig',7,()=>m.room==='hall');g.nudge('h_stone',24,()=>m.room==='hall'&&w.stones>0&&!g.log.some(x=>x.e==='throw'));
-    await g.until(()=>m.room==='stair'&&m.z<-18.2);g.checks.push([0,-18.4,0]);g.check=g.checks.length-1;
-    // Someone who doesn't walk, or talk, or dig.
-    for(let k=0;k<3;k++)g.fx('click3',{follow:C,y:.2,g:.8,ref:4,wet:1.2,delay:k*.30});
-    await g.wait(1.4);await g.finn('f_stairs',{urgent:true});
-    await g.until(()=>m.z<-19.6,60);g.fx('breath',{follow:C,y:.2,g:.18,ref:1.6,wet:.3,rate:.85});
-    await g.until(()=>m.room==='desks');C.off=true;g.checks.push([0,-30.4,0]);g.check=g.checks.length-1;
-    // Desks, broken glass and one man walking. Nobody helps.
-    await g.until(()=>m.room==='ramp'&&m.z<-46.5);g.own('doorc',.5);await g.wait(1);g.finn('f_out1',{urgent:true});await g.until(()=>g.heard.has('f_out1')&&!g.now&&!g.queue.length,14);await g.wait(.8);g.done();
-  };
-  return L;}});
-
-// ------------------------------------------------------------ 3. move under a louder sound
-S.push({title:'The overflow',make(){
+// ------------------------------------------------------------ 2. move under a louder sound
+S.push({title:'The overflow',id:2,make(){
   const pump=cycle(4.6,4.4,{id:'pump',x:0,z:-27,room:'basin',ref:16,loop:'pump',g:2.7,y:-1,hearRef:9,wet:1});
   // The second machine keeps other time: short breaths, long rests.
   const fan=cycle(3.4,5.2,{id:'fan',x:-6,z:-60,room:'turbine',ref:15,loop:'ns_pump_cavitation',g:.45,y:-.4,hearRef:9,wet:1});
@@ -162,43 +121,8 @@ S.push({title:'The overflow',make(){
   };
   return L;}});
 
-// ------------------------------------------------------------ 4. rooms that ring, rooms that swallow, doors, and stones
-S.push({title:'The wash house',make(){
-  const sheets=[];for(let i=0;i<3;i++)sheets.push({...box(-18.6+i*2.8,-17.6+i*2.8,i%2?-18:-14.6,i%2?-11.4:-8),mat:'cloth',occ:.5});
-  const L={least:2,rain:{hard:.5,g:2.2},way:{x:13.6,z:-20,room:'yard'},start:[0,1,0],hint:'h_stone',
-    rooms:{lobby:room(box(-3,3,-4,2),'stair','stone'),wash:room(box(-8,8,-18,-4),'tile','tile','tile'),sheets:room(box(-20,-8,-18,-8),'cloth','soft','cloth'),boiler:room(box(-22,-12,-28,-18),'boiler','grit','metal'),passage:room(box(-12,9,-22,-18),'stair','wood'),yard:{...room(box(9,15,-24,-16),'street','stone'),air:{open:'courtyard',high:7}}},
-    doors:[{a:'lobby',b:'wash',x:0,z:-4,dir:'ns',w:1.6,kind:'door'},{a:'wash',b:'sheets',x:-8,z:-13,dir:'ew',w:1.6,kind:'curtain',open:true},{a:'sheets',b:'boiler',x:-17,z:-18,dir:'ns',w:1.5,kind:'door',open:false,mat:'metal',swing:'boiler',hinge:1},{a:'boiler',b:'passage',x:-12,z:-20,dir:'ew',w:1.5,kind:'door',open:false,mat:'metal',swing:'passage',hinge:0},{a:'wash',b:'passage',x:4.5,z:-18,dir:'ns',w:1.6,kind:'door'},{a:'passage',b:'yard',x:9,z:-20,dir:'ew',w:1.6}],
-    props:[...sheets,{...box(2.6,4.6,-11.5,-10.3),mat:'tile',low:true},/* an upturned tin bath in the yard, which the rain finds for you */{...box(9.8,11.2,-23.6,-22.8),mat:'metal',low:true}],
-    patches:[{...box(-4,2,-16,-6.5),floor:'wet'}],
-    masks:[{id:'mangle',x:-18.6,z:-24.5,ref:11,loop:'ep_factory',g:2.4,hearRef:8,sound:{y:-.3}}],
-    sounds:[{n:'ns5_water_steady',x:7,z:-15,y:0,g:.35,ref:2.4},{n:'cistern_run',x:-19,z:-9,y:1,g:.6,ref:4},{n:'gust',x:14.5,z:-20,y:2,g:.6,ref:6},{n:'pipe_steam',x:-21,z:-19.5,y:.6,g:.5,ref:3},{n:'fire',x:-13.4,z:-27,y:-.8,g:.7,ref:4},{n:'drip0',x:-14,z:-9,y:-1,g:0,ref:2}],
-    items:[{id:'mangle',x:-18.6,z:-24.5,touch:'ns3_wheel_ratchet',use(g){const k=g.masks.mangle;if(k.level){return;}k.level=1;k.until=g.t+30;g.own('ns3_wheel_ratchet',.8);g.w.noise(-18.6,-24.5,40,'decoy');g.note('machine');}},stone('soap',-10,-16.6,2),stone('peg',13.5,-17.2,1)],
-    guards:[{id:'dunn',who:'dunn',x:5.4,z:-9.6,air:'wha',mutter:['d_no2'],keys:1,pitch:1.06,ears:.6,route:[{x:5.4,z:-9.6},{x:4.5,z:-16.5},{x:-6,z:-20.2},{x:4.5,z:-20.2}],wait:[1.8,3.4]},{id:'washer',who:'washer',x:3.6,z:-13.4,mute:true,deaf:true,silent:true,route:[]},{id:'gate',who:'brute',x:3.2,z:-19,keys:0,pitch:.86,weight:1.15,ears:.52,air:'huma',tone:.92,looks:[-PI/2,PI/2]}],
-    checks:[[0,1,0],[-10,-13,-PI/2,m=>m.room==='sheets'],[-13,-20,PI/2,m=>m.room==='passage'&&m.x<-6]]};
-  // The drums are bolted to the walls, so every room has them, dull in the sheets and loud by the boiler.
-  L.sounds.push(...theme('washdrum',.8,5,L.rooms,{per:{wash:.85,sheets:.9,yard:.7}}));
-  L.tick=(g,dt)=>{const k=g.masks.mangle,D=g.G.dunn;L.low=(L.low??.16)+clamp((g.now?.16:1)-(L.low??1),-dt*8,dt*1.2);for(const s of L.sounds)if(s.src)s.src.level=L.low;
-    if(k.level&&(g.t>k.until||hyp(D.x+18.6,D.z+24.5)<1.6)){k.level=0;g.fx('works_tooth0',{x:k.x,z:k.z,room:'boiler',g:1.2,ref:6});if(hyp(D.x+18.6,D.z+24.5)<4)g.bark(D,'d3_off');}
-    // It is only as loud as the doors let it be. Open one, and they hear it.
-    if(k.level&&(L.call=(L.call||0)-dt)<0){L.call=1.2;for(const id of ['dunn','gate']){const q=g.G[id];if(q.state!=='search')g.w.noise(k.x,k.z,45,'decoy');}}
-    L.sw=(L.sw??1)-dt;const m=g.w.me;if(L.sw<0){// She scrubs in fours, then wrings it out. Nowhere else has that, so it says where you are from any of the rooms.
-      const n=L.scrub=((L.scrub??-1)+1)%6;L.sw=n<4?.52:1.1;if(n<4)g.fx(n%2?'slap0':'slap3',{x:3.6,z:-14.2,room:'wash',y:-.6,g:g.now?.26:1.05,ref:6,wet:1,rate:n%2?1.15:.95});else if(n===4)g.fx('pour',{x:3.8,z:-14.2,room:'wash',y:-.6,g:g.now?.2:.8,ref:5,wet:1});}
-    if(m.room==='sheets'&&L.brush!==undefined&&m.still===0){L.brush-=dt;if(L.brush<0){L.brush=rnd(1.2,2.2);g.fx('cloth',{fix:true,x:pick([-.5,.5]),z:-.2,g:.35,wet:.05});}}else L.brush??=.8;};
-  L.onAlert=()=>{};
-  L.script=async g=>{
-    const m=g.w.me,D=g.G.dunn,A=g.G.washer,rest=D.route;D.route=[rest[0]];D.state='post';D.hushed=true;
-    await g.wait(1.6);
-    // Their talk is there for anyone who creeps close enough to hear it.
-    const tea=g.talk([['d3_a',D,{g:2.3,gap:.5}],['w3_a',A,{g:1.5,ref:6,gap:11}],['d3_b',D,{g:1.7,gap:.5}],['w3_b',A,{g:1.5,ref:6,gap:10}],['d3_c',D,{g:1.7,gap:.9}],['w3_c',A,{g:1.5,ref:6}]]);
-    await tea;await g.wait(5);D.hushed=false;D.route=rest;D.home.i=1;D.i=1;if(D.state==='post')D.state='patrol';
-    D.bark=(k)=>k==='stone'&&g.masks.mangle.level?'d3_run':undefined;
-    await g.until(()=>m.room==='sheets'||m.room==='passage'||g.t>95);g.nudge('f3_stone',10,()=>!g.log.some(x=>x.e==='throw'));
-    await g.until(()=>m.room==='yard'&&m.x>11);await g.until(()=>!g.now,4);if(D.room!=='yard')await g.radio(D,['ra_6','da_6']);await g.wait(1);g.done();
-  };
-  return L;}});
-
-// ------------------------------------------------------------ 5. still water at night: everything carries, unless you are under it
-S.push({title:'The lake',make(){
+// ------------------------------------------------------------ 3. still water at night: everything carries, unless you are under it
+S.push({title:'The lake',id:4,make(){
   const L={least:2,start:[0,2.4,0],hint:'h_water',way:{x:25,z:-74,room:'steps'},
     rooms:{arch:room(box(-2,2,0,4),'stair','stone'),lake:room(box(-16,16,-230,0),'lake','deep','stone'),gate:room(box(16,23,-75.6,-72.4),'tunnel','wet'),steps:room(box(23,27,-76,-72),'stair','stone')},
     doors:[{a:'arch',b:'lake',x:0,z:0,dir:'ns',w:2},{a:'lake',b:'gate',x:16,z:-74,dir:'ew',w:2.4},{a:'gate',b:'steps',x:23,z:-74,dir:'ew',w:1.8}],
@@ -223,8 +147,8 @@ S.push({title:'The lake',make(){
   };
   return L;}});
 
-// ------------------------------------------------------------ 6. the bell, the biggest room there is
-S.push({title:'The Lantern House',make(){
+// ------------------------------------------------------------ 4. the bell, the biggest room there is
+S.push({title:'The Lantern House',id:5,make(){
   const pews=[];for(let z=-14;z>-38;z-=6)for(const s of [-1,1])pews.push({...box(s<0?-7.4:2.2,s<0?-2.2:7.4,z-.6,z+.6),mat:'wood',occ:.35});
   const L={least:2,way:{x:0,z:-52,room:'gallery'},start:[0,1,0],hint:'h_cover',
     rooms:{porch:room(box(-4,4,-6,2),'chapel','stone','wood'),nave:room(box(-11,11,-44,-6),'nave','stone'),chapel:room(box(11,16,-22,-15),'chapel','soft','cloth'),gallery:room(box(-4,4,-53,-44),'stair','wood','wood')},
@@ -258,8 +182,8 @@ S.push({title:'The Lantern House',make(){
   };
   return L;}});
 
-// ------------------------------------------------------------ 7. a room that carries a whisper from one side to the other
-S.push({title:'The whispering dome',make(){
+// ------------------------------------------------------------ 5. a room that carries a whisper from one side to the other
+S.push({title:'The whispering dome',id:6,make(){
   const A={x:-7,z:-8},B={x:7,z:-21};
   const L={least:0,stones:0,way:{x:8,z:-59,room:'end'},start:[0,1.4,0],hint:g=>g.w.me.room==='dome'?'f5_focus':'h_stop',domes:[{x:0,z:-14.5,r:14}],curves:[{x:0,z:-14.5,r:12.2}],
     rooms:{hall:room(box(-2,2,-2,3),'archive','soft','cloth'),dome:{...room(box(-12,12,-27,-2),'dome','tile','stone'),round:true},side:room(box(12,16,-18,-12),'chapel','wood','wood'),north:room(box(-2,2,-35,-27),'stair','stone'),cloister:{...room(box(-12,12,-53,-35),'marble','tile'),air:{secs:0.9}},end:room(box(5,11,-61,-53),'chapel','wood','wood')},
@@ -290,8 +214,8 @@ S.push({title:'The whispering dome',make(){
   };
   return L;}});
 
-// ------------------------------------------------------------ 8. no echo at all: only what makes a sound is there
-S.push({title:'The quiet room',make(){
+// ------------------------------------------------------------ 6. no echo at all: only what makes a sound is there
+S.push({title:'The quiet room',id:7,make(){
   const L={least:0,stones:0,start:[0,1.6,0],hint:'f_dead_in',end:{x:0,z:-51},silentClicks:true,
     rooms:{lobby:room(box(-2,2,-3,3),'stair','stone'),quiet:room(box(-9,9,-45,-3),'dead','mesh','cloth'),back:room(box(-2,2,-53,-45),'stair','stone')},
     doors:[{a:'lobby',b:'quiet',x:0,z:-3,dir:'ns',w:1.6},{a:'quiet',b:'back',x:0,z:-45,dir:'ns',w:1.6}],
@@ -317,8 +241,8 @@ S.push({title:'The quiet room',make(){
   };
   return L;}});
 
-// ------------------------------------------------------------ 9. someone who does to you what you do to walls
-S.push({title:'The Listener',make(){
+// ------------------------------------------------------------ 7. someone who does to you what you do to walls
+S.push({title:'The Listener',id:8,make(){
   const shelves=[];const rows=[[-9,-10,4],[-14,-4,10],[-19,-10,3],[-24,-3,10],[-29,-10,4]];
   for(const [z,a,b] of rows)shelves.push({...box(a,b,z-.4,z+.4),mat:'paper',occ:.75});
   shelves.push({...box(6.8,7.6,-12.2,-7),mat:'paper',occ:.75},{...box(-7.6,-6.8,-22.5,-15.5),mat:'paper',occ:.75},{...box(1,1.8,-18.1,-15.6),mat:'paper',occ:.75});
@@ -366,77 +290,8 @@ S.push({title:'The Listener',make(){
   };
   return L;}});
 
-// ------------------------------------------------------------ 10. a tank that rings for half a minute: make the noise, then hide in it
-S.push({title:'The tank',make(){
-  const bar=(id,x,z)=>({id,x,z,touch:'bolt_strike1',use(g){g.fx('ep_hatch',{x,z,room:'tank',y:-.4,g:1.3,ref:6,wet:1.3,rate:.7});L.bang(g,x,z);}});
-  const L={least:3,start:[0,2.6,0],hint:'h_tank',way:{x:0,z:-70,room:'out'},
-    rooms:{hatch:room(box(-2,2,0,4),'pipe','metal','metal'),tank:room(box(-10,10,-60,0),'tank','metal','metal'),out:room(box(-2,2,-72,-60),'cloth','soft','cloth')},
-    doors:[{a:'hatch',b:'tank',x:0,z:0,dir:'ns',w:1.6},{a:'tank',b:'out',x:0,z:-60,dir:'ns',w:1.8}],
-    props:[],masks:[{id:'ring',x:0,z:-30,room:'tank',ref:9}],
-    sounds:[{n:'drip0',x:0,z:-30,y:-1,g:0,ref:2}],
-    items:[bar('bar0',1.6,-1.6),bar('bar1',-3,-21),bar('bar2',3,-41)],
-    guards:[{id:'one',who:'brute',air:'whb',x:-6,z:-26,keys:0,pitch:.86,weight:1.1,ears:1.15,route:[{x:-6,z:-28},{x:6,z:-28}],wait:[2,4]},{id:'two',who:'brute',air:'huma',x:6,z:-50,keys:2,pitch:.96,ears:1.15,route:[{x:6.5,z:-50},{x:-6.5,z:-50}],wait:[2,4]}],
-    checks:[[0,2.6,0],[-2,-20,0,m=>m.z<-19.5],[2,-40,0,m=>m.z<-39.5]]};
-  // Your boot on the plates will do, if there is nothing better to hit. It rings for less.
-  L.stamp=g=>{const m=g.w.me;if(m.room!=='tank'||g.t<(L.stampAt||0))return;L.stampAt=g.t+1.2;g.fx('bolt_strike1',{x:m.x,z:m.z,room:'tank',y:-1.5,g:1.2,ref:4,wet:1.3,rate:.6});L.bang(g,m.x,m.z,.62);};
-  L.bang=(g,x,z,v=1)=>{const k=g.masks.ring;k.x=x;k.z=z;k.level=Math.max(k.level,v);L.hits=(L.hits||0)+1;g.note('bang');
-    if((L.said||0)<g.t){L.said=g.t+16;const q=g.G[L.hits%2?'one':'two'];if(q.state==='patrol'&&!g.now)g.bark(q,g.cycle(['b_tank','b_tank2']));}};
-  L.onStone=(g,s)=>{if(s.room==='tank')L.bang(g,s.x,s.z);};
-  L.tick=(g,dt)=>{const k=g.masks.ring;k.level*=Math.exp(-dt/5);if(k.level<.02)k.level=0;
-    if((L.drip=(L.drip??2)-dt)<0){L.drip=rnd(5,9);g.fx(pick(['drip0','drip1']),{x:rnd(-8,8),z:rnd(-55,-4),room:'tank',y:-1.4,g:.8,ref:5,wet:1.2});}
-    if(L.hits&&!L.more&&g.failsHere>0&&k.level&&k.level<.24){L.more=true;g.finn('f_tank_more',{within:5});}};
-  L.onReset=g=>{g.masks.ring.level=0;};
-  L.script=async g=>{
-    const m=g.w.me;for(const q of [g.G.one,g.G.two])q.onHear=n=>n.kind==='stone'||n.kind==='decoy'; // it comes from everywhere
-    await g.wait(1);await g.radio({...g.G.one,who:'brute',x:-3,z:-14,room:'tank',state:'patrol'},['ra_5']);await g.wait(.6);await g.finn('f_tank_in',{urgent:true});
-    await g.until(()=>m.room==='out'&&m.z<-63);await g.wait(.6);await g.until(()=>m.z<-68,14);await g.wait(.6);g.done();
-  };
-  return L;}});
-
-// ------------------------------------------------------------ 11. make your own cover
-S.push({title:'Make some noise',make(){
-  const mk=(id,x,z,loop,room,g=.75)=>({id,x,z,room,ref:13,loop,g,hearRef:8,level:0});
-  const start=(id)=>(g,it)=>{const k=g.masks[id];if(k.level)return;k.level=1;k.until=g.t+24;g.own('ns3_wheel_ratchet',.9);g.din=g.t+1.3;/* they speak once the lever has stopped */g.w.noise(k.x,k.z,45,'decoy');g.note('machine',{id});L.queue.push(id);};
-  const L={least:1,way:{x:6,z:-53,room:'out'},start:[0,3.5,0],hint:'h_machine',queue:[],
-    rooms:{cell:room(box(-2,2,1,5),'chapel','stone','metal'),press:room(box(-8,8,-14,1),'works','stone','metal'),engine:room(box(-8,8,-31,-14),'boiler','metal','metal'),loft:room(box(-8,8,-46,-31),'stair','wood','wood'),out:{...room(box(4,8,-54,-46),'marble','stone'),air:{secs:0.7}}},
-    doors:[{a:'cell',b:'press',x:0,z:1,dir:'ns',w:1,high:.8},{a:'press',b:'engine',x:5,z:-14,dir:'ns',w:1.7,kind:'door',open:false,mat:'metal',swing:'engine',hinge:0},{a:'engine',b:'loft',x:-5,z:-31,dir:'ns',w:1.7,kind:'door',open:false,swing:'loft',hinge:1},{a:'loft',b:'out',x:6,z:-46,dir:'ns',w:1.7}],
-    props:[{...box(-2.2,2.4,-9,-6.4),mat:'metal',occ:.5},{...box(-3,3,-25,-20.5),mat:'metal',occ:.5},{...box(-1.5,2,-40,-36.5),mat:'wood',occ:.5}],
-    patches:[{...box(-8,-6,-31,-14),floor:'soft'},{...box(-8,-3.6,-34,-29.6),floor:'soft'},{...box(2,8,-37,-33),floor:'glass'}],
-    masks:[mk('press',-6.4,-10.5,'ep_factory','press'),mk('engine',6.4,-27,'ns_pump_cavitation','engine'),mk('wheel',-6.6,-42,'grind','loft',.55)],
-    sounds:[{n:'ep_alarm_distant',x:0,z:-13,y:4,g:.45,ref:6,room:'press'},{n:'ep_alarm_distant',x:0,z:-45,y:3,g:.4,ref:6,room:'loft'},{n:'pipe_steam',x:7.5,z:-17,y:.4,g:.4,ref:2.5},{n:'roller_0',x:-7,z:-3,y:0,g:.5,ref:4},{n:'ns4_chain_tension',x:7,z:-39,y:2,g:.5,ref:4},{n:'draft',x:6,z:-53,y:1,g:0.15,ref:7}],
-    items:[{id:'press',x:-6.4,z:-10.5,touch:'works_tooth0',use:start('press')},{id:'engine',x:6.4,z:-27,touch:'works_tooth1',use:start('engine')},{id:'wheel',x:-6.6,z:-42,touch:'works_tooth2',use:start('wheel')},stone('bolt',7,-4,2),stone('nut',-7.2,-28.6,1)],
-    guards:[{id:'dunn',who:'dunn',air:'wha',mutter:['dm_2','d_no2'],x:0,z:-17.5,keys:1,pitch:1.06,route:[{x:5,z:-16.5},{x:-4.5,z:-18}],wait:[1,2]},{id:'gate1',who:'brute',air:'snuffle',loud:1.5,x:2.4,z:-12.4,keys:0,pitch:.86,weight:1.15},{id:'gate2',who:'brute',air:'whb',x:1,z:-34.6,keys:2,pitch:.94,ears:.95,route:[{x:0,z:-34.4},{x:6.6,z:-41}],wait:[2,4]},{id:'gate3',who:'brute',air:'huma',tone:.9,x:4.6,z:-44.4,keys:0,pitch:.8,weight:1.2}],
-    checks:[[0,3.5,0],[5,-15.6,0,m=>m.room==='engine'],[-5,-32.4,0,m=>m.room==='loft']]};
-  L.tick=(g,dt)=>{
-    const D=g.G.dunn;
-    // "Shut every door." So he does: any he walks through, once he is through it. It takes away whatever the open door was hiding.
-    const m=g.w.me;for(const d of g.w.doors){if(!d.swing)continue;const far=hyp(D.x-d.x,D.z-d.z);if(d.open&&far<.7&&g.failsHere<2)d.his=true;
-      if(d.his&&far>1.1){d.his=false;if(d.open&&D.state!=='alert'&&D.state!=='caught'&&hyp(m.x-d.x,m.z-d.z)>1){g.shut(d,false,D);g.note('shutBy',{by:'dunn'});}}}
-    // The shaft along the roof never stops: one slow iron tooth after another, whatever else is running.
-    if((L.shaft=(L.shaft??.5)-dt)<0){L.shaft=.95;L.cog=!L.cog;const R=g.w.me.room;if(R!=='out')g.fx(L.cog?'works_tooth1':'works_tooth2',{x:0,z:clamp(g.w.me.z-2,-45,-1),room:R==='cell'?'press':R,y:3.6,g:g.now?.22:.5,ref:5,rate:.62});}
-    for(const id of ['press','engine','wheel']){const k=g.masks[id];if(!k.level)continue;
-      if(hyp(D.x-k.x,D.z-k.z)<1.7&&D.state!=='alert'){k.fix=(k.fix||0)+dt;/* he gets quicker at it */if(k.fix>[4.5,3,2][Math.min(2,L.fixed||0)]){k.level=0;k.fix=0;L.fixed=(L.fixed||0)+1;}}
-      if(g.t>k.until)k.level=0;
-      if(!k.level){k.fix=0;g.fx('works_tooth0',{x:k.x,z:k.z,room:k.room,g:1.3,ref:7});}}
-    // Whichever is running, he goes to turn it off.
-    const on=['press','engine','wheel'].find(id=>g.masks[id].level);
-    if(on&&D.state!=='search'&&D.state!=='alert'&&D.state!=='caught'){const k=g.masks[on];D.go('search',{x:k.x+(k.x<0?.9:-.9),z:k.z},'decoy');D.job=on;}
-    // The one who guards that room goes too, which leaves his door.
-    if(on)for(const id of ['gate1','gate2','gate3']){const b=g.G[id],k=g.masks[on];if(b.state==='caught'||b.state==='alert')continue;
-      if(b.room===k.room){if(b.state!=='search')b.go('search',{x:k.x+(k.x<0?1:-1),z:k.z+(id==='gate2'?.9:2)},'decoy');else if(!b.way.length)b.timer=Math.min(b.timer,3);}
-      else if(b.state==='search'&&b.why==='decoy'){b.state='post';b.way=[];}}
-  };
-  L.onReset=g=>{for(const id of ['press','engine','wheel'])g.masks[id].level=0;/* he starts by walking away from where you are put back */const D=g.G.dunn;D.i=1;L.fixed=0;for(const d of g.w.doors)d.his=false;};
-  L.script=async g=>{
-    const m=g.w.me,D=g.G.dunn;let n=0;
-    D.bark=k=>k==='stone'?(g.masks.press.level||g.masks.engine.level||g.masks.wheel.level?['d7_a',0,'d7_b',0,'d7_c'][n++%5]:undefined):undefined;
-    await g.wait(1);const s=g.now=g.speak('e7_a',{x:0,z:-12,room:'press',g:1.6,ref:9});await g.until(()=>g.t>=s.end+.3);g.now=null;await g.wait(5);await g.finn('f7_in',{urgent:true});
-    await g.until(()=>m.room==='out'&&m.z<-51);await g.wait(.8);g.done();
-  };
-  return L;}});
-
-// ------------------------------------------------------------ 12. no cover at all
-S.push({title:'Quiet',make(){
+// ------------------------------------------------------------ 8. no cover at all
+S.push({title:'Quiet',id:11,make(){
   const L={stones:0,start:[0,1.5,0],end:{x:0,z:-44},hint:'h_stop',breath:true,rain:{hard:.5,g:2.2},
     rooms:{door:room(box(-2,2,-2,3),'cloth','soft','cloth'),great:{...room(box(-10,10,-32,-2),'marble','tile','stone'),air:{secs:1.5}},street:room(box(-6,6,-48,-32),'street','grit')},
     doors:[{a:'door',b:'great',x:0,z:-2,dir:'ns',w:1.6},{a:'great',b:'street',x:0,z:-32,dir:'ns',w:2}],

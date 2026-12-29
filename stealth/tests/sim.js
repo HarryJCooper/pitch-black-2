@@ -11,7 +11,7 @@ const mixer=()=>({clips:Object.fromEntries(Object.entries(ready).map(([k,v])=>['
 const [,,which='all',seeds=3,verbose]=process.argv;
 if(process.env.KEEN)ctx.W.keen=+process.env.KEEN;
 (async()=>{
-  let bad=0;const list=which==='all'?[...Array(12).keys()]:which.split(',').map(Number),T=[];
+  let bad=0;const list=which==='all'?[...Array(ctx.Hush.levels.length).keys()]:which.split(',').map(Number),T=[];
   for(const i of list)for(let s=1;s<=seeds;s++){
     ctx.W.seed(s*7919+i);const g=new ctx.Hush.Game({mixer:mixer(),lines,store:{stones:i>1?2:0,boots:i>2?.6:1}}),p=new ctx.Player(g,JSON.parse(process.env.BOT||'{}'));
     let done=false,err=null;g.load(i).then(()=>done=true,e=>err=e);const dt=1/30;

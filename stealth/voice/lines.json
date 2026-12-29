@@ -630,5 +630,37 @@
  "da_6": [
   "dunn",
   "Boathouse. I've not finished my tea, ma'am."
+ ],
+ "fa_keep": [
+  "finn",
+  "Keep hold of my voice!"
+ ],
+ "fa_heard": [
+  "finn",
+  "I can hear you moving! That's it! Come on!"
+ ],
+ "fa_up": [
+  "finn",
+  "That's you, isn't it? I'm right above you. Find the stairs."
+ ],
+ "fa_stone": [
+  "finn",
+  "He's sat on the stairs. Throw a stone. Send him off."
+ ],
+ "fa_go": [
+  "finn",
+  "There's a ladder behind me, down to the drains. Go. I'm with you."
+ ],
+ "ra_7": [
+  "examiner",
+  "Dunn. Turbine hall. Then you may sit down."
+ ],
+ "da_7": [
+  "dunn",
+  "Sit down. Yes, ma'am. Thank you, ma'am."
+ ],
+ "dm_5": [
+  "dunn",
+  "Oh, that's better."
  ]
 }

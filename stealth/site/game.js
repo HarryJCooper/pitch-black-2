@@ -120,7 +120,7 @@ class Game{
     if(f!=='wet'&&f!=='deep')for(let i=1;i<4;i++)this.fx(f==='metal'?'bolt_strike1':'lw_throw',{...at,x:s.x+rnd(-.5,.5),z:s.z+rnd(-.5,.5),delay:.16*i+rnd(0,.05),g:(f==='soft'||f==='mud'?.05:.9)/(i*1.6),ref:7,wet:.8,rate:1.3+i*.12});
     // In a place that rings, the ring covers you too, for as long as you can hear it.
     const T=w.rings(s.room),A=this.masks.after;if(A&&T>1.2&&(RING[f]||12)>8)Object.assign(A,{x:s.x,z:s.z,level:Math.min(1,T/3),last:T*.7});
-    w.noise(s.x,s.z,RING[f]||12,'stone');this.L.onStone?.(this,s);
+    w.noise(s.x,s.z,(RING[f]||12)*(this.L.ring||1),'stone');this.L.onStone?.(this,s);
   }
   use(){
     const w=this.w,m=w.me;let best=null,bd=2.2;
