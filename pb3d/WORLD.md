@@ -70,7 +70,7 @@ A bare timber floor stops speech by about 45 dB and a concrete one by about 53 i
 
 ## Somebody to follow
 
-`guide: true` on a sound makes it something to walk towards. It comes from the way you would go on foot to reach it, a couple of metres ahead: down the middle of the next doorway, round the pillar, to the foot of the stairs. It never comes from the wall it happens to be behind.
+`guide: true` on a sound makes it something to walk towards. It comes from the way you would go on foot to reach it, a couple of metres ahead: down the middle of the next doorway, round the pillar, to the foot of the stairs. It never comes from the wall it happens to be behind. It keeps to one way until another is a metre shorter, slides round corners, and never changes by more than 1.5 dB at once. If you call `space.lead` yourself, pass the same object for the voice every time: that is where it remembers its way.
 
 ```js
 world.play('clicks', {follow: listener, guide: true, clear: true});
@@ -82,7 +82,7 @@ world.play('clicks', {follow: listener, guide: true, clear: true});
 - With `storey` on the sound it leads to the foot of the nearest way up, then up the flight, then on. While the player is climbing, set the sound's `storey` to how much of the climb is left; the maps can change over anywhere on the stairs. It gets some dB quieter or louder as you step off, when the walls up there start to count.
 - Guards don't follow it. `hears` still gives them the truth.
 
-In `tests/follow.cjs` a walker who can't see goes towards the voice and does nothing else, wrong by up to 20 degrees each time. They reach an ordinary voice from 26 of 75 hidden places, and one with `guide` from all 75. In `tests/climb.cjs` they start a floor below, and find it 60 times out of 60.
+In `tests/follow.cjs` a walker who can't see goes towards the voice and does nothing else, wrong by up to 20 degrees each time. They reach an ordinary voice from 26 of 75 hidden places, and one with `guide` from 74 or all 75. In `tests/climb.cjs` they start a floor below, and find it 60 times out of 60.
 
 ## Clicks that show you the room
 
