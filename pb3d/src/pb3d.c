@@ -104,7 +104,14 @@ static void fir(const float*x,const float*c0,const float*c1,int taps,int still,f
   for(int n=0;n<B;n++){ float u=(n+1)/(float)B; o[n]+=s[n]*u+t[n]*(1-u); }
 }
 /* one echo: the three rings in the shares that its walls leave */
-static void mix(Src*s,Echo*e,float from,float to,const float*r,float*o){ memset(o,0,B*4); for(int j=0;j<3;j++){ float a=e->r[j],u=(r[j]-a)/B; if(a==0&&r[j]==0) continue; float t[B]; tap2(s->ring[j],s->wr,from,to,t); for(int n=0;n<B;n++) o[n]+=t[n]*(a+u*(n+1)); } }
+static void mix(Src*s,Echo*e,float from,float to,const float*r,float*o){ float far=fabsf(to-from);
+  if(far<1.2f||far>B*.3f){ /* a slide of under a sample a block, which is anyone walking, is a fade from how it was to how it will be: the same sound to within a hair, four samples at a time, all three rings at once. So is a jump */
+    int di=(int)to,dj=(int)from; float f=to-di,g=from-dj; const float*p0=s->ring[0]+RING+s->wr,*p1=s->ring[1]+RING+s->wr,*p2=s->ring[2]+RING+s->wr,*q0=p0-dj,*q1=p1-dj,*q2=p2-dj; p0-=di;p1-=di;p2-=di;
+    const float a0=r[0]*(1-f),b0=r[0]*f,a1=r[1]*(1-f),b1=r[1]*f,a2=r[2]*(1-f),b2=r[2]*f; int same=far<1e-4f&&!memcmp(r,e->r,sizeof e->r);
+    if(same){ for(int n=0;n<B;n++) o[n]=p0[n]*a0+p0[n-1]*b0+p1[n]*a1+p1[n-1]*b1+p2[n]*a2+p2[n-1]*b2; return; }
+    const float*k=e->r,c0=k[0]*(1-g),d0=k[0]*g,c1=k[1]*(1-g),d1=k[1]*g,c2=k[2]*(1-g),d2=k[2]*g;
+    for(int n=0;n<B;n++){ float u=(n+1)*(1.f/B); float x=p0[n]*a0+p0[n-1]*b0+p1[n]*a1+p1[n-1]*b1+p2[n]*a2+p2[n-1]*b2, y=q0[n]*c0+q0[n-1]*d0+q1[n]*c1+q1[n-1]*d1+q2[n]*c2+q2[n-1]*d2; o[n]=y+(x-y)*u; } return; }
+  memset(o,0,B*4); for(int j=0;j<3;j++){ float a=e->r[j],u=(r[j]-a)/B; if(a==0&&r[j]==0) continue; float t[B]; tap2(s->ring[j],s->wr,from,to,t); for(int n=0;n<B;n++) o[n]+=t[n]*(a+u*(n+1)); } }
 static void put(float*ring,int wr,const float*x){ memcpy(ring+wr,x,B*4); memcpy(ring+wr+RING,x,B*4); }
 /* in -> out[0..B) left, out[B..2B) right; echoes and width -> shared directions of this group. half: which of two buffers to fill, alternating
    every block; the host plays the other. Returns 0 once the sound has rung out. */

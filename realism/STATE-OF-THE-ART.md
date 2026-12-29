@@ -1,8 +1,8 @@
 # How we compare with the best
 
-Written 28 December 2026 at engine 2.7, and our own column brought up to 2.14 on 29 December. What others do comes from their own papers and documentation. We have not run their engines beside ours, so nothing here says that one sounds better than another. "Not found" means their pages that we read did not say.
+Written 28 December 2026 at engine 2.7, and our own column brought up to 2.20 on 29 December. What others do comes from their own papers and documentation. We have not run their engines beside ours, so nothing here says that one sounds better than another. "Not found" means their pages that we read did not say.
 
-| | Purple Jam 2.14 | liveRAZR (Oldenburg, 2025) | RoomAcoustiC++ (Surrey) | Steam Audio (Valve) | Meta Acoustic Ray Tracing |
+| | Purple Jam 2.20 | liveRAZR (Oldenburg, 2025) | RoomAcoustiC++ (Surrey) | Steam Audio (Valve) | Meta Acoustic Ray Tracing |
 |---|---|---|---|---|---|
 | Runs on | A web page, phone included | A strong desktop processor | C++ library | Game engines | Game engines, headsets |
 | Shape of places | Boxes, pillars, doorways, round rooms | Boxes | Any | Any | Any |
@@ -15,6 +15,7 @@ Written 28 December 2026 at engine 2.7, and our own column brought up to 2.14 on
 | Whispering galleries, focusing domes, lakes, tanks | Yes | Not found | Not found | Only as far as rays find them | Only as far as rays find them |
 | Bass that swells as you near a wall, which blind people steer by | Yes, since 2.16 | Not looked for | Not looked for | Not looked for | Not looked for |
 | Rain that lands on what the map says is there, so you can hear the place | Yes, since 2.18 | Not looked for | Not looked for | Not looked for | Not looked for |
+| Footsteps overhead, through boards or stone, and down the stairs | Yes, since 2.20, from the published ratings of floors | Not looked for | Not looked for | Not looked for | Not looked for |
 | Characters hear by the same sums | Yes | Not found | Not found | Not found | Not found |
 | Checked against real rooms, published | Yes, this folder | Yes, with listeners | Not found | Not found | By others |
 

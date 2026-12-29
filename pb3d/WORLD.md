@@ -45,6 +45,25 @@ yard: {x: [-10, 10], z: [4, 24], high: 12, open: 'courtyard', wall: 'brick', flo
 
 A place at least 7 times as long as it is wide and high carries sound along its walls, so somebody far down a tunnel is louder than they would be in a hall.
 
+## Upstairs and down
+
+Give a sound `storey: 1` and it is on the floor above, over the point `x, z` of the map you already have. `-1` is the floor beneath. The map stays flat: nothing else needs to change.
+
+```js
+world.play('boot', {x: 2, z: -3, storey: 1, impact: true});    // somebody walking overhead
+world.play(line, {follow: guard, storey: 1});                  // and talking
+world.load({rooms: {hall: {…, above: 'wood'}}, stairs: [{x: -3, z: -4, w: 1.2, top: {x: -3, z: -1}}], …});
+```
+
+- `impact: true` is for anything that strikes the floor: footsteps, a dropped cup, furniture. On boards it comes through as a thud, on stone the knock itself comes through, and on carpet only the bass does. Without it a sound is in the air up there, and comes through faint and muffled.
+- `above` on a room says what the floor overhead is made of, and `below` the one under yours: `wood`, `stone` or `carpet`. Leave them out and the roof and the floor are used.
+- `stairs` are where the storeys meet, and sound comes down them: `x, z` is the foot, `top` the head, `to: -1` for a flight that goes down. Without any, everything comes through the ceiling.
+- **Climbing.** Set `s.storey` to anything between 0 and 1 for somebody on the stairs, .5 half way. Move `s.x` and `s.z` as well, and change nothing else as they arrive. Their footsteps fade out of the ceiling over the first few steps and come from the stairs after that.
+- **Guards hear it too**: `world.hears({x, z, storey: 1}, {from: {x, z, impact: true}})` is somebody upstairs listening to your footstep.
+- Put footsteps and the voice of one person in separate sounds, as only the feet are `impact`.
+
+A bare timber floor stops speech by about 45 dB and a concrete one by about 53 in a laboratory, which would leave a game with silence, so ours let more through. How a footstep comes through is drawn from the ratings of such floors, not from a recording, and nobody has judged it by ear.
+
 ## Rain
 
 Rain lets a blind person hear the shape of a place all at once: the path, the hedge, the car, the roof overhead. `rain.js` (load it after `world.js`) does this from the map you already have.
