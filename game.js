@@ -1182,12 +1182,12 @@ async function easeDoor({near,far,posts,cover,beyond,hint=null,aid='nr_door_hing
 registerMode('road',[['F','Forward'],['B','Back']],{space:'F',ArrowUp:'F',ArrowDown:'B'});
 const ROAD=['quad','quad_hard','quad_slide0','quad_slide1','slap0','catch_breath','heart','bump','cloth','lw_market',...V('nr_road_wait','nr_road_middle')];
 const ROADWAY={start:0,near:-3.2,middle:-5.3,far:-7.4,end:-10.2,half:1.35,long:2.4};
-async function crossRoad({beyond='lw_market',room=[.35,.05,8000,.012],speed=2.2}={}){
+async function crossRoad({beyond='lw_market',room=[.35,.05,8000,.012],speed=2.2,hint='nr_road_wait',beside=false}={}){
   const w=S.world={part:'a',phase:'road',area:'Patrol road',near:null},q=w.road={cars:[],falls:0,z:0,safe:0};
   put(0,0,0);PB.map=null;PB.setRoom(...room);S.area='Patrol road';
   const ahead=play(beyond,{x:0,z:-30,g:.55,ref:9,wet:.05,loop:true,skipMap:true});
   const lanes=[{z:ROADWAY.near,way:-1,next:now()+.4},{z:ROADWAY.far,way:1,next:now()+2.6}];
-  let busy=false,done=false,step=0,foot=1,twin=false;
+  let busy=false,done=false,step=0,foot=1,twin=false,his=-.3,hisStep=0,hisFoot=1;   // his: how far someone at your side has walked
   const floor=z=>z>ROADWAY.near+1.9||z<ROADWAY.far-1.9?'stone':Math.abs(z-ROADWAY.middle)<.75?'metal':'grit';
   const safe=z=>z>ROADWAY.near+ROADWAY.half?0:Math.abs(z-ROADWAY.middle)<.75?ROADWAY.middle:null;
   const knocked=async car=>{
@@ -1199,7 +1199,7 @@ async function crossRoad({beyond='lw_market',room=[.35,.05,8000,.012],speed=2.2}
     for(const l of lanes)if(t>l.next&&!done){
       // Now and then a second one follows close behind the first.
       const v=rnd(12,14.5)/soft();twin=!twin&&Math.random()<.3;l.next=t+(twin?1.25:rnd(3.6,6.6)*soft());
-      const src=play(pick(['quad','quad_hard']),{x:-l.way*58,z:l.z,y:-.7,g:1.35,ref:6,wet:.08,loop:true,mode:'poi',skipMap:true,rate:rnd(.88,1.12),priority:'critical'});
+      const src=play(pick(['quad','quad_hard']),{x:-l.way*58,z:l.z,y:-.7,g:1.9,ref:3.2,wet:.08,loop:true,mode:'poi',skipMap:true,rate:rnd(.88,1.12),priority:'critical'});
       q.cars.push({x:-l.way*58,z:l.z,way:l.way,v,src});}
     for(const c of [...q.cars]){c.x+=c.way*c.v*dt;c.src.x=c.x;if(c.x*c.way>62){c.src.stop(.3);q.cars.splice(q.cars.indexOf(c),1);}}
     if(busy||done)return;
@@ -1207,12 +1207,14 @@ async function crossRoad({beyond='lw_market',room=[.35,.05,8000,.012],speed=2.2}
     if(go){const z=Math.min(0,me.z-go*speed*dt),d=Math.abs(z-me.z);me.z=q.z=z;step-=d;
       if(step<=0&&d){step=.74;footstep(foot,{surface:floor(z),g:.95,wet:.05});foot=-foot;}}
     else step=Math.min(step,.2);
+    if(beside){const to=me.z-.5,d=Math.min(1.12*speed*dt,Math.abs(to-his));his+=Math.sign(to-his)*d;hisStep-=d;
+      if(hisStep<=0&&d>.001){hisStep=rnd(.76,.86);hisFoot=-hisFoot;fx('step'+Math.floor(rnd(0,5)),{x:-.85+hisFoot*.1,z:his,y:-1.4,g:.55,ref:3.3,wet:.05,mode:'poi',skipMap:true});}}
     const s=safe(me.z);if(s!==null)q.safe=s;
     const hit=q.cars.find(c=>Math.abs(c.z-me.z)<ROADWAY.half&&Math.abs(c.x-me.x)<ROADWAY.long);if(hit){knocked(hit);return;}
     if(me.z<=ROADWAY.end)done=true;
   });
   S.aid='nr_road_wait';
-  try{await wait(2.4);await say('nr_road_wait');mode('road');await until(()=>done);mode('none');await wait(.6);}
+  try{await wait(2.4);if(hint)await say(hint);mode('road');await until(()=>done);mode('none');await wait(.6);}
   finally{done=true;off();for(const c of q.cars)c.src.stop(.9);ahead.stop(.8);mode('none');S.aid=S.area=S.world=null;put(0,0,0);}
 }
 PB.easeDoor=easeDoor;PB.crossRoad=crossRoad;PB.roadway=ROADWAY;PB.hinges=HINGES;   // for tests/door.cjs and tests/road.cjs
@@ -3992,7 +3994,7 @@ async function blankSide(vehicle){
 const intimate=['last_breath','last_steady','last_shift','last_reach','last_grasp','last_release',
   'last_alarm','last_glass','last_water','last_offer','last_play','last_spool','last_stop','last_case',
   'chapel_tap0','chapel_tap1','pass_tap0',...V(/^nr_knock_/,'nr_door_phone','nr_door_twice')];
-SC.push({name:'Little brother',need:()=>[...BOOTS,...V(/^e[1-57]$/,'h1','h2','h5',/^n[1-7]$/,'z1',/^c[1-6]$/,'x0','x2','x4','t2','lw_nearPerson','hf','hb','hl','hr',/^nf_rec_/,/^nf_finn_/,/^nf_charlie_/,/^nf_choose_/,/^nf_hand_/,/^nf_run_/,/^n3f_hand_/,'n3f_run_radio',/^nr_proof_/),...intimate,'radio_open','tapeon','tapehiss','mdark','vault','quad_idle','wind','captain_whistle','mbox','heart','bell2','cab','bar','ok'],async go(){
+SC.push({name:'Little brother',need:()=>[...ROAD,'ep_rail_amb','step0','step1','step2','step3','step4',...BOOTS,...V(/^e[1-57]$/,'h1','h2','h5',/^n[1-7]$/,'z1',/^c[1-6]$/,'x0','x2','x4','t2','lw_nearPerson','hf','hb','hl','hr',/^nf_rec_/,/^nf_finn_/,/^nf_charlie_/,/^nf_choose_/,/^nf_hand_/,/^nf_run_/,/^n3f_hand_/,'n3f_run_radio',/^nr_proof_/),...intimate,'radio_open','tapeon','tapehiss','mdark','vault','quad_idle','wind','captain_whistle','mbox','heart','bell2','cab','bar','ok'],async go(){
   PB.setRoom(1.8,.4,2800,.03);put(0,0);
   let room=play('vault',{mode:'bed',loop:true,g:.15});
   const c={x:-.12,z:-1.4,y:-.84,g:1.26,wet:.12},far={x:-1,z:-8.2,y:-.9,g:1.5,ref:5,wet:.34};
@@ -4074,6 +4076,8 @@ SC.push({name:'Little brother',need:()=>[...BOOTS,...V(/^e[1-57]$/,'h1','h2','h5
   if(epicFinalEscape){
     alarm.stop(.22);room.stop(.25);await epicFinalEscape(hand,recognised);
     ticks.clear();silence(.25);await wait(.30);put(0,0);PB.map=null;
+    // Out in the open again, over the patrol road with him at your side.
+    if(hand)await crossRoad({beside:true,hint:null,beyond:'ep_rail_amb'});
   }else {alarm.stop(.5);room.stop(.4);await wait(.4);}
   // Ward evidence stays in the story, but let the branch consequence arrive
   // before its coda. That reflection has different meaning after trust or after
@@ -4226,7 +4230,7 @@ const chapterFeet={
   4:[...stroll('stone','wet'),'wood'],
   5:[...stroll('metal','stone'),...allGaits('grit','soft','wet','wrapped')],
   6:[],7:stroll('metal','wood','stone'),
-  8:['stone','stone_run'],9:['stone','stone_run'],10:[...stroll('stone','metal','wood'),'wet'],
+  8:['stone','stone_run'],9:['stone','stone_run'],10:[...stroll('stone','metal','wood'),'wet','grit'],
   11:stroll('metal','wet'),12:[...stroll('stone','grit'),'metal'],
   13:[...stroll('stone','wood','soft'),'grit'],14:stroll('stone','wood','soft'),
   15:stroll('metal','wet'),16:stroll('stone','wood'),
