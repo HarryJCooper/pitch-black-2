@@ -4010,6 +4010,15 @@ async function listenHere(label,seconds,{detail=false}={}){
   mode('none');S.area=area;S.replayAction=replay;
   return !!selected||(detail&&linger);
 }
+/* Under the credits: the three bells of the first lesson ring once, left to right, and then they are yours to play. */
+registerMode('three-bells',[['L','Left bell'],['F','Middle bell'],['R','Right bell']],{ArrowLeft:'L',ArrowUp:'F',ArrowRight:'R'});
+async function threeBells(){
+  const ring=n=>{const c=play('chime'+n,{fix:true,x:(n-1)*1.5,z:n===1?-1.5:-.7,mode:'poi',ref:4,wet:.5,g:.85,invariant:true,skipMap:true});setTimeout(()=>c.stop(.5),1400);};
+  S.world={phase:'bells'};for(const n of [0,1,2]){ring(n);await wait(.62);}
+  const from=now();let last=from,rung=0;mode('three-bells');
+  while(now()-last<(rung?4:6)&&now()-from<22){let k;if((k=take(['L','F','R']))){k=k.k??k;ring('LFR'.indexOf(k));rung++;last=now();}await wait(.03);}
+  mode('none');S.world=null;await wait(.5);return rung;
+}
 async function blankSide(vehicle){
   const at={fix:true,x:.12,z:-.46,y:-.38,ref:3,wet:.03,mode:'poi'};
   fx('last_case',{...at,g:.63});
@@ -4146,6 +4155,8 @@ SC.push({name:'Little brother',need:()=>[...ROAD,'ep_rail_amb','step0','step1','
     await say('nf_hand_before',null,{gap:.38});
     fx('last_offer',{...table,x:.09,z:-.35,g:.84});await wait(.55);
     await say('h5',{...w,x:-.42,z:-.32},{gap:.44});
+    // The glass is in front of you. Drink or leave it, nobody says which.
+    S.world={phase:'glass'};if(await listenHere('Drink the water',5.5)){fx('last_water',{...table,x:.05,y:-.2,z:-.3,g:.3});await wait(1.5);fx('last_glass',{...table,x:.09,z:-.35,g:.6});await wait(.7);}S.world=null;
     room.fade(.018,.38);room.stop(.40);await wait(.56);
   }else{
     PB.setRoom(.5,.1,5000,.03);room=play('wind',{mode:'bed',loop:true,g:.12});
@@ -4222,8 +4233,9 @@ SC.push({name:'Little brother',need:()=>[...ROAD,'ep_rail_amb','step0','step1','
   play('bar',{mode:'bed',loop:true,g:0}).fade(.17,2.3);
   play('mdark',{mode:'music',loop:true,g:0}).fade(.19,2.6);
   play('cab',{x:6,z:-5,loop:true,g:.12});
-  await say('c2',b,{gap:.22});await say('c3',a,{gap:.18});
-  await say('c4',b,{gap:.20});await say('c5',a,{gap:.72});if(bellsFound().length===5){for(let n=0;n<2;n++){await tune(TUNE,{fix:true,x:n?.6:-.6,z:-1.2},.62);await wait(.5);}await wait(.8);}await say('c6',null,{gap:.18});
+  await threeBells();
+  await say('c2',b,{gap:.6});await say('c5',a,{gap:.72});   // Who made the sounds and voices is in the full credits
+  if(bellsFound().length===5){for(let n=0;n<2;n++){await tune(TUNE,{fix:true,x:n?.6:-.6,z:-1.2},.62);await wait(.5);}await wait(.8);}await say('c6',null,{gap:.18});
   if(store.get('tapes',[]).length===3){silence(.6);await wait(.7);await say('x0',null,{gap:.28});await tape(4);}
   silence(1);await wait(1);
 }});
@@ -4313,7 +4325,7 @@ const AIR={
 };
 for(const [i,places] of Object.entries(AIR)){const prior=SC[i].need,names=Object.values(places).map(p=>p[0]).filter(Boolean);SC[i].need=()=>[...new Set([...prior(),...names])];}
 /* Lines the sound report could not make out over what is going on around them. */
-for(const id of ['nr_door_private','nr_price_help','nr_les_two','nr_les_four','nr_les_finn','nr_yard_call','nr_slater_match','nr_slater_estimate','nr_slater_sharp','dr_crypt_gate','nr_flood_blood','dc_tower_testimony','nm_church_exit','l3','epc_b16','nu_c_mother','nc_w_door','epd03','seal_mark','n3c_tower_flag','nb_r05','nb_r09','da_f_chart1','nr_flood_stuck','nr_les_finn','dc_tower_testimony','nr_slater_nobody','nb_r06','nb_w09','nr_shaft_hatch','d1','nc_w_keep','nf_cap_tune','nf_learn_done'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.4);
+for(const id of ['nr_door_private','nr_price_help','nr_les_two','nr_les_four','nr_les_finn','nr_yard_call','nr_slater_match','nr_slater_estimate','nr_slater_sharp','dr_crypt_gate','nr_flood_blood','dc_tower_testimony','nm_church_exit','l3','epc_b16','nu_c_mother','nc_w_door','epd03','seal_mark','n3c_tower_flag','nb_r05','nb_r09','da_f_chart1','nr_flood_stuck','nr_les_finn','dc_tower_testimony','nr_slater_nobody','nb_r06','nb_w09','nr_shaft_hatch','d1','nc_w_keep','nf_cap_tune','nf_learn_done','nu_v_enter','nu_k_entry','nu_c_husk_pro','nr_hand_back','epc_t11','av_epc_t11_1','av_epc_t11_2','epc_t19','l4','m1','e2','epc_h2','nf_hand_water','nc_w_false_one'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.4);
 /* One steady sound under each part of the story, made by pass10/airs.py and used nowhere else. It never stops, so a few
    seconds of any chapter say which one it is. [sound, level]; the rooms above change what is laid over it. */
 const GROUND={0:['school',.5],2:['street',.5],5:['tombs',.6],20:['rubble',.5],11:['sluice',.5],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.7],4:['organ',.42],14:['clerks',.5],15:['turbine',.65],

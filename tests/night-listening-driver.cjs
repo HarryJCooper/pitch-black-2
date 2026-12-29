@@ -83,6 +83,8 @@ const run=await page.evaluate(({skip,choice,route,help,archive,stopScene,throwTe
  if(!partHandled){
  if(mode==='choice' && t>=lastChoice && t-last>1){let c=scene===10?choice:'L';if(scene===2&&G.choiceKind==='route')c=route==='courier'?'R':'L';if(scene===2&&G.choiceKind==='courier-switch')c=abandon?'R':'L';if(scene===2&&G.choiceKind==='use-clue')c=route==='seller'?'L':'R';if(scene===2&&G.choiceKind==='seller')c=help?'L':'R';tap(c);last=t;}
  if(mode==='spar'&&w?.footwork){const q=w.footwork,dx=q.x-q.playerX,dz=q.z-q.playerZ,far=Math.hypot(dx,dz)>1.3;set('R',far&&dx>.35);set('L',far&&dx<-.35);set('B',far&&dz>.35);set('F',far&&dz<-.35);}
+ if(mode==='three-bells'&&G.world){const n=G.world.played??=0;if(n<5&&t-last>.7){tap('LFRFL'[n]);G.world.played++;last=t;}}
+ if(mode==='listen'&&G.world?.phase==='glass'&&t-last>1.5){tap('Z');last=t;}
  if(mode==='doors'&&G.world?.doors){const q=G.world.doors,K=['L','F','R'],i=(q.tour??=0);   // a listen at each, then the one that is right
    if(i<3){q.since??=t;for(const k of K)set(k,k===K[i]&&t-q.since<3);if(t-q.since>3.2&&!q.open[i]){q.tour++;q.since=null;q.half=false;}}
    else for(const k of K)set(k,k===q.right);}
