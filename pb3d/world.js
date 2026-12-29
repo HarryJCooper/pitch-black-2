@@ -526,11 +526,26 @@ const PBWorld=(()=>{
     const base=wood?.65:street?.75:.55+.3*o.rough;for(let i=0;i<early;i++){const u=i/sr/pre,m=base*(1-Math.exp(-u*u)),fill=m+(1-m)*(i/early)**2;L[i]*=Math.sqrt(fill+(1-fill)*Math.min(6,l[i]));R[i]*=Math.sqrt(fill+(1-fill)*Math.min(6,h[i]))}}
   /* No two places in a room sound quite alike, not even its late sound: from one chair to the next every third of an octave moves by 1 to 4 dB in 37 real rooms. So a room has four starts, made from four places in it, and every sound is mixed from them by where it is and where you are (Source.spot). After HEAD seconds nobody can tell, and one end does for all */
   const HEAD=.4,SPOTS=[[.41,.37,.62,.66],[.27,.71,.78,.22],[.68,.24,.19,.57],[.52,.81,.36,.14],[.55,.44,.33,.81]];
-  function* ring(ctx,r){const sr=ctx.sampleRate,secs=Math.min(r.longest??9,Math.max(...r.T)*(r.outdoor?.95:.8)+.05),n=Math.ceil(secs*sr),N=r.dead||r.tank||r.even?1:4,cut=N<2||secs<HEAD*1.35?n:Math.round(HEAD*sr),from=Math.round(cut*.7),takes=[];for(let i=0;i<N;i++){takes.push(take(sr,r,n,cut,i));yield}
+  /* Echoes traced ahead of time through a detailed model of a room (trace/README.md), by name. A room with `echo: name` uses them for its late sound in place of the made-up ones.
+     await PBWorld.echoes('echoes')  reads echoes.json and echoes.bin, once, before any map is loaded */
+  const traced=new Map;async function echoes(base){const [index,bytes]=await Promise.all([fetch(base+'.json').then(r=>r.json()),fetch(base+'.bin').then(r=>r.arrayBuffer())]);keepEchoes(index,bytes);return Object.keys(index.rooms)}
+  function keepEchoes(index,bytes){for(const [name,o] of Object.entries(index.rooms))traced.set(name,{rate:index.rate,parts:o.parts.map(([at,n,g])=>({n,g,pcm:new Int16Array(bytes,at,n*2)}))})}
+  /* one ear of one part, at this machine's own rate */
+  function unpack(p,c,rate,sr){const x=new Float32Array(p.n),k=p.g/32767;for(let i=0;i<p.n;i++)x[i]=p.pcm[2*i+c]*k;if(rate===sr)return x;
+    const step=rate/sr,n=Math.floor(p.n/step),y=new Float32Array(n),W=16,cut=Math.min(1,1/step);for(let i=0;i<n;i++){const at=i*step,m=Math.floor(at);let v=0;for(let j=Math.max(0,m-W+1);j<=Math.min(p.n-1,m+W);j++){const u=at-j,w=Math.cos(Math.PI*u/(2*W+1))**2,q=Math.PI*u*cut;v+=x[j]*w*(Math.abs(q)<1e-6?1:Math.sin(q)/q)*cut}y[i]=v}return y}
+  /* the traced sound of one spot, as loud as the engine has worked out that this room should be at this push. Below the pitch where a small room has separate notes, rays know nothing, and the room's own notes stay */
+  function heard(sr,r,T,whole,n,nth){const p=T.parts[nth]||T.parts[0],made=make(sr,r,whole,n,nth),out=[0,1].map(c=>{const y=new Float32Array(n);y.set(unpack(p,c,T.rate,sr).subarray(0,n));return y});
+    const join=!r.open&&r.V<150?Math.min(300,2000*Math.sqrt(r.tone[3]/r.V)):0;if(!T.level||T.of!==r.E[1]+r.tone.join()+sr){T.level=level(sr,made[0],made[1])/Math.max(1e-9,mean(T,sr,n));T.of=r.E[1]+r.tone.join()+sr}
+    for(let c=0;c<2;c++){const x=out[c];for(let i=0;i<n;i++)x[i]*=T.level;if(join){const lo=made[c];for(const [d,hi] of [[x,1],[lo,0]])for(let k=0;k<2;k++)split(d,join/sr,hi);for(let i=0;i<n;i++)x[i]+=lo[i]}}return out}
+  /* loudness between 300 Hz and 5 kHz */
+  function level(sr,...ch){const a=1-Math.exp(-2*Math.PI*5000/sr),b=1-Math.exp(-2*Math.PI*300/sr);let e=0;for(const x of ch){let l=0,q=0;for(let i=0;i<x.length;i++){l+=a*(x[i]-l);q+=b*(l-q);e+=(l-q)**2}}return Math.sqrt(e/ch.length)}
+  function mean(T,sr,n){let e=0;const N=Math.min(4,T.parts.length);for(let i=0;i<N;i++)for(let c=0;c<2;c++)e+=level(sr,unpack(T.parts[i],c,T.rate,sr).subarray(0,n))**2;return Math.sqrt(e/N/2)}
+  function split(x,f,hi){const w=2*Math.PI*f,a=Math.sin(w)/Math.SQRT2,c=Math.cos(w),k=1+a,b=hi?(1+c)/2/k:(1-c)/2/k,b1=hi?-2*b:2*b,a1=-2*c/k,a2=(1-a)/k;let x1=0,x2=0,y1=0,y2=0;for(let i=0;i<x.length;i++){const v=x[i],y=b*v+b1*x1+b*x2-a1*y1-a2*y2;x2=x1;x1=v;y2=y1;y1=y;x[i]=y}}
+  function* ring(ctx,r){const sr=ctx.sampleRate,T=r.echo&&traced.get(r.echo),take=T?(sr,r,n,cut,i)=>heard(sr,r,T,n,cut,i):make,secs=Math.min(r.longest??9,Math.max(...r.T)*(r.outdoor?.95:.8)+.05),n=Math.ceil(secs*sr),N=r.dead||r.tank||r.even?1:4,cut=N<2||secs<HEAD*1.35?n:Math.round(HEAD*sr),from=Math.round(cut*.7),takes=[];for(let i=0;i<N;i++){takes.push(take(sr,r,n,cut,i));yield}
     let end=null,length=cut*N;if(cut<n){const e=take(sr,r,n,n,4);end=ctx.createBuffer(2,n-from,sr);length+=n-from;for(let c=0;c<2;c++){const x=e[c].subarray(from);for(let i=0;i<cut-from;i++)x[i]*=Math.sin(Math.PI/2*i/(cut-from));end.getChannelData(c).set(x);for(const o of takes)for(let i=from;i<cut;i++)o[c][i]*=Math.cos(Math.PI/2*(i-from)/(cut-from))}}
     const starts=[];for(let k=0;k<N;k+=2){const b=ctx.createBuffer(N>1?4:2,cut,sr);takes.slice(k,k+2).forEach((t,i)=>t.forEach((x,c)=>b.getChannelData(2*i+c).set(x)));starts.push(b)}
     return{starts,end,late:from/sr,length}}
-  function take(sr,r,whole,n,nth){
+  function make(sr,r,whole,n,nth){
     const T=r.tone,L=new Float32Array(n),R=new Float32Array(n),spot=SPOTS[nth];
     let seed=2166136261+nth*7919;for(const c of T.map(t=>t.toFixed(4)).join()+r.free)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;const rnd=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/2147483648-1};
     const bell=()=>{let u=0;for(let i=0;i<4;i++)u+=rnd();return u*.866}; /* near enough a bell curve, spread 1 */
@@ -794,6 +809,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);/* the clicks are made now, so that the first one in play costs no more than the rest */for(const k of [0,1]){const b=tongue(ctx,k);for(let i=0;i<3;i++)spreadOut(ctx,b,i)}return new World(ctx,o)}
-  return{create,World,ring,reply,wire,tongue,cutoff,version:'2.38'};
+  return{create,World,ring,echoes,keepEchoes,reply,wire,tongue,cutoff,version:'2.38'};
 })();
 globalThis.PBWorld=PBWorld;
