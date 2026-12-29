@@ -23,12 +23,12 @@ S.push({title:'The undercroft',id:0,make(){
       ...[[-41,-99],[-41,-85],[-50,-99],[-50,-85]].map(([x,z])=>({...box(x-1.2,x+1.2,z-1.2,z+1.2),mat:'stone',high:12})),{...box(-58,-56.8,-98,-84),mat:'stone',high:12}],
     patches:[{...box(8,13,-100,-64),floor:'wet'}],
     // One or two things to hear in each room, and in some of them nothing but him.
-    sounds:[{n:'sleeper0',x:-3.8,z:-5,y:-1,g:.55,ref:2},{n:'sleeper1',x:3.8,z:-8.5,y:-1,g:.5,ref:2},{n:'drip',x:12.6,z:-40.2,y:-.4,g:.7,ref:3},
+    sounds:[/* the drain in the corner by the beds: running water, close enough to know it by, a minute before you have to */{n:'water_run',x:-4.5,z:-15.5,y:-1.4,g:.5,ref:1.8,wet:1},{n:'sleeper0',x:-3.8,z:-5,y:-1,g:.55,ref:2},{n:'sleeper1',x:3.8,z:-8.5,y:-1,g:.5,ref:2},{n:'drip',x:12.6,z:-40.2,y:-.4,g:.7,ref:3},
       {n:'water_run',x:11,z:-88,y:-1.2,g:.72,ref:5,wet:.9},{n:'gust',x:-48,z:-78,y:2.4,g:.42,ref:5},
       /* the ringers live by the clock: one on the wall wherever they sleep, eat and work, and the great slow one that drives the bell, whose weights hang down through the vault */
       {n:'clock',x:-4.7,z:-12,y:.3,g:.5,ref:2.2,wet:1},{n:'clock',x:20.7,z:-23,y:.5,g:.6,ref:3,wet:1},{n:'clock',x:13.7,z:-46,y:.4,g:.55,ref:2.4,wet:1},{n:'clock',x:1.5,z:-88,y:4,g:.75,ref:7,wet:1.1,rate:.5,cut:3200},
       /* and the river goes by under every floor. Through that much stone only the deep of it comes up */
-      /* once in the open, at the scullery drain, before you reach the culvert it comes from */{n:'water_run',x:13.2,z:-44.6,y:-1.4,g:.3,ref:1.8,wet:1},{n:'river',fix:true,x:0,z:-.1,y:-2,g:.5,ref:1,wet:.4}],
+      /* once in the open, at the scullery drain, before you reach the culvert it comes from */{n:'water_run',x:13.2,z:-44.6,y:-1.4,g:.3,ref:1.8,wet:1},{n:'river',fix:true,x:0,z:-.1,y:-2,g:.42,ref:1,wet:.4}],
     items:[],
     guards:[{id:'pike',who:'pike',x:-60,z:-104,off:true,keys:1,air:'wa',loud:1.9,tread:.42,mutter:['pk_m1','pk_m2','pk_m3','pk_m4'],speed:1,ears:.9,route:[{x:-60,z:-104},{x:-46,z:-104}],wait:[1.5,3]}],
     checks:[[0,.6,0]],
@@ -46,10 +46,11 @@ S.push({title:'The undercroft',id:0,make(){
     await g.say('o_i_am');L.pinned=false;await g.wait(1.6);await g.say('o_turn');G.quiet=false;G.next=g.t+7;
     await g.meet();await g.wait(.7);await g.say('o_good',{low:true});await g.wait(1);await g.say('rd_1',{low:true});await g.wait(2.4);await g.say('o_sleep');await g.wait(1.5);await g.say('o_first',{gap:.2});
     mark(0,-7,0);g.go(7,-18);await g.meet();
-    // ---- a wall in the way of him
-    G.plain=true;g.go(7.4,-33.4,1.6);await settle('refectory',7);await g.until(()=>!G.way.length);
-    if(!g.open()){await g.say('b_wall');await g.wait(5);if(!g.open())await g.say('b_edge');}
-    await g.until(()=>g.open());await g.wait(.6);await g.say('b_clear');G.plain=false;mark(18.4,-30.5,-PI/2);
+    // ---- a wall in the way of him. He says what to do while you can still hear him, and then the wall shows you what he meant
+    await g.wait(1);await g.say('b_edge');await g.wait(1);
+    G.plain=true;g.go(11.5,-32.6,1.6);await settle('refectory',7);await g.until(()=>!G.way.length);
+    if(!g.open())await g.say('b_wall');
+    for(;;){await g.until(()=>g.open());await g.wait(.8);if(g.open())break;}/* a glimpse in passing isn't it */G.plain=false;await g.say('b_clear');mark(18.4,-30.5,-PI/2);
     await g.meet();await g.wait(1.5);await g.say('k_find',{low:true});
     // ---- the same again, twice over, and no help
     g.go(-.6,-51.6,1.7);await g.until(()=>m.room==='kitchen');mark(5.5,-39,0);await g.meet();await g.wait(1.5);G.low=true;await g.wait(1);
@@ -68,7 +69,7 @@ S.push({title:'The undercroft',id:0,make(){
     (async()=>{await g.wait(13);while(g.clicks===n){await g.say('c_you');await g.wait(16);}})().catch(()=>{});
     await g.until(()=>g.clicks>n);await g.wait(3.6);L.ask=false;await g.say('c_trade');G.low=false;await g.wait(3);
     // ---- across the vault by clicks alone
-    G.quiet=false;await g.say('v_water',{gap:.3});g.go(4,-82.5);await g.meet();await g.wait(3);g.go(-8,-92);await g.meet();await g.wait(2);
+    G.quiet=false;G.next=g.t+9;await g.say('v_water',{gap:.3});g.go(4,-82.5);await g.meet();await g.wait(3);g.go(-8,-92);await g.meet();await g.wait(2);
     // ---- a door, open a crack
     g.w.ghosts=true;g.go(-19.4,-91.6,1.6);await g.until(()=>!G.way.length);await g.until(()=>hyp(m.x+17,m.z+92)<9);await g.wait(1.5);await g.say('d_crack',{low:true});await g.wait(3);if(!g.w.doors[8].open)await g.say('d_lean');
     await g.until(()=>m.room==='stores');mark(-18.4,-92,-PI/2);await g.meet();await g.wait(3);g.go(-24.4,-97.6,1.3);await g.meet();await g.wait(1);G.quiet=true;
@@ -230,8 +231,8 @@ S.push({title:'Another bed',id:6,make(){
     rooms:{dorm:room(box(-5,5,-17,2.2),'dorm','wood')},doors:[],props:[],items:[],guards:[],
     sounds:[{n:'sleeper0',x:-3.8,z:-5,y:-1,g:.55,ref:2},{n:'sleeper1',x:3.8,z:-8.5,y:-1,g:.5,ref:2}],checks:[[0,-12.4,PI]]};
   L.hint=()=>'z_1';
-  L.script=async g=>{const G=g.guide;G.quiet=true;L.pinned=true;g.M.fader.gain.setTargetAtTime(1,g.M.ctx.currentTime,.5);const mine=g.mine('warm',.42);await g.wait(7);g.fx('cloth',{x:.4,z:-4.4,y:-.6,g:.8,ref:3});await g.wait(1.6);g.fx('ear_rub1',{x:.4,z:-4.4,y:-.4,g:1,ref:3});await g.wait(1.8);g.fx('catch_breath',{x:.4,z:-4.4,y:-.4,g:1,ref:3});await g.wait(2.4);
-    await g.say('z_1',{low:true});const n=g.clicks;L.ask=true;await g.until(()=>g.clicks>n);await g.wait(2.6);g.fx('st_wood3',{x:.3,z:-5.4,y:-1.5,g:.9,ref:3,cut:1300});await g.wait(.9);g.fx('st_wood6',{x:.2,z:-6.4,y:-1.5,g:.9,ref:3,cut:1300});await g.until(()=>g.clicks>n+1,9);L.ask=false;await g.wait(2);
+  L.script=async g=>{const G=g.guide;G.quiet=true;L.pinned=true;g.M.fader.gain.setTargetAtTime(1,g.M.ctx.currentTime,.5);const mine=g.mine('warm',.42);await g.wait(7);g.fx('cloth',{x:.4,z:-4.4,y:-.6,g:.8,ref:3});await g.wait(1.6);g.fx('ear_rub1',{x:.4,z:-4.4,y:-.4,g:1,ref:3});await g.wait(1.8);g.fx('catch_breath',{x:.4,z:-4.4,y:-.4,g:1,ref:3});await g.wait(1.9);mine.level=.22;await g.wait(.5);/* turned down, to speak to them */
+    await g.say('z_1',{gap:.8});mine.level=.7;const n=g.clicks;L.ask=true;await g.until(()=>g.clicks>n);await g.wait(2.6);g.fx('st_wood3',{x:.3,z:-5.4,y:-1.5,g:.9,ref:3,cut:1300});await g.wait(.9);g.fx('st_wood6',{x:.2,z:-6.4,y:-1.5,g:.9,ref:3,cut:1300});await g.until(()=>g.clicks>n+1,9);L.ask=false;await g.wait(2);
     g.fx('bell2',{x:2,z:-16,y:6,g:.9,ref:6,wet:1});await g.wait(9);g.done();};
   return L;}});
 }
