@@ -29,6 +29,8 @@ world.load({
 
 A shut wooden door is quiet but crisp, and a wall is dull, so the two can be told apart by tone alone. From the first crack a door lets more by, and every step of easing it open is heard. In numbers, a voice through a wooden door at push 1 loses about this much at 250 Hz, 1 kHz and 4 kHz: shut 16, 18, 25; a tenth open 8, 9, 11; a third open 4, 3, 4; wide open 3, 0, 1.
 
+`load` works out how every room rings, up to a third of a second for a dozen rooms. To hide that, call `world.prepare(map)` while the player is still in the last place, then `world.load(map)` with the same object: it does the work a room at a time between frames, and `load` is then next to instant. Starting the same place again is always quick.
+
 Coming from 2.26 or before: guards hear by the same sums. The player is about 3 dB safer behind a shut door, and up to 5 dB easier to hear through one that is ajar, so run the guard tests again.
 
 A door with `swing: 'nave'` opens into that room (one of its two), and past half open its leaf stands out from the wall and hides what is behind it, more the wider it is open. `hinge: 0` hangs it on the lower end of the opening (west or north), `hinge: 1` on the other. It is heard, not bumped into: `clear` lets a body through. Guards hear by it too, so an open door is somewhere to stand.
