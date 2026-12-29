@@ -1,6 +1,7 @@
 """Pillars, thick walls and furniture past a doorway against a wave simulation that solves the sound pressure itself. python realism/blocks.py [WORLD.JS] [-v]
 Pillars and walls: seen from above, hard all through and endlessly tall. --solve works those answers out again (a few minutes).
 Past a doorway: in three dimensions, 2.1 m high, hard faces, kept in blocks.json as solved on 29 December 2026. And 24 more layouts, drawn at random, of a screen, cupboard or block past a doorway, seen from above.
+Low cover: 24 crates, counters and low walls, 1 to 2.1 m high, that sound can go over, in three dimensions, ears at 1.6 m and the sound at 1.5.
 Decibels lost against the open air, over an octave round 250 Hz and 1 kHz."""
 import json, os, subprocess, sys
 import numpy as np
@@ -36,7 +37,7 @@ def loss(walls,src,rec,f,ms=None):
 def one(a):
     k,i,f=a;b,s=SETS[k][0][i];return k,i,f,[round(v,2) for v in loss([b],s,SETS[k][1](b),f).tolist()]
 JS=r"""const fs=require('fs');require('vm').runInThisContext(fs.readFileSync(process.argv[1],'utf8').split('const PBWorld=')[0]);const {maps,asks}=JSON.parse(fs.readFileSync(0));
-console.log(JSON.stringify(asks.map(([m,s,R])=>{const p=new PBSpace.Space(maps[m],0);return R.map(([x,z])=>{const q={x:s[0],z:s[1]},r=p.arrive(p.from({x,z}),q).air,l=Math.hypot(x-q.x,z-q.z);return[0,1].map(i=>r.loss[i]+20*Math.log10((r.gain??r.len)/l))})})))"""
+console.log(JSON.stringify(asks.map(([m,s,R])=>{const p=new PBSpace.Space(maps[m],0);return R.map(([x,z,y])=>{const q={x:s[0],z:s[1],y:s[2]},r=p.arrive(p.from({x,z,y}),q).air,l=Math.hypot(x-q.x,z-q.z);return[0,1].map(i=>r.loss[i]+20*Math.log10((r.gain??r.len)/l))})})))"""
 if __name__=='__main__':
     a=[v for v in sys.argv[1:] if v[0]!='-'];world=a[0] if a else os.path.join(here,'../pb3d/world.js');kept=json.load(open(KEEP))
     if '--solve' in sys.argv:
@@ -48,10 +49,11 @@ if __name__=='__main__':
     for k,i,f,t in kept['above']:
         b,s=SETS[k][0][i];ask(k,f,{'rooms':{'a':{'x':[-30,30],'z':[-30,30],'high':60,'dead':True}},'props':[{'x':b[:2],'z':b[2:],'high':60,'mat':'stone'}]},s,SETS[k][1](b),t)
     for w in kept['doorway']+kept['above a doorway']:ask(w['name'],w['f'],w['map'],w['from'],w['at'],w['lost'])
+    for w in kept['low cover']:ask('low cover',w['f'],w['map'],w['from']+[1.5],[v+[1.6] for v in w['at']],w['lost'])
     O=json.loads(subprocess.run(['node','-e',JS,world],input=json.dumps({'maps':maps,'asks':asks}),capture_output=True,text=True,check=True).stdout)
     G={}
     for (name,f,t),o in zip(true,O):
         o=np.array(o)[:,0 if f==250 else 1];G.setdefault((name,f),[]).extend(o-np.array(t))
         if '-v' in sys.argv:print(f'{name:26} {f:5} exact',' '.join('%5.1f'%v for v in t),'  ours',' '.join('%5.1f'%v for v in o))
     for (name,f),d in G.items():print(f'{name:26} {f:5} Hz   typical miss {np.abs(d).mean():4.1f} dB   on average {np.mean(d):+5.1f}')
-    for n,g in (('blocks',lambda k:k in SETS),('past a doorway, 24 layouts from above',lambda k:k=='seen from above'),('past a doorway in three dimensions, 5 layouts',lambda k:k not in SETS and k!='seen from above')):d=np.concatenate([v for k,v in G.items() if g(k[0])]);print(f'{n}: typical miss {np.abs(d).mean():.2f} dB, on average {d.mean():+.2f}')
+    for n,g in (('blocks',lambda k:k in SETS),('past a doorway, 24 layouts from above',lambda k:k=='seen from above'),('past a doorway in three dimensions, 5 layouts',lambda k:k not in SETS and k!='seen from above' and k!='low cover'),('low cover, 24 layouts in three dimensions',lambda k:k=='low cover')):d=np.concatenate([v for k,v in G.items() if g(k[0])]);print(f'{n}: typical miss {np.abs(d).mean():.2f} dB, on average {d.mean():+.2f}')
