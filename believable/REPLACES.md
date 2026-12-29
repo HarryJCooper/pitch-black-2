@@ -60,3 +60,21 @@ Set levels by ear or by loudness against the sound replaced: peaks are all near 
   - `f`: "Whistling randomly", tagged "notune" (390865), and three more by the same person, "me whistling randomly" (390810, 390815, 390816).
   - Withdrawn: `a` (457967), `b` (369296, "random whistling tunes", tagged "songs"), `c` (561051), `d` (532754, a regular melody), `e` (594635, "weird whistling song"). None was matched to a song; nothing rules one out.
   - `tools/tunes.py` compared every kept phrase with about 60 well-known tunes, any key and speed. None came closer than its own notes in a shuffled order do. That is a short list written from memory, so it cannot prove a phrase is clear. Somebody should still listen before release.
+
+## Doors, hatches, locks, chains, knocks and rubble (single events; sent to Harry 29 Dec, doors, hatches and chains only)
+
+| New | Replaces | Notes |
+|---|---|---|
+| `door_church0`, `door_church1`, `door_wood0-3` | `lesson_door`, `door_var1-2`, `doorc_var1-2` | Heavy wooden doors, 2.5 to 4 s. `door_church0` was recorded outdoors, so it has the least room on it. The slam is 1.2 s in on both church doors: line it up with the moment the door shuts. |
+| `door_shut0` | a door closing in one hit | |
+| `door_prison0-2`, `metal_unlock`, `metal_open` | metal doors, `ward_gate` | |
+| `hatch_metal0-3` | `ep_hatch`, `ep_shutter`, `roof_roller` | The slam is 0.6 s into 0, and 2.3 s into 1. 0 rings the longest. |
+| `gate_metal0-1` | `ward_gate` | |
+| `lock_key`, `latch_lever`, `bolt0-3` | `chapel_key`, latches | |
+| `chain_handle0-4`, `chain_drag0-3`, `chain_rattle` | `chain`, `censer` (its links) | |
+| `knock_door0-5` | `worker_knock0-1`, `cistern_knock0-1`, `room_knock` (Pong), `hatch_rap` | Knuckles on wood, all one person. Not for pipes. |
+| `bricks_fall`, `brick_tumble0-3`, `rocks_fall0-3`, `stone_debris0-1` | `settle`, `air_rubble`, `crash` | Play singly, at random times, instead of one looping bed. |
+| `pail_creak`, `pail_set0-3` | `pail` | |
+| `pour_sink` | `pour`, `last_water` | |
+
+Not replaced yet: `siren`, `air_alarm`, `coins`, `coin`, `clerk_bell`, `ping`, `ep_shutter` if a real roller is wanted, the wire hum, the train, cloth, and tapping on a pipe.

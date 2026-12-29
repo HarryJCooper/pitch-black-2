@@ -29,6 +29,91 @@
  },
  {
   "files": [
+   "bolt0",
+   "bolt1",
+   "bolt2",
+   "bolt3"
+  ],
+  "freesound_id": 537740,
+  "title": "Locking Metal Deadbolt on Wood Door.",
+  "by": "steeltowngaming",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/steeltowngaming/sounds/537740/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A deadbolt. One event, trimmed"
+ },
+ {
+  "files": [
+   "brick_tumble0",
+   "brick_tumble1",
+   "brick_tumble2",
+   "brick_tumble3"
+  ],
+  "freesound_id": 475283,
+  "title": "Brick tumble on concrete.",
+  "by": "kragdigital",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/kragdigital/sounds/475283/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A brick tumbling on concrete. One event, trimmed"
+ },
+ {
+  "files": [
+   "bricks_fall"
+  ],
+  "freesound_id": 542330,
+  "title": "BricksFalling OWI.",
+  "by": "JamesCato101",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/JamesCato101/sounds/542330/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Bricks falling. One event, trimmed"
+ },
+ {
+  "files": [
+   "chain_drag0",
+   "chain_drag1",
+   "chain_drag2",
+   "chain_drag3"
+  ],
+  "freesound_id": 455078,
+  "title": "heavy-metal-chain-dragging-handling.",
+  "by": "audioninja001",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/audioninja001/sounds/455078/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A heavy chain dragged. One event, trimmed"
+ },
+ {
+  "files": [
+   "chain_handle0",
+   "chain_handle1",
+   "chain_handle2",
+   "chain_handle3",
+   "chain_handle4"
+  ],
+  "freesound_id": 162156,
+  "title": "metal chain.",
+  "by": "Mediapaja2009",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Mediapaja2009/sounds/162156/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A metal chain handled. One event, trimmed"
+ },
+ {
+  "files": [
+   "chain_rattle"
+  ],
+  "freesound_id": 209380,
+  "title": "chains 7rattle.",
+  "by": "coffeeflan",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/coffeeflan/sounds/209380/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A chain rattled. One event, trimmed"
+ },
+ {
+  "files": [
    "crowd"
   ],
   "freesound_id": 266191,
@@ -38,6 +123,71 @@
   "link": "https://freesound.org/people/cognito%20perceptu/sounds/266191/",
   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
   "edit": "12 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
+   "door_church0"
+  ],
+  "freesound_id": 392232,
+  "title": "Church Door (Exterior) Throwleigh.",
+  "by": "gropkcor",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/gropkcor/sounds/392232/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Latch, then a heavy old wooden church door. One event, trimmed"
+ },
+ {
+  "files": [
+   "door_church1"
+  ],
+  "freesound_id": 392233,
+  "title": "Church Door (Interior) Throwleigh sel.",
+  "by": "gropkcor",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/gropkcor/sounds/392233/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "The same kind of door from inside, opened and shut hard. One event, trimmed"
+ },
+ {
+  "files": [
+   "door_prison0",
+   "door_prison1",
+   "door_prison2"
+  ],
+  "freesound_id": 407318,
+  "title": "metal heavy dungeon prison door latch unlatch open close thud rattle nice int perspective on offmic.",
+  "by": "kyles",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/kyles/sounds/407318/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A heavy metal cell door: latch, swing, thud. One event, trimmed"
+ },
+ {
+  "files": [
+   "door_shut0"
+  ],
+  "freesound_id": 614574,
+  "title": "Heavy Door Closing - 1.",
+  "by": "derneuere",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/derneuere/sounds/614574/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A heavy door closing. One event, trimmed"
+ },
+ {
+  "files": [
+   "door_wood0",
+   "door_wood1",
+   "door_wood2",
+   "door_wood3"
+  ],
+  "freesound_id": 451837,
+  "title": "door wood gnarly apartment interior heavy uneven open close shake rattle.",
+  "by": "kyles",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/kyles/sounds/451837/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "An ill-fitting heavy wooden door pulled and shut. One event, trimmed"
  },
  {
   "files": [
@@ -62,6 +212,19 @@
   "link": "https://freesound.org/people/jodybruchon/sounds/433887/",
   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
   "edit": "8 seconds from 8 s, joined end to end"
+ },
+ {
+  "files": [
+   "gate_metal0",
+   "gate_metal1"
+  ],
+  "freesound_id": 476122,
+  "title": "Metal Gate (Open and Close).",
+  "by": "Sheyvan",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Sheyvan/sounds/476122/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A metal gate. One event, trimmed"
  },
  {
   "files": [
@@ -131,6 +294,21 @@
  },
  {
   "files": [
+   "hatch_metal0",
+   "hatch_metal1",
+   "hatch_metal2",
+   "hatch_metal3"
+  ],
+  "freesound_id": 488221,
+  "title": "Opening and closing a small metal hatch.",
+  "by": "Irolan",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Irolan/sounds/488221/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A small old metal hatch in a basement. One event, trimmed"
+ },
+ {
+  "files": [
    "keys_jangle0",
    "keys_jangle1",
    "keys_jangle2",
@@ -146,6 +324,98 @@
  },
  {
   "files": [
+   "knock_door0",
+   "knock_door1",
+   "knock_door2",
+   "knock_door3",
+   "knock_door4",
+   "knock_door5"
+  ],
+  "freesound_id": 181923,
+  "title": "Door Knocks.",
+  "by": "CapsLok",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/CapsLok/sounds/181923/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Knuckles on a door. One event, trimmed"
+ },
+ {
+  "files": [
+   "latch_lever"
+  ],
+  "freesound_id": 322432,
+  "title": "Lever Latch Open 02.",
+  "by": "Glitchedtones",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Glitchedtones/sounds/322432/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A lever latch opening. One event, trimmed"
+ },
+ {
+  "files": [
+   "lock_key"
+  ],
+  "freesound_id": 393986,
+  "title": "Keys locking door.",
+  "by": "Areti18",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Areti18/sounds/393986/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A key turned in a lock and pulled out. One event, trimmed"
+ },
+ {
+  "files": [
+   "metal_open"
+  ],
+  "freesound_id": 469628,
+  "title": "Opening Metal Door.",
+  "by": "Fabrizio84",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Fabrizio84/sounds/469628/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A metal door being opened. One event, trimmed"
+ },
+ {
+  "files": [
+   "metal_unlock"
+  ],
+  "freesound_id": 469627,
+  "title": "Unlocking Metal Door.",
+  "by": "Fabrizio84",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Fabrizio84/sounds/469627/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A metal door being unlocked. One event, trimmed"
+ },
+ {
+  "files": [
+   "pail_creak"
+  ],
+  "freesound_id": 433750,
+  "title": "creaky bucket on the USS North Carolina.",
+  "by": "ChrisReierson",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/ChrisReierson/sounds/433750/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A creaky bucket. One event, trimmed"
+ },
+ {
+  "files": [
+   "pail_set0",
+   "pail_set1",
+   "pail_set2",
+   "pail_set3"
+  ],
+  "freesound_id": 451901,
+  "title": "mop bucket empty pickup and put down on hard surface.",
+  "by": "kyles",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/kyles/sounds/451901/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "An empty metal mop bucket picked up and put down. One event, trimmed"
+ },
+ {
+  "files": [
    "plughole"
   ],
   "freesound_id": 382646,
@@ -155,6 +425,18 @@
   "link": "https://freesound.org/people/bbrocer/sounds/382646/",
   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
   "edit": "14 seconds from 4 s, joined end to end"
+ },
+ {
+  "files": [
+   "pour_sink"
+  ],
+  "freesound_id": 367689,
+  "title": "Water Pour Into Sink.",
+  "by": "FunWithSound",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/FunWithSound/sounds/367689/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Water poured into a sink. One event, trimmed"
  },
  {
   "files": [
@@ -229,6 +511,45 @@
   "link": "https://freesound.org/people/Anthousai/sounds/398739/",
   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
   "edit": "14 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
+   "rocks_fall0",
+   "rocks_fall1",
+   "rocks_fall2",
+   "rocks_fall3"
+  ],
+  "freesound_id": 461430,
+  "title": "5. Rock falling.",
+  "by": "15F_Panska_SnajdarFilip",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/15F_Panska_SnajdarFilip/sounds/461430/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Rocks falling. One event, trimmed"
+ },
+ {
+  "files": [
+   "stone_debris0"
+  ],
+  "freesound_id": 569505,
+  "title": "Stone Impact Rubble Debris 9.",
+  "by": "Sheyvan",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Sheyvan/sounds/569505/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Stone breaking up. One event, trimmed"
+ },
+ {
+  "files": [
+   "stone_debris1"
+  ],
+  "freesound_id": 569506,
+  "title": "Stone Impact Rubble Debris 10.",
+  "by": "Sheyvan",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Sheyvan/sounds/569506/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Stone breaking up. One event, trimmed"
  },
  {
   "files": [

@@ -26,9 +26,9 @@ LIM={'door_heavy':(.5,.25,4.5),'hatch':(.4,.2,4),'keys':(.3,.3,4),'chain':(.3,.3
 def main(n):
     k,a,b,secs,loop,rep=T[n];g,lo,hi=LIM[n]
     def one(i):
-        try:return [(i,q) for q in events(load(path(i)),g,lo,hi)]
+        try:return [(i,q) for q in events(load(path(i))[:48000*60],g,lo,hi)]
         except Exception as e:return []
-    with cf.ThreadPoolExecutor(4) as p:W=[c for r in p.map(one,cand[n]) for c in r]
+    with cf.ThreadPoolExecutor(3) as p:W=[c for r in p.map(one,cand[n]) for c in r]
     if not W:print('==',n,'nothing');return
     B=np.array(clap.text(['The sound of '+b+'.' for b in BAD]))
     X=clap.audio([door(q['y']) for _,q in W]);J=judge([k]);m=made(k,X,J);l=np.array([like(k,X[j:j+1],C[W[j][0]]['uploader'])[0] for j in range(len(W))]);g=X@np.array(clap.text([f'This is a sound of {K[k][2]}.']))[0];bad=(X@B.T).max(1)
