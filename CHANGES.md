@@ -1,16 +1,17 @@
-# The version after 1.11.0
+# Version 1.12.0 (29 December 2026)
 
+- Fixed spoken directions that never played: "There's something here" and all four directions in the Pressure Tunnels, and the archivist calling you over in District Five. `tests/spoken-lines.cjs` checks every chapter for lines it can speak but does not load.
 - **Lara's lesson:** she walks off into the dark and you stay close enough to hear her breathe. It ends with a bout where nobody says what is coming.
 - **Little brother:** find Charlie at the vault door by his knock, and follow it out from under the bell frame to the water.
 - **Pressure Tunnels:** find the iron stair by the chain swinging on it.
 - You can hear which way a guard is facing. A voice turned away is quieter and duller, and gets clearer as he turns towards you (`facing` on any sound, in `engine.js`).
-- Acoustic engine 2.9: a first echo from each wall, sound that bends round corners and through doorways, and treble that fades as it does in 55 real places. The five shared files in `pb3d` are copied from the `real-rooms` branch unchanged.
+- Acoustic engine 2.10: walls that are not the same all over, big rooms no brighter than the real ones they stand for, a first echo from each wall, sound that bends round corners and through doorways, and treble that fades as it does in 55 real places. The five shared files in `pb3d` are copied from the `real-rooms` branch unchanged.
 - Nearly every `quietCrossing` and `walkTo` now runs inside the engine. `ground-map` in `pb3d/world-ep2.js` turns their rectangles and zones into rooms with openings, so nothing has to be described twice. The listener hears your steps by the same path you hear him. Pass `world:false` to keep the old sound, as the causeway does. The rotunda does too, because its whispering wall is made by hand.
 - The crypt, the vault and Little brother: the newest places have backgrounds of their own (`AIR`), and the chapter's own sound stays up while someone is listening for you.
 - The crypt's cistern is darker. Eight lines are clearer.
 - Two more lines cut and two more directions wait. The test player now follows Lara instead of standing still.
 
-# 1.11.0
+# Version 1.11.0 (28 December 2026)
 
 **More to do between the talking**
 - Six new stretches with nobody speaking. A causeway after **Across the water**, where the men on the far bank can hear you too. The walk out of **Slater's**, with his last warning called after you. A bone store after **The crypt**: one more of them stands between you and the ticking of the vault. If you left the last one's door unlocked he hears you less well, and less again if you opened the sluice. The archive after **The vault**, past the man who whistles. The landing at the end of the **Ward**. The way out with Charlie, who goes ahead and knocks.
