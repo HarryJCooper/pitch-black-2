@@ -44623,5 +44623,37 @@
     "processedPCM_SHA256": "7c436e78c4b57fec1caf59b8dd07e9f8028f46c5bf6a75010e26c7b6f0410d44",
     "class": "locally generated original Qwen dialogue",
     "source_pack": 47
+  },
+  "v_nr_road_wait": {
+    "made_by": "pass10/voices.py",
+    "rate": 24000,
+    "channels": 1,
+    "frames": 121350,
+    "speaker": "finn",
+    "text": "Patrol road. Let one go right past, listen for the next, then walk straight over.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "35f55e230741540ab6f71b09069014b3d6122889df9dba32a54299c52a609ec2",
+    "processedPCM_SHA256": "74eed539b8a9e80dc1c79f0a8a161b607d87d05402c66ad05530e4e22e84f23d",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 47
+  },
+  "v_nr_road_middle": {
+    "made_by": "pass10/voices.py",
+    "rate": 24000,
+    "channels": 1,
+    "frames": 82379,
+    "speaker": "finn",
+    "text": "There's a grating in the middle. You can stop on it and listen again.",
+    "reference_clip": "v_no_radio",
+    "reference_sha256": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+    "manifest": "rights/retakes.json",
+    "source": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "encoded_sha256": "bc816ce10ced3c4c48f1c57939ca0ae364d35f71d0726e5ae73a7a3ec1e5c5c7",
+    "processedPCM_SHA256": "8232bbf6eea16c0e8ef4088b841f59d1902752a271eb04dafb737736edfe30c3",
+    "class": "locally generated original Qwen dialogue",
+    "source_pack": 47
   }
 }

@@ -56,7 +56,7 @@ function mode(m, labels) {
 // keyboard always follows physical key up/down, including two aliases.
 const SUSTAINED={
   walk:'LFRZ',nave:'F',spar:'LFRB',arena:'LFRBG',dial:'LR','vault-ring':'LR',
-  'ease-door':'F','epA-valve':'LMR','epA-rail':'F','epA-footway':'F','epA-tune':'Z','epA-arch':'F',
+  'ease-door':'F','road':'FB','epA-valve':'LMR','epA-rail':'F','epA-footway':'F','epA-tune':'Z','epA-arch':'F',
   'epb-pressure':'LR','epb-balance':'LR','epb-latch':'A','epb-bearing':'LRZ',
   'epc-hunt':'LFRB','epc-span':'LFR','epc-rail':'LFRB','epc-cross':'FB','epc-passage':'F'
 };
@@ -1177,7 +1177,45 @@ async function easeDoor({near,far,posts,cover,beyond,hint=null,aid='nr_door_hing
     mode('none');fx('door_sill',{fix:true,x:-.1,y:-1.4,z:-.5,g:.5,wet:.2,mode:'poi'});await wait(.7);}
   finally{done=true;off();roar?.stop(.4);there?.stop(.6);mode('none');PB.acoustics?.leave();w.door=null;w.phase=before;w.part=part;w.area=area;put(0,0,0);}
 }
-PB.easeDoor=easeDoor;PB.hinges=HINGES;   // for tests/door.cjs
+/* A road with patrols on it, and only your ears to cross it by. Two lanes, one each way, with a grating to stand on between
+   them. The floor says where you are: stone, road, iron, road, stone. Let one go past, listen for the next, then walk. */
+registerMode('road',[['F','Forward'],['B','Back']],{space:'F',ArrowUp:'F',ArrowDown:'B'});
+const ROAD=['quad','quad_hard','quad_slide0','quad_slide1','slap0','catch_breath','heart','bump','cloth','lw_market',...V('nr_road_wait','nr_road_middle')];
+const ROADWAY={start:0,near:-3.2,middle:-5.3,far:-7.4,end:-10.2,half:1.35,long:2.4};
+async function crossRoad({beyond='lw_market',room=[.35,.05,8000,.012],speed=2.2}={}){
+  const w=S.world={part:'a',phase:'road',area:'Patrol road',near:null},q=w.road={cars:[],falls:0,z:0,safe:0};
+  put(0,0,0);PB.map=null;PB.setRoom(...room);S.area='Patrol road';
+  const ahead=play(beyond,{x:0,z:-30,g:.55,ref:9,wet:.05,loop:true,skipMap:true});
+  const lanes=[{z:ROADWAY.near,way:-1,next:now()+.4},{z:ROADWAY.far,way:1,next:now()+2.6}];
+  let busy=false,done=false,step=0,foot=1,twin=false;
+  const floor=z=>z>ROADWAY.near+1.9||z<ROADWAY.far-1.9?'stone':Math.abs(z-ROADWAY.middle)<.75?'metal':'grit';
+  const safe=z=>z>ROADWAY.near+ROADWAY.half?0:Math.abs(z-ROADWAY.middle)<.75?ROADWAY.middle:null;
+  const knocked=async car=>{
+    busy=true;q.falls++;S.falls++;clearInput();mode('none');
+    fx(pick(['quad_slide0','quad_slide1']),{x:car.way*3,z:car.z,g:1.3,ref:5,mode:'poi',skipMap:true});fx('slap0',{fix:true,x:0,z:-.5,g:.9});me_('catch_breath',.5);
+    me.z=q.z=q.safe;await wait(1.5);if(!done&&q.falls%2===0)await say('nr_road_middle');busy=false;if(!done)mode('road');
+  };
+  const off=tick((dt,t)=>{
+    for(const l of lanes)if(t>l.next&&!done){
+      // Now and then a second one follows close behind the first.
+      const v=rnd(12,14.5)/soft();twin=!twin&&Math.random()<.3;l.next=t+(twin?1.25:rnd(3.6,6.6)*soft());
+      const src=play(pick(['quad','quad_hard']),{x:-l.way*58,z:l.z,y:-.7,g:1.35,ref:6,wet:.08,loop:true,mode:'poi',skipMap:true,rate:rnd(.88,1.12),priority:'critical'});
+      q.cars.push({x:-l.way*58,z:l.z,way:l.way,v,src});}
+    for(const c of [...q.cars]){c.x+=c.way*c.v*dt;c.src.x=c.x;if(c.x*c.way>62){c.src.stop(.3);q.cars.splice(q.cars.indexOf(c),1);}}
+    if(busy||done)return;
+    const go=S.mode==='road'?(held.F?1:held.B?-1:0):0;
+    if(go){const z=Math.min(0,me.z-go*speed*dt),d=Math.abs(z-me.z);me.z=q.z=z;step-=d;
+      if(step<=0&&d){step=.74;footstep(foot,{surface:floor(z),g:.95,wet:.05});foot=-foot;}}
+    else step=Math.min(step,.2);
+    const s=safe(me.z);if(s!==null)q.safe=s;
+    const hit=q.cars.find(c=>Math.abs(c.z-me.z)<ROADWAY.half&&Math.abs(c.x-me.x)<ROADWAY.long);if(hit){knocked(hit);return;}
+    if(me.z<=ROADWAY.end)done=true;
+  });
+  S.aid='nr_road_wait';
+  try{await wait(2.4);await say('nr_road_wait');mode('road');await until(()=>done);mode('none');await wait(.6);}
+  finally{done=true;off();for(const c of q.cars)c.src.stop(.9);ahead.stop(.8);mode('none');S.aid=S.area=S.world=null;put(0,0,0);}
+}
+PB.easeDoor=easeDoor;PB.crossRoad=crossRoad;PB.roadway=ROADWAY;PB.hinges=HINGES;   // for tests/door.cjs and tests/road.cjs
 /* A place you are looking for gives itself away now and then: at the thing itself
    when nothing is in the way, otherwise at the opening that leads to it. */
 function callingFrom(map,goal,sound,every,opts={}){
@@ -1230,7 +1268,8 @@ function routeCue(map,goal,source,extra={}) {
 }
 
 // ------------------------------------------------------------------ 2. district five: a living district
-SC.push({ name:'District Five',need:()=>['book_open','book_break','roller_0','roller_1','wick_wood','wick_roll','wick_tie','pane_slide','pane_frame','pie_tray','pie_paper','pie_tongs','door_sill',...V('nr_ledger_vent','nr_ledger_nail','nr_stall_refill','nr_market_service','m1b','m2','m2b',/^mb[23][ls]$/,/^mb[4-7]$/,/^ml[1-4]$/,/^mv[1-3]$/,'mp',/^h[lrbf]$/,'pz','x','lw_intro','lw_sellerCall','lw_helpChoice','lw_coinhunt','lw_reward','lw_courierChoice','lw_useClue','lw_tail','lw_wait','lw_password','lw_archive','lw_crowd1','lw_crowd2','lw_crowdHelp','lw_crowdBroke','lw_archiveCall','lw_archiveStory','lw_nearPerson','lw_courierNear','lw_courierEscape','lw_courierOffer','nm_mid_seller_return',/^nm_market_/,/^nm_post_/,/^nm_memorial(?:_|$)/,/^n3m_(?:archive|works)_/,'n4m_tape_near', 'dr_market_gate'),'market','cab','fountain','fire','zin','zout','ok','no','good','bump','door','doorc','creak','coins','step0','step1','step2','step3','step4','bell0','mbox','siren','cloth',...V('pm','pt','x1'),'tapeon','tapehiss','lw_market','lw_market_rustle','lw_cart','cart_passing','cart_restart','courier_keys0','coin_roll0','coins_taken','lw_creak','lw_vault','lw_throw','chain','clunk','drip0','bell1','bell2','memorial_catch','memorial_bell','wind','ns3_shutter_slide','ns3_brass_key'],async go(){
+SC.push({ name:'District Five',need:()=>[...ROAD,'book_open','book_break','roller_0','roller_1','wick_wood','wick_roll','wick_tie','pane_slide','pane_frame','pie_tray','pie_paper','pie_tongs','door_sill',...V('nr_ledger_vent','nr_ledger_nail','nr_stall_refill','nr_market_service','m1b','m2','m2b',/^mb[23][ls]$/,/^mb[4-7]$/,/^ml[1-4]$/,/^mv[1-3]$/,'mp',/^h[lrbf]$/,'pz','x','lw_intro','lw_sellerCall','lw_helpChoice','lw_coinhunt','lw_reward','lw_courierChoice','lw_useClue','lw_tail','lw_wait','lw_password','lw_archive','lw_crowd1','lw_crowd2','lw_crowdHelp','lw_crowdBroke','lw_archiveCall','lw_archiveStory','lw_nearPerson','lw_courierNear','lw_courierEscape','lw_courierOffer','nm_mid_seller_return',/^nm_market_/,/^nm_post_/,/^nm_memorial(?:_|$)/,/^n3m_(?:archive|works)_/,'n4m_tape_near', 'dr_market_gate'),'market','cab','fountain','fire','zin','zout','ok','no','good','bump','door','doorc','creak','coins','step0','step1','step2','step3','step4','bell0','mbox','siren','cloth',...V('pm','pt','x1'),'tapeon','tapehiss','lw_market','lw_market_rustle','lw_cart','cart_passing','cart_restart','courier_keys0','coin_roll0','coins_taken','lw_creak','lw_vault','lw_throw','chain','clunk','drip0','bell1','bell2','memorial_catch','memorial_bell','wind','ns3_shutter_slide','ns3_brass_key'],async go(){
+  await crossRoad();
   PB.setRoom(.7,.22,4500,.018);put(0,2);
   const ARC={x:14,z:-24},FTN={x:-9,z:-24},STALL={x:4.4,z:-1.8},COINS={x:23,z:-7},ARCHIVE={x:-19,z:-13},POST={x:-22,z:-1},MEMORIAL={x:-11,z:-36},WORKS={x:-29,z:-25};
   const streetRects=[
@@ -4182,14 +4221,14 @@ const stroll=(...floors)=>floors.flatMap(s=>[s,s+'_turn']);
 const allGaits=(...floors)=>[...stroll(...floors),...floors.map(s=>s+'_run')];
 const chapterFeet={
   0:stroll('stone','wood','soft','wet'),1:['grit_run','grit','stone'],
-  2:stroll('stone','wood','grit'),
+  2:[...stroll('stone','wood','grit'),'metal'],
   3:stroll('stone','wood','metal','soft'),
   4:[...stroll('stone','wet'),'wood'],
   5:[...stroll('metal','stone'),...allGaits('grit','soft','wet','wrapped')],
   6:[],7:stroll('metal','wood','stone'),
   8:['stone','stone_run'],9:['stone','stone_run'],10:[...stroll('stone','metal','wood'),'wet'],
   11:stroll('metal','wet'),12:[...stroll('stone','grit'),'metal'],
-  13:stroll('stone','wood','soft'),14:stroll('stone','wood','soft'),
+  13:[...stroll('stone','wood','soft'),'grit'],14:stroll('stone','wood','soft'),
   15:stroll('metal','wet'),16:stroll('stone','wood'),
   17:stroll('metal','stone','wet'),18:stroll('metal','wood','stone'),
   19:[...stroll('metal','stone','soft','wood'),'stone_run'],

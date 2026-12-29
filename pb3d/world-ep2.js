@@ -18,6 +18,8 @@
   const ROOM=.62, BODY=1.5;
   /* The most rooms that may ring at once, and the same once the phone has fallen behind. Set from an estimate, not from a
      real iPhone SE: WORLD.md says how it was made. If one room is still too much, the old sound comes back. */
+  // How much the walls vary along their length: bare pipe and tile hardly, shelves and rough digging a lot.
+  const UNEVEN={metal:.4,tile:.4,brick:1.2,earth:1.7,wood:1.7};
   const RINGING=2, RINGING_LIGHT=1, LONGEST=3.2;
 
   let world=null,place=null,states=new WeakMap(),level={ambience:1,focus:1,clarity:0};
@@ -98,7 +100,7 @@
   function build(){
     const spec=place.world,ready=prepare(PB.ctx).up;
     /* a tail is most of what a room costs, so none is drawn out past LONGEST seconds. It fades out rather than stopping */
-    const rooms=Object.fromEntries(Object.entries(spec.rooms).map(([k,r])=>[k,{longest:LONGEST,flutter:0,...r,...(r.tank&&!ready?{tank:null,secs:3}:{})}]));
+    const rooms=Object.fromEntries(Object.entries(spec.rooms).map(([k,r])=>[k,{longest:LONGEST,flutter:0,uneven:UNEVEN[r.wall]??1,...r,...(r.tank&&!ready?{tank:null,secs:3}:{})}]));
     states=new WeakMap();joined.clear();
     world=new Place(PB.ctx,PB.mixer.master,1);
     const e=place.ear?place.ear():PB.me;

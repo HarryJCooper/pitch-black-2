@@ -1074,5 +1074,13 @@
  "nr_door_hinge": [
   "finn",
   "Push while the noise covers the hinges. Let go when it stops."
+ ],
+ "nr_road_wait": [
+  "finn",
+  "Patrol road. Let one go right past, listen for the next, then walk straight over."
+ ],
+ "nr_road_middle": [
+  "finn",
+  "There's a grating in the middle. You can stop on it and listen again."
  ]
 }
