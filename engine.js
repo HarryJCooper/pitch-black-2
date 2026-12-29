@@ -709,7 +709,8 @@ class Src {
     }
     if(this.voiceLane==='ambient')g*=1-.83*PB.focus;
     if (this.loop && !(this.mode==='poi'&&CRITICAL.has(this.n)) && this.priority!=='critical') g *= 1 - .74 * PB.focus;
-    else if(!this.loop&&/^(boot|warden_keys|coat_)/.test(this.n))g*=1-.55*PB.focus;   // a guard's boots stay clear, but under the words
+    else if(!this.loop&&/^(boot|warden_keys|coat_)/.test(this.n))g*=1-.72*PB.focus;   // a guard's boots stay clear, but under the words
+    else if(!this.loop&&/^(st_|boom$)/.test(this.n))g*=1-.4*PB.focus;   // so do your own, by less
     else if(this.loop&&!this.voiceRole&&!S_quiet())g*=1-.45*PB.focus;   // even what you are looking for makes room for words                           // ambience steps back while someone speaks
     // very close sounds sit just off the head, never inside it
     const m = Math.max(d, .35), k = m < 1 && !this.pan.pb3d ? 1 / m : 1, t = device.currentTime, tc = snap ? 0 : .025;

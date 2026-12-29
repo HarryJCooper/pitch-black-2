@@ -18,6 +18,12 @@ const {chromium}=require('./pw.cjs'),assert=require('assert');
       const small=K[q.roles.indexOf('small')];held[small]=true;while(S.mode==='doors')await wait(.03);held[small]=false;await wait(.6);await ready();r.cupboard=q.falls===1&&!done;
       held[q.right]=true;for(let n=0;n<300&&!done;n++)await wait(.05);held[q.right]=false;r.through=done;r.left=!PB.acoustics.active;o.rounds.push(r);await wait(.5);
     }
+    // Caught twice: somebody says how to tell the rooms apart, and it can be heard over them
+    const line=async(id,go)=>{let seen=null;const w=setInterval(()=>{const s=[...PB.srcs].find(s=>s.n==='v_'+id);if(s)seen={dur:+s.dur.toFixed(1),g:+s.g.toFixed(2)};},50);try{await go();}finally{clearInterval(w);}return seen;};
+    S.world={part:'a',phase:'x'};const run=PB.threeDoors().catch(()=>{});await wait(.2);const q=S.world.doors,K=['L','F','R'],who=K[q.roles.indexOf('someone')];
+    o.again=await line('nr_three_again',async()=>{for(let k=0;k<2;k++){for(let i=0;i<300&&S.mode!=='doors';i++)await wait(.05);held[who]=true;for(let i=0;i<300&&q.falls<=k;i++)await wait(.05);held[who]=false;}await wait(4);});PB.cancel();await wait(.6);
+    S.world={part:'a',phase:'x'};await PB.need([...PB.hinges,'ep_bell_air']);PB.easeDoor({near:{room:[.6,.3,2400,.012],surface:'wood'},far:{room:[2,.4,3000,.03]},posts:[{x:-1.5,z:-6},{x:1.5,z:-8}],cover:{sound:'ep_bell_air',x:2,z:-16,ring:.2,every:[60,61]}}).catch(()=>{});await wait(.3);const d=S.world.door;
+    o.hinge=await line('nr_door_hinge',async()=>{for(let i=0;i<1400&&d.falls<2;i++){held.F=S.mode==='ease-door';await wait(.05);}held.F=false;await wait(5);});o.slams=d.falls;PB.cancel();
     return o;});
-  console.log(JSON.stringify(out));assert.deepEqual(errors,[]);assert(!out.error&&out.rounds.every(r=>r.real&&r.quiet&&r.caught===1&&r.cupboard&&r.through&&r.left));console.log('PASS the three doors');await b.close();
+  console.log(JSON.stringify(out));assert.deepEqual(errors.filter(e=>e!=='Stop'),[]);assert(!out.error&&out.rounds.every(r=>r.real&&r.quiet&&r.caught===1&&r.cupboard&&r.through&&r.left));assert(out.again,'nobody explains the three doors');assert(out.hinge,'nobody explains the hinges');console.log('PASS the three doors');await b.close();
 })().catch(e=>{console.error(e);process.exit(1);});

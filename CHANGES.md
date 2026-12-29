@@ -5,8 +5,8 @@
 - **Nobody talking:** a covered walk out of the listening post to the church, and the stair down the signal tower.
 - **Three shut doors** (`threeDoors`): in the crypt and the Pressure Tunnels. Hold a direction and that door eases to a crack and waits. The same drip falls behind each, so the room is what differs: a cupboard, a large room with somebody breathing in it, and a large empty one. Keep holding to go through. `tests/doors.cjs`.
 - **Little brother's ending**: you choose whether to drink the water, the three bells of the first lesson are yours to play before the names, and two spoken credits are left to the title screen.
-- A guard's boots, keys and coat drop while someone speaks, and 14 lines that were covered are raised.
-- Acoustic engine 2.12. Bare pipe and tile are even, shelves and rough digging are not (`UNEVEN` in `pb3d/world-ep2.js`).
+- A guard's boots, keys and coat drop while someone speaks, your own steps drop by less, no bell starts over a line at a heavy door, and 24 lines that were covered are raised.
+- Acoustic engine 2.13.1. A room corner off to one side no longer hides a sound in plain sight. Bare pipe and tile are even, shelves and rough digging are not (`UNEVEN` in `pb3d/world-ep2.js`).
 
 # Version 1.12.0 (29 December 2026)
 

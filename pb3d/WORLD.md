@@ -29,6 +29,22 @@ world.load({
 
 A door with `swing: 'nave'` opens into that room (one of its two), and past half open its leaf stands out from the wall and hides what is behind it, more the wider it is open. `hinge: 0` hangs it on the lower end of the opening (west or north), `hinge: 1` on the other. It is heard, not bumped into: `clear` lets a body through. Guards hear by it too, so an open door is somewhere to stand.
 
+## Outdoors
+
+`open: true` is a field: nothing comes back but what the other rooms and props send. Three places have a sound of their own, taken from recordings and measurements of real ones:
+
+- `open: 'courtyard'`: walls all round and no roof. The wall echoes come from each side, and it rings a little, less than a room as large.
+- `open: 'street'`: walls along the two long sides, open at the ends. Echoes come from left and right as you walk down it.
+- `open: 'wood'`: a soft wash from the trunks and leaves, no walls. `trees` is how many stand in a square metre (.18), `trunk` how thick they are in metres (.18).
+
+```js
+yard: {x: [-10, 10], z: [4, 24], high: 12, open: 'courtyard', wall: 'brick', floor: 'grit'}
+```
+
+`high` is how tall the walls are, and matters. `secs` and `wet` work as they do indoors.
+
+A place at least 7 times as long as it is wide and high carries sound along its walls, so somebody far down a tunnel is louder than they would be in a hall.
+
 Metres. x is right, z is towards you, north is -z. Heading 0 faces north and positive turns right. Rooms that share a side need a door to join them; rooms that overlap are one space, which is how to make an L.
 
 Materials: stone, brick, concrete, tile, metal, glass, wood, plaster, earth, grit, cloth, carpet, books, water, or your own `{soak: [bass, middle, treble], stop: [dB, dB, dB], rough: 0 to 1}`. A room can also take `secs` (how long it rings) and `wet` (how loudly) to overrule the sums.
