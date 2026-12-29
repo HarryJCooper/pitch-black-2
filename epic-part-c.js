@@ -391,7 +391,7 @@ PB.epicParts.push(({LISTENER,walkTo,quietCrossing,PB,S,store,listenHere,releaseL
  const huntSounds=['pipe_script','pipe_worn','v_nr_rail_letters','v_nr_drawer_throat','v_nr_pipes_done',
    'hatch_rap','ns6_hatch_locator','bolt_take','bolt_toss','bolt_strike0','bolt_strike1',
    'toolbox','pipe_steam','pipe_close','coat_down','coat_up','warden_keys0','warden_keys1','warden_keys2','warden_turn','catch_breath'];
- const tunnels={id:'pressure-tunnels',after:7,name:'Pressure Tunnels',need:()=>[...need('t',[...common,...huntSounds,'queue_brass0','radio_open','radio_cut','ep_comms_static','ns5_water_steady','ep_waterpump','ep_valve_clunk','ep_factory','lw_drip','lw_crypt','tapehiss']),...V(/^dc_tunnel_/,/^nc_p_/,/^n3c_pressure_/,'n3c_ward_post')],async go(){
+ const tunnels={id:'pressure-tunnels',after:7,name:'Pressure Tunnels',need:()=>[...need('t',[...common,...huntSounds,'queue_brass0','radio_open','radio_cut','ep_comms_static','ns5_water_steady','ep_waterpump','ep_valve_clunk','ep_factory','lw_drip','lw_crypt','tapehiss']),...V(/^dc_tunnel_/,/^nc_p_/,/^n3c_pressure_/,'n3c_ward_post','da_near',/^h[lrbf]$/)],async go(){
    state('tunnel-intro');store.set('epic.pressureWalkwayUsed',false);store.set('epic.pressureSpareBolt',false);put(0,0);PB.setRoom(3.3,.65,1650,.07);
    const amb=play('lw_crypt',{loop:true,mode:'bed',g:.18});
    const whistle=pulse('captain_whistle',-4,-17,1.4,.54);
