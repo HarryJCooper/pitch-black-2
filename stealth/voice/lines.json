@@ -31,13 +31,9 @@
   "li",
   "Come on. I'm still here."
  ],
- "o_good": [
-  "li",
-  "Good. That's all it is. Somebody calls, and you go."
- ],
  "o_first": [
   "li",
-  "I'll always go first. One pair of feet is a mouse. Two is a search party."
+  "I'll go ahead and listen. Come when you hear me."
  ],
  "b_wall": [
   "li",
@@ -65,11 +61,11 @@
  ],
  "c_trade": [
   "li",
-  "That's the whole trade. Click, and a place tells you its size."
+  "Hear how long that took to die away?"
  ],
  "d_crack": [
   "li",
-  "There's a door between us, open a crack. I'm coming round the edge of it."
+  "I've left it open a finger's width. Push gently."
  ],
  "d_lean": [
   "li",
@@ -86,10 +82,6 @@
  "e_still": [
   "li",
   "He's as blind as we are. He goes by noise. Keep still, and you're a wall."
- ],
- "e_quiet": [
-  "li",
-  "No more talking. Follow the clicks."
  ],
  "f_close": [
   "li",
@@ -121,7 +113,7 @@
  ],
  "pk_m3": [
   "pike",
-  "Whoever puts wax in the soup, I'll have them."
+  "It was warmer on the gate."
  ],
  "pk_m4": [
   "pike",
@@ -177,7 +169,7 @@
  ],
  "k_find": [
   "li",
-  "I'll say nothing about this one. Find the way round."
+  "This one's got a corner in it. You'll find it."
  ],
  "v_water": [
   "li",
@@ -239,10 +231,6 @@
   "li",
   "Up the stairs. Quick and quiet. He's down here, so we'll be up there."
  ],
- "u_good": [
-  "li",
-  "Now you know how a floor sounds from underneath."
- ],
  "pk_u1": [
   "pike",
   "Eleven. Twelve. ...Did I count you?"
@@ -273,7 +261,7 @@
  ],
  "y_what": [
   "li",
-  "Tell me, is that tin over there? ...No. Of course. You go on, I'll click."
+  "That tin roof used to rattle something fierce in the rain. Can you hear it?"
  ],
  "y_moss": [
   "li",
@@ -281,7 +269,7 @@
  ],
  "y_stone": [
   "li",
-  "There's gravel by the wall. Pick some up, and throw it at something that isn't you."
+  "There's gravel by the wall. Take some, and throw it well away from the door."
  ],
  "y_nice": [
   "li",
@@ -369,7 +357,7 @@
  ],
  "w_room": [
   "li",
-  "This next room is where they teach people not to listen. It gives you nothing back. Don't stop in there."
+  "This next room is where they teach people not to listen. It gives you nothing back. Keep close in there. If you lose me, click."
  ],
  "w_lost": [
   "li",
@@ -397,15 +385,15 @@
  ],
  "w_need": [
   "li",
-  "I didn't come for you to be kind. I needed somebody who could hear."
+  "You kept time on that rope for years, and never heard a stroke. I needed somebody who could listen like that."
  ],
  "w_yours": [
   "li",
-  "I can still hear a click, if it's near. I know the way from here. You tell me when."
+  "I can still hear a click, if it's close. I know the turns. You listen for Pike."
  ],
  "x_tun": [
   "li",
-  "Straight on, and it comes out at the sea. I walk it in my sleep. Come to me when it's clear."
+  "Straight on, and it comes out at the sea. If you hear Pike, click, and I'll stop."
  ],
  "x_who": [
   "li",
@@ -481,7 +469,7 @@
  ],
  "mv_1": [
   "li",
-  "On we go. Stay on the music."
+  "On we go, then."
  ],
  "mv_2": [
   "li",
@@ -498,5 +486,25 @@
  "rd_dead": [
   "li",
   "Did the music stop? ...I never heard it stop."
+ ],
+ "o_rope": [
+  "li",
+  "You're the one on the left rope, aren't you? You keep good time."
+ ],
+ "y_more": [
+  "li",
+  "He's back. Once more, and further off."
+ ],
+ "x_did": [
+  "li",
+  "He went right past us, didn't he? I never heard him."
+ ],
+ "pk_d1": [
+  "pike",
+  "Left rope. Left rope. Which one's the left rope?"
+ ],
+ "pk_d2": [
+  "pike",
+  "Come on. It's three in the morning."
  ]
 }

@@ -84,7 +84,7 @@ class Src{
     const at=ctx.currentTime+(o.delay||0),off=this.loop?W.rand()*(b.loop||b.duration)*.9:(o.offset||0);
     if(this.flat){this.vol=M.G(this.g,M.direct);node.connect(this.vol);}
     else{
-      const near=Math.max(1,this.ref*.55),say=!!o.voice,p={x:this.x,z:this.z,y:EAR+this.y,g:this.g*.8*this._level*sh,ref:near,wet:this.wet*1.15,plain:say&&(o.maxOcc??.8)<.85&&o.plain!==false,voice:say,under:o.under,echo:o.echo??1,hum:o.hum,answered:o.answered,guide:!!o.guide,width:o.width||0,travel:o.travel||0,...(b.sampleRate?{clip:b,rate:this.rate||o.rate||1,delay:o.delay||0,offset:off,loop:!!this.loop}:{}),...(o.clear?{clear:o.clear}:{}),...(o.storey?{storey:o.storey,impact:o.impact}:{})};
+      const near=Math.max(1,this.ref*.55),say=!!o.voice,p={x:this.x,z:this.z,y:EAR+this.y,g:this.g*.8*this._level*sh,ref:near,wet:this.wet,plain:say&&(o.maxOcc??.8)<.85&&o.plain!==false,voice:say,under:o.under,echo:o.echo??1,hum:o.hum,answered:o.answered,guide:!!o.guide,width:o.width||0,travel:o.travel||0,...(b.sampleRate?{clip:b,rate:this.rate||o.rate||1,delay:o.delay||0,offset:off,loop:!!this.loop}:{}),...(o.clear?{clear:o.clear}:{}),...(o.storey?{storey:o.storey,impact:o.impact}:{})};
       const tap=M.G(1);node.connect(tap);node=tap;
       if(this.fix)this.e=M.pb.mine(node,{...p,ref:1,x:this.x,y:this.y,z:this.z,g:this.g*.62});
       else{if(this.follow){p.x=this.follow.x;p.z=this.follow.z;if((say||this.facing)&&this.follow.facing!=null){p.follow=this.follow;p.facing='follow';p.turned=this.turned??(say?.35:1);}}this.e=M.pb.play(node,p);}
