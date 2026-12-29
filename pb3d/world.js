@@ -70,6 +70,91 @@ const PBSpace=(()=>{
   };
   /* Fresnel's integrals, C and minus S, to within .002 */
   const fres=v=>{const x=Math.abs(v),f=(1+.926*x)/(2+1.792*x+3.104*x*x),g=1/(2+4.142*x+3.492*x*x+6.67*x*x*x),t=Math.PI*x*x/2,c=Math.cos(t),s=Math.sin(t),C=.5+f*s-g*c,S=.5-f*c-g*s;return v<0?[-C,S]:[C,-S]};
+  /* Bessel J0, J1, Y0, Y1 (Abramowitz & Stegun 9.4) and rigid-cylinder scattering efficiency Q_s(ka) = sigma_s / (2a)
+     (Morse & Ingard 1968; Twersky 1962; Huisman & Attenborough 1991, JASA 90:2664-2677). */
+  function besselJY01(x){
+    if(x<8){const y=x*x;
+      const j0=(57568490574+y*(-13362590354+y*(651619640.7+y*(-11214424.18+y*(77392.33017-y*184.9052456)))))/(57568490411+y*(1029532985+y*(9494680.718+y*(59272.64853+y*(267.8532712+y)))));
+      const j1=x*(72362614232+y*(-7895059235+y*(242396853.1+y*(-2972611.439+y*(15704.4826-y*30.16036606)))))/(144725228442+y*(2300535178+y*(18583304.74+y*(99447.43394+y*(376.9991397+y)))));
+      const y0=(-2957821389+y*(7062834065+y*(-512359803.6+y*(10879881.29+y*(-86327.92757+y*228.4622733)))))/(40076544269+y*(745249964.8+y*(7189466.438+y*(47447.2647+y*(226.1030244+y)))))+0.6366197723675814*j0*Math.log(x);
+      const y1=x*(-4900604943000+y*(1275274390000+y*(-51534381390+y*(734926455.1+y*(-4237922.726+y*8511.937935)))))/(24995805700000+y*(424441966400+y*(3733650367+y*(22459040.02+y*(102042.605+y*(354.9632885+y))))))+0.6366197723675814*(j1*Math.log(x)-1/x);
+      return[j0,j1,y0,y1]}
+    const z=8/x,y=z*z,x0=x-0.7853981633974483,x1=x-2.356194490192345,s=Math.sqrt(0.6366197723675814/x);
+    const p0=1+y*(-0.1098628627e-2+y*(0.2734510407e-4+y*(-0.2073370639e-5+y*0.2093887211e-6)));
+    const q0=-0.1562499995e-1+y*(0.1430488765e-3+y*(-0.6911147651e-5+y*(0.7621095161e-6-y*0.934945152e-7)));
+    const p1=1+y*(0.183105e-2+y*(-0.3516396496e-4+y*(0.2457520174e-5-y*0.240337019e-6)));
+    const q1=0.04687499995+y*(-0.2002690873e-3+y*(0.8449199096e-5+y*(-0.88228987e-6+y*0.105787412e-6)));
+    return[s*(Math.cos(x0)*p0-z*Math.sin(x0)*q0),s*(Math.cos(x1)*p1-z*Math.sin(x1)*q1),s*(Math.sin(x0)*p0+z*Math.cos(x0)*q0),s*(Math.sin(x1)*p1+z*Math.cos(x1)*q1)]}
+  function cylQ(ka){
+    if(ka<1e-4)return 0;
+    const N=Math.max(12,Math.ceil(ka*1.5+14)),M=N+16,[j0,j1,y0,y1]=besselJY01(ka),J=new Float64Array(M+2),Y=new Float64Array(N+2);
+    J[M]=1e-30;for(let n=M;n>=1;n--){J[n-1]=2*n/ka*J[n]-J[n+1];if(Math.abs(J[n-1])>1e100)for(let k=n-1;k<=M;k++)J[k]*=1e-100}
+    const sc=Math.abs(j0)>Math.abs(j1)?j0/J[0]:j1/J[1];for(let n=0;n<=N+1;n++)J[n]*=sc;
+    Y[0]=y0;Y[1]=y1;for(let n=1;n<=N;n++){Y[n+1]=2*n/ka*Y[n]-Y[n-1];if(Math.abs(Y[n+1])>1e150)break}
+    let sum=j1*j1/(j1*j1+y1*y1);
+    for(let n=1;n<=N;n++){const jp=.5*(J[n-1]-J[n+1]),yp=.5*(Y[n-1]-Y[n+1]),t=2*jp*jp/(jp*jp+yp*yp);if(!Number.isFinite(t))break;sum+=t;if(n>ka&&t<1e-12)break}
+    return 2/ka*sum}
+  /* Effective Schroeder T20 of a power-law x exponential energy decay env(t) = exp(-13.8155*t/tExp) * spread(t). */
+  function spreadDecay(tExp,spreadFn){
+    const M=160,dur=Math.min(8,Math.max(.3,tExp*1.8)),dt=dur/M,e=new Float64Array(M),s=new Float64Array(M);
+    for(let i=0;i<M;i++){const t=(i+.5)*dt;e[i]=Math.exp(-13.8155*t/tExp)*spreadFn(t)}
+    let acc=0;for(let i=M-1;i>=0;i--){acc+=e[i];s[i]=acc}
+    if(s[0]<=0)return Math.max(.05,tExp);
+    let a=-1,b=-1;for(let i=0;i<M;i++){const d=10*Math.log10(s[i]/s[0]+1e-30);if(a<0&&d<-5)a=i;if(b<0&&d<-25){b=i;break}}
+    if(a<0||b<0||b-a<2)return Math.max(.05,tExp);
+    let sx=0,sy=0,sxx=0,sxy=0,c=b-a;for(let i=a;i<b;i++){const x=i*dt,y=10*Math.log10(s[i]/s[0]+1e-30);sx+=x;sy+=y;sxx+=x*x;sxy+=x*y}
+    const sl=(c*sxy-sx*sy)/(c*sxx-sx*sx);return sl<0?clamp(-60/sl,.05,7):Math.max(.05,tExp)}
+  function outdoorKind(r){
+    if(!r.open||r.dead||r.tank)return null;
+    if(r.open==='courtyard'||r.courtyard)return 'courtyard';
+    if(r.open==='street'||r.street)return 'street';
+    if(r.open==='wood'||r.wood||(r.trees!=null&&r.trees>0))return 'wood';
+    if(r.wall_open&&r.wall_open!=='sky')return 'courtyard';
+    return null}
+  /* Outdoor acoustic models grounded in published measurements:
+     - Courtyard: open-top Eyring (alpha_sky = 1) + ISO 9613-1 air (Garcia-Quesada et al. 2026, Acoustics 8(4), 82).
+     - Street canyon: Picaut, Simon & Hardy 1999 (JASA 106:2638) 1D diffusion + Onaga & Rindel 2007 (Appl. Acoust. 68:310) facade scattering + Kang 2000 view factor.
+     - Wood/forest: Morse/Twersky/Huisman & Attenborough 1991 (JASA 90:2664) rigid-cylinder trunk scattering + 2D diffusion & canopy escape (Shelley et al. 2013, DAFx-13; Kaneko & Gamper 2021, MMSP). */
+  function outdoorSound(r,kind,p){
+    const X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],H=r.high,V=X*Z*H,full=r.full??.03,real=1-Math.min(1,p),baseOut=r._out??(r._out=r.out??OUT);
+    const f=spread(mat(r.floor).soak),wm=mat(r.wall_open??(kind==='wood'?'wood':r.wall)),w=spread(wm.soak);
+    let tone,E3,eff3,out=baseOut,free=4*V/(2*(X+Z)*H+2*X*Z),meta;
+    if(kind==='courtyard'){
+      const walls=2*(X+Z)*H,fl=X*Z,S=walls+2*fl,cap=walls/(walls+fl);
+      const raw=OCT.map((_,i)=>{const a=Math.min(.95,(walls*w[i]+fl*f[i]+fl)/S+full);return 1/(-S*Math.log(1-a)/(.161*V)+343*AIR9[i]/60)});
+      const mid=r.secs??raw[4],long=clamp(.7*Math.pow(mid/.7,1+.42*p),.08,5.5),k=long/raw[4];
+      tone=raw.map((t,i)=>Math.max(.05,Math.min(t*Math.pow(k,k>1?HOLD[i]:1),.8*60/343/AIR9[i])));
+      E3=[2,4,6].map(idx=>{const a=Math.min(.95,(walls*w[idx]+fl*f[idx]+fl)/S+full),A=S*a;return cap*16*Math.PI/(A/(1-a)+4*(AIR9[idx]/4.343)*V)});
+      eff3=[tone[2],tone[4],tone[6]];meta={kind,wMid:w[4],rough:wm.rough??.2}}
+    else if(kind==='street'){
+      const W=r.wide??Math.min(X,Z),L=Math.max(X,Z),along=X<=Z?'z':'x',s=r.rough??wm.rough??.2;
+      const Fws=(H+W-hyp(W,H))/(2*H),Sw=2*H*L,Sg=W*L,Sopen=W*L+2*W*H,S=Sw+Sg+Sopen,Vs=W*H*L;
+      const mfp=2*W*H/(W+H),Ddiff=mfp*343/3,t0=Math.max(.005,mfp/343),wallCap=2/Math.PI*Math.atan(2*H/W),rRef=Math.max(2,W/2);
+      const gam=OCT.map((_,i)=>{const we=Math.min(.95,w[i]+s*2*Fws),a=Math.min(.95,(Sw*we+Sg*f[i]+Sopen)/S+full);return -S*Math.log(1-a)/(4*Vs/343)+343*AIR9[i]/4.343});
+      const raw=gam.map(g=>13.8155/g),sf=t=>1/Math.sqrt(1+t/t0),effMid=spreadDecay(raw[4],sf);
+      const mid=r.secs??effMid,long=clamp(.7*Math.pow(mid/.7,1+.42*p),.08,5.5),k=long/effMid;
+      tone=raw.map((t,i)=>Math.max(.05,Math.min(t*Math.pow(k,k>1?HOLD[i]:1),.8*60/343/AIR9[i])));
+      E3=[2,4,6].map(idx=>{const we=Math.min(.95,w[idx]+s*2*Fws),a=Math.min(.95,(Sw*we+Sg*f[idx]+Sopen)/S+full),g=gam[idx];
+        return wallCap*(4*Math.PI*343*(1-a)/(W*H))*(1/(2*Math.sqrt(Ddiff*g)))*Math.exp(-rRef*Math.sqrt(g/Ddiff))});
+      eff3=[2,4,6].map(idx=>spreadDecay(tone[idx],sf));free=mfp;meta={kind,W,H,along,t0,wMid:w[4],rough:s}}
+    else{ /* wood / forest */
+      const N=typeof r.trees==='number'?r.trees:.18;
+      if(N<=0)return false;
+      const D=r.trunk??.18,rad=D/2,R=Math.sqrt(X*Z/Math.PI),rMin=1/Math.sqrt(Math.PI*N),t0=Math.max(.004,2*rMin/343),tv=Math.max(.01,(2-f[4])*H/(2*343));
+      const sig=OCT.map(freq=>cylQ(2*Math.PI*freq*rad/343)*D);
+      const raw=OCT.map((_,i)=>{const ls=1/(N*sig[i]+1e-12),gBal=6.91*343/R,gDiff=2.8915*343*ls/(R*R),gHor=1/(1/gBal+1/gDiff);
+        return 13.8155/(gHor+343*N*sig[i]*w[i]+343*AIR9[i]/4.343)});
+      const sf=t=>1/((1+t/t0)*(1+t/tv)),effMid=spreadDecay(raw[4],sf);
+      const mid=r.secs??effMid,long=clamp(.7*Math.pow(mid/.7,1+.42*p),.08,5.5),k=long/effMid;
+      tone=raw.map((t,i)=>Math.max(.05,Math.min(t*Math.pow(k,k>1?HOLD[i]:1),.8*60/343/AIR9[i])));
+      E3=[2,4,6].map(idx=>Math.PI*N*sig[idx]/(4*rMin));
+      out=OCT.map((_,i)=>baseOut[i]+Math.max(-24,10*Math.log10((sig[i]+1e-9)/(sig[4]+1e-9))));
+      eff3=[2,4,6].map(idx=>spreadDecay(tone[idx],sf));free=2*rMin;meta={kind,N,D,rMin,t0,tv}}
+    if(r.lasts){tone=[...r.lasts];eff3=[tone[2],tone[4],tone[6]]}
+    const live=Math.pow(.4,1-real)*clamp(Math.pow(eff3[1]/.7,.42*p),.35,2.2);
+    r.tone=tone;r.T=eff3.map(t=>clamp(t,.05,7));r.E=E3.map(e=>Math.min(e,1.4+40*real)*live*(r.wet??1)**2);
+    r.out=out;r.real=p<=0;r.free=free;r.V=V;r.outdoor=meta;r.back=(m,k)=>Math.sqrt(1-Math.min(1,mat(m).soak[1]+full*.5))*k;
+    return true}
 
   class Space{
     constructor(world={},push=1){this.push=push;this.load(world)}
@@ -95,7 +180,8 @@ const PBSpace=(()=>{
     #leaf(d){const p=this.push;d.loss=[0,1,2].map(i=>{const shut=d.leaf[i]*(1+[-.12,.1,.4][i]*p);return -20*Math.log10(Math.max(db(shut),Math.pow(d.open,.8)))})}
     door(id,open){const d=this.doors.find(d=>d.id===id);if(!d)throw new Error('No door called '+id);d.open=clamp(open,0,1);this.#leaf(d);this.version++;return d}
     /* how a room answers: how long it rings, and how loud that is next to the sound itself at one metre. push drives each room away from an ordinary one */
-    #sound(r){const p=this.push,X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],H=r.high,V=X*Z*H,walls=2*(X+Z)*H,fl=X*Z,S=walls+2*fl,w=mat(r.open?(r.wall_open??'sky'):r.wall).soak,f=mat(r.floor).soak,c=mat(r.open?'sky':r.roof??r.wall).soak,full=r.full??.03;
+    #sound(r){const ok=outdoorKind(r);if(ok&&outdoorSound(r,ok,this.push))return;delete r.outdoor;
+      const p=this.push,X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],H=r.high,V=X*Z*H,walls=2*(X+Z)*H,fl=X*Z,S=walls+2*fl,w=mat(r.open?(r.wall_open??'sky'):r.wall).soak,f=mat(r.floor).soak,c=mat(r.open?'sky':r.roof??r.wall).soak,full=r.full??.03;
       const T=[],E=[];for(let i=0;i<3;i++){const A=walls*w[i]+fl*f[i]+fl*c[i]+S*full,a=Math.min(.95,A/S),t=.161*V/(-S*Math.log(1-a)+4*AIR[i]*V);T[i]=t;E[i]=16*Math.PI/(A/(1-a)+4*AIR[i]*V)}
       const mid=r.secs??T[1],long=clamp(.7*Math.pow(mid/.7,1+.42*p),.12,5.5),real=1-Math.min(1,p),live=Math.pow(.13,1-real)*clamp(Math.pow(long/.7,.42*p),.12,2.6);   /* at push 1, kept under what a real empty room would do, so you can still tell where things are. At push 0, as loud as life */
       r.T=T.map(t=>clamp(t/T[1]*long,.08,7));r.E=E.map(e=>Math.min(e,1.4+40*real)*live*(r.wet??1)**2);if(r.open){r.T=[.5,.45,.3];r.E=[.004,.004,.002]}
@@ -352,9 +438,45 @@ const PBWorld=(()=>{
     });
   }
   function tunnelRings(ctx,r){return tunnelBuild(ctx,r,r.long.stops,true)}
+  function outdoorEarly(L,R,n,sr,X,Z,r,rnd){
+    const o=r.outdoor;
+    if(o.kind==='courtyard'){
+      const pre=WAIT*clamp(Math.min(X,Z)/(2*343),.004,.04),early=Math.min(n,Math.ceil(sr*clamp(Math.sqrt(X*Z)*.005,.025,.14)));
+      const l=new Float64Array(early),h=new Float64Array(early),ear=[X*.41,Z*.37],src=[X*.62,Z*.66],far=early/sr*343,nx=Math.ceil(far/(2*X)),nz=Math.ceil(far/(2*Z)),share=X*Z/(2*Math.PI*343),refl=1-o.wMid;
+      for(let i=-nx;i<=nx;i++)for(let k=-nz;k<=nz;k++)for(let u=0;u<4;u++){
+        const ord=Math.abs(2*i-(u&1))+Math.abs(2*k-((u>>1)&1));if(ord<1)continue;
+        const dx=2*i*X+(u&1?-src[0]:src[0])-ear[0],dz=2*k*Z+((u>>1)&1?-src[1]:src[1])-ear[1],d=Math.hypot(dx,dz);if(d>far)continue;
+        const t=d/343*sr,e=share/d*sr*Math.pow(refl,ord),side=dx/d,w=Math.max(24,sr*(.0012+.001*ord)),wide=Math.min(early,Math.ceil(t+w*5));
+        for(let q=Math.ceil(t);q<wide;q++){const v=e/w*Math.exp(-(q-t)/w);l[q]+=v*(1-.6*side);h[q]+=v*(1+.6*side)}}
+      for(let i=0;i<early;i++){const u=i/sr/pre,rg=(.55+.3*o.rough)*(1-Math.exp(-u*u)),mix=(i/early)**2,fill=rg+(1-rg)*mix;L[i]*=Math.sqrt(fill+(1-fill)*Math.min(8,l[i]));R[i]*=Math.sqrt(fill+(1-fill)*Math.min(8,h[i]))}}
+    else if(o.kind==='street'){
+      const W=o.W,pre=WAIT*clamp(W/(2*343),.004,.035),early=Math.min(n,Math.ceil(sr*clamp(W*.008,.025,.12)));
+      const l=new Float64Array(early),h=new Float64Array(early),ear=W*.41,src=W*.59,far=early/sr*343,nw=Math.ceil(far/(2*W)),share=W/343*sr,refl=1-o.wMid;
+      for(let i=-nw;i<=nw;i++)for(let u=0;u<2;u++){
+        const ord=Math.abs(2*i-u);if(ord<1)continue;
+        const dx=2*i*W+(u?-src:src)-ear,d=Math.max(.5,Math.abs(dx)+rnd()*.12*o.rough*W);if(d>far)continue;
+        const t=d/343*sr,e=share*Math.pow(refl,ord),side=(dx>0?1:-1)*.55,w=Math.max(30,sr*(.002+.0018*ord)),wide=Math.min(early,Math.ceil(t+w*5));
+        for(let q=Math.ceil(t);q<wide;q++){const v=e/w*Math.exp(-(q-t)/w);l[q]+=v*(1-side);h[q]+=v*(1+side)}}
+      for(let i=0;i<early;i++){const u=i/sr/pre,rg=.75*(1-Math.exp(-u*u)),mix=(i/early)**2,fill=rg+(1-rg)*mix;L[i]*=Math.sqrt(fill+(1-fill)*Math.min(6,l[i]));R[i]*=Math.sqrt(fill+(1-fill)*Math.min(6,h[i]))}}
+    else{ /* wood: Kaneko & Gamper (2021) discrete nearby cylindrical trunk echoes */
+      const pre=WAIT*clamp(2*o.rMin/343,.003,.03),early=Math.min(n,Math.ceil(sr*clamp(o.rMin*.04,.03,.12)));
+      const l=new Float64Array(early),h=new Float64Array(early),rMax=Math.min(40,early/sr*343/2),r0=Math.min(o.rMin,rMax*.8);
+      const M=Math.min(240,Math.max(8,Math.round(o.N*Math.PI*(rMax*rMax-r0*r0)))),ePer=early/M;
+      for(let k=0;k<M;k++){
+        const u=(rnd()+1)*.5,rad=Math.sqrt(r0*r0+u*(rMax*rMax-r0*r0)),az=rnd()*Math.PI,side=Math.sin(az);
+        const t=2*rad/343*sr,w=Math.max(18,sr*(.0008+.00004*rad)),wide=Math.min(early,Math.ceil(t+w*5));
+        for(let q=Math.ceil(t);q<wide;q++){const v=ePer/w*Math.exp(-(q-t)/w);l[q]+=v*(1-.65*side);h[q]+=v*(1+.65*side)}}
+      for(let i=0;i<early;i++){const u=i/sr/pre,rg=.65*(1-Math.exp(-u*u)),mix=(i/early)**2,fill=rg+(1-rg)*mix;L[i]*=Math.sqrt(fill+(1-fill)*Math.min(8,l[i]));R[i]*=Math.sqrt(fill+(1-fill)*Math.min(8,h[i]))}}}
+  function outdoorDecay(L,R,n,sr,own,o){
+    const inv=1/sr,env=new Float64Array(n);let sum=0;
+    for(let i=0;i<n;i++){
+      const t=i*inv,sp=o.kind==='street'?Math.pow(1+t/o.t0,-.25):o.kind==='wood'?1/Math.sqrt((1+t/o.t0)*(1+t/o.tv)):1;
+      const e=Math.exp(-6.91*t/own)*sp*Math.min(1,(n-i)/(.3*n));env[i]=e;sum+=e*e}
+    const norm=o.kind==='courtyard'||sum<=0?1:Math.sqrt((own*sr/13.8155)/sum);
+    for(let i=0;i<n;i++){const e=env[i]*norm;L[i]*=e;R[i]*=e}}
   function ring(ctx,r,dist){
     if(r.long)return tunnelBuild(ctx,r,[dist??r.free],false)[0];
-    const sr=ctx.sampleRate,T=r.tone,secs=Math.min(r.longest??9,Math.max(...r.T)*.8+.05),n=Math.ceil(secs*sr),b=ctx.createBuffer(2,n,sr),L=b.getChannelData(0),R=b.getChannelData(1);
+    const sr=ctx.sampleRate,T=r.tone,secs=Math.min(r.longest??9,Math.max(...r.T)*(r.outdoor?.95:.8)+(r.outdoor?.08:.05)),n=Math.ceil(secs*sr),b=ctx.createBuffer(2,n,sr),L=b.getChannelData(0),R=b.getChannelData(1);
     let seed=2166136261;for(const c of T.map(t=>t.toFixed(4)).join()+r.free)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;const rnd=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/2147483648-1};
     const bell=()=>{let u=0;for(let i=0;i<4;i++)u+=rnd();return u*.866}; /* near enough a bell curve, spread 1 */
     const X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],H=r.high,size=[X,H,Z],shut=!r.open&&!r.dead&&!r.tank,hard=['metal','tile','glass'].includes(r.wall);
@@ -375,8 +497,10 @@ const PBWorld=(()=>{
         const d=Math.hypot(...p);if(d>far)continue;const t=d/343*sr,e=share/(d*d)*sr,side=p[0]/d,w=Math.max(20,sr*.0009*order),wide=Math.min(early,Math.ceil(t+w*5));
         for(let q=Math.ceil(t);q<wide;q++){const v=e/w*Math.exp(-(q-t)/w);l[q]+=v*(1-.6*side);h[q]+=v*(1+.6*side)}}
       for(let i=0;i<early;i++){const u=i/sr/pre,rough=.75*(1-Math.exp(-u*u)),mix=(i/early)**2,fill=rough+(1-rough)*mix;L[i]*=Math.sqrt(fill+(1-fill)*Math.min(3,l[i]));R[i]*=Math.sqrt(fill+(1-fill)*Math.min(3,h[i]))}}
+    else if(r.outdoor)outdoorEarly(L,R,n,sr,X,Z,r,rnd);
     else for(let i=0;i<early;i++){const on=clamp(i/sr/pre-.5,0,1);L[i]*=on;R[i]*=on}
-    for(let i=0;i<n;i++){const e=Math.exp(-6.91*i/(own*sr))*Math.min(1,(n-i)/(.3*n));L[i]*=e;R[i]*=e}
+    if(r.outdoor)outdoorDecay(L,R,n,sr,own,r.outdoor);
+    else for(let i=0;i<n;i++){const e=Math.exp(-6.91*i/(own*sr))*Math.min(1,(n-i)/(.3*n));L[i]*=e;R[i]*=e}
     if(char){let u=0,w=0;const a=1-Math.exp(-2*Math.PI*90/sr),scale=clump/Math.sqrt(a/2)/2*.115*1.4;for(let i=0;i<n;i++){u+=a*(rnd()*1.732-u);w+=a*(u-w);const g=Math.exp(scale*w);L[i]*=g;R[i]*=g}
       /* and the few that stand out: a flat surface somewhere throws one back whole. Fewer and weaker as it goes on */
       for(let t=.006;t<.16;t+=.0011+.006*(1+rnd())*(1+t*12)){const i=Math.round(t*sr),w=Math.round(sr*(.0004+.0005*(1+rnd()))),g=proud*(1+rnd())*Math.exp(-t/.12),side=rnd();for(let j=-w;j<=w&&i+j<n;j++)if(i+j>0){const v=.5+.5*Math.cos(Math.PI*j/w);L[i+j]*=1+g*v*(1-.7*side);R[i+j]*=1+g*v*(1+.7*side)}}}
