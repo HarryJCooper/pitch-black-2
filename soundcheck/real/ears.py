@@ -1,7 +1,8 @@
 """Does choosing among the engine's measured heads cut front and back mix-ups?   python3 ears.py HEADS_FOLDER PEOPLE_FOLDER [ORDER,OF,HEADS]
 A listener model after Baumgartner, Majdak and Laback, 2014 (doi 10.1121/1.4887447): we compare the shape of the treble that arrives with what
 our own ears do from every direction, and pick a direction by likeness. The listeners are everybody in PEOPLE_FOLDER, .sofa files
-of sets the engine takes no heads from: CIPIC and HUTUBS (both allow commercial use), not RIEC (it doesn't). Only a model: it says whether a choice is worth offering, not what a person will score."""
+of sets the engine takes no heads from: CIPIC and HUTUBS (both allow commercial use), not RIEC (it doesn't). Take the dummies out first:
+CIPIC 021 and 165, HUTUBS pp1 and pp96, and pp88, who is pp22 again. Only a model: it says whether a choice is worth offering, not what a person will score."""
 import sys,glob,os
 import numpy as np,h5py
 from scipy.spatial import cKDTree
@@ -35,14 +36,18 @@ q=lambda x:f'{np.mean(x):5.1f}  (most people {np.percentile(x,16):.0f} to {np.pe
 print(len(L),'listeners. Wrong side of the head, in 100 (50 is guessing)')
 print('own ears         ',q(own));print("another person's  ",q(O))
 for n,c in zip(NAMES,M.T):print(f'{n:18}',q(c))
-best=M.min(1);print('best of eight     ',q(best),'| better than',NAMES[0],'by',q(M[:,0]-best),'| people it helps by 5 or more:',int((M[:,0]-best>=5).sum()))
+best=M.min(1);print(f'best of {len(NAMES)}        ',q(best),'| better than',NAMES[0],'by',q(M[:,0]-best),'| people it helps by 5 or more:',int((M[:,0]-best>=5).sum()))
 print('best of',NAMES[0],'and',NAMES[1],'      ',q(M[:,:2].min(1)));print('picked most:',{n:int((M.argmin(1)==i).sum()) for i,n in enumerate(NAMES)})
 rng=np.random.default_rng(1)                               # the seven rounds, with a listener who judges each pair with some error
 for err in(0,3,6,12):
     r=[]
     for m in M:
         for _ in range(200):
-            o=rng.permutation(8);b=o[0]
+            o=rng.permutation(len(NAMES));b=o[0]
             for n in o[1:]:b=b if m[b]+rng.normal()*err<m[n]+rng.normal()*err else n
             r.append(m[0]-m[b])
     r=np.array(r);print(f'seven rounds, judging with an error of {err:2}: better than {NAMES[0]} by {r.mean():.1f} on average, worse for {np.mean(r<-2)*100:.0f} in 100')
+if len(NAMES)>8:                                           # which few serve most people?
+    s=[]
+    while len(s)<8:s.append(min((i for i in range(len(NAMES)) if i not in s),key=lambda i:M[:,s+[i]].min(1).mean()))
+    print('the best few to offer, in order:',' '.join(f'{NAMES[i]} ({M[:,s[:k+1]].min(1).mean():.1f})' for k,i in enumerate(s)))
