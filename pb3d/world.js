@@ -311,11 +311,14 @@ const PBWorld=(()=>{
     let seed=2166136261;for(const c of T.map(t=>t.toFixed(4)).join()+r.free)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;const rnd=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/2147483648-1};
     const bell=()=>{let u=0;for(let i=0;i<4;i++)u+=rnd();return u*.866};
     const X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],H=r.high,size=[X,H,Z],hard=['metal','tile','glass'].includes(r.wall);
+    /* the same unevenness every other closed room has, see ring() */
+    const own2=((q)=>()=>{q=(Math.imul(1664525,q)+1013904223)>>>0;return q/2147483648-1})((Math.round(r.V*7)*2654435761^Math.round(r.free*1000)*40503)>>>0);for(let i=0;i<4;i++)own2();
+    const odd=()=>(own2()+own2()+own2()),char=1,all=odd(),first=PBSpace.OCT.map((o,i)=>char*clamp([.3,.3,.4,.5,.5,.8,1,1,1][i]*BEND[0]+BEND[1]*(.5*all+.85*odd()),-3.5,3.5)),clump=char*CLUMP*Math.exp(.35*odd()),proud=char*PROUD*Math.exp(.5*odd());
     const start=(r.real?.8:1.12*Math.exp(Math.min(.5,5*r.free/343/T[4])))*Math.sqrt(r.E[1]*13.8/(T[4]*sr)),lasts=f=>Math.exp(curve(PBSpace.OCT.map((o,i)=>[o,Math.log(T[i])]),f)),loud=f=>start*db(-curve(PBSpace.OCT.map((o,i)=>[o,r.out[i]]),f)),own=T[4];
     const join=r.V<150?Math.min(300,2000*Math.sqrt(T[3]/r.V)):0;
-    const WL=new Float32Array(nW),WR=new Float32Array(nW),half=FN/2,amp=new Float64Array(half),keep=new Float64Array(half),same=new Float64Array(half),rest=new Float64Array(half),re=new Float64Array(FN),im=new Float64Array(FN);
-    for(let k=1;k<half;k++){const f=k*sr/FN;amp[k]=loud(f)*Math.sqrt(.5/FN)*(join?1/Math.sqrt(1+(join/f)**8):1);keep[k]=Math.exp(-6.91*(half/sr)*(1/lasts(f)-1/own));same[k]=curve(AGREE,f);rest[k]=Math.sqrt(1-same[k]**2)}
-    for(let at=-half;at<nW;at+=half){re.fill(0);im.fill(0);for(let k=1;k<half;k++){const g=amp[k];if(g<1e-9)continue;const a=bell()*g,c=bell()*g,d=same[k]*a+rest[k]*bell()*g,e=same[k]*c+rest[k]*bell()*g;re[k]=a-e;im[k]=c+d;re[FN-k]=a+e;im[FN-k]=d-c;amp[k]*=keep[k]}
+    const WL=new Float32Array(nW),WR=new Float32Array(nW),half=FN/2,amp=new Float64Array(half),keep=new Float64Array(half),same=new Float64Array(half),rest=new Float64Array(half),re=new Float64Array(FN),im=new Float64Array(FN),hump=new Float64Array(half),sink=new Float64Array(half);
+    for(let k=1;k<half;k++){const f=k*sr/FN;amp[k]=loud(f)*Math.sqrt(.5/FN)*(join?1/Math.sqrt(1+(join/f)**8):1);keep[k]=Math.exp(-6.91*(half/sr)*(1/lasts(f)-1/own));hump[k]=curve(PBSpace.OCT.map((o,i)=>[o,first[i]]),f);sink[k]=Math.exp(-(half/sr)/Math.max(.012,.08*lasts(f)));same[k]=curve(AGREE,f);rest[k]=Math.sqrt(1-same[k]**2)}
+    for(let at=-half;at<nW;at+=half){re.fill(0);im.fill(0);for(let k=1;k<half;k++){let g=amp[k];if(g<1e-9)continue;if(at>=0&&Math.abs(hump[k])>.02){g*=Math.pow(10,hump[k]/20);hump[k]*=sink[k]}const a=bell()*g,c=bell()*g,d=same[k]*a+rest[k]*bell()*g,e=same[k]*c+rest[k]*bell()*g;re[k]=a-e;im[k]=c+d;re[FN-k]=a+e;im[FN-k]=d-c;amp[k]*=keep[k]}
       wave(re,im);for(let i=Math.max(0,-at);i<FN&&at+i<nW;i++){WL[at+i]+=re[i]*FW[i];WR[at+i]+=im[i]*FW[i]}}
     for(let i=0;i<nW;i++){const e=Math.exp(-6.91*i/(own*sr));WL[i]*=e;WR[i]*=e}
     if(join){const S=2*(X*Z+X*H+Z*H),edge=4*(X+Z+H),ear=[.41,Math.min(.8,1.6/H),.37],src=[.23,Math.min(.7,1.1/H),.81],M=size.map(d=>Math.ceil(join*1.4*2*d/343)),boom=hard?1.5:1,few=Math.ceil(nW/8)+4,l=new Float64Array(few),h=new Float64Array(few);
@@ -330,15 +333,18 @@ const PBWorld=(()=>{
       for(let i=-N[0];i<=N[0];i++)for(let j=-N[1];j<=N[1];j++)for(let k=-N[2];k<=N[2];k++)for(let u=0;u<8;u++){const p=[i,j,k].map((m,a)=>2*m*size[a]+((u>>a)&1?-src[a]:src[a])-ear[a]),order=[i,j,k].reduce((o,m,a)=>o+Math.abs(2*m-((u>>a)&1)),0);if(order<3)continue;
         const d=Math.hypot(...p);if(d>far)continue;const t=d/343*sr,e=share/(d*d)*sr,side=p[0]/d,w=Math.max(20,sr*.0009*order),wide=Math.min(early,Math.ceil(t+w*5));
         for(let q=Math.ceil(t);q<wide;q++){const v=e/w*Math.exp(-(q-t)/w);el[q]+=v*(1-.6*side);eh[q]+=v*(1+.6*side)}}
-      for(let i=0;i<early;i++){const u=i/sr/pre,rough=.75*(1-Math.exp(-u*u)),mix=(i/early)**2,fill=rough+(1-rough)*mix;el0[i]=Math.sqrt(fill+(1-fill)*Math.min(12,el[i]));eh0[i]=Math.sqrt(fill+(1-fill)*Math.min(12,eh[i]))}}
+      for(let i=0;i<early;i++){const u=i/sr/pre,rough=.75*(1-Math.exp(-u*u)),mix=(i/early)**2,fill=rough+(1-rough)*mix;el0[i]=Math.sqrt(fill+(1-fill)*Math.min(3,el[i]));eh0[i]=Math.sqrt(fill+(1-fill)*Math.min(3,eh[i]))}}
     const near=Math.min(X,Z),flat=r.flutter||0;let grain=null;if(flat){grain=new Float64Array(400);for(let j=0;j<400;j++)grain[j]=j?rnd():1.5}
+    /* clumps, and the few echoes that stand out, the same at every distance so that nothing beats as one fades into the next */
+    const cl=new Float32Array(n),cr=new Float32Array(n);{let u=0,w=0;const a=1-Math.exp(-2*Math.PI*90/sr),scale=clump/Math.sqrt(a/2)/2*.115*1.4;for(let i=0;i<n;i++){u+=a*(rnd()*1.732-u);w+=a*(u-w);cl[i]=cr[i]=Math.exp(scale*w)}
+      for(let t=.006;t<.16;t+=.0011+.006*(1+rnd())*(1+t*12)){const i=Math.round(t*sr),w=Math.round(sr*(.0004+.0005*(1+rnd()))),g=proud*(1+rnd())*Math.exp(-t/.12),side=rnd();for(let j=-w;j<=w&&i+j<n;j++)if(i+j>0){const v=.5+.5*Math.cos(Math.PI*j/w);cl[i+j]*=1+g*v*(1-.7*side);cr[i+j]*=1+g*v*(1+.7*side)}}}
     const step=64,envN=Math.ceil(n/step)+2,env=new Float64Array(envN);
     const WL1=dists.length>1?decorrelate(WL):WL,WR1=dists.length>1?decorrelate(WR):WR;
     return dists.map((dist,idx)=>{
       const b=ctx.createBuffer(2,n,sr),L=b.getChannelData(0),R=b.getChannelData(1),off=Math.round(dist/343*sr),inv=norm?1/Math.max(1e-6,lg.gain(dist)):1;
       const sL=idx&1?WL1:WL,sR=idx&1?WR1:WR;
       for(let j=0;j<envN;j++){const i0=j*step;env[j]=Math.sqrt(lg.kernel(dist,(i0+off)/sr))*inv*Math.min(1,Math.max(0,(n-i0)/fadeLen))}
-      for(let j=0,i=0;i<n;j++){let ke=env[j];const dk=(env[j+1]-ke)/step,end=Math.min(n,i+step);for(;i<end;i++,ke+=dk){L[i]=sL[i+off]*ke;R[i]=sR[i+off]*ke}}
+      for(let j=0,i=0;i<n;j++){let ke=env[j];const dk=(env[j+1]-ke)/step,end=Math.min(n,i+step);for(;i<end;i++,ke+=dk){L[i]=sL[i+off]*ke*cl[i];R[i]=sR[i+off]*ke*cr[i]}}
       for(let i=0;i<early;i++){L[i]*=el0[i];R[i]*=eh0[i]}
       if(flat){const gap=2*near/343*sr,ks=r.wall==='tile'||r.wall==='metal'?1:.8,sc=lg.gain(dist)*inv;
         for(let h=1;h*gap<n-400&&Math.pow(flat,h)>.002;h++){const i=Math.floor(h*gap),long=Math.min(80,5+h*2.5),t=h*gap/sr,gone=20*h*Math.log10(1/flat),dull=o=>PBSpace.OCT[o]/Math.pow(10,Math.max(0,60*t/T[o]-gone)/40),k=1-Math.exp(-2*Math.PI*Math.min(4500,dull(6),dull(7))/sr),a=.42*ks*sc*Math.pow(flat,h)/Math.sqrt(long*.35)/Math.sqrt(k);let l1=0,l2=0;for(let j=0;j<400;j++){l1+=k*(grain[j]*Math.exp(-j/long)-l1);l2+=k*(l1-l2);const y=a*l2;L[i+j]+=y*(h&1?1:.45);R[i+j]+=y*(h&1?.45:1)}}}
