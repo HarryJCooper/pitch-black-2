@@ -5,7 +5,7 @@ const Hush={levels:[]};
 {
 const {World,Guard,RING,clamp,hyp,rnd,pick}=W;
 // Lines of Finn's that land on top of something loud.
-const LIFT={b_huh2:1.6,d8_loft:1.7,d1_d:8,c6_a:3.6,c6_b:5,r4_b:5,r4_a:1.8,d4_b:1.5,d5_a:1.4,d_stone:1.3,f6_tape:2,f2_edge:2.3,f2_pipes:1.9,f2_in:1.6,d3_a:1.6,d3_c:2.6,w3_c:2.6,f0_good:1.45,f_stones:1.55,f_found:1.3,f5_focus:1.4,c_d3:6,e_d3:1.6,b_tank:1.8,b_tank2:1.8,d7_b:2.2,d_no2:1.6,d7_a:1.5,c8_walk:1.5,lk_d3:1.9,lk_d2:1.9,lk_e2:1.9,h_again:1.6,b_no:1.9,b_huh:1.35,f6_after:1.6,f_tank_in:1.4,e7_a:1.7};
+const LIFT={f3_stone:1.8,b_huh2:1.6,d8_loft:1.7,d1_d:8,c6_a:3.6,c6_b:5,r4_b:5,r4_a:1.8,d4_b:1.5,d5_a:1.4,d_stone:1.3,f6_tape:2,f2_edge:3.4,f2_pipes:1.9,f2_in:1.6,d3_a:1.6,d3_c:2.6,w3_c:2.6,f0_good:1.45,f_stones:1.55,f_found:1.3,f5_focus:1.4,c_d3:6,e_d3:1.6,b_tank:1.8,b_tank2:1.8,d7_b:2.2,d_no2:1.6,d7_a:1.5,c8_walk:1.5,lk_d3:1.9,lk_d2:1.9,lk_e2:1.9,h_again:1.6,b_no:1.9,b_huh:1.35,f6_after:1.6,f_tank_in:1.4,e7_a:1.7};
 class Stop extends Error{}
 const OUTSIDE=new Set(['heart','ring','woosh','radio_open','radio_cut']);
 const STEP={stone:['st_stone',10],grit:['st_grit',10],wet:['st_wet',10],metal:['st_metal',10],wood:['st_wood',10],tile:['st_stone',10],glass:['st_grit',10],soft:['st_soft',10],deep:['slap',8],mesh:['st_metal',10],mud:['st_soft',10],wrapped:['st_wrapped',10]};
@@ -143,7 +143,7 @@ class Game{
     if(!d.ajar)this.note('ease');d.eased=this.t;d.ajar=Math.min(1,d.ajar+dt/3.2);d.tight+=dt/1.5;
     if((d.tickT=(d.tickT||0)-dt)<0){d.tickT=.3-.14*d.tight;this.fx('creak',{...at,g:.45+1.1*d.tight*d.tight,ref:3.5,rate:(iron?1.25:.85)+.45*d.tight+rnd(-.03,.03)});}
     if(d.tight>=1){d.tight=.3;d.tickT=.5;this.fx('creak',{...at,g:1.7,ref:7,rate:iron?.8:.6,wet:1});w.noise(d.x,d.z,8,'door');this.note('creak');d.cried=(d.cried||0)+1;}
-    if(d.ajar>=.6){d.open=true;d.tight=0;this.note('door',{open:true,eased:true});}
+    if(d.ajar>=.6){d.open=true;this.queue=this.queue.filter(q=>q.k!=='f_ease'||q.ok(false));/* they have worked it out */d.tight=0;this.note('door',{open:true,eased:true});}
   }
   // ---- a level
   load(i){
@@ -208,8 +208,8 @@ class Game{
         this.fresh=true;this.dist=0;this.stuck+=dt;
       }
       // The first shut door you ever come to, Finn says how. After that, only if you stand at one and get nowhere, or keep making it cry out.
-      const shut=w.doors.find(d=>d.kind==='door'&&!d.open&&!d.locked&&(d.a===m.room||d.b===m.room)&&hyp(d.x-m.x,d.z-m.z)<2);
-      if(shut&&!this.heard.has('f_ease')&&!this.queue.some(q=>q.k==='f_ease'))this.finn('f_ease',{within:25,gap:1});
+      const shut=w.doors.find(d=>d.kind==='door'&&!d.open&&!d.locked&&(d.a===m.room||d.b===m.room)&&hyp(d.x-m.x,d.z-m.z)<3.2);
+      if(shut&&!this.heard.has('f_ease')&&!this.queue.some(q=>q.k==='f_ease'))this.finn('f_ease',{urgent:true});
       if(shut&&this.heard.has('f_ease')&&!this.now){this.atDoor=(this.atDoor||0)+dt;if((this.atDoor>16||(shut.cried||0)>=2)&&this.t>(this.easeTold||0)){this.easeTold=this.t+45;this.atDoor=0;shut.cried=0;this.finn('h_ease',{once:false,within:8});}}else if(!shut)this.atDoor=0;
       for(const d of w.doors)if(d.tight&&d.eased!==this.t)d.tight=Math.max(0,d.tight-dt/.7);
       // your own breath, when the place is quiet enough for it to matter
