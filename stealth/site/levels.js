@@ -87,7 +87,7 @@ S.push({title:'The undercroft',id:0,make(){
     await g.meet();mark(-46,-106,-PI/2);g.go(-60.4,-103,1.4);await g.meet();mark(-59.6,-104,0);g.go(-66.6,-79.6,1.4);
     await g.until(()=>m.room==='stairs');P.mutter=null;P.off=P.startOff=true;await g.meet();G.quiet=true;await g.wait(1.6);await g.say('f_stair',{low:true});L.pinned=true;
     for(let i=0;i<4;i++)g.own('st_wood'+i,.5,{delay:i*.62,wet:1,cut:1300});await g.wait(3.4);
-    const far={x:-60.4,z:-80.2,room:'walk',who:'pike',state:'script',facing:0};await g.talk([['sr_4',far,{radio:true,g:2.2,ref:6,wet:.25}]]);await g.wait(.9);await g.talk([['pk_4',far,{g:1.8,ref:6,wet:.25}]]);await g.wait(2.2);g.done();
+    const far={x:-60.4,z:-80.2,room:'walk',who:'pike',state:'script',facing:0};await g.talk([['sr_4',far,{radio:true,g:1.2,ref:6,wet:.2,guide:true}]]);await g.wait(.9);await g.talk([['pk_4',far,{g:1.1,ref:6,wet:.2,guide:true}]]);await g.wait(2.2);g.done();
   };
   return L;}});
 
