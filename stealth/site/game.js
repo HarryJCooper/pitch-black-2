@@ -103,22 +103,35 @@ class Game{
   go(x,z,v=1.35,o={}){
     const G=this.guide,m=this.w.me;G.way=this.w.route(G,{x,z});if(!G.way.length)G.way=[{x,z}];G.v=v;
     let len=0,a=G;for(const p of G.way){len+=hyp(p.x-a.x,p.z-a.z);a=p;}if(len>3)G.away=true;
-    if(len>3&&!o.told&&!this.L.alone&&hyp(G.x-m.x,G.z-m.z)<6&&this.t-(G.told??-9)>6){G.told=this.t;if(G.on&&!this.now){this.say(this.cycle(['mv_1','mv_2']),{low:true}).catch(()=>{});G.hold=this.t+1.5;}else{this.tongue(2);G.hold=this.t+1.7;}}
+    if(len>3&&!o.told&&!this.L.alone&&hyp(G.x-m.x,G.z-m.z)<6&&this.t-(G.told??-9)>6){G.told=this.t;G.left=this.t;if(G.on&&!this.now){this.say(this.cycle(['mv_1','mv_2']),{low:true}).catch(()=>{});G.hold=this.t+1.5;}else{this.tongue(2);G.hold=this.t+1.7;}}
     return this.until(()=>!G.way.length);}
   async meet(r=2.3){const G=this.guide;await this.until(()=>{const m=this.w.me;return !G.way.length&&hyp(G.x-m.x,G.z-m.z)<Math.min(r,2.4)&&this.open()&&!this.busy;});if(G.away)await this.found();}
   /* You have reached him. Always the same: his hand on your shoulder, twice, and then he winds his radio, and it comes up bright beside you. A word with it, if it is safe to talk. */
   async found(){
     const G=this.guide;G.away=false;this.note('found',{who:'li'});this.own('hand_pat',.95,{x:.12,z:.05,y:-.2,wet:.3});await this.wait(.75);if(G.dead)return;this.fx('radio_wind',{follow:G,y:-.3,g:G.on?1.5:.8,ref:2.4,wet:.4});
-    G.bright=this.t+3.2;await this.wait(1.35);G.finds=(G.finds||0)+1;if(G.on&&!G.dumb&&(G.finds<5||G.finds%2)){await this.say(this.cycle(['fd_1','fd_2']),{low:true,gap:.5});G.told=this.t;}}
+    G.bright=this.t+3.2;if(!G.tuned){G.tuned=true;if(this.L.from)this.wait(.9).then(()=>this.dial(this.L.radio),()=>{});}await this.wait(1.35);G.finds=(G.finds||0)+1;if(G.on&&!G.dumb&&(G.finds<5||G.finds%2)){await this.say(this.cycle(['fd_1','fd_2']),{low:true,gap:.5});G.told=this.t;}}
   /* His radio. A small one, on his belt, and it is on whenever nobody who minds could hear it: so while it plays, come. He hears a warden before you do, and turns it off. When the music stops, you stop.
      What a warden could hear is worked out like everything else, so a bell hides it too. */
+  /* What the radio sounds like is how it is going. Well: a clear station. Nowhere nearer him for a while: it drifts. A warden after you: hardly there. It only colours the tune, and it takes its time. */
+  mood(dt){
+    const G=this.guide,m=this.w.me,d=hyp(G.x-m.x,G.z-m.z);
+    if(G.way.length||d<3.2||d<(G.best??99)-.8){G.best=d;G.since=this.t;}
+    const bad=this.w.guards.some(q=>!q.off&&(q.state==='alert'||q.state==='search'&&q.why!=='stone'&&q.why!=='decoy')),lost=this.t-(G.since??0)>22;
+    const s=bad||this.busy?0:lost?.3:this.t<(G.bright||0)+25||this.t-(G.since??0)<6?1:.72;if(s!==G.state){G.state=s;this.note('mood',{s});}
+    G.fine+=clamp(s-G.fine,-dt*(bad?.5:.09),dt*.22);const r=G.src?.set;if(r){r.fine=G.fine;r.tick(dt);}
+  }
+  // The same radio, once it is yours.
+  mine(n,g=.5){const s=(this.M.radio||(o=>this.M.play('radio',o))).call(this.M,{fix:true,x:.25,z:-.05,y:-.6,g,ref:3,wet:.5});s.set?.to(n);s.set?.tick(1);return s;}
+  // He turns the dial: another place, another tune.
+  dial(n){this.L.radio=n;this.note('dial',{n});this.guide?.src?.set?.to(n);}
   tune(dt){
     const G=this.guide,w=this.w,L=this.L;if(!G||L.noRadio)return;
-    if(!G.src){G.on=!L.radioOff;G.lv=G.on?1:0;G.src=this.fx('radio_music',{follow:G,y:-.45,g:1,ref:2.2,wet:.7,loop:true,guide:true,level:0,bus:'amb'});}
-    if((G.ear=(G.ear||0)-dt)<0){G.ear=.2;let n=0;for(const q of w.guards)if(!q.off&&!q.deaf)n=Math.max(n,w.reach(G,q,2.6,'click'));
+    if(!G.src){G.on=!L.radioOff;G.lv=G.on?1:0;G.src=(this.M.radio||((o)=>this.M.play('radio',o))).call(this.M,{follow:G,y:-.45,g:1,ref:2.2,wet:.7,loop:true,guide:true,level:0,bus:'amb'});G.src.set?.to(L.from||L.radio||'warm');G.fine=.8;}
+    this.mood(dt);
+    if((G.ear=(G.ear||0)-dt)<0){G.ear=.2;G.c=w.floors(G,w.me)?w.boards(G,w.me):w.carries(G,w.me);let n=0;for(const q of w.guards)if(!q.off&&!q.deaf)n=Math.max(n,w.reach(G,q,1.9,'click'));
       const want=G.dead||G.mute?false:n<(G.on?1:.6);if(!want)G.safe=0;else G.safe=(G.safe||0)+.2;
       if(G.on&&!want&&!G.dead||!G.on&&want&&G.safe>(w.masks.some(k=>k.level>.3)?.15:3.2)){G.on=!G.on;this.fx('radio_sw',{follow:G,y:-.4,g:1*Math.min(2,this.loud(G)),ref:2.4,wet:.5});this.note('radio',{on:G.on});}}
-    const near=this.t<(G.bright||0)?1.7:1,far=clamp(.09*hyp(G.x-w.me.x,G.z-w.me.z),.62,1.9),to=G.on?(G.low?.22:1)*near*far*(L.radioG||1):0;
+    const near=this.t<(G.bright||0)?1.7:G.way.length&&this.t<(G.left||0)+7?1.45:1,dd=hyp(G.x-w.me.x,G.z-w.me.z),far=clamp(Math.max(.09*dd,G.plain||dd<4?0:.03/Math.max(1e-4,G.c||1)),.62,3),to=G.on?(G.low?.22:1)*near*far*(L.radioG||1):0;
     G.lv+=clamp(to-G.lv,-dt*(G.dead?.16:G.on?1.2:9),dt*2.2);if(G.src.e)G.src.e.guide=!G.plain;if(G.src.twin?.e)G.src.twin.e.guide=!G.plain;G.src.level=G.lv<.004?0:G.lv;
   }
   open(){const m=this.w.me,G=this.guide;return this.w.line(G,m,.08);} // nothing solid between you

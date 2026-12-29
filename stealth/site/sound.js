@@ -27,6 +27,22 @@ class Mixer{
     return new Src(this,n,o);
   }
   click(o){return this.pb.click(o);}
+  /* The Listener's radio: one small set, whatever is playing on it. What is in here is inside the radio, the tuning, the static and its little speaker; once it leaves the speaker it is a sound in the room like any other.
+     .to(piece) turns the dial. .fine is how well the station comes in, 0 to 1. */
+  radio(o){
+    const c=this.ctx,M=this,mk=(type,f,q)=>{const n=c.createBiquadFilter();n.type=type;n.frequency.value=f;if(q)n.Q.value=q;return n;};
+    const out=this.G(1),lo=mk('highpass',260),hi=mk('lowpass',4600),box=mk('peaking',1100,.9),top=mk('peaking',2700,.9);box.gain.value=4;top.gain.value=5;hi.frequency.value=5200;const sq=c.createDynamicsCompressor();sq.threshold.value=-24;sq.ratio.value=3;sq.attack.value=.01;sq.release.value=.25;const mix=this.G(1.7),tone=mk('lowpass',4600),floor=mk('highpass',120),fade=this.G(1),hiss=this.G(0);
+    tone.connect(floor);floor.connect(fade);fade.connect(mix);hiss.connect(mix);mix.connect(sq);sq.connect(lo);lo.connect(box);box.connect(top);top.connect(hi);hi.connect(out);
+    const loop=(n,to,g=1)=>{const b=M.clips[n];if(!b)return null;const s=c.createBufferSource(),v=M.G(0,to);s.buffer=b;s.loop=true;s.connect(v);s.start(c.currentTime,W.rand()*b.duration*.8);v.gain.setTargetAtTime(g,c.currentTime,.12);return{s,v,end(){const t=c.currentTime;v.gain.setTargetAtTime(0,t,.08);s.stop(t+.6);}};};
+    const st=loop('rad_static',hiss);let now=null,due=0,piece='',fine=1,wob=0;const R={
+      connect(n){out.connect(n);},playbackRate:{value:1},start(){},stop(at){for(const q of[now,st])try{q?.s.stop(at);}catch{}},
+      to(n){if(n===piece)return;const first=!piece;piece=n;now?.end();if(!first){const d=M.clips['rad_dial'+Math.floor(W.rand()*3)];if(d){const s=c.createBufferSource(),v=M.G(.9,mix);s.buffer=d;s.connect(v);s.start();}}
+        now=null;if(first)now=loop('rad_'+n,tone);else due=c.currentTime+.75;},
+      get fine(){return fine;},set fine(v){fine=v;},
+      tick(dt){wob+=dt;const t=c.currentTime;if(due&&t>=due){due=0;now=loop('rad_'+piece,tone);}const bad=1-fine;tone.frequency.setTargetAtTime(700*Math.pow(6.6,Math.min(1,fine*1.15)),t,.3);floor.frequency.setTargetAtTime(120+420*bad,t,.3);
+        fade.gain.setTargetAtTime(1-bad*(.25+.3*(.5+.5*Math.sin(wob*.9)*Math.sin(wob*.37+1))),t,.2);hiss.gain.setTargetAtTime(.02+.2*bad*bad+.05*bad*(.5+.5*Math.sin(wob*.53)),t,.3);}};
+    const s=this.play('radio',{...o,node:R,loop:true});s.set=R;return s;
+  }
   /* Wax in your ears: everything reaches you, and nothing gets in. It comes out one ear at a time. */
   wax(on,ear){
     const c=this.ctx,t=c.currentTime;
@@ -48,8 +64,8 @@ class Mixer{
 class Src{
   constructor(M,n,o){
     Object.assign(this,{n,x:0,z:0,y:0,g:1,ref:3,wet:.6,rate:1,loop:false},o);this.M=M;this._level=o.level??1;this.at=undefined;const sh=this.share();this.shared=sh;
-    const ctx=M.ctx,b=M.clips[n];if(!b){this.dur=0;this.dead=true;if(!n.startsWith('v:'))(M.missing||=new Set()).add(n);return;}
-    this.dur=b.duration/this.rate;const s=this.s=ctx.createBufferSource();s.buffer=b;s.playbackRate.value=this.rate;let node=s;
+    const ctx=M.ctx,b=o.node?{duration:1e6}:M.clips[n];if(!b){this.dur=0;this.dead=true;if(!n.startsWith('v:'))(M.missing||=new Set()).add(n);return;}
+    this.dur=b.duration/this.rate;const s=this.s=o.node||ctx.createBufferSource();if(!o.node)s.buffer=b;s.playbackRate.value=this.rate;let node=s;
     if(this.loop){s.loop=true;const l=b.loop||b.duration;if(l<b.duration-.02){s.loopStart=.12;s.loopEnd=.12+l;}}
     for(const [f,type] of [[this.hp,'highpass'],[this.cut,'lowpass']])if(f){const q=ctx.createBiquadFilter();q.type=type;q.frequency.value=f;node.connect(q);node=q;}
     const at=ctx.currentTime+(o.delay||0),off=this.loop?W.rand()*(b.loop||b.duration)*.9:(o.offset||0);
