@@ -40,7 +40,7 @@ typedef struct { float itd[EL][AZ], h[EL][AZ][T]; } Head;
 typedef struct { f4 a0,a1,d0,d1; } Sinc4;
 static Src S[NS]; static float sinc[SQ+1][SP]; static Sinc4 sinc4[SQ+1];
 static float V[NV][3]; static f4 Vx[8],Vy[8],Vz[8]; static float vf[2][NV][R]; static int vd[2][NV]; static float bus[2][NG][NV][B], rtail[NG][2*B]; static int used[2][NG][NV];
-static int deep=24; static float upto[B]; /* 1 to 128 */ static float fs=48000, wall[6]={3,3,3,3,1.8f,1.6f}, goal[6]={3,3,3,3,1.8f,1.6f}, way[6]={3,3,3,3,1.8f,1.6f}, back[6][3], keepA=.09f, keepB=.3f, cA=.91f, cB=.7f, cA2=.8281f, cB2=.49f, cy=1, sy=0, M[9]={1,0,0,0,1,0,0,0,1}, MR[9]={1,0,0,0,1,0,0,0,1}, headsize=1; static f4 pA, pB; static int ver=1, order=18;
+static int deep=24; static float upto[B]; /* 1 to 128 */ static float fs=48000, wall[6]={3,3,3,3,1.8f,1.6f}, goal[6]={3,3,3,3,1.8f,1.6f}, way[6]={3,3,3,3,1.8f,1.6f}, back[6][3], keepA=.09f, keepB=.3f, cA=.91f, cB=.7f, cA2=.8281f, cB2=.49f, sh_b, sh_l, sh_lb, sh_b2, cy=1, sy=0, M[9]={1,0,0,0,1,0,0,0,1}, MR[9]={1,0,0,0,1,0,0,0,1}, headsize=1; static f4 pA, pB, pS; static int ver=1, order=18;
 API Head table[1]; API short pack[EL*AZ*T]; API float packitd[EL*AZ], in[B], out[2*B], gout[NG][2*B];
 API int tablesize(void){ return sizeof(Head)/4; }
 
@@ -146,6 +146,8 @@ static void shared(void){  /* filters for the 30 shared directions */
 API void start(float rate,float size){ for(int n=0;n<B;n++) upto[n]=n+1; { float far=0; for(int e=0;e<EL;e++) for(int a=0;a<AZ;a++){ float d=fabsf(table->itd[e][a])*size*.5f; if(d>far) far=d; } deep=far>23?(int)far+2:24; } fs=rate; headsize=size; keepA=1-expf(-2*PI*500/fs); keepB=1-expf(-2*PI*2000/fs);  /* after table is filled */
   cA=1-keepA; cB=1-keepB; cA2=cA*cA; cB2=cB*cB;
   pA=(f4){cA,cA2,cA2*cA,cA2*cA2}; pB=(f4){cB,cB2,cB2*cB,cB2*cB2};
+  { float K=tanf(PI*1500/fs); sh_b=(1-K)/(1+K); sh_l=K/(1+K); sh_lb=sh_l*(1+sh_b); sh_b2=sh_b*sh_b;
+    pS=(f4){sh_b,sh_b2,sh_b2*sh_b,sh_b2*sh_b2}; }
   for(int i=0;i<=SQ;i++){ double s=0; for(int k=0;k<SP;k++){ double t=k-(SP/2-1)-(double)i/SQ, w=fabs(t)<SP/2.?.5+.5*cos(PI*t/(SP/2.)):0; sinc[i][k]=(fabs(t)<1e-9?1:sin(PI*.92*t)/(PI*.92*t))*w; s+=sinc[i][k]; } for(int k=0;k<SP;k++) sinc[i][k]/=s; }
   for(int i=0;i<=SQ;i++){ int ni=i<SQ?i+1:i; for(int k=0;k<4;k++){ sinc4[i].a0[k]=sinc[i][k]; sinc4[i].a1[k]=sinc[i][k+4]; sinc4[i].d0[k]=sinc[ni][k]-sinc[i][k]; sinc4[i].d1[k]=sinc[ni][k+4]-sinc[i][k+4]; } }
   memset(rtail,0,sizeof rtail); shared(); ver++; }
@@ -178,10 +180,51 @@ static void turn(float*p){ float x=p[0],y=p[1],z=p[2]; p[0]=M[0]*x+M[1]*y+M[2]*z
 API int src_new(void){ for(int i=0;i<NS;i++) if(!S[i].on){ memset(&S[i],0,sizeof(Src)); S[i].on=S[i].fresh=1; for(int k=0;k<18;k++) S[i].vis[0][k]=S[i].see[0][k]=1; return i; } return -1; }
 API void src_free(int i){ if(i>=0&&i<NS) S[i].on=0; }
 
-static void shelf(float d,float lat,float g[2]){ /* lat: cosine of the angle between the sound and this ear */
-  if(d>=1.2f){ g[0]=g[1]=1; return; } if(d<.15f)d=.15f; int i=0; while(i<6&&d>ND[i+1])i++; float u=(d-ND[i])/(ND[i+1]-ND[i]);
-  if(lat>1)lat=1; if(lat<-1)lat=-1; float t=acosf(lat)*(12/PI); int k=(int)t; if(k>11)k=11; t-=k;
-  for(int j=0;j<2;j++){ float a=NF[i][k][j]*(1-t)+NF[i][k+1][j]*t, b=NF[i+1][k][j]*(1-t)+NF[i+1][k+1][j]*t; g[j]=powf(10,(a*(1-u)+b*u)/20); }
+static void shelf_pair(float d,float lat,float g[2][2]){ /* lat: cosine of angle to right ear (+p[0]/d); left is -lat */
+  if(d>=1.2f){ g[0][0]=g[0][1]=g[1][0]=g[1][1]=1; return; }
+  if(d<.15f)d=.15f; int i=0; while(i<6&&d>ND[i+1])i++; float u=(d-ND[i])/(ND[i+1]-ND[i]), um=1-u;
+  if(lat>1)lat=1; if(lat<-1)lat=-1;
+  const float ln10_20=0.11512925464970229f;
+  float tr=acosf(lat)*(12/PI), tl=12-tr;
+  float ts[2]={tl,tr};
+  for(int c=0;c<2;c++){
+    float t=ts[c]; int k=(int)t; if(k>11)k=11; if(k<0)k=0; t-=k; float tm=1-t;
+    for(int j=0;j<2;j++){
+      float a=NF[i][k][j]*tm+NF[i][k+1][j]*t, b=NF[i+1][k][j]*tm+NF[i+1][k+1][j]*t;
+      g[c][j]=expf((a*um+b*u)*ln10_20);
+    }
+  }
+}
+static void apply_shelf(float*v,float*shz,float sh[2],const float g[2]){
+  float q=*shz;
+  const f4 vl={sh_l,sh_l,sh_l,sh_l}, vlb={sh_lb,sh_lb,sh_lb,sh_lb}, eps={1e-20f,1e-20f,1e-20f,1e-20f};
+  const f4 z4={0,0,0,0}, s1S={0,sh_b,0,sh_b}, s2S={0,0,sh_b,sh_b2};
+  float gl0=sh[0], gh0=sh[1], dgl=g[0]-gl0, dgh=g[1]-gh0;
+  if(dgl==0&&dgh==0){
+    float dg=gl0-gh0;
+    for(int n=0;n<B;n+=4){
+      f4 vx=L4(v+n), uS=vx*vlb;
+      f4 tS=uS+s1S*__builtin_shufflevector(z4,uS,0,4,0,6);
+      f4 wS=tS+s2S*__builtin_shufflevector(z4,tS,0,0,5,5);
+      f4 yS=wS+pS*q;
+      f4 qp=__builtin_shufflevector((f4){q,0,0,0},yS,0,4,5,6); q=yS[3];
+      f4 lo=vl*vx+qp;
+      *(f4u*)(v+n)=gh0*vx+dg*lo+eps;
+    }
+  } else {
+    const f4 invB={1.f/B,1.f/B,1.f/B,1.f/B};
+    for(int n=0;n<B;n+=4){
+      f4 vx=L4(v+n), uS=vx*vlb;
+      f4 tS=uS+s1S*__builtin_shufflevector(z4,uS,0,4,0,6);
+      f4 wS=tS+s2S*__builtin_shufflevector(z4,tS,0,0,5,5);
+      f4 yS=wS+pS*q;
+      f4 qp=__builtin_shufflevector((f4){q,0,0,0},yS,0,4,5,6); q=yS[3];
+      f4 lo=vl*vx+qp, uu=L4(upto+n)*invB;
+      f4 gl=gl0+dgl*uu, gh=gh0+dgh*uu;
+      *(f4u*)(v+n)=gh*vx+(gl-gh)*lo+eps;
+    }
+  }
+  *shz=q; memcpy(sh,g,8);
 }
 /* read a ring this many samples ago, gliding; a jump too big to glide is a crossfade */
 static void tap(const float*ring,int wr,float from,float to,float*o){
@@ -482,12 +525,24 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
   if(s->glide){ float k=1-expf(-B/(.05f*fs)); int more=0; for(int j=0;j<18;j++){ float u=s->see[0][j]-s->vis[0][j]; if(fabsf(u)<.004f) s->vis[0][j]=s->see[0][j]; else { s->vis[0][j]+=u*k; more=1; } } s->ver=0; s->glide=more; }
   float now[5]={x,y,z,echo,width}; int first=s->fresh, still=!first&&s->ver==ver&&s->far==go&&s->vel==0&&!memcmp(now,s->p,sizeof now)&&s->still==0&&!s->held, hold=!first&&!still&&!s->held; /* where a moving sound is, and how late, is worked out every block; which filters that calls for, every other one, fading in between: five thousandths of a second is far quicker than anyone can hear a direction change */ s->held=hold; s->still=s->far!=go; s->fresh=0; s->ver=ver; memcpy(s->p,now,sizeof now);
   float d=sqrtf(x*x+y*y+z*z); if(d<1e-3f){ d=1e-3f; x=y=0; z=-1e-3f; }
-  if(width<0)width=0; if(width>1)width=1; float core=cosf(width*PI*.4f), fly=s->far/343*fs; const float base=SP+44*fs/48000; if(fly>RING*.5f)fly=RING*.5f;
-  { float cl[2][T], g[2][2], p[3]={x,y,z}, t=0; turn(p); if(!still) t=aim(p[0],p[1],p[2],hold?0:T,cl[0],cl[1]); shelf(d,-p[0]/d,g[0]); shelf(d,p[0]/d,g[1]);
+  if(width<0)width=0; if(width>1)width=1; float fly=s->far/343*fs; const float base=SP+44*fs/48000; if(fly>RING*.5f)fly=RING*.5f;
+  { float cl[2][T], g[2][2], t=0;
+    if(!still){
+      float core=cosf(width*PI*.4f), p[3]={x,y,z}; turn(p);
+      t=aim(p[0],p[1],p[2],hold?0:T,cl[0],cl[1]);
+      shelf_pair(d,p[0]/d,g);
+      g[0][0]*=core; g[0][1]*=core; g[1][0]*=core; g[1][1]*=core;
+    } else {
+      g[0][0]=s->sh[0][0]; g[0][1]=s->sh[0][1]; g[1][0]=s->sh[1][0]; g[1][1]=s->sh[1][1];
+    }
     int hcur=s->hi, hprev=hcur^1;
-    for(int c=0;c<2;c++){ for(int j=0;j<2;j++) g[c][j]*=core; float to=still?s->dl[c]:base+fly+(c?-t:t)*.5f; if(first){ s->dl[c]=to; memcpy(s->sh[c],g[c],8); }
+#pragma clang loop unroll(disable)
+    for(int c=0;c<2;c++){
+      float to=still?s->dl[c]:base+fly+(c?-t:t)*.5f;
+      if(first){ s->dl[c]=to; memcpy(s->sh[c],g[c],8); }
       float*v=s->h[c][hcur]; tap(s->ring[0],s->wr,s->dl[c],to,v); s->dl[c]=to;
-      if(g[c][0]!=1||g[c][1]!=1||s->sh[c][0]!=1||s->sh[c][1]!=1){ float K=tanf(PI*1500/fs), b=(1-K)/(1+K), l=K/(1+K), q=s->shz[c]; for(int n=0;n<B;n++){ float u=upto[n]*(1.f/B),i=v[n],lo=l*i+q; q=l*i+b*lo; float gl=s->sh[c][0]+(g[c][0]-s->sh[c][0])*u, gh=s->sh[c][1]+(g[c][1]-s->sh[c][1])*u; v[n]=gl*lo+gh*(i-lo)+1e-20f; } s->shz[c]=q; memcpy(s->sh[c],g[c],8); } else s->shz[c]=0;
+      if(g[c][0]!=1||g[c][1]!=1||s->sh[c][0]!=1||s->sh[c][1]!=1) apply_shelf(v,&s->shz[c],s->sh[c],g[c]);
+      else s->shz[c]=0;
     }
     if(still||hold) hearing(s->h[0][hprev],s->h[0][hcur],s->h[1][hprev],s->h[1][hcur],0,&s->c[s->ci],1,out);
     else { int nx=s->ci^1; ears(cl[0],cl[1],&s->c[nx]); hearing(s->h[0][hprev],s->h[0][hcur],s->h[1][hprev],s->h[1][hcur],&s->c[s->ci],&s->c[nx],first,out); s->ci=nx; }
