@@ -88,6 +88,11 @@ def flair():
         d=np.linalg.norm(P-S[:,[j]],axis=0)
         for i in np.argsort(d)[np.linspace(0,len(d)-1,12).astype(int)]:s.add(f'spk{j+1}_mic{i}',m['rirs'][:,i,j],float(m['fs'][0,0]),'flair_room','small room',distance=d[i],size=[round(float(v),2) for v in hi-lo],source=S[:,j].round(3).tolist(),ear=P[:,i].round(3).tolist(),made='speaker sweep, omni; walls laser-scanned')
     s.done()
+def arni():
+    s=Set('arni');P=(2.40,1.80,1.43);M={1:(7.16,2.00,1.35),2:(6.91,4.81,1.39),3:(4.45,3.80,1.44),4:(1.30,3.15,1.54),5:(3.81,1.45,1.54)} # from the drawing that comes with it
+    for f in sorted(glob.glob(str(D/'e/arni/*.wav'))):
+        c,k,m=map(int,re.match(r'c(\d+)_(\d+)_m(\d)',Path(f).name).groups());x,sr=wav(f);s.add(f'hard{c:02d}of55_set{k}_mic{m}',x[:,0],sr,'aalto_arni','small room',distance=float(np.linalg.norm(np.subtract(P,M[m]))),size=[8.91,6.3,3.6],source=list(P),ear=list(M[m]),made=f'all-round source, sweep, plain microphone; {c} of 55 wall panels turned hard, the rest soft; places read off a drawing')
+    s.done()
 def berlin():
     s=Set('berlin_auditorium')
     with sofa(D/'a/QU_KEMAR_Auditorium3.sofa') as h:
@@ -236,13 +241,13 @@ def finish():
         a=O/r['file'];r['file']=('kept-back/' if r['use']=='kept back' else 'tuning/')+r['file'];b=O/r['file'];b.parent.mkdir(parents=True,exist_ok=True);a.rename(b)
     for d in O.iterdir():
         if d.is_dir() and d.name not in('tuning','kept-back','scenes') and not any(d.iterdir()):d.rmdir()
-    for u,n in(('tuning','tuning'),('kept back','kept-back')):(O/n/'index.json').write_text(json.dumps([r for r in X if r['use']==u],indent=0))
+    for u,n in(('tuning','tuning'),('kept back','kept-back')):(O/n).mkdir(exist_ok=True),(O/n/'index.json').write_text(json.dumps([r for r in X if r['use']==u],indent=0))
     for r in X:H[r['space']]='kept-back' if r['use']=='kept back' else 'tuning'
     F.write_text(json.dumps(H,indent=1,sort_keys=True))
     scenes();print(len(X),'clips',len({r['space'] for r in X}),'spaces;',sum(r['use']=='kept back' for r in X),'kept back')
 if __name__=='__main__':
     only=sys.argv[3:]
-    for f in(openair,tyndaris,aachen,ecirs,commons,ilmenau_turn,flair,berlin,mrtd,huddersfield,arvedi,adream,diffrir,inout,maida,ilmenau_rooms,locata,facing,starss):
+    for f in(openair,tyndaris,aachen,ecirs,commons,ilmenau_turn,flair,arni,berlin,mrtd,huddersfield,arvedi,adream,diffrir,inout,maida,ilmenau_rooms,locata,facing,starss):
         if only and f.__name__ not in only:continue
         try:f()
         except Exception as e:print('ERR',f.__name__,repr(e)[:300],flush=True)

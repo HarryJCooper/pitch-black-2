@@ -43,6 +43,20 @@ def zipget(r,f,pat):
         os.remove(t);assert os.path.getsize(p)==i.file_size,p
     with ThreadPoolExecutor(3 if max(i.file_size for i in I)<4e7 else 1) as p:list(p.map(one,I))
     print('ok',r,f,len(I),flush=True)
+def arni(f):
+    """One sweep at each of the five microphones, for a few wall settings in each file."""
+    lo,hi=map(int,f.split('-'));G={};q=O[:-2]+'e/arni/';os.makedirs(q,exist_ok=True)
+    with RemoteZip(f'https://zenodo.org/api/records/6985104/files/IR_Arni_upload_numClosed_{f}.zip/content') as z:
+        for i in z.infolist():
+            m=re.match(r'.*numClosed_(\d+)_numComb_(\d+)_mic_(\d)_sweep_(\d)',i.filename)
+            if m:G.setdefault((int(m[1]),int(m[2])),[]).append((int(m[3]),int(m[4]),i.filename))
+        for c in (lo,hi) if lo%10!=6 else (lo+4,hi):
+            k=sorted(k for k in G if k[0]==c and len({a[0] for a in G[k]})==5)
+            for key in k[:1] if len(k)<2 else (k[0],k[len(k)//2]):
+                for mic in range(1,6):
+                    p=f'{q}c{key[0]:02d}_{key[1]}_m{mic}.wav'
+                    if not os.path.exists(p):open(p,'wb').write(z.read(min(a for a in G[key] if a[0]==mic)[2]))
+    print('ok arni',f,flush=True)
 J=[lambda:zipget('2641166','360-BRIR-FOAIR-database.zip',r'B Format|SOFA/(C2m|C4m|C8m|L4m)\.sofa|README.md'),
  lambda:zipget('20098848','arvedi_auditorium_dataset.zip',r'rir-S[01]-|csv'),
  lambda:zipget('49357','BRIRs.zip','trajectory|README'),
@@ -59,6 +73,7 @@ def openair():
 J+=[openair]
 A={'16947513': ['ECIRS_IR_Configurations_Description.xlsx', 'ECIRS_FullDatabase_ImpulseResponses.zip'], '7560885': ['Divinity School.zip', 'modern House of Commons.zip', 'Convocation House.zip', 'Holywell Music Room.zip', 'Guildhall.zip'], '2593714': ['BRIR_simpleMATfiles_0-355azimuth_44100.zip', 'OmnidirectionalRIRs_simpleMATfiles_48000.zip'], '17037517': ['data_FLAIR.mat'], '160749': ['QU_KEMAR_Auditorium3.sofa'], '13341566': ['offices_kemar_ls_3.sofa', 'offices_kemar_ls_4.sofa', 'hallways-lecturehall_kemar_ls_4.sofa', 'workshops_kemar_ls_1.sofa', 'hallways-lecturehall_kemar_ls_3.sofa', 'hallways-lecturehall_kemar_ls_1.sofa', 'offices_kemar_ls_1.sofa', 'hallways-lecturehall_kemar_ls_2.sofa', 'offices_kemar_ls_2.sofa', 'workshops_kemar_ls_4.sofa', 'workshops_kemar_ls_3.sofa', 'workshops_kemar_ls_2.sofa', 'photos.zip'], '7928804': ['S1_R6_dodecahedron.wav', 'S1_R6_firecracker.wav', 'S1_R5_firecracker.wav', 'S1_R4_firecracker.wav', 'S1_R7_dodecahedron.wav', 'S1_R2_firecracker.wav', 'S2_R7_dodecahedron.wav', 'S1_R2_dodecahedron.wav', 'S2_R3_dodecahedron.wav', 'S1_R1_firecracker.wav', 'S1_R8_firecracker.wav', 'S1_R5_dodecahedron.wav', 'S2_R8_dodecahedron.wav', 'S2_R1_dodecahedron.wav', 'S1_R8_dodecahedron.wav', 'S1_R1_dodecahedron.wav', 'S2_R2_dodecahedron.wav', 'S1_R7_firecracker.wav', 'S1_R4_dodecahedron.wav', 'S1_R3_firecracker.wav', 'S1_R9_firecracker.wav', 'S1_R3_dodecahedron.wav', 'S2_R4_dodecahedron.wav', 'S2_R5_dodecahedron.wav', 'S1_R9_dodecahedron.wav', 'S2_R6_dodecahedron.wav'], '23312556': ['source_receiver_distances.csv', 'positions.csv', 'materials.csv', 'README.md', 'impulse_responses.zip'], '20162598': ['AudioRecordings.7z', 'metadata.csv']}
 J+=[(lambda r=r,f=f:Z(r,f,'a')) for r,F in A.items() for f in F]
+J+=[lambda f=f:arni(f) for f in('0-5','6-15','16-25','26-35','36-45','46-55')]
 for j in J:
     try:j()
     except Exception as e:print('ERR',repr(e)[:300],flush=True)

@@ -18,6 +18,7 @@ def cases():
     for half in('tuning','kept-back'):
         S={}
         for r in json.load(open(f'{LIB}/{half}/index.json')):
+            if r["set"]=="arni":continue # came later: leaving it out keeps new scores comparable with old ones
             if r['kind'].startswith('outdoors') or 'doorway' in r['kind']:continue
             g='ecirs' if r['set']=='ecirs' else r['space'];S.setdefault(g,[]).append(r)
         for g,R in S.items():
