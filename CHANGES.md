@@ -3,7 +3,8 @@
 - **Doors you ease open** (`easeDoor`): at the top of Slater's stairs and at the hatch out of the vault. The hinges can be heard, so you push while a bell or a pump covers them. Shut, the door leaves the room beyond a murmur; it comes in round the edge as you push. Pushing at the wrong moment brings the listener to the door, and pushing again slams it. Two new lines from Finn. `tests/door.cjs` plays it the wrong way and then the right way.
 - **A patrol road to cross by ear** (`crossRoad`): on the way into District Five, and near the end with Charlie beside you. Two lanes, one each way, and an iron grating to stand on between them. The quads change pitch as they pass. `tests/road.cjs`.
 - **Nobody talking:** a covered walk out of the listening post to the church, and the stair down the signal tower.
-- Acoustic engine 2.11. Bare pipe and tile are even, shelves and rough digging are not (`UNEVEN` in `pb3d/world-ep2.js`).
+- **Three shut doors** (`threeDoors`): in the crypt and the Pressure Tunnels. Hold a direction and that door eases to a crack and waits. The same drip falls behind each, so the room is what differs: a cupboard, a large room with somebody breathing in it, and a large empty one. Keep holding to go through. `tests/doors.cjs`.
+- Acoustic engine 2.12. Bare pipe and tile are even, shelves and rough digging are not (`UNEVEN` in `pb3d/world-ep2.js`).
 
 # Version 1.12.0 (29 December 2026)
 

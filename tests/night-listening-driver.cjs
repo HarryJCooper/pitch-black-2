@@ -83,6 +83,9 @@ const run=await page.evaluate(({skip,choice,route,help,archive,stopScene,throwTe
  if(!partHandled){
  if(mode==='choice' && t>=lastChoice && t-last>1){let c=scene===10?choice:'L';if(scene===2&&G.choiceKind==='route')c=route==='courier'?'R':'L';if(scene===2&&G.choiceKind==='courier-switch')c=abandon?'R':'L';if(scene===2&&G.choiceKind==='use-clue')c=route==='seller'?'L':'R';if(scene===2&&G.choiceKind==='seller')c=help?'L':'R';tap(c);last=t;}
  if(mode==='spar'&&w?.footwork){const q=w.footwork,dx=q.x-q.playerX,dz=q.z-q.playerZ,far=Math.hypot(dx,dz)>1.3;set('R',far&&dx>.35);set('L',far&&dx<-.35);set('B',far&&dz>.35);set('F',far&&dz<-.35);}
+ if(mode==='doors'&&G.world?.doors){const q=G.world.doors,K=['L','F','R'],i=(q.tour??=0);   // a listen at each, then the one that is right
+   if(i<3){q.since??=t;for(const k of K)set(k,k===K[i]&&t-q.since<3);if(t-q.since>3.2&&!q.open[i]){q.tour++;q.since=null;q.half=false;}}
+   else for(const k of K)set(k,k===q.right);}
  if(mode==='road'&&G.world?.road){const q=G.world.road,W=PB.roadway,v=2.2,z=q.z,lane=z>W.near-W.half?W.near:W.far,inside=Math.abs(z-lane)<W.half;
    const enter=(z-lane-W.half)/v-.3,leave=(z-lane+W.half)/v+.35;
    set('F',inside||z<W.far-W.half||!q.cars.some(c=>{if(c.z!==lane)return false;const a=-c.x*c.way,arrive=(a-W.long)/c.v,gone=(a+W.long)/c.v;return arrive<leave&&gone>enter;}));}

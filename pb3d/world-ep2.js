@@ -255,6 +255,16 @@
   }
   const PLACES={
     'ground-map':ground,
+    /* a lobby with a shut door left, ahead and right, for threeDoors */
+    'ground-doors':({room,surface='stone',mat='wood',behind})=>{
+      const box=([secs,wet,dark],x,z,s,lift=1)=>({x,z,high:clamp(secs*4.5,2.2,12),wall:s==='metal'?'metal':dark<2200?'brick':'stone',floor:s,secs:rings(secs),wet:clamp(Math.sqrt(wet/.36),.5,1.3)*lift}),B=1.5;
+      const LIFT=2.6;   // How big the room beyond is has to carry through one doorway
+      const rooms={here:box(room,[-B,B],[-B,1.7],surface)},doors=[];
+      behind.forEach((q,i)=>{const d=q.deep,v=q.wide;
+        rooms['b'+i]=i===1?box(q.room,[-v/2,v/2],[-B-d,-B],surface,LIFT):box(q.room,i?[B,B+d]:[-B-d,-B],[-.8,v-.8],surface,LIFT);
+        doors.push({id:'d'+i,a:'here',b:'b'+i,x:i===1?0:i?B:-B,z:i===1?-B:.2,w:2,...(i===1?{}:{across:'z'}),kind:'door',open:0,mat});});
+      return {world:{rooms,doors}};
+    },
     /* two rooms and the door between them, for easeDoor */
     'ground-door':({near,far,mat='metal'})=>{
       const room=(q,x,z)=>{const [secs,wet,dark]=q.room;return {x,z,high:q.high||clamp(secs*4.5,2.4,16),wall:q.wall||(q.surface==='metal'||q.surface==='wood'?q.surface:dark<2200?'brick':'stone'),

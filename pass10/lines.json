@@ -1082,5 +1082,13 @@
  "nr_road_middle": [
   "finn",
   "There's a grating in the middle. You can stop on it and listen again."
+ ],
+ "nr_three_doors": [
+  "mum",
+  "Three doors, little boy. Open each one a little, and listen. You want the big room, with nobody in it."
+ ],
+ "nr_three_again": [
+  "finn",
+  "Hear the drip. A long echo means a big room. If you hear breathing, let it shut."
  ]
 }

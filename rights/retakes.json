@@ -10937,6 +10937,38 @@
       ],
       "level": -23.187,
       "trim": 0.959
+    },
+    "v_nr_three_doors": {
+      "speaker": "mum",
+      "text": "Three doors, little boy. Open each one a little, and listen. You want the big room, with nobody in it.",
+      "ref": "v_e7",
+      "refText": "All you've got in this world are choices. Left, take your brother's hand. Right, take the tape, and run.",
+      "refHash": "a1de9de45e39dfe83bdd069d1b8c37c00ecbefe847445736c07e777130dd2487",
+      "seed": 27887,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        6869,
+        216960
+      ],
+      "level": -22.551,
+      "trim": 0.912
+    },
+    "v_nr_three_again": {
+      "speaker": "finn",
+      "text": "Hear the drip. A long echo means a big room. If you hear breathing, let it shut.",
+      "ref": "v_no_radio",
+      "refText": "Here, take my earpiece. Slater's got the arcade. I'll stay on the other end.",
+      "refHash": "7fe5fdff5330ab4adba1cdba4ca4a69599a58f0e9312018d84f87b69e1e7d70e",
+      "seed": 27984,
+      "temperature": 0.62,
+      "model": "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-4bit 37e955a1deb861c088ae5f3a67043185f3d1a60c",
+      "keep": [
+        13185,
+        145920
+      ],
+      "level": -22.984,
+      "trim": 0.944
     }
   }
 }

@@ -3,7 +3,7 @@
    No changes to the canonical final choice or epilogue. */
 'use strict';
 PB.epicParts ||= [];
-PB.epicParts.push(({LISTENER,walkTo,quietCrossing,PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,take,registerMode,clearInput,say,bark,play,fx,footstep,strides,me_,put,tick,wait,until,choose,clamp,rnd,pick,soft,pace,V,rel,acousticMap,navigateMap,routeCue,setConfirmGoal,confirmArrival})=>{
+PB.epicParts.push(({threeDoors,DOORWAYS,LISTENER,walkTo,quietCrossing,PB,S,store,listenHere,releaseLatch,proximityHint,mode,held,take,registerMode,clearInput,say,bark,play,fx,footstep,strides,me_,put,tick,wait,until,choose,clamp,rnd,pick,soft,pace,V,rel,acousticMap,navigateMap,routeCue,setConfirmGoal,confirmArrival})=>{
  const dc=(id,pos)=>say(id,pos),nc=(id,pos)=>say('nc_'+id,pos),ncb=(id,pos)=>bark('nc_'+id,pos),journal=(id,title,line)=>{const j=store.get('discoveries',[]);if(!j.some(x=>x.id===id))store.set('discoveries',[...j,{id,title,line}]);};
  const id=k=>'epc_'+k, sayc=(k,pos)=>say(id(k),pos), barkc=(k,pos)=>bark(id(k),pos);
  const boot=['boot0','boot1','boot2','boot3','boot4'];
@@ -391,7 +391,7 @@ PB.epicParts.push(({LISTENER,walkTo,quietCrossing,PB,S,store,listenHere,releaseL
  const huntSounds=['pipe_script','pipe_worn','v_nr_rail_letters','v_nr_drawer_throat','v_nr_pipes_done',
    'hatch_rap','ns6_hatch_locator','bolt_take','bolt_toss','bolt_strike0','bolt_strike1',
    'toolbox','pipe_steam','pipe_close','coat_down','coat_up','warden_keys0','warden_keys1','warden_keys2','warden_turn','catch_breath'];
- const tunnels={id:'pressure-tunnels',after:7,name:'Pressure Tunnels',need:()=>[...need('t',[...common,...huntSounds,'queue_brass0','radio_open','radio_cut','ep_comms_static','ns5_water_steady','ep_waterpump','ep_valve_clunk','ep_factory','lw_drip','lw_crypt','tapehiss']),...V(/^dc_tunnel_/,/^nc_p_/,/^n3c_pressure_/,'n3c_ward_post','da_near',/^h[lrbf]$/)],async go(){
+ const tunnels={id:'pressure-tunnels',after:7,name:'Pressure Tunnels',need:()=>[...need('t',[...DOORWAYS,'air_breath',...V('nr_watch_there'),...common,...huntSounds,'queue_brass0','radio_open','radio_cut','ep_comms_static','ns5_water_steady','ep_waterpump','ep_valve_clunk','ep_factory','lw_drip','lw_crypt','tapehiss']),...V(/^dc_tunnel_/,/^nc_p_/,/^n3c_pressure_/,'n3c_ward_post','da_near',/^h[lrbf]$/)],async go(){
    state('tunnel-intro');store.set('epic.pressureWalkwayUsed',false);store.set('epic.pressureSpareBolt',false);put(0,0);PB.setRoom(3.3,.65,1650,.07);
    const amb=play('lw_crypt',{loop:true,mode:'bed',g:.18});
    const whistle=pulse('captain_whistle',-4,-17,1.4,.54);
@@ -430,8 +430,10 @@ PB.epicParts.push(({LISTENER,walkTo,quietCrossing,PB,S,store,listenHere,releaseL
    }
    await strides(3,{wet:.16});await wait(.35);await sayc('t27');
    amb.fade(.010,.55);PB.setRoom(.32,.06,2900,.014);await wait(.6);await nc('p_still',{g:1.4});await wait(1.05);await hunt(2);
-   // Nobody says where the stair is. A chain swings on it, in the draught from the roof.
+   // Three hatches off the last recess, and a man asleep behind one of them.
    S.world.part='a';
+   await threeDoors({room:[.6,.3,3600,.012],surface:'metal',mat:'metal',big:[4.6,.6,3400,.05],small:[.3,.2,2600,.008],someone:'air_breath',stir:'nr_watch_there',drips:['lw_drip']});
+   // Nobody says where the stair is. A chain swings on it, in the draught from the roof.
    await walkTo({rects:[[-2,2,-13,2],[-12,2,-17,-12],[-12,-8,-29,-16]],zones:[{name:'Under the street',test:(x,z)=>z>-12.5,surface:'wet',stepWet:.3,room:[.9,.3,2600,.02]},{name:'Pump gallery',test:x=>x>-7.8,surface:'stone',stepWet:.4,room:[2.2,.45,2400,.05]},{name:'Iron stair',test:()=>true,surface:'metal',stepWet:.4,room:[1.6,.42,4800,.07]}],
      start:{x:0,z:.8},goal:{x:-10,z:-27.4},sound:'chain',soundGain:1.2,every:3.6});
    await say(id('t29'));await sayc('t30');store.set('epic.tunnelsComplete',true);amb.stop(.55);

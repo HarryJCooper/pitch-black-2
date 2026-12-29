@@ -56,7 +56,7 @@ function mode(m, labels) {
 // keyboard always follows physical key up/down, including two aliases.
 const SUSTAINED={
   walk:'LFRZ',nave:'F',spar:'LFRB',arena:'LFRBG',dial:'LR','vault-ring':'LR',
-  'ease-door':'F','road':'FB','epA-valve':'LMR','epA-rail':'F','epA-footway':'F','epA-tune':'Z','epA-arch':'F',
+  'ease-door':'F','doors':'LFR','road':'FB','epA-valve':'LMR','epA-rail':'F','epA-footway':'F','epA-tune':'Z','epA-arch':'F',
   'epb-pressure':'LR','epb-balance':'LR','epb-latch':'A','epb-bearing':'LRZ',
   'epc-hunt':'LFRB','epc-span':'LFR','epc-rail':'LFRB','epc-cross':'FB','epc-passage':'F'
 };
@@ -1217,7 +1217,42 @@ async function crossRoad({beyond='lw_market',room=[.35,.05,8000,.012],speed=2.2,
   try{await wait(2.4);if(hint)await say(hint);mode('road');await until(()=>done);mode('none');await wait(.6);}
   finally{done=true;off();for(const c of q.cars)c.src.stop(.9);ahead.stop(.8);mode('none');S.aid=S.area=S.world=null;put(0,0,0);}
 }
-PB.easeDoor=easeDoor;PB.crossRoad=crossRoad;PB.roadway=ROADWAY;PB.hinges=HINGES;   // for tests/door.cjs and tests/road.cjs
+/* Three shut doors. Hold a direction to ease that one open and hear what is behind it; let go and it swings to. The same drip
+   falls in all three, so what differs is the room: one is a cupboard, one is large with somebody breathing in it, and one is
+   large and empty. Open that one all the way. */
+registerMode('doors',[['L','Left door'],['F','Middle door'],['R','Right door']],{ArrowLeft:'L',ArrowUp:'F',ArrowRight:'R'});
+const DOORWAYS=['creak','lw_creak','doorc','door_sill','slap0','bump','catch_breath','heart','drip0','drip1','lw_drip',...V('nr_three_doors','nr_three_again')];
+async function threeDoors({room=[.5,.3,2300,.012],surface='stone',big=[5,.6,2400,.05],small=[.26,.16,1800,.008],someone='husk',stir='uh3',mat='wood',hint=null,aid='nr_three_again',drips=['drip0','drip1']}={}){
+  const w=S.world,before=w.phase,part=w.part,roles=['big','small','someone'].sort(()=>Math.random()-.5),keys=['L','F','R'],area=w.area,placed=S.area;
+  const beds=[...PB.srcs].filter(s=>s.loop&&!s.air&&!s.stopping&&(s.mode==='bed'||s.mode==='world')).map(s=>[s,s.g]);for(const [s,g] of beds)s.fade(g*.08,.6);   // Quiet enough to hear a drip
+  w.part='a';w.phase='doors';w.near=null;w.area=S.area='Three doors';put(0,0,0);PB.map=null;PB.setRoom(...room);
+  const spec=roles.map(k=>k==='small'?{room:small,deep:1.5,wide:1.4}:{room:big,deep:15,wide:11});
+  const real=!!PB.acoustics?.enter('ground-doors',{room,surface,mat,behind:spec});
+  const at=(i,d)=>i===1?{x:.3,z:-1.5-d}:{x:(i?1:-1)*(1.5+d),z:.35},q=w.doors={open:[0,0,0],right:keys[roles.indexOf('big')],falls:0,roles};
+  const poi={mode:'poi',skipMap:true};let busy=false,done=false,shown=[0,0,0],strain=0,drop=now()+.6;
+  const shut=i=>real?0:.86*(1-Math.min(1,q.open[i]*1.5));
+  const who=roles.indexOf('someone'),him=play(someone,{...at(who,3.4),...poi,y:-.2,g:1.1,ref:2.6,wet:.3,loop:true,occ:shut(who)});
+  const slam=async i=>{busy=true;clearInput();mode('none');
+    if(roles[i]==='small'){me_('bump',.7);await wait(.5);fx('doorc',{...at(i,-.2),...poi,g:.8});}
+    else{q.falls++;S.falls++;if(L[stir])bark(stir,{...at(i,2.2),g:1.7,ref:5,wet:.25,priority:'critical'});me_('catch_breath',.4);await wait(.35);fx('doorc',{...at(i,-.2),...poi,g:1.5});fx('slap0',{...at(i,0),...poi,g:.8});}
+    q.open[i]=0;await wait(1.5);if(!done&&(q.falls+(roles[i]==='small'))%2===0)await say(aid);busy=false;if(!done)mode('doors');};
+  const off=tick((dt,t)=>{
+    if(t>drop){drop=t+rnd(.95,1.3);const n=pick(drips);roles.forEach((k,i)=>{if(q.open[i]>.04)fx(n,{...at(i,k==='small'?.7:3.4),...poi,y:-1.2,g:k==='small'?1.7:3.6,ref:3,wet:.4,occ:shut(i),invariant:true});});}
+    keys.forEach((k,i)=>{
+      const pull=!busy&&!done&&S.mode==='doors'&&held[k]&&!keys.some((o,j)=>j<i&&held[o]);
+      if(pull){// It eases to a crack and stays there long enough to listen. Keep holding and it goes all the way.
+        const waits=q.open[i]>=.5&&q.open[i]<.52;q.open[i]=Math.min(1,q.open[i]+dt*(waits?.0075:q.open[i]<.5?.55:.62));
+        if(!waits&&(strain-=dt)<=0){strain=rnd(.5,.75);fx(pick(['creak','lw_creak']),{...at(i,-.2),...poi,g:.3,ref:2.4,wet:.2,rate:rnd(.8,.95)+q.open[i]*.2});}
+        if(q.open[i]>=1){if(roles[i]==='big')done=true;else slam(i);}}
+      else if(!busy&&!done&&q.open[i]>0){q.open[i]=Math.max(0,q.open[i]-dt*1.3);if(!q.open[i])fx('door_sill',{...at(i,-.2),...poi,g:.35,wet:.2});}
+      if(Math.abs(q.open[i]-shown[i])>.015||!q.open[i]&&shown[i]){shown[i]=q.open[i];if(real)PB.acoustics?.door('d'+i,q.open[i],.06);else if(i===who)him.occ=shut(i);}
+    });
+  });
+  S.aid=hint||aid;
+  try{await wait(.9);if(hint)await say(hint);mode('doors');await until(()=>done);mode('none');await wait(1.1);}
+  finally{done=true;off();him.stop(.5);mode('none');PB.acoustics?.leave();w.doors=null;w.phase=before;w.part=part;w.area=area;S.area=placed;for(const [s,g] of beds)if(!s.dead&&!s.stopping)s.fade(g,.8);put(0,0,0);}
+}
+PB.threeDoors=threeDoors;PB.easeDoor=easeDoor;PB.crossRoad=crossRoad;PB.roadway=ROADWAY;PB.hinges=HINGES;   // for tests/door.cjs, tests/doors.cjs and tests/road.cjs
 /* A place you are looking for gives itself away now and then: at the thing itself
    when nothing is in the way, otherwise at the opening that leads to it. */
 function callingFrom(map,goal,sound,every,opts={}){
@@ -2463,7 +2498,7 @@ const cryptGalleryZones=[
 const makeCryptGallery=open=>acousticMap(open?[...cryptGalleryRects,...cryptShortcutRects]:cryptGalleryRects,cryptGalleryZones);
 const cryptPull=(count,last,k)=>k==='L'||k==='R'?(k!==last?{count:count+1,last:k}:{count,last}):{count,last};
 const cryptQuietLimit=(wrapped,drained,K,ease)=>((wrapped?.33:.42)-(drained?.07:0))/(K*ease);
-SC.push({ name: 'The crypt', need: () => [...LISTENER,'safe_clock','ep_waterpump','cistern_settle','cistern_alert',...V('uh1','uh2','uh3','nu_c_stop'),...V('u4b','u4c','u6','u7','u8b','u10','u15','ul','ur','uc','ux','uh1','uh2','uo1','uo2','us2','x3', 'pt', /^nu_c_/, /^n3u_c_/, /^h[lrbf]$/, 'dr_crypt_gate','da_near'), 'lw_crypt','lw_drip','lw_grit','lw_creak','lw_vault','ep_comms_static','ep_flood_amb','ep_waterpump','ep_valve_clunk','ep_platform_creak','ep_shutter','ns3_sluice_release','grind','husk','cistern_run','cistern_alert','cistern_settle','stone_names','bottle_roll','cistern_bolt0','cistern_bolt1','cistern_knock0','cistern_knock1','cistern_knock2','draft', 'drip0', 'drip1', 'slap0', 'slap1', 'slap2', 'trip', 'breath', 'heart', 'bump', 'bell1', 'captain_whistle', 'doorc', 'creak', 'clunk', 'chain', 'woosh', 'tapeon', 'tapehiss', 'mbox', 'mride', 'good','no','ok','cloth','glass','zin','zout', 'step0', 'step1', 'step2', 'step3', 'step4'], async go() {
+SC.push({ name: 'The crypt', need: () => [...LISTENER,...DOORWAYS,'husk','safe_clock','ep_waterpump','cistern_settle','cistern_alert',...V('uh1','uh2','uh3','nu_c_stop'),...V('u4b','u4c','u6','u7','u8b','u10','u15','ul','ur','uc','ux','uh1','uh2','uo1','uo2','us2','x3', 'pt', /^nu_c_/, /^n3u_c_/, /^h[lrbf]$/, 'dr_crypt_gate','da_near'), 'lw_crypt','lw_drip','lw_grit','lw_creak','lw_vault','ep_comms_static','ep_flood_amb','ep_waterpump','ep_valve_clunk','ep_platform_creak','ep_shutter','ns3_sluice_release','grind','husk','cistern_run','cistern_alert','cistern_settle','stone_names','bottle_roll','cistern_bolt0','cistern_bolt1','cistern_knock0','cistern_knock1','cistern_knock2','draft', 'drip0', 'drip1', 'slap0', 'slap1', 'slap2', 'trip', 'breath', 'heart', 'bump', 'bell1', 'captain_whistle', 'doorc', 'creak', 'clunk', 'chain', 'woosh', 'tapeon', 'tapehiss', 'mbox', 'mride', 'good','no','ok','cloth','glass','zin','zout', 'step0', 'step1', 'step2', 'step3', 'step4'], async go() {
   // A saturated, suffocating lower world. The first sound is real water
   // just below the feet; no generic suspense score over the loss of contact.
   PB.setRoom(.84,.38,1650,.018);put(0,0);
@@ -2893,6 +2928,7 @@ SC.push({ name: 'The crypt', need: () => [...LISTENER,'safe_clock','ep_waterpump
   // The way on, with nobody to help you: another of them, walking up and down between you and the ticking.
   // If you left the door unlocked he is listening to what comes through it, not to you. If the sluice is open the floor is dry.
   PB.acoustics?.leave();W.on=false;
+  await threeDoors({hint:'nr_three_doors',aid:'nr_three_doors'});
   await quietCrossing({
     rects:[[-3.5,3.5,-11,2],[-11,-2,-14,-9],[-11,-7,-25,-13],[-9,5,-30,-23],[1,5,-39,-29]],
     zones:[{name:'Bone store',test:(x,z)=>z<-12&&x<-6.5,surface:'grit',stepWet:.12,room:[.42,.2,1500,.012]},{name:'Long ossuary',test:(x,z)=>z<-22,surface:world.sluiceOpened?'grit':'wet',stepWet:.6,room:[2.5,.55,1700,.045]},
@@ -4199,7 +4235,7 @@ SC.push({name:'Little brother',need:()=>[...ROAD,'ep_rail_amb','step0','step1','
 const EPIC_ORDER=[]; const epicByAnchor=new Map();let epicFinalEscape=null,epicFinalEscapeNeed=null,epicWardCoda=null,epicWardCodaNeed=null;
 // Everything a listening guard is made of, for a chapter's list of sounds.
 const LISTENER=['bolt_toss','lw_throw','warden_turn','warden_keys0','warden_keys1','warden_keys2','pipe_close','catch_breath','grab','slap0','slap1','slap2','bump','ep_hatch',...BOOTS,...V('nr_cover_stone','nr_dome_finn','nr_ward_soft','nr_watch_listen','nr_watch_there','nr_watch_reset','hl','hr','hf','hb','da_near')];
-const epicAPI={walkTo,easeDoor,HINGES,LISTENER,PB,SC,S,quietGround,quietCrossing,callingFrom,listenHere,releaseLatch,proximityHint,store,mode,held,take,registerMode,clearInput,say,bark,caption,uncap,play,fx,footstep,strides,me_,put,tick,wait,until,rel,acousticMap,navigateMap,routeCue,choose,chosen,clamp,rnd,pick,soft,pace,BOOTS,V,arena,FIGHTFX,combatSay,setConfirmGoal,confirmArrival};
+const epicAPI={threeDoors,DOORWAYS,walkTo,easeDoor,HINGES,LISTENER,PB,SC,S,quietGround,quietCrossing,callingFrom,listenHere,releaseLatch,proximityHint,store,mode,held,take,registerMode,clearInput,say,bark,caption,uncap,play,fx,footstep,strides,me_,put,tick,wait,until,rel,acousticMap,navigateMap,routeCue,choose,chosen,clamp,rnd,pick,soft,pace,BOOTS,V,arena,FIGHTFX,combatSay,setConfirmGoal,confirmArrival};
 for(const make of PB.epicParts||[]){const part=make(epicAPI);for(const ch of part.chapters||[]){if(!(ch.after>=0&&ch.after<=9)||typeof ch.go!=='function')throw Error('Invalid epic chapter '+ch.id);const id=SC.length;SC.push(ch);const list=epicByAnchor.get(ch.after)||[];list.push(id);epicByAnchor.set(ch.after,list);}
   if(part.opening)SC[0]=part.opening;
   if(part.finalEscape){epicFinalEscape=part.finalEscape;epicFinalEscapeNeed=part.finalEscapeNeed;}if(part.wardCoda){epicWardCoda=part.wardCoda;epicWardCodaNeed=part.wardCodaNeed;}}
@@ -4280,11 +4316,11 @@ for(const [i,places] of Object.entries(AIR)){const prior=SC[i].need,names=Object
 for(const id of ['nr_door_private','nr_price_help','nr_les_two','nr_les_four','nr_les_finn','nr_yard_call','nr_slater_match','nr_slater_estimate','nr_slater_sharp','dr_crypt_gate','nr_flood_blood','dc_tower_testimony','nm_church_exit','l3','epc_b16','nu_c_mother','nc_w_door','epd03','seal_mark','n3c_tower_flag','nb_r05','nb_r09','da_f_chart1','nr_flood_stuck','nr_les_finn','dc_tower_testimony','nr_slater_nobody','nb_r06','nb_w09','nr_shaft_hatch','d1','nc_w_keep','nf_cap_tune','nf_learn_done'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.4);
 /* One steady sound under each part of the story, made by pass10/airs.py and used nowhere else. It never stops, so a few
    seconds of any chapter say which one it is. [sound, level]; the rooms above change what is laid over it. */
-const GROUND={0:['school',.5],2:['street',.5],5:['tombs',.6],20:['rubble',.5],11:['sluice',.5],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.55],4:['organ',.42],14:['clerks',.5],15:['turbine',.65],
-  6:['gears',.35],22:['groan',.55],19:['breath',.6],7:['locks',.8],17:['howl',.38],18:['wires',.62],8:['rain',.4],10:['alarm',.5]},SHARED=.55;
+const GROUND={0:['school',.5],2:['street',.5],5:['tombs',.6],20:['rubble',.5],11:['sluice',.5],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.7],4:['organ',.42],14:['clerks',.5],15:['turbine',.65],
+  6:['gears',.35],22:['groan',.55],19:['breath',.6],7:['locks',.8],17:['howl',.38],18:['wires',.62],8:['rain',.4],10:['alarm',.66]},SHARED=.55;
 /* Where wardens patrol the Lantern House the organ drops to four tenths. Louder, it hid their footsteps. */
 /* Where the chapter's own sound is shut out, or nearly. Everywhere else it carries on. */
-const HUSH={'Entrance gallery':.46,'Great nave':.46,'Side chapel':.46,'Stair gallery':.46,'Dry service conduit':.08,'Padded hall':.1,'Punishment room':.12,'Linen store':.15,'Cloakroom':.25,'Listening booth':.3,'Safe chamber':.75,'Lined receiver recess':.4,'Dry registry':.7};
+const HUSH={'Three doors':.08,'Entrance gallery':.46,'Great nave':.46,'Side chapel':.46,'Stair gallery':.46,'Dry service conduit':.08,'Padded hall':.1,'Punishment room':.12,'Linen store':.15,'Cloakroom':.25,'Listening booth':.3,'Safe chamber':.75,'Lined receiver recess':.4,'Dry registry':.7};
 for(const [i,[n]] of Object.entries(GROUND)){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),'air_'+n])];}
 function airOf(i){
   const table=AIR[i]||{},ground=GROUND[i];if(!AIR[i]&&!ground)return;let key=null,own=null,left=ground?SHARED:1,base=null,hush=1,level=-1,next=0,listening=false,talk=0;const drift=rnd(0,90);

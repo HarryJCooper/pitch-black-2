@@ -43,6 +43,7 @@
   "no_survey_empty": "Nothing to search for in this chapter, so the search never runs"
  },
  "Pressure Tunnels": {
-  "nb_r05": "Looks up a note from an earlier chapter; not played"
+  "nb_r05": "Looks up a note from an earlier chapter; not played",
+  "uh3": "The three doors use a warden's line here"
  }
 }
