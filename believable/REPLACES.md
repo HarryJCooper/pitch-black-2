@@ -89,4 +89,12 @@ Set levels by ear or by loudness against the sound replaced: peaks are all near 
 | `desk_bell`, `desk_bell_angry0-3` | `clerk_bell0-1`, `ping` | |
 | `cloth_move0-4`, `jacket0-4` | `cloth_var1-2`, `coat_up` | |
 
-Not replaced: `ep_shutter` and `roof_roller` as a real roller shutter, `bar` (a crowd made by a sound model), `duel_snare`, `watch` if a pocket watch is wanted, humming, and the few failed single steps (`sole_*`), `crunch`, `ep_archive_paper`, `cylinder_trip`.
+| `hum_a0-4`, `hum_b0-5` | humming | Two men going "mm" to themselves, half a second to a second and a half. Not a tune: the longer hummed melodies found could not be cleared of being somebody's song. |
+| `bar_crowd0`, `bar_crowd1` | `bar` | 20 s loops. 0 was recorded in Czechia, 1 in New York. Listen for a clear conversation or music behind it before release. |
+| `shutter_shop`, `shutter_roll` | `ep_shutter`, `roof_roller` | 2.6 s by hand; 12 s by motor. |
+| `paper0-4`, `paper_long` | `ep_archive_paper` | |
+| `tape_button0-2`, `tape_eject` | `cylinder_trip` | |
+| `crunch_glass0-4` | `crunch` | |
+| `steps_metal0-9` | `sole_grate*` | Boots on metal. |
+| `steps_wet0-9` | `sole_film*` | Shoes on a wet floor. |
+| `chain_handle1-2` | `duel_snare` | A short clink from the chains above. |

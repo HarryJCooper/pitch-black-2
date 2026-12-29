@@ -29,6 +29,30 @@
  },
  {
   "files": [
+   "bar_crowd0"
+  ],
+  "freesound_id": 484056,
+  "title": "NoisyPubCzech.",
+  "by": "Dr. Macak",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Dr.%20Macak/sounds/484056/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "20 seconds from 56 s, joined end to end"
+ },
+ {
+  "files": [
+   "bar_crowd1"
+  ],
+  "freesound_id": 455712,
+  "title": "crowd int medium active bar club NYC.",
+  "by": "kyles",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/kyles/sounds/455712/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "20 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
    "bolt0",
    "bolt1",
    "bolt2",
@@ -187,6 +211,22 @@
   "link": "https://freesound.org/people/cognito%20perceptu/sounds/266191/",
   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
   "edit": "12 seconds from 0 s, joined end to end"
+ },
+ {
+  "files": [
+   "crunch_glass0",
+   "crunch_glass1",
+   "crunch_glass2",
+   "crunch_glass3",
+   "crunch_glass4"
+  ],
+  "freesound_id": 69911,
+  "title": "Crushed Glass2.",
+  "by": "subunit23",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/subunit23/sounds/69911/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One crunch, trimmed"
  },
  {
   "files": [
@@ -400,6 +440,94 @@
  },
  {
   "files": [
+   "hum_a0"
+  ],
+  "freesound_id": 469603,
+  "title": "Voice Male humming - Thinking.",
+  "by": "bolkmar",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/bolkmar/sounds/469603/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A man humming to himself for a moment, no tune, trimmed"
+ },
+ {
+  "files": [
+   "hum_a1"
+  ],
+  "freesound_id": 469605,
+  "title": "Voice Male humming - Doubting.",
+  "by": "bolkmar",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/bolkmar/sounds/469605/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A man humming to himself for a moment, no tune, trimmed"
+ },
+ {
+  "files": [
+   "hum_a2"
+  ],
+  "freesound_id": 469602,
+  "title": "Voice Male humming - Negative A.",
+  "by": "bolkmar",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/bolkmar/sounds/469602/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A man humming to himself for a moment, no tune, trimmed"
+ },
+ {
+  "files": [
+   "hum_a3"
+  ],
+  "freesound_id": 469606,
+  "title": "Voice Male humming - Negative B.",
+  "by": "bolkmar",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/bolkmar/sounds/469606/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A man humming to himself for a moment, no tune, trimmed"
+ },
+ {
+  "files": [
+   "hum_a4"
+  ],
+  "freesound_id": 469604,
+  "title": "Voice Male humming - Positive.",
+  "by": "bolkmar",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/bolkmar/sounds/469604/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A man humming to himself for a moment, no tune, trimmed"
+ },
+ {
+  "files": [
+   "hum_b0",
+   "hum_b1",
+   "hum_b2"
+  ],
+  "freesound_id": 557373,
+  "title": "Voice Man mmh proud closed-mouth.",
+  "by": "ValentinPetiteau",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/ValentinPetiteau/sounds/557373/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A man going mmh, no tune, trimmed"
+ },
+ {
+  "files": [
+   "hum_b3",
+   "hum_b4",
+   "hum_b5"
+  ],
+  "freesound_id": 557374,
+  "title": "Voice Man mmh calling closed-mouth.",
+  "by": "ValentinPetiteau",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/ValentinPetiteau/sounds/557374/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A man going mmh, no tune, trimmed"
+ },
+ {
+  "files": [
    "jacket0",
    "jacket1",
    "jacket2",
@@ -520,6 +648,34 @@
   "link": "https://freesound.org/people/kyles/sounds/451901/",
   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
   "edit": "An empty metal mop bucket picked up and put down. One event, trimmed"
+ },
+ {
+  "files": [
+   "paper0",
+   "paper1",
+   "paper2",
+   "paper3",
+   "paper4"
+  ],
+  "freesound_id": 367506,
+  "title": "Paper Rustling 2.",
+  "by": "Macif",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Macif/sounds/367506/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One rustle, trimmed"
+ },
+ {
+  "files": [
+   "paper_long"
+  ],
+  "freesound_id": 497135,
+  "title": "Multiple paper rustles.",
+  "by": "cpick",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/cpick/sounds/497135/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One rustle, trimmed"
  },
  {
   "files": [
@@ -655,6 +811,30 @@
  },
  {
   "files": [
+   "shutter_roll"
+  ],
+  "freesound_id": 202666,
+  "title": "Automatic Garage Roller Door Opening.",
+  "by": "freesoundjon01",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/freesoundjon01/sounds/202666/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "A motor-driven roller door, trimmed"
+ },
+ {
+  "files": [
+   "shutter_shop"
+  ],
+  "freesound_id": 350641,
+  "title": "Van/shop Shutter.",
+  "by": "darranambler",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/darranambler/sounds/350641/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One event, trimmed"
+ },
+ {
+  "files": [
    "siren0",
    "siren1",
    "siren2"
@@ -666,6 +846,48 @@
   "link": "https://freesound.org/people/druidus/sounds/22370/",
   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
   "edit": "One rise and fall of a Swedish civil defence siren, trimmed"
+ },
+ {
+  "files": [
+   "steps_metal0",
+   "steps_metal1",
+   "steps_metal2",
+   "steps_metal3",
+   "steps_metal4",
+   "steps_metal5",
+   "steps_metal6",
+   "steps_metal7",
+   "steps_metal8",
+   "steps_metal9"
+  ],
+  "freesound_id": 463665,
+  "title": "footsteps boots metal.",
+  "by": "alec_mackay",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/alec_mackay/sounds/463665/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Single steps, trimmed"
+ },
+ {
+  "files": [
+   "steps_wet0",
+   "steps_wet1",
+   "steps_wet2",
+   "steps_wet3",
+   "steps_wet4",
+   "steps_wet5",
+   "steps_wet6",
+   "steps_wet7",
+   "steps_wet8",
+   "steps_wet9"
+  ],
+  "freesound_id": 501048,
+  "title": "Walking on a wet surface.",
+  "by": "Hope-Sounds",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/Hope-Sounds/sounds/501048/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "Single steps, trimmed"
  },
  {
   "files": [
@@ -690,6 +912,32 @@
   "link": "https://freesound.org/people/Sheyvan/sounds/569506/",
   "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
   "edit": "Stone breaking up. One event, trimmed"
+ },
+ {
+  "files": [
+   "tape_button0",
+   "tape_button1",
+   "tape_button2"
+  ],
+  "freesound_id": 423870,
+  "title": "Cassette Tape Button.",
+  "by": "albertomarun",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/albertomarun/sounds/423870/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One press, trimmed"
+ },
+ {
+  "files": [
+   "tape_eject"
+  ],
+  "freesound_id": 154756,
+  "title": "Cassette Player Ejecting.",
+  "by": "jpkweli",
+  "licence": "CC0 1.0",
+  "link": "https://freesound.org/people/jpkweli/sounds/154756/",
+  "got_from": "https://huggingface.co/datasets/benjamin-paine/freesound-laion-640k",
+  "edit": "One event, trimmed"
  },
  {
   "files": [
