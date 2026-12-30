@@ -4509,14 +4509,14 @@ for(const id of ['da_near','nr_cover_train','nb_c_tap','nb_w10','nu_c_run','nr_s
 /* He is shouting across a yard, not talking, and a shout is far louder than talk. */
 for(const id of ['fn_beam','fn_water','fn_call1','fn_call2','fn_call3','fn_off'])PB.voiceTrim[id]=1.5;
 for(const [id,k] of Object.entries({fi_nm_church_threshold:1.7,nr_owl_question:1.3,nr_door_password:1.2,epc_t11:1.4,epc_t12:1.4,nu_c_mother:.8,nu_c_husk_mum:.8,nu_c_tradeoff:.8,nu_c_choose:.8,nr_slater_nobody:1.4,nr_stall_lost:1.4,n4f_cap_mix:1.4,nr_stall_brother:1.7,nr_hand_back:1.3,nf_hand_scrape:1.3,nf_hand_ask:1.7,nf_charlie_stair:2.2,epc_h13:2.4,nr_flood_stuck:2.4,e2:1.5,nf_hand_rail:2.1,nf_hand_load:1.6,epc_h9:2.4,epc_h14:1.4,e4:1.8,epc_h17:1.3,n3f_hand_action:1.6,n3f_hand_reply:1.2,nf_hand_thirst:1.6,nf_hand_just:1.35,nf_hand_before:1.4,c2:1.25,nr_credit_full:1.2,c6:1.25}))PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*k);
-/* People raise their voices where it is loud, without thinking (Lombard 1911; about half a decibel for each one of noise). Only
+/* People raise their voices where it is loud, without thinking (the Lombard effect). Here by 1 to 3 dB. Only
    whoever is really there: a tape or a voice on the radio was spoken somewhere else. By chapter. */
 const RAISED={3:1.2,10:1.25,11:1.25,12:1.15,15:1.35,17:1.15};
 PB.raised=v=>v.voiceRole==='tape'||v.voiceRole==='ear'||v.radio||v.voiceLane==='ambient'?1:RAISED[S.scene]??1;
 /* One steady sound under each part of the story, made by pass10/airs.py and used nowhere else. It never stops, so a few
    seconds of any chapter say which one it is. [sound, level]; the rooms above change what is laid over it. */
-// Nothing is turned down while somebody speaks, so each is set against a voice as the real place would be: an empty building
-// some 15 to 20 dB under somebody a step or two away, and machinery and water nearer.
+// Nothing is turned down while somebody speaks, so each stands some way under somebody a step or two away: about 9 to
+// 16 dB in an empty building, less by machinery and water. Real empty ones are quieter still (handover/levels.md).
 const GROUND={0:['school',.23],2:['street',.36],5:['tombs',1],20:['rubble',.32],11:['sluice',.52],21:['night',.65],12:['rail',.42],3:['arcade',.38],13:['radio',.48],4:['organ',.21],14:['clerks',.4],15:['turbine',.5],
   6:['gears',.35],22:['groan',.58],19:['breath',.7],7:['locks',.72],17:['howl',.55],18:['wires',.66],8:['rain',.34],10:['alarm',.95],9:['fan',.32]},SHARED=.55;
 /* Where wardens patrol the Lantern House the organ drops to four tenths. Louder, it hid their footsteps. */
@@ -4546,7 +4546,7 @@ function passingOf(i){
     if(last&&!last.dead&&said!==low){low=said;last.fade(g*(low?1-.7*PB.giving():1),low?.15:.8);}
     if(said){due=Math.max(due,t+.8);return;}
     if(t<due||S.between||S.mode!=='walk'||S.world?.quiet||PB.focus>.12||PB.zoomOn)return;
-    due=t+rnd(...gap)+(i===10?6:0);low=false;const a=side+rnd(-.5,.5);last=fx(pick(names),{x:me.x+Math.sin(a)*far,z:me.z-Math.cos(a)*far,y,g,ref:6,wet:.5,mode:'poi',skipMap:true,rate:rate*rnd(.95,1.05)});
+    due=t+rnd(...gap)+(i===10?6:0);low=false;const a=side+rnd(-.5,.5);last=fx(pick(names),{x:me.x+Math.sin(a)*far,z:me.z-Math.cos(a)*far,y,g,ref:6,wet:.5,mode:'poi',skipMap:true,rate:rate*rnd(.95,1.05)});S.passed=t+Math.min(3,last.dur||0);
     if(i===10){const s=last;wait(6).then(()=>{if(!s.dead&&!s.stopping)s.stop(2);}).catch(()=>{});}   // one turn of it, and it winds down
   });
 }

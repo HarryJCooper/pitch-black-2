@@ -1,3 +1,14 @@
+# Next version
+
+- **Nothing is turned down while somebody speaks.** Real rooms don't do that. Backgrounds used to drop by 19 to 28 dB, guards by 22 and boots by 11. Now a line is clear because of what is near it and when it is said. The player's own Voice clarity setting still turns the rest down, as far as they choose (`PB.DUCK` and `PB.give` in `engine.js`).
+- **Quieter backgrounds in empty places**, and a machine and some water that were far louder than life are down. `handover/levels.md` sets each chapter beside levels measured in real places.
+- **People raise their voices where it is loud**, by 1 to 3 dB, and someone calling across a yard really shouts. Tapes and radios don't.
+- **A line's second take is as loud as its first.** Some of the guards' were 3 dB down.
+- **Voices in the Examination Ward are in front of you**, not off to the right.
+- **The last chapter's alarm** is loud in the passages and dull in the vault, as an alarm out there would be.
+- **Acoustic engine 2.48.** Walls and doors stop what real ones do, and a room's ring passes on through a doorway: heard through a part-open door, the big room holds on to a drip 14.6 dB more than the cupboard (`tests/crack.cjs`). It was 7.7.
+- No event, choice or ending has changed.
+
 # Version 1.20.1 (30 December 2026)
 
 - **Three places easier to know by ear.** The vault fight has a steady sound of its own, an old extractor fan (`air_fan`, made by `pass10/airs.py`), and the ones under the last chapter and the pressure tunnels can be heard again.
