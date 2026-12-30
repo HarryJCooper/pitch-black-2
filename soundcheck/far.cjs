@@ -1,0 +1,15 @@
+/* Does a voice still sound far off when it is far off? The room against the voice (dB) and how alike the ears are, 2 to 40 m, for four settings of `wet`.
+   node far.cjs PB3D_FOLDER VOICE.wav OUT.json MAPS.json (Listener maps; reads the first map) */
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE),http=require('http'),fs=require('fs'),path=require('path');
+const [,,DIR,VOICE,OUT,MAPS]=process.argv,world=Object.values(JSON.parse(fs.readFileSync(MAPS)))[0];
+const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','text/html');return r.end('<script src="pb3d/pb3d.js"></script><script src="pb3d/world.js"></script>')}
+ const f=q.url==='/v.wav'?VOICE:path.join(DIR,q.url.split('?')[0].replace(/^\/pb3d/,''));fs.readFile(f,(e,b)=>{r.statusCode=e?404:200;r.setHeader('content-type',{'.js':'text/javascript','.wasm':'application/wasm'}[path.extname(f)]||'application/octet-stream');r.end(b)})}).listen(0,async()=>{
+ const b=await chromium.launch(),rows=[];
+ let p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>console.log(m.text()));await p.goto('http://127.0.0.1:'+srv.address().port+'/');
+ const spots=await p.evaluate(async world=>{const c=new OfflineAudioContext(2,48000,48000),w=await PBWorld.create(c,{push:1});await PBWorld.echoes('pb3d/echoes-listener');await w.prepare(world);w.load(world);const out=[];
+  for(const [n,r] of Object.entries(world.rooms)){const x0=r.x[0]+.7,x1=r.x[1]-.7,z0=r.z[0]+.7,z1=r.z[1]-.7,L=Math.max(x1-x0,z1-z0);if(L<8)continue;const lx=x1-x0>=z1-z0;for(const d of [2,6,12,24,40])if(d<=L){const m=lx?(z0+z1)/2:(x0+x1)/2;const me=lx?[x0+.5*(L-d),m]:[m,z0+.5*(L-d)],h=lx?[me[0]+d,m]:[m,me[1]+d];if(w.space.clear(...me)&&w.space.clear(...h)&&w.space.see({x:me[0],z:me[1]},{x:h[0],z:h[1]}))out.push({room:n,d,me,h})}}return out},world);
+ console.log(spots.length+' spots');
+ let N=0;for(const s of spots.filter(s=>s.d>=6))for(const wet of [0,.32,.6,1]){if(N++%40===39){await p.close();p=await b.newPage();await p.goto('http://127.0.0.1:'+srv.address().port+'/')}const a=await p.evaluate(async([s,wet,world])=>{const sr=48000,S=5,c=new OfflineAudioContext(2,S*sr,sr),w=await PBWorld.create(c,{push:1});await PBWorld.echoes('pb3d/echoes-listener');await w.prepare(world);w.load(world);const v=await c.decodeAudioData(await(await fetch('/v.wav')).arrayBuffer());
+  w.listener(...s.me,0);w.frame(1/60);let on=0;for(let i=1;i<S*60;i++){const t=Math.round(i*sr/60/128)*128/sr;if(t<S)c.suspend(t).then(()=>{if(!on&&t>=.2){on=1;w.play(v,{x:s.h[0],z:s.h[1],wet,ref:2,maxOcc:.9})}w.frame(1/60);c.resume()})}
+  const r=await c.startRendering(),L=r.getChannelData(0),R=r.getChannelData(1);const e=a=>{let q=0;for(const y of a)q+=y*y;return q};let lr=0;for(let i=0;i<L.length;i++)lr+=L[i]*R[i];return[e(L)+e(R),lr/Math.sqrt(e(L)*e(R))]},[s,wet,world]).catch(e=>[String(e).slice(0,150),0]);rows.push({...s,wet,e:a[0],r:a[1]});if(typeof a[0]!=='number'){console.log(a[0]);break}}
+ fs.writeFileSync(OUT,JSON.stringify(rows));await b.close();srv.close()});

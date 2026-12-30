@@ -11,7 +11,7 @@ from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np,soundfile as sf
 from scipy.signal import butter,sosfiltfilt
-SR=48000;B=[500,1000,2000,4000];SOS=[butter(3,[f/2**.5,f*2**.5],'band',fs=SR,output='sos') for f in B];LATE='--late' in sys.argv;A,Z=(int(.28*SR),int(.78*SR)) if LATE else (int(.08*SR),int(.28*SR))
+SR=48000;B=[250,500,1000,2000,4000];SOS=[butter(3,[f/2**.5,f*2**.5],'band',fs=SR,output='sos') for f in B];LATE='--late' in sys.argv;A,Z=(int(.28*SR),int(.78*SR)) if LATE else (int(.08*SR),int(.28*SR))
 def alike(w):
     n=2*len(w);c=np.fft.irfft(np.fft.rfft(w[:,0],n)*np.conj(np.fft.rfft(w[:,1],n)),n);e=(w**2).sum(0)
     return float(np.r_[c[-48:],c[:49]].max()/np.sqrt(e[0]*e[1]+1e-30))
@@ -26,7 +26,7 @@ def row(v):return '  '.join('   --' if not np.isfinite(a) else f'{a:5.2f}' for a
 def med(v):
     v=np.array(v,float);return [np.nanmedian(v[:,k]) if np.isfinite(v[:,k]).any() else np.nan for k in range(len(B))]
 def one(f):
-    x,sr=sf.read(f,always_2d=True);return ring(x) if sr==SR else [np.nan]*4
+    x,sr=sf.read(f,always_2d=True);return ring(x) if sr==SR else [np.nan]*len(B)
 def play(f):
     x,sr=sf.read(f,always_2d=True,dtype='float32');assert sr==SR;p=Path(f).with_suffix('.places.json');P=json.load(open(p)) if p.exists() else [dict(name='all',start=0,end=len(x)/sr)];H=480;out={}
     for q in P:
@@ -67,12 +67,12 @@ if __name__=='__main__':
                 for k in K:
                     if k.endswith('~'+t):G.setdefault(N[k],[]).append(V[k])
                 if t=='1':
-                    for n,v in sorted(G.items(),key=lambda q:-np.nan_to_num(med(q[1])[1]))[:6]:print(f'  most alike: {n[:30]:32s}',row(med(v)))
+                    for n,v in sorted(G.items(),key=lambda q:-np.nan_to_num(med(q[1])[2]))[:6]:print(f'  most alike: {n[:30]:32s}',row(med(v)))
                 print(f'{Path(d).name+", "+w:36s} {len(G):4d}   ',row(med([med(v) for v in G.values()])))
     elif m=='play':
         for f,o in map(play,F):
             print(Path(f).name)
-            for k,(v,n) in o.items():print(f'  {k[:30]:30s} {str(n[1]):>4s} rings  ',row(v))
+            for k,(v,n) in o.items():print(f'  {k[:30]:30s} {str(n[2]):>4s} rings  ',row(v))
             print(f'  {"MIDDLE PLACE":42s}',row(med([v for v,_ in o.values()])))
     elif m=='test':
         r=np.random.default_rng(1);n=SR*4;NN=SR*(3 if LATE else 1);d=np.exp(-np.arange(n)/SR*(3 if LATE else 7))[:,None];bad=0
