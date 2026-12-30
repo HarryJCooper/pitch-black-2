@@ -1,7 +1,10 @@
 # Version 1.19.0 (30 December 2026)
 
 - **Repeating sounds no longer click.** Some looped past their own end, some had the wrong length, and a few were cut in the middle of a wave. `tests/loops.cjs` starts all 89 as the game does and checks every join.
-- **Acoustic engine 2.39.1.** The new reverb takes less work to play and its files are less than half the size (`pb3d/late.wasm`, packed `pb3d/echoes-ep2`). Soft, furnished rooms are drier. Always copy the whole `pb3d` folder together.
+- **Rooms ring to their end.** In 1.18.0 to 1.18.2 this game fed only the first moments of each room, so every echo stopped after 0.4 s. `tests/ring.cjs` plays a short sound in five rooms through the game's own code and times it against what was traced. Rooms ring for as long as they were traced to and are not drawn out.
+- **An echo follows its sound.** One from far off gets the room's far answer, with less at the start. Steps, bells, water, engines and things that fall get all of the room's treble; voices, whistles and radios don't.
+- **Acoustic engine 2.41.** The new reverb takes less work to play and its files are less than half the size (`pb3d/late.wasm`, packed `pb3d/echoes-ep2`). Soft, furnished rooms are drier. Always copy the whole `pb3d` folder together.
+- **For testing:** the app started with `--phonecheck` measures how hard the game works the phone, silently, and closes.
 - **Places that sounded alike** in the works, the station and the ward have clearer steady sounds.
 - **Guards make way for the story.** One who is already talking drops his voice, and leaves the rest of a radio call unsaid.
 - **Small things:** a loud raindrop that came round every 14 seconds is softer, and a chapter's steady sound no longer starts again just as it ends. A heavy gate shuts now and then, far off, in the Examination Ward.
