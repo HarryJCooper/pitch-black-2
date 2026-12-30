@@ -451,7 +451,9 @@ async function say(id,pos,{gap=null,skip=true,answer=null}={}){
     if(answer&&!offered&&t>=Math.min(end,s.startedAt+answer.after)){
       mode('choice',answer.labels);offered=true;
     }
-    return t>=end||((show||spar)&&take(['skip']))||(offered&&presses.some(p=>(S.choiceKind==='brothers'?'LRQEZ':'LR').includes(p.k)));
+    // A press meant for what came just before must not lose the start of a line
+    if((show||spar)&&t<s.startedAt+.6)take(['skip']);
+    return t>=end||((show||spar)&&t>=s.startedAt+.6&&take(['skip']))||(offered&&presses.some(p=>(S.choiceKind==='brothers'?'LRQEZ':'LR').includes(p.k)));
   });
   if(show&&S.mode==='skip')mode('none');
   speechEnded=now();
@@ -4234,6 +4236,7 @@ SC.push({name:'Little brother',need:()=>[...ROAD,'tin_jostle0','tin_close','shau
     try{await until(()=>{if(confirmArrival(body,1.9,floor,'lw_nearPerson'))return true;if(now()>ask&&rel(body.x,body.z).d>1.9){ask=now()+13;S.replayAction();}return false;});}
     finally{free=false;call();walk();S.replayAction=null;S.goal=S.nav=null;PB.map=null;mode('none');put(0,0,0);}
     await vault();fx('last_reach',{...c,g:.5,mode:'poi'});await wait(.5);}
+  S.between=true;   // no siren starts until he has said what he has to say
   await say('e3',null,{gap:.24});await say('e4',{...c,g:(c.g||1)*1.45,wet:.08},{gap:.65});
   await say('nf_rec_tape',null,{gap:.013});await say('nf_rec_ask',c,{gap:.16});
   await wait(1.1);
@@ -4245,11 +4248,11 @@ SC.push({name:'Little brother',need:()=>[...ROAD,'tin_jostle0','tin_close','shau
     fx('radio_open',{fix:true,x:.49,z:-.12,wet:.018,g:.28});await wait(.162);
     await say('nr_door_phone',null,{gap:.21});
   }else await say('e5',null,{gap:.07});
-  // He is hurt and quiet, and the siren up on the roof gives him a moment
-  alarm.fade(.16,.15);for(const q of PB.srcs)if(q.n==='siren'&&!q.stopping)q.fade(.12,.3);await say('nf_charlie_stair',c,{gap:.05});alarm.fade(.6,.8);
+  // He is hurt and quiet. He waits for the alarm to run down, as anybody would, and speaks before it comes round again.
+  await wait(Math.max(0,alarm.startedAt+7.4-now()));await say('nf_charlie_stair',c,{gap:.05});
   fx('last_case',{fix:true,x:.51,z:-.42,y:-.52,g:.65,wet:.06,mode:'poi'});await wait(.304);
   await say('nf_choose_tape',null,{gap:.025});
-  await say('nf_charlie_leave',c,{gap:.57});
+  await say('nf_charlie_leave',c,{gap:.57});S.between=false;
   // He gets up and goes to the vault door. Find him by his knock, with the alarm behind you.
   S.world={phase:'to-the-door',part:'a'};
   await walkTo({rects:[[-4.5,4.5,-10.5,2.5]],zones:[{name:'The vault',test:()=>true,surface:'stone',stepWet:.6,room:[1.8,.4,2800,.03]}],
@@ -4503,7 +4506,7 @@ for(const [i,places] of Object.entries(AIR)){const prior=SC[i].need,names=Object
 /* Lines the sound report could not make out over what is going on around them. */
 for(const id of ['nr_door_private','nr_price_help','nr_les_two','nr_les_four','nr_les_finn','nr_yard_call','nr_slater_match','nr_slater_estimate','nr_slater_sharp','dr_crypt_gate','nr_flood_blood','dc_tower_testimony','nm_church_exit','l3','epc_b16','nu_c_mother','nc_w_door','epd03','seal_mark','n3c_tower_flag','nb_r05','nb_r09','da_f_chart1','nr_flood_stuck','nr_les_finn','dc_tower_testimony','nr_slater_nobody','nb_r06','nb_w09','nr_shaft_hatch','d1','nc_w_keep','nf_cap_tune','nf_learn_done','nu_v_enter','nu_k_entry','nu_c_husk_pro','nr_hand_back','epc_t11','av_epc_t11_1','av_epc_t11_2','epc_t19','l4','m1','e2','epc_h2','nf_hand_water','nc_w_false_one'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.4);
 for(const id of ['da_near','nr_cover_train','nb_c_tap','nb_w10','nu_c_run','nr_shaft_echo','nr_shaft_hatch','epc_b27','nb_r05','nr_yard_guard','nb_r09','epc_t19'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.25);
-for(const [id,k] of Object.entries({fi_nm_church_threshold:1.35,nu_c_mother:.8,nu_c_husk_mum:.8,nu_c_tradeoff:.8,nu_c_choose:.8,nr_slater_nobody:1.4,nr_stall_lost:1.4,n4f_cap_mix:1.4,nr_stall_brother:1.7,nr_hand_back:1.3,nf_hand_scrape:1.3,nf_hand_ask:1.7,nf_charlie_stair:2.2,epc_h13:2.4,nr_flood_stuck:2.4,e2:1.5,nf_hand_rail:2.1,nf_hand_load:1.35,epc_h9:1.8,e4:1.8,epc_h17:1.3,n3f_hand_action:1.6,n3f_hand_reply:1.2,nf_hand_thirst:1.6,nf_hand_just:1.35,nf_hand_before:1.4,c2:1.25,nr_credit_full:1.2,c6:1.25}))PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*k);
+for(const [id,k] of Object.entries({fi_nm_church_threshold:1.35,nu_c_mother:.8,nu_c_husk_mum:.8,nu_c_tradeoff:.8,nu_c_choose:.8,nr_slater_nobody:1.4,nr_stall_lost:1.4,n4f_cap_mix:1.4,nr_stall_brother:1.7,nr_hand_back:1.3,nf_hand_scrape:1.3,nf_hand_ask:1.7,nf_charlie_stair:2.2,epc_h13:2.4,nr_flood_stuck:2.4,e2:1.5,nf_hand_rail:2.1,nf_hand_load:1.6,epc_h9:1.8,e4:1.8,epc_h17:1.3,n3f_hand_action:1.6,n3f_hand_reply:1.2,nf_hand_thirst:1.6,nf_hand_just:1.35,nf_hand_before:1.4,c2:1.25,nr_credit_full:1.2,c6:1.25}))PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*k);
 /* One steady sound under each part of the story, made by pass10/airs.py and used nowhere else. It never stops, so a few
    seconds of any chapter say which one it is. [sound, level]; the rooms above change what is laid over it. */
 const GROUND={0:['school',.7],2:['street',.5],5:['tombs',1.15],20:['rubble',.5],11:['sluice',.7],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.85],4:['organ',.42],14:['clerks',.5],15:['turbine',.65],
@@ -4534,7 +4537,7 @@ function passingOf(i){
     const said=activeSpeech().some(v=>v.voiceLane==='script'||v.voiceLane==='hint');
     if(last&&!last.dead&&said!==low){low=said;last.fade(g*(low?.3:1),low?.15:.8);}
     if(said){due=Math.max(due,t+.8);return;}
-    if(t<due||S.mode!=='walk'&&i!==10||S.world?.quiet||PB.focus>.12||PB.zoomOn)return;
+    if(t<due||S.between||S.mode!=='walk'&&i!==10||S.world?.quiet||PB.focus>.12||PB.zoomOn)return;
     due=t+rnd(...gap);low=false;const a=side+rnd(-.5,.5);last=fx(pick(names),{x:me.x+Math.sin(a)*far,z:me.z-Math.cos(a)*far,y,g,ref:6,wet:.5,mode:'poi',skipMap:true,rate:rate*rnd(.95,1.05)});
   });
 }
@@ -4600,7 +4603,7 @@ async function run(from,practice=false,action='advance') {
     const order=practice?[8]:EPIC_ORDER.slice(EPIC_ORDER.indexOf(from));
     for(let seq=0;seq<order.length;seq++){
       if(g!==generation)return;
-      const i=S.scene=order[seq];
+      const i=S.scene=order[seq];S.between=false;
       S.aid=S.side=S.sideNav=S.nav=S.replayTune=S.replayAction=S.goal=S.goalCall=S.area=S.world=S.choiceKind=S.surveyLandmarks=null;
       surveyActive=false;surveyRevision++;surveyCursor=0;surveyLast=-99;surveyFacing=surveyOrigin=null;
       PB.map=null;
