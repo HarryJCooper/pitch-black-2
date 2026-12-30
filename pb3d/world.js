@@ -401,6 +401,7 @@ const PBSpace=(()=>{
       for(const d of s.doors)if(!met.has(d)){if(d.stand?.part>0)shade=Math.max(shade,this.#shade(a,d,q));const l=this.#bend(a,d,q),m=stops(this.#heavier(this.byId[d.a],this.byId[d.b]),p);/* the wall round a doorway lets some through as well, just as it does beside the frame */for(let i=0;i<3;i++){loss[i]+=veil(d.loss[i]+l[i],hold(m,1,i));by[i]+=d.loss[i]+l[i]}}
       for(const [e,l] of this.#brush(a,q))if(!met.has(e))for(let i=0;i<3;i++){loss[i]+=e.mat&&!e.span&&!e.wall?veil(l[i],hold(stops(e.mat,p),(e.occ??1)*(e.part??1),i)):l[i];by[i]+=l[i]}
       /* and what a thing barely in the way lets by may have been counted already, as sound bending round it. Only what the way round falls short of is added */
+      /* a door swinging across takes it away as pressure, not as energy, or the last hundredth of the swing would be a step of its own */shade=1-(1-shade)**2;
       const w2=whole*whole,far=air?20*Math.log10(Math.max(.5,air.len)/Math.max(.5,s.len)):0;return{len:s.len,loss:loss.map((l,i)=>{const g=10**(-l/10),e=air?10**(-(air.loss[i]+far)/10):0,b=10**(-by[i]/10);return Math.max(0,-10*Math.log10(w2*Math.max(0,g-(air?Math.min(b,e)+Math.max(thick,shade)*Math.max(0,b-e)/* past a thick wall, what the search found is all that gets round */:0))+(1-w2)*(1-shade)*Math.max(0,b-e)+1e-14))}),x:q.x,z:q.z}}
     /* the sound of a whole room heard from outside it, coming out of its nearest opening */
     /* the way to a doorway, worked out once a frame however many rooms are heard through it */
