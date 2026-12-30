@@ -245,6 +245,8 @@ const PBSpace=(()=>{
     #astray(a,n,b){const r=hyp(a.x-n.x,a.z-n.z)+hyp(b.x-n.x,b.z-n.z)-hyp(a.x-b.x,a.z-b.z),more=r>0?r:0;
       const v0=6+10*Math.log10(1+40*more*250/343),v1=6+10*Math.log10(1+40*more*1000/343),v2=6+10*Math.log10(1+40*more*4000/343);
       return[v0<34?v0:34,v1<34?v1:34,v2<34?v2:34]}
+    /* where a way between a door's leaf and whatever is on the other side of its doorway goes through the opening. By the middle of it, a turn round the leaf would look smaller than it is */
+    #crossing(d,q,l){const x=d.across==='x',u=x?'x':'z',w=x?'z':'x',t=l[w]-q[w],c=Math.abs(t)>1e-6?q[u]+(l[u]-q[u])*clamp((d.mid-q[w])/t,0,1):q[u];return{...l,[u]:clamp(c,d.span[0]+.02,d.span[1]-.02),[w]:d.mid}}
     /* The loss along a whole path: every opening it goes through and every thing it goes round, each worked out between the one before and the one after. A thing that turns out not to be in the way of its neighbours only counts for how closely it is missed.
        links: {o: the thing, a: where the path meets it, b: where it leaves it}. stays: leave it in, though the line may just clear it. odd: the path goes a silly way round, so use it only if there is no other */
     #veer(air,p,m,n,o,x){if(!m)return;const u=x?'x':'z',w=x?'z':'x',t=n[w]-p[w],c=(t>-1e-6&&t<1e-6)?p[u]:p[u]+(n[u]-p[u])*clamp((o.mid-p[w])/t,0,1),s=m[u]<(o.span[0]+o.span[1])/2?1:-1,on=clamp((s>0?o.span[1]-c:c-o.span[0])/.3,0,1);if((c-m[u])*s<=0||!on)return;const r=hyp(p.x-m.x,p.z-m.z)+hyp(n.x-m.x,n.z-m.z)-hyp(p.x-n.x,p.z-n.z),more=r>0?r:0;for(let i=0;i<3;i++){const v=air[i]+on*10*Math.log10(1+40*more*F[i]/343);air[i]=v<34?v:34}}
@@ -258,10 +260,10 @@ const PBSpace=(()=>{
       for(let i=0;i<L.length;i++){const li=L[i],o=li.o,p=i?L[i-1].b:a,n=i+1<L.length?L[i+1].a:b;/* out to an opening and back into the same room is no way at all */if(o.span){const x=o.across==='x';if(((x?p.z:p.x)-o.mid)*((x?n.z:n.x)-o.mid)<=1e-6){if(li.by)this.#veer(air,p,li.by,n,o,x);continue}
           /* unless one of the two is standing in it. Then it is the rim that is in the way, more of it the further in, up to what the whole opening takes at the middle */
           const q=p===a&&this.in(o.box,a.x,a.z)?a:n===b&&this.in(o.box,b.x,b.z)?b:null;if(q){const m=x?'z':'x',qm=q[m]-o.mid,s=qm>0?1:qm<0?-1:0,hb=(o.box[m][1]-o.box[m][0])/2,k=1-(qm<0?-qm:qm)/(hb>.01?hb:.01),r=q===a?this.#rim(a,o,n,true,8,m,o.mid-s*.004):this.#rim(p,o,b,true,9,m,o.mid-s*.004);(rim||=[]).push([k*r[0],k*r[1],k*r[2]]);if(o.loss){leaf0+=k*o.loss[0];leaf1+=k*o.loss[1];leaf2+=k*o.loss[2]}(near||=[]).push(o);if(li.by)this.#veer(air,p,li.by,n,o,x);L.splice(i,1);i=-1;continue}
-          odd+=58;far=[p,li.a,n];L.splice(i,1);i=-1;continue}if(li.stays||this.#needs(p,o,n))continue;odd+=8;if(!this.#canSee(p,n)){odd+=50;far=[p,li.a,n]}(only||=[]).push(L.splice(i,1)[0]);i=-1}
+          odd+=58;far=[p,li.a,n];L.splice(i,1);i=-1;continue}if(li.stays||(o.leaf?this.#needs(i&&L[i-1].o===o.leaf?this.#crossing(o.leaf,i>1?L[i-2].b:a,li.a):p,o,i+1<L.length&&L[i+1].o===o.leaf?this.#crossing(o.leaf,i+2<L.length?L[i+2].a:b,li.b):n):this.#needs(p,o,n)))continue;odd+=8;if(!this.#canSee(p,n)){odd+=50;far=[p,li.a,n]}(only||=[]).push(L.splice(i,1)[0]);i=-1}
       const loss=far?this.#astray(far[0],far[1],far[2]):air;if(leaf0||leaf1||leaf2){loss[0]+=leaf0;loss[1]+=leaf1;loss[2]+=leaf2}
       const turns=[];let upto=null,total=0;
-      for(let i=0,ln=L.length;i<ln;i++){const l=L[i],p=i?L[i-1].b:a,n=i+1<ln?L[i+1].a:b,o=l.o;
+      for(let i=0,ln=L.length;i<ln;i++){const l=L[i],o=l.o,p=i?(o.leaf&&L[i-1].o===o.leaf?this.#crossing(o.leaf,i>1?L[i-2].b:a,l.a):L[i-1].b):a,n=i+1<ln?(o.leaf&&L[i+1].o===o.leaf?this.#crossing(o.leaf,i+2<ln?L[i+2].a:b,l.b):L[i+1].a):b;
         let tv;if(o.span||o.wall)tv=this.#bend(p,o,n,true);
         else if(!(i&&L[i-1].o.span)&&!(i+1<ln&&L[i+1].o.span)){
           if(!upto){upto=new Map;let c=a;for(let j=0,m=links.length;j<m;j++){const lk=links[j];total+=hyp(lk.a.x-c.x,lk.a.z-c.z);const s=total;total+=hyp(lk.b.x-lk.a.x,lk.b.z-lk.a.z);upto.set(lk,[s,total]);c=lk.b}total+=hyp(b.x-c.x,b.z-c.z)}
