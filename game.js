@@ -2921,7 +2921,7 @@ SC.push({ name: 'The crypt', need: () => [...LISTENER,...DOORWAYS,'husk','safe_c
   const resetRun=()=>{
     W.run=true;world.phase='chase';sway=0;slapT=.245;trips=0;beat=.58;wrongUntil=0;
     freshFeet();atJunction(leg?sides[leg-1]:-1,true);
-    gap=world.gap=11+Math.min(2,tries);runner.x=0;runner.z=gap*.8;runner.g=1.43;
+    gap=world.gap=11+Math.min(2,tries);runner.x=0;runner.z=gap*.8;runner.g=.75;
     mode('feet');W.on=true;
   };
   W.step=()=>{
@@ -2974,10 +2974,10 @@ SC.push({ name: 'The crypt', need: () => [...LISTENER,...DOORWAYS,'husk','safe_c
       if(W.steps>=LEG[leg])turn=world.turn=sides[leg];
       cue(world.wind<0?'Draught on your left.':'Draught on your right.');
     }
-    runner.g=dr?.73:1.43;
+    runner.g=dr?.4:.75;
   });
   await say('nu_c_run',near_,{skip:false,gap:.025});
-  h.g=0;runner=play('cistern_run',{fix:true,x:0,z:8.8,g:1.43,ref:3.6,wet:.15,loop:true,mode:'poi'});
+  h.g=0;runner=play('cistern_run',{fix:true,x:0,z:8.8,g:.75,ref:3.6,wet:.15,loop:true,mode:'poi'});
   resetRun();
   // Repeat suspends movement, including the pursuer and its footfalls.
   // At the corner, Mother's line answers the actual question in the room.
@@ -2998,7 +2998,7 @@ SC.push({ name: 'The crypt', need: () => [...LISTENER,...DOORWAYS,'husk','safe_c
     const r=await until(()=>W.on&&((leg===LEG.length-1&&W.steps>=LEG[leg]&&'out')||(gap<.3&&'caught')));
     if(r==='out')break;
     S.falls++;W.on=false;mode('none');dr?.stop(.1);dr=null;cue('');
-    world.phase='caught';world.wind=world.turn=0;runner.z=.3;runner.g=.9;mus.fade(.024,.2);
+    world.phase='caught';world.wind=world.turn=0;runner.z=.3;runner.g=.6;mus.fade(.024,.2);
     me_('trip',.73);
     await say('uc',{fix:true,x:-.3,z:.35,g:1.6},{skip:false});
     runner.g=0;await wait(.56);
@@ -3113,7 +3113,7 @@ SC.push({ name: 'The tune lock', need: () => [...V('kb','nr_lock_memory',/^nu_k_
   const touch=i=>{
     fx('key_touch'+i,{fix:true,...AT[i],z:AT[i].z*.81,g:.64,ref:3,mode:'poi',wet:.09,invariant:true});
     activeRing?.stop(.054);
-    activeRing=play('chime'+i,{fix:true,...AT[i],g:.984,ref:3,mode:'poi',wet:.104,invariant:true});
+    activeRing=play('chime'+i,{fix:true,...AT[i],g:.6,ref:3,mode:'poi',wet:.104,invariant:true});
   };
   const display=(phase,n,total)=>{
     if(!S.caps)return;
@@ -4491,7 +4491,7 @@ const AIR={
   3:{'Arcade entrance':['lw_market',.10,1,.35],'Receiver alcove':['ep_comms_static',.07,1,.2],'Machine workshop':['toolbox',.16,1,.3]},
   13:{'The pass desk':['radio_hiss',.75,1,.6],'The waiting bench':['radio_hiss',.5,1,.15],'Lined receiver recess':['radio_hiss',1,1,.2],'A quiet listening booth':['radio_hiss',.6,1.12,.5],'':['radio_hiss',.7,1,.7]},
   14:{'The rotunda':['nave',.12,1.15,.2],'Dry registry':['last_spool',.12,1,.6],'Ledger stacks':['wind',.14,1.3,.12],'Dispatch annex':['ep_factory',.10,1.2,.4],'Staff passage':['draft',.2,1,.2],'Registry corridors':['ward_clock',.10,.6,1]},
-  15:{'Service grate':['lw_market',.12,1,.4],'Maintenance bypass':['ep_rope',.14,1,.2],'Drain cistern':['cistern_run',.22,.8,.5],'Submerged intake':['ep_flood_amb',.28,.6,.5],'Pump galleries':['ep_waterpump',.34,.8,.45],'Iron catwalk':['wind',.24,1.1,.3]},
+  15:{'Service grate':['lw_market',.12,1,.4],'Maintenance bypass':['ep_rope',.14,1,.2],'Drain cistern':['cistern_run',.22,.8,.5],'Submerged intake':['ep_flood_amb',.28,.6,.5],'Pump galleries':['ep_waterpump',.46,.8,.45],'Iron catwalk':['wind',.42,1.1,.3]},
   5:{'Foot of the stairs':['draft',.16,.7,1],'Bone store':[null,0,1,.3],'Long ossuary':['lw_crypt',.26,.9,1]},
   22:{'The tank':['lw_crypt',.06,.5,1]},
   19:{'Padded hall':[null,0,1,.03],'Admitting room':['ward_clock',.46,1,.08],'Paper archive':['last_spool',.08,1.1,.3],'Service room':['ep_flood_amb',.16,.8,.5],'Examination hall':['wind',.12,.7,.4],'Records station':['ep_comms_static',.05,.9,.4]},
@@ -4502,15 +4502,15 @@ for(const [i,places] of Object.entries(AIR)){const prior=SC[i].need,names=Object
 /* Lines the sound report could not make out over what is going on around them. */
 for(const id of ['nr_door_private','nr_price_help','nr_les_two','nr_les_four','nr_les_finn','nr_yard_call','nr_slater_match','nr_slater_estimate','nr_slater_sharp','dr_crypt_gate','nr_flood_blood','dc_tower_testimony','nm_church_exit','l3','epc_b16','nu_c_mother','nc_w_door','epd03','seal_mark','n3c_tower_flag','nb_r05','nb_r09','da_f_chart1','nr_flood_stuck','nr_les_finn','dc_tower_testimony','nr_slater_nobody','nb_r06','nb_w09','nr_shaft_hatch','d1','nc_w_keep','nf_cap_tune','nf_learn_done','nu_v_enter','nu_k_entry','nu_c_husk_pro','nr_hand_back','epc_t11','av_epc_t11_1','av_epc_t11_2','epc_t19','l4','m1','e2','epc_h2','nf_hand_water','nc_w_false_one'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.4);
 for(const id of ['da_near','nr_cover_train','nb_c_tap','nb_w10','nu_c_run','nr_shaft_echo','nr_shaft_hatch','epc_b27','nb_r05','nr_yard_guard','nb_r09','epc_t19'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.25);
-for(const [id,k] of Object.entries({n4f_cap_mix:1.4,nr_stall_brother:1.7,nr_hand_back:1.3,nf_hand_scrape:1.3,nf_hand_ask:1.7,nf_charlie_stair:2.2,epc_h13:2.4,nr_flood_stuck:2.4,e2:1.5,nf_hand_rail:2.1,nf_hand_load:1.35,epc_h9:1.8,e4:1.8,epc_h17:1.3,n3f_hand_action:1.6,n3f_hand_reply:1.2,nf_hand_thirst:1.6,nf_hand_just:1.35,nf_hand_before:1.4,c2:1.25,nr_credit_full:1.2,c6:1.25}))PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*k);
+for(const [id,k] of Object.entries({nr_slater_nobody:1.4,nr_stall_lost:1.4,n4f_cap_mix:1.4,nr_stall_brother:1.7,nr_hand_back:1.3,nf_hand_scrape:1.3,nf_hand_ask:1.7,nf_charlie_stair:2.2,epc_h13:2.4,nr_flood_stuck:2.4,e2:1.5,nf_hand_rail:2.1,nf_hand_load:1.35,epc_h9:1.8,e4:1.8,epc_h17:1.3,n3f_hand_action:1.6,n3f_hand_reply:1.2,nf_hand_thirst:1.6,nf_hand_just:1.35,nf_hand_before:1.4,c2:1.25,nr_credit_full:1.2,c6:1.25}))PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*k);
 /* One steady sound under each part of the story, made by pass10/airs.py and used nowhere else. It never stops, so a few
    seconds of any chapter say which one it is. [sound, level]; the rooms above change what is laid over it. */
 const GROUND={0:['school',.7],2:['street',.5],5:['tombs',1.15],20:['rubble',.5],11:['sluice',.7],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.85],4:['organ',.42],14:['clerks',.5],15:['turbine',.65],
-  6:['gears',.35],22:['groan',.55],19:['breath',.8],7:['locks',.8],17:['howl',.5],18:['wires',.62],8:['rain',.4],10:['alarm',1.3]},SHARED=.55;
+  6:['gears',.35],22:['groan',.55],19:['breath',.8],7:['locks',.8],17:['howl',.5],18:['wires',.62],8:['rain',.4],10:['alarm',.6]},SHARED=.55;
 /* Where wardens patrol the Lantern House the organ drops to four tenths. Louder, it hid their footsteps. */
 /* Where the chapter's own sound is shut out, or nearly. Everywhere else it carries on. */
 const HUSH={'Three doors':.08,'Entrance gallery':.46,'Great nave':.46,'Side chapel':.46,'Stair gallery':.46,'Dry service conduit':.08,'Padded hall':.1,'Punishment room':.12,'Linen store':.15,'Cloakroom':.25,'Listening booth':.3,'Safe chamber':.75,'Lined receiver recess':.4,'Dry registry':.7,
-  /* and where running feet and water would bury it */ 'Narrow passage':1.3,'Flooded chamber':1.3,'Ventilation passage':1.3,'Exit passage':1.3};
+  /* and where running feet and water would bury it */ 'Narrow passage':.9,'Flooded chamber':.9,'Ventilation passage':.9,'Exit passage':.9};
 for(const [i,[n]] of Object.entries(GROUND)){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),'air_'+n])];}
 /* The steady sound of a place fills out as you come up to a wall, and more in a corner, so a wall can be heard before you touch
    it and a gap in it stays thin. In life this is only the bass (Waterhouse 1955). Here it reaches up to the middle of each
@@ -4524,7 +4524,7 @@ function wallsNear(){
 /* Something that happens now and then in one part of the story and nowhere else, off beyond the walls, so that a place is known
    by more than its hum. [sounds, seconds between, how far off, level, height, speed]. Never while somebody listens for you,
    while anybody speaks, or while you hold Listen. */
-const PASSING={10:[['siren'],[9,15],30,1.9,5,.86],11:[['ep_valve_clunk'],[8,14],17,.85,-2,.72],13:[['radio_open','talk_button0','radio_cut'],[7,13],9,.55,0,.94],17:[['worker_knock0','worker_knock1'],[4,9],13,.6,1,1.5],19:[['ward_gate'],[7,12],19,.95,0,.8]};
+const PASSING={10:[['siren'],[9,15],30,.5,5,.86],11:[['ep_valve_clunk'],[8,14],17,.85,-2,.72],13:[['radio_open','talk_button0','radio_cut'],[7,13],9,.55,0,.94],17:[['worker_knock0','worker_knock1'],[4,9],13,.6,1,1.5],19:[['ward_gate'],[7,12],19,.95,0,.8]};
 for(const [i,[names]] of Object.entries(PASSING)){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),...names])];}
 function passingOf(i){
   const p=PASSING[i];if(!p)return;const [names,gap,far,g,y,rate]=p,side=Math.random()*6.28;let due=now()+rnd(3,6),last=null,low=false;

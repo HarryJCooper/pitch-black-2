@@ -230,13 +230,13 @@ PB.epicParts.push(api=>{
     const dominant=()=>banks.filter(x=>!x.settled).sort((a,b)=>b.p-a.p)[0];
     const telemetry=()=>{const current=banks.find(x=>x.side===q.target&&!x.settled)||dominant();q.target=current?.side??q.target;q.pressure=current?.p??0;q.flow=1-clamp(q.pressure,0,1);q.valves=banks.map(x=>({side:x.side,pressure:x.p,settled:x.settled}));};
     const pumps=sides.map((x,i)=>play('ep_waterpump',{...fixed(x,-2,.095,.25),loop:true,rate:.76+i*.12}));
-    banks.forEach(x=>x.sound=play('ns5_water_steady',{...fixed(sides[x.side],-2,.48+x.p*.8,.28),loop:true,rate:.6+x.p*.55}));
+    banks.forEach(x=>x.sound=play('ns5_water_steady',{...fixed(sides[x.side],-2,.3+x.p*.45,.28),loop:true,rate:.6+x.p*.55}));
     mode('epA-valve');S.aid=banks.length===1?'na_f06':'na_f07';
     let lastWarn=-99,releaseRequired=false,turn=null,turning=null,nextStroke=0,stroke=number;
     const releaseWheel=()=>{turn?.stop(.056);turn=null;turning=null;};
     const help=tacticalHelp(S.aid,holding=>{
       if(holding)releaseWheel();
-      banks.forEach(x=>{if(!x.settled)x.sound.g=holding?.12:.42+x.p*.88;});
+      banks.forEach(x=>{if(!x.settled)x.sound.g=holding?.12:.26+x.p*.5;});
       pumps.forEach(x=>x.g=holding?.055:.13);
     });
     const drainRate=number===3?.108:number===1?.15:.123;
@@ -268,7 +268,7 @@ PB.epicParts.push(api=>{
         if(x.settled)continue;
         x.p=clamp(x.p+(x===current?-drainRate*soft():leak)*dt,0,1.10);
         const focused=current===x,mix=current?(focused?1.12:.64):1;
-        x.sound.g=(.42+x.p*.88)*mix;
+        x.sound.g=(.26+x.p*.5)*mix;
         if(!x.rateAt || t>=x.rateAt){x.sound.speed(.58+x.p*.57,.063);x.rateAt=t+.045;}
         pumps[x.side].g=(.13+x.p*.15)*(current&&!focused?.72:1);
       }
@@ -318,7 +318,7 @@ PB.epicParts.push(api=>{
     // Tight proximity: the worker becomes audible beneath the rack;
     // there was no moral urgency during the optional search.
     await stand([.9,.35,4200,.05],[-7.5,7.5,-11.5,3],{high:3.4,wall:'brick',surface:'wet'});flood.fade(.14,.4);drip.fade(.1,.4);
-    await sayN('f',4,{x:-2,z:-3.6,y:-1,g:1.4,ref:5,wet:.48},.07);
+    await sayN('f',4,{x:-1.3,z:-2.1,y:-1,g:1.4,ref:5,wet:.48},.07);
     await voice('na_f06',null,.015);
     // One real valve teaches the pitch and release bell immediately.
     await valveBank(1,[[0,.33]]);
@@ -328,7 +328,7 @@ PB.epicParts.push(api=>{
     const below={x:-2.65,z:-2.15,y:-1.7,ref:5,wet:.26,mode:'poi'};
     flood.fade(.09,.3);
     await wait(1.4);await say('tw_1',{...below,g:1.5,occ:.35});await wait(.6);
-    await voice('na_f08',{x:-2,z:-3,y:-1,g:1.35,wet:.32},.08);
+    await voice('na_f08',{x:-1.1,z:-1.8,y:-1,g:1.35,wet:.32},.08);
     await voice('na_f09',null,.04);
     let next=now()+4.35,knocking=null,pair=1,help;
     const listen=tick(()=>{

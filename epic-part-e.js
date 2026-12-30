@@ -33,7 +33,7 @@ PB.epicParts.push(api=>{
     me_('heart',.34);await wait(1);me_('heart',.28);await wait(.9);me_('breath',.5);PB.tone(20000,3);await wait(2.4);
     await say('no_you');await wait(1.1);
     // The one thing to want, from the first minute: he is up there, a long way off, and he can't leave where he is.
-    const upstairs={fix:false,x:7,y:6,z:-13,g:1.5,ref:6,wet:.5,occ:.86,skipMap:true};
+    const upstairs={fix:false,x:7,y:6,z:-13,g:1,ref:6,wet:.5,occ:.86,skipMap:true};
     await say('fn_up1',upstairs);await wait(1.6);
     const MACHINE={x:2.4,z:-4.6};
     let machine=null,free=true,map=null,walk=null,extra=null;
@@ -78,7 +78,7 @@ PB.epicParts.push(api=>{
       Object.assign(machine,{x:1.3,z:-3.2,g:.2});   // against the wall, not dead centre: two side walls at one distance double every word
      S.aid='nr_les_two';await say('nr_les_two',teacher());
       const AT=[{x:-1.4,z:-.7},{x:0,z:-1.5},{x:1.4,z:-.7}];let ring=null;
-      const touch=(i,g=1)=>{fx('key_touch'+i,{fix:true,...AT[i],g:.55*g,ref:3,mode:'poi',invariant:true});ring?.stop(.06);ring=play('chime'+i,{fix:true,...AT[i],g:.98*g,ref:3,mode:'poi',wet:.32,invariant:true});};
+      const touch=(i,g=1)=>{fx('key_touch'+i,{fix:true,...AT[i],g:.55*g,ref:3,mode:'poi',invariant:true});ring?.stop(.06);ring=play('chime'+i,{fix:true,...AT[i],g:.6*g,ref:3,mode:'poi',wet:.32,invariant:true});};
       const hear=async(seq,slow)=>{await wait(.35);for(const i of seq){touch(i);await wait(slow?.72:.56);ring.stop(.1);await wait(slow?.26:.16);}};
       for(const seq of [[0,2],[0,1,2],TUNE]){
         w.sequence=seq;w.round++;let slow=false,misses=0;
@@ -150,7 +150,7 @@ PB.epicParts.push(api=>{
       // Nobody lets you out. The machine heard you: its catch drops, and the door gives.
       fx('cylinder_trip',{x:speaker.x,z:speaker.z,y:.8,g:1,ref:3});await wait(.8);fx('chapel_key',{fix:true,x:.3,y:-.2,z:-.9,g:1,mode:'poi',wet:.25});await wait(.7);
       above.fade(1,.5);above.occ=0;fx('lesson_door',{fix:true,x:0,z:-1.4,g:1,mode:'poi',wet:.35});await wait(1.9);
-      await say('fn_out',{fix:true,x:3,y:.5,z:-14,g:1.9,ref:6,wet:.6,occ:.2});await wait(.4);
+      await say('fn_out',{fix:true,x:3,y:.5,z:-14,g:1.1,ref:6,wet:.6,occ:.2});await wait(.4);
     }finally{extra?.();walk?.();machine?.stop(.3);above.stop(.6);drop.stop(.4);PB.acoustics?.leave();S.replayAction=null;S.replayTune=null;S.surveyLandmarks=null;S.goal=null;S.nav=null;PB.map=null;}
     w.phase='complete';silence_(.5);await wait(.5);
   }

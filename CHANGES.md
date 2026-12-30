@@ -1,8 +1,15 @@
-# Next version
+# Version 1.20.0 (30 December 2026)
 
+- **As loud as in life.** Echoes, walls and distances follow what is measured in real places, with nothing set by ear (`PUSH` and `BARRIERS` are 0 in `pb3d/world-ep2.js`). `tests/life.cjs` plays a sound in four rooms, at three distances and all round, and holds the game to the engine within 1.5 dB.
+- **89 places drawn again**, because the old ones really would have been that loud: what stands in them, what they are made of, and in some their size (`handover/life-rooms-1.json` to `-4.json`). Each was traced again. **Those echoes are not in this repository:** `python3 tests/traced.py` says what is missing, and nothing gets built without them.
+- **Acoustic engine 2.47.1.**
+- **Voices** speak more softly up close and louder far off, as people do. Everything is turned down together, so the last stage no longer flattens near and far.
+- **Standard has first wall echoes.** The browser's own 3D sound had none, so very dry rooms came out too quiet.
+- **Short sounds ring their room in full**, steps included, and a room that opens partway through a chapter has its echo ready (`tests/late.cjs`).
+- **Alarms, the chase and the water jets** no longer bury speech, and faint lines are louder or nearer.
+- **Three shut doors** can still be told apart: `tests/crack.cjs` times a drip behind each.
 - **The wardens at the tune lock walk.** They jumped a metre or two with every phrase they hummed. Now they come and go at one pace and the tune moves with them, so you can tell them from yourself.
-- **A faint line** in the Floodline is louder.
-- **Acoustic engine 2.43 as released.** Only its version number differs from 1.19.1's.
+- No event, choice or ending has changed.
 
 # Version 1.19.1 (30 December 2026)
 

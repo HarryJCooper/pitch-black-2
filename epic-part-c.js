@@ -1174,7 +1174,7 @@ PB.epicParts.push(({arrive,into,prep,stand,around,manner,threeDoors,DOORWAYS,LIS
         rects:[[-4,4,-10,2],[-3,1,-20,-9],[-3,10,-26,-19],[6,10,-38,-25]],
         zones:[{name:'The vault',test:(x,z)=>z>-9.5,surface:'stone',stepWet:.6,room:[1.8,.4,2800,.03]},{name:'Records corridor',test:(x,z)=>z>-25.5,surface:'stone',stepWet:.4,room:[1.1,.38,3400,.018]},{name:'Bell stair',test:()=>true,surface:'metal',stepWet:.4,room:[2,.52,3500,.09]}],
         start:{x:0,z:-6.5},goal:{x:8,z:-36.2},sound:'pass_tap0',soundGain:1.6,every:3.4,
-        posts:[{x:-1,z:-21},{x:8,z:-21},{x:8,z:-29},{x:8,z:-21}],cover:{sound:'last_alarm',low:'ep_waterpump',x:-1,z:-24,on:[5.2,6.8],off:[3,4.4],g:1.7},
+        posts:[{x:-1,z:-21},{x:8,z:-21},{x:8,z:-29},{x:8,z:-21}],cover:{sound:'last_alarm',low:'ep_waterpump',x:-1,z:-24,on:[5.2,6.8],off:[3,4.4],g:.5},
         manners:['mutter_a','hum_a','radio_a'],inside:(x,z)=>z<-11&&z>-32,back:{x:0,z:-7,h:0},hint:null});
       PB.setRoom(2,.52,3500,.09);
       await underBells();await catches(knockGap);
