@@ -9,7 +9,7 @@ enum SelfTest {
     static let phoneCheck = CommandLine.arguments.contains("--phonecheck")
     static let wanted = CommandLine.arguments.contains("--selftest") || perf || offlinePerf || transitionPerf || phoneCheck
     @MainActor static func run(_ v: WKWebView) async {
-        if phoneCheck { await phoneCheck(v); return }
+        if phoneCheck { await measurePhone(v); return }
         if transitionPerf { await transitionPerformance(v); return }
         if offlinePerf { await offlinePerformance(v); return }
         if perf { await performance(v); return }
@@ -40,7 +40,7 @@ enum SelfTest {
     }
     /// --phonecheck --place=<whatever the script understands>: runs phonecheck.js from the app's own files, on a store that is
     /// thrown away. The script is the body of an async function: it is given `place` and returns text.
-    @MainActor static func phoneCheck(_ v: WKWebView) async {
+    @MainActor static func measurePhone(_ v: WKWebView) async {
         let place = CommandLine.arguments.first(where: { $0.hasPrefix("--place=") }).map { String($0.dropFirst(8)) } ?? ""
         let web = Bundle.main.resourceURL!.appendingPathComponent("web")
         let found = ["phonecheck.js", "pb3d/phonecheck.js"].lazy.compactMap { try? String(contentsOf: web.appendingPathComponent($0), encoding: .utf8) }.first
