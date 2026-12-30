@@ -1,95 +1,82 @@
-"""What the other checks share: reading a recording, splitting it into bands as an ear roughly does, and finding speech.
-Everything is measured from the finished stereo sound, so it works on any build of any game."""
-import json,re,subprocess,sys,numpy as np
+#!/usr/bin/env python3
+"""Does a room's ring sit all round you, or inside your head? How alike your two ears are while it fades: 1 = the same in both (in your head), near 0 = all round.
+  python3 ears.py real LIBRARY            real rooms, dummy heads and human-spaced pairs (tuning half only)
+  python3 ears.py clicks OUT [OUT2 ...]   what clicks.cjs wrote (use ECHOES= for traced rooms)
+  python3 ears.py rooms OUT [OUT2 ...]    what real/traced.py wrote: a clap in every room, made-up echo and traced one
+  python3 ears.py play FILE.wav [...]     a recording: the ends of sounds that die away in the clear, in each place of FILE.places.json
+  python3 ears.py test                    made-up rings with known answers
+80 to 280 ms after the sound, or with --late 280 to 780 ms: use both, a fault can sit in one alone (the traced rooms of 30 Dec 2026 did: .17 early, .31 late). By octave, best match within 1 ms either way: two unrelated ears still read about .1 to .2 this way, so compare only figures made here."""
+import sys,json,os
 from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor
-SR=24000;HOP=240;WIN=480;FPS=SR//HOP            # a frame every 10 ms
-EDGES=np.geomspace(75,11000,16);NB=len(EDGES)-1;MID=np.sqrt(EDGES[1:]*EDGES[:-1])
-FLOOR=-78.                                       # dB a band: anything quieter can't be heard under the rest
-MODELS=Path(__file__).resolve().parent/'models'
-db=lambda p:10*np.log10(np.maximum(p,10**(FLOOR/10)))
-def aweight(f):
-    f=np.maximum(f,1.)**2;return 1.2589*12194**2*f**2/((f+20.6**2)*np.sqrt((f+107.7**2)*(f+737.9**2))*(f+12194**2))
-AW=aweight(MID)**2
-def load(f,start=0,dur=None,sr=SR,ch=2):
-    c=['ffmpeg','-v','error']+(['-ss',f'{start:.3f}'] if start else [])+(['-t',f'{dur:.3f}'] if dur else [])
-    if str(f).endswith('.pcm'):                  # pass8/record.sh writes bare 16-bit samples; how many a second is in rate.txt
-        r=Path(f).with_name('rate.txt');rate=int(r.read_text()) if r.exists() else 48000
-        c+=['-f','s16le','-ar',str(rate),'-ac','2']
-    x=np.frombuffer(subprocess.run(c+['-i',str(f),'-f','f32le','-ac',str(ch),'-ar',str(sr),'-'],capture_output=True,check=True).stdout,np.float32)
-    return x.reshape(-1,ch).copy() if ch>1 else x.copy()
-class Bands:
-    """Power in each band, left and right, and how alike the two ears are. p: frames x bands x 2, c: the cross term."""
-    def __init__(s,x):
-        n=max(1,(len(x)-WIN)//HOP+1);x=np.pad(x,((0,max(0,WIN-len(x))),(0,0)));w=np.hanning(WIN).astype(np.float32);hz=np.fft.rfftfreq(WIN,1/SR)
-        B=np.stack([(hz>=a)&(hz<b) for a,b in zip(EDGES,EDGES[1:])]).astype(np.float32);k=2/(w**2).sum()/WIN
-        s.p=np.zeros((n,NB,2),np.float32);s.c=np.zeros((n,NB),np.complex64);i=np.arange(WIN)
-        for a in range(0,n,4000):
-            f=np.arange(a,min(n,a+4000));X=np.fft.rfft(x[f[:,None]*HOP+i]*w[None,:,None],axis=1).astype(np.complex64)
-            s.p[f]=np.einsum('fkc,bk->fbc',abs(X)**2,B)*k;s.c[f]=np.einsum('fk,bk->fb',X[:,:,0]*X[:,:,1].conj(),B)*k
-        s.n=n;s.m=s.p.mean(2);s.loud=db((s.m*AW).sum(1))        # loudness near enough, dB
-_vad=None
-def speech(x16):
-    """Chance of speech, a value every 32 ms (Silero VAD, MIT)."""
-    import onnxruntime as ort
-    global _vad
-    with LOCK:
-     if _vad is None:
-        o=ort.SessionOptions();o.intra_op_num_threads=o.inter_op_num_threads=1;_vad=ort.InferenceSession(str(need('silero_vad.onnx')),o)
-    # many stretches side by side, which is far quicker than one long one
-    N=512;x=x16/max(1e-4,np.percentile(abs(x16),99.5))*.35 if len(x16) else x16;n=len(x)//N
-    if not n:return np.zeros(0)
-    seg=min(n,900);k=-(-n//seg);lead=20;pad=np.concatenate([np.zeros(lead*N+64,np.float32),x[:n*N],np.zeros((k*seg-n)*N,np.float32)]).astype(np.float32)
-    st=np.zeros((2,k,128),np.float32);out=np.zeros((k,seg),np.float32);base=np.arange(k)*seg*N
-    for t in range(seg+lead):
-        a=base+t*N;f=np.stack([pad[q:q+N+64] for q in a]);y,st=_vad.run(None,{'input':f,'state':st,'sr':np.array(16000,np.int64)})
-        if t>=lead:out[:,t-lead]=y[:,0]
-    return out.reshape(-1)[:n]
-def spans(on,step,join=.35,least=.25):
-    """Runs of True, as seconds, with short gaps closed."""
-    d=np.flatnonzero(np.diff(np.concatenate([[0],on.astype(int),[0]])));r=[[a*step,b*step] for a,b in zip(d[::2],d[1::2])];o=[]
-    for a,b in r:
-        if o and a-o[-1][1]<join:o[-1][1]=b
-        else:o.append([a,b])
-    return [(a,b) for a,b in o if b-a>=least]
-GET={'silero_vad.onnx':'https://huggingface.co/onnx-community/silero-vad/resolve/main/onnx/model.onnx','ecapa.onnx':'https://huggingface.co/Wespeaker/wespeaker-voxceleb-ecapa-tdnn512/resolve/main/voxceleb_ECAPA512.onnx'}
-import threading
-LOCK=threading.Lock()
-def need(n):
-    f=MODELS/n
-    if not f.exists():
-        MODELS.mkdir(exist_ok=True);t=f.with_suffix('.part');subprocess.run(['curl','-sfL','-o',str(t),GET[n]],check=True);t.rename(f)
-    return f
-class Place:
-    def __init__(s,name,file,start=0,dur=None,lines=(),cues=(),key=''):
-        s.name=name;s.file=file;s.start=start;s.dur=dur;s.lines=list(lines);s.cues=list(cues);s.key=key
-    def hear(s):
-        x=load(s.file,s.start,s.dur);s.dur=len(x)/SR;s.b=Bands(x);s.peak=float(abs(x).max()) if len(x) else 0
-        from scipy.signal import resample_poly
-        v=speech(resample_poly(x.mean(1),2,3).astype(np.float32));s.talk=spans(v>.35,.032)
-        s.on=np.zeros(s.b.n,bool)                # speech, with a little room either side
-        for a,b in s.talk:s.on[max(0,int((a-.15)*FPS)):int((b+.45)*FPS)]=True
-        return s
-def find(src):
-    """Works out what it was given: one recording with chapters, a folder from stealth/tests/all.sh, or one from pass8/record.sh."""
-    src=Path(src);out=[]
-    if src.is_file():
-        j=json.loads(subprocess.run(['ffprobe','-v','error','-show_chapters','-show_format','-of','json',str(src)],capture_output=True,text=True,check=True).stdout)
-        for c in j.get('chapters',[]):
-            a,b=float(c['start_time']),float(c['end_time']);out.append(Place(c['tags']['title'],src,a,b-a))
-        side=src.with_suffix('.places.json')     # or a list: [{"name","start","end"}]
-        if side.exists():out=[Place(p['name'],src,p['start'],p['end']-p['start']) for p in json.loads(side.read_text())]
-        return out or [Place(src.stem,src,0,None)]
-    if list(src.glob('log-*.jsonl')):            # episode 2: a chapter to a file, and a log of every sound
-        info=src/'log-names.jsonl';info=json.loads(info.read_text().splitlines()[0]) if info.exists() else dict(names=[],order=[])
-        order=info['order'] or [0,1,11,12,2,3,13,4,14,5,15,6,16,19,7,17,18,8,9,10]
-        for f in sorted([p for p in src.glob('*.pcm') if p.stem.isdigit()],key=lambda p:order.index(int(p.stem)) if int(p.stem) in order else 99):
-            log=src/f'log-{f.stem}.jsonl';rows=[json.loads(l) for l in log.read_text().splitlines()] if log.exists() else []
-            snd=[r for r in rows if r[1]!='MODE'];name=dict(enumerate(info['names'])).get(int(f.stem),f.stem)
-            out.append(Place(name,f,cues=[(r[0],r[1]) for r in snd if not r[1].startswith('v_') and not r[7]],lines=[(r[0],r[6],r[1]) for r in snd if r[1].startswith('v_')],key=f.stem))
-        return out
-    for f in sorted([p for p in src.glob('*.wav') if p.stem.isdigit()],key=lambda p:int(p.stem)):   # the stealth version
-        log=json.loads(f.with_suffix('.json').read_text());L=next(x for x in log if 'title' in x)
-        out.append(Place(L['title'],f,dur=L['len'],lines=[(x['t'],0,x['cap']) for x in log if 'cap' in x],cues=[(x['t'],x['e']+(':'+x['room'] if x.get('room') else '')) for x in log if x.get('e')],key=f.stem))
-    if not out:sys.exit(f'Nothing I know how to read in {src}')
+from concurrent.futures import ProcessPoolExecutor
+import numpy as np,soundfile as sf
+from scipy.signal import butter,sosfiltfilt
+SR=48000;B=[500,1000,2000,4000];SOS=[butter(3,[f/2**.5,f*2**.5],'band',fs=SR,output='sos') for f in B];LATE='--late' in sys.argv;A,Z=(int(.28*SR),int(.78*SR)) if LATE else (int(.08*SR),int(.28*SR))
+def alike(w):
+    n=2*len(w);c=np.fft.irfft(np.fft.rfft(w[:,0],n)*np.conj(np.fft.rfft(w[:,1],n)),n);e=(w**2).sum(0)
+    return float(np.r_[c[-48:],c[:49]].max()/np.sqrt(e[0]*e[1]+1e-30))
+def ring(x):
+    """one sound in a room, from a little before it"""
+    p=(x**2).sum(1);i=int(np.argmax(p));out=[]
+    for s in SOS:
+        y=sosfiltfilt(s,x,axis=0);w=y[i+A:i+Z];q=y[-4800:]
+        out.append(alike(w) if len(w)==Z-A and (w**2).mean()>4*(q**2).mean()+1e-16 else np.nan)
     return out
+def row(v):return '  '.join('   --' if not np.isfinite(a) else f'{a:5.2f}' for a in v)
+def med(v):
+    v=np.array(v,float);return [np.nanmedian(v[:,k]) if np.isfinite(v[:,k]).any() else np.nan for k in range(len(B))]
+def one(f):
+    x,sr=sf.read(f,always_2d=True);return ring(x) if sr==SR else [np.nan]*4
+def play(f):
+    x,sr=sf.read(f,always_2d=True,dtype='float32');assert sr==SR;p=Path(f).with_suffix('.places.json');P=json.load(open(p)) if p.exists() else [dict(name='all',start=0,end=len(x)/sr)];H=480;out={}
+    for q in P:
+        a=x[int(q['start']*SR):int(q['end']*SR)];R=[[] for _ in B]
+        for k,s in enumerate(SOS):
+            y=sosfiltfilt(s,a,axis=0);n=len(y)//H;e=10*np.log10((y[:n*H]**2).sum(1).reshape(-1,H).mean(1)+1e-12);last=-99
+            for i in range(5,n-Z//H-30):
+                # a peak, then a steady fall: it goes on falling through the part looked at and for 300 ms after, so it is a ring and not the background
+                if i-last<30 or e[i]<e[i-5:i+6].max():continue
+                m=e[i+A//H:i+Z//H+30].reshape(-1,10).mean(1)
+                if e[i]-m[0]<4 or (np.diff(m)>(-.3 if LATE else -.7)).any() or m[1]-m[-1]<4:continue
+                last=i;R[k].append(alike(y[i*H+A:i*H+Z]))
+        out[q['name']]=([float(np.median(r)) if len(r)>=5 else np.nan for r in R],[len(r) for r in R])
+    return f,out
+if __name__=='__main__':
+    m,*F=[a for a in sys.argv[1:] if a!='--late'];print(f'{"":44s}','  '.join(f'{f:5d}' for f in B),' Hz')
+    if m=='real':
+        G={}
+        with ProcessPoolExecutor(3) as ex:
+            R=[r for r in json.load(open(F[0]+'/tuning/index.json')) if r['ears']==2 and r['set']!='openair']
+            for r,v in zip(R,ex.map(one,[F[0]+'/'+r['file'] for r in R],chunksize=8)):G.setdefault(r['space'],[]).append(v)
+        T=[med(v) for v in G.values()]
+        for k,v in G.items():print(f'{k:36s} {len(v):4d}   ',row(med(v)))
+        print(f'{"MIDDLE ROOM":44s}',row(med(T)))
+    elif m=='clicks':
+        for d in F:
+            G={}
+            for r in json.load(open(d+'/clicks.json')):
+                x=np.fromfile(f"{d}/{r['i']}.f32",'<f4').reshape(-1,2).astype(float);G.setdefault('his' if r['whose']=='his' else 'yours',[]).append(ring(x))
+            for k,v in G.items():print(f'{Path(d).name+", "+k:36s} {len(v):4d}   ',row(med(v)))
+            print(f'{Path(d).name+", ALL":44s}',row(med([a for v in G.values() for a in v])))
+    elif m=='rooms':
+        for d in F:
+            N=json.load(open(d+'/rows.json'))['names'];K=[k for k in N if os.path.exists(f'{d}/{k}.wav')]
+            with ProcessPoolExecutor(3) as ex:V=dict(zip(K,ex.map(one,[f'{d}/{k}.wav' for k in K],chunksize=8)))
+            for t,w in(('0','made up'),('1','traced')):
+                G={}
+                for k in K:
+                    if k.endswith('~'+t):G.setdefault(N[k],[]).append(V[k])
+                if t=='1':
+                    for n,v in sorted(G.items(),key=lambda q:-np.nan_to_num(med(q[1])[1]))[:6]:print(f'  most alike: {n[:30]:32s}',row(med(v)))
+                print(f'{Path(d).name+", "+w:36s} {len(G):4d}   ',row(med([med(v) for v in G.values()])))
+    elif m=='play':
+        for f,o in map(play,F):
+            print(Path(f).name)
+            for k,(v,n) in o.items():print(f'  {k[:30]:30s} {str(n[1]):>4s} rings  ',row(v))
+            print(f'  {"MIDDLE PLACE":42s}',row(med([v for v,_ in o.values()])))
+    elif m=='test':
+        r=np.random.default_rng(1);n=SR*4;NN=SR*(3 if LATE else 1);d=np.exp(-np.arange(n)/SR*(3 if LATE else 7))[:,None];bad=0
+        for a in(0,.5,1):
+            c=r.normal(size=(n,1));x=(np.sqrt(a)*c+np.sqrt(1-a)*r.normal(size=(n,2)))*d*.1;x=np.r_[np.zeros((4800,2)),x];x[4800]=1;v=ring(x);ok=abs(v[2]-max(a,.1))<.15;bad+=not ok;print(f'{"made to be "+str(a):44s}',row(v),'ok' if ok else 'WRONG')
+            y=np.concatenate([x[4000:NN]*.5 for _ in range(12)])+r.normal(size=(12*(NN-4000),2))*1e-5;sf.write('/tmp/ears-test.wav',y,SR,subtype='FLOAT');v,k=play('/tmp/ears-test.wav')[1]['all'];ok=abs(v[2]-max(a,.1))<.2;bad+=not ok;print(f'{"  the same, found in a recording":44s}',row(v),k,'ok' if ok else 'WRONG')
+        os.remove('/tmp/ears-test.wav');print('all ok' if not bad else f'{bad} WRONG');sys.exit(bad>0)
