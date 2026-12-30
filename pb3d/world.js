@@ -31,7 +31,7 @@ const PBSpace=(()=>{
     LEAST=[.6,.8,.85,.85,1,.7,.38,.17,.09],
     /* and how much of push's stretching each octave takes. Bigger than life is longer, not brighter */
     HOLD=[1,1,1,1,1,.8,.4,.2,.2],
-    /* how long 2, 4, 8 and 16 kHz last in real rooms, from how long 1 kHz does: 1/T = a/T(1 kHz) + b, fitted to 55 measured places, 0.3 to 9 seconds long (scatter 9 to 25%). A stretched room is drawn two thirds of the way to it, so it is neither duller nor brighter than real ones, and materials still tell */
+    /* how long 2, 4, 8 and 16 kHz last in real rooms, from how long 1 kHz does: 1/T = a/T(1 kHz) + b, fitted to 55 measured places, 0.3 to 9 seconds long (scatter 9 to 25%). A room is drawn most of the way to it, a pushed one two thirds, so it is neither duller nor brighter than real ones, and materials still tell. Up to 2.48 a room at push 0 was not drawn at all: worked out from its materials alone, treble died about 25% too soon at 4 kHz in nine measured rooms, and is now 12% off either way */
     REAL=[[.895,.079],[.827,.244],[.861,.666],[1.219,1.46]],
     /* a mouth sends its treble forwards, so less of it goes into the room than you hear from in front, and our sounds were all recorded close and from in front. Between six measured talkers (Leishman 2021) and a studio loudspeaker, decibels next to 1 kHz */
     OUT=[1.5,1,-1,-.5,0,-2.7,-4,-6,-8];
@@ -122,7 +122,7 @@ const PBSpace=(()=>{
       if(r.tank){r.T=(Array.isArray(r.tank)?r.tank:[24,15,3.5]).map(t=>t*(.7+.3*p));r.E=[.8,.8,.8].map(e=>e*(r.wet??1)**2)}
       /* the same answer in nine octaves, for the ear. Walls are stretched with push; the air is not */
       const flat=(q,u,o)=>OCT.map((_,i)=>{const A=(walls*q[i]+fl*u[i]+fl*o[i])/S+full;return -.161*V/(S*Math.log(1-Math.min(.95,A)))}),raw=flat(spread(w),spread(f),spread(c)),k=long/raw[4];
-      r.tone=r.open||r.dead||r.tank?OCT.map((_,i)=>i<4?r.T[0]:i<6?r.T[1]:r.T[2]*[1,.7,.5][i-6]):raw.map((t,i)=>{const m=long*(i<4?1+(MOST[i]-1)*(1-.75*clamp((long-.6)/.8,0,1)):MOST[i]),w=t*Math.pow(k,k>1?HOLD[i]:1),q=REAL[i-5],like=long>mid?mid*Math.pow(long/mid,HOLD[i]):long,near=v=>q?v*Math.pow(1/(q[0]/like+q[1])/v,.65*Math.min(1,p)):v; return near(Math.max(.05,Math.min(long*LEAST[i]*(i<5?1:clamp((long-.3)/.4,0,1)),.8*60/343/AIR9[i]),1/(1/Math.min(w,m)+343*AIR9[i]/60)))});
+      r.tone=r.open||r.dead||r.tank?OCT.map((_,i)=>i<4?r.T[0]:i<6?r.T[1]:r.T[2]*[1,.7,.5][i-6]):raw.map((t,i)=>{const m=long*(i<4?1+(MOST[i]-1)*(1-.75*clamp((long-.6)/.8,0,1)):MOST[i]),w=t*Math.pow(k,k>1?HOLD[i]:1),q=REAL[i-5],like=long>mid?mid*Math.pow(long/mid,HOLD[i]):long,near=v=>q?v*Math.pow(1/(q[0]/like+q[1])/v,.85-.2*Math.min(1,p)):v; return near(Math.max(.05,Math.min(long*LEAST[i]*(i<5?1:clamp((long-.3)/.4,0,1)),.8*60/343/AIR9[i]),1/(1/Math.min(w,m)+343*AIR9[i]/60)))});
       /* or give the decay as measured in a real room: lasts, nine numbers in seconds */
       if(r.lasts){r.tone=[...r.lasts];if(!r.dead)r.E=[2,4,6].map(i=>Math.min(312*r.lasts[i]/V*(known?clamp(known/(312*r.lasts[4]/V),least,1+3*real):1),1.4+40*real)*live*(r.wet??1)**2)} /* and how loud the room is follows from how long it lasts and how big it is */
       /* a traced room rings as long as the tracing found. That is as life has it, or near, so pushed it goes further from an ordinary room: a dry one drier, a ringing one longer, the treble least, because the air decides that. The sound itself is reshaped to match in `heard` */
