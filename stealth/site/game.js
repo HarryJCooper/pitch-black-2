@@ -135,7 +135,7 @@ class Game{
     if((G.ear=(G.ear||0)-dt)<0){G.ear=.2;G.c=w.floors(G,w.me)?w.boards(G,w.me):w.carries(G,w.me);const n=this.risky();G.near=n>=.6;
       const want=G.dead||G.mute?false:L.yours||n<(G.on?1:.6);/* yours: he is leaving it to you to hear them */if(!want)G.safe=0;else G.safe=(G.safe||0)+.2;
       if(G.on&&!want&&!G.dead||!G.on&&want&&G.safe>(w.masks.some(k=>k.level>.3)?.15:3.2)){G.on=!G.on;this.fx('radio_sw',{follow:G,y:-.4,g:1*Math.min(2,this.loud(G)),ref:2.4});this.note('radio',{on:G.on});}}
-    const near=this.t<(G.bright||0)?1.7:G.way.length&&this.t<(G.left||0)+7?1.45:1,dd=hyp(G.x-w.me.x,G.z-w.me.z),far=clamp(Math.max(.075*dd,G.plain||dd<4?0:.03/Math.max(1e-4,G.c||1)),.34,3),talk=this.now||this.onAir||this.t<(G.down||0)?.17:this.t<(G.thumb||0)?.42:1,/* he turns it right down to talk, or to listen */to=G.on&&!G.dead?(G.low?.22:1)*near*far*talk*(L.under?.(this)??1):0;
+    const near=this.t<(G.bright||0)?1.7:G.way.length&&this.t<(G.left||0)+7?1.45:1,dd=hyp(G.x-w.me.x,G.z-w.me.z),far=clamp(Math.max(.075*dd,G.plain||dd<4?0:.03/Math.max(1e-4,G.c||1)),.34,3),talk=this.now||this.onAir||this.t<(G.down||0)?.05:this.t<(G.thumb||0)?.42:1,/* he turns it right down to talk, or to listen */to=G.on&&!G.dead?(G.low?.22:1)*near*far*talk*(L.under?.(this)??1):0;
     G.lv+=clamp(to-G.lv,-dt*(G.dead?.16:G.on?Math.max(1,G.lv)*4.5:9),dt*(this.t<(G.bright||0)?2.2:.7));if(G.src.e)G.src.e.guide=!G.plain;if(G.src.twin?.e)G.src.twin.e.guide=!G.plain;G.src.level=G.lv<.004?0:G.lv;
   }
   open(){const m=this.w.me,G=this.guide;return this.w.line(G,m,.08);} // nothing solid between you

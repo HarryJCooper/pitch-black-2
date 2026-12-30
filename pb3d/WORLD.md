@@ -18,7 +18,7 @@ const world = await PBWorld.create(ctx, {out, flat, bank: name => buffers[name],
 world.load({
   rooms: {
     nave:  {x: [-8, 8], z: [-30, 0], high: 14, wall: 'stone', floor: 'stone'},          // roof: as the walls unless you say
-    porch: {x: [-2, 2], z: [0, 4], high: 3, wall: 'wood', floor: 'wood', full: .1},     // full: how furnished, 0 to about .3
+    porch: {x: [-2, 2], z: [0, 4], high: 3, wall: 'wood', floor: 'wood', full: .1},     // full: how furnished, 0 to about .3. Left out it is .03, a room in use. A truly bare one is .005: an empty concrete room measured in Espoo then rings right within 8% from 1 to 16 kHz and 17% below, where .03 makes it a third short
     yard:  {x: [-10, 10], z: [4, 30], open: true, floor: 'grit'}},
   doors: [{id: 'west', a: 'nave', b: 'porch', x: 0, z: 0, w: 1.6, kind: 'door', open: 0, mat: 'wood'},   // kind: gap, door or curtain
           {id: 'arch', a: 'porch', b: 'yard', x: 0, z: 4, w: 1.2}],
@@ -67,6 +67,14 @@ yard: {x: [-10, 10], z: [4, 24], high: 12, open: 'courtyard', wall: 'brick', flo
 `high` is how tall the walls are, and matters. `secs` and `wet` work as they do indoors.
 
 A place at least 7 times as long as it is wide and high carries sound along its walls, so somebody far down a tunnel is louder than they would be in a hall.
+
+A side can be made of something else than `wall`, or be open: `ends: {front: true, left: 'glass'}`. `front` is the end at the least z, `back` at the most, `left` at the least x, `right` at the most. An open side sends nothing back, to a click or a voice, and an untraced room rings shorter for it (since 2.49). It is for a place that stops there, such as an underpass on a street nobody can walk into. Where people can walk on, use a room beyond it and a door or a gap.
+
+A doorway that stands open lets some of a room's own echo out as well as into the next room (since 2.49): 1.5 to 3 dB in a small hard room, hardly anything in a big soft one. So opening a door is heard in the room itself, and you need not make a room softer to allow for its doorways.
+
+**A game that keeps its own sounds** and only borrows the rooms (`room(r).take(...)`, `rings(busy, true)`) must say each turn what is sounding, or the room next door is taken for silent and switched off, and a hall behind a half-open door sounds like a cupboard: `world.playing([{home, x, z, g, send, mine}])` before `rings`. `home` is the room the sound is in, `g` how loud it is at a metre, `send` how much of it goes to that room, `mine: true` the player's own. Say where it is: in a soft room most of what reaches the next one goes straight through the doorway (left out, the middle of the room is taken). Hand over the same object for the same sound each turn and the sums are kept. A list of nothing is fine when nothing sounds. The engine warns once in the console if rooms are rung and no list was given (since 2.50).
+
+An opening that never shuts (`kind: 'gap'`) also lets a room fall silent sooner, as long as what is beyond it doesn't ring on as long itself: a hard little room open on a big soft one rings half as long as shut. A room with `secs` or `lasts` rings as long as you say.
 
 ## Upstairs and down
 
@@ -164,6 +172,8 @@ How each surface is coloured comes from 41 recordings of real rain (realism/rain
 Metres. x is right, z is towards you, north is -z. Heading 0 faces north and positive turns right. Rooms that share a side need a door to join them; rooms that overlap are one space, which is how to make an L.
 
 Materials: stone, brick, concrete, tile, metal, glass, wood, plaster, earth, grit, cloth, carpet, books, water, or your own `{soak: [bass, middle, treble], stop: [dB, dB, dB], rough: 0 to 1}`. A room can also take `secs` (how long it rings) and `wet` (how loudly) to overrule the sums.
+
+**What walls stop, from 2.48.** At `barriers` 0 a wall, floor or shut door stops what real ones were measured to, at 250 Hz, 1 kHz and 4 kHz: stone 45 58 63, brick 44 57 61, concrete and tile 42 56 62, plaster (board on studs) 31 44 52, wood (thin boards) 15 24 27, glass (a window pane) 23 29 27, metal (sheet) 20 30 32, a shut wooden door 19 20 21, an old floor of joists with a plain ceiling 23 40 47, of concrete 42 56 62. A voice at one metre is about 60 dB, so behind stone there is nothing left to hear: somebody in the next room is heard by way of the doorways, and is in the room next to a boarded wall but not a stone one. From `barriers` 1 up the old, much lower figures hold, made so that you know somebody is there. A game that moves to 2.48 at 0 has to try its guards and its speech again: give a place a door, a gap or a thin wall where somebody must be heard. Your own `{stop: [...]}` is used as it stands at every setting. Sounds that aren't loops start at least 12 ms after they are asked for, as some lost their first instant.
 
 A room can have small sounds of its own that no sum would give it, such as cups that rattle on a shelf when something is hit: `extra: {name: 'cups', add: (rate, left, right) => [left2, right2]}`. `add` is given the room's ring, to set levels by, and gives back only what is to be added, as long as it likes. Give it another `name` when what it adds changes, because rings are kept by name. (Until 2.38 games changed `tail` or `conv.buffer` themselves. Those now hold only part of a ring, so use `extra`.) `lasts: [nine seconds, 62 Hz to 16 kHz]` sets exactly how long a room rings, with no stretching.
 
