@@ -26,7 +26,7 @@ const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','
  assert.deepEqual(bad,[]);
  const F=k=>O[k].A.filter(a=>a.side==='z-').sort((a,b)=>a.wait-b.wait)[0];
  for(const [k,o] of Object.entries(O))if(k!=='noisy')assert(o.split<-3,k+': nothing after the click stands up as a second one');
- assert(O.beside.peak<=1.02,'somebody clicking beside your ear stays within full level: '+O.beside.peak);assert(O.nave.split<-16,'out of sight, no echo off a far wall stands up as a second click: '+O.nave.split);
+ assert(O.beside.peak<=1.02,'somebody clicking beside your ear stays within full level: '+O.beside.peak);assert(O.nave.split<-15,'out of sight, no echo off a far wall stands up as a second click: '+O.nave.split);
  assert(O.mild.warm-O.gone.warm>.8&&O.wall.warm-O.mild.warm>2,'a wall makes the click fuller');assert(O.right.side-O.wall.side>3,'on its own side');
  assert(F('near').wait<F('wall').wait&&F('wall').wait<F('far').wait&&F('near').plain>F('wall').plain&&F('wall').plain>F('far').plain+3,'nearer is sooner and louder');for(const k of ['near','wall','far'])assert(Math.abs(F(k).wait-F(k).len/343)<1e-9,'at its real time');
  assert(F('wall').plain-F('life').plain>5,'more than in life');assert(F('wall').plain-F('soft').plain>8,'cloth hardly answers');

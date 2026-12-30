@@ -22,8 +22,9 @@ registerProcessor('world-tank',Tank);
 /* Everything a room gives back, played by src/late.c: four starts, from four places, and the one end they share. The browser's own way takes five convolvers, each turning the same sound into pitches afresh. Here it is done once, and the long pieces are spread out evenly over the time there is for them.
    Inputs: the first two places, the other two, and the sound itself for the end. All rooms share one memory. A room plays from the block it is made in, and the rest of it is taken in while it plays, always ahead of when it is needed */
 let LATE=null,turn=-1,left=0;
+const start=wasm=>{if(LATE)return;const m=new WebAssembly.Instance(new WebAssembly.Module(wasm),{}).exports;m._initialize?.();m.tails_init();LATE={m,of:null,see(){if(this.of!==m.memory.buffer){const b=this.of=m.memory.buffer,F=(p,n)=>new Float32Array(b,p.value,n);this.in=F(m.in,640);this.out=F(m.out,256);this.ir=F(m.ir_in,16384);this.near=F(m.n_in,128);this.info=new Int32Array(b,m.load_info.value,4)}return this}}};
 class Late extends AudioWorkletProcessor{
-  constructor(o){super();const {wasm,parts,late,near}=o.processorOptions;if(!LATE){const m=new WebAssembly.Instance(new WebAssembly.Module(wasm),{}).exports;m._initialize?.();m.tails_init();LATE={m,of:null,see(){if(this.of!==m.memory.buffer){const b=this.of=m.memory.buffer,F=(p,n)=>new Float32Array(b,p.value,n);this.in=F(m.in,640);this.out=F(m.out,256);this.ir=F(m.ir_in,16384);this.near=F(m.n_in,128);this.info=new Int32Array(b,m.load_info.value,4)}return this}}}
+  constructor(o){super();const {wasm,parts,late,near}=o.processorOptions;start(wasm);
     this.m=LATE.m;this.parts=parts;this.id=this.m.room_open(...[0,1,2,3,4].map(i=>parts[i]?.[0].length||0),late);if(near)this.m.near_open(this.id,near);this.at=[];this.take(1e3,1024);
     /* A new sound is made known by samples, not by message: its number, whose it is (1 yours, 0 somebody else's) and its first settings, on an input beside its own, again and again for a while.
        1 is the end. A list is about one sound: its place, its number, and what is to change, each with which, how much and whether at once. Without any changes the place is given back. What comes before its sound waits for it */
@@ -41,3 +42,30 @@ class Late extends AudioWorkletProcessor{
     if(m.room_run(id)){const y=L.out;o[0].set(y.subarray(0,128));o[1].set(y.subarray(128))}return true}
 }
 registerProcessor('world-late',Late);
+/* The deep notes of a small room. Below Schroeder's limit a room answers in a few notes, each loud in some places and gone in others, so where you stand and where the sound stands decide what you hear. Here the notes themselves are played, for the box the room is: a resonator for each, struck by how much of it there is at the sound, heard by how much of it there is at each ear. The sound itself is in the sum, so below the limit nothing else is needed.
+   In: one sound on each input, already cut off at the limit. Where they are, and the ears, come as parameters, as a message can be late */
+const SLOTS=16,PER=8,MOST=1536;
+class Low extends AudioWorkletProcessor{
+  static get parameterDescriptors(){const o=[['room',-1],['lx',0],['lz',0],['rx',0],['rz',0],['ey',1.6]];for(let i=0;i<SLOTS;i++)o.push(['x'+i,0],['y'+i,1.5],['z'+i,0],['h'+i,1]);return o.map(([name,defaultValue])=>({name,defaultValue,automationRate:'k-rate'}))}
+  constructor(o){super();start(o.processorOptions.wasm);this.rooms=o.processorOptions.rooms;this.banks=[null,null];this.at=-1;this.y=[new Float32Array(128/PER+3),new Float32Array(128/PER+3)];this.port.onmessage=()=>this.over=1}
+  see(){const b=LATE.m.memory.buffer;if(this.of!==b){this.of=b;const m=LATE.m,F=(p,n)=>new Float32Array(b,p,n);this.mem=[0,1].map(i=>{const at=m.low_bank(i),f=k=>F(at+k*MOST*4,MOST);return{a:f(0),b:f(1),to:[f(6),f(7)],hit:Array.from({length:SLOTS},(_,s)=>[f(8+2*s),f(9+2*s)])}});this.in=F(m.low_in(),SLOTS*16);this.out=F(m.low_out(),32)}return this.mem}
+  bank(r,i){const {size:[X,H,Z],cut,tone}=r,c=343,kx=2*Math.PI*cut/c,top=kx*2,rate=sampleRate/PER,f=[],n=[];for(let i=0;i*Math.PI/X<top;i++)for(let j=0;j*Math.PI/H<top;j++)for(let k=0;k*Math.PI/Z<top;k++){const q=Math.PI*Math.hypot(i/X,j/H,k/Z);if(q<top&&f.length<MOST){f.push(q);n.push(i,j,k)}}
+    const K=f.length,{a,b}=this.see()[i],o={r,K,n:Int16Array.from(n),w:new Float32Array(K),g:new Float32Array(K),t:new Float32Array(K),hit:[],c:[X,H,Z].map(d=>new Float32Array(Math.ceil(top*d/Math.PI)+1)),level:1,quiet:0,shown:null};a.fill(0);b.fill(0);
+    f.forEach((q,m)=>{const w=q?q*c:2*Math.PI*28/* the air pressed together as a whole: no source moves it as slowly as the sums allow */,hz=Math.max(63,w/2/Math.PI),u=Math.min(2.999,Math.log2(hz/63)),i=Math.floor(u),T=q?tone[i]+(tone[i+1]-tone[i])*(u-i):.12,d=Math.exp(-6.91/(T*rate)),e=(n[3*m]?2:1)*(n[3*m+1]?2:1)*(n[3*m+2]?2:1);
+      o.w[m]=w;a[m]=d*Math.cos(w/rate);b[m]=d*Math.sin(w/rate);o.g[m]=4*Math.PI/(X*H*Z)*c*c*e/w/rate*(q>kx?Math.exp((kx*kx-q*q)/(2*kx*kx)):1)});return o}
+  /* how much of each note there is at a point */
+  shape(b,x,y,z,out){const {r,c,n,K}=b,p=[x-r.x,y,z-r.z];for(let a=0;a<3;a++){const t=c[a],s=Math.PI*Math.max(0,Math.min(r.size[a],p[a]))/r.size[a],q=2*Math.cos(s);t[0]=1;if(t.length>1)t[1]=q/2;for(let i=2;i<t.length;i++)t[i]=q*t[i-1]-t[i-2]}const [u,v,w]=c;for(let m=0,j=0;m<K;m++,j+=3)out[m]=u[n[j]]*v[n[j+1]]*w[n[j+2]]}
+  process(ins,[o],p){if(this.over)return false;const m=LATE.m,B=this.banks,want=Math.round(p.room[0]);if(want!==this.at){this.at=want;for(const b of B)if(b)b.going=1;if(want>=0){const i=!B[0]||B[0].quiet>40||B[1]&&B[0].level<B[1].level?0:1;B[i]=this.bank(this.rooms[want],i)}}
+    const N=128/PER,y=this.y,mem=this.see();for(const v of y){v[0]=v[N];v[1]=v[N+1];v[2]=v[N+2];v.fill(0,3)}let on=false;
+    for(let i=0;i<2;i++){const b=B[i];if(!b)continue;const M=mem[i];let mask=0,moved=0;
+      if(!b.going){const lx=p.lx[0],lz=p.lz[0],rx=p.rx[0],rz=p.rz[0],ey=p.ey[0],s=b.shown,far=(a,x,y,z)=>Math.abs(a[0]-x)+Math.abs(a[1]-y)+Math.abs(a[2]-z)>.008;
+        if(!s||far(s,lx,ey,lz)||Math.abs(s[3]-rx)+Math.abs(s[4]-rz)>.008){this.shape(b,lx,ey,lz,M.to[0]);this.shape(b,rx,ey,rz,M.to[1]);if(s)moved=1;else m.low_clear(i,1);b.shown=[lx,ey,lz,rx,rz]}
+        const ex=(lx+rx)/2,ez=(lz+rz)/2;for(let s=0;s<SLOTS;s++){const c=ins[s][0];if(!c)continue;const x=p['x'+s][0],yy=p['y'+s][0],z=p['z'+s][0],q=b.hit[s]||=[1e9,0,0,1e9],h=p['h'+s][0];mask|=1<<s;const was=(this.was||=[])[s]||=new Float32Array(64);was.copyWithin(0,N);for(let t=0;t<N;t++){const v=c[t*PER+PER-1];was[64-N+t]=v;this.in[s*N+t]=v*h}
+          /* the rest of the engine leaves out the time a sound takes to reach you, so the notes start that much sooner, less a moment for the first of them to gather */const d=Math.hypot(x-ex,yy-ey,z-ez),late=Math.min(d/343,.19/b.r.cut);/* where the room is kept quieter than life, only what the room adds is: the sound itself stays whole */if(h<.999){const l=(1-h)/Math.max(.3,Math.hypot(x-lx,yy-ey,z-lz)),r=(1-h)/Math.max(.3,Math.hypot(x-rx,yy-ey,z-rz)),at=late*sampleRate/PER,j=Math.floor(at),u=at-j;for(let t=0;t<N;t++){const i=64-N+t-j,v=was[i]+u*(was[i-1]-was[i]);y[0][t+3]+=v*l*b.level;y[1][t+3]+=v*r*b.level}}
+          if(far(q,x,yy,z)||Math.abs(d-q[3])>.02){b.hit[s]=[x,yy,z,d];const T=b.t,[re,im]=M.hit[s],t=d/343-late;this.shape(b,x,yy,z,T);for(let m=0;m<b.K;m++){const g=b.g[m]*T[m],a=b.w[m]*t;re[m]=g*Math.cos(a);im[m]=g*Math.sin(a)}}}}
+      if(mask)b.quiet=0;else if(b.quiet>40){if(b.going)B[i]=null;continue}on=true;const loud=m.low_run(i,b.K,N,mask,moved),out=this.out,fall=b.going?PER/(.12*sampleRate):0;
+      for(let t=0;t<N;t++){b.level=Math.max(0,b.level-fall);y[0][t+3]+=out[t]*b.level;y[1][t+3]+=out[16+t]*b.level}if(loud<1e-12){if(++b.quiet>40)m.low_clear(i,0)}else if(!mask)b.quiet=0;if(!b.level){m.low_clear(i,0);B[i]=null}}
+    this.rest=on?0:(this.rest||0)+1;if(this.rest>2)return true;
+    for(let c=0;c<2;c++){const v=y[c],q=o[c];for(let t=0;t<N;t++){const a=v[t],b=v[t+1],d=v[t+2],e=v[t+3];for(let j=0;j<PER;j++){const u=(j+1)/PER;q[t*PER+j]=b+.5*u*(d-a+u*(2*a-5*b+4*d-e+u*(3*(b-d)+e-a)))}}}return true}
+}
+registerProcessor('world-low',Low);
