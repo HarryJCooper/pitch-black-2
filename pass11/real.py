@@ -93,7 +93,7 @@ for i,rows in touched.items():
 m=list(re.finditer(r'PB.index = (\{.*?\});',s,re.S))[-1];s=s[:m.start(1)]+json.dumps(idx,separators=(',',':'))+s[m.end(1):]
 sizes=[(R/f'audio/scene{i+1}.flac').stat().st_size for i in range(max(v[0] for v in idx.values())+1)]
 s,k=re.subn(r'PB\.packSizes=\[[^\]]*\];',lambda _:'PB.packSizes='+json.dumps(sizes,separators=(',',':'))+';',s);assert k==1
-loops=''.join(f'PB.loops["{n}"] = {round(new[n][1]["duration"]-.24,3)};\n' for n in sorted(LOOP) if n in new)
+loops=''.join(f'PB.loops["{n}"] = {round(new[n][1]["duration"],3)};\n' for n in sorted(LOOP) if n in new)
 D.write_text(s.rstrip('\n')+'\n\n// pass 11\n'+loops+'// end pass 11\n')
 (R/'rights/asset-register.json').write_text(json.dumps(reg,indent=2,ensure_ascii=False)+'\n');(R/'rights/believable-credits.json').write_text(json.dumps(credits,indent=1,ensure_ascii=False)+'\n');LEVELS.write_text(json.dumps(was,indent=1)+'\n')
 print(len(new),'real sounds in;',len(idx),'in the game;',len(sizes),'packs; largest',max(sizes))

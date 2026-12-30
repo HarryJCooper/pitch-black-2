@@ -475,6 +475,14 @@ let useFallback=/Firefox\//.test(navigator.userAgent);
 async function decode(n){if(!useFallback){try{return await bounded(new Promise((ok,no)=>ctx.decodeAudioData(raw[n].slice(0),ok,no)),3500,'Native FLAC decode '+n)}catch(e){useFallback=true}}
   try{return await PBFLAC.decode(ctx,raw[n]);}catch(e){   // a busy phone can be too slow for the first try: the browser's own decoder gets as long as it needs
     console.warn('Second decoder failed on '+n);return await bounded(new Promise((ok,no)=>ctx.decodeAudioData(raw[n].slice(0),ok,no)),20000,'Native FLAC decode '+n);}}
+// A few older recordings were cut in the middle of a wave where they repeat. The last moments are faded into
+// the first, and the loop starts again just after them.
+function mend(n,b){
+  const w=PB.seams?.[n],P=PB.loops[n];if(!w||!P)return b;
+  const r=b.sampleRate,W=Math.round(w*r),from=Math.round(.12*r),end=Math.min(b.length,Math.round((.12+P)*r));
+  for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let k=0;k<W;k++){const u=(k+1)/(W+1)*Math.PI/2;d[end-W+k]=d[end-W+k]*Math.cos(u)+d[from+k]*Math.sin(u);}}
+  return b;
+}
 async function need(names) {
   names=expandVariants(names); const keep=new Set(names),r=run; pinned=keep;
   // Previous scene has stopped its sources; old nodes retain any buffers still
@@ -483,7 +491,7 @@ async function need(names) {
   await fetchAll(names);if(r!==run)throw new Stop();
   const q=names.filter(n=>!buf[n]);let cursor=0;
   await Promise.all(Array.from({length:Math.min(4,q.length)},async()=>{
-    while(cursor<q.length){const n=q[cursor++];const b=await decode(n);if(r!==run)throw new Stop();if(!buf[n]){buf[n]=b;decodedTotal+=b.length*b.numberOfChannels*4;peakDecodedBytes=Math.max(peakDecodedBytes,decodedTotal);}}
+    while(cursor<q.length){const n=q[cursor++];const b=mend(n,await decode(n));if(r!==run)throw new Stop();if(!buf[n]){buf[n]=b;decodedTotal+=b.length*b.numberOfChannels*4;peakDecodedBytes=Math.max(peakDecodedBytes,decodedTotal);}}
   }));
   if(r!==run)throw new Stop();
   if(PBHRTF.selected==='native'&&spatialReady){
@@ -561,7 +569,7 @@ class Src {
       s.buffer=b;s.playbackRate.value=this.rate;
       s.onended=()=>{if(this.s===s)this.dispose();};
     }
-    if (this.loop&&!origin) { s.loop = true; if (P) { s.loopStart = .12; s.loopEnd = .12 + P; } }
+    if (this.loop&&!origin) { s.loop = true; if (P) { const whole = b.duration < .12 + P; s.loopStart = whole ? 0 : .12 + (PB.seams?.[this.asset] || 0); s.loopEnd = whole ? b.duration : .12 + P; } }
     this.vol = ctx.createGain();
     // Actor recordings remain clean originals. The acoustic channel carries
     // character: near earpiece, a far wall loudspeaker, or a physical tape.

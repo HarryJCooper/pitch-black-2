@@ -2046,13 +2046,15 @@ PB.cutLines=["no_survey_hint","na_f03","n3a_l_intro","na_r_island","n3a_f_relief
 
 // pass 11
 PB.loops["air_howl"] = 13.76;
-PB.loops["air_rail"] = 11.34;
-PB.loops["air_rain"] = 13.76;
-PB.loops["air_turbine"] = 13.76;
-PB.loops["bar"] = 19.76;
-PB.loops["cistern_run"] = 13.76;
-PB.loops["draft"] = 11.76;
-PB.loops["lw_drip"] = 7.76;
-PB.loops["radio_hiss"] = 2.96;
-PB.loops["ward_clock"] = 7.76;
+PB.loops["air_rail"] = 11.58;
+PB.loops["air_rain"] = 14.0;
+PB.loops["air_turbine"] = 14.0;
+PB.loops["bar"] = 20.0;
+PB.loops["cistern_run"] = 14.0;
+PB.loops["draft"] = 12.0;
+PB.loops["lw_drip"] = 8.0;
+PB.loops["radio_hiss"] = 3.2;
+PB.loops["ward_clock"] = 8.0;
+// These were cut in the middle of a wave, so their ends are faded into their starts (seconds).
+PB.seams={"air_howl":.04,"cab":.03,"nave":.04,"wind":.04,"vault":.04,"grind":.02,"mride":.008,"air_alarm":.03};
 // end pass 11
