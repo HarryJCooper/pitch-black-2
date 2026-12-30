@@ -1,3 +1,15 @@
+# Version 1.19.0 (30 December 2026)
+
+- **Repeating sounds no longer click.** Some looped past their own end, some had the wrong length, and a few were cut in the middle of a wave. `tests/loops.cjs` starts all 89 as the game does and checks every join.
+- **Acoustic engine 2.39.1.** The new reverb takes less work to play and its files are less than half the size (`pb3d/late.wasm`, packed `pb3d/echoes-ep2`). Soft, furnished rooms are drier. Always copy the whole `pb3d` folder together.
+- **Places that sounded alike** in the works, the station and the ward have clearer steady sounds.
+- **Faint lines** in the last chapter and the Floodline are louder, and the last alarm drops back for speech.
+- No event, choice or ending has changed.
+
+# Version 1.18.2 (30 December 2026)
+
+- The fix for repeating sounds above, on its own on top of 1.18.0. 1.18.1 had the first part of it.
+
 # Version 1.18.0 (30 December 2026)
 
 - **A new reverb.** The late sound of 182 rooms was worked out ahead of time by bouncing sound round a detailed model of each: ceiling shapes, pillars, beams, furniture and what every surface is made of (`pb3d/places-ep2.json`, `pb3d/echoes-ep2`). A place fetches only its own rooms. Rooms without one make up their echo as before.
