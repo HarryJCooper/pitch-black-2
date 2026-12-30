@@ -100,7 +100,7 @@ class World{
   back(at,g){return 1-.2*(1-Math.cos(Math.atan2(at.x-g.x,-(at.z-g.z))-(g.facing||0)));}
   reach(at,g,loud,kind){return loud*W.keen*(g.ears||1)*this.back(at,g)*(this.floors(at,g)?this.boards(at,g,kind!=='click')*(kind==='stone'?this.L.over.knock:1):this.carries(at,g))/(1+7*this.cover(g))/(this.wet(g)?1.8:1)*this.still(g);}
   /* The quieter the room, the further off you are heard: a small sound is lost once the room is about as loud. 36 is where people's ears were set. */
-  still(g){const b=BED[(this.L.def?.title||'')+'/'+(g.room||this.roomAt(g.x,g.z))];return b?clamp(10**((36-b)/20),.5,2):1;}
+  still(g){if(g.prays)return 1;/* her own voice is what hides you, whatever the room */const b=BED[(this.L.def?.title||'')+'/'+(g.room||this.roomAt(g.x,g.z))];return b?clamp(10**((36-b)/20),.5,2):1;}
   wet(g){return !!this.L.rain&&!!REV[this.rooms[g.room||this.roomAt(g.x,g.z)]?.rev]?.open;} // rain in his ears // above 1: heard. The number says how clearly
   noise(x,z,loud,kind='step',o={}){
     const mine=x===this.me.x&&z===this.me.z,at={x,z,room:this.roomAt(x,z,this.me.room),under:mine?this.me.under||0:0};

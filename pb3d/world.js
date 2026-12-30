@@ -1030,7 +1030,7 @@ const PBWorld=(()=>{
     passing(one){const m=new Map;for(const s of one?new Set([...this.sources,one]):this.sources){const p=s.passed;if(!p||s.ended||!(p.much>0))continue;const o=m.get(p.home)||[0,0,0];o[0]+=p.much;o[1]+=p.much*p.by*p.by;o[2]+=p.much*p.dull;m.set(p.home,o)}for(const [r,o] of m)this.room(r).pass={by:Math.sqrt(o[1]/o[0]),dull:o[2]/o[0]}}
     /* how loud a room's ring is where you are, for a sound in it at one metre */
     /* what of a longer room's ring fills the one you are in. If the sound is in there, it comes to you by its link already */
-    back(r){return r===this.here||!this.tree||this.isCoupled(r,this.here)?0:this.space.back(this.tree,r)*(1-(this.shares.get(r)||0))}
+    back(r){return r===this.here||!this.tree||/* a room of the place just left, still dying away */!this.space.rooms.includes(r)||this.isCoupled(r,this.here)?0:this.space.back(this.tree,r)*(1-(this.shares.get(r)||0))}
     ringing(r){const by=r===this.here||this.beside.has(r)?1:Math.max(Math.sqrt(this.shares.get(r)||0),this.spill(r)?.amp||0,Math.sqrt(this.back(r)));return by&&by*Math.sqrt(this.space.loudness(r))}
     needed(r){return!this.ways||!this.here||this.ways.has(r)||this.ringing(r)>QUIET*2}
     isCoupled(from,to){return!!this.coupled.get(from)?.has(to)}

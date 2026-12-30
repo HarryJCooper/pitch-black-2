@@ -166,8 +166,8 @@ S.push({title:'The bell',id:3,make(){
     doors:[{a:'porch',b:'nave',x:0,z:-6,dir:'ns',w:2},{a:'nave',b:'vestry',x:0,z:-44,dir:'ns',w:1.8}],props:[...pews,...[-18.2,-30.2].flatMap(z=>[-1,1].map(s=>({...box(s*3.6-.5,s*3.6+.5,z-.5,z+.5),mat:'stone',high:12})))],
     patches:[{...box(-11,-9.2,-38,-8),floor:'soft'}],masks:[{id:'bell',x:0,z:-26,ref:60}],
     sounds:[{n:'fire',x:9.8,z:-10,y:-.4,g:.6,ref:3},{n:'gust',x:-9,z:-34,y:7,g:.045,ref:9},{n:'draught',x:0,z:1.6,y:.3,g:.11,ref:3},{n:'clock',x:3.7,z:-49,y:.3,g:.102,ref:2.4}],
-    guards:[{id:'kneel',who:'nun',x:-3.6,z:-17,mutter:null,ears:1.1/* she can't hear much over her own praying */,keys:undefined,looks:[PI,PI*.6],route:[],bark:k=>({huh:'pr_huh',no:'pr_no',stone:'pr_huh'}[k]),got:'pr_got'},
-      {id:'walks',who:'nun',x:-6,z:-40.5,off:true,tone:1.1,tread:.7,ears:.95,mutter:null,route:[{x:-8,z:-40.5},{x:8,z:-40.5}],wait:[2,3.6],speed:.8,bark:k=>({huh:'pr_huh',no:'pr_no',stone:'pr_huh'}[k]),got:'pr_got'}],
+    guards:[{id:'kneel',who:'nun',x:-3.6,z:-17,mutter:null,prays:true,ears:1.1/* she can't hear much over her own praying */,keys:undefined,looks:[PI,PI*.6],route:[],bark:k=>({huh:'pr_huh',no:'pr_no',stone:'pr_huh'}[k]),got:'pr_got'},
+      {id:'walks',who:'nun',x:-6,z:-40.5,off:true,tone:1.1,tread:.7,prays:true,ears:.95,mutter:null,route:[{x:-8,z:-40.5},{x:8,z:-40.5}],wait:[2,3.6],speed:.8,bark:k=>({huh:'pr_huh',no:'pr_no',stone:'pr_huh'}[k]),got:'pr_got'}],
     checks:[[0,1,0]],look:{nave:[[-3.4,-8.6]]}};
   L.hint=(g,hide)=>L.ringing?'n_bell':'o_here';L.under=g=>1-.6*g.masks.bell.level;// the bell has the room to itself
   /* Two or three strikes, a little uneven, each left to ring itself out. Full cover for two seconds after a stroke, gone about five after the last. */
