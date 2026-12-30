@@ -690,9 +690,11 @@ class Src {
     if(this.voiceLane==='script')far=Math.max(far,.46);
     // Over still water at night: falls away at half the usual rate, and keeps its edges.
     if(this.far)far=Math.sqrt(far);
-    let g = this.g * this.trim * (heard ? 1 : this.routeGain??1) * (this.placeGain??1) * far, f = 20000 / (1 + d * .035);
+    // In the acoustic world a sound has one strength and falls off as in life (pb3d/world-ep2.js)
+    const life=!!PB.acoustics?.active;if(life)far=heard?1:PB.acoustics.plainly(this,d);
+    let g = this.g * this.trim * (heard ? 1 : this.routeGain??1) * (this.placeGain??1) * far, f = life?20000:20000 / (1 + d * .035), duck = 1;
     if(this.far)f=Math.max(f,9500);
-    const back = clamp((Math.abs(p.a) - 1.5) / 1.4, 0, 1);          // behind you: duller and a touch quieter
+    const back = life?0:clamp((Math.abs(p.a) - 1.5) / 1.4, 0, 1);          // behind you: duller and a touch quieter
     // HRTF already supplies spectral direction information. A moderate
     // redundant rear shade, not a second severe low-pass over the pinna.
     const measured=!!this.pan.profile;f *= 1 - (measured?.27:.42)*back;g*=1-(measured?.06:.10)*back;
@@ -719,14 +721,15 @@ class Src {
     if(this.facing!=null&&!this.fix){
       const h=typeof this.facing==='object'?this.facing.facing:this.facing;
       if(Number.isFinite(h)){const dx=PB.me.x-this.x,dz=PB.me.z-this.z,l=Math.hypot(dx,dz)||1,q=Math.acos(clamp((dx*Math.sin(h)-dz*Math.cos(h))/l,-1,1))/Math.PI*4,i=Math.min(3,Math.floor(q)),at=a=>a[i]+(a[i+1]-a[i])*(q-i);
-        const need=this.voiceLane==='script'||this.voiceLane==='hint'?.5:1;
+        const need=this.voiceLane==='script'||this.voiceLane==='hint'?(life?1:.5):1;
         g*=Math.pow(10,-at([0,.2,0,6.2,6.2])*need/20);f=Math.min(f,20000*Math.pow(2,-at([0,2.1,5.8,13.2,15.4])*need/5));}
     }
-    if(this.voiceLane==='ambient')g*=1-.83*PB.focus;
-    if (this.loop && !(this.mode==='poi'&&CRITICAL.has(this.n)) && this.priority!=='critical') g *= 1 - .74 * PB.focus;
-    else if(!this.loop&&/^(boot|warden_keys|coat_)/.test(this.n))g*=1-.72*PB.focus;   // a guard's boots stay clear, but under the words
-    else if(!this.loop&&/^(st_|boom$)/.test(this.n))g*=1-.4*PB.focus;   // so do your own, by less
-    else if(this.loop&&!this.voiceRole&&!S_quiet())g*=1-.45*PB.focus;   // even what you are looking for makes room for words                           // ambience steps back while someone speaks
+    if(this.voiceLane==='ambient')duck*=1-.83*PB.focus;
+    if (this.loop && !(this.mode==='poi'&&CRITICAL.has(this.n)) && this.priority!=='critical') duck *= 1 - .74 * PB.focus;
+    else if(!this.loop&&/^(boot|warden_keys|coat_)/.test(this.n))duck*=1-.72*PB.focus;   // a guard's boots stay clear, but under the words
+    else if(!this.loop&&/^(st_|boom$)/.test(this.n))duck*=1-.4*PB.focus;   // so do your own, by less
+    else if(this.loop&&!this.voiceRole&&!S_quiet())duck*=1-.45*PB.focus;   // even what you are looking for makes room for words                           // ambience steps back while someone speaks
+    this.duck=duck;g*=duck;
     // very close sounds sit just off the head, never inside it
     const m = Math.max(d, .35), k = m < 1 && !this.pan.pb3d ? 1 / m : 1, t = device.currentTime, tc = snap ? 0 : .025;
     this.params ||= new Map();

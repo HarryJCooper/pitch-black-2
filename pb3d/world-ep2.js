@@ -10,17 +10,15 @@
 'use strict';
 (()=>{
   /* the same as in world.js: Safari's engine forgets where a volume is heading unless the node points to it */
-  /* The engine draws a ringing room out by up to a third, to set it apart. Harry found big echoes heavy, so here a room rings
-     for as long as it was traced to. Dry ones are still made a little drier. */
-  PBSpace.WIDE[1]=0;
   const held=n=>{n.held=[n.gain,n.frequency,n.positionX,n.positionY,n.positionZ];return n;};
   const CHAPTERS={nave:true,crypt:true,bells:true,ground:true};
   const KEY='pbcommercial.oldsound',{db}=PBSpace,{cutoff}=PBWorld,clamp=PB.clamp;
   const old=new Set((new URLSearchParams(location.search).get('oldsound')||(()=>{try{return localStorage.getItem(KEY)}catch{return ''}})()||'').split(',').filter(Boolean));
   let speed=2; /* 2 all of it, 1 lighter, 0 this phone can't: the old sound until the game is opened again */
   const allowed=chapter=>speed>0&&CHAPTERS[chapter]&&!old.has(chapter)&&!old.has('all');
-  /* How loud rooms are next to the sounds in them. Set by measuring both engines on the same scenes. */
-  const ROOM=.62, BODY=1.5;
+  /* As in life: nothing about how loud or how long a room rings is set by ear. A place that is too loud gets another shape,
+     other walls, more in it, or people standing closer. (Up to 1.19.1 rooms were pushed apart and turned down here.) */
+  const PUSH=0;
   /* The most rooms that may ring at once, and the same once the phone has fallen behind. Set from an estimate, not from a
      real iPhone SE: WORLD.md says how it was made. If one room is still too much, the old sound comes back. */
   // How much the walls vary along their length: bare pipe and tile hardly, shelves and rough digging a lot.
@@ -77,8 +75,6 @@
       this.count=(this.count||0)+1;this.keepUp();
       for(const [id,m] of this.moving){let o=m.d.open+m.rate*.033;if(!m.rate||(m.to-o)*m.rate<=0){o=m.to;this.moving.delete(id);}this.space.door(id,o);}
       this.listener(e.x,e.z,e.h||0);this.turn++;this.around();this.rings(this.ringing(),true);
-      /* rooms step back while someone speaks */
-      this.glide(this.out.gain,1-.6*PB.focus);
       this.shower?.frame();
     }
     end(){this.shower?.end();this.load({});setTimeout(()=>{this.late.disconnect();this.out.disconnect();},400);}
@@ -91,7 +87,7 @@
   class Shower{
     constructor(world,hard){
       const me=this;this.all=new Set();this.world=world;this.hard=hard;this.turn=0;
-      const w={ctx:world.ctx,space:world.space,push:1,weather:null,get ear(){return world.ear;},get here(){return world.here;},get light(){return speed<2;},play:(buffer,o)=>me.drop(buffer,o)};
+      const w={ctx:world.ctx,space:world.space,push:PUSH,weather:null,get ear(){return world.ear;},get here(){return world.here;},get light(){return speed<2;},play:(buffer,o)=>me.drop(buffer,o)};
       this.rain=PBRain.fall(w,{hard});
     }
     drop(buffer,o){
@@ -150,7 +146,7 @@
   async function ready(name,options){
     if(!PLACES[name]||!allowed(name.split('-')[0]))return;
     await traced();
-    try{const p=plan(name,options),stub={ctx:PB.ctx,push:1};await PBWorld.World.prototype.prepare.call(stub,p.spec,{rain:p.rain});
+    try{const p=plan(name,options),stub={ctx:PB.ctx,push:PUSH};await PBWorld.World.prototype.prepare.call(stub,p.spec,{rain:p.rain});
       coming={name,options,p,next:stub.next};}
     catch(error){coming=null;console.warn('Acoustic world, getting ready:',error);}
   }
@@ -158,9 +154,9 @@
      FREE is how far sound goes between walls in a room of the size its time was written for. */
   const FREE=t=>1.6+3.9*t;
   function plain(r){
-    if(r.tank||r.open||r.dead||!r.x||!r.z)return r;
+    if(r.tank)return {...r,wet:1};if(r.open||r.dead||!r.x||!r.z)return r;
     const x=r.x[1]-r.x[0],z=r.z[1]-r.z[0],h=r.high,free=4*x*z*h/(2*x*z+2*(x+z)*h);
-    return {...r,wet:Math.min(1,r.wet??1),...(r.secs?{secs:r.secs*clamp(Math.pow(free/FREE(r.secs),.5),.7,1.35)}:{})};
+    return {...r,wet:1,...(r.secs?{secs:r.secs*clamp(Math.pow(free/FREE(r.secs),.5),.7,1.35)}:{})};
   }
   function ringing(rooms,ready){
     /* a tail is most of what a room costs, so none is drawn out past LONGEST seconds. It fades out rather than stopping */
@@ -169,7 +165,7 @@
   function build(){
     if(place.up!==prepare(PB.ctx).up)Object.assign(place,{up:true,spec:{...place.world,rooms:ringing(place.world.rooms,true)}});
     states=new WeakMap();joined.clear();
-    world=new Place(PB.ctx,PB.mixer.master,1);
+    world=new Place(PB.ctx,PB.mixer.master,PUSH);
     const e=place.ear?place.ear():PB.me;
     if(place.next)world.next=place.next;place.next=null;
     place.spec.listener={x:e.x,z:e.z,h:e.h||0};world.load(place.spec);world.tick();
@@ -208,6 +204,17 @@
   }
   const own=s=>s.mode==='self'||s.mode==='bed'||s.ownFoot||s.footResidue||s.fix&&Math.hypot(s.x,s.z)<1.2;
   const phone=s=>s.voiceRole==='ear'||(s.radio?s.fix:s.voiceRole==='tape');   /* in your ear. A radio on a guard's belt, or a machine that talks, is a thing in the room */
+  /* How strong a sound is a metre away. That is one number for as long as it lasts: from there it falls off as sound does, by
+     half for every doubling, and the room gets the same number. `ref` says what kind of thing it is, a small one or one that
+     carries, and is set so that at four metres each is as loud as it was before. */
+  function strength(s,len=1,lost=1){
+    let k=4*s.ref/(s.ref+3);
+    /* people raise their voice to whoever is far off, up to a shout, and so does whatever has to be found */
+    if(s.voiceRole&&(s.voiceLane==='script'||s.voiceLane==='hint'||s.priority==='critical')||s.guided>0)k*=clamp(Math.pow(Math.max(1,len/4)/Math.max(.25,lost),.8),1,4);
+    return s.power=k;
+  }
+  /* what has no way through the world: things on you, in your hand or fixed to your head */
+  const plainly=(s,d)=>(s.power??strength(s))/Math.max(.5,d);
   /* the way in for one sound: where it seems to come from, how far it came, what was lost */
   const hear=guard(s=>{
     if(own(s)||phone(s)||place.direct?.(s))return null;
@@ -215,31 +222,24 @@
     let a=world.space.arrive(world.tree,p);
     /* somebody to walk towards is heard from the way there, not through the wall he happens to be behind */
     if(s.guide)a=world.space.lead(world.tree,p,a);
-    const plain=s.voiceLane==='script'||s.voiceLane==='hint'||s.priority==='critical'||s.guided>0;
-    const near=len=>s.ref/(s.ref+Math.max(0,len-1)),st=state(s);
+    const st=state(s),near=len=>1/Math.max(.5,len);
     /* a bell overhead is as far off as it hangs, and not as far as the floor under it */
     const far=path=>{const l=path.gain??path.len;return path===a.air&&path.seen!==false&&!s.storey&&s.y?Math.hypot(l,s.y):l;};
     let best=null,most=0;
     for(const [kind,path] of [['air',a.air],['wall',a.wall],...a.more.map(m=>['more',m])]){
       if(!path)continue;
       const loss=[...path.loss];
-      if(plain){loss[0]*=.5;loss[2]=Math.min(loss[2],loss[0]+12);}
       const g=db(Math.max(0,(loss[0]+loss[1])/2))*near(far(path))*(st.kind===kind?1.35:1);
       if(!best||g>most){best={kind,path,loss};most=g;}
     }
     if(!best)return null;
     st.kind=best.kind;st.at=a;st.loss=best.loss;
-    /* the wardens' talk and anything meant for the player carries a little further than it should */
-    if(plain&&s.voiceLane)best.path.len=1+Math.max(0,best.path.len-1)*.7;
     const {path,loss}=best,e=world.ear,dx=path.x-e.x,dz=path.z-e.z,c=Math.cos(e.h),n=Math.sin(e.h);
     const r=dx*c+dz*n,f=dx*n-dz*c;
-    /* anything that never stops, breath and running feet included, gives way to words */
-    const way=s.loop&&!s.voiceRole?1-.6*PB.focus:1;
-    /* where you are walking to stays within hearing from the far end of a big place: half as quiet, in decibels, as it would be. It still grows all the way there */
-    const lost=db(Math.max(0,loss[0])),held=(place.map||place.brief)&&s.guided>0?Math.pow(Math.max(1e-4,lost*near(far(path))),-.5*Math.min(1,s.guided)):1;
-    return {r,f,d:Math.hypot(r,f),a:Math.atan2(r,f),len:far(path),g:way*lost*held,
+    if(s.power===undefined)strength(s,far(path),db(Math.max(0,loss[0])));
+    return {r,f,d:Math.hypot(r,f),a:Math.atan2(r,f),len:far(path),g:db(Math.max(0,loss[0]))*s.power*near(far(path)),
       /* open air dulls a sound gently, the way the rest of the game has it. Corners, doors and walls do the rest */
-      cut:Math.min(20000/(1+path.len*.05),cutoff([loss[0],0,Math.max(loss[0],loss[2]-.17*path.len)])),
+      cut:cutoff([loss[0],0,Math.max(loss[0],loss[2])]),
       y:s.storey?(path.y??1.6)-1.6:s.y*(path.seen===false?.4:1)};
   });
 
@@ -286,21 +286,20 @@
   }
   /* where it is, and how far it came. Nothing for what goes with you */
   const placeOf=(s,st)=>{if(own(s)||phone(s)||!st.at)return null;const q=where(s);return {x:q.x,z:q.z,len:(st.at.air||st.at.wall)?.len};};
-  /* how loudly a sound sets off the rooms. Stands in for the engine's single shared reverb */
-  const first=s=>clamp(s.earlyReflections??1,0,1);
+  /* how loudly a sound sets off the rooms: as loudly as it is a metre away. Stands in for the engine's single shared reverb */
   function send(s,device,snap=false){
     if(!world||device!==world.ctx||s.dead||s.stopping||s.routeFrom)return !!world;
     try{
       if(s.mode==='music'||!s.input)return true;
+      /* a bed was recorded with its own room round it. Clothes and breath are a hand's breadth or two from your ears */
       const st=state(s),here=world.here;
-      /* a long, loud room is held back so as not to be heavy, and the first echoes off its walls with it */
-      if(s.pan?.echo)world.set(s.pan.echo,first(s)*(here?.soft??1),snap);
-      let g=s.g*s.trim*clamp(Math.sqrt(s.ref/2.5),.7,1.6)*ROOM;
+      if(s.pan?.echo)world.set(s.pan.echo,here?.soft??1,snap);
+      let g=s.g*s.trim*(s.duck??1)*(s.power??strength(s));
       if(phone(s))g*=.04;
       else if(s.voiceLane&&s.voiceLane!=='ambient')g*=1-.42*level.clarity;
       if(s.mode==='world'||s.mode==='bed'||s.voiceLane==='ambient')g*=level.ambience*level.focus;
       if(own(s)||phone(s)||place.direct?.(s)||!st.at){
-        feed(s,st,here,g*(s.ownFoot||s.footResidue?BODY:s.mode==='self'||s.mode==='bed'?.35:.6),20000,snap);
+        feed(s,st,here,s.mode==='bed'?0:s.mode==='self'?g*.3/s.power:g,20000,snap);
         for(const room of st.sends.keys())if(room!==here)feed(s,st,room,0,20000);
         return true;
       }
@@ -308,7 +307,8 @@
       const inside=home===a.here||world.shares.get(home)>0||world.spill(home);
       feed(s,st,home,inside?g*a.far:0,20000,snap);
       /* the room you are in rings with what got through to it, not with what was said */
-      if(home!==a.here)feed(s,st,a.here,g*a.into*db(Math.max(0,a.air?.loss[0]||0)),cutoff(a.air?.loss||[0,0,0]),snap);
+      if(home!==a.here){const shut=[0,1,2].map(i=>(a.air?.doors||[]).reduce((u,d)=>u+d.loss[i],0));   /* what comes through a doorway comes every way, so a corner takes nothing from it and only a shut door does */
+        feed(s,st,a.here,g*a.far*a.into*db(Math.max(0,Math.min(shut[0],shut[1]))),cutoff(shut),snap);}
       for(const room of st.sends.keys())if(room!==home&&room!==a.here)feed(s,st,room,0,20000);
     }catch(error){failed(error);}
     return !!world;
@@ -316,7 +316,7 @@
   const join=(s,device)=>{if(world)send(s,device,true);};
   function end(s){
     const st=states.get(s);joined.delete(s);if(!st)return;states.delete(s);
-    if(s.pan?.echo&&!s.dead&&world)world.set(s.pan.echo,first(s));
+    if(s.pan?.echo&&!s.dead&&world)world.set(s.pan.echo,1);
     for(const gain of st.sends.values()){try{(st.whole||st.input).disconnect(gain.lp);}catch{}gain.lp.disconnect();gain.disconnect();gain.spot?.forEach(l=>l.forEach(n=>n.disconnect()));}
     if(st.whole){try{st.input.disconnect(st.whole.from);}catch{}st.whole.from.disconnect();st.whole.disconnect();}
   }
@@ -338,7 +338,7 @@
   /* ---- the places. Metres, as the chapters use them: x right, north is -z ---- */
   /* How long a room rings, in seconds, as it is heard. world.js stretches long rooms and shortens short ones, so this
      works backwards from the answer. Keep the sizes well apart: nobody can tell 5 seconds from 6. */
-  const rings=t=>.7*Math.pow(t/.7,1/1.42);
+  const rings=t=>t;
   const across=(a,b,x,z,w,way='x',more={})=>({a,b,x,z,w,across:way,...more});
   /* Any stretch made of plain rectangles and named zones, which is how quietCrossing and walkTo describe theirs. Each zone
      becomes a room, with an opening wherever two of them meet. Walls are guessed from the floor and how bright the zone is
@@ -506,7 +506,7 @@
   const setRoom=PB.setRoom;
   PB.setRoom=(...a)=>{if(place?.brief&&place.brief!==a.join())place.over=true;setRoom(...a);};
 
-  PB.acoustics={enter,ready,leave,hear,send,join,end,quiet,frame,rebuild,prepare,
+  PB.acoustics={plainly,enter,ready,leave,hear,send,join,end,quiet,frame,rebuild,prepare,
     get active(){return !!world;},get place(){return place;},get world(){return world;},
     chapters:CHAPTERS,allowed,places:PLACES,
     /* how much of a footstep the rain hides at a point: 0 none, 1 what steady rain hides. 0 under a roof */
