@@ -4517,8 +4517,8 @@ PB.raised=v=>v.voiceRole==='tape'||v.voiceRole==='ear'||v.radio||v.voiceLane==='
    seconds of any chapter say which one it is. [sound, level]; the rooms above change what is laid over it. */
 // Nothing is turned down while somebody speaks, so each is set against a voice as the real place would be: an empty building
 // some 15 to 20 dB under somebody a step or two away, and machinery and water nearer.
-const GROUND={0:['school',.23],2:['street',.36],5:['tombs',.8],20:['rubble',.32],11:['sluice',.52],21:['night',.65],12:['rail',.42],3:['arcade',.34],13:['radio',.48],4:['organ',.21],14:['clerks',.4],15:['turbine',.5],
-  6:['gears',.35],22:['groan',.42],19:['breath',.7],7:['locks',.58],17:['howl',.55],18:['wires',.55],8:['rain',.34],10:['alarm',.52],9:['fan',.32]},SHARED=.55;
+const GROUND={0:['school',.23],2:['street',.36],5:['tombs',1],20:['rubble',.32],11:['sluice',.52],21:['night',.65],12:['rail',.42],3:['arcade',.38],13:['radio',.48],4:['organ',.21],14:['clerks',.4],15:['turbine',.5],
+  6:['gears',.35],22:['groan',.58],19:['breath',.7],7:['locks',.72],17:['howl',.55],18:['wires',.66],8:['rain',.34],10:['alarm',.95],9:['fan',.32]},SHARED=.55;
 /* Where wardens patrol the Lantern House the organ drops to four tenths. Louder, it hid their footsteps. */
 /* Where the chapter's own sound is shut out, or nearly. Everywhere else it carries on. */
 const HUSH={'Three doors':.08,'Entrance gallery':.46,'Great nave':.46,'Side chapel':.46,'Stair gallery':.46,'Dry service conduit':.08,'Padded hall':.1,'Punishment room':.12,'Linen store':.15,'Cloakroom':.25,'Listening booth':.3,'Safe chamber':.75,'Lined receiver recess':.4,'Dry registry':.7,
@@ -4555,7 +4555,7 @@ function airOf(i){
   tick(()=>{
     if(base?.wall&&now()>felt){felt=now()+.1;const near=wallsNear(),t=PB.ctx.currentTime;S.walls=near;base.wall.forEach((f,k)=>{const d=near[k];f.frequency.setTargetAtTime(clamp(.25*MIDDLE[ground[0]]/(d+.25),30,2400),t,.08);f.gain.setTargetAtTime(d<ARM-.01?SWELL*(S.world?.quiet?.6:1):0,t,.12);});}
     const place=(PB.map&&S.place)||S.area||S.world?.area||'';
-    if(place!==key){key=place;const a=table[place];own?.stop(.7);own=null;left=(a?a[3]:1)*(ground?SHARED:1);hush=HUSH[place]??1;level=-1;}
+    if(place!==key){key=place;const a=table[place];own?.stop(.7);own=null;left=(a?a[3]:1)*(ground?SHARED:1);hush=HUSH[place]??(i===10&&(!place||place==='The vault')?.5:1);level=-1;}   // the alarm is out in the passages, and the vault has walls and a door
     // Where someone is listening for you, he is what you need to hear.
     // It holds steady, then sinks for a few seconds every twenty or so, never quite on time, and the room itself can be heard.
     // It also makes way for Listen and for speech. Swelling all the time instead made places much harder to tell apart.
