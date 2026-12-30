@@ -1060,7 +1060,7 @@ const PBWorld=(()=>{
     needed(r){return!this.ways||!this.here||this.ways.has(r)||this.ringing(r)>QUIET*2}
     isCoupled(from,to){return!!this.coupled.get(from)?.has(to)}
     /* how hard a room is being rung by the sounds in it, against one as strong as a voice: what a faint sound sends next door may be too faint to wake anything for */
-    drive(h,s){const o=this.room(h),v=(s.sends.get(h)?.gain.want??(s.wet??1)*(s.ref??1))*Math.max(.25,s.g??1);const was=(o.drive||0)*(o.driven===this.turn?1:.985);if(v>=was||!o.loud)o.loud=s;o.drive=Math.max(v,was);o.driven=this.turn}
+    drive(h,s){const o=this.room(h),v=(s.sends?.get(h)?.gain.want??(s.wet??1)*(s.ref??1))*Math.max(.25,s.g??1);const was=(o.drive||0)*(o.driven===this.turn?1:.985);if(v>=was||!o.loud)o.loud=s;o.drive=Math.max(v,was);o.driven=this.turn}
     ensureCoupled(home,s){this.passing(s);const fps=this.fps||60,seed=new Set([home]);this.room(home).directLast=this.turn;this.drive(home,s);for(const [r,o] of this.rooms)if(o.directLast!==undefined&&this.turn-o.directLast<(Math.max(...r.T)+.5)*fps)seed.add(r);this.coupleRooms(seed,true)}
     coupleRooms(directBusy,snap=false){const sp=this.space;if(!sp.doors.length)return;/* a phone that plays only the room you are in has nothing to pass on */if(this.light&&this.fps)directBusy=new Set;
       const dist=new Map,q=[];for(const r of directBusy){dist.set(r,0);q.push(r)}
