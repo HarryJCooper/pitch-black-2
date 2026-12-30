@@ -1,7 +1,10 @@
 # Next version
 
 - **Nothing is turned down while somebody speaks.** Real rooms don't do that. Backgrounds used to drop by 19 to 28 dB, guards by 22 and boots by 11. Now a line is clear because of what is near it and when it is said. The player's own Voice clarity setting still turns the rest down, as far as they choose (`PB.DUCK` and `PB.give` in `engine.js`).
-- **Quieter backgrounds in empty places**, and a machine and some water that were far louder than life are down. `handover/levels.md` sets each chapter beside levels measured in real places.
+- **Empty places are about as quiet as real ones**, and machinery is much nearer to as loud: from 22 dB(A) in the Lantern House to 67 beside the pumps (`LIFE` and `WORKING` in `game.js`). `handover/levels.md` sets each chapter beside levels measured in real places, and says where it still differs and why.
+- **A pump cuts out when somebody reaches it to work on it**, and he talks once it has.
+- **More places have a small sound of their own**, off beyond the walls: timbers in the school, drips in the crypt, other games in the arcade.
+- **Nothing is loud enough to hurt** at a usual level, and `tests/loudest.py` checks it.
 - **People raise their voices where it is loud**, by 1 to 3 dB, and someone calling across a yard really shouts. Tapes and radios don't.
 - **A line's second take is as loud as its first.** Some of the guards' were 3 dB down.
 - **Voices in the Examination Ward are in front of you**, not off to the right.

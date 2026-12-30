@@ -528,7 +528,7 @@ PB.epicParts.push(api => {
     const factory=worldCue('ep_factory',22,-34,{y:5,mode:'world',g:.33,ref:17,wet:.75,rate:.86});
     const flood=worldCue('ep_flood_amb',40,-41,{y:-6,mode:'world',g:.43,ref:12,wet:.72});
     let streetLife,streetFlow,lowerFlow,servicePump;
-    for(const s of [pump,flood])s.trim*=3;   // nearer to what real pumps and falling water are: 10 dB up
+    pump.trim*=3;flood.trim*=2;   // nearer to what real pumps and falling water are
     ZONE_MIXES.set(w,name=>{
       // These are the same three existing fixed emitters, not extra layers.
       // Near the pump hear the low rotating mass; over the bridge hear the
