@@ -61,7 +61,14 @@ static float aim(float x,float y,float z,int taps,float*L,float*Rr){
   float fa=az/5, fe=(el+90)/5; int a0=(int)fa, e0=(int)fe; if(e0>EL-2)e0=EL-2; fa-=a0; fe-=e0; a0%=AZ; int a1=(a0+1)%AZ;
   float w[4]={(1-fa)*(1-fe),fa*(1-fe),(1-fa)*fe,fa*fe}; int A[4]={a0,a1,a0,a1}, E[4]={e0,e0,e0+1,e0+1}; float d=0; const float*l[4],*r[4];
   for(int j=0;j<4;j++){ d+=w[j]*table->itd[E[j]][A[j]]; l[j]=table->h[E[j]][A[j]]; r[j]=table->h[E[j]][(AZ-A[j])%AZ]; }
-  for(int n=0;n<taps;n++){ L[n]=w[0]*l[0][n]+w[1]*l[1][n]+w[2]*l[2][n]+w[3]*l[3][n]; Rr[n]=w[0]*r[0][n]+w[1]*r[1][n]+w[2]*r[2][n]+w[3]*r[3][n]; }
+  if(taps>0){
+    const float w0=w[0],w1=w[1],w2=w[2],w3=w[3];
+    const float*l0=l[0],*l1=l[1],*l2=l[2],*l3=l[3],*r0=r[0],*r1=r[1],*r2=r[2],*r3=r[3];
+    for(int n=0;n<taps;n+=4){
+      *(f4u*)(L+n)=L4(l0+n)*w0+L4(l1+n)*w1+L4(l2+n)*w2+L4(l3+n)*w3;
+      *(f4u*)(Rr+n)=L4(r0+n)*w0+L4(r1+n)*w1+L4(r2+n)*w2+L4(r3+n)*w3;
+    }
+  }
   return d*headsize;
 }
 /* The 30 shared directions go through their 60 filters all at once, as pitches: a Fourier transform of 256 points over the last two blocks, four at a time.
@@ -338,24 +345,31 @@ static void tap(const float*ring,int wr,float from,float to,float*o){
     f4 c0=sc->a0+f*sc->d0, c1=sc->a1+f*sc->d1;
     const float*p=ring+((wr-di-1-(SP/2-1))&(RING-1));
     float w0=c0[0],w1=c0[1],w2=c0[2],w3=c0[3],w4=c1[0],w5=c1[1],w6=c1[2],w7=c1[3];
+    f4 v0=L4(p), v1=L4(p+4);
     for(int n=0;n<B;n+=4){
-      *(f4u*)(o+n)=L4(p+n)*w0+L4(p+n+1)*w1+L4(p+n+2)*w2+L4(p+n+3)*w3
-                  +L4(p+n+4)*w4+L4(p+n+5)*w5+L4(p+n+6)*w6+L4(p+n+7)*w7;
+      f4 v2=L4(p+n+8);
+      f4 s1=__builtin_shufflevector(v0,v1,1,2,3,4), s2=__builtin_shufflevector(v0,v1,2,3,4,5), s3=__builtin_shufflevector(v0,v1,3,4,5,6);
+      f4 s5=__builtin_shufflevector(v1,v2,1,2,3,4), s6=__builtin_shufflevector(v1,v2,2,3,4,5), s7=__builtin_shufflevector(v1,v2,3,4,5,6);
+      *(f4u*)(o+n)=((v0*w0+s1*w1)+(s2*w2+s3*w3))+((v1*w4+s5*w5)+(s6*w6+s7*w7));
+      v0=v1; v1=v2;
     }
     return;
   }
   int di_max=(int)(from>to?from:to)+1;
   const float*b0=ring+((wr-di_max-1-(SP/2-1))&(RING-1));
   for(int n=0;n<B;n+=4){
-    f4 s[4];
-    for(int m=0;m<4;m++){
-      int nm=n+m;
-      float d=from+st*(nm+1); int di=(int)d; float f=(1-(d-di))*SQ; int k=(int)f; f-=k;
-      const float*p=b0+nm+(di_max-di); const Sinc4*sc=sinc4+k;
-      s[m]=L4(p)*(sc->a0+f*sc->d0)+L4(p+4)*(sc->a1+f*sc->d1);
-    }
-    TURN(s[0],s[1],s[2],s[3])
-    *(f4u*)(o+n)=(s[0]+s[1])+(s[2]+s[3]);
+    f4 vd=from+st*L4(upto+n);
+    i4 vdi=__builtin_convertvector(vd,i4);
+    f4 vf=(1.f-(vd-__builtin_convertvector(vdi,f4)))*(float)SQ;
+    i4 vk=__builtin_convertvector(vf,i4);
+    f4 vr=vf-__builtin_convertvector(vk,f4);
+    f4 s0,s1,s2,s3;
+    { const float*p=b0+n+(di_max-vdi[0]); const Sinc4*sc=sinc4+vk[0]; float fm=vr[0]; s0=L4(p)*(sc->a0+fm*sc->d0)+L4(p+4)*(sc->a1+fm*sc->d1); }
+    { const float*p=b0+n+1+(di_max-vdi[1]); const Sinc4*sc=sinc4+vk[1]; float fm=vr[1]; s1=L4(p)*(sc->a0+fm*sc->d0)+L4(p+4)*(sc->a1+fm*sc->d1); }
+    { const float*p=b0+n+2+(di_max-vdi[2]); const Sinc4*sc=sinc4+vk[2]; float fm=vr[2]; s2=L4(p)*(sc->a0+fm*sc->d0)+L4(p+4)*(sc->a1+fm*sc->d1); }
+    { const float*p=b0+n+3+(di_max-vdi[3]); const Sinc4*sc=sinc4+vk[3]; float fm=vr[3]; s3=L4(p)*(sc->a0+fm*sc->d0)+L4(p+4)*(sc->a1+fm*sc->d1); }
+    TURN(s0,s1,s2,s3)
+    *(f4u*)(o+n)=(s0+s1)+(s2+s3);
   }
 }
 /* The sound itself goes through its two ears' filters the same way, as pitches (Fz helpers defined above). */
