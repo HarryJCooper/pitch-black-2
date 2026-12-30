@@ -39,12 +39,12 @@ typedef int i4 __attribute__((vector_size(16)));
 #define TURN(a,b,c,d) { f4 l=__builtin_shufflevector(a,b,0,4,1,5),m=__builtin_shufflevector(a,b,2,6,3,7),n=__builtin_shufflevector(c,d,0,4,1,5),o=__builtin_shufflevector(c,d,2,6,3,7); a=__builtin_shufflevector(l,n,0,1,4,5); b=__builtin_shufflevector(l,n,2,3,6,7); c=__builtin_shufflevector(m,o,0,1,4,5); d=__builtin_shufflevector(m,o,2,3,6,7); }
 typedef struct { f4 a,b,p,q; } Pz4;
 typedef struct { Pz4 v[N/4]; } Pz; /* the two ears' filters of one sound, as pitches */
-typedef struct { int on, fresh, wr, idle, ver; float far, vel; int still, glide; int held, ci, hi; float lp1, lp2, p[5], sh[2][2], shz[2], dl[2]; float vis[6][3], see[6][3]; float h[2][2][B]; Pz c[2]; Echo e[NE]; } Src;
+typedef struct { int on, fresh, wr, idle, ver, fhver, erver, wvalid; unsigned int evalid_mask; float far, vel; int still, glide; int held, ci, hi; float lp1, lp2, p[5], sh[2][2], shz[2], dl[2]; float fx, fy, fz, fw, ft, fg[2][2]; float erx, ery, erz, eq[3], ewp[6], er[20], eair[20], ewfade[18]; float vis[6][3], see[6][3]; float h[2][2][B]; Pz c[2]; Echo e[NE]; } Src;
 typedef struct { float itd[EL][AZ], h[EL][AZ][T]; } Head;
 typedef struct { f4 a0,a1,d0,d1; } Sinc4;
 static Src S[NS]; static float rings[NS][3][RSZ]; static float sinc[SQ+1][SP]; static Sinc4 sinc4[SQ+1];
 static float V[NV][3]; static f4 Vx[8],Vy[8],Vz[8]; static float vf[2][NV][R]; static int vd[2][NV]; static float bus[2][NG][NV][B], rtail[NG][2*B]; static unsigned int used_mask[2][NG];
-static int deep=24; static float upto[B]; /* 1 to 128 */ static float fs=48000, wall[6]={3,3,3,3,1.8f,1.6f}, goal[6]={3,3,3,3,1.8f,1.6f}, way[6]={3,3,3,3,1.8f,1.6f}, back[6][3], keepA=.09f, keepB=.3f, cA=.91f, cB=.7f, cA2=.8281f, cB2=.49f, sh_b, sh_l, sh_lb, sh_b2, cy=1, sy=0, M[9]={1,0,0,0,1,0,0,0,1}, MR[9]={1,0,0,0,1,0,0,0,1}, headsize=1; static f4 pA, pB, pS; static int ver=1, order=18;
+static int deep=24; static float upto[B]; /* 1 to 128 */ static float fs=48000, wall[6]={3,3,3,3,1.8f,1.6f}, goal[6]={3,3,3,3,1.8f,1.6f}, way[6]={3,3,3,3,1.8f,1.6f}, back[6][3], keepA=.09f, keepB=.3f, cA=.91f, cB=.7f, cA2=.8281f, cB2=.49f, sh_b, sh_l, sh_lb, sh_b2, cy=1, sy=0, M[9]={1,0,0,0,1,0,0,0,1}, MR[9]={1,0,0,0,1,0,0,0,1}, headsize=1; static f4 pA, pB, pS; static int ver=1, head_ver=1, geom_ver=1, order=18;
 API Head table[1]; API short pack[EL*AZ*T]; API float packitd[EL*AZ], in[B], out[2*B], gout[NG][2*B];
 API int tablesize(void){ return sizeof(Head)/4; }
 
@@ -227,13 +227,13 @@ API void start(float rate,float size){ for(int n=0;n<B;n++) upto[n]=n+1; { float
     pS=(f4){sh_b,sh_b2,sh_b2*sh_b,sh_b2*sh_b2}; }
   for(int i=0;i<=SQ;i++){ double s=0; for(int k=0;k<SP;k++){ double t=k-(SP/2-1)-(double)i/SQ, w=fabs(t)<SP/2.?.5+.5*cos(PI*t/(SP/2.)):0; sinc[i][k]=(fabs(t)<1e-9?1:sin(PI*.92*t)/(PI*.92*t))*w; s+=sinc[i][k]; } for(int k=0;k<SP;k++) sinc[i][k]/=s; }
   for(int i=0;i<=SQ;i++){ int ni=i<SQ?i+1:i; for(int k=0;k<4;k++){ sinc4[i].a0[k]=sinc[i][k]; sinc4[i].a1[k]=sinc[i][k+4]; sinc4[i].d0[k]=sinc[ni][k]-sinc[i][k]; sinc4[i].d1[k]=sinc[ni][k+4]-sinc[i][k+4]; } }
-  memset(rtail,0,sizeof rtail); shared(); ver++; }
+  memset(rtail,0,sizeof rtail); shared(); ver++; head_ver++; geom_ver++; }
 /* metres from the listener to each surface; how much walls and floor give back (0 = open air); treble they keep, Hz */
 /* a game measures the walls a few times a second. Walking towards one, they glide between measurements, because a step of ten centimetres is a chirp in every echo.
    A big change is a different wall, which the echoes cross over to. With nothing playing there is no echo to chirp, so they are where they are at once:
    otherwise the first sound in a new place meets walls still on their way there, and how far they have got depends on when the message came */
 API float walls[24]; /* metres to each of the six surfaces, then what each gives back in bass, middle and treble (250 Hz, 1 kHz, 4 kHz): left, right, front, back, up, down */
-API void set_walls(void){ int heard=0; for(int i=0;i<NS;i++) heard|=S[i].on; for(int k=0;k<6;k++){ float w=walls[k]; goal[k]=w; if(!heard||fabsf(w-wall[k])>.6f) wall[k]=way[k]=w; for(int j=0;j<3;j++) back[k][j]=walls[6+3*k+j]; } ver++; }
+API void set_walls(void){ int heard=0, wchg=0; for(int i=0;i<NS;i++) heard|=S[i].on; for(int k=0;k<6;k++){ float w=walls[k]; goal[k]=w; if(!heard||fabsf(w-wall[k])>.6f){ if(wall[k]!=w) wchg=1; wall[k]=way[k]=w; } for(int j=0;j<3;j++) back[k][j]=walls[6+3*k+j]; } ver++; if(wchg) geom_ver++; }
 /* the simple way: every side alike, and one figure for the treble they keep, Hz */
 API void set_room(float left,float right,float front,float rear,float up,float down,float side,float floor,float hz){ float w[6]={left,right,front,rear,up,down}; static const float f[3]={250,1000,4000};
   for(int k=0;k<6;k++){ walls[k]=w[k]; for(int j=0;j<3;j++) walls[6+3*k+j]=(k==5?floor:side)/sqrtf(1+f[j]*f[j]/(hz*hz)); } set_walls(); }
@@ -247,13 +247,13 @@ static void update_MR(void){
     MR[3*r]=m0*cy-m2*sy; MR[3*r+1]=m1; MR[3*r+2]=m0*sy+m2*cy;
   }
 }
-API void set_heading(float h){ cy=cosf(h); sy=sinf(h); update_MR(); ver++; }          /* which way the listener faces inside the room, radians, to the right */
+API void set_heading(float h){ cy=cosf(h); sy=sinf(h); update_MR(); ver++; geom_ver++; }          /* which way the listener faces inside the room, radians, to the right */
 API void set_order(int n){ order=n<0?0:n>18?18:n; ver++; }
 API void set_head(float yaw,float pitch,float roll){                      /* tracked head on top of that: right, up, tilt to the right */
   float a=cosf(yaw),b=sinf(yaw),c=cosf(pitch),d=sinf(pitch),e=cosf(roll),f=sinf(roll);
   /* columns: the head's own right, up, back axes in the listener's frame; M is the inverse (transpose) */
   float r[3]={a,0,b},bk[3]={-b,0,a}; float u[3]={0,1,0}, fb[3]={bk[0]*c-u[0]*d*1,-d,bk[2]*c}, uu[3]={bk[0]*d,c,bk[2]*d};
-  for(int i=0;i<3;i++){ M[i]=r[i]*e-uu[i]*f; M[3+i]=uu[i]*e+r[i]*f; M[6+i]=fb[i]; } update_MR(); ver++; }
+  for(int i=0;i<3;i++){ M[i]=r[i]*e-uu[i]*f; M[3+i]=uu[i]*e+r[i]*f; M[6+i]=fb[i]; } update_MR(); ver++; head_ver++; geom_ver++; }
 static void turn(float*p){ float x=p[0],y=p[1],z=p[2]; p[0]=M[0]*x+M[1]*y+M[2]*z; p[1]=M[3]*x+M[4]*y+M[5]*z; p[2]=M[6]*x+M[7]*y+M[8]*z; }
 API int src_new(void){ for(int i=0;i<NS;i++) if(!S[i].on){ memset(&S[i],0,sizeof(Src)); memset(rings[i],0,sizeof rings[i]); S[i].on=S[i].fresh=1; for(int k=0;k<18;k++) S[i].vis[0][k]=S[i].see[0][k]=1; return i; } return -1; }
 API void src_free(int i){ if(i>=0&&i<NS) S[i].on=0; }
@@ -808,18 +808,24 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
     }
   }
   /* the distance used for travel time glides, because games move things in steps and steps would warble */
-  float go=travel*sqrtf(x*x+y*y+z*z), off=go-s->far, dt=B/fs; if(s->fresh||fabsf(off)>12){ s->far=go; s->vel=0; off=0; } else { s->vel+=dt*25*(25*off-2*s->vel); s->far+=dt*s->vel; }
+  float dist=sqrtf(x*x+y*y+z*z), go=travel*dist, off=go-s->far, dt=B/fs; if(s->fresh||fabsf(off)>12){ s->far=go; s->vel=0; off=0; } else { s->vel+=dt*25*(25*off-2*s->vel); s->far+=dt*s->vel; }
   if(fabsf(off)<.002f&&fabsf(s->vel)<.01f){ s->far=go; s->vel=0; }
   if(s->glide){ float k=1-expf(-B/(.05f*fs)); int more=0; for(int j=0;j<18;j++){ float u=s->see[0][j]-s->vis[0][j]; if(fabsf(u)<.004f) s->vis[0][j]=s->see[0][j]; else { s->vis[0][j]+=u*k; more=1; } } s->ver=0; s->glide=more; }
   float now[5]={x,y,z,echo,width}; int first=s->fresh, still=!first&&s->ver==ver&&s->far==go&&s->vel==0&&!memcmp(now,s->p,sizeof now)&&s->still==0&&!s->held, hold=!first&&!still&&!s->held; /* where a moving sound is, and how late, is worked out every block; which filters that calls for, every other one, fading in between: five thousandths of a second is far quicker than anyone can hear a direction change */ s->held=hold; s->still=s->far!=go; s->fresh=0; s->ver=ver; memcpy(s->p,now,sizeof now);
-  float d=sqrtf(x*x+y*y+z*z); if(d<1e-3f){ d=1e-3f; x=y=0; z=-1e-3f; }
+  float d=dist; if(d<1e-3f){ d=1e-3f; x=y=0; z=-1e-3f; }
   if(width<0)width=0; if(width>1)width=1; float fly=s->far/343*fs; const float base=SP+44*fs/48000; if(fly>RING*.5f)fly=RING*.5f;
+  int same_dir=!first&&s->fhver==head_ver&&x==s->fx&&y==s->fy&&z==s->fz&&width==s->fw;
   { float cl[2][T], g[2][2], t=0;
     if(!still){
-      float core=cosf(width*PI*.4f), p[3]={x,y,z}; turn(p);
-      t=aim(p[0],p[1],p[2],hold?0:T,cl[0],cl[1]);
-      shelf_pair(d,p[0]/d,g);
-      g[0][0]*=core; g[0][1]*=core; g[1][0]*=core; g[1][1]*=core;
+      if(same_dir){
+        t=s->ft; memcpy(g,s->fg,sizeof g);
+      } else {
+        float core=cosf(width*PI*.4f), p[3]={x,y,z}; turn(p);
+        t=aim(p[0],p[1],p[2],hold?0:T,cl[0],cl[1]);
+        shelf_pair(d,p[0]/d,g);
+        g[0][0]*=core; g[0][1]*=core; g[1][0]*=core; g[1][1]*=core;
+        if(!hold){ s->fhver=head_ver; s->fx=x; s->fy=y; s->fz=z; s->fw=width; s->ft=t; memcpy(s->fg,g,sizeof g); s->wvalid=0; }
+      }
     } else {
       g[0][0]=s->sh[0][0]; g[0][1]=s->sh[0][1]; g[1][0]=s->sh[1][0]; g[1][1]=s->sh[1][1];
     }
@@ -832,14 +838,16 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
       if(g[c][0]!=1||g[c][1]!=1||s->sh[c][0]!=1||s->sh[c][1]!=1) apply_shelf(v,&s->shz[c],s->sh[c],g[c]);
       else s->shz[c]=0;
     }
-    if(still||hold) hearing(s->h[0][hprev],s->h[0][hcur],s->h[1][hprev],s->h[1][hcur],0,&s->c[s->ci],1,out);
+    if(still||hold||same_dir) hearing(s->h[0][hprev],s->h[0][hcur],s->h[1][hprev],s->h[1][hcur],0,&s->c[s->ci],1,out);
     else { int nx=s->ci^1; ears(cl[0],cl[1],&s->c[nx]); hearing(s->h[0][hprev],s->h[0][hcur],s->h[1][hprev],s->h[1][hcur],&s->c[s->ci],&s->c[nx],first,out); s->ci=nx; }
     s->hi=hprev; }
   if(!still){ /* where every echo and copy is now */
     float (*bg)[B]=bus[half][group]; unsigned int um=0;
-    float q[3]={cy*x-sy*z,y,sy*x+cy*z}, dn=d<.5f?.5f:d;   /* into the room's frame: facing right by h turns the room left by h */
+    float dn=d<.5f?.5f:d;
     static const signed char pair[18][2]={{0,-1},{1,-1},{2,-1},{3,-1},{4,-1},{5,-1},{0,2},{0,3},{1,2},{1,3},{0,5},{1,5},{2,5},{3,5},{0,4},{1,4},{2,4},{3,4}};
     static const float wdel[6]={113,197,331,263,419,157};
+    static const unsigned char wax[6]={0,0,2,2,1,1};
+    static const float wsg[6]={-1,1,-1,1,1,-1};
     float wc[6][3], wvi[6][3]; int has_boost=0;
     if(echo>0){
       for(int k=0;k<6;k++) for(int c=0;c<3;c++){
@@ -848,8 +856,9 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
       }
     }
     float gw=width>0?sinf(width*PI*.4f)*.42f:0;
+    int w_cached=same_dir&&s->wvalid;
     float wdir[6][3];
-    if(gw>0&&!hold){
+    if(gw>0&&!hold&&!w_cached){
       float xz=sqrtf(x*x+z*z), inv_d=1/d, inv_xz=xz>1e-12f?1/xz:0;
       float sin_az0=xz>1e-12f?x*inv_xz:0, cos_az0=xz>1e-12f?-z*inv_xz:1;
       float sin_el0=y*inv_d, cos_el0=xz*inv_d;
@@ -863,39 +872,44 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
       wdir[4][0]=sin_az0*ce_p; wdir[4][1]=se_p; wdir[4][2]=-cos_az0*ce_p;
       wdir[5][0]=sin_az0*ce_m; wdir[5][1]=se_m; wdir[5][2]=-cos_az0*ce_m;
     }
-    /* Precompute 6 wall reflections, their squared coords, fade factors, and MR deltas */
-    static const unsigned char wax[6]={0,0,2,2,1,1};
-    static const float wsg[6]={-1,1,-1,1,1,-1};
-    float wp[6], wp2[6], wfade[6];
-    for(int k=0;k<6;k++){
-      int ax=wax[k]; float sg=wsg[k], a=sg*q[ax], m=wall[k];
-      wfade[k]=a>m?(a<m+.5f?1-2*(a-m):0):1;
-      if(m<a+.1f) m=a+.1f;
-      wp[k]=sg*(2*m-a); wp2[k]=wp[k]*wp[k];
-    }
-    float q02=q[0]*q[0], q12=q[1]*q[1], q22=q[2]*q[2];
-    f4 r2_v[5]={
-      r2_add((f4){wp2[0],wp2[1],q02,q02},(f4){q12,q12,q12,q12},(f4){q22,q22,wp2[2],wp2[3]}),
-      r2_add((f4){q02,q02,wp2[0],wp2[0]},(f4){wp2[4],wp2[5],q12,q12},(f4){q22,q22,wp2[2],wp2[3]}),
-      r2_add((f4){wp2[1],wp2[1],wp2[0],wp2[1]},(f4){q12,q12,wp2[5],wp2[5]},(f4){wp2[2],wp2[3],q22,q22}),
-      r2_add((f4){q02,q02,wp2[0],wp2[1]},(f4){wp2[5],wp2[5],wp2[4],wp2[4]},(f4){wp2[2],wp2[3],q22,q22}),
-      r2_add((f4){q02,q02,1,1},(f4){wp2[4],wp2[4],0,0},(f4){wp2[2],wp2[3],0,0})
-    };
-    float r_arr[20], air_arr[20];
-    const f4 vd={d,d,d,d}, v200={200,200,200,200}, vatt={-.0035f,-.0035f,-.0035f,-.0035f};
-    int ne_calc=order>0?order:0;
-    for(int i=0;i<18;i+=4){
-      f4 vr=(f4)wasm_f32x4_sqrt(r2_v[i>>2]);
-      *(f4u*)(r_arr+i)=vr;
-      if(i<ne_calc&&echo>0){
+    int same_r=!first&&s->erver==geom_ver&&x==s->erx&&y==s->ery&&z==s->erz;
+    if(!same_r){
+      float q[3]={cy*x-sy*z,y,sy*x+cy*z};
+      float wp[6], wp2[6], wfade[6];
+      for(int k=0;k<6;k++){
+        int ax=wax[k]; float sg=wsg[k], a=sg*q[ax], m=wall[k];
+        wfade[k]=a>m?(a<m+.5f?1-2*(a-m):0):1;
+        if(m<a+.1f) m=a+.1f;
+        wp[k]=sg*(2*m-a); wp2[k]=wp[k]*wp[k];
+      }
+      for(int i=0;i<18;i++){ int k0=pair[i][0], k1=pair[i][1]; s->ewfade[i]=wfade[k0]*(k1>=0?wfade[k1]:1.f); }
+      float q02=q[0]*q[0], q12=q[1]*q[1], q22=q[2]*q[2];
+      f4 r2_v[5]={
+        r2_add((f4){wp2[0],wp2[1],q02,q02},(f4){q12,q12,q12,q12},(f4){q22,q22,wp2[2],wp2[3]}),
+        r2_add((f4){q02,q02,wp2[0],wp2[0]},(f4){wp2[4],wp2[5],q12,q12},(f4){q22,q22,wp2[2],wp2[3]}),
+        r2_add((f4){wp2[1],wp2[1],wp2[0],wp2[1]},(f4){q12,q12,wp2[5],wp2[5]},(f4){wp2[2],wp2[3],q22,q22}),
+        r2_add((f4){q02,q02,wp2[0],wp2[1]},(f4){wp2[5],wp2[5],wp2[4],wp2[4]},(f4){wp2[2],wp2[3],q22,q22}),
+        r2_add((f4){q02,q02,1,1},(f4){wp2[4],wp2[4],0,0},(f4){wp2[2],wp2[3],0,0})
+      };
+      const f4 vd={d,d,d,d}, v200={200,200,200,200}, vatt={-.0035f,-.0035f,-.0035f,-.0035f};
+      for(int i=0;i<18;i+=4){
+        f4 vr=(f4)wasm_f32x4_sqrt(r2_v[i>>2]);
+        *(f4u*)(s->er+i)=vr;
         f4 rd=vr-vd;
         i4 ok=(rd<v200);
         f4 ex=exp_neg_simd(rd*vatt);
-        *(f4u*)(air_arr+i)=(f4)((i4)ex&ok);
+        *(f4u*)(s->eair+i)=(f4)((i4)ex&ok);
       }
+      s->eq[0]=q[0]; s->eq[1]=q[1]; s->eq[2]=q[2];
+      memcpy(s->ewp,wp,sizeof wp);
+      s->erver=geom_ver; s->erx=x; s->ery=y; s->erz=z; s->evalid_mask=0;
     }
+    int ne_calc=order>0?order:0;
+    unsigned int need_mask=ne_calc?((1u<<ne_calc)-1u):0u;
+    int need_sphere=(echo>0&&ne_calc>0&&!hold&&(s->evalid_mask&need_mask)!=need_mask);
     float hq0=0,hq1=0,hq2=0, dh[6][3];
-    if(echo>0&&ne_calc>0&&!hold){
+    if(need_sphere){
+      const float*q=s->eq,*wp=s->ewp;
       hq0=MR[0]*q[0]+MR[1]*q[1]+MR[2]*q[2];
       hq1=MR[3]*q[0]+MR[4]*q[1]+MR[5]*q[2];
       hq2=MR[6]*q[0]+MR[7]*q[1]+MR[8]*q[2];
@@ -909,27 +923,28 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
       unsigned char wi[MV]; float ww[MV]; unsigned int nmask=0; int nw=0, same_w=0;
       if(i<18){
         int k0=pair[i][0], k1=pair[i][1];
-        float r=r_arr[i];
+        float r=s->er[i];
         to=to_exact(base,fly,r,d,k_to);
-        g=i<order?echo*wfade[k0]*(k1>=0?wfade[k1]:1.f):0;
+        g=i<order?echo*s->ewfade[i]:0;
         if(g!=0){
           c3[0]=wc[k0][0]; c3[1]=wc[k0][1]; c3[2]=wc[k0][2];
           if(k1>=0){
             c3[0]*=wc[k1][0]; c3[1]*=wc[k1][1]; c3[2]*=wc[k1][2];
             if(has_boost){ c3[0]*=wvi[k0][0]*wvi[k1][0]; c3[1]*=wvi[k0][1]*wvi[k1][1]; c3[2]*=wvi[k0][2]*wvi[k1][2]; }
           }
-          g*=dn/(r>dn?r:dn); c3[1]*=1-.0005f*(r-d); c3[2]*=air_arr[i];
-          if(!hold){
+          g*=dn/(r>dn?r:dn); c3[1]*=1-.0005f*(r-d); c3[2]*=s->eair[i];
+          if(!hold&&!(s->evalid_mask&(1u<<i))){
             float hx=hq0+dh[k0][0], hy=hq1+dh[k0][1], hz=hq2+dh[k0][2];
             if(k1>=0){ hx+=dh[k1][0]; hy+=dh[k1][1]; hz+=dh[k1][2]; }
             float inv_r=r>1e-3f?1.f/r:1.f/sqrtf(r*r+1e-12f);
             nw=sphere_weights(hx*inv_r,hy*inv_r,hz*inv_r,wi,ww,&nmask);
+            s->evalid_mask|=(1u<<i);
           } else same_w=1;
         } else same_w=1;
       } else {
         int j=i-18;
         c3[0]=c3[1]=c3[2]=1; g=(j&1)?-gw:gw; to=to_wdel(base,fly,wdel[j],fs);
-        if(g!=0&&!hold){
+        if(g!=0&&!hold&&!w_cached){
           float p0=wdir[j][0],p1=wdir[j][1],p2=wdir[j][2];
           float hx=M[0]*p0+M[1]*p1+M[2]*p2, hy=M[3]*p0+M[4]*p1+M[5]*p2, hz=M[6]*p0+M[7]*p1+M[8]*p2;
           nw=sphere_weights(hx,hy,hz,wi,ww,&nmask);
@@ -947,6 +962,7 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
       }
       if(!same_w){ e->vmask=nmask; e->nw=nw; memcpy(e->vi,wi,nw); memcpy(e->vw,ww,nw*4); }
       memcpy(e->r,rr,sizeof rr); e->dl=to; }
+    if(gw>0&&!hold&&!w_cached) s->wvalid=1;
     used_mask[half][group]|=um; }
   else {
     float (*bg)[B]=bus[half][group]; unsigned int um=0;
@@ -1036,7 +1052,7 @@ static void full2_ola(Fz*z,float*go,float*rt){
   }
 }
 /* once per block: the shared directions filled during the previous block -> gout[group] */
-API void room(int half){ half&=1; { static float k; static float at; if(at!=fs){ at=fs; k=1-expf(-B/(.05f*fs)); } for(int i=0;i<6;i++) if(wall[i]!=goal[i]){ way[i]+=(goal[i]-way[i])*k; wall[i]+=(way[i]-wall[i])*k; if(fabsf(goal[i]-wall[i])+fabsf(goal[i]-way[i])<.002f) wall[i]=way[i]=goal[i]; ver++; } }
+API void room(int half){ half&=1; { static float k; static float at; if(at!=fs){ at=fs; k=1-expf(-B/(.05f*fs)); } for(int i=0;i<6;i++) if(wall[i]!=goal[i]){ way[i]+=(goal[i]-way[i])*k; wall[i]+=(way[i]-wall[i])*k; if(fabsf(goal[i]-wall[i])+fabsf(goal[i]-way[i])<.002f) wall[i]=way[i]=goal[i]; ver++; geom_ver++; } }
   if(room_sym){
     unsigned int gm[NG]; int any=0;
     for(int g=0;g<NG;g++){ gm[g]=used_mask[half][g]; used_mask[half][g]=0; if(gm[g]) any=1; }
