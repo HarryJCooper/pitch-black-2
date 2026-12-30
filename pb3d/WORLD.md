@@ -75,7 +75,7 @@ A doorway that stands open lets some of a room's own echo out as well as into th
 
 **A game that keeps its own sounds** and only borrows the rooms (`room(r).take(...)`, `rings(busy, true)`) must say each turn what is sounding, or the room next door is taken for silent and switched off, and a hall behind a half-open door sounds like a cupboard: `world.playing([{home, x, z, g, send, mine}])` before `rings`. `home` is the room the sound is in, `g` how loud it is at a metre, `send` how much of it goes to that room, `mine: true` the player's own. Say where it is: in a soft room most of what reaches the next one goes straight through the doorway (left out, the middle of the room is taken). Hand over the same object for the same sound each turn and the sums are kept. A list of nothing is fine when nothing sounds. The engine warns once in the console if rooms are rung and no list was given (since 2.50).
 
-An opening that never shuts (`kind: 'gap'`) also lets a room fall silent sooner, as long as what is beyond it doesn't ring on as long itself: a hard little room open on a big soft one rings half as long as shut. A room with `secs` or `lasts` rings as long as you say.
+An opening also lets a room fall silent sooner, as long as what is beyond it doesn't ring on as long itself: a hard little room open on a big soft one rings half as long as shut. A room with `secs` or `lasts` rings as long as you say. A door or a curtain does the same for as far as it stands open, once it has come to rest: the new ring is worked out over the next half second or so, and what was ringing dies away as it was. `world.door` is all it takes, or `space.door` with `frame` going on.
 
 ## Upstairs and down
 
