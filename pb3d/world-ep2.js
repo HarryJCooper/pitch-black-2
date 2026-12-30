@@ -29,7 +29,7 @@
 
   /* world.js draws its sounds with pb3d. Here they keep whichever 3D sound the player has chosen. */
   class Place extends PBWorld.World{
-    constructor(ctx,out,push){super(ctx,{out,push});this.fps=30;this.light=speed<2;}
+    constructor(ctx,out,push){super(ctx,{out,push,wasm:worklets.get(ctx)?.up?worklets.get(ctx).wasm:null});this.fps=30;this.light=speed<2;}
     pb3d(){return PBHRTF.selected==='pb3d'&&PB3D.ready(this.ctx);}
     near(){return this.pb3d();}
     face(h){if(this.pb3d())PB3D.heading(this.ctx,h);}
@@ -71,7 +71,7 @@
     }
     tick(){
       const e=place.ear?place.ear():PB.me;
-      this.keepUp();
+      this.count=(this.count||0)+1;this.keepUp();
       for(const [id,m] of this.moving){let o=m.d.open+m.rate*.033;if(!m.rate||(m.to-o)*m.rate<=0){o=m.to;this.moving.delete(id);}this.space.door(id,o);}
       this.listener(e.x,e.z,e.h||0);this.turn++;this.around();this.rings(this.ringing(),true);
       /* rooms step back while someone speaks */
@@ -106,7 +106,7 @@
       for(const s of this.all){
         if(!s.fresh&&(this.turn+i++)%3)continue;
         const a=w.space.arrive(w.tree,{x:s.x,z:s.z,y:1.6}).air;
-        if(s.room!==w.here){s.wet.disconnect();s.room=w.here;s.wet.connect(w.room(w.here).bus);}
+        if(s.room!==w.here){s.wet.disconnect();s.room=w.here;w.room(w.here).take({wait:s.wet},spotOf(w,w.here,null));}
         w.set(s.wet.gain,a?k*s.g*(w.here.open?.1:.3)*db(a.loss[0])/Math.max(1,a.len):0,s.fresh);
         w.aim(s.v,a&&{x:a.x,z:a.z},a?k*s.g*db(a.loss[0])/Math.max(1,a.len):0,a?a.loss:[0,0,0],0,s.fresh,a?.seen===false?1.2:s.y);s.fresh=false;
       }
@@ -122,6 +122,8 @@
       const state={up:false};worklets.set(ctx,state);
       const url=new URL('pb3d/world-worklet.js',document.baseURI);
       state.ready=(async()=>{
+        /* plays a whole room in one go. Without it the browser's own convolvers do, and it sounds the same */
+        state.wasm=await fetch(new URL('pb3d/late.wasm',document.baseURI)).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
         try{await ctx.audioWorklet.addModule(url);}
         catch{
           const text=await (await fetch(url)).text(),blob=URL.createObjectURL(new Blob([text],{type:'text/javascript'}));
@@ -241,17 +243,36 @@
     if(!st||st.input!==s.input){if(st)end(s);st={input:s.input,sends:new Map()};states.set(s,st);}
     return st;
   }
+  /* A room has four starts, two of them from close by and two from far off, and one end. A sound goes into all of it, and
+     which starts it is heard through follows from where it is and how far it came. The sum is the engine's own. */
+  let spotSum=null;
+  function spotOf(w,room,q){
+    if(!spotSum){const still=w.play(w.ctx.createBuffer(1,64,w.ctx.sampleRate),{x:w.ear.x,z:w.ear.z,g:0});spotSum=Object.getPrototypeOf(still).spot;still.end();}
+    return spotSum.call({w,mine:q?undefined:{},x:q?.x,z:q?.z,now:{air:{len:q?.len}}},room);
+  }
+  /* What sounds all ways, not like a mouth: feet, bells, water, engines, things that fall or are worked by hand. The room gets
+     all of its treble. Never voices, whistles, radios, or anything that comes out of a horn. */
+  const ROUND=/^(ball|bell|bolt_|boot|bump|cab|cart_|chain|chapel_(drops|key|slide|tap)|chime|cistern_|clang|clerk_bell|clunk|coat_|coins|crash|cylinder_|desk_|door|drip|duel_(clang|drop|draw|set|rattle)|ep_(bell|clockwork|cross|factory|flood|hatch|platform|rail|shutter|train|valve|water)|fall|fire|fountain|glass|grab|grate|intake|key_|last_(glass|water|case|shift)|lesson_door|lw_(creak|drip|grit|throw|vault)|medicine|ns3_(correction|flag|screen|shutter|wheel)|ns4_|ns5_|ns_(pipe|pump|rope)|pail_|pass_|pawl|pebble|pie_|ping|pipe_|platform_step|quad|queue_b|roller_|roof_|safe_|slap|sole_|st_|step|tick|timber|tin_|toolbox|tower_(brake|flag|knock|panel|pull|scrape)|tray_|valve_|ward_|warden_|worker_knock|works_)/;
+  const isRound=s=>!s.voiceRole&&!s.radio&&s.mode!=='bed'&&(!!s.ownFoot||ROUND.test(s.asset||s.n));
+  function into(s,st){
+    if(!isRound(s))return s.input;
+    if(!st.whole){const c=world.ctx,g=held(c.createGain()),f=st.whole=slow(held(c.createBiquadFilter()));f.type='highshelf';f.frequency.value=2500;f.gain.value=4.2;g.gain.value=1.1;s.input.connect(g);g.connect(f);f.from=g;}
+    return st.whole;
+  }
   function feed(s,st,room,g,cut,snap){
     let send=st.sends.get(room);
     if(!send){
       if(g<8e-4)return;
       send=held(world.ctx.createGain());send.gain.value=0;
       const lp=send.lp=slow(held(world.ctx.createBiquadFilter()));lp.type='lowpass';lp.Q.value=-3;lp.frequency.value=20000;
-      s.input.connect(lp);lp.connect(send);send.connect(world.room(room).bus);
+      into(s,st).connect(lp);lp.connect(send);send.wait=send;world.room(room).take(send,spotOf(world,room,placeOf(s,st)));
       st.sends.set(room,send);joined.add(s);snap=true;
     }
     world.set(send.gain,g,snap);world.set(send.lp.frequency,cut,snap);
+    if(send.spot&&(g>8e-4||snap)){const at=spotOf(world,room,placeOf(s,st));send.spot.forEach(([a,p],i)=>{world.set(a.gain,at[2*i],snap);world.set(p.pan,at[2*i+1],snap);});}
   }
+  /* where it is, and how far it came. Nothing for what goes with you */
+  const placeOf=(s,st)=>{if(own(s)||phone(s)||!st.at)return null;const q=where(s);return {x:q.x,z:q.z,len:(st.at.air||st.at.wall)?.len};};
   /* how loudly a sound sets off the rooms. Stands in for the engine's single shared reverb */
   function send(s,device,snap=false){
     if(!world||device!==world.ctx||s.dead||s.stopping||s.routeFrom)return !!world;
@@ -279,7 +300,8 @@
   const join=(s,device)=>{if(world)send(s,device,true);};
   function end(s){
     const st=states.get(s);joined.delete(s);if(!st)return;states.delete(s);
-    for(const gain of st.sends.values()){try{st.input.disconnect(gain.lp);}catch{}gain.lp.disconnect();gain.disconnect();}
+    for(const gain of st.sends.values()){try{(st.whole||st.input).disconnect(gain.lp);}catch{}gain.lp.disconnect();gain.disconnect();gain.spot?.forEach(l=>l.forEach(n=>n.disconnect()));}
+    if(st.whole){try{st.input.disconnect(st.whole.from);}catch{}st.whole.from.disconnect();st.whole.disconnect();}
   }
   function quiet(s,secs){
     if(!world)return;
