@@ -629,14 +629,14 @@ function motorbike(){
     if(shift<=0&&gear>0&&B.v<tops[gear-1]*.72){gear--;shift=.14;}
     if(gear!==previousGear&&!left&&!B.threat){
       fx(gear>previousGear?'quad_shift0':'quad_shift1',{fix:true,x:-.22,y:-.84,z:-.21,
-        g:.48*B.level*(1-.50*PB.focus),ref:3,wet:.025,rate:rnd(.959,1.035)});
+        g:.48*B.level*(1-.50*PB.give),ref:3,wet:.025,rate:rnd(.959,1.035)});
     }
     shift-=dt;flare*=Math.pow(.02,dt);
     const lo=gear?tops[gear-1]*.72:0,k=clamp((B.v-lo)/(tops[gear]-lo),0,1.1),hill=(Math.sin(B.road/19)*.6+Math.sin(B.road/8.3+1)*.4)*Math.min(1,B.v),pull=clamp((B.target-B.v)*3+hill*.45-Math.abs(B.lean)*.5,-.5,1);
     const want=B.v<.03?1440:(gear?2350:1720)+k*2360+pull*375+flare*980
       -(shift>0?600:0)+hill*226-Math.abs(B.lean)*380;
     B.rpm+=(clamp(want,1310,4930)-B.rpm)*(1-Math.exp(-dt*8.5));
-    const voice=1-.43*PB.focus,clear=B.threat?.63:1;
+    const voice=1-.43*PB.give,clear=B.threat?.63:1;
     const lift=clamp((B.v-B.target)*3+.31*Math.abs(B.lean)-pull*.25,0,1)
       *clamp((B.rpm-2050)/730,0,1);
     coast+=(lift-coast)*(1-Math.exp(-dt*7.8));
@@ -657,12 +657,12 @@ function motorbike(){
       q.s.g=Math.pow(Math.min(1.1,B.v),.86)*.54*voice*clear*(1+.47*B.lean*q.side);
       q.s.speed(clamp(.70+B.v*.46,.67,1.34),.085);
     }
-    for(const q of air){q.s.g=left?0:Math.pow(Math.min(1.15,B.v),1.5)*.105*(1-.25*PB.focus)*(1+.22*Math.sin(t*1.7+q.side)*Math.sin(t*.61))*clear*(1+.45*B.lean*q.side);}
+    for(const q of air){q.s.g=left?0:Math.pow(Math.min(1.15,B.v),1.5)*.105*(1-.25*PB.give)*(1+.22*Math.sin(t*1.7+q.side)*Math.sin(t*.61))*clear*(1+.45*B.lean*q.side);}
     if(left)return;
     B.road+=B.v*17*dt;
     if(B.road>nextPost){nextPost=B.road+(PB.focus>.3?rnd(13,24):rnd(7,17));
       // Things keep going by while people talk, further out and softer. A road that stops for a conversation is a parked bike.
-      if(!B.threat&&B.v>.35){postSide=Math.random()<.72?-postSide:postSide;const v=B.v*17,s=fx('ride_post'+(post++%4),{x:postSide*(rnd(1.7,2.9)+PB.focus*.9),z:-v*.23,g:.72-.26*PB.focus,ref:3,wet:.02});
+      if(!B.threat&&B.v>.35){postSide=Math.random()<.72?-postSide:postSide;const v=B.v*17,s=fx('ride_post'+(post++%4),{x:postSide*(rnd(1.7,2.9)+PB.focus*.9),z:-v*.23,g:.72-.26*PB.give,ref:3,wet:.02});
         const side0=Math.sign(s.x);
         // Steer one way and the roadside slides the other. It never crosses over you, so left stays left.
         const off=tick(d=>{s.z+=v*d;s.x=side0*clamp(side0*s.x-side0*B.lean*B.v*3.4*d,.85,4.6);if(s.dead)off();});}
@@ -972,7 +972,7 @@ function footstep(side,{surface='stone',g=1,wet=.2,rate=1,turn=false,run=false,s
   // Heel and toe already occupy the same take. A single source follows
   // the listener and sits below them, separate from the directional lens.
   const reach=(turn?.05:run?.16:.10)*(test?1:rnd(.9,1.09));
-  const weight=g*levels.footsteps*1.19*(1-.32*PB.focus)*(test?1:rnd(.947,1.046));
+  const weight=g*levels.footsteps*1.19*(1-.32*PB.give)*(test?1:rnd(.947,1.046));
   const s=fx(n,{fix:true,mode:'poi',ownFoot:true,invariant:true,
     x:side*(turn?.055:.04)*(test?1:rnd(.90,1.08)),y:-1.5,z:-reach,ref:3.4,wet:Math.min(.49,wet*.89),
     g:weight,rate:clamp(rate,.958,1.045)*(test?1:rnd(.984,1.017))});
@@ -1104,7 +1104,7 @@ function manner(at,names,{emit=(n,o)=>play(n,{x:at.x,z:at.z,mode:'poi',...o}),re
     for(const s of [current,hiss])if(s&&!s.dead){s.x=at.x;s.z=at.z;}
     const said=activeSpeech().some(v=>v.voiceLane==='script');
     // Somebody in the story has begun: he drops his voice, and leaves the rest of a radio call unsaid.
-    if(current&&!current.dead&&said!==!!current.low){current.full??=current.g;current.low=said;current.fade(current.full*(said?.45:1),said?.25:.6);}
+    if(current&&!current.dead&&said!==!!current.low){current.full??=current.g;current.low=said;current.fade(current.full*(said?1-.55*PB.giving():1),said?.25:.6);}
     if(current){if(current.dead||!(current.dur>0)){if(said)line=line.filter(n=>n==='radio_cut');speakNext();}return;}
     if(hold||t<next||Math.hypot(at.x-me.x,at.z-me.z)>reach)return;
     // One thing at a time: he starts nothing while somebody in the story is speaking to you.
@@ -3391,7 +3391,7 @@ SC.push({ name: 'The vault', need: () => [...LISTENER,...V('cv_1','cv_2','cv_3')
     if(closeHint(world.near))bark('da_near');
     if(t>=pulseAt&&!surveyActive){
       pulseAt=t+(p.d<4?.52:.85);const through=vaultMap.sight(me,goal);
-      play('safe_clock',{...(around()?{...goal,guide:true,guided:1}:portal),g:(through?(p.d<5?1.24:1.09):1.03)*(1-.29*PB.focus),ref:5,wet:through?.16:.46,mode:'poi',skipMap:true,rate:1});
+      play('safe_clock',{...(around()?{...goal,guide:true,guided:1}:portal),g:(through?(p.d<5?1.24:1.09):1.03)*(1-.29*PB.give),ref:5,wet:through?.16:.46,mode:'poi',skipMap:true,rate:1});
     }
     if(PB.focus>.18||t<nextObject)return;
     for(const n of secrets){
@@ -3589,7 +3589,7 @@ function moveOpponent(A,x,z,speed,dt){
     A.enemyStride-=.737;A.lead*=-1;
     const n=A.training?'step'+Math.floor(Math.random()*5):pick(BOOTS);
     const easy=A.state==='footwork';
-    const g=(easy?.73:A.state==='windup'?.47:.97)*(1-.39*PB.focus);
+    const g=(easy?.73:A.state==='windup'?.47:.97)*(1-.39*PB.give);
     const boot=fx(n,{x:A.x-dz/l*.116*A.lead,z:A.z+dx/l*.116*A.lead,y:-1.38,
       ref:4,g,mode:'poi',wet:easy?.14:.092,rate:clamp(.943+.052*(speed-1.4),.919,1.088)});
     A.boot=boot;
@@ -4535,7 +4535,7 @@ function passingOf(i){
   tick((dt,t)=>{
     // a long one makes way for anybody who speaks, and comes back after
     const said=activeSpeech().some(v=>v.voiceLane==='script'||v.voiceLane==='hint');
-    if(last&&!last.dead&&said!==low){low=said;last.fade(g*(low?.3:1),low?.15:.8);}
+    if(last&&!last.dead&&said!==low){low=said;last.fade(g*(low?1-.7*PB.giving():1),low?.15:.8);}
     if(said){due=Math.max(due,t+.8);return;}
     if(t<due||S.between||S.mode!=='walk'&&i!==10||S.world?.quiet||PB.focus>.12||PB.zoomOn)return;
     due=t+rnd(...gap);low=false;const a=side+rnd(-.5,.5);last=fx(pick(names),{x:me.x+Math.sin(a)*far,z:me.z-Math.cos(a)*far,y,g,ref:6,wet:.5,mode:'poi',skipMap:true,rate:rate*rnd(.95,1.05)});
@@ -4551,7 +4551,7 @@ function airOf(i){
     // It holds steady, then sinks for a few seconds every twenty or so, never quite on time, and the room itself can be heard.
     // It also makes way for Listen and for speech. Swelling all the time instead made places much harder to tell apart.
     if(ground&&(level<0||now()>next||!!PB.zoomOn!==listening||Math.abs(PB.focus-talk)>.2)){next=now()+.7;const speech=Math.abs(PB.focus-talk)>.2;talk=PB.focus;listening=!!PB.zoomOn;const t=now()+drift,swell=1-.78*clamp((Math.sin(t*.29+.9*Math.sin(t*.071))-.72)*5,0,1);
-      level=ground[1]*hush*swell*(S.world?.quiet?.72:1)*(listening?.4:1)*(1-.65*talk);base?.fade(level,speech?.25:listening?.5:.9);}
+      level=ground[1]*hush*swell*(S.world?.quiet?.72:1)*(listening?.4:1)*(1-.65*PB.give);base?.fade(level,speech?.25:listening?.5:.9);}
     const a=table[key];
     // As a chapter ends everything is let go. Its steady sound must not start up again for the last second.
     if(base&&(base.dead||base.stopping)&&S.mode==='none'){ended||=now();if(now()-ended<2)return;}else ended=0;

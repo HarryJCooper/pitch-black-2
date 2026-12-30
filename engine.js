@@ -66,6 +66,9 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const me = { x: 0, z: 0, h: 0 };
 let musicSpeech, retiringRoom=null;
 PB.focus = 0; PB.focusEnd = 0;
+// How far everything else gives way while somebody speaks. In a real room nothing does, so it is 0: what has to be heard is
+// near enough, or speaks when it can be. The player's own Voice clarity setting still brings it back, as far as they turn it up.
+PB.DUCK = 0; PB.give = 0; const giving=()=>Math.max(PB.DUCK,levels.clarity);
 PB.zoom = 0;                                   // 0 open ears, 1 auditory zoom
 function rel(x, z) {                           // world position to head position
   const dx = x - me.x, dz = z - me.z, c = Math.cos(me.h), s = Math.sin(me.h);
@@ -724,11 +727,11 @@ class Src {
         const need=this.voiceLane==='script'||this.voiceLane==='hint'?(life?1:.5):1;
         g*=Math.pow(10,-at([0,.2,0,6.2,6.2])*need/20);f=Math.min(f,20000*Math.pow(2,-at([0,2.1,5.8,13.2,15.4])*need/5));}
     }
-    if(this.voiceLane==='ambient')duck*=1-.83*PB.focus;
-    if (this.loop && !(this.mode==='poi'&&CRITICAL.has(this.n)) && this.priority!=='critical') duck *= 1 - .74 * PB.focus;
-    else if(!this.loop&&/^(boot|warden_keys|coat_)/.test(this.n))duck*=1-.72*PB.focus;   // a guard's boots stay clear, but under the words
-    else if(!this.loop&&/^(st_|boom$)/.test(this.n))duck*=1-.4*PB.focus;   // so do your own, by less
-    else if(this.loop&&!this.voiceRole&&!S_quiet())duck*=1-.45*PB.focus;   // even what you are looking for makes room for words                           // ambience steps back while someone speaks
+    if(this.voiceLane==='ambient')duck*=1-.83*PB.give;
+    if (this.loop && !(this.mode==='poi'&&CRITICAL.has(this.n)) && this.priority!=='critical') duck *= 1 - .74 * PB.give;
+    else if(!this.loop&&/^(boot|warden_keys|coat_)/.test(this.n))duck*=1-.72*PB.give;   // a guard's boots stay clear, but under the words
+    else if(!this.loop&&/^(st_|boom$)/.test(this.n))duck*=1-.4*PB.give;   // so do your own, by less
+    else if(this.loop&&!this.voiceRole&&!S_quiet())duck*=1-.45*PB.give;   // even what you are looking for makes room for words                           // ambience steps back while someone speaks
     this.duck=duck;g*=duck;
     // very close sounds sit just off the head, never inside it
     const m = Math.max(d, .35), k = m < 1 && !this.pan.pb3d ? 1 / m : 1, t = device.currentTime, tc = snap ? 0 : .025;
@@ -892,7 +895,7 @@ function busTarget(param,value,tc){
   param.setTargetAtTime(value,ctx.currentTime,tc);
   if(row){row.value=value;row.tc=tc;}else busTargets.set(param,{value,tc});
 }
-function prepareSpeech(seconds=.12){if(!ctx)return;PB.focus=Math.max(PB.focus,.75);PB.focusEnd=Math.max(PB.focusEnd,now()+seconds);busTarget(worldG.gain,.44-.17*levels.clarity,.034);busTarget(ambientRoomGain.gain,levels.ambience*(.44-.17*levels.clarity)*world.gain.value,.034);busTarget(musicSpeech.gain,.53-.22*levels.clarity,.034);}
+function prepareSpeech(seconds=.12){if(!ctx)return;PB.focus=Math.max(PB.focus,.75);PB.focusEnd=Math.max(PB.focusEnd,now()+seconds);const low=1-(.56+.17*levels.clarity)*giving();busTarget(worldG.gain,low,.034);busTarget(ambientRoomGain.gain,levels.ambience*low*world.gain.value,.034);busTarget(musicSpeech.gain,.53-.22*levels.clarity,.034);}
 
 // ---- time: scenes wait on the audio clock, so pausing the sound pauses the story
 function wait(s) {
@@ -911,9 +914,10 @@ function frame() {
   for (const f of [...ticks]) f(dt, t);
   const z = PB.zoomOn ? 1 : 0; PB.zoom += clamp(z - PB.zoom, -dt * 4, dt * 4);
   PB.focus += clamp((t < PB.focusEnd ? 1 : 0) - PB.focus, -dt * 2.2, dt * 6);
+  PB.give = PB.focus*giving();
   // PB.memory: Mother is speaking, so the place you are really in goes dull and far off
   mem+=clamp((PB.memory?1:0)-mem,-dt*1.1,dt*1.8);
-  const worldTone=20000*Math.pow(420/20000,Math.max(PB.zoom,mem*.95)),worldFocus=(1-.6*mem)*(1-.45*PB.zoom)*(1-(.55+.19*levels.clarity)*PB.focus)*(1-.09*levels.clarity);
+  const worldTone=20000*Math.pow(420/20000,Math.max(PB.zoom,mem*.95)),worldFocus=(1-.6*mem)*(1-.45*PB.zoom)*(1-(.55+.19*levels.clarity)*PB.give)*(1-.09*levels.clarity);
   busTarget(worldLP.frequency,worldTone,.03);
   busTarget(worldG.gain,worldFocus,.03);
   // One shared wet convolver, but a separate world send filter/fader before
@@ -934,7 +938,7 @@ function frame() {
 requestAnimationFrame(frame);
 function cancel(immediate=false) { run++; pinned=new Set();pruneRaw(); variationState.clear(); for (const w of [...waits]) { waits.delete(w); w.ok(); } ticks.clear(); PB.memory=false; if(immediate){for(const s of [...srcs])s.cut();}else silence(.1); PB.zoomOn = false; PB.focusEnd = 0; PB.focus = 0; PB.map=null; PB.acoustics?.leave(); }
 
-Object.assign(PB, { start, resumeAudio, reconnectAudio, freezeGame, thawGame, isFrozen, prepareSpeech, busy: () => waits.size > 0, setRoom, setLevels, need, fetchAll, play, silence, wait, until, cancel, Stop, me, rel, clamp, rnd, pick, ticks, srcs, now,
+Object.assign(PB, { giving, start, resumeAudio, reconnectAudio, freezeGame, thawGame, isFrozen, prepareSpeech, busy: () => waits.size > 0, setRoom, setLevels, need, fetchAll, play, silence, wait, until, cancel, Stop, me, rel, clamp, rnd, pick, ticks, srcs, now,
   mixSnapshot:()=>({voiceFocus:PB.focus,scoreVoiceGain:musicSpeech?.gain?.value??1,scoreSceneGain:music?.gain?.value??.5,playerMusic:levels.music,worldSpeechGain:worldG?.gain?.value??1,ambientWetGain:ambientRoomGain?.gain?.value??1,clarity:levels.clarity,renderTrimDb:-2.5}),
   // Diagnostic hash of actual sampled impulse data, computed only on explicit QA request.
   roomFingerprint:()=>{if(!room?.buffer)return null;let h=2166136261;for(let i=0;i<room.buffer.numberOfChannels;i++){const a=room.buffer.getChannelData(i);for(let j=0;j<a.length;j+=127)h=Math.imul(h^Math.round(a[j]*1000000),16777619)>>>0;}return {length:room.buffer.length,hash:h};},
