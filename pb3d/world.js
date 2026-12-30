@@ -249,6 +249,8 @@ const PBSpace=(()=>{
        links: {o: the thing, a: where the path meets it, b: where it leaves it}. stays: leave it in, though the line may just clear it. odd: the path goes a silly way round, so use it only if there is no other */
     #veer(air,p,m,n,o,x){if(!m)return;const u=x?'x':'z',w=x?'z':'x',t=n[w]-p[w],c=(t>-1e-6&&t<1e-6)?p[u]:p[u]+(n[u]-p[u])*clamp((o.mid-p[w])/t,0,1),s=m[u]<(o.span[0]+o.span[1])/2?1:-1,on=clamp((s>0?o.span[1]-c:c-o.span[0])/.3,0,1);if((c-m[u])*s<=0||!on)return;const r=hyp(p.x-m.x,p.z-m.z)+hyp(n.x-m.x,n.z-m.z)-hyp(p.x-n.x,p.z-n.z),more=r>0?r:0;for(let i=0;i<3;i++){const v=air[i]+on*10*Math.log10(1+40*more*F[i]/343);air[i]=v<34?v:34}}
     #along(a,links,b,all){if(!links.length)return{loss:[0,0,0],odd:0,turns:[],far:null,near:[]};
+      /* a door leaf swinging out of its frame is there by degrees. Until it is, a way round it is part the way without it */for(let i=0;i<links.length;i++){const l=links[i],k=l.o.leaf&&!l.swung?l.o.part??1:1;if(!(k<1))continue;const o=this.#along(a,links.filter(m=>m!==l),b,all),w=this.#along(a,links.map(m=>m===l?{...m,swung:true}:m),b,all),part=(v,k)=>{const t=[v[0]*k,v[1]*k,v[2]*k];if(v.body!==undefined)t.body=v.body;return t};
+        w.loss=w.loss.map((v,j)=>v*k+o.loss[j]*(1-k));w.turns=[...w.turns.map(v=>part(v,k)),...o.turns.map(v=>part(v,1-k))];return w}
       if(links.length>1)links=this.#faces(a,links,b);
       const L=[];for(let i=0,n=links.length;i<n;i++)if(!links[i].o.bare)L.push(links[i]);
       let only=null,rim=null,near=null,leaf0=0,leaf1=0,leaf2=0,odd=0,far=null;
@@ -278,7 +280,7 @@ const PBSpace=(()=>{
               const v0=(1-t)*a0+t*(u0>0?u0:0),v1=(1-t)*a1+t*(u1>0?u1:0),v2=(1-t)*a2+t*(p2>u2?p2:u2);
               if(met){if(v0>s0)s0=v0;if(v1>s1)s1=v1;if(v2>s2)s2=v2}else{s0=v0;s1=v1;s2=v2;met=true}}}}
           const v=[clamp(-10*Math.log10(10**(-s0/10)+(1-once)*10**(-(over[0]+x0)/10)+1e-9),0,s0),clamp(-10*Math.log10(10**(-s1/10)+(1-once)*10**(-(over[1]+x1)/10)+1e-9),0,s1),clamp(-10*Math.log10(10**(-s2/10)+10**(-(over[2]+x2)/10)+1e-9),0,s2)];v.body=edge.body;tv=v}
-        turns.push(tv);if(o.loss){loss[0]+=o.loss[0];loss[1]+=o.loss[1];loss[2]+=o.loss[2]}}
+        if(l.swung){/* all of it here: what is there by degrees was seen to above */const k=1/o.part,t=[tv[0]*k,tv[1]*k,tv[2]*k];if(tv.body!==undefined)t.body=tv.body;tv=t}turns.push(tv);if(o.loss){loss[0]+=o.loss[0];loss[1]+=o.loss[1];loss[2]+=o.loss[2]}}
       if(!far&&only){let hasDoor=false;if(all&&odd<9)for(let j=0,m=links.length;j<m;j++)if(links[j].o.span&&!links[j].o.bare){hasDoor=true;break}
         for(let j=0;j<only.length;j++){const l=only[j],at=links.indexOf(l);let i=0;/* where it stands along the way, and not how far off it is: a pillar past a doorway can be nearer than the doorway */while(i<L.length&&links.indexOf(L[i])<at)i++;const p=i?L[i-1].b:a,n=i<L.length?L[i].a:b;turns.push(this.#bend(p,l.o,n));if(hasDoor){const br=this.#brush(p,n,links);for(let k=0;k<br.length;k++)if(!br[k][0].wall)turns.push(br[k][1])}}}
       if(rim)for(let j=0;j<rim.length;j++)turns.push(rim[j]);return{loss,odd,turns,far,near:near||[]}}
