@@ -10,7 +10,7 @@ const room=(a,rev,floor,wall='stone',air)=>({...a,rev,floor,wall,...(air?{air}:{
 S.push({title:'The undercroft',id:0,make(){
   /* Cellars under the Church's bell, where the people who ring it sleep with wax in their ears.
      A voice; walking to it; a wall in the way of it; finding the way round with no help; a click, in a small room and a huge one; a door open a crack; and only then somebody whistling. */
-  const L={stones:0,start:[0,.6,PI/2],radio:'warm',guide:[.75,.6],end:{x:-66,z:-80,room:'stairs'},
+  const L={stones:0,start:[0,.6,PI/2],radio:'warm',say:.32,speakUp:1.33,/* these are the biggest, hardest rooms, and their ring blurs his words */guide:[.75,.6],end:{x:-66,z:-80,room:'stairs'},
     rooms:{dorm:room(box(-5,5,-17,2.2),'dorm','wood'),lobby:room(box(5,9,-20,-11),'cell','stone'),
       refectory:room(box(3,21,-29,-20),'hall','stone'),servery:room(box(3,21,-38,-29),'hall','stone'),kitchen:room(box(-3,14,-43,-38),'tile','tile','tile'),scullery:room(box(-3,14,-48.5,-43),'tile','tile','tile'),wash:room(box(-3,14,-54,-48.5),'tile','tile','tile'),
       neck:room(box(-1.4,1.4,-64,-54),'cell','stone'),vault:room(box(-17,13,-100,-64),'undercroft','stone'),
