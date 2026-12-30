@@ -1312,3 +1312,72 @@ API int room_run(int id) {
   r->blk++;
   return 1;
 }
+
+/* ---- What a sound sends into a room. Each used to be seven of the browser's own nodes (a filter, a loudness, a delay, and a loudness and a side for each pair
+   of places); here all of a room's are added up in one go. It gives what those nodes gave: the filter follows its control once a block, everything else
+   glides sample by sample, worked out exactly every 32 samples and drawn straight between. */
+#define SENDS 96
+#define DLEN 4096                           /* .06 s at 48000 is 2880 */
+typedef struct { double v, to, k; } Glide;   /* where it is, where it is going, and how much of the way is left after 32 samples */
+typedef struct { int on, wr, quiet, fresh; Glide c[7]; float g[5], dl, lastf; double b0, b1, b2, a1, a2, x1, x2, y1, y2; float line[DLEN]; } Send;
+enum { S_GAIN, S_WAIT, S_CUT, S_G0, S_P0, S_G1, S_P1 };
+static Send sends[SENDS]; static float s_rate = 48000;
+API float s_in[B];
+API int send_open(float rate) {
+  s_rate = rate;
+  for (int i = 0; i < SENDS; i++) if (!sends[i].on) { memset(&sends[i], 0, sizeof(Send)); sends[i].on = 1; sends[i].quiet = 1 << 20; sends[i].fresh = 1; sends[i].lastf = -1; sends[i].c[S_CUT].v = sends[i].c[S_CUT].to = 20000; return i; }
+  return -1;
+}
+API void send_close(int i) { if (i >= 0 && i < SENDS) sends[i].on = 0; }
+/* secs 0: at once. Otherwise that much of the way (as setTargetAtTime counts it) */
+API void send_set(int i, int which, float v, float secs) {
+  if (i < 0 || i >= SENDS || !sends[i].on) return;
+  Glide *c = &sends[i].c[which]; c->to = v;
+  if (secs <= 0) { if (c->v != v) sends[i].fresh = 1; c->v = v; c->k = 0; } else c->k = exp(-32.0 / (secs * s_rate));
+}
+static void send_gains(const Send *s, float *g, float *d) {
+  double a = s->c[S_GAIN].v, a0 = a * s->c[S_G0].v, a1 = a * s->c[S_G1].v, p0 = s->c[S_P0].v, p1 = s->c[S_P1].v;
+  p0 = (p0 < -1 ? -1 : p0 > 1 ? 1 : p0) + 1; p1 = (p1 < -1 ? -1 : p1 > 1 ? 1 : p1) + 1;
+  g[0] = (float)(a0 * cos(p0 * PI_D / 4)); g[1] = (float)(a0 * sin(p0 * PI_D / 4)); g[2] = (float)(a1 * cos(p1 * PI_D / 4)); g[3] = (float)(a1 * sin(p1 * PI_D / 4)); g[4] = (float)a;
+  *d = (float)(s->c[S_WAIT].v * s_rate); if (*d < 0) *d = 0; if (*d > DLEN - B - 2) *d = DLEN - B - 2;
+}
+/* adds s_in, by way of send i, to the five inputs of the room about to run. pairs: 1 leaves the second pair of places out. Returns 1 if there was anything */
+API int send_run(int i, int silent, int pairs) {
+  if (i < 0 || i >= SENDS || !sends[i].on) return 0;
+  Send *s = &sends[i]; float g0[5], d0;
+  if (s->quiet > (1 << 19)) { send_gains(s, s->g, &s->dl); }                      /* the first block: start from what it was told */
+  if (silent) { if (s->quiet < (1 << 20)) s->quiet += B; } else s->quiet = 0;
+  int run = s->quiet <= DLEN;                                                      /* rung out: only the controls go on */
+  double f = s->c[S_CUT].v / (s_rate * .5);
+  if (run && (float)f != s->lastf) { s->lastf = (float)f;
+    if (f >= 1) { s->b0 = 1; s->b1 = s->b2 = s->a1 = s->a2 = 0; }
+    else { double w = PI_D * (f < 0 ? 0 : f), al = sin(w) / (2 * 0.70794578438413791), c = cos(w), k = 1 / (1 + al); s->b1 = (1 - c) * k; s->b0 = s->b2 = s->b1 * .5; s->a1 = -2 * c * k; s->a2 = (1 - al) * k; } } /* Q -3 dB */
+  float y[B];
+  if (run) {
+    /* from its own last two in and last two out, as the browser's does it: any other way sounds different while the filter moves */
+    double x1 = s->x1, x2 = s->x2, y1 = s->y1, y2 = s->y2, b0 = s->b0, b1 = s->b1, b2 = s->b2, a1 = s->a1, a2 = s->a2;
+    for (int n = 0; n < B; n++) { double x = silent ? 0 : s_in[n], o = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = o; y[n] = (float)o; }
+    if (silent && fabs(y1) + fabs(y2) < 1e-15) y1 = y2 = 0;
+    s->x1 = x1; s->x2 = x2; s->y1 = y1; s->y2 = y2;
+    for (int n = 0; n < B; n++) s->line[(s->wr + n) & (DLEN - 1)] = y[n];
+  }
+  for (int q = 0; q < B; q += 32) {
+    memcpy(g0, s->g, sizeof g0); d0 = s->dl; int moved = 0;
+    for (int k = 0; k < 7; k++) { Glide *c = &s->c[k]; if (c->v != c->to) { moved |= k != S_CUT; c->v = c->to + (c->v - c->to) * c->k; if (fabs(c->v - c->to) < 1e-7 * (1 + fabs(c->to))) c->v = c->to; } }
+    if (moved || s->fresh) { send_gains(s, s->g, &s->dl); s->fresh = moved; }
+    if (!run) continue;
+    float o[32]; const float d1 = s->dl; 
+    if (d0 == d1 && d0 == (int)d0) { int at = s->wr + q - (int)d0; for (int n = 0; n < 32; n++) o[n] = s->line[(at + n) & (DLEN - 1)]; }
+    else for (int n = 0; n < 32; n++) { float d = d0 + (d1 - d0) * (n + 1) / 32; int w = (int)d; float u = d - w; int at = s->wr + q + n - w; o[n] = s->line[at & (DLEN - 1)] * (1 - u) + s->line[(at - 1) & (DLEN - 1)] * u; }
+    for (int c = 0; c < 5; c++) { if (pairs == 1 && (c == 2 || c == 3)) continue; float a = g0[c], b = (s->g[c] - a) / 32; if (a == 0 && b == 0) continue;
+      f4 va = { a + b, a + 2 * b, a + 3 * b, a + 4 * b }, vb = { 4 * b, 4 * b, 4 * b, 4 * b }; float *t = in + c * B + q; for (int n = 0; n < 32; n += 4) { S4(t + n, L4(t + n) + L4(o + n) * va); va += vb; } }
+  }
+  if (run) s->wr = (s->wr + B) & (DLEN - 1);
+  return run;
+}
+/* the room was not being played for so many blocks: what was gliding has got that much further, and what was waiting has gone */
+API void send_skip(int i, int blocks) {
+  if (i < 0 || i >= SENDS || !sends[i].on) return;
+  Send *s = &sends[i]; for (int k = 0; k < 7; k++) { Glide *c = &s->c[k]; c->v = c->to + (c->v - c->to) * pow(c->k, 4.0 * blocks); }
+  memset(s->line, 0, sizeof s->line); s->x1 = s->x2 = s->y1 = s->y2 = 0; s->quiet = 1 << 20; s->fresh = 1;
+}

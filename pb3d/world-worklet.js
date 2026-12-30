@@ -23,12 +23,18 @@ registerProcessor('world-tank',Tank);
    Inputs: the first two places, the other two, and the sound itself for the end. All rooms share one memory. A room plays from the block it is made in, and the rest of it is taken in while it plays, always ahead of when it is needed */
 let LATE=null,turn=-1,left=0;
 class Late extends AudioWorkletProcessor{
-  constructor(o){super();const {wasm,parts,late}=o.processorOptions;if(!LATE){const m=new WebAssembly.Instance(new WebAssembly.Module(wasm),{}).exports;m._initialize?.();m.tails_init();LATE={m,of:null,see(){if(this.of!==m.memory.buffer){const b=this.of=m.memory.buffer,F=(p,n)=>new Float32Array(b,p.value,n);this.in=F(m.in,640);this.out=F(m.out,256);this.ir=F(m.ir_in,16384);this.info=new Int32Array(b,m.load_info.value,4)}return this}}}
-    this.m=LATE.m;this.parts=parts;this.id=this.m.room_open(...[0,1,2,3,4].map(i=>parts[i]?.[0].length||0),late);this.take(1e3,1024);this.port.onmessage=()=>{if(!this.end)this.m.room_close(this.id);this.end=1}}
+  constructor(o){super();const {wasm,parts,late}=o.processorOptions;if(!LATE){const m=new WebAssembly.Instance(new WebAssembly.Module(wasm),{}).exports;m._initialize?.();m.tails_init();LATE={m,of:null,see(){if(this.of!==m.memory.buffer){const b=this.of=m.memory.buffer,F=(p,n)=>new Float32Array(b,p.value,n);this.in=F(m.in,640);this.out=F(m.out,256);this.s=F(m.s_in,128);this.ir=F(m.ir_in,16384);this.info=new Int32Array(b,m.load_info.value,4)}return this}}}
+    this.m=LATE.m;this.parts=parts;this.id=this.m.room_open(...[0,1,2,3,4].map(i=>parts[i]?.[0].length||0),late);this.take(1e3,1024);this.sends=Array(Math.max(0,(o.numberOfInputs||4)-4)).fill(-1);this.pairs=2;this.at=-1;this.lane=0;
+    /* 1: the room is done with. 2: one pair of places will do. 3: both */
+    this.port.onmessage=({data:d})=>{if(d>1){this.pairs=d-1;return}if(!this.end){for(const s of this.sends)this.m.send_close(s);this.m.room_close(this.id)}this.end=1}}
+  /* what the page has to say about the sounds going in, eight samples each: a 1024th of 1 + 2 x those that change at once + 256 if it is new, or 512 if it is done with, and then where the seven controls are to go, the filter's in units of 24 kHz (see Feed in world.js) */
+  told(c){const {m,sends:S}=this;for(let q=0,k=this.lane;q<c.length;q++){const l=(k+q)%c.length,x=c[l];for(let n=0;n<S.length;n++){const f=Math.round(x[n*8]*1024);if(!f)continue;this.lane=(l+1)%c.length;if(f>=512){m.send_close(S[n]);S[n]=-1;continue}
+    if(f>=256){m.send_close(S[n]);S[n]=m.send_open(sampleRate)}const snap=f>>1&127;for(let i=0;i<7;i++)m.send_set(S[n],i,x[n*8+1+i]*(i===2?24000:1),snap>>i&1?0:.028)}}}
   /* take in up to so many pieces, stopping at any that starts later than `far` */
   take(n,far=1e9){const {m,id,parts}=this,{info,ir}=LATE.see();while(n-->0){if(!m.room_load_next(id)){this.parts=null;return}const [c,at,k]=info;if(at>=far)return;if(k)for(let e=0;e<2;e++){const x=parts[c][e],a=Math.max(0,-at),b=Math.min(k,x.length-at);ir.fill(0,e*k,e*k+k);if(b>a)ir.set(x.subarray(at+a,at+b),e*k+a)}m.room_load_step(id)}}
-  process([p,q,d],[o]){if(this.end)return false;const {m,id}=this,L=LATE.see(),x=L.in;let on=false;for(let i=0;i<4;i++){const c=(i<2?p:q)[i&1];if(c){x.set(c,i*128);on=true}else x.fill(0,i*128,i*128+128)}
+  process(I,[o]){if(this.end)return false;const [p,q,d]=I;const {m,id}=this,L=LATE.see(),x=L.in;let on=false;for(let i=0;i<4;i++){const c=(i<2?p:q)[i&1];if(c||(i<2?p:q)[0]){x.set(c||(i<2?p:q)[0],i*128);on=true}else x.fill(0,i*128,i*128+128)}
     if(d[0]){const a=d[0],b=d[1]||a;for(let n=0;n<128;n++)x[512+n]=.5*(a[n]+b[n]);on=true}else x.fill(0,512,640);
+    if(I[3]?.[0])this.told(I[3]);const S=this.sends,gone=this.at<0?0:(currentFrame-this.at)/128-1;this.at=currentFrame;for(let n=0;n<S.length;n++)if(S[n]>=0){if(gone>1)m.send_skip(S[n],gone);const c=I[n+4];if(c&&c[0]){L.s.set(c[0]);on=true}if(m.send_run(S[n],c&&c[0]?0:1,this.pairs))on=true}
     if(this.parts){if(turn!==currentFrame){turn=currentFrame;left=2}if(on)this.take(4);else if(left>0){left--;this.take(1)}while(this.parts&&m.room_need(id))this.take(1)}
     if(m.room_run(id)){const y=L.out;o[0].set(y.subarray(0,128));o[1].set(y.subarray(128))}return true}
 }
