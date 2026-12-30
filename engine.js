@@ -561,7 +561,7 @@ class Src {
       s.buffer=b;s.playbackRate.value=this.rate;
       s.onended=()=>{if(this.s===s)this.dispose();};
     }
-    if (this.loop&&!origin) { s.loop = true; if (P) { s.loopStart = .12; s.loopEnd = .12 + P; } }
+    if (this.loop&&!origin) { s.loop = true; if (P) { const whole = b.duration < .12 + P; s.loopStart = whole ? 0 : .12; s.loopEnd = whole ? b.duration : .12 + P; } }
     this.vol = ctx.createGain();
     // Actor recordings remain clean originals. The acoustic channel carries
     // character: near earpiece, a far wall loudspeaker, or a physical tape.
