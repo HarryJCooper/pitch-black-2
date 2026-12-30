@@ -884,7 +884,7 @@ const PBWorld=(()=>{
     for(let i=0;i<n;i++){let l=0,q=0,u=0,m=0;const a=i*h+Math.max(0,(h-few-lead)>>1),z=Math.min(d.length,a+few+lead);for(let j=a;j<z;j++){l+=kl*(d[j]-l);q+=kh*(l-q);if(j>=a+lead){u+=(l-q)**2;m++}}e[i]=m?u/m:0;top=Math.max(top,e[i])}
     let u=0,m=0;for(const x of e)if(x>top*.02){u+=x;m++}v={e,usual:m?u/m:0,secs:b.duration};known.set(b,v);return v}
   /* The strongest a loop gets over .4 s, as a room's ring would smear it, and the faintest it ever falls to over .1 s, each below 500 Hz, up to 4 kHz and above. A long loop is gone through a little each frame, and until that is done it hides nothing and nothing hides it */
-  const ranges=new WeakMap;function range(b){let v=ranges.get(b);if(!v)ranges.set(b,v={i:0,l:0,q:0,w:[],done:false,top:[0,0,0],low:[0,0,0]});if(v.done||b.numberOfChannels>1)return v;const sr=b.sampleRate,d=b.getChannelData(0),h=Math.round(.1*sr),kl=1-Math.exp(-2*Math.PI*4000/sr),kh=1-Math.exp(-2*Math.PI*500/sr);let {i,l,q}=v;
+  const ranges=new WeakMap;function range(b,rate=1){let all=ranges.get(b);if(!all)ranges.set(b,all=new Map);let v=all.get(rate);if(!v)all.set(rate,v={i:0,l:0,q:0,w:[],done:false,top:[0,0,0],low:[0,0,0]});if(v.done||b.numberOfChannels>1)return v;const sr=b.sampleRate*rate,d=b.getChannelData(0),h=Math.round(.1*sr),kl=1-Math.exp(-2*Math.PI*4000/sr),kh=1-Math.exp(-2*Math.PI*500/sr);let {i,l,q}=v;
     for(let n=0;n<20&&i+h<=d.length;n++){let x=0,y=0,z=0;for(const e=i+h;i<e;i++){const a=d[i];l+=kl*(a-l);q+=kh*(l-q);x+=q*q;y+=(l-q)**2;z+=(a-l)**2}v.w.push([x/h,y/h,z/h])}
     v.i=i;v.l=l;v.q=q;if(i+h>d.length){const W=v.w,N=W.length;v.done=N>3;for(let k=0;k<3&&v.done;k++){v.low[k]=W.reduce((a,x)=>Math.min(a,x[k]),1/0);for(let j=0;j<N;j++)v.top[k]=Math.max(v.top[k],(W[j][k]+W[(j+1)%N][k]+W[(j+2)%N][k]+W[(j+3)%N][k])/4)}v.w=v.done?null:[];if(!v.done)v.i=1e12}return v}
   /* Asked for at this very instant, about one sound in twenty lost its first few thousandths of a second: the browser began it before all it runs through was in place (found by the sound tools, soundcheck/onset.cjs). 12 ms ahead none did. Drawn up offline there is nothing to wait for */
@@ -1096,10 +1096,10 @@ const PBWorld=(()=>{
     needed(r){return!this.ways||!this.here||this.ways.has(r)||this.ringing(r)>QUIET*2&&!(r!==this.here&&this.hushed?.has(r)&&this.pushed(r))}
     isCoupled(from,to){return!!this.coupled.get(from)?.has(to)}
     /* a loop whose strength is known for good */
-    even(s){const b=s.loop&&!s.ended&&!s.going&&(!s.follow||s.mine)&&!((s.rate||1)>1.25||(s.rate||1)<.8)&&clipOf(s);if(!b)return null;const v=range(b);return v.done?v:null}
+    even(s){const b=s.loop&&!s.ended&&!s.going&&(!s.follow||s.mine)&&clipOf(s);if(!b)return null;const v=range(b,Math.round(clamp(s.rate||1,.25,4)*20)/20);return v.done?v:null}
     /* what steady sounds put at your ears at their faintest, in three bands: running water, rain, a river. Counted short wherever there is doubt */
-    steady(){const o=[0,0,0],E=this.here.E;for(const s of this.sources){const v=this.even(s);if(!v)continue;const g=(s.g*(s.give.gain.want??1))**2,a=s.now?.air||s.now?.wall,p=s.mine?1/Math.max(.5,Math.hypot(s.mine.x,s.mine.y,s.mine.z)):s.plainly||0,w=s.mine||s.home===this.here?s.sends.get(this.here)?.gain.want||0:0;
-      for(let k=0;k<3;k++)o[k]+=v.low[k]*g*((p*(s.mine||!a?1:db(Math.max(0,a.loss[k]-a.loss[1]))))**2+w*w*E[k])}return o}
+    steady(){const o=[0,0,0],E=this.here.E;for(const s of this.sources){const v=this.even(s);if(!v)continue;const g=(s.g*(s.give.gain.want??1))**2,a=s.now?.air||s.now?.wall,p=s.mine?1/Math.max(.5,Math.hypot(s.mine.x,s.mine.y,s.mine.z)):s.plainly||0,w=s.sends.get(this.here)?.gain.want||0,near=s.mine||s.home===this.here,lost=k=>!a?1:db(Math.max(0,a.loss[k]-a.loss[1]));
+      for(let k=0;k<3;k++)o[k]+=v.low[k]*g*((p*(s.mine?1:lost(k)))**2+(w*(near?1:lost(k)))**2*E[k])}return o}
     /* the most a room is rung by the loops in it. Nothing if anything else sounded there and may still ring */
     pushed(h){const o=[0,0,0];for(const s of this.sources){if(s.mine?h!==this.here:s.home!==h)continue;const v=this.even(s);if(!v){if((s.sends.get(h)?.gain.want??1)>QUIET){this.room(h).odd=this.turn}continue}const g=(s.g*(s.sends.get(h)?.gain.want||0))**2;for(let k=0;k<3;k++)o[k]+=v.top[k]*g}
       const q=this.rooms.get(h)?.odd;return q!==undefined&&this.turn-q<(Math.max(...h.T)+.5)*(this.fps||60)?null:o}
