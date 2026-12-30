@@ -10,6 +10,9 @@
 'use strict';
 (()=>{
   /* the same as in world.js: Safari's engine forgets where a volume is heading unless the node points to it */
+  /* The engine draws a ringing room out by up to a third, to set it apart. Harry found big echoes heavy, so here a room rings
+     for as long as it was traced to. Dry ones are still made a little drier. */
+  PBSpace.WIDE[1]=0;
   const held=n=>{n.held=[n.gain,n.frequency,n.positionX,n.positionY,n.positionZ];return n;};
   const CHAPTERS={nave:true,crypt:true,bells:true,ground:true};
   const KEY='pbcommercial.oldsound',{db}=PBSpace,{cutoff}=PBWorld,clamp=PB.clamp;
