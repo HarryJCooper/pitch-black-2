@@ -13,7 +13,7 @@ struct GameView: UIViewRepresentable {
         let c = WKWebViewConfiguration()
         // Diagnostic launches exercise actual gameplay in an isolated store.
         // A stopped test must not replace the player’s campaign or preferences.
-        if SelfTest.transitionPerf || SelfTest.perf { c.websiteDataStore = .nonPersistent() }
+        if SelfTest.transitionPerf || SelfTest.perf || SelfTest.phoneCheck { c.websiteDataStore = .nonPersistent() }
         c.setURLSchemeHandler(BundleFiles(), forURLScheme: "pitchblack")
         c.allowsInlineMediaPlayback = true
         c.mediaTypesRequiringUserActionForPlayback = []
