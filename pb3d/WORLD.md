@@ -195,7 +195,7 @@ Real effects, exaggerated by `push` like everything else. Guards are fooled by t
 | In the scene | What it does |
 |---|---|
 | room `dead: true` | No echo at all. Nothing comes back, not even from your own feet |
-| room `tank: true`, or `[bass, middle, treble]` seconds | Rings for a quarter of a minute and fills up with whatever you do. Costs less than an ordinary church |
+| room `tank: true`, or `[bass, middle, treble]` seconds | Rings for a quarter of a minute and fills up with whatever you do. Costs less than an ordinary church. At `push: 1` it is held up to 6 dB lower than it would be (2.43), as traced stone rooms are |
 | room `carry: 1` | Still water on a cold night: a voice 200 m off is small, clear and dry. `-1` is a hot day, when it can't be heard. `world.carry(room, v)` changes it as you go |
 | `curves: [{x, z, r}]` | A whispering wall. Within a metre of it, whoever is against it anywhere else is close, and so are you to them. Give the room `round: true` so its walls are where the curve is |
 | `domes: [{x, z, r}]` | What is said at one spot lands at the same distance on the other side of the middle |

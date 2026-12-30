@@ -100,7 +100,7 @@ S.push({title:'Under the boards',id:1,make(){
     doors:[{a:'landing',b:'press',x:0,z:-5,dir:'ns',w:1.8},{a:'press',b:'steps',x:0,z:-27,dir:'ns',w:1.8},{a:'steps',b:'beds',x:0,z:-39,dir:'ns',w:1.8},{a:'beds',b:'loft',x:0,z:-61,dir:'ns',w:1.8}],
     props:[{...box(-4.6,-3.4,-13,-9),mat:'wood',high:1.6},{...box(2,3.2,-17,-12),mat:'wood',high:1.6},{...box(-5,-1.6,-21.6,-20.4),mat:'soft',high:2.4}],
     patches:[{...box(5,8,-27,-5),floor:'soft'}],
-    sounds:[{n:'rain_glass',x:7.8,z:-10,y:.4,g:.75,ref:3.4,width:4},{n:'rain_glass',x:7.8,z:-22,y:.4,g:.75,ref:3.4,width:4},{n:'rain_glass',x:-7.8,z:-44,y:.4,g:.55,ref:3.4,width:4},{n:'rain_glass',x:7.8,z:-56,y:.4,g:.55,ref:3.4,width:4},{n:'gust',x:0,z:-66,y:.6,g:.25,ref:4},{n:'sleeper1',x:6,z:-55,y:-1,g:.5,ref:2},{n:'sleeper0',x:-6,z:-47,y:-1,g:.5,ref:2}],
+    sounds:[{/* slow, heavy drops: the first place has no rain, and the yard's is lighter */n:'rain_glass',rate:.62,x:7.8,z:-10,y:.4,g:.825,ref:3.4,width:4},{n:'rain_glass',rate:.62,x:7.8,z:-22,y:.4,g:.825,ref:3.4,width:4},{n:'rain_glass',rate:.62,x:-7.8,z:-44,y:.4,g:.605,ref:3.4,width:4},{n:'rain_glass',rate:.62,x:7.8,z:-56,y:.4,g:.605,ref:3.4,width:4},{n:'gust',x:0,z:-66,y:.6,g:.25,ref:4},{n:'sleeper1',x:6,z:-55,y:-1,g:.5,ref:2},{n:'sleeper0',x:-6,z:-47,y:-1,g:.5,ref:2}],
     items:[],guards:[{id:'pike',who:'pike',x:5,z:-43,off:true,keys:1,air:'wa',loud:1.7,tread:1.25,mutter:['pk_u2','pk_u1'],speed:.9,ears:1,route:[{x:-5,z:-43},{x:5,z:-48},{x:-5,z:-53},{x:5,z:-58},{x:-5,z:-58},{x:5,z:-53},{x:-5,z:-48},{x:5,z:-43}],wait:[2.6,4.6]}],
     checks:[[0,1,0]],look:{press:[[5.6,-9]],beds:[[-4,-49]]}};
   L.hint=(g,hide)=>g.w.me.room==='press'&&g.G.pike.room==='beds'?'u_walk':hide?'h_wait':!g.open()?'h_dull':g.cycle(['o_here','o_here2']);
@@ -132,7 +132,7 @@ S.push({title:'The yard',id:2,make(){
     patches:[{...box(-16,-4,-44,-32),floor:'mud'},{...box(6,18,-14,-5),floor:'grit'}],
     sounds:[{n:'water_run',x:-14.6,z:-13,y:-.8,g:.6,ref:3}],
     items:[{id:'gravel',x:9,z:-11,auto:true,stones:5,r:3,use(g){g.w.stones+=5;g.own('pebble_pouch',.8);}}],
-    guards:[{id:'moss',who:'moss',talks:[13,18],air:'dog',loud:1.1,tread:.8,x:8,z:-41,off:false,mutter:['ms_1','ms_2','ms_4','ms_5','ms_6','ms_3','ms_7'],speed:.8,ears:1,route:[{x:4.6,z:-41.6},{x:11.6,z:-41.6}],wait:[3,5],
+    guards:[{id:'moss',who:'moss',says:1.6,/* over the rain */talks:[13,18],air:'dog',loud:1.1,tread:.8,x:8,z:-41,off:false,mutter:['ms_1','ms_2','ms_4','ms_5','ms_6','ms_3','ms_7'],speed:.8,ears:1,route:[{x:4.6,z:-41.6},{x:11.6,z:-41.6}],wait:[3,5],
       bark:kind=>({huh:'ms_huh',no:'ms_no',stone:'ms_huh'})[kind],got:'ms_got'}],
     checks:[[0,1,0]],look:{yard:[[-9,-12],[4,-13]]}};
   L.onStone=(g,s)=>{L.thrown=(L.thrown||0)+1;if(hyp(s.x-g.G.moss.x,s.z-g.G.moss.z)<26){const D=g.G.moss.dog;g.fx('old_dog4',{follow:D,y:-.8,g:1.5,ref:4,delay:.35});g.fx('chain_handle2',{follow:D,y:-.8,g:.8,ref:3.6,delay:.2});}};
