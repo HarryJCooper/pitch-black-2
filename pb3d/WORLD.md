@@ -224,6 +224,7 @@ Real effects, exaggerated by `push` like everything else. Guards are fooled by t
 - `lasts: [nine seconds]` on a room, 63 Hz to 16 kHz, copies the decay of a real place. `out: [nine decibels]` says how much of each octave goes into the room; leave it alone for voices and steps.
 - Close sounds have a gap before the room answers, far ones none, and the room's answer falls slowly with distance.
 - Since 2.16 a room's own sound grows fuller in the bass within about a metre of a wall, and more so in a corner, as in life. Blind people find walls by it. It works on whatever is ringing, so give a room some steady sound of its own (`play` with `loop`) and the walls can be heard while standing still. Nothing to switch on.
+- `barriers` (from 2.44) is the same dial for what stands in the way only: walls, doors, corners, stairs, distance and a turned back. `PBWorld.create(ctx, {push: 1, barriers: 0})` leaves the rooms' sound as it is and lets everything in the way be as in life. Left out, it goes with `push`. A game that works out its own hearing with `new PBSpace.Space(map, 1)` gives it there too: `new PBSpace.Space(map, 1, 0)`.
 - `push: 0` is as in life, loudness of rooms included. Games use 1, where rooms are longer but quieter than life so that you can still tell where things are.
 - `PBWorld.version` names the engine. `realism/` scores it against measured rooms and lists what to do next. Take a new version only if its score is better.
 
