@@ -4,8 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
-extern float in[],out[],ir_in[],ears_ir[],dirs[];extern int load_info[];
-int dir_open(int,int,int,int,int),dir_run(int),room_load_next(int),room_load_step(int),room_need(int),room_pool_used(void),ears_run(float,float),room_open(int,int,int,int,int,int),room_run(int);void room_close(int),ears_set(void),dir_want(int,int);
+extern float n_in[],in[],out[],ir_in[],ears_ir[],dirs[];extern int load_info[];
+int dir_open(int,int,int,int,int),dir_run(int),room_load_next(int),room_load_step(int),room_need(int),room_pool_used(void),ears_run(float,float),room_open(int,int,int,int,int,int),room_run(int);void room_close(int),ears_set(void),dir_want(int,int),sound_run(int,int),sound_set(int,int,float,int),sound_close(int);int near_open(int,int),sound_open(int,int);
 static double rnd(void){return rand()/(double)RAND_MAX*2-1;}
 enum{NB=130,N=NB*128};
 int main(void){int bad=0,was=room_pool_used();
@@ -30,4 +30,13 @@ int main(void){int bad=0,was=room_pool_used();
   for(int k=0;k<300;k++)for(int q=0;q<2;q++){if(q)for(int i=0;i<6;i++)if(turns[i][0]==k)dir_want(id[1],turns[i][1]);memcpy(in,x[k],2048);memset(in+512,0,512);dir_run(id[q]);memcpy(y[q][k],dirs,4096);}
   double e[4]={0},a[4]={0},late=0,all=0;for(int k=0;k<300;k++)for(int p=0;p<4;p++){double u=0,v=0;for(int i=0;i<256;i++){double d=y[0][k][p*256+i]-y[1][k][p*256+i];u+=d*d;v+=y[0][k][p*256+i]*y[0][k][p*256+i];}if(!p){e[0]+=u;a[0]+=v;}if(p<3&&k>=280||k>=61+76&&k<140&&p<3){late+=u;all+=v;}}
   double A=10*log10(e[0]/a[0]+1e-30),Z=10*log10(late/(all+1e-9)+1e-30);int ok=A<-115&&Z<-115;printf("%s pairs left out and taken up again: the first pair %.0f dB, the rest once settled %.0f dB\n",ok?"ok  ":"FAIL",A,Z);bad|=!ok;room_close(id[0]);room_close(id[1]);}
+ /* and each sound's own answer: every pair is as a two-eared room with the same samples would be, answers and all (tests/late.c and the near tests stand behind those), while it all still loads */
+ for(int t=0;t<3;t++){int len=t==1?9000:t==2?3000:9600,P=t==1?3:4;static float h[4][4][2][9600];srand(11+t);for(int k=0;k<4;k++)for(int c=0;c<4;c++)for(int e=0;e<2;e++)for(int i=0;i<9600;i++)h[k][c][e][i]=i<len?rnd()*exp(-i/2500.):0;
+  int id[5],snd[5][3],pre[5];for(int k=0;k<t;k++)pre[k]=room_open(0,0,0,0,99,0);id[4]=dir_open(len,len,len,len,P);for(int k=0;k<P;k++)id[k]=room_open(len,len,len,len,0,0);double e[4]={0},a[4]={0},w=0;int late=0;
+  for(int k=0;k<5;k++)if(k==4||k<P){if(!near_open(id[k],48000))return puts("no answers"),1;for(int q=0;q<3;q++){snd[k][q]=sound_open(id[k],q==1);for(int i=0;i<10;i++)sound_set(snd[k][q],i,i==0||i==2?.7:i==1||i==3?.3-.2*q:i==6||i==9?1.4:3-q*2,1);}}
+  for(int b=0;b<420;b++){float x[3][128],o[4][256];int quiet=b>70&&b<200||b>300;for(int q=0;q<3;q++)for(int i=0;i<128;i++)x[q][i]=quiet?0:rnd();float y[512];for(int i=0;i<512;i++)y[i]=quiet||b%50>20?0:rnd();
+   for(int k=4;k>=0;k--)if(k==4||k<P){for(int j=0;(j<(k==4?6:4)||room_need(id[k]))&&room_load_next(id[k]);j++){if(k==4&&j>=6)late++;int c=load_info[0]%5,q=k==4?load_info[0]/5:k,s=load_info[1],n=load_info[2];if(n)for(int u=0;u<2;u++)for(int i=0;i<n;i++)ir_in[u*n+i]=s+i<len?h[q][c][u][s+i]:0;room_load_step(id[k]);}
+    for(int q=0;q<3;q++){if(b%7==q)for(int i=0;i<10;i++)sound_set(snd[k][q],i,(i==6||i==9?1:0)+.6*sin(b*.03+i),0);memcpy(n_in,x[q],512);sound_run(snd[k][q],quiet);}
+    memcpy(in,y,2048);memset(in+512,0,512);if(k<4){room_run(id[k]);memcpy(o[k],out,1024);for(int i=0;i<256;i++){double d=o[k][i]-dirs[k*256+i];e[k]+=d*d;a[k]+=o[k][i]*(double)o[k][i];}}else dir_run(id[4]);}}
+  for(int k=0;k<P;k++)w=fmax(w,e[k]/a[k]);double q=10*log10(w+1e-30);printf("%s answers, case %d: %d channels, the worst pair %.0f dB, %d pieces at the last moment\n",q<-110?"ok  ":"FAIL",t,2*P-1,q,late);bad|=!(q<-110);for(int k=0;k<5;k++)if(k==4||k<P)room_close(id[k]);for(int k=0;k<t;k++)room_close(pre[k]);}
  if(room_pool_used()!=was){printf("FAIL %d bytes left behind\n",room_pool_used()-was);bad=1;}return bad;}
