@@ -32,12 +32,18 @@ def captions(k):
             if c and '·' not in c and not c.startswith('Loading'):o.append([j['t'],None,c])
             p=c
     return o
+def where(k):                                              # the log's places are on the chapter's map; this gives how far each is from the player
+    S=[(j['t'],j['me']['x'],j['me']['z']) for l in open(D/f'{k}.log') if l[0]=='{' for j in [json.loads(l)] if j.get('me')]
+    def far(r,t):
+        if r[2]==0 and abs(r[3])<=2 or not S:return math.hypot(r[2],r[3])   # sounds of your own are logged as they sit round you
+        s=min(S,key=lambda s:abs(s[0]-t));return math.hypot(r[2]-s[1],r[3]-s[2])
+    return far
 BAND=[('rumble under 250 Hz',0,250),('250 to 1,000 Hz',250,1000),('1,000 to 3,000 Hz',1000,3000),('over 3,000 Hz',3000,20000)]
 n=0;tot=0
 for p in find(str(D)):
     talk.pacing(look(p.hear()));k=re.search(r'(\d+)\.pcm',str(p.file));k=k.group(1) if k else '?';b=p.b;tot+=len(p.words);H=[w for w in p.words if w[2]<U]
     if not H:continue
-    R=[r for r in map(json.loads,open(D/f'log-{k}.jsonl')) if r[1]!='MODE'];C=captions(k);off=getattr(p,'offset',0) or talk.align(p,[r[0] for r in R if not r[7]][:400])
+    R=[r for r in map(json.loads,open(D/f'log-{k}.jsonl')) if r[1]!='MODE'];Y=where(k);C=captions(k);off=getattr(p,'offset',0) or talk.align(p,[r[0] for r in R if not r[7]][:400])
     print(f'\n{p.name} (chapter {k})')
     for a,z,q in H:
         n+=1;f=np.arange(int(a*FPS),min(b.n,int(z*FPS)));near=np.arange(max(0,f[0]-200),min(b.n,f[-1]+200));near=near[~p.on[near]];S=b.m[f].mean(0);N=np.percentile(b.m[near],60,axis=0) if len(near)>25 else np.percentile(b.m[f],6,axis=0)
@@ -49,10 +55,10 @@ for p in find(str(D)):
             if r in V or r[1].startswith('v_'):continue
             end=1e9 if r[7] else r[0]+r[6]
             if r[0]+off<z and end+off>a:
-                g=level(r[1])*r[4]/max(1,math.hypot(r[2],r[3]));P[r[1]]=max(P.get(r[1],(0,))[0],g),r[7],math.hypot(r[2],r[3])
+                d=0 if r[5]=='bed' else Y(r,max(a-off,r[0]));g=level(r[1])*r[4]/max(1,d);P[r[1]]=max(P.get(r[1],(0,))[0],g),r[7],d
         c=[x[2] for x in C if x[0]<z+.5 and (x[1] or x[0]+6)>a-.5]
         print(f"  {mm(a)} to {mm(z)}  clear {q:.2f}  voice against the rest, dB, at 250-1,000 / 1,000-3,000 / over 3,000 Hz: {' / '.join(L)}")
         if c:print('     words: '+' | '.join(dict.fromkeys(c))[:260])
-        if V:print('     voice files: '+', '.join(f"{r[1]} ({math.hypot(r[2],r[3]):.0f} m, gain {r[4]:.2f})" for r in V[:5]))
+        if V:print('     voice files: '+', '.join(f"{r[1]} ({Y(r,r[0]):.0f} m, gain {r[4]:.2f})" for r in V[:5]))
         print('     playing: '+', '.join(f"{x} ({'loop, ' if v[1] else ''}{v[2]:.0f} m)" for x,v in sorted(P.items(),key=lambda x:-x[1][0])[:6]))
 print(f'\n{n} of {tot} stretches under {U}')

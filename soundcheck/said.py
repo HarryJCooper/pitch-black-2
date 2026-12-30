@@ -49,6 +49,15 @@ def cut(k,t):
 for q,h in zip(again,voices.heard([cut(*M[q][1:3]) for q in again],a.jobs)):
     v=share(M[q][4],h)
     if v>M[q][0]:M[q]=(v,*M[q][1:5],h.strip())
+# a third, with nothing but the line itself: a nearer voice just after it can make the recogniser drop the whole line, though a person would hear both
+again=[q for q,m in enumerate(M) if m[0]<.6 and (D/f'{m[1]}.pcm').exists()]
+def alone(k,t,c):
+    n=max(1.6,.42*len(c.split())+.8);f=D/f'log-{k}.jsonl';T=[r[0] for r in map(json.loads,open(f)) if str(r[1]).startswith('v_') and abs(r[0]-t)<9] if f.exists() else [t]
+    return [resample_poly((np.fromfile(D/f'{k}.pcm',np.int16,count=int(n*48000)*2,offset=int(max(0,q-.3)*48000)*4).reshape(-1,2)/32768).mean(1),1,3).astype(np.float32) for q in T or [t]]
+Y=[(q,x) for q in again for x in alone(M[q][1],M[q][2],M[q][4])]
+for (q,_),h in zip(Y,voices.heard([x for _,x in Y],a.jobs)):
+    v=share(M[q][4],h)
+    if v>M[q][0]:M[q]=(v,*M[q][1:5],h.strip())
 M.sort(key=lambda m:m[0]);low=[m for m in M if m[0]<.6]
 print(len(M),'lines,',len(low),'where under 6 words in 10 came through')
 for s,k,t,w,c,h in low:print(f'{s:4.0%}  part {k} {int(t)//60}:{int(t)%60:02}  {w}: {c}  | heard: {h[:90]}')
