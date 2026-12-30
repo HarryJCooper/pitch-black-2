@@ -55,13 +55,13 @@ def main():
         all_.append(o);print(f'{k:34s}'+''.join(f'{o[j]:8.1f}' if j in o else '       -' for j in STEP))
     mean={j:float(np.mean([o[j] for o in all_ if j in o])) for j in STEP}
     # treble against middle, as rooms of every length really are
-    P=json.load(open(H+'/game-rooms.json'));game=run(P,root,out,'games');X=[(r['T'][4],r['T'][6],r['T'][7],r['T'][8],r['T'][1],r['T'][2]) for r in R.values() if None not in r['T']];X=np.array(X);print();g=[];thin=[];over=[]
+    P={k:dict(v,push=0,barriers=0) for k,v in json.load(open(H+'/game-rooms.json')).items()};game=run(P,root,out,'games');X=[(r['T'][4],r['T'][6],r['T'][7],r['T'][8],r['T'][1],r['T'][2]) for r in R.values() if None not in r['T']];X=np.array(X);print();g=[];thin=[];over=[]
     # 1/T = a/T(1 kHz) + b, through these rooms and 18 more places, by the share each is off, so that a nine second dome counts as much as an office
     from scipy.optimize import least_squares
     more=[v for v in json.load(open(H+'/places.json'))['places'].values() if v[1]];fit=[]
     for i,j in((1,3),(2,4),(3,5)):
         A=np.array([(x[0],x[i]) for x in X]+[(v[1],v[j]) for v in more if v[j]]);fit.append(least_squares(lambda q:np.log(A[:,1]*(q[0]/A[:,0]+q[1])),[1,.5],loss='soft_l1',f_scale=.3,bounds=([0,0],[3,5])).x)
-    print(f"{'the games, push 1':34s}{'1 kHz':>8s}{'4 kHz':>8s}{'real':>8s}{'8 kHz':>8s}{'real':>8s}{'16 kHz':>8s}{'real':>8s}")
+    print(f"{'the games, as in life':34s}{'1 kHz':>8s}{'4 kHz':>8s}{'real':>8s}{'8 kHz':>8s}{'real':>8s}{'16 kHz':>8s}{'real':>8s}")
     for k,r in game.items():
         want=[1/np.polyval(q,1/r['T'][4]) for q in fit];e=[abs(np.log(r['T'][6+i]/want[i]))/np.log(1.1) for i in range(3)];g.append(np.nanmean(np.minimum(e,CAP)))
         for i in(1,2,3):  # bass that dies before the middle, which no real room does by more than a little
