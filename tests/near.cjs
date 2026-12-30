@@ -5,7 +5,7 @@ const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','
  const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>{console.log('ERR',e.message);process.exitCode=1});await p.goto('http://127.0.0.1:'+srv.address().port);
  const r=await p.evaluate(async()=>{const sr=48000,n=19680,m=90000,pcm=new Int16Array((4*n+m)*2);let s=1;const rnd=()=>(s=s*16807%2147483647)/1073741824-1,parts=[];let at=0;
   /* close by: from 6 ms on. Far off: nothing before 60 */
-  for(let i=0;i<5;i++){const k=i<4?n:m,on=(i<2?.006:.06)*sr;parts.push([at*4,k,.05,.1]);for(let j=0;j<k;j++)for(let c=0;c<2;c++)pcm[(at+j)*2+c]=j<on?0:12000*rnd()*Math.exp(-6.9*j/sr/1.5);at+=k}
+  for(let i=0;i<5;i++){const k=i<4?n:m,on=(i<2?.006:.06)*sr;parts.push([at*4,k,.002,.004])/* a file is played as loud as it is, so it must be as faint as an echo */;for(let j=0;j<k;j++)for(let c=0;c<2;c++)pcm[(at+j)*2+c]=j<on?0:12000*rnd()*Math.exp(-6.9*j/sr/1.5);at+=k}
   PBWorld.keepEchoes({rate:sr,rooms:{hall:{parts,away:[2.2,20]}}},pcm.buffer);
   const map=echo=>({rooms:{a:{x:[-9,9],z:[-30,4],high:12,wall:{soak:[.97,.97,.97],stop:[30,40,50]},floor:'carpet',secs:1.5,echo}}});
   const one=async d=>{const c=new OfflineAudioContext(2,sr*.6,sr),k=c.createBuffer(1,64,sr);k.getChannelData(0)[0]=1;const w=await PBWorld.create(c,{push:0});w.load(map('hall'));w.listener(0,0,0);for(let i=0;i<4;i++)w.frame(1/60);const s=w.play(k,{ref:1,g:1,delay:.02,x:0,z:-d,y:1.5,echo:0});s.node.onended=null;s.end=()=>{};for(let i=0;i<4;i++)w.frame(1/60);
