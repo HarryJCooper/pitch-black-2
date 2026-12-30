@@ -30,7 +30,7 @@ class Game{
   length(k){const b=this.M.clips['v:'+k];return b?b.duration:.5+(this.lines[k]?.[1].length||20)*.062;}
   speak(k,o={}){
     const [who,text]=this.lines[k]||['?',k],R=this.guide,up=R?.on&&(R.lv||0)>.05&&this.t>=(R.down||0),delay=up?.38:0,dur=this.length(k)+delay,b=this.M.clips['v:'+k];let src=null;if(R)R.down=this.t+dur+1.7; // his radio goes right down first, whoever is about to talk
-    const F=who==='li'&&!o.at&&this.guide;if(F)o={at:F,guide:!F.plain,ref:2,wet:this.L?.say??.6/* how much of the room his voice gets: less where the ring blurs his words */,maxOcc:.9,...o,g:(o.g||1)*this.loud(F)*(o.low?.95:1.3)*(this.L?.speakUp||1),clear:true};
+    const F=who==='li'&&!o.at&&this.guide;if(F)o={at:F,guide:!F.plain,ref:2,wet:this.L?.say?this.L.say+(.6-this.L.say)*Math.max(0,Math.min(1,(Math.hypot(F.x-this.w.me.x,F.z-this.w.me.z)-5)/7)):.6/* how much of the room his voice gets: less close by where the ring blurs his words, and all of it from 12 m, so far off still sounds far off */,maxOcc:.9,...o,g:(o.g||1)*this.loud(F)*(o.low?.95:1.3)*(this.L?.speakUp||1),clear:true};
     if(b)src=this.M.play('v:'+k,{follow:o.at,guide:o.guide,x:o.x,z:o.z,room:o.room,y:.1,g:2.35*(o.g||1)*(LIFT[k]||1),ref:o.ref||5,wet:o.wet??.55,voice:true,...(o.clear?{clear:true}:{}),...(delay?{delay}:{}),maxOcc:o.maxOcc??.8,...(o.travel!==undefined?{travel:o.travel}:{})});
     this.caption(who,text,dur);this.note('say',{k,dur:+dur.toFixed(2)});
     return {k,who,src,at:o.at,end:this.t+dur,dur};
