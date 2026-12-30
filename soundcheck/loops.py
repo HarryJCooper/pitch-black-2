@@ -28,13 +28,19 @@ def clips(game,R):
         for n,v in D['index'].items():
             if len(v)>2 and v[2]:yield n,al[v[0]:v[0]+v[1]],v[2]
 def source(game,R):
-    bad=0;N=0
+    bad=0;N=0;whole,seams=False,{}
+    if game=='ep2':
+        whole='whole ?' in open(R+'/engine.js').read();m=re.search(r'PB\.seams=(\{.*?\})',open(R+'/data.js').read());seams=json.loads(re.sub(r':\.',':0.',m[1])) if m else {}
     for n,b,P in clips(game,R):
         try:x,sr=sf.read(io.BytesIO(b),always_2d=True)
         except Exception as e:print('?',n,str(e)[:60]);continue
         D=len(x)/sr
         if game!='ep2' and not P<D-.02:a,z=0,D
-        else:a,z=.12,.12+P
+        elif whole and D<.12+P:a,z=0,D             # episode 2 from 1.18.1: a file shorter than its loop repeats end to start
+        else:
+            a,z=.12,.12+P;w=seams.get(n,0) if whole else 0
+            if w:                                  # and from 1.18.2 some have their last moments faded into their first
+                W=round(w*sr);i=round(.12*sr);e=min(len(x),round(z*sr));u=((np.arange(W)+1)/(W+1)*np.pi/2)[:,None];x=x.copy();x[e-W:e]=x[e-W:e]*np.cos(u)+x[i:i+W]*np.sin(u);a+=w
         past,own,loc,db=join(x,sr,a,z);N+=1;f=past or (own>1.5 and loc>8 and db>-35);bad+=f
         if f or '--all' in sys.argv:print(('FAIL' if f else 'ok  '),f'{n:26s} file {D:7.3f} s, loops {a:.2f} to {z:.3f}',f'past its end by {(z-D)*1000:.0f} ms' if past else '',f'join {own:.1f} times its sharpest, {loc:.0f} times its usual, {db:.0f} dB from its loudness')
     print(f'{N} loops, {bad} fail')
