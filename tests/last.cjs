@@ -1,0 +1,13 @@
+/* A ring dies away in its own time right to the end. It used to be let go from 34 dB down, so that 50 dB down it was 5 to 8 dB short, and a loud click in a quiet hall ended as in no real one. node tests/last.cjs */
+const {chromium}=require('./pw.cjs'),http=require('http'),fs=require('fs'),path=require('path'),root=path.join(__dirname,'..'),type={'.js':'text/javascript','.wasm':'application/wasm'};
+const srv=http.createServer((q,r)=>{const p=q.url.split('?')[0];if(p==='/')return r.writeHead(200,{'content-type':'text/html'}),r.end('<script src="/pb3d/pb3d.js"></script><script src="/pb3d/world.js"></script>');fs.readFile(path.join(root,path.normalize(p)),(e,b)=>{r.writeHead(e?404:200,{'content-type':type[path.extname(p)]||'application/octet-stream'});r.end(b)})});
+srv.listen(0,'127.0.0.1',async()=>{const b=await chromium.launch({headless:true}),p=await b.newPage();let bad=0;p.on('pageerror',e=>{console.error(e.stack);process.exitCode=1});await p.goto('http://127.0.0.1:'+srv.address().port+'/');
+  for(const [name,x,z,high,wall] of [['a hall',14,20,7,'plaster'],['a stone cellar',7,9,3,'stone'],['a living room',5,6,2.6,'plaster']]){
+    const [T,off]=await p.evaluate(async([X,Z,high,wall])=>{const sr=48000,mk=c=>PBWorld.create(c,{push:0,barriers:0}),map={rooms:{a:{x:[0,X],z:[0,Z],high,wall,floor:'wood'}},doors:[],listener:{x:X/2,z:Z/2,h:0}};
+        const T=new PBSpace.Space(map,0,0).rooms[0].tone[4],c=new OfflineAudioContext(2,Math.ceil(sr*(T*1.3+1)),sr),w=await mk(c);w.load(map);for(let i=0;i<4;i++)w.frame(1/60);
+        const k=c.createBuffer(1,128,sr);k.getChannelData(0)[0]=1;w.play(k,{x:X/2+1,z:Z/2+1.2,y:1.5,ref:1,g:1,delay:.5});for(let i=0;i<4;i++)w.frame(1/60);const r=await c.startRendering();
+        /* 500 Hz to 2 kHz, in steps of 30 ms */
+        const W=Math.round(.03*sr),l=[];for(let ch=0;ch<2;ch++){const d=r.getChannelData(ch),s=[0,0,0,0];for(let i=0;i<d.length;i++){let v=d[i];for(let j=0;j<2;j++){s[j]+=.23*(v-s[j]);v=s[j]}for(let j=2;j<4;j++){s[j]+=.0634*(v-s[j]);v-=s[j]}const n=Math.floor(i/W);l[n]=(l[n]||0)+v*v}}
+        const L=l.map(v=>10*Math.log10(v+1e-30)),top=Math.max(...L),k0=L.indexOf(top),at=v=>{for(let i=k0;i<L.length;i++)if(L[i]<top+v)return i;return L.length},a=at(-8),z=at(-28);let sx=0,sy=0,xx=0,xy=0,n=0;for(let i=a;i<z;i++){sx+=i;sy+=L[i];xx+=i*i;xy+=i*L[i];n++}const m=(n*xy-sx*sy)/(n*xx-sx*sx),q=(sy-m*sx)/n,j=Math.round((top-50-q)/m);let e=0;for(let i=j-1;i<=j+1;i++)e+=l[i]/3;return[T,10*Math.log10(e+1e-30)-(m*j+q)]},[x,z,high,wall]);
+    const ok=off>-3&&off<6;bad+=!ok;console.log(ok?'ok   ':'FAIL ',name.padEnd(16),T.toFixed(2)+' s,',off.toFixed(1)+' dB off its own line, 50 dB down')}
+  await b.close();srv.close();if(bad)process.exitCode=1});
