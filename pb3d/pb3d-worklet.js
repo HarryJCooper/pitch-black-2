@@ -1,11 +1,12 @@
 /* pb3d 2, audio thread. One 'pb3d' processor per sound, one 'pb3d-host' that plays the echoes and width of them all. They share one copy of the renderer. */
 const NG=4; let W=null;
-const half=()=>currentFrame/128&1;
+/* Which of two buffers is being filled this block, and which played. Chrome leaves currentFrame as it was for a block when the page happens to be changing the sound graph just then. Two blocks then seem to be the same one, and the echoes of one were lost and of another played twice: a tick, some 11 to 30 dB under the sound. So each processor counts on by itself when the clock stands still */
+const half=o=>{const f=currentFrame;o.at=f===o.raw?o.at+128:f;o.raw=f;return o.at/128&1};
 class Host extends AudioWorkletProcessor{
   constructor(o){super();const m=new WebAssembly.Instance(new WebAssembly.Module(o.processorOptions.wasm),{}).exports,F=(p,n,off=0)=>new Float32Array(m.memory.buffer,p.value+off,n);m._initialize?.();
     W={m,order:18,low:false,live:0,i:F(m.in,128),l:F(m.out,128),r:F(m.out,128,512),table:F(m.table,m.tablesize()),walls:F(m.walls,24),sides:F(m.sides,18),g:[...Array(NG*2)].map((_,k)=>F(m.gout,128,k*512))};
     this.port.onmessage=({data:d})=>{if(d.end)this.end=1;if(d.table){W.table.set(d.table);m.start(sampleRate,d.head);W.up=true}if(d.room)m.set_room(...d.room);if(d.walls){W.walls.set(d.walls);m.set_walls()}if(d.order!=null){W.order=d.order;W.low=null}if(d.heading!=null)m.set_heading(d.heading);if(d.look)m.set_head(...d.look);if(d.ping)this.port.postMessage('ready')}}
-  process(_,out){if(W.up){const low=W.low?W.live>12:W.live>16;if(low!==W.low){W.low=low;W.m.set_order(low?Math.min(6,W.order):W.order)} /* a crowded scene keeps only the first echoes, to spare the phone */W.live=0;W.m.room(1-half());for(let g=0;g<NG;g++){out[g][0].set(W.g[2*g]);out[g][1].set(W.g[2*g+1])}}return !this.end}
+  process(_,out){const h=half(this);if(W.up){const low=W.low?W.live>12:W.live>16;if(low!==W.low){W.low=low;W.m.set_order(low?Math.min(6,W.order):W.order)} /* a crowded scene keeps only the first echoes, to spare the phone */W.live=0;W.m.room(1-h);for(let g=0;g<NG;g++){out[g][0].set(W.g[2*g]);out[g][1].set(W.g[2*g+1])}}return !this.end}
 }
 const P=['positionX','positionY','positionZ','echo','width','travel'];
 class Voice extends AudioWorkletProcessor{
@@ -13,11 +14,11 @@ class Voice extends AudioWorkletProcessor{
   constructor(o){super();this.id=-1;this.group=0;this.sides=null;this.port.onmessage=({data:d})=>{if(d.group!=null)this.group=d.group;if(d.sides){this.sides=d.sides;if(this.id>=0)this.see()}if(d.end){this.free();this.end=1}}}
   see(){W.sides.set(this.sides);W.m.src_see(this.id)}
   free(){if(this.id>=0)W.m.src_free(this.id);this.id=-1}
-  process(inp,[o],p){
+  process(inp,[o],p){const h=half(this);
     if(this.end)return false;let x=inp[0][0];if(x){let i=0;while(i<128&&x[i]===0)i++;if(i===128)x=null}
     if(this.id<0){if(!x||!W?.up)return true;if((this.id=W.m.src_new())<0)return true;if(this.sides)this.see()}      // a place is taken only while there is something to hear
     if(x)W.i.set(x);W.live++;
-    if(W.m.run(this.id,this.group,half(),x?0:1,p.positionX[0],p.positionY[0],p.positionZ[0],p.echo[0],p.width[0],p.travel[0])){o[0].set(W.l);o[1].set(W.r)}else this.free();
+    if(W.m.run(this.id,this.group,h,x?0:1,p.positionX[0],p.positionY[0],p.positionZ[0],p.echo[0],p.width[0],p.travel[0])){o[0].set(W.l);o[1].set(W.r)}else this.free();
     return true;
   }
 }
