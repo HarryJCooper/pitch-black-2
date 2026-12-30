@@ -862,10 +862,14 @@ const PBWorld=(()=>{
   }
 
   /* how loud a sound is where speech is, 500 Hz to 4 kHz, every twentieth of a second. A fifth of it is listened to, so a long one takes a few thousandths of a second, once */
-  const HOP=.05,known=new WeakMap(),clipOf=s=>s.clip||s.node.buffer;
+  const HID=.01/* 20 dB */,HOP=.05,known=new WeakMap(),clipOf=s=>s.clip||s.node.buffer;
   function loudness(b){let v=known.get(b);if(v)return v;const sr=b.sampleRate,d=b.getChannelData(0),h=Math.round(HOP*sr),n=Math.max(1,Math.ceil(d.length/h)),few=Math.round(.01*sr),lead=Math.round(.002*sr),kl=1-Math.exp(-2*Math.PI*4000/sr),kh=1-Math.exp(-2*Math.PI*500/sr),e=new Float32Array(n);let top=0;
     for(let i=0;i<n;i++){let l=0,q=0,u=0,m=0;const a=i*h+Math.max(0,(h-few-lead)>>1),z=Math.min(d.length,a+few+lead);for(let j=a;j<z;j++){l+=kl*(d[j]-l);q+=kh*(l-q);if(j>=a+lead){u+=(l-q)**2;m++}}e[i]=m?u/m:0;top=Math.max(top,e[i])}
     let u=0,m=0;for(const x of e)if(x>top*.02){u+=x;m++}v={e,usual:m?u/m:0,secs:b.duration};known.set(b,v);return v}
+  /* The strongest a loop gets over .4 s, as a room's ring would smear it, and the faintest it ever falls to over .1 s, each below 500 Hz, up to 4 kHz and above. A long loop is gone through a little each frame, and until that is done it hides nothing and nothing hides it */
+  const ranges=new WeakMap;function range(b){let v=ranges.get(b);if(!v)ranges.set(b,v={i:0,l:0,q:0,w:[],done:false,top:[0,0,0],low:[0,0,0]});if(v.done||b.numberOfChannels>1)return v;const sr=b.sampleRate,d=b.getChannelData(0),h=Math.round(.1*sr),kl=1-Math.exp(-2*Math.PI*4000/sr),kh=1-Math.exp(-2*Math.PI*500/sr);let {i,l,q}=v;
+    for(let n=0;n<20&&i+h<=d.length;n++){let x=0,y=0,z=0;for(const e=i+h;i<e;i++){const a=d[i];l+=kl*(a-l);q+=kh*(l-q);x+=q*q;y+=(l-q)**2;z+=(a-l)**2}v.w.push([x/h,y/h,z/h])}
+    v.i=i;v.l=l;v.q=q;if(i+h>d.length){const W=v.w,N=W.length;v.done=N>3;for(let k=0;k<3&&v.done;k++){v.low[k]=W.reduce((a,x)=>Math.min(a,x[k]),1/0);for(let j=0;j<N;j++)v.top[k]=Math.max(v.top[k],(W[j][k]+W[(j+1)%N][k]+W[(j+2)%N][k]+W[(j+3)%N][k])/4)}v.w=v.done?null:[];if(!v.done)v.i=1e12}return v}
   /* Asked for at this very instant, about one sound in twenty lost its first few thousandths of a second: the browser began it before all it runs through was in place (found by the sound tools, soundcheck/onset.cjs). 12 ms ahead none did. Drawn up offline there is nothing to wait for */
   const lead=c=>c.startRendering?0:.012,THUD=7;
   class Source{
@@ -1060,8 +1064,16 @@ const PBWorld=(()=>{
     /* what of a longer room's ring fills the one you are in. If the sound is in there, it comes to you by its link already */
     back(r){return r===this.here||!this.tree||this.isCoupled(r,this.here)?0:this.space.back(this.tree,r)*(1-(this.shares.get(r)||0))}
     ringing(r){const by=r===this.here||this.beside.has(r)?1:Math.max(Math.sqrt(this.shares.get(r)||0),this.spill(r)?.amp||0,Math.sqrt(this.back(r)));return by&&by*Math.sqrt(this.space.loudness(r))}
-    needed(r){return!this.ways||!this.here||this.ways.has(r)||this.ringing(r)>QUIET*2}
+    needed(r){return!this.ways||!this.here||this.ways.has(r)||this.ringing(r)>QUIET*2&&!(r!==this.here&&this.hushed?.has(r)&&this.pushed(r))}
     isCoupled(from,to){return!!this.coupled.get(from)?.has(to)}
+    /* a loop whose strength is known for good */
+    even(s){const b=s.loop&&!s.ended&&!s.going&&(!s.follow||s.mine)&&!((s.rate||1)>1.25||(s.rate||1)<.8)&&clipOf(s);if(!b)return null;const v=range(b);return v.done?v:null}
+    /* what steady sounds put at your ears at their faintest, in three bands: running water, rain, a river. Counted short wherever there is doubt */
+    steady(){const o=[0,0,0],E=this.here.E;for(const s of this.sources){const v=this.even(s);if(!v)continue;const g=(s.g*(s.give.gain.want??1))**2,a=s.now?.air||s.now?.wall,p=s.mine?1/Math.max(.5,Math.hypot(s.mine.x,s.mine.y,s.mine.z)):s.plainly||0,w=s.mine||s.home===this.here?s.sends.get(this.here)?.gain.want||0:0;
+      for(let k=0;k<3;k++)o[k]+=v.low[k]*g*((p*(s.mine||!a?1:db(Math.max(0,a.loss[k]-a.loss[1]))))**2+w*w*E[k])}return o}
+    /* the most a room is rung by the loops in it. Nothing if anything else sounded there and may still ring */
+    pushed(h){const o=[0,0,0];for(const s of this.sources){if(s.mine?h!==this.here:s.home!==h)continue;const v=this.even(s);if(!v){if((s.sends.get(h)?.gain.want??1)>QUIET){this.room(h).odd=this.turn}continue}const g=(s.g*(s.sends.get(h)?.gain.want||0))**2;for(let k=0;k<3;k++)o[k]+=v.top[k]*g}
+      const q=this.rooms.get(h)?.odd;return q!==undefined&&this.turn-q<(Math.max(...h.T)+.5)*(this.fps||60)?null:o}
     /* how hard a room is being rung by the sounds in it, against one as strong as a voice: what a faint sound sends next door may be too faint to wake anything for */
     drive(h,s){const o=this.room(h),v=(s.sends?.get(h)?.gain.want??(s.wet??1)*(s.ref??1))*Math.max(.25,s.g??1);const was=(o.drive||0)*(o.driven===this.turn?1:.985);if(v>=was||!o.loud)o.loud=s;o.drive=Math.max(v,was);o.driven=this.turn}
     ensureCoupled(home,s){this.passing(s);const fps=this.fps||60,seed=new Set([home]);this.room(home).directLast=this.turn;this.drive(home,s);for(const [r,o] of this.rooms)if(o.directLast!==undefined&&this.turn-o.directLast<(Math.max(...r.T)+.5)*fps)seed.add(r);this.coupleRooms(seed,true)}
@@ -1079,10 +1091,13 @@ const PBWorld=(()=>{
       for(const l of way)if(l.from&&directBusy.has(l.from)&&!near.includes(l.to)){const o=this.rooms.get(l.from),q=o?.loud,u=q&&!q.mine&&q.home===l.from?sp.rung(l.from,l.to,this.tree):0;if(u>1e-9){const k=Math.min(4,Math.sqrt(1+sp.straight(q,l.from,this.tree,l.to)**2/u)/Math.max(.25,q.thin||1));l.g*=k;/* where you stand, that has been counted: what is passed on to there stays as it was */for(const m of way)if(m.from===l.to&&near.includes(m.to))m.g/=k}}
       /* a room is only woken if you could hear what it is given, or if it leads to one you could: not under what all else in here would hide, and not some 28 dB under the loudest room that rings with the same sound. Otherwise one sound woke every room of a building, and kept them awake (tests/asleep.cjs) */
       const kept=new Set,order=[...dist.keys()].sort((a,b)=>dist.get(a)-dist.get(b)||idx.get(a)-idx.get(b)),by=new Map(order.map(r=>[r,this.ringing(r)])),loud=new Map(order.map(r=>[r,sp.loudness(r)])),of=new Map;for(const l of way)if(l.from){const o=of.get(l.from);o?o.push(l):of.set(l.from,[l])}
+      /* nor under the steady sounds round you, all that is left out together. A room whose own loops could be heard nowhere, not even passed on to where you are, isn't kept awake to pass them on */
+      const calm=this.here?this.steady():null,spent=[0,0,0],carry=new Set,mute=new Set;
       for(const h of directBusy){const got=new Map([[h,sp.stays(h)**2]]);let top=0;for(const o of order){const e=got.get(o);if(e===undefined)continue;top=Math.max(top,Math.sqrt(e)*by.get(o));for(const l of of.get(o)||[])got.set(l.to,(got.get(l.to)||0)+e*l.g*l.g*loud.get(o))}
-        const drive=this.rooms.get(h)?.drive??1;for(const [r,e] of got)if(Math.sqrt(e)*(by.get(r)||0)>Math.max(QUIET*2/Math.max(.01,drive),(.04-.02*(this.here?sp.longer(r,this.here):0))*top)*(this.ways?.has(r)?1:1.4))kept.add(r)}
-      for(let more=true;more;){more=false;for(const l of way)if(l.from&&kept.has(l.to)&&!kept.has(l.from)){kept.add(l.from);more=true}}
-      this.ways=kept;
+        const drive=this.rooms.get(h)?.drive??1;const push=calm&&this.pushed(h),reach=(r,e)=>[0,1,2].map(k=>push[k]*e*(by.get(r)||0)**2*r.E[k]/r.E[1]),sum=[...spent],fits=(x,m)=>x.every((v,k)=>v<HID*m*calm[k]);let quiet=!!push;const gone=new Set;/* so that it doesn't come and go, 20 dB under to fall asleep and 18 to wake */
+        if(push)for(const [r,e] of got){const x=reach(r,e),near=r===this.here||this.beside.has(r);if(!fits(x,(near?this.hushed?.has(h):!this.ways?.has(r))?1.6:1)){quiet=false;continue}if(!near)gone.add(r);x.forEach((v,k)=>sum[k]+=v)}if(quiet&&sum.every((v,k)=>v<(this.hushed?.has(h)?4:3)*HID*calm[k])){mute.add(h);spent.splice(0,3,...sum)}else quiet=false;const lost=r=>gone.has(r);for(const [r,e] of got)if(Math.sqrt(e)*(by.get(r)||0)>Math.max(QUIET*2/Math.max(.01,drive),(.04-.02*(this.here?sp.longer(r,this.here):0))*top)*(this.ways?.has(r)?1:1.4)&&!lost(r))kept.add(r);if(!quiet)for(const r of got.keys())carry.add(r)}
+      for(let more=true;more;){more=false;for(const l of way)if(l.from&&kept.has(l.to)&&!kept.has(l.from)&&!(mute.has(l.from)&&!carry.has(l.from))){kept.add(l.from);more=true}}
+      this.ways=kept;this.hushed=mute;
       for(const w of way){const {d,from,to}=w,g=from?w.g*db(from.out[4]):0,/* a room's ring has the treble a mouth doesn't send into it taken off already, and the next room would take it off again. What a door takes off is on top */tone=from?from.out[4]-(from.out[5]+from.out[6]+from.out[7])/3-Math.min(40,Math.max(0,w.dull??d.loss[2]-d.loss[1])):0,shelf=from?tone+(this.room(to).entry()?0:10*Math.log10(sp.lift(to,6)/sp.lift(to))):0;
         const link=this.links.get(d);
         if(!link){if(from){const fr=this.room(from),tr=this.room(to),gn=held(this.ctx.createGain()),now=snap||this.ctx.currentTime<.01||!fr.on;gn.gain.value=gn.gain.want=now?g:0;fr.conv.connect(gn);fr.early()?.connect(gn);const up=held(this.ctx.createBiquadFilter());up.type='highshelf';up.frequency.value=2500;up.gain.value=up.gain.want=shelf;const low=held(this.ctx.createBiquadFilter());low.type='lowshelf';low.frequency.value=500;low.gain.value=fr.r.out[4]-fr.r.out[2]+(tr.entry()?0:10*Math.log10(sp.lift(tr.r,2)/sp.lift(tr.r)));/* the same for the bass a mouth sends into it more or less of */gn.connect(low);low.connect(up);up.connect(tr.bus);if(tr.entry())up.connect(tr.gate);this.links.set(d,{from,to,g:gn,low,up,quiet:0});if(!now)this.glide(gn.gain,g)}}
@@ -1121,6 +1136,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};const [wasm]=await Promise.all([o.late===false?null:fetch(new URL('late.wasm',base)).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null),PB3D.load(ctx,o.fit||{}),add()]);/* the clicks are made now, so that the first one in play costs no more than the rest */for(const k of [0,1]){const b=tongue(ctx,k);for(let i=0;i<3;i++)spreadOut(ctx,b,i)}return new World(ctx,{...o,wasm})}
-  return{create,World,ring,echoes,bring,keepEchoes,depack,reply,wire,tongue,cutoff,version:'2.51'};
+  return{create,World,ring,echoes,bring,keepEchoes,depack,reply,wire,tongue,cutoff,version:'2.52'};
 })();
 globalThis.PBWorld=PBWorld;
