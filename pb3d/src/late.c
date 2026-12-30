@@ -570,12 +570,12 @@ static void mac_multi(const X4 *const *aF, const H4 *const *aH, int na,
 }
 
 /* Global shared scratch for Stage 0 and incremental IR loading */
-static _Alignas(16) float g_r0[MAX_FFT_N], g_i0[MAX_FFT_N], g_r1[MAX_FFT_N], g_i1[MAX_FFT_N];
+static _Alignas(16) float g_r0[MAX_FFT_N + 48], g_i0[MAX_FFT_N + 48], g_r1[MAX_FFT_N + 48], g_i1[MAX_FFT_N + 48];
 static _Alignas(16) f4 g_ylr[MAX_FFT_N / 8], g_yli[MAX_FFT_N / 8], g_yrr[MAX_FFT_N / 8], g_yri[MAX_FFT_N / 8];
 
 /* ---- Stage & Room State ---- */
 typedef struct {
-  int bs, ns, ks, log2_ks, gs;
+  int bs, ns, ks, log2_ks, gs, hs, fs, ws;
   int o_start, o_blk;
   uint32_t phase_off;
   int active;
@@ -682,7 +682,7 @@ API int room_open(int l0, int l1, int l2, int l3, int lend, int delay) {
     st->ns = 2 * st->bs;
     st->ks = st->bs / B;
     st->log2_ks = ilog2(st->ks);
-    st->gs = st->ns / 8;
+    st->gs = st->ns / 8; st->hs = st->gs + 3; st->fs = st->gs + 6; st->ws = st->ns + 48;
     st->o_start = PLAN[s].o_start;
     st->o_blk = st->o_start / B;
     st->phase_off = STAGE_PHASE_OFF[s];
@@ -703,8 +703,8 @@ API int room_open(int l0, int l1, int l2, int l3, int lend, int delay) {
       st->fdl_len[c] = lp + 1;
       st->chan_mask |= (1 << c); st->all += st->nparts[c];
       any = 1;
-      size_t szH = (size_t)st->nparts[c] * st->gs * sizeof(H4);
-      size_t szF = (size_t)st->fdl_len[c] * st->gs * sizeof(X4);
+      size_t szH = (size_t)st->nparts[c] * st->hs * sizeof(H4);
+      size_t szF = (size_t)st->fdl_len[c] * st->fs * sizeof(X4);
       size_t szFnz = ((size_t)st->fdl_len[c] + 15u) & ~(size_t)15u;
       bH += szH; bF += szF + szFnz;
       need += szH + szF + szFnz;
@@ -723,7 +723,7 @@ API int room_open(int l0, int l1, int l2, int l3, int lend, int delay) {
       size_t szOr = 2u * (size_t)st->out_ring_blks * B * sizeof(float) +
                     (((size_t)st->out_ring_blks + 15u) & ~(size_t)15u);
       size_t szOla = 2u * (size_t)st->bs * sizeof(float);
-      size_t szWk = (st->ks == 2 ? 2u : 4u) * (size_t)st->ns * sizeof(float);
+      size_t szWk = (st->ks == 2 ? 2u : 4u) * (size_t)st->ws * sizeof(float);
       bIO += szOr + szOla; bW += szWk;
       need += szOr + szOla + szWk;
     }
@@ -740,8 +740,8 @@ API int room_open(int l0, int l1, int l2, int l3, int lend, int delay) {
     st->act_F = (const X4 **)p; st->act_H = (const H4 **)p + st->all; p += ((size_t)st->all * 2 * sizeof(void *) + 15) & ~(size_t)15;
     for (int c = 0; c < 5; c++) {
       if (st->nparts[c] > 0) {
-        st->H[c] = (H4*)p; p += (size_t)st->nparts[c] * st->gs * sizeof(H4);
-        st->F[c] = (X4*)p; p += (size_t)st->fdl_len[c] * st->gs * sizeof(X4);
+        st->H[c] = (H4*)p; p += (size_t)st->nparts[c] * st->hs * sizeof(H4);
+        st->F[c] = (X4*)p; p += (size_t)st->fdl_len[c] * st->fs * sizeof(X4);
         memset(p, 0, (size_t)st->fdl_len[c]); st->fnz[c] = p;    p += ((size_t)st->fdl_len[c] + 15u) & ~(size_t)15u;
         if (s > 0) {
           st->in_buf[0][c] = (float*)p; p += (size_t)st->bs * sizeof(float);
@@ -757,14 +757,14 @@ API int room_open(int l0, int l1, int l2, int l3, int lend, int delay) {
       st->ola_R = (float*)p;      p += (size_t)st->bs * sizeof(float);
       memset(st->ola_L, 0, 2 * (size_t)st->bs * sizeof(float));
       if (st->ks == 2) {
-        st->wr0 = (float*)p; p += (size_t)st->ns * sizeof(float);
-        st->wi0 = (float*)p; p += (size_t)st->ns * sizeof(float);
+        st->wr0 = (float*)p; p += (size_t)st->ws * sizeof(float);
+        st->wi0 = (float*)p; p += (size_t)st->ws * sizeof(float);
         st->wr1 = g_r1; st->wi1 = g_i1;
       } else {
-        st->wr0 = (float*)p; p += (size_t)st->ns * sizeof(float);
-        st->wi0 = (float*)p; p += (size_t)st->ns * sizeof(float);
-        st->wr1 = (float*)p; p += (size_t)st->ns * sizeof(float);
-        st->wi1 = (float*)p; p += (size_t)st->ns * sizeof(float);
+        st->wr0 = (float*)p; p += (size_t)st->ws * sizeof(float);
+        st->wi0 = (float*)p; p += (size_t)st->ws * sizeof(float);
+        st->wr1 = (float*)p; p += (size_t)st->ws * sizeof(float);
+        st->wi1 = (float*)p; p += (size_t)st->ws * sizeof(float);
       }
       st->ylr = (f4*)st->wr0;
       st->yli = (f4*)(st->wr0 + st->ns / 2);
@@ -855,7 +855,7 @@ API int room_load_step(int id) {
   for (int k = nst * sub / nsub; k < nst * (sub + 1) / nsub; k++) fft_exec_stage_slice(ns, k, 0, k == 0, r0, i0, r1, i1, 0, 1);
   r->ld.total_steps--;
   if (++r->ld.sub_step >= nsub) {
-    unpack_pair_to_H4(ns, nst & 1 ? r1 : r0, nst & 1 ? i1 : i0, st->H[c] + (size_t)p * st->gs);
+    unpack_pair_to_H4(ns, nst & 1 ? r1 : r0, nst & 1 ? i1 : i0, st->H[c] + (size_t)p * st->hs);
     r->ld.sub_step = 0; st->have[c]++; r->ld.c++; if (l_who == id) l_who = -1;
     load_advance(r);
   }
@@ -898,8 +898,8 @@ static void run_stage0(Room *r, int nz_mask) {
     memcpy(g_i0, in + c1 * B, B * sizeof(float));
     fft256_fast(g_r0, g_i0, g_r1, g_i1, 0, 1);
     unpack_pair_range(256, g_r0, g_i0,
-                      st->F[c0] + (size_t)st->fdl_wr[c0] * st->gs,
-                      st->F[c1] + (size_t)st->fdl_wr[c1] * st->gs, 0, st->gs);
+                      st->F[c0] + (size_t)st->fdl_wr[c0] * st->fs,
+                      st->F[c1] + (size_t)st->fdl_wr[c1] * st->fs, 0, st->gs);
     i += 2;
   }
   if (i < n_act) {
@@ -907,7 +907,7 @@ static void run_stage0(Room *r, int nz_mask) {
     pack_real_evenodd(256, in + c0 * B, g_r0, g_i0);
     fft128_fast(g_r0, g_i0, g_r1, g_i1, 0, 1);
     unpack_single_range(256, g_r0, g_i0,
-                        st->F[c0] + (size_t)st->fdl_wr[c0] * st->gs, 0, 64);
+                        st->F[c0] + (size_t)st->fdl_wr[c0] * st->fs, 0, 64);
   }
   const X4 **aF = st->act_F; const H4 **aH = st->act_H;
   int na = 0;
@@ -921,8 +921,8 @@ static void run_stage0(Room *r, int nz_mask) {
         int slot = wr - (fp + p);
         if (slot < 0) slot += flen;
         if (fnz[slot] && p < st->have[c]) {
-          aF[na] = st->F[c] + (size_t)slot * st->gs;
-          aH[na] = st->H[c] + (size_t)p * st->gs;
+          aF[na] = st->F[c] + (size_t)slot * st->fs;
+          aH[na] = st->H[c] + (size_t)p * st->hs;
           na++;
         }
       }
@@ -984,14 +984,14 @@ static void stage_step_fwd_ops(Stage *st, int prev_buf, int target_ops) {
         int g0 = (st->gs * ui) / usl;
         int g1 = (st->gs * (ui + 1)) / usl;
         unpack_pair_range(ns, rr, ri,
-                          st->F[c0] + (size_t)st->fdl_wr[c0] * st->gs,
-                          st->F[c1] + (size_t)st->fdl_wr[c1] * st->gs, g0, g1);
+                          st->F[c0] + (size_t)st->fdl_wr[c0] * st->fs,
+                          st->F[c1] + (size_t)st->fdl_wr[c1] * st->fs, g0, g1);
       } else {
         int q = ns >> 2;
         int q0 = ((q >> 2) * ui / usl) << 2;
         int q1 = ((q >> 2) * (ui + 1)) / usl << 2;
         unpack_single_range(ns, rr, ri,
-                            st->F[c0] + (size_t)st->fdl_wr[c0] * st->gs, q0, q1);
+                            st->F[c0] + (size_t)st->fdl_wr[c0] * st->fs, q0, q1);
       }
     }
     st->fwd_op_in_job++;
@@ -1103,8 +1103,8 @@ static void run_stage_large(Room *r, Stage *st, int nz_mask) {
           int slot = wr - (fp + p);
           if (slot < 0) slot += flen;
           if (fnz[slot] && p < st->have[c]) {
-            st->act_F[na] = st->F[c] + (size_t)slot * st->gs;
-            st->act_H[na] = st->H[c] + (size_t)p * st->gs;
+            st->act_F[na] = st->F[c] + (size_t)slot * st->fs;
+            st->act_H[na] = st->H[c] + (size_t)p * st->hs;
             na++;
           }
         }
