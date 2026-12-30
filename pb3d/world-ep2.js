@@ -270,7 +270,7 @@
       if(g<8e-4)return;
       send=held(world.ctx.createGain());send.gain.value=0;
       const lp=send.lp=slow(held(world.ctx.createBiquadFilter()));lp.type='lowpass';lp.Q.value=-3;lp.frequency.value=20000;
-      into(s,st).connect(lp);lp.connect(send);send.wait=send;const q=placeOf(s,st);send.mine=!q;world.room(room).take(send,spotOf(world,room,q),send.mine);
+      into(s,st).connect(lp);lp.connect(send);send.wait=send;const q=placeOf(s,st);send.mine=!q;world.room(room).take(send,spotOf(world,room,q),send.mine,s.s?.buffer?.numberOfChannels===1);
       st.sends.set(room,send);joined.add(s);snap=true;
     }
     world.set(send.gain,g,snap);world.set(send.lp.frequency,cut,snap);
@@ -278,8 +278,11 @@
       const q=placeOf(s,st),at=spotOf(world,room,q),put=(a,p,i)=>{world.set(a.gain,at[2*i],snap);world.set(p.pan,at[2*i+1],snap);};
       send.spot.forEach(([a,p],i)=>put(a,p,i));for(const [a,p,i] of send.also||[])put(a,p,i);
       /* what stands about the spot answers first: more in a corner, less in the open. Not for what has no spot: steady sounds and the phone */
-      if(send.near&&s.mode!=='bed'&&!phone(s)&&(q||send.mine)){const o=q||world.ear;world.room(room).stand(send,o.x,o.z,q?q.len??7:0,snap);}
+      if(send.said)world.room(room).tell(send,0,send.whose?at.slice(0,2):at,snap);
+      if((send.near||send.said)&&s.mode!=='bed'&&!phone(s)&&(q||send.mine)){const o=q||world.ear;world.room(room).stand(send,o.x,o.z,q?q.len??7:0,snap);}
     }
+    /* told all of that before it starts: only then does the room's player get its wire */
+    if(send.standing)world.room(room).seat(send);
   }
   /* where it is, and how far it came. Nothing for what goes with you */
   const placeOf=(s,st)=>{if(own(s)||phone(s)||!st.at)return null;const q=where(s);return {x:q.x,z:q.z,len:(st.at.air||st.at.wall)?.len};};
@@ -291,7 +294,7 @@
       if(s.mode==='music'||!s.input)return true;
       const st=state(s),here=world.here;
       /* a long, loud room is held back so as not to be heavy, and the first echoes off its walls with it */
-      if(s.pan?.echo)world.set(s.pan.echo,first(s)*(here?.soft??1)*(here?.first??1),snap);
+      if(s.pan?.echo)world.set(s.pan.echo,first(s)*(here?.soft??1),snap);
       let g=s.g*s.trim*clamp(Math.sqrt(s.ref/2.5),.7,1.6)*ROOM;
       if(phone(s))g*=.04;
       else if(s.voiceLane&&s.voiceLane!=='ambient')g*=1-.42*level.clarity;
@@ -445,7 +448,7 @@
     'crypt-steps':()=>({world:{rooms:{landing:{x:[-4.5,4.5],z:[-9,5],high:3,wall:'brick',floor:'water',secs:.85}}}}),
     /* the cistern: a drowned tank that keeps every sound for seconds. The player moves through it, so the ears do too */
     'crypt-cistern':({moved})=>({ear:()=>({x:0,z:-moved(),h:0}),world:{
-      rooms:{cistern:{x:[-8,8],z:[-26,6],high:7,wall:'stone',floor:'water',tank:[7,3.6,.7],/* 5 dB down in 1.19.1, first echoes too: it was never traced, so the engine's rule for long rooms passes it by */wet:.236,first:.56}}}}),
+      rooms:{cistern:{x:[-8,8],z:[-26,6],high:7,wall:'stone',floor:'water',tank:[7,3.6,.7],wet:.42}}}}),
     /* the run: five stretches joined at corners, laid out from the turns this playthrough picked */
     'crypt-chase':({sides,lengths,leg,step})=>{
       const kinds=[
