@@ -12,3 +12,5 @@ Real recordings, all CC0, from Freesound by way of FSDKaggle2019 (Zenodo 3612637
 | hand_pat | hand_shoulder2, from branch believable-sounds; what it is made from is in believable/credits.json there | CC0 |
 | clock | antique clock tick 2 by keweldog, Freesound 223131, nine beats, looped | CC0 |
 | river | water_run with only its deep part kept, as heard through a stone floor | CC0 |
+| rain_roof | Rain on roof recorded from attic by shawnjamesseymour, made to loop, Freesound 107187 | CC0 |
+| copper | Boiling Pot by Uzbazur, made to loop, Freesound 370933 | CC0 |
