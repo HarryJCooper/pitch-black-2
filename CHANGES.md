@@ -3,6 +3,8 @@
 - **Repeating sounds no longer click.** Some looped past their own end, some had the wrong length, and a few were cut in the middle of a wave. `tests/loops.cjs` starts all 89 as the game does and checks every join.
 - **Acoustic engine 2.39.1.** The new reverb takes less work to play and its files are less than half the size (`pb3d/late.wasm`, packed `pb3d/echoes-ep2`). Soft, furnished rooms are drier. Always copy the whole `pb3d` folder together.
 - **Places that sounded alike** in the works, the station and the ward have clearer steady sounds.
+- **Guards make way for the story.** One who is already talking drops his voice, and leaves the rest of a radio call unsaid.
+- **Small things:** a loud raindrop that came round every 14 seconds is softer, and a chapter's steady sound no longer starts again just as it ends. A heavy gate shuts now and then, far off, in the Examination Ward.
 - **Faint lines** in the last chapter and the Floodline are louder, and the last alarm drops back for speech.
 - No event, choice or ending has changed.
 

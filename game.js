@@ -1100,10 +1100,13 @@ function manner(at,names,{emit=(n,o)=>play(n,{x:at.x,z:at.z,mode:'poi',...o}),re
   out.tick=(t,hold=false)=>{   // any clock will do, so a chapter that stops its own while it explains something stops this too
     if(clock===null)next+=t;clock=t;
     for(const s of [current,hiss])if(s&&!s.dead){s.x=at.x;s.z=at.z;}
-    if(current){if(current.dead||!(current.dur>0))speakNext();return;}
+    const said=activeSpeech().some(v=>v.voiceLane==='script');
+    // Somebody in the story has begun: he drops his voice, and leaves the rest of a radio call unsaid.
+    if(current&&!current.dead&&said!==!!current.low){current.full??=current.g;current.low=said;current.fade(current.full*(said?.45:1),said?.25:.6);}
+    if(current){if(current.dead||!(current.dur>0)){if(said)line=line.filter(n=>n==='radio_cut');speakNext();}return;}
     if(hold||t<next||Math.hypot(at.x-me.x,at.z-me.z)>reach)return;
     // One thing at a time: he starts nothing while somebody in the story is speaking to you.
-    if(activeSpeech().some(v=>v.voiceLane==='script')){next=t+.7;return;}
+    if(said){next=t+.7;return;}
     // Mostly a tune. Talking to himself is one turn in three, and the radio one in seven.
     turns++;const talk=habits.filter(m=>m.say[0].startsWith('v_')),tune=habits.filter(m=>!talk.includes(m));
     begin(other&&(turns+start)%7===3?other:tune.length&&talk.length?pick(turns%3===2?talk:tune):habits[turns%habits.length]);
@@ -4501,7 +4504,7 @@ for(const [id,k] of Object.entries({nf_hand_scrape:1.3,nf_hand_ask:1.7,nf_charli
 /* One steady sound under each part of the story, made by pass10/airs.py and used nowhere else. It never stops, so a few
    seconds of any chapter say which one it is. [sound, level]; the rooms above change what is laid over it. */
 const GROUND={0:['school',.7],2:['street',.5],5:['tombs',1.15],20:['rubble',.5],11:['sluice',.7],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.85],4:['organ',.42],14:['clerks',.5],15:['turbine',.65],
-  6:['gears',.35],22:['groan',.55],19:['breath',.6],7:['locks',.8],17:['howl',.5],18:['wires',.62],8:['rain',.4],10:['alarm',1.3]},SHARED=.55;
+  6:['gears',.35],22:['groan',.55],19:['breath',.8],7:['locks',.8],17:['howl',.5],18:['wires',.62],8:['rain',.4],10:['alarm',1.3]},SHARED=.55;
 /* Where wardens patrol the Lantern House the organ drops to four tenths. Louder, it hid their footsteps. */
 /* Where the chapter's own sound is shut out, or nearly. Everywhere else it carries on. */
 const HUSH={'Three doors':.08,'Entrance gallery':.46,'Great nave':.46,'Side chapel':.46,'Stair gallery':.46,'Dry service conduit':.08,'Padded hall':.1,'Punishment room':.12,'Linen store':.15,'Cloakroom':.25,'Listening booth':.3,'Safe chamber':.75,'Lined receiver recess':.4,'Dry registry':.7,
@@ -4519,7 +4522,7 @@ function wallsNear(){
 /* Something that happens now and then in one part of the story and nowhere else, off beyond the walls, so that a place is known
    by more than its hum. [sounds, seconds between, how far off, level, height, speed]. Never while somebody listens for you,
    while anybody speaks, or while you hold Listen. */
-const PASSING={10:[['siren'],[9,15],30,1.9,5,.86],11:[['ep_valve_clunk'],[8,14],17,.85,-2,.72],13:[['radio_open','talk_button0','radio_cut'],[7,13],9,.55,0,.94],17:[['worker_knock0','worker_knock1'],[4,9],13,.6,1,1.5]};
+const PASSING={10:[['siren'],[9,15],30,1.9,5,.86],11:[['ep_valve_clunk'],[8,14],17,.85,-2,.72],13:[['radio_open','talk_button0','radio_cut'],[7,13],9,.55,0,.94],17:[['worker_knock0','worker_knock1'],[4,9],13,.6,1,1.5],19:[['ward_gate'],[7,12],19,.95,0,.8]};
 for(const [i,[names]] of Object.entries(PASSING)){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),...names])];}
 function passingOf(i){
   const p=PASSING[i];if(!p)return;const [names,gap,far,g,y,rate]=p,side=Math.random()*6.28;let due=now()+rnd(3,6),last=null,low=false;
@@ -4533,7 +4536,7 @@ function passingOf(i){
   });
 }
 function airOf(i){
-  const table=AIR[i]||{},ground=GROUND[i];if(!AIR[i]&&!ground)return;let key=null,own=null,left=ground?SHARED:1,base=null,hush=1,level=-1,next=0,listening=false,talk=0,felt=0;const drift=rnd(0,90);
+  const table=AIR[i]||{},ground=GROUND[i];if(!AIR[i]&&!ground)return;let key=null,own=null,left=ground?SHARED:1,base=null,hush=1,level=-1,next=0,listening=false,talk=0,felt=0,ended=0;const drift=rnd(0,90);
   tick(()=>{
     if(base?.wall&&now()>felt){felt=now()+.1;const near=wallsNear(),t=PB.ctx.currentTime;S.walls=near;base.wall.forEach((f,k)=>{const d=near[k];f.frequency.setTargetAtTime(clamp(.25*MIDDLE[ground[0]]/(d+.25),30,2400),t,.08);f.gain.setTargetAtTime(d<ARM-.01?SWELL*(S.world?.quiet?.6:1):0,t,.12);});}
     const place=(PB.map&&S.place)||S.area||S.world?.area||'';
@@ -4544,6 +4547,8 @@ function airOf(i){
     if(ground&&(level<0||now()>next||!!PB.zoomOn!==listening||Math.abs(PB.focus-talk)>.2)){next=now()+.7;const speech=Math.abs(PB.focus-talk)>.2;talk=PB.focus;listening=!!PB.zoomOn;const t=now()+drift,swell=1-.78*clamp((Math.sin(t*.29+.9*Math.sin(t*.071))-.72)*5,0,1);
       level=ground[1]*hush*swell*(S.world?.quiet?.72:1)*(listening?.4:1)*(1-.65*talk);base?.fade(level,speech?.25:listening?.5:.9);}
     const a=table[key];
+    // As a chapter ends everything is let go. Its steady sound must not start up again for the last second.
+    if(base&&(base.dead||base.stopping)&&S.mode==='none'){ended||=now();if(now()-ended<2)return;}else ended=0;
     if(ground&&S.air!==false&&(!base||base.dead||base.stopping)&&PB.srcs.size)base=Object.assign(play('air_'+ground[0],{mode:'bed',loop:true,g:Math.max(0,level),wet:.12}),{air:true});
     if(a?.[0]&&(!own||own.dead||own.stopping)&&PB.srcs.size)own=Object.assign(play(a[0],{mode:'bed',loop:true,g:a[1]*(ground?.75:1),rate:a[2],wet:.3}),{air:true});
     for(const s of PB.srcs)if(s.loop&&!s.air&&!s.voiceRole&&(s.mode==='bed'||s.mode==='world')&&s.priority!=='critical'&&(s.placeGain??1)!==left){s.placeGain=left;if(!s.pan)s.fade(s.g,.7);}
