@@ -21,5 +21,13 @@ for s in (0,20,11,21,12,2,3,13,4,14,5,15,6,22,19,7,17,18,8,9,10):
     falls=[h.get('falls') for h in r.get('history',[]) if 'falls' in h]
     if e or q: bad+=1
     print(s,'ok' if not(e or q) else 'PROBLEM',round(r.get('elapsed',0)/1000 if r.get('elapsed',0)>5000 else r.get('elapsed',0)),'s falls',falls[-1:] ,e[:3],q[:3])
+own={}
+for f in sorted(w.glob('*.json')):
+    try:j=json.loads(f.read_text())
+    except ValueError:continue
+    for x in j.get('warns',[]):
+        if 'LATE ECHO' in x:bad+=1;print(f.stem,x[:200])
+        if 'NO TRACED ECHO: ' in x:own.setdefault(x.split('NO TRACED ECHO: ')[1],[]).append(f.stem)
+if own:print(len(own),'rooms make up their own echo:');print(*[f'  {k}  chapter {",".join(v)}' for k,v in own.items()],sep='\n')
 print('BAD',bad)
 PY

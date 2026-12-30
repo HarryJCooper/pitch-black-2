@@ -176,13 +176,22 @@
     /* and the older rooms that open straight onto those */
     'crypt-chase/leg0':{},'nave-porch/gate':{},'nave-porch/stair':{},'nave-porch/vestibule':{},'nave-patrol/stair':{},'Boiler house':{},'Site office':{},'Fallen passage':{},'Way out':{},'Iron stair':{},'Drain':{},'Gallery 5':{},'Gallery 2.4':{},'Under the street':{},'Narrow end':{},'Top of the stairs':{},'Foot of the tower':{},'Relay platform':{},'Buried schoolroom':{},'Low schoolroom':{},'Stone stairwell':{},'Music room':{},'Long classroom':{},'Swimming bath':{},'Records corridor':{},'Under the frame':{},'Water stair':{},'Overflow inspection passage':{},'Low service bay':{},'Low service bay 0.7':{},'ground-door stone 12.2 x 16.0 x 11.7':{},'ground-door stone 13.7 x 18.0 x 6.8':{},'ground-doors metal 15.0 x 11.0 x 12.0':{},'ground-doors metal 11.0 x 15.0 x 12.0':{},'ground-doors stone 11.0 x 15.0 x 12.0':{},'ground-doors stone 15.0 x 11.0 x 12.0':{},
     /* and the rooms you spend longest in */
-    'crypt-gallery/water':{},'crypt-steps/landing':{},'Foot of the stairs':{},'Entrance passage':{},'Maintenance room':{},'Safe chamber':{},'Service calibration bay':{},'Service passage':{},'The way in':{},'Drain cistern':{},'Iron catwalk':{},'Pump galleries':{},'Submerged intake':{},'Arcade entrance':{},'Arcade stairs':{},'Machine workshop':{},"Slater's back room":{},'Slater’s main hall':{},'Covered walk':{},'East arch':{},'The pass desk':{},'The waiting bench':{}};
+    'crypt-gallery/water':{},'crypt-steps/landing':{},'Foot of the stairs':{},'Entrance passage':{},'Maintenance room':{},'Safe chamber':{},'Service calibration bay':{},'Service passage':{},'The way in':{},'Drain cistern':{},'Iron catwalk':{},'Pump galleries':{},'Submerged intake':{},'Arcade entrance':{},'Arcade stairs':{},'Machine workshop':{},"Slater's back room":{},'Slater’s main hall':{},'Covered walk':{},'East arch':{},'The pass desk':{},'The waiting bench':{},
+    /* and the last few that made up their own: a cupboard behind one of three doors, and the niches up the tower */
+    'ground-doors brick 1.5 x 1.4 x 2.2':{},'ground-doors metal 1.5 x 1.4 x 2.2':{},'ground-doors brick 1.4 x 1.5 x 2.2':{},'ground-doors metal 1.4 x 1.5 x 2.2':{},'Sheltered winch and radio niches':{}};
   const again=r=>{const n=AGAIN[r.echo];if(n){Object.assign(r,n);r.echo+=' (2)';delete r.secs;}return r;};
   /* Everything a place needs before anyone is in it. ready() does the slow part of it beforehand, a room at a time between frames. */
   let coming=null;
+  /* Every room indoors should have a traced echo. One without is written down once, with what it takes to trace it, and
+     pass8/replay.sh lists them all. Open air, tanks and dead rooms have none on purpose. */
+  const own_=new Set;
+  function untold(r){
+    if(!r.echo||r.open||r.dead||r.tank||PBSpace.TOLD.size<100||PBSpace.TOLD.has(r.echo)||own_.has(r.echo))return;
+    own_.add(r.echo);console.warn('NO TRACED ECHO: '+JSON.stringify({n:r.echo,x:r.x,z:r.z,high:r.high,wall:r.wall,floor:typeof r.floor==='string'?r.floor:'?',secs:r.secs}));
+  }
   function plan(name,options){
     const made=PLACES[name](options);for(const [k,r] of Object.entries(made.world.rooms))r.echo??=/^ground-door/.test(name)?name+' '+r.wall+' '+[r.x[1]-r.x[0],r.z[1]-r.z[0],r.high].map(v=>v.toFixed(1)).join(' x '):name+(options?.far===true?'-far':'')+'/'+k;
-    for(const r of Object.values(made.world.rooms))again(r);
+    for(const r of Object.values(made.world.rooms)){again(r);untold(r);}
     const p={name,...made,map:options?.map,brief:options?.brief,key:options?.key,rain:options?.rain||0},up=prepare(PB.ctx).up;
     p.spec={...p.world,rooms:ringing(p.world.rooms,up),listener:{x:0,z:0,h:0}};p.up=up;return p;
   }

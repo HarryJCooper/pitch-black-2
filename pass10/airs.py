@@ -145,10 +145,18 @@ def street():     # awnings slapping overhead, and strings of little shop bells 
     for _ in range(46):
         a=rng.uniform(0,T);around(y,a,.8*g[int(a*R)]*ping(rng.choice([2093,2349,2637,3136,3520]),.22,((1,1),(2.76,.4))),rng.uniform(-1,1))
     return y+both(lambda:.10*noise(400,2500))*g[:,None]
-MAKE=dict(school=school,rubble=rubble,sluice=sluice,night=night,rail=rail,arcade=arcade,radio=radio,organ=organ,clerks=clerks,turbine=turbine,breath=breath,locks=locks,howl=howl,wires=wires,rain=rain,alarm=alarm,gears=gears,groan=groan,tombs=tombs,street=street)
+def fan():        # a big old extractor in the wall, dragging a little, with a loose shutter that lifts and drops
+    w=np.maximum(0,np.sin(2*np.pi*30*t/T))**4;y=both(lambda:.55*noise(90,420,-2)*(.25+w)+.10*noise(700,2200)*np.roll(w,int(.05*R)))
+    y=y+pair(*(2*[.22*tone(82.4)*slow(.1,.3,.4)]))
+    for a,p in ((.9,-.6),(1.16,-.6),(3.7,-.55),(5.9,-.6),(6.1,-.6),(6.42,-.6),(9.1,-.55),(10.6,-.6)):
+        around(y,a,1.5*rng.uniform(.6,1)*(burst(260,1900,.03)+.6*ping(412,.03,((1,1),(2.7,.5)))[:len(burst(260,1900,.03))]),p)
+    for i in range(6):around(y,2*i+1.55,.45*ping(1310,.05,((1,1),(1.52,.6)),.1),.5)     # one dry bearing, once every five turns
+    return y
+MAKE=dict(school=school,rubble=rubble,sluice=sluice,night=night,rail=rail,arcade=arcade,radio=radio,organ=organ,clerks=clerks,turbine=turbine,breath=breath,locks=locks,howl=howl,wires=wires,rain=rain,alarm=alarm,gears=gears,groan=groan,tombs=tombs,street=street,fan=fan)
 if __name__=='__main__':
     f=np.maximum(hz,1)**2;A=1.2589*12194**2*f**2/((f+20.6**2)*np.sqrt((f+107.7**2)*(f+737.9**2))*(f+12194**2));A[0]=0;rows=[]
     for i,(k,fn) in enumerate(MAKE.items()):
+        if len(sys.argv)>1 and k not in sys.argv[1:]:continue      # name some to make only those
         rng=np.random.default_rng(900+i);y=fn();y=y-y.mean(0);w=np.fft.irfft(np.fft.rfft(y.mean(1))*A,N)
         y=y*10**(-31/20)/np.sqrt((w*w).mean())                      # the same loudness to an ear, whatever it is made of
         p=np.abs(y).max();y=np.where(np.abs(y)>.7,np.sign(y)*(.7+.25*np.tanh((np.abs(y)-.7)/.25)),y)

@@ -47205,5 +47205,16 @@
     "source_sha256": "e625dddadeefb9b1fb72ce52f45557da34fa579743c41acf2fd8aa2fa4f01f78",
     "source_pack": 195,
     "encoded_sha256": "7cabdf317b11abb0c637210821a35f3d98798c71dad8e86844148e1f1a656516"
+  },
+  "air_fan": {
+    "class": "original composition or procedural nonmusical SFX",
+    "made_by": "pass10/airs.py",
+    "rate": 48000,
+    "channels": 2,
+    "frames": 576000,
+    "source": "Original synthesis from noise and sine waves; no recording used",
+    "license": "Original work",
+    "source_pack": 196,
+    "encoded_sha256": "c5667b572e7adc3b7229d93aeee9d8350114ef53d0b50666ef79d48390b0ee9c"
   }
 }

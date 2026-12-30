@@ -461,9 +461,9 @@ PB.epicParts.push(({arrive,into,prep,stand,around,manner,threeDoors,DOORWAYS,LIS
    ];
    const map=acousticMap([[-8,8,-13,5],[-12,-5,-6,-2],[-18,-10,-10,2],[5,12,-9,-5],[10,18,-14,-1],
       [-18,-13,-24,-8],[13,18,-24,-12],[-18,18,-27,-20]],
-    [{name:'Exposed rear gantry',test:(x,z)=>z<-19,room:[.12,.025,7900,.006],rate:.81,stepWet:.035},
+    [{name:'Exposed rear gantry',test:(x,z)=>z<-19,open:true,room:[.12,.025,7900,.006],rate:.81,stepWet:.035},
      {name:'Sheltered winch and radio niches',test:(x,z)=>Math.abs(x)>10&&z>-15,room:[.56,.18,3600,.028],rate:.92,stepWet:.17},
-     {name:'The open relay deck',test:()=>true,room:[.4,.11,6900,.018],rate:.91,stepWet:.10}]);
+     {name:'The open relay deck',test:()=>true,open:true,room:[.4,.11,6900,.018],rate:.91,stepWet:.10}]);
    await prep(map);into(map);S.surveyLandmarks=[{id:'tower-panel',title:'Relay panel',...goal,found:false},...spaces.map(v=>({id:v.id,title:v.id==='tower-clamp'?'Rope rattling':v.id==='tower-transmission'?'Distant radio':'Wind beyond the rail',x:v.x,z:v.z,found:false}))];const sources=spaces.map((v,i)=>{const steady=v.id==='tower-wind-flag';return {...v,done:false,steady,nextCue:PB.now()+i*.83,src:steady?play(v.n,{guide:true,x:v.x,z:v.z,loop:true,mode:'poi',g:0,ref:7,wet:.07}):null,leak:steady?play(v.n,{...v.mouth,loop:true,mode:'poi',g:0,ref:5,wet:.07}):null,leak2:v.mouth2?play(v.n,{...v.mouth2,loop:true,mode:'poi',g:0,ref:5,wet:.06}):null};});
    world.discoveryClues=sources.map(v=>({id:v.id,x:v.x,z:v.z}));let nextFlagClue=0,nextLeak=0;const leaks=tick((dt,t)=>{if(t<nextLeak)return;nextLeak=t+.12;for(const v of sources)if(!v.done){const walking=S.mode==='walk',flag=v.id==='tower-wind-flag',occluded=walking&&!around()&&!map.sight(PB.me,v);
      if(v.steady){v.src.g=walking?.52:.04;v.leak.g=occluded?.27:0;if(v.leak2)v.leak2.g=occluded?.27:0;}
