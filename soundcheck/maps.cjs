@@ -23,5 +23,7 @@ else{ // episode 2: every stretch of plain rectangles in the source, and the nam
     try{const rects=vm.runInContext(lit(t,m.index+m[0].indexOf('[')),ctx),z=t.slice(m.index).match(/[zZ]ones\s*[:=]\s*\[/);if(!z||z.index>4000)throw Error('no zones near');const zones=vm.runInContext('('+lit(t,m.index+z.index+z[0].length-1)+')',ctx);keep(n,P['ground-map']({rects,zones}).world)}catch(e){miss.push(n+': '+e.message)}}
     for(const [k,name] of [['entryRects','nave-porch'],['opened','nave-porch']]){const m=t.match(new RegExp('const '+k+'=\\['));if(m)try{keep(name+' '+k,P[name]({rects:vm.runInContext(lit(t,m.index+m[0].length-1),ctx)}).world)}catch(e){miss.push(name+' '+k+': '+e.message)}}}
   for(const k of Object.keys(P))if(!/^ground/.test(k)&&!out[k])try{keep(k,P[k]({moved:()=>0}).world)}catch(e){miss.push(k+': '+e.message)}
+  // PLAYED=log-maps.jsonl, which record-main.sh writes with MAPS=1: the places a recording really went through
+  if(process.env.PLAYED)for(const [i,l] of fs.readFileSync(process.env.PLAYED,'utf8').trim().split('\n').entries()){try{const m=JSON.parse(l);keep('play '+m.scene+' '+i,P['ground-map']({rects:m.rects,zones:m.zones.map(z=>({...z,test:vm.runInContext('('+z.test+')',ctx)}))}).world)}catch(e){miss.push('play '+i+': '+e.message)}}
   if(miss.length)console.error('left out:\n  '+miss.join('\n  '))}
 console.log(JSON.stringify(out))})();
