@@ -135,11 +135,16 @@
   /* Everything a place needs before anyone is in it. ready() does the slow part of it beforehand, a room at a time between frames. */
   let coming=null;
   function plan(name,options){
-    const p={name,...PLACES[name](options),map:options?.map,brief:options?.brief,key:options?.key,rain:options?.rain||0},up=prepare(PB.ctx).up;
+    const made=PLACES[name](options);for(const [k,r] of Object.entries(made.world.rooms))r.echo??=/^ground-door/.test(name)?name+' '+r.wall+' '+[r.x[1]-r.x[0],r.z[1]-r.z[0],r.high].map(v=>v.toFixed(1)).join(' x '):name+(options?.far===true?'-far':'')+'/'+k;
+    const p={name,...made,map:options?.map,brief:options?.brief,key:options?.key,rain:options?.rain||0},up=prepare(PB.ctx).up;
     p.spec={...p.world,rooms:ringing(p.world.rooms,up),listener:{x:0,z:0,h:0}};p.up=up;return p;
   }
+  /* The echoes traced through a detailed model of each place. Only the index is read here; each room's own come when it is got ready.
+     A room with none, or whose file can't be had, makes up its own sound as before */
+  let index=null;const traced=()=>index??=PBWorld.echoes('pb3d/echoes-ep2').catch(e=>{index=null;console.warn('Traced echoes:',e);});
   async function ready(name,options){
     if(!PLACES[name]||!allowed(name.split('-')[0]))return;
+    await traced();
     try{const p=plan(name,options),stub={ctx:PB.ctx,push:1};await PBWorld.World.prototype.prepare.call(stub,p.spec,{rain:p.rain});
       coming={name,options,p,next:stub.next};}
     catch(error){coming=null;console.warn('Acoustic world, getting ready:',error);}
@@ -314,7 +319,7 @@
     const FLOOR={stone:'stone',wood:'wood',metal:'metal',wet:'water',grit:'grit',soft:'carpet'};
     const rooms={},doors=[];
     zones.forEach((q,i)=>{if(!box[i])return;const [secs,wet,dark]=q.room,[a,b,c,d]=box[i];
-      rooms['r'+i]={test:q.test,x:[a-C/2,b+C/2],z:[c-C/2,d+C/2],high:q.high||clamp(secs*4.5,2.2,16),floor:FLOOR[q.surface]||'stone',
+      rooms['r'+i]={/* the traced echo made for this place, by its name */echo:q.name==='here'?`${q.room} | ${(rects[0][1]-rects[0][0]).toFixed(1)} by ${(rects[0][3]-rects[0][2]).toFixed(1)}`:q.name==='Gallery'?'Gallery '+q.high:q.name,test:q.test,x:[a-C/2,b+C/2],z:[c-C/2,d+C/2],high:q.high||clamp(secs*4.5,2.2,16),floor:FLOOR[q.surface]||'stone',
         wall:q.wall||(q.surface==='soft'?'cloth':q.surface==='metal'||q.surface==='wood'?q.surface:dark<1700?'earth':dark<2200?'brick':'stone'),
         ...(q.trees?{trees:q.trees}:{}),...(q.surfaceOf?{floor:q.surfaceOf}:{}),...(q.open?{open:q.open}:q.tank?{tank:q.tank,wet:.3}:q.dead||wet<.03?{dead:true}:{secs:rings(secs),wet:clamp(Math.sqrt(wet/.36),.5,1.3)})};});
     for(const [key,points] of gaps){const [a,b,way]=key.split(','),n=points.length,mid=i=>points.reduce((t,p)=>t+p[i],0)/n;

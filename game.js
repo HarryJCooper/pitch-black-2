@@ -4497,7 +4497,7 @@ for(const [i,places] of Object.entries(AIR)){const prior=SC[i].need,names=Object
 /* Lines the sound report could not make out over what is going on around them. */
 for(const id of ['nr_door_private','nr_price_help','nr_les_two','nr_les_four','nr_les_finn','nr_yard_call','nr_slater_match','nr_slater_estimate','nr_slater_sharp','dr_crypt_gate','nr_flood_blood','dc_tower_testimony','nm_church_exit','l3','epc_b16','nu_c_mother','nc_w_door','epd03','seal_mark','n3c_tower_flag','nb_r05','nb_r09','da_f_chart1','nr_flood_stuck','nr_les_finn','dc_tower_testimony','nr_slater_nobody','nb_r06','nb_w09','nr_shaft_hatch','d1','nc_w_keep','nf_cap_tune','nf_learn_done','nu_v_enter','nu_k_entry','nu_c_husk_pro','nr_hand_back','epc_t11','av_epc_t11_1','av_epc_t11_2','epc_t19','l4','m1','e2','epc_h2','nf_hand_water','nc_w_false_one'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.4);
 for(const id of ['da_near','nr_cover_train','nb_c_tap','nb_w10','nu_c_run','nr_shaft_echo','nr_shaft_hatch','epc_b27','nb_r05','nr_yard_guard','nb_r09','epc_t19'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.25);
-for(const [id,k] of Object.entries({nf_hand_scrape:1.3,nf_hand_ask:1.35,epc_h13:1.3,epc_h17:1.3,n3f_hand_action:1.6,n3f_hand_reply:1.2,nf_hand_thirst:1.6,nf_hand_just:1.35,nf_hand_before:1.4,c2:1.25,nr_credit_full:1.2,c6:1.25}))PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*k);
+for(const [id,k] of Object.entries({nf_hand_scrape:1.3,nf_hand_ask:1.7,nf_charlie_stair:1.35,epc_h13:1.9,nf_hand_rail:1.5,nf_hand_load:1.35,epc_h9:1.4,e4:1.25,epc_h17:1.3,n3f_hand_action:1.6,n3f_hand_reply:1.2,nf_hand_thirst:1.6,nf_hand_just:1.35,nf_hand_before:1.4,c2:1.25,nr_credit_full:1.2,c6:1.25}))PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*k);
 /* One steady sound under each part of the story, made by pass10/airs.py and used nowhere else. It never stops, so a few
    seconds of any chapter say which one it is. [sound, level]; the rooms above change what is laid over it. */
 const GROUND={0:['school',.7],2:['street',.5],5:['tombs',1.15],20:['rubble',.5],11:['sluice',.7],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.85],4:['organ',.42],14:['clerks',.5],15:['turbine',.65],
@@ -4519,13 +4519,17 @@ function wallsNear(){
 /* Something that happens now and then in one part of the story and nowhere else, off beyond the walls, so that a place is known
    by more than its hum. [sounds, seconds between, how far off, level, height, speed]. Never while somebody listens for you,
    while anybody speaks, or while you hold Listen. */
-const PASSING={10:[['siren'],[9,15],30,2.2,5,.86],11:[['ep_valve_clunk'],[8,14],17,.85,-2,.72],13:[['radio_open','talk_button0','radio_cut'],[7,13],9,.55,0,.94],17:[['worker_knock0','worker_knock1'],[4,9],13,.6,1,1.5]};
+const PASSING={10:[['siren'],[9,15],30,1.9,5,.86],11:[['ep_valve_clunk'],[8,14],17,.85,-2,.72],13:[['radio_open','talk_button0','radio_cut'],[7,13],9,.55,0,.94],17:[['worker_knock0','worker_knock1'],[4,9],13,.6,1,1.5]};
 for(const [i,[names]] of Object.entries(PASSING)){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),...names])];}
 function passingOf(i){
-  const p=PASSING[i];if(!p)return;const [names,gap,far,g,y,rate]=p,side=Math.random()*6.28;let due=now()+rnd(3,6);
+  const p=PASSING[i];if(!p)return;const [names,gap,far,g,y,rate]=p,side=Math.random()*6.28;let due=now()+rnd(3,6),last=null,low=false;
   tick((dt,t)=>{
+    // a long one makes way for anybody who speaks, and comes back after
+    const said=activeSpeech().some(v=>v.voiceLane==='script'||v.voiceLane==='hint');
+    if(last&&!last.dead&&said!==low){low=said;last.fade(g*(low?.3:1),low?.15:.8);}
+    if(said){due=Math.max(due,t+.8);return;}
     if(t<due||S.mode!=='walk'&&i!==10||S.world?.quiet||PB.focus>.12||PB.zoomOn)return;
-    due=t+rnd(...gap);const a=side+rnd(-.5,.5);fx(pick(names),{x:me.x+Math.sin(a)*far,z:me.z-Math.cos(a)*far,y,g,ref:6,wet:.5,mode:'poi',skipMap:true,rate:rate*rnd(.95,1.05)});
+    due=t+rnd(...gap);low=false;const a=side+rnd(-.5,.5);last=fx(pick(names),{x:me.x+Math.sin(a)*far,z:me.z-Math.cos(a)*far,y,g,ref:6,wet:.5,mode:'poi',skipMap:true,rate:rate*rnd(.95,1.05)});
   });
 }
 function airOf(i){

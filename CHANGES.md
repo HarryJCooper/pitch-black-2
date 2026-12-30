@@ -1,3 +1,14 @@
+# Version 1.18.0 (30 December 2026)
+
+- **A new reverb.** The late sound of 182 rooms was worked out ahead of time by bouncing sound round a detailed model of each: ceiling shapes, pillars, beams, furniture and what every surface is made of (`pb3d/places-ep2.json`, `pb3d/echoes-ep2`). A place fetches only its own rooms. Rooms without one make up their echo as before.
+- **Less echo.** No room is louder than its walls would make it, and how long it rings follows how big it is.
+- **Acoustic engine 2.38**, with rain made ahead of time (`prepare(map, {rain})`).
+- **Four rooms that were easily taken for others** have a clearer steady sound of their own.
+- **One thing at a time.** Guards start no tune, talk or radio call while somebody in the story is speaking to you, and the far-off siren in the last chapter drops back for speech.
+- **The warden in the tank** hums, mutters and has a radio. He only hummed, over and over.
+- **Faint lines in the last chapter** are louder.
+- No event, choice or ending has changed.
+
 # Version 1.17.0 (29 December 2026)
 
 - **Nearly every scripted scene is in the full simulation.** `stand(room, [x0,x1,z0,z1], more)` in `game.js` puts a scene in a real room for as long as it lasts, so talk, doors and falls are heard in the place they happen. The rotunda and the lake keep their own special sound on purpose.
