@@ -47,8 +47,6 @@
     if(PB.acoustics?.active)return; // the acoustic world knows the real walls
     const {secs,wet,dark,near}=space,open=secs<=.55&&wet<=.13,half=clamp(near*343*.8,2.2,12),r={left:half,right:half,front:half,back:half,up:clamp(half*.8,2.2,9),down:1.5,walls:open?0:Math.min(.6,wet*1.4),floor:open?.4:Math.min(.6,.2+wet),hz:clamp(dark*1.6,2500,9000)};
     if(PB.map?.clear&&!open)for(const [k,dx,dz] of [['left',-1,0],['right',1,0],['front',0,-1],['back',0,1]]){let d=0;while(d<12&&PB.map.clear(PB.me.x+dx*(d+.4),PB.me.z+dz*(d+.4)))d+=.4;r[k]=d+.6}   // the real walls, so a side passage can be heard opening
-    // Nobody stands exactly halfway. Two walls at the same distance answer in the same instant and a voice from straight ahead is doubled.
-    if(Math.abs(r.left-r.right)<.8){const m=(r.left+r.right)/2;r.left=m*.84;r.right=m*1.16}
     const s=JSON.stringify(r);if(s!==sent){sent=s;PB3D.room(device,r)}
   }
   setInterval(()=>{if(!on||!space||unavailable.has(PB.ctx)||PB.ctx?.state!=='running'||!PB3D.ready(PB.ctx))return;walls();const h=PB.me.h;if(!(Math.abs(h-faced)<.02)){faced=h;PB3D.heading(PB.ctx,h)}},100);

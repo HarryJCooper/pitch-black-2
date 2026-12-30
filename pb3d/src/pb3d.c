@@ -25,15 +25,22 @@
 #define PI 3.14159265358979f
 #define PI_D 3.14159265358979323846
 typedef struct { float d[2]; int from, n; } Dl;
-typedef struct { float dl, w[NV], r[3]; } Echo;
+#define MV 12            /* max active shared directions per echo (dot > 0.72 on 30-pt sphere is <= 6) */
+typedef struct { float dl, r[3], vw[MV]; unsigned int vmask; unsigned char vi[MV], nw; } Echo;
 #define N 256
 typedef float f4 __attribute__((vector_size(16)));
-typedef struct { f4 a[N/4],b[N/4],p[N/4],q[N/4]; } Pz; /* the two ears' filters of one sound, as pitches */
-typedef struct { int on, fresh, wr, idle, ver; float far, vel; int still, glide; int held; float vis[6][3], see[6][3]; float ring[3][2*RING], lp1, lp2, p[5], sh[2][2], shz[2], dl[2], h[2][N]; Pz c; Echo e[NE]; } Src;
+typedef float f4u __attribute__((vector_size(16),aligned(4)));
+typedef int i4 __attribute__((vector_size(16)));
+#define L4(p) (*(const f4u*)(p))
+#define TURN(a,b,c,d) { f4 l=__builtin_shufflevector(a,b,0,4,1,5),m=__builtin_shufflevector(a,b,2,6,3,7),n=__builtin_shufflevector(c,d,0,4,1,5),o=__builtin_shufflevector(c,d,2,6,3,7); a=__builtin_shufflevector(l,n,0,1,4,5); b=__builtin_shufflevector(l,n,2,3,6,7); c=__builtin_shufflevector(m,o,0,1,4,5); d=__builtin_shufflevector(m,o,2,3,6,7); }
+typedef struct { f4 a,b,p,q; } Pz4;
+typedef struct { Pz4 v[N/4]; } Pz; /* the two ears' filters of one sound, as pitches */
+typedef struct { int on, fresh, wr, idle, ver; float far, vel; int still, glide; int held, ci, hi; float vis[6][3], see[6][3]; float ring[3][2*RING], lp1, lp2, p[5], sh[2][2], shz[2], dl[2], h[2][2][B]; Pz c[2]; Echo e[NE]; } Src;
 typedef struct { float itd[EL][AZ], h[EL][AZ][T]; } Head;
-static Src S[NS]; static float sinc[SQ+1][SP];
-static float V[NV][3]; static float vf[2][NV][R]; static int vd[2][NV], vlive[NG][NV]; static float bus[2][NG][NV][B], vh[NG][NV][B]; static int used[2][NG][NV];
-static int deep=24; static float upto[B]; /* 1 to 128 */ static float fs=48000, wall[6]={3,3,3,3,1.8f,1.6f}, goal[6]={3,3,3,3,1.8f,1.6f}, way[6]={3,3,3,3,1.8f,1.6f}, back[6][3], keepA=.09f, keepB=.3f, cy=1, sy=0, M[9]={1,0,0,0,1,0,0,0,1}, headsize=1; static int ver=1, order=18;
+typedef struct { f4 a0,a1,d0,d1; } Sinc4;
+static Src S[NS]; static float sinc[SQ+1][SP]; static Sinc4 sinc4[SQ+1];
+static float V[NV][3]; static f4 Vx[8],Vy[8],Vz[8]; static float vf[2][NV][R]; static int vd[2][NV]; static float bus[2][NG][NV][B], rtail[NG][2*B]; static int used[2][NG][NV];
+static int deep=24; static float upto[B]; /* 1 to 128 */ static float fs=48000, wall[6]={3,3,3,3,1.8f,1.6f}, goal[6]={3,3,3,3,1.8f,1.6f}, way[6]={3,3,3,3,1.8f,1.6f}, back[6][3], keepA=.09f, keepB=.3f, cA=.91f, cB=.7f, cA2=.8281f, cB2=.49f, sh_b, sh_l, sh_lb, sh_b2, cy=1, sy=0, M[9]={1,0,0,0,1,0,0,0,1}, MR[9]={1,0,0,0,1,0,0,0,1}, headsize=1; static f4 pA, pB, pS; static int ver=1, order=18;
 API Head table[1]; API short pack[EL*AZ*T]; API float packitd[EL*AZ], in[B], out[2*B], gout[NG][2*B];
 API int tablesize(void){ return sizeof(Head)/4; }
 
@@ -58,31 +65,98 @@ static float aim(float x,float y,float z,int taps,float*L,float*Rr){
    Good for filters of up to 129 samples, which is 64 and up to 64 of lateness */
 #define NP ((NV+7)/8)    /* four pairs of directions each */
 typedef struct { f4 re[N], im[N]; } Fq;
-static float tw[3][N][2]; static unsigned char mirror[N]; static Fq P[NP], Q[NP];
+typedef struct { f4 pr, pi, qr, qi; } Pq;
+typedef struct { f4 pr0, pi0, qr0, qi0, pr1, pi1, qr1, qi1; } Pq2;
+static float tw[3][N][2]; static unsigned char mirror[N], mp_a[N/2], mp_b[N/2]; static Pq PQ0[NP][2]; static Pq2 PQP[NP][N/2-1];
 static void plan(void){ int slot[N],pitch[N]; for(int j=1;j<4;j++) for(int k=0;k<N;k++){ double a=-2*PI_D*j*k/N; tw[j-1][k][0]=cos(a); tw[j-1][k][1]=sin(a); }
-  for(int i=0;i<N;i++){ int k=0; for(int b=0,m=i;b<4;b++,m>>=2) k=k<<2|(m&3); pitch[i]=k; slot[k]=i; } for(int i=0;i<N;i++) mirror[i]=slot[(N-pitch[i])&(N-1)]; }
+  for(int i=0;i<N;i++){ int k=0; for(int b=0,m=i;b<4;b++,m>>=2) k=k<<2|(m&3); pitch[i]=k; slot[k]=i; }
+  int np=0; for(int i=0;i<N;i++){ int m=slot[(N-pitch[i])&(N-1)]; mirror[i]=m; if(i<m){ mp_a[np]=i; mp_b[np]=m; np++; } } }
 /* there leaves the pitches in a shuffled order, and back takes them so */
-static void there(Fq*z){ f4*a=z->re,*b=z->im; for(int len=N;len>1;len>>=2){ int q=len>>2, st=N/len; for(int j=0;j<q;j++){ const float*u=tw[0][j*st],*v=tw[1][j*st],*w=tw[2][j*st];
-  for(int i=j;i<N;i+=len){ int i1=i+q,i2=i1+q,i3=i2+q; f4 p=a[i]+a[i2],P1=b[i]+b[i2],m=a[i]-a[i2],M1=b[i]-b[i2],r=a[i1]+a[i3],R1=b[i1]+b[i3],d=a[i1]-a[i3],D1=b[i1]-b[i3];
-    a[i]=p+r; b[i]=P1+R1; f4 x=m+D1,y=M1-d; a[i1]=x*u[0]-y*u[1]; b[i1]=x*u[1]+y*u[0]; x=p-r; y=P1-R1; a[i2]=x*v[0]-y*v[1]; b[i2]=x*v[1]+y*v[0]; x=m-D1; y=M1+d; a[i3]=x*w[0]-y*w[1]; b[i3]=x*w[1]+y*w[0]; } } } }
-static void again(Fq*z){ f4*a=z->re,*b=z->im; for(int len=4;len<=N;len<<=2){ int q=len>>2, st=N/len; for(int j=0;j<q;j++){ const float*u=tw[0][j*st],*v=tw[1][j*st],*w=tw[2][j*st];
-  for(int i=j;i<N;i+=len){ int i1=i+q,i2=i1+q,i3=i2+q; f4 x1=a[i1]*u[0]+b[i1]*u[1],y1=b[i1]*u[0]-a[i1]*u[1],x2=a[i2]*v[0]+b[i2]*v[1],y2=b[i2]*v[0]-a[i2]*v[1],x3=a[i3]*w[0]+b[i3]*w[1],y3=b[i3]*w[0]-a[i3]*w[1];
-    f4 p=a[i]+x2,P1=b[i]+y2,m=a[i]-x2,M1=b[i]-y2,r=x1+x3,R1=y1+y3,d=x1-x3,D1=y1-y3; a[i]=p+r; b[i]=P1+R1; a[i2]=p-r; b[i2]=P1-R1; a[i1]=m-D1; b[i1]=M1+d; a[i3]=m+D1; b[i3]=M1-d; } } } }
+static void there64(f4*a,f4*b){
+  const float C45=0.7071067811865475f;
+  /* len = 64, q = 16, st = 4 */
+  { f4 p=a[0]+a[32],P1=b[0]+b[32],m=a[0]-a[32],M1=b[0]-b[32],r=a[16]+a[48],R1=b[16]+b[48],d=a[16]-a[48],D1=b[16]-b[48];
+    a[0]=p+r; b[0]=P1+R1; a[16]=m+D1; b[16]=M1-d; a[32]=p-r; b[32]=P1-R1; a[48]=m-D1; b[48]=M1+d; }
+  for(int j=1;j<16;j++){ const float*u=tw[0][j*4],*v=tw[1][j*4],*w=tw[2][j*4]; int i1=j+16,i2=j+32,i3=j+48;
+    f4 p=a[j]+a[i2],P1=b[j]+b[i2],m=a[j]-a[i2],M1=b[j]-b[i2],r=a[i1]+a[i3],R1=b[i1]+b[i3],d=a[i1]-a[i3],D1=b[i1]-b[i3];
+    a[j]=p+r; b[j]=P1+R1; f4 x=m+D1,y=M1-d; a[i1]=x*u[0]-y*u[1]; b[i1]=x*u[1]+y*u[0]; x=p-r; y=P1-R1; a[i2]=x*v[0]-y*v[1]; b[i2]=x*v[1]+y*v[0]; x=m-D1; y=M1+d; a[i3]=x*w[0]-y*w[1]; b[i3]=x*w[1]+y*w[0]; }
+  /* Fused len = 16 + len = 4 per 16-element chunk */
+  const float*u1=tw[0][16],*v1=tw[1][16],*w1=tw[2][16];
+  const float*u3=tw[0][48],*v3=tw[1][48],*w3=tw[2][48];
+  for(int base=0;base<64;base+=16){
+    /* j = 0 (tw = 1) */
+    { int i=base,i1=i+4,i2=i+8,i3=i+12; f4 p=a[i]+a[i2],P1=b[i]+b[i2],m=a[i]-a[i2],M1=b[i]-b[i2],r=a[i1]+a[i3],R1=b[i1]+b[i3],d=a[i1]-a[i3],D1=b[i1]-b[i3];
+      a[i]=p+r; b[i]=P1+R1; a[i1]=m+D1; b[i1]=M1-d; a[i2]=p-r; b[i2]=P1-R1; a[i3]=m-D1; b[i3]=M1+d; }
+    /* j = 1 */
+    { int i=base+1,i1=i+4,i2=i+8,i3=i+12; f4 p=a[i]+a[i2],P1=b[i]+b[i2],m=a[i]-a[i2],M1=b[i]-b[i2],r=a[i1]+a[i3],R1=b[i1]+b[i3],d=a[i1]-a[i3],D1=b[i1]-b[i3];
+      a[i]=p+r; b[i]=P1+R1; f4 x=m+D1,y=M1-d; a[i1]=x*u1[0]-y*u1[1]; b[i1]=x*u1[1]+y*u1[0]; x=p-r; y=P1-R1; a[i2]=x*v1[0]-y*v1[1]; b[i2]=x*v1[1]+y*v1[0]; x=m-D1; y=M1+d; a[i3]=x*w1[0]-y*w1[1]; b[i3]=x*w1[1]+y*w1[0]; }
+    /* j = 2 (u=(C45,-C45), v=(0,-1), w=(-C45,-C45)) */
+    { int i=base+2,i1=i+4,i2=i+8,i3=i+12; f4 p=a[i]+a[i2],P1=b[i]+b[i2],m=a[i]-a[i2],M1=b[i]-b[i2],r=a[i1]+a[i3],R1=b[i1]+b[i3],d=a[i1]-a[i3],D1=b[i1]-b[i3];
+      a[i]=p+r; b[i]=P1+R1; f4 x=m+D1,y=M1-d; a[i1]=(x+y)*C45; b[i1]=(y-x)*C45; a[i2]=P1-R1; b[i2]=r-p; x=m-D1; y=M1+d; a[i3]=(y-x)*C45; b[i3]=-(x+y)*C45; }
+    /* j = 3 */
+    { int i=base+3,i1=i+4,i2=i+8,i3=i+12; f4 p=a[i]+a[i2],P1=b[i]+b[i2],m=a[i]-a[i2],M1=b[i]-b[i2],r=a[i1]+a[i3],R1=b[i1]+b[i3],d=a[i1]-a[i3],D1=b[i1]-b[i3];
+      a[i]=p+r; b[i]=P1+R1; f4 x=m+D1,y=M1-d; a[i1]=x*u3[0]-y*u3[1]; b[i1]=x*u3[1]+y*u3[0]; x=p-r; y=P1-R1; a[i2]=x*v3[0]-y*v3[1]; b[i2]=x*v3[1]+y*v3[0]; x=m-D1; y=M1+d; a[i3]=x*w3[0]-y*w3[1]; b[i3]=x*w3[1]+y*w3[0]; }
+    /* len = 4 on this 16-element chunk (tw = 1) */
+    for(int i=base;i<base+16;i+=4){ int i1=i+1,i2=i+2,i3=i+3;
+      f4 p=a[i]+a[i2],P1=b[i]+b[i2],m=a[i]-a[i2],M1=b[i]-b[i2],r=a[i1]+a[i3],R1=b[i1]+b[i3],d=a[i1]-a[i3],D1=b[i1]-b[i3];
+      a[i]=p+r; b[i]=P1+R1; a[i1]=m+D1; b[i1]=M1-d; a[i2]=p-r; b[i2]=P1-R1; a[i3]=m-D1; b[i3]=M1+d; }
+  }
+}
+static void there(Fq*z){ f4*a=z->re,*b=z->im;
+  { f4 p=a[0]+a[128],P1=b[0]+b[128],m=a[0]-a[128],M1=b[0]-b[128],r=a[64]+a[192],R1=b[64]+b[192],d=a[64]-a[192],D1=b[64]-b[192];
+    a[0]=p+r; b[0]=P1+R1; a[64]=m+D1; b[64]=M1-d; a[128]=p-r; b[128]=P1-R1; a[192]=m-D1; b[192]=M1+d; }
+  for(int j=1;j<64;j++){ const float*u=tw[0][j],*v=tw[1][j],*w=tw[2][j]; int i1=j+64,i2=j+128,i3=j+192;
+    f4 p=a[j]+a[i2],P1=b[j]+b[i2],m=a[j]-a[i2],M1=b[j]-b[i2],r=a[i1]+a[i3],R1=b[i1]+b[i3],d=a[i1]-a[i3],D1=b[i1]-b[i3];
+    a[j]=p+r; b[j]=P1+R1; f4 x=m+D1,y=M1-d; a[i1]=x*u[0]-y*u[1]; b[i1]=x*u[1]+y*u[0]; x=p-r; y=P1-R1; a[i2]=x*v[0]-y*v[1]; b[i2]=x*v[1]+y*v[0]; x=m-D1; y=M1+d; a[i3]=x*w[0]-y*w[1]; b[i3]=x*w[1]+y*w[0]; }
+  for(int off=0;off<N;off+=64) there64(a+off,b+off);
+}
+static void again64(f4*a,f4*b){
+  /* Fused len = 4 + len = 16 per 16-element chunk */
+  for(int base=0;base<64;base+=16){
+    for(int i=base;i<base+16;i+=4){ int i1=i+1,i2=i+2,i3=i+3;
+      f4 p=a[i]+a[i2],P1=b[i]+b[i2],m=a[i]-a[i2],M1=b[i]-b[i2],r=a[i1]+a[i3],R1=b[i1]+b[i3],d=a[i1]-a[i3],D1=b[i1]-b[i3];
+      a[i]=p+r; b[i]=P1+R1; a[i2]=p-r; b[i2]=P1-R1; a[i1]=m-D1; b[i1]=M1+d; a[i3]=m+D1; b[i3]=M1-d; }
+    { int i=base,i1=i+4,i2=i+8,i3=i+12; f4 p=a[i]+a[i2],P1=b[i]+b[i2],m=a[i]-a[i2],M1=b[i]-b[i2],r=a[i1]+a[i3],R1=b[i1]+b[i3],d=a[i1]-a[i3],D1=b[i1]-b[i3];
+      a[i]=p+r; b[i]=P1+R1; a[i2]=p-r; b[i2]=P1-R1; a[i1]=m-D1; b[i1]=M1+d; a[i3]=m+D1; b[i3]=M1-d; }
+    for(int j=1;j<4;j++){ const float*u=tw[0][j*16],*v=tw[1][j*16],*w=tw[2][j*16]; int i=base+j,i1=i+4,i2=i+8,i3=i+12;
+      f4 x1=a[i1]*u[0]+b[i1]*u[1],y1=b[i1]*u[0]-a[i1]*u[1],x2=a[i2]*v[0]+b[i2]*v[1],y2=b[i2]*v[0]-a[i2]*v[1],x3=a[i3]*w[0]+b[i3]*w[1],y3=b[i3]*w[0]-a[i3]*w[1];
+      f4 p=a[i]+x2,P1=b[i]+y2,m=a[i]-x2,M1=b[i]-y2,r=x1+x3,R1=y1+y3,d=x1-x3,D1=y1-y3; a[i]=p+r; b[i]=P1+R1; a[i2]=p-r; b[i2]=P1-R1; a[i1]=m-D1; b[i1]=M1+d; a[i3]=m+D1; b[i3]=M1-d; }
+  }
+  /* len = 64, q = 16, st = 4 */
+  { f4 p=a[0]+a[32],P1=b[0]+b[32],m=a[0]-a[32],M1=b[0]-b[32],r=a[16]+a[48],R1=b[16]+b[48],d=a[16]-a[48],D1=b[16]-b[48];
+    a[0]=p+r; b[0]=P1+R1; a[32]=p-r; b[32]=P1-R1; a[16]=m-D1; b[16]=M1+d; a[48]=m+D1; b[48]=M1-d; }
+  for(int j=1;j<16;j++){ const float*u=tw[0][j*4],*v=tw[1][j*4],*w=tw[2][j*4]; int i1=j+16,i2=j+32,i3=j+48;
+    f4 x1=a[i1]*u[0]+b[i1]*u[1],y1=b[i1]*u[0]-a[i1]*u[1],x2=a[i2]*v[0]+b[i2]*v[1],y2=b[i2]*v[0]-a[i2]*v[1],x3=a[i3]*w[0]+b[i3]*w[1],y3=b[i3]*w[0]-a[i3]*w[1];
+    f4 p=a[j]+x2,P1=b[j]+y2,m=a[j]-x2,M1=b[j]-y2,r=x1+x3,R1=y1+y3,d=x1-x3,D1=y1-y3; a[j]=p+r; b[j]=P1+R1; a[i2]=p-r; b[i2]=P1-R1; a[i1]=m-D1; b[i1]=M1+d; a[i3]=m+D1; b[i3]=M1-d; }
+}
 static void plan2(void);
 static void shared(void){  /* filters for the 30 shared directions */
   int k=0; for(int i=0;i<12;i++,k++){ float a=i*PI/6; V[k][0]=sinf(a);V[k][1]=0;V[k][2]=-cosf(a); } for(int s=-1;s<2;s+=2) for(int i=0;i<8;i++,k++){ float a=(i+.5f)*PI/4,c=.70710678f; V[k][0]=sinf(a)*c;V[k][1]=s*c;V[k][2]=-cosf(a)*c; } V[28][1]=1;V[29][1]=-1;
+  memset(Vx,0,sizeof Vx); memset(Vy,0,sizeof Vy); memset(Vz,0,sizeof Vz);
+  for(int v=0;v<NV;v++){ Vx[v>>2][v&3]=V[v][0]; Vy[v>>2][v&3]=V[v][1]; Vz[v>>2][v&3]=V[v][2]; }
   for(int v=0;v<NV;v++){ float l[T],r[T],d=aim(V[v][0],V[v][1],V[v][2]?V[v][2]:-1e-6f,T,l,r); vd[0][v]=(int)(deep+d*.5f+.5f); vd[1][v]=(int)(deep-d*.5f+.5f); for(int n=0;n<R;n++){ float w=n<R-16?1:.5f+.5f*cosf(PI*(n-(R-16))/16); vf[0][v][n]=l[n]*w; vf[1][v][n]=r[n]*w; } }
   plan(); plan2(); for(int p=0;p<NP;p++){ static Fq g[2]; memset(g,0,sizeof g); for(int v=p*8;v<p*8+8&&v<NV;v++) for(int n=0;n<R;n++){ int a=vd[0][v]+n,b=vd[1][v]+n; if(a>=0&&a<=N/2) g[v&1].re[a][(v&7)>>1]+=vf[0][v][n]; if(b>=0&&b<=N/2) g[v&1].im[b][(v&7)>>1]+=vf[1][v][n]; }
-    there(g); there(g+1); for(int i=0;i<N;i++){ const float k=.5f/N; P[p].re[i]=(g[0].re[i]+g[1].im[i])*k; P[p].im[i]=(g[0].im[i]-g[1].re[i])*k; Q[p].re[i]=(g[0].re[i]-g[1].im[i])*k; Q[p].im[i]=(g[0].im[i]+g[1].re[i])*k; } }
+    there(g); there(g+1); const float k=.5f/N;
+    static const int self[2]={0,2};
+    for(int s=0;s<2;s++){ int i=self[s]; PQ0[p][s].pr=(g[0].re[i]+g[1].im[i])*k; PQ0[p][s].pi=(g[0].im[i]-g[1].re[i])*k; PQ0[p][s].qr=(g[0].re[i]-g[1].im[i])*k; PQ0[p][s].qi=(g[0].im[i]+g[1].re[i])*k; }
+    for(int j=0;j<N/2-1;j++){ int i=mp_a[j], m=mp_b[j];
+      PQP[p][j].pr0=(g[0].re[i]+g[1].im[i])*k; PQP[p][j].pi0=(g[0].im[i]-g[1].re[i])*k; PQP[p][j].qr0=(g[0].re[i]-g[1].im[i])*k; PQP[p][j].qi0=(g[0].im[i]+g[1].re[i])*k;
+      PQP[p][j].pr1=(g[0].re[m]+g[1].im[m])*k; PQP[p][j].pi1=(g[0].im[m]-g[1].re[m])*k; PQP[p][j].qr1=(g[0].re[m]-g[1].im[m])*k; PQP[p][j].qi1=(g[0].im[m]+g[1].re[m])*k; } }
 }
 API void start(float rate,float size){ for(int n=0;n<B;n++) upto[n]=n+1; { float far=0; for(int e=0;e<EL;e++) for(int a=0;a<AZ;a++){ float d=fabsf(table->itd[e][a])*size*.5f; if(d>far) far=d; } deep=far>23?(int)far+2:24; } fs=rate; headsize=size; keepA=1-expf(-2*PI*500/fs); keepB=1-expf(-2*PI*2000/fs);  /* after table is filled */
+  cA=1-keepA; cB=1-keepB; cA2=cA*cA; cB2=cB*cB;
+  pA=(f4){cA,cA2,cA2*cA,cA2*cA2}; pB=(f4){cB,cB2,cB2*cB,cB2*cB2};
+  { float K=tanf(PI*1500/fs); sh_b=(1-K)/(1+K); sh_l=K/(1+K); sh_lb=sh_l*(1+sh_b); sh_b2=sh_b*sh_b;
+    pS=(f4){sh_b,sh_b2,sh_b2*sh_b,sh_b2*sh_b2}; }
   for(int i=0;i<=SQ;i++){ double s=0; for(int k=0;k<SP;k++){ double t=k-(SP/2-1)-(double)i/SQ, w=fabs(t)<SP/2.?.5+.5*cos(PI*t/(SP/2.)):0; sinc[i][k]=(fabs(t)<1e-9?1:sin(PI*.92*t)/(PI*.92*t))*w; s+=sinc[i][k]; } for(int k=0;k<SP;k++) sinc[i][k]/=s; }
-  shared(); ver++; }
+  for(int i=0;i<=SQ;i++){ int ni=i<SQ?i+1:i; for(int k=0;k<4;k++){ sinc4[i].a0[k]=sinc[i][k]; sinc4[i].a1[k]=sinc[i][k+4]; sinc4[i].d0[k]=sinc[ni][k]-sinc[i][k]; sinc4[i].d1[k]=sinc[ni][k+4]-sinc[i][k+4]; } }
+  memset(rtail,0,sizeof rtail); shared(); ver++; }
 /* metres from the listener to each surface; how much walls and floor give back (0 = open air); treble they keep, Hz */
 /* a game measures the walls a few times a second. Walking towards one, they glide between measurements, because a step of ten centimetres is a chirp in every echo.
-   A big change is a different wall, which the echoes cross over to */
+   A big change is a different wall, which the echoes cross over to. With nothing playing there is no echo to chirp, so they are where they are at once:
+   otherwise the first sound in a new place meets walls still on their way there, and how far they have got depends on when the message came */
 API float walls[24]; /* metres to each of the six surfaces, then what each gives back in bass, middle and treble (250 Hz, 1 kHz, 4 kHz): left, right, front, back, up, down */
-API void set_walls(void){ for(int k=0;k<6;k++){ float w=walls[k]; goal[k]=w; if(fabsf(w-wall[k])>.6f) wall[k]=way[k]=w; for(int j=0;j<3;j++) back[k][j]=walls[6+3*k+j]; } ver++; }
+API void set_walls(void){ int heard=0; for(int i=0;i<NS;i++) heard|=S[i].on; for(int k=0;k<6;k++){ float w=walls[k]; goal[k]=w; if(!heard||fabsf(w-wall[k])>.6f) wall[k]=way[k]=w; for(int j=0;j<3;j++) back[k][j]=walls[6+3*k+j]; } ver++; }
 /* the simple way: every side alike, and one figure for the treble they keep, Hz */
 API void set_room(float left,float right,float front,float rear,float up,float down,float side,float floor,float hz){ float w[6]={left,right,front,rear,up,down}; static const float f[3]={250,1000,4000};
   for(int k=0;k<6;k++){ walls[k]=w[k]; for(int j=0;j<3;j++) walls[6+3*k+j]=(k==5?floor:side)/sqrtf(1+f[j]*f[j]/(hz*hz)); } set_walls(); }
@@ -90,114 +164,581 @@ API void set_room(float left,float right,float front,float rear,float up,float d
    A doorway, or a pillar in between, leaves nothing to bounce off: 0. Somebody facing a wall sends it more than they send you */
 API float sides[18];
 API void src_see(int i){ if(i<0||i>=NS)return; memcpy(S[i].see,sides,sizeof sides); if(S[i].fresh) memcpy(S[i].vis,sides,sizeof sides); S[i].glide=1; }
-API void set_heading(float h){ cy=cosf(h); sy=sinf(h); ver++; }          /* which way the listener faces inside the room, radians, to the right */
+static void update_MR(void){
+  for(int r=0;r<3;r++){
+    float m0=M[3*r], m1=M[3*r+1], m2=M[3*r+2];
+    MR[3*r]=m0*cy-m2*sy; MR[3*r+1]=m1; MR[3*r+2]=m0*sy+m2*cy;
+  }
+}
+API void set_heading(float h){ cy=cosf(h); sy=sinf(h); update_MR(); ver++; }          /* which way the listener faces inside the room, radians, to the right */
 API void set_order(int n){ order=n<0?0:n>18?18:n; ver++; }
 API void set_head(float yaw,float pitch,float roll){                      /* tracked head on top of that: right, up, tilt to the right */
   float a=cosf(yaw),b=sinf(yaw),c=cosf(pitch),d=sinf(pitch),e=cosf(roll),f=sinf(roll);
   /* columns: the head's own right, up, back axes in the listener's frame; M is the inverse (transpose) */
   float r[3]={a,0,b},bk[3]={-b,0,a}; float u[3]={0,1,0}, fb[3]={bk[0]*c-u[0]*d*1,-d,bk[2]*c}, uu[3]={bk[0]*d,c,bk[2]*d};
-  for(int i=0;i<3;i++){ M[i]=r[i]*e-uu[i]*f; M[3+i]=uu[i]*e+r[i]*f; M[6+i]=fb[i]; } ver++; }
+  for(int i=0;i<3;i++){ M[i]=r[i]*e-uu[i]*f; M[3+i]=uu[i]*e+r[i]*f; M[6+i]=fb[i]; } update_MR(); ver++; }
 static void turn(float*p){ float x=p[0],y=p[1],z=p[2]; p[0]=M[0]*x+M[1]*y+M[2]*z; p[1]=M[3]*x+M[4]*y+M[5]*z; p[2]=M[6]*x+M[7]*y+M[8]*z; }
 API int src_new(void){ for(int i=0;i<NS;i++) if(!S[i].on){ memset(&S[i],0,sizeof(Src)); S[i].on=S[i].fresh=1; for(int k=0;k<18;k++) S[i].vis[0][k]=S[i].see[0][k]=1; return i; } return -1; }
 API void src_free(int i){ if(i>=0&&i<NS) S[i].on=0; }
 
-static void shelf(float d,float lat,float g[2]){ /* lat: cosine of the angle between the sound and this ear */
-  if(d>=1.2f){ g[0]=g[1]=1; return; } if(d<.15f)d=.15f; int i=0; while(i<6&&d>ND[i+1])i++; float u=(d-ND[i])/(ND[i+1]-ND[i]);
-  if(lat>1)lat=1; if(lat<-1)lat=-1; float t=acosf(lat)*(12/PI); int k=(int)t; if(k>11)k=11; t-=k;
-  for(int j=0;j<2;j++){ float a=NF[i][k][j]*(1-t)+NF[i][k+1][j]*t, b=NF[i+1][k][j]*(1-t)+NF[i+1][k+1][j]*t; g[j]=powf(10,(a*(1-u)+b*u)/20); }
+static void shelf_pair(float d,float lat,float g[2][2]){ /* lat: cosine of angle to right ear (+p[0]/d); left is -lat */
+  if(d>=1.2f){ g[0][0]=g[0][1]=g[1][0]=g[1][1]=1; return; }
+  if(d<.15f)d=.15f; int i=0; while(i<6&&d>ND[i+1])i++; float u=(d-ND[i])/(ND[i+1]-ND[i]), um=1-u;
+  if(lat>1)lat=1; if(lat<-1)lat=-1;
+  const float ln10_20=0.11512925464970229f;
+  float tr=acosf(lat)*(12/PI), tl=12-tr;
+  float ts[2]={tl,tr};
+  for(int c=0;c<2;c++){
+    float t=ts[c]; int k=(int)t; if(k>11)k=11; if(k<0)k=0; t-=k; float tm=1-t;
+    for(int j=0;j<2;j++){
+      float a=NF[i][k][j]*tm+NF[i][k+1][j]*t, b=NF[i+1][k][j]*tm+NF[i+1][k+1][j]*t;
+      g[c][j]=expf((a*um+b*u)*ln10_20);
+    }
+  }
+}
+static void apply_shelf(float*v,float*shz,float sh[2],const float g[2]){
+  float q=*shz;
+  const f4 vl={sh_l,sh_l,sh_l,sh_l}, vlb={sh_lb,sh_lb,sh_lb,sh_lb}, eps={1e-20f,1e-20f,1e-20f,1e-20f};
+  const f4 z4={0,0,0,0}, s1S={0,sh_b,0,sh_b}, s2S={0,0,sh_b,sh_b2};
+  float gl0=sh[0], gh0=sh[1], dgl=g[0]-gl0, dgh=g[1]-gh0;
+  if(dgl==0&&dgh==0){
+    float dg=gl0-gh0;
+    for(int n=0;n<B;n+=4){
+      f4 vx=L4(v+n), uS=vx*vlb;
+      f4 tS=uS+s1S*__builtin_shufflevector(z4,uS,0,4,0,6);
+      f4 wS=tS+s2S*__builtin_shufflevector(z4,tS,0,0,5,5);
+      f4 yS=wS+pS*q;
+      f4 qp=__builtin_shufflevector((f4){q,0,0,0},yS,0,4,5,6); q=yS[3];
+      f4 lo=vl*vx+qp;
+      *(f4u*)(v+n)=gh0*vx+dg*lo+eps;
+    }
+  } else {
+    const f4 invB={1.f/B,1.f/B,1.f/B,1.f/B};
+    for(int n=0;n<B;n+=4){
+      f4 vx=L4(v+n), uS=vx*vlb;
+      f4 tS=uS+s1S*__builtin_shufflevector(z4,uS,0,4,0,6);
+      f4 wS=tS+s2S*__builtin_shufflevector(z4,tS,0,0,5,5);
+      f4 yS=wS+pS*q;
+      f4 qp=__builtin_shufflevector((f4){q,0,0,0},yS,0,4,5,6); q=yS[3];
+      f4 lo=vl*vx+qp, uu=L4(upto+n)*invB;
+      f4 gl=gl0+dgl*uu, gh=gh0+dgh*uu;
+      *(f4u*)(v+n)=gh*vx+(gl-gh)*lo+eps;
+    }
+  }
+  *shz=q; memcpy(sh,g,8);
 }
 /* read a ring this many samples ago, gliding; a jump too big to glide is a crossfade */
 static void tap(const float*ring,int wr,float from,float to,float*o){
-  const float*base=ring+RING+wr; if(fabsf(to-from)>B*.3f){ float a[B],b[B]; tap(ring,wr,from,from,a); tap(ring,wr,to,to,b); for(int n=0;n<B;n++){ float u=upto[n]*(1.f/B); o[n]=a[n]*(1-u)+b[n]*u; } return; }
+  const float*base=ring+RING+wr;
+  if(fabsf(to-from)>B*.3f){
+    float a[B],b[B]; tap(ring,wr,from,from,a); tap(ring,wr,to,to,b);
+    const f4 invB={1.f/B,1.f/B,1.f/B,1.f/B};
+    for(int n=0;n<B;n+=4){ f4 u=L4(upto+n)*invB, va=L4(a+n); *(f4u*)(o+n)=va+(L4(b+n)-va)*u; }
+    return;
+  }
   float st=(to-from)/B;
-  if(fabsf(st)<1e-6f){ int di=(int)to; float f=(1-(to-di))*SQ; int k=(int)f; f-=k; float c[SP]; for(int j=0;j<SP;j++) c[j]=sinc[k][j]+f*(sinc[k<SQ?k+1:k][j]-sinc[k][j]); const float*p=base-di-1-(SP/2-1); for(int n=0;n<B;n++) o[n]=p[n]*c[0]+p[n+1]*c[1]+p[n+2]*c[2]+p[n+3]*c[3]+p[n+4]*c[4]+p[n+5]*c[5]+p[n+6]*c[6]+p[n+7]*c[7]; return; }
-  for(int n=0;n<B;n++){ float d=from+st*(n+1); int di=(int)d; float f=(1-(d-di))*SQ; int k=(int)f; f-=k; const float*p=base+n-di-1-(SP/2-1),*a=sinc[k],*b=sinc[k<SQ?k+1:k]; float s=0; for(int j=0;j<SP;j++) s+=p[j]*(a[j]+f*(b[j]-a[j])); o[n]=s; }
-}
-static void tap2(const float*ring,int wr,float from,float to,float*o){ /* cheaper, for echoes, which are dull anyway */
-  const float*base=ring+RING+wr; float st=(to-from)/B; int jump=fabsf(to-from)>B*.3f;
-  if(jump||fabsf(st)<1e-6f){ int di=(int)to,dj=(int)from; float f=to-di,g=from-dj; const float*p=base-di,*q=base-dj; if(!jump) for(int n=0;n<B;n++) o[n]=p[n]*(1-f)+p[n-1]*f; else for(int n=0;n<B;n++){ float u=upto[n]*(1.f/B); o[n]=(p[n]*(1-f)+p[n-1]*f)*u+(q[n]*(1-g)+q[n-1]*g)*(1-u); } return; }
-  for(int n=0;n<B;n++){ float d=from+st*(n+1); int di=(int)d; float f=d-di; const float*p=base+n-di; o[n]=p[0]*(1-f)+p[-1]*f; }
+  if(fabsf(st)<1e-6f){
+    int di=(int)to; float f=(1-(to-di))*SQ; int k=(int)f; f-=k;
+    const Sinc4*sc=sinc4+k;
+    f4 c0=sc->a0+f*sc->d0, c1=sc->a1+f*sc->d1;
+    const float*p=base-di-1-(SP/2-1);
+    float w0=c0[0],w1=c0[1],w2=c0[2],w3=c0[3],w4=c1[0],w5=c1[1],w6=c1[2],w7=c1[3];
+    for(int n=0;n<B;n+=4){
+      *(f4u*)(o+n)=L4(p+n)*w0+L4(p+n+1)*w1+L4(p+n+2)*w2+L4(p+n+3)*w3
+                  +L4(p+n+4)*w4+L4(p+n+5)*w5+L4(p+n+6)*w6+L4(p+n+7)*w7;
+    }
+    return;
+  }
+  const float*b0=base-1-(SP/2-1);
+  for(int n=0;n<B;n+=4){
+    f4 s[4];
+    for(int m=0;m<4;m++){
+      int nm=n+m;
+      float d=from+st*(nm+1); int di=(int)d; float f=(1-(d-di))*SQ; int k=(int)f; f-=k;
+      const float*p=b0+nm-di; const Sinc4*sc=sinc4+k;
+      s[m]=L4(p)*(sc->a0+f*sc->d0)+L4(p+4)*(sc->a1+f*sc->d1);
+    }
+    TURN(s[0],s[1],s[2],s[3])
+    *(f4u*)(o+n)=(s[0]+s[1])+(s[2]+s[3]);
+  }
 }
 /* The sound itself goes through its two ears' filters the same way, as pitches. One transform holds both ears, and is worked out four samples at a time: a step of 256 down to four times 64, then all four together. y: the pitch in lane r of place i is 4 times what i stands for, plus r */
 typedef struct { f4 re[N/4], im[N/4]; } Fz;
 static float t1[3][2][N/4]; static unsigned char low[N/4];
 static void plan2(void){ for(int j=1;j<4;j++) for(int k=0;k<N/4;k++){ t1[j-1][0][k]=tw[j-1][k][0]; t1[j-1][1][k]=tw[j-1][k][1]; } int slot[64],pitch[64]; for(int i=0;i<64;i++){ int k=0; for(int b=0,m=i;b<3;b++,m>>=2) k=k<<2|(m&3); pitch[i]=k; slot[k]=i; } for(int i=0;i<64;i++) low[i]=slot[(64-pitch[i])&63]; }
-static void to64(f4*a,f4*b){ for(int len=64;len>1;len>>=2){ int q=len>>2, st=N/len; for(int j=0;j<q;j++){ const float*u=tw[0][j*st],*v=tw[1][j*st],*w=tw[2][j*st]; for(int i=j;i<64;i+=len){ int i1=i+q,i2=i1+q,i3=i2+q;
-  f4 p=a[i]+a[i2],P1=b[i]+b[i2],m=a[i]-a[i2],M1=b[i]-b[i2],r=a[i1]+a[i3],R1=b[i1]+b[i3],d=a[i1]-a[i3],D1=b[i1]-b[i3];
-  a[i]=p+r; b[i]=P1+R1; f4 x=m+D1,y=M1-d; a[i1]=x*u[0]-y*u[1]; b[i1]=x*u[1]+y*u[0]; x=p-r; y=P1-R1; a[i2]=x*v[0]-y*v[1]; b[i2]=x*v[1]+y*v[0]; x=m-D1; y=M1+d; a[i3]=x*w[0]-y*w[1]; b[i3]=x*w[1]+y*w[0]; } } } }
-static void from64(f4*a,f4*b){ for(int len=4;len<=64;len<<=2){ int q=len>>2, st=N/len; for(int j=0;j<q;j++){ const float*u=tw[0][j*st],*v=tw[1][j*st],*w=tw[2][j*st]; for(int i=j;i<64;i+=len){ int i1=i+q,i2=i1+q,i3=i2+q;
-  f4 x1=a[i1]*u[0]+b[i1]*u[1],y1=b[i1]*u[0]-a[i1]*u[1],x2=a[i2]*v[0]+b[i2]*v[1],y2=b[i2]*v[0]-a[i2]*v[1],x3=a[i3]*w[0]+b[i3]*w[1],y3=b[i3]*w[0]-a[i3]*w[1];
-  f4 p=a[i]+x2,P1=b[i]+y2,m=a[i]-x2,M1=b[i]-y2,r=x1+x3,R1=y1+y3,d=x1-x3,D1=y1-y3; a[i]=p+r; b[i]=P1+R1; a[i2]=p-r; b[i2]=P1-R1; a[i1]=m-D1; b[i1]=M1+d; a[i3]=m+D1; b[i3]=M1-d; } } } }
-#define L4(p) (*(const f4u*)(p))
-#define TURN(a,b,c,d) { f4 l=__builtin_shufflevector(a,b,0,4,1,5),m=__builtin_shufflevector(a,b,2,6,3,7),n=__builtin_shufflevector(c,d,0,4,1,5),o=__builtin_shufflevector(c,d,2,6,3,7); a=__builtin_shufflevector(l,n,0,1,4,5); b=__builtin_shufflevector(l,n,2,3,6,7); c=__builtin_shufflevector(m,o,0,1,4,5); d=__builtin_shufflevector(m,o,2,3,6,7); }
-typedef float f4u __attribute__((vector_size(16),aligned(4)));
-static void whole(const float*x,const float*y,Fz*z){ for(int j=0;j<64;j+=4){ f4 a0=L4(x+j),a1=L4(x+64+j),a2=L4(x+128+j),a3=L4(x+192+j),b0=L4(y+j),b1=L4(y+64+j),b2=L4(y+128+j),b3=L4(y+192+j);
+static void whole2(const float*x0,const float*x1,const float*y0,const float*y1,Fz*z){ for(int j=0;j<64;j+=4){ f4 a0=L4(x0+j),a1=L4(x0+64+j),a2=L4(x1+j),a3=L4(x1+64+j),b0=L4(y0+j),b1=L4(y0+64+j),b2=L4(y1+j),b3=L4(y1+64+j);
     f4 p=a0+a2,P1=b0+b2,m=a0-a2,M1=b0-b2,r=a1+a3,R1=b1+b3,d=a1-a3,D1=b1-b3, X=m+D1,Y=M1-d; a0=p+r; b0=P1+R1; a1=X*L4(t1[0][0]+j)-Y*L4(t1[0][1]+j); b1=X*L4(t1[0][1]+j)+Y*L4(t1[0][0]+j);
     X=p-r; Y=P1-R1; a2=X*L4(t1[1][0]+j)-Y*L4(t1[1][1]+j); b2=X*L4(t1[1][1]+j)+Y*L4(t1[1][0]+j); X=m-D1; Y=M1+d; a3=X*L4(t1[2][0]+j)-Y*L4(t1[2][1]+j); b3=X*L4(t1[2][1]+j)+Y*L4(t1[2][0]+j);
-    TURN(a0,a1,a2,a3) TURN(b0,b1,b2,b3) z->re[j]=a0; z->re[j+1]=a1; z->re[j+2]=a2; z->re[j+3]=a3; z->im[j]=b0; z->im[j+1]=b1; z->im[j+2]=b2; z->im[j+3]=b3; } to64(z->re,z->im); }
+    TURN(a0,a1,a2,a3) TURN(b0,b1,b2,b3) z->re[j]=a0; z->re[j+1]=a1; z->re[j+2]=a2; z->re[j+3]=a3; z->im[j]=b0; z->im[j+1]=b1; z->im[j+2]=b2; z->im[j+3]=b3; } there64(z->re,z->im); }
+/* half-zero forward transform: x[128..255] = y[128..255] = 0 (for 128-tap head filters) */
+static void whole_half(const float*x,const float*y,Fz*z){ for(int j=0;j<64;j+=4){ f4 a0=L4(x+j),a1=L4(x+64+j),b0=L4(y+j),b1=L4(y+64+j);
+    f4 r0=a0+a1, i0=b0+b1;
+    f4 X=a0+b1, Y=b0-a1; f4 r1=X*L4(t1[0][0]+j)-Y*L4(t1[0][1]+j), i1=X*L4(t1[0][1]+j)+Y*L4(t1[0][0]+j);
+    X=a0-a1; Y=b0-b1;    f4 r2=X*L4(t1[1][0]+j)-Y*L4(t1[1][1]+j), i2=X*L4(t1[1][1]+j)+Y*L4(t1[1][0]+j);
+    X=a0-b1; Y=b0+a1;    f4 r3=X*L4(t1[2][0]+j)-Y*L4(t1[2][1]+j), i3=X*L4(t1[2][1]+j)+Y*L4(t1[2][0]+j);
+    TURN(r0,r1,r2,r3) TURN(i0,i1,i2,i3) z->re[j]=r0; z->re[j+1]=r1; z->re[j+2]=r2; z->re[j+3]=r3; z->im[j]=i0; z->im[j+1]=i1; z->im[j+2]=i2; z->im[j+3]=i3; } there64(z->re,z->im); }
 /* only the second half is wanted, the newest 128 samples */
-static void half2(Fz*z,float*x,float*y){ from64(z->re,z->im); for(int j=0;j<64;j+=4){ f4 a0=z->re[j],a1=z->re[j+1],a2=z->re[j+2],a3=z->re[j+3],b0=z->im[j],b1=z->im[j+1],b2=z->im[j+2],b3=z->im[j+3]; TURN(a0,a1,a2,a3) TURN(b0,b1,b2,b3)
+static void half2(Fz*z,float*x,float*y){ again64(z->re,z->im); for(int j=0;j<64;j+=4){ f4 a0=z->re[j],a1=z->re[j+1],a2=z->re[j+2],a3=z->re[j+3],b0=z->im[j],b1=z->im[j+1],b2=z->im[j+2],b3=z->im[j+3]; TURN(a0,a1,a2,a3) TURN(b0,b1,b2,b3)
     f4 u=L4(t1[0][0]+j),v=L4(t1[0][1]+j),x1=a1*u+b1*v,y1=b1*u-a1*v; u=L4(t1[1][0]+j); v=L4(t1[1][1]+j); f4 x2=a2*u+b2*v,y2=b2*u-a2*v; u=L4(t1[2][0]+j); v=L4(t1[2][1]+j); f4 x3=a3*u+b3*v,y3=b3*u-a3*v;
     *(f4u*)(x+j)=a0+x2-x1-x3; *(f4u*)(y+j)=b0+y2-y1-y3; *(f4u*)(x+64+j)=a0-x2+y1-y3; *(f4u*)(y+64+j)=b0-y2-x1+x3; } }
 #define FLIP(v,i) __builtin_shufflevector(v[low[i]],v[63-(i)],0,7,6,5)  /* the same pitch below nothing */
-static void ears(const float*l,const float*r,Pz*o){ float x[N]={0},y[N]={0}; Fz f; memcpy(x,l,T*4); memcpy(y,r,T*4); whole(x,y,&f); const float k=.25f/N;
-  for(int i=0;i<64;i++){ f4 a=f.re[i],b=f.im[i],A=FLIP(f.re,i),D=FLIP(f.im,i); f4 lr=(a+A)*k,li=(b-D)*k,rr=(b+D)*k,ri=(A-a)*k; o->a[i]=lr+rr; o->b[i]=li+ri; o->p[i]=lr-rr; o->q[i]=li-ri; } }
+static void ears(const float*l,const float*r,Pz*o){ Fz f; whole_half(l,r,&f); const float k=.25f/N;
+  for(int i=0;i<64;i++){ f4 a=f.re[i],b=f.im[i],A=FLIP(f.re,i),D=FLIP(f.im,i); f4 lr=(a+A)*k,li=(b-D)*k,rr=(b+D)*k,ri=(A-a)*k;
+    o->v[i].a=lr+rr; o->v[i].b=li+ri; o->v[i].p=lr-rr; o->v[i].q=li-ri; } }
 /* h: 128 samples before and 128 now, for each ear */
-static void hearing(float h[2][N],const Pz*c0,const Pz*c1,int still,float*o){ Fz z,w; whole(h[0],h[1],&z); float x[B],y[B];
-  for(int t=0;t<(still?1:2);t++){ const Pz*c=t?c0:c1; for(int i=0;i<64;i++){ f4 a=z.re[i],b=z.im[i],A=FLIP(z.re,i),D=FLIP(z.im,i); w.re[i]=a*c->a[i]-b*c->b[i]+A*c->p[i]+D*c->q[i]; w.im[i]=a*c->b[i]+b*c->a[i]+A*c->q[i]-D*c->p[i]; } half2(&w,x,y);
-    if(still) for(int n=0;n<B;n++){ o[n]+=x[n]; o[n+B]+=y[n]; } else if(!t) for(int n=0;n<B;n++){ float u=upto[n]*(1.f/B); o[n]+=x[n]*u; o[n+B]+=y[n]*u; } else for(int n=0;n<B;n++){ float u=1-upto[n]*(1.f/B); o[n]+=x[n]*u; o[n+B]+=y[n]*u; } } }
+static void hearing(const float*l0,const float*l1,const float*r0,const float*r1,const Pz*c0,const Pz*c1,int still,float*o){ Fz z,w0; whole2(l0,l1,r0,r1,&z);
+  if(still){
+    const Pz4*v1=c1->v;
+    for(int i=0;i<64;i++){ f4 a=z.re[i],b=z.im[i],A=FLIP(z.re,i),D=FLIP(z.im,i); const Pz4*q=v1+i;
+      w0.re[i]=a*q->a-b*q->b+A*q->p+D*q->q;
+      w0.im[i]=a*q->b+b*q->a+A*q->q-D*q->p; }
+    half2(&w0,o,o+B);
+    return;
+  }
+  Fz w1; float x0[B],y0[B],x1[B],y1[B];
+  const Pz4*v0=c0->v,*v1=c1->v;
+  for(int i=0;i<64;i++){ f4 a=z.re[i],b=z.im[i],A=FLIP(z.re,i),D=FLIP(z.im,i); const Pz4*q1=v1+i,*q0=v0+i;
+    w1.re[i]=a*q1->a-b*q1->b+A*q1->p+D*q1->q;
+    w1.im[i]=a*q1->b+b*q1->a+A*q1->q-D*q1->p;
+    w0.re[i]=a*q0->a-b*q0->b+A*q0->p+D*q0->q;
+    w0.im[i]=a*q0->b+b*q0->a+A*q0->q-D*q0->p; }
+  half2(&w1,x1,y1); half2(&w0,x0,y0);
+  const f4 invB={1.f/B,1.f/B,1.f/B,1.f/B};
+  for(int n=0;n<B;n+=4){
+    f4 u=L4(upto+n)*invB, lx0=L4(x0+n), ly0=L4(y0+n);
+    *(f4u*)(o+n)=lx0+(L4(x1+n)-lx0)*u;
+    *(f4u*)(o+B+n)=ly0+(L4(y1+n)-ly0)*u;
+  }
+}
 /* one echo: the three rings in the shares that its walls leave */
+#define SHL1(a,b) __builtin_shufflevector(a,b,3,4,5,6)
+#define SHL2(a,b) __builtin_shufflevector(a,b,2,3,4,5)
 static void mix(Src*s,Echo*e,float from,float to,const float*r,float*o){ float far=fabsf(to-from);
+  const float*k=e->r;
   if(far<1.2f||far>B*.3f){ /* a slide of under a sample a block, which is anyone walking, is a fade from how it was to how it will be: the same sound to within a hair, four samples at a time, all three rings at once. So is a jump */
-    int di=(int)to,dj=(int)from; float f=to-di,g=from-dj; const float*p0=s->ring[0]+RING+s->wr,*p1=s->ring[1]+RING+s->wr,*p2=s->ring[2]+RING+s->wr,*q0=p0-dj,*q1=p1-dj,*q2=p2-dj; p0-=di;p1-=di;p2-=di;
-    const float a0=r[0]*(1-f),b0=r[0]*f,a1=r[1]*(1-f),b1=r[1]*f,a2=r[2]*(1-f),b2=r[2]*f; int same=far<1e-4f&&!memcmp(r,e->r,sizeof e->r);
-    if(same){ for(int n=0;n<B;n++) o[n]=p0[n]*a0+p0[n-1]*b0+p1[n]*a1+p1[n-1]*b1+p2[n]*a2+p2[n-1]*b2; return; }
-    const float*k=e->r,c0=k[0]*(1-g),d0=k[0]*g,c1=k[1]*(1-g),d1=k[1]*g,c2=k[2]*(1-g),d2=k[2]*g;
-    for(int n=0;n<B;n++){ float u=upto[n]*(1.f/B); float x=p0[n]*a0+p0[n-1]*b0+p1[n]*a1+p1[n-1]*b1+p2[n]*a2+p2[n-1]*b2, y=q0[n]*c0+q0[n-1]*d0+q1[n]*c1+q1[n-1]*d1+q2[n]*c2+q2[n-1]*d2; o[n]=y+(x-y)*u; } return; }
-  memset(o,0,B*4); for(int j=0;j<3;j++){ float a=e->r[j],u=(r[j]-a)/B; if(a==0&&r[j]==0) continue; float t[B]; tap2(s->ring[j],s->wr,from,to,t); for(int n=0;n<B;n++) o[n]+=t[n]*(a+u*(n+1)); } }
-static void put(float*ring,int wr,const float*x){ memcpy(ring+wr,x,B*4); memcpy(ring+wr+RING,x,B*4); }
+    int di=(int)to,dj=(int)from; float f=to-di,g=from-dj;
+    const float*r0=s->ring[0]+RING+s->wr,*r1=s->ring[1]+RING+s->wr,*r2=s->ring[2]+RING+s->wr;
+    const float*p0=r0-di,*p1=r1-di,*p2=r2-di;
+    const float a0=r[0]*(1-f),b0=r[0]*f,a1=r[1]*(1-f),b1=r[1]*f,a2=r[2]*(1-f),b2=r[2]*f;
+    int one=(r[1]==0&&r[2]==0&&k[1]==0&&k[2]==0);
+    int same=far<1e-4f&&!memcmp(r,k,sizeof e->r);
+    if(same){
+      f4 v0=L4(p0-4);
+      if(one){
+        for(int n=0;n<B;n+=4){ f4 c0=L4(p0+n),pr0=SHL1(v0,c0); v0=c0; *(f4u*)(o+n)=c0*a0+pr0*b0; }
+        return;
+      }
+      f4 v1=L4(p1-4),v2=L4(p2-4);
+      for(int n=0;n<B;n+=4){
+        f4 c0=L4(p0+n),pr0=SHL1(v0,c0); v0=c0;
+        f4 c1=L4(p1+n),pr1=SHL1(v1,c1); v1=c1;
+        f4 c2=L4(p2+n),pr2=SHL1(v2,c2); v2=c2;
+        *(f4u*)(o+n)=c0*a0+pr0*b0+c1*a1+pr1*b1+c2*a2+pr2*b2;
+      }
+      return;
+    }
+    const float c0=k[0]*(1-g),d0=k[0]*g,c1=k[1]*(1-g),d1=k[1]*g,c2=k[2]*(1-g),d2=k[2]*g;
+    const f4 invB={1.f/B,1.f/B,1.f/B,1.f/B};
+    if(di==dj){
+      f4 v0=L4(p0-4);
+      if(one){
+        for(int n=0;n<B;n+=4){
+          f4 u=L4(upto+n)*invB, s0=L4(p0+n), pr0=SHL1(v0,s0); v0=s0;
+          f4 x=s0*a0+pr0*b0, y=s0*c0+pr0*d0; *(f4u*)(o+n)=y+(x-y)*u;
+        }
+        return;
+      }
+      f4 v1=L4(p1-4),v2=L4(p2-4);
+      for(int n=0;n<B;n+=4){
+        f4 u=L4(upto+n)*invB;
+        f4 s0=L4(p0+n),pr0=SHL1(v0,s0); v0=s0;
+        f4 s1=L4(p1+n),pr1=SHL1(v1,s1); v1=s1;
+        f4 s2=L4(p2+n),pr2=SHL1(v2,s2); v2=s2;
+        f4 x=s0*a0+pr0*b0+s1*a1+pr1*b1+s2*a2+pr2*b2;
+        f4 y=s0*c0+pr0*d0+s1*c1+pr1*d1+s2*c2+pr2*d2;
+        *(f4u*)(o+n)=y+(x-y)*u;
+      }
+      return;
+    }
+    if(di==dj-1){ /* q = p - 1: q[n] = p[n-1], q[n-1] = p[n-2] */
+      f4 v0=L4(p0-4);
+      if(one){
+        for(int n=0;n<B;n+=4){
+          f4 u=L4(upto+n)*invB, s0=L4(p0+n), m1=SHL1(v0,s0), m2=SHL2(v0,s0); v0=s0;
+          f4 x=s0*a0+m1*b0, y=m1*c0+m2*d0; *(f4u*)(o+n)=y+(x-y)*u;
+        }
+        return;
+      }
+      f4 v1=L4(p1-4),v2=L4(p2-4);
+      for(int n=0;n<B;n+=4){
+        f4 u=L4(upto+n)*invB;
+        f4 s0=L4(p0+n),p0m1=SHL1(v0,s0),p0m2=SHL2(v0,s0); v0=s0;
+        f4 s1=L4(p1+n),p1m1=SHL1(v1,s1),p1m2=SHL2(v1,s1); v1=s1;
+        f4 s2=L4(p2+n),p2m1=SHL1(v2,s2),p2m2=SHL2(v2,s2); v2=s2;
+        f4 x=s0*a0+p0m1*b0+s1*a1+p1m1*b1+s2*a2+p2m1*b2;
+        f4 y=p0m1*c0+p0m2*d0+p1m1*c1+p1m2*d1+p2m1*c2+p2m2*d2;
+        *(f4u*)(o+n)=y+(x-y)*u;
+      }
+      return;
+    }
+    if(di==dj+1){ /* q = p + 1: q[n] = p[n+1], q[n-1] = p[n] */
+      const float*q0=p0+1,*q1=p1+1,*q2=p2+1;
+      f4 v0=L4(q0-4);
+      if(one){
+        for(int n=0;n<B;n+=4){
+          f4 u=L4(upto+n)*invB, s0=L4(q0+n), m1=SHL1(v0,s0), m2=SHL2(v0,s0); v0=s0;
+          f4 x=m1*a0+m2*b0, y=s0*c0+m1*d0; *(f4u*)(o+n)=y+(x-y)*u;
+        }
+        return;
+      }
+      f4 v1=L4(q1-4),v2=L4(q2-4);
+      for(int n=0;n<B;n+=4){
+        f4 u=L4(upto+n)*invB;
+        f4 s0=L4(q0+n),q0m1=SHL1(v0,s0),q0m2=SHL2(v0,s0); v0=s0;
+        f4 s1=L4(q1+n),q1m1=SHL1(v1,s1),q1m2=SHL2(v1,s1); v1=s1;
+        f4 s2=L4(q2+n),q2m1=SHL1(v2,s2),q2m2=SHL2(v2,s2); v2=s2;
+        f4 x=q0m1*a0+q0m2*b0+q1m1*a1+q1m2*b1+q2m1*a2+q2m2*b2;
+        f4 y=s0*c0+q0m1*d0+s1*c1+q1m1*d1+s2*c2+q2m1*d2;
+        *(f4u*)(o+n)=y+(x-y)*u;
+      }
+      return;
+    }
+    const float*q0=r0-dj,*q1=r1-dj,*q2=r2-dj;
+    f4 vp0=L4(p0-4),vq0=L4(q0-4);
+    if(one){
+      for(int n=0;n<B;n+=4){
+        f4 u=L4(upto+n)*invB, sp0=L4(p0+n), pp0=SHL1(vp0,sp0); vp0=sp0;
+        f4 sq0=L4(q0+n), pq0=SHL1(vq0,sq0); vq0=sq0;
+        f4 x=sp0*a0+pp0*b0, y=sq0*c0+pq0*d0; *(f4u*)(o+n)=y+(x-y)*u;
+      }
+      return;
+    }
+    f4 vp1=L4(p1-4),vp2=L4(p2-4),vq1=L4(q1-4),vq2=L4(q2-4);
+    for(int n=0;n<B;n+=4){
+      f4 u=L4(upto+n)*invB;
+      f4 sp0=L4(p0+n),pp0=SHL1(vp0,sp0); vp0=sp0;
+      f4 sp1=L4(p1+n),pp1=SHL1(vp1,sp1); vp1=sp1;
+      f4 sp2=L4(p2+n),pp2=SHL1(vp2,sp2); vp2=sp2;
+      f4 sq0=L4(q0+n),pq0=SHL1(vq0,sq0); vq0=sq0;
+      f4 sq1=L4(q1+n),pq1=SHL1(vq1,sq1); vq1=sq1;
+      f4 sq2=L4(q2+n),pq2=SHL1(vq2,sq2); vq2=sq2;
+      f4 x=sp0*a0+pp0*b0+sp1*a1+pp1*b1+sp2*a2+pp2*b2;
+      f4 y=sq0*c0+pq0*d0+sq1*c1+pq1*d1+sq2*c2+pq2*d2;
+      *(f4u*)(o+n)=y+(x-y)*u;
+    }
+    return;
+  }
+  float st=(to-from)/B;
+  const float*r0=s->ring[0]+RING+s->wr,*r1=s->ring[1]+RING+s->wr,*r2=s->ring[2]+RING+s->wr;
+  float a0=k[0],u0=(r[0]-a0)/B,a1=k[1],u1=(r[1]-a1)/B,a2=k[2],u2=(r[2]-a2)/B;
+  if(a1==0&&r[1]==0&&a2==0&&r[2]==0){
+    for(int n=0;n<B;n++){ float d=from+st*(n+1); int di=(int)d; float f=d-di; const float*p=r0+n-di; o[n]=(p[0]*(1-f)+p[-1]*f)*(a0+u0*(n+1)); }
+    return;
+  }
+  for(int n=0;n<B;n++){
+    float d=from+st*(n+1); int di=(int)d; float f=d-di, fm=1-f; int idx=n-di; float nn=(float)(n+1);
+    float s0=r0[idx]*fm+r0[idx-1]*f, s1=r1[idx]*fm+r1[idx-1]*f, s2=r2[idx]*fm+r2[idx-1]*f;
+    o[n]=s0*(a0+u0*nn)+s1*(a1+u1*nn)+s2*(a2+u2*nn);
+  }
+}
+static void spread_const(float (*bg)[B],int *ug,const float*tmp,const unsigned char*vi,const float*vw,int nw){
+  int j=0;
+  for(;j+3<nw;j+=4){
+    int v0=vi[j],v1=vi[j+1],v2=vi[j+2],v3=vi[j+3];
+    ug[v0]=ug[v1]=ug[v2]=ug[v3]=1;
+    float*o0=bg[v0],*o1=bg[v1],*o2=bg[v2],*o3=bg[v3];
+    float a0=vw[j],a1=vw[j+1],a2=vw[j+2],a3=vw[j+3];
+    for(int n=0;n<B;n+=4){
+      f4 t=L4(tmp+n);
+      *(f4u*)(o0+n)+=t*a0; *(f4u*)(o1+n)+=t*a1; *(f4u*)(o2+n)+=t*a2; *(f4u*)(o3+n)+=t*a3;
+    }
+  }
+  for(;j<nw;j++){
+    int v=vi[j]; ug[v]=1; float*o=bg[v],a=vw[j];
+    for(int n=0;n<B;n+=4) *(f4u*)(o+n)+=L4(tmp+n)*a;
+  }
+}
+static void spread_fade_same(float (*bg)[B],int *ug,const float*tmp,const unsigned char*vi,const float*ow,const float*nw_w,int nw){
+  int j=0;
+  for(;j+3<nw;j+=4){
+    int v0=vi[j],v1=vi[j+1],v2=vi[j+2],v3=vi[j+3];
+    ug[v0]=ug[v1]=ug[v2]=ug[v3]=1;
+    float*o0=bg[v0],*o1=bg[v1],*o2=bg[v2],*o3=bg[v3];
+    float a0=ow[j],s0=(nw_w[j]-a0)*(1.f/B),a1=ow[j+1],s1=(nw_w[j+1]-a1)*(1.f/B);
+    float a2=ow[j+2],s2=(nw_w[j+2]-a2)*(1.f/B),a3=ow[j+3],s3=(nw_w[j+3]-a3)*(1.f/B);
+    for(int n=0;n<B;n+=4){
+      f4 t=L4(tmp+n), u=L4(upto+n);
+      *(f4u*)(o0+n)+=t*(a0+s0*u); *(f4u*)(o1+n)+=t*(a1+s1*u);
+      *(f4u*)(o2+n)+=t*(a2+s2*u); *(f4u*)(o3+n)+=t*(a3+s3*u);
+    }
+  }
+  for(;j<nw;j++){
+    int v=vi[j]; ug[v]=1; float*o=bg[v],a=ow[j],st=(nw_w[j]-a)*(1.f/B);
+    for(int n=0;n<B;n+=4) *(f4u*)(o+n)+=L4(tmp+n)*(a+st*L4(upto+n));
+  }
+}
+static void spread_fade(float (*bg)[B],int *ug,const float*tmp,const unsigned char*oi,const float*ow,int onw,const unsigned char*ni,const float*nw_w,int nnw){
+  int ia=0,ib=0;
+  while(ia<onw||ib<nnw){
+    int v; float a,b;
+    if(ia<onw&&(ib>=nnw||oi[ia]<ni[ib])){ v=oi[ia]; a=ow[ia]; b=0; ia++; }
+    else if(ib<nnw&&(ia>=onw||ni[ib]<oi[ia])){ v=ni[ib]; a=0; b=nw_w[ib]; ib++; }
+    else { v=oi[ia]; a=ow[ia]; b=nw_w[ib]; ia++; ib++; }
+    ug[v]=1; float*o=bg[v], st=(b-a)*(1.f/B);
+    if(st==0){
+      for(int n=0;n<B;n+=4) *(f4u*)(o+n)+=L4(tmp+n)*a;
+    } else {
+      for(int n=0;n<B;n+=4) *(f4u*)(o+n)+=L4(tmp+n)*(a+st*L4(upto+n));
+    }
+  }
+}
 /* in -> out[0..B) left, out[B..2B) right; echoes and width -> shared directions of this group. half: which of two buffers to fill, alternating
    every block; the host plays the other. Returns 0 once the sound has rung out. */
 API int run(int id,int group,int half,int silent,float x,float y,float z,float echo,float width,float travel){
-  memset(out,0,sizeof out); if(id<0||id>=NS) return 0; Src*s=&S[id]; s->idle=silent?s->idle+1:0; if(s->idle>RING/B) return 0; group&=NG-1; half&=1;
-  static const float zero[B]; const float*x0=silent?zero:in; put(s->ring[0],s->wr,x0);
-  { float a[B],b[B],q=s->lp1,r=s->lp2; for(int n=0;n<B;n++){ q+=keepB*(x0[n]-q)+1e-20f; r+=keepA*(x0[n]-r)+1e-20f; a[n]=q; b[n]=r; } s->lp1=q; s->lp2=r; put(s->ring[1],s->wr,a); put(s->ring[2],s->wr,b); }
+  if(id<0||id>=NS){ memset(out,0,sizeof out); return 0; }
+  Src*s=&S[id]; s->idle=silent?s->idle+1:0; if(s->idle>RING/B){ memset(out,0,sizeof out); return 0; } group&=NG-1; half&=1;
+  static const float zero[B]; const float*x0=silent?zero:in;
+  {
+    int wr=s->wr;
+    float*r0a=s->ring[0]+wr,*r0b=r0a+RING,*r1a=s->ring[1]+wr,*r1b=r1a+RING,*r2a=s->ring[2]+wr,*r2b=r2a+RING;
+    float q=s->lp1, r=s->lp2;
+    const f4 kB={keepB,keepB,keepB,keepB}, kA={keepA,keepA,keepA,keepA}, eps={1e-20f,1e-20f,1e-20f,1e-20f};
+    const f4 z4={0,0,0,0}, s1B={0,cB,0,cB}, s2B={0,0,cB,cB2}, s1A={0,cA,0,cA}, s2A={0,0,cA,cA2};
+    for(int n=0;n<B;n+=4){
+      f4 vx=L4(x0+n);
+      *(f4u*)(r0a+n)=vx; *(f4u*)(r0b+n)=vx;
+      f4 uB=vx*kB+eps;
+      f4 tB=uB+s1B*__builtin_shufflevector(z4,uB,0,4,0,6);
+      f4 wB=tB+s2B*__builtin_shufflevector(z4,tB,0,0,5,5);
+      f4 yB=wB+pB*q; q=yB[3];
+      *(f4u*)(r1a+n)=yB; *(f4u*)(r1b+n)=yB;
+      f4 uA=vx*kA+eps;
+      f4 tA=uA+s1A*__builtin_shufflevector(z4,uA,0,4,0,6);
+      f4 wA=tA+s2A*__builtin_shufflevector(z4,tA,0,0,5,5);
+      f4 yA=wA+pA*r; r=yA[3];
+      *(f4u*)(r2a+n)=yA; *(f4u*)(r2b+n)=yA;
+    }
+    s->lp1=q; s->lp2=r;
+  }
   /* the distance used for travel time glides, because games move things in steps and steps would warble */
   float go=travel*sqrtf(x*x+y*y+z*z), off=go-s->far, dt=B/fs; if(s->fresh||fabsf(off)>12){ s->far=go; s->vel=0; off=0; } else { s->vel+=dt*25*(25*off-2*s->vel); s->far+=dt*s->vel; }
   if(fabsf(off)<.002f&&fabsf(s->vel)<.01f){ s->far=go; s->vel=0; }
   if(s->glide){ float k=1-expf(-B/(.05f*fs)); int more=0; for(int j=0;j<18;j++){ float u=s->see[0][j]-s->vis[0][j]; if(fabsf(u)<.004f) s->vis[0][j]=s->see[0][j]; else { s->vis[0][j]+=u*k; more=1; } } s->ver=0; s->glide=more; }
   float now[5]={x,y,z,echo,width}; int first=s->fresh, still=!first&&s->ver==ver&&s->far==go&&s->vel==0&&!memcmp(now,s->p,sizeof now)&&s->still==0&&!s->held, hold=!first&&!still&&!s->held; /* where a moving sound is, and how late, is worked out every block; which filters that calls for, every other one, fading in between: five thousandths of a second is far quicker than anyone can hear a direction change */ s->held=hold; s->still=s->far!=go; s->fresh=0; s->ver=ver; memcpy(s->p,now,sizeof now);
   float d=sqrtf(x*x+y*y+z*z); if(d<1e-3f){ d=1e-3f; x=y=0; z=-1e-3f; }
-  if(width<0)width=0; if(width>1)width=1; float core=cosf(width*PI*.4f), fly=s->far/343*fs; const float base=SP+44*fs/48000; if(fly>RING*.5f)fly=RING*.5f;
-  { float cl[2][T], g[2][2], p[3]={x,y,z}, t=0; turn(p); if(!still) t=aim(p[0],p[1],p[2],hold?0:T,cl[0],cl[1]); shelf(d,-p[0]/d,g[0]); shelf(d,p[0]/d,g[1]);
-    for(int c=0;c<2;c++){ for(int j=0;j<2;j++) g[c][j]*=core; float to=still?s->dl[c]:base+fly+(c?-t:t)*.5f; if(first){ s->dl[c]=to; memcpy(s->sh[c],g[c],8); }
-      float*h=s->h[c]; memcpy(h,h+B,B*4); float*v=h+B; tap(s->ring[0],s->wr,s->dl[c],to,v); s->dl[c]=to;
-      if(g[c][0]!=1||g[c][1]!=1||s->sh[c][0]!=1||s->sh[c][1]!=1){ float K=tanf(PI*1500/fs), b=(1-K)/(1+K), l=K/(1+K), q=s->shz[c]; for(int n=0;n<B;n++){ float u=upto[n]*(1.f/B),i=v[n],lo=l*i+q; q=l*i+b*lo; float gl=s->sh[c][0]+(g[c][0]-s->sh[c][0])*u, gh=s->sh[c][1]+(g[c][1]-s->sh[c][1])*u; v[n]=gl*lo+gh*(i-lo)+1e-20f; } s->shz[c]=q; memcpy(s->sh[c],g[c],8); } else s->shz[c]=0;
+  if(width<0)width=0; if(width>1)width=1; float fly=s->far/343*fs; const float base=SP+44*fs/48000; if(fly>RING*.5f)fly=RING*.5f;
+  { float cl[2][T], g[2][2], t=0;
+    if(!still){
+      float core=cosf(width*PI*.4f), p[3]={x,y,z}; turn(p);
+      t=aim(p[0],p[1],p[2],hold?0:T,cl[0],cl[1]);
+      shelf_pair(d,p[0]/d,g);
+      g[0][0]*=core; g[0][1]*=core; g[1][0]*=core; g[1][1]*=core;
+    } else {
+      g[0][0]=s->sh[0][0]; g[0][1]=s->sh[0][1]; g[1][0]=s->sh[1][0]; g[1][1]=s->sh[1][1];
     }
-    if(still||hold) hearing(s->h,0,&s->c,1,out); else { Pz c; ears(cl[0],cl[1],&c); hearing(s->h,&s->c,&c,first,out); s->c=c; } }
+    int hcur=s->hi, hprev=hcur^1;
+#pragma clang loop unroll(disable)
+    for(int c=0;c<2;c++){
+      float to=still?s->dl[c]:base+fly+(c?-t:t)*.5f;
+      if(first){ s->dl[c]=to; memcpy(s->sh[c],g[c],8); }
+      float*v=s->h[c][hcur]; tap(s->ring[0],s->wr,s->dl[c],to,v); s->dl[c]=to;
+      if(g[c][0]!=1||g[c][1]!=1||s->sh[c][0]!=1||s->sh[c][1]!=1) apply_shelf(v,&s->shz[c],s->sh[c],g[c]);
+      else s->shz[c]=0;
+    }
+    if(still||hold) hearing(s->h[0][hprev],s->h[0][hcur],s->h[1][hprev],s->h[1][hcur],0,&s->c[s->ci],1,out);
+    else { int nx=s->ci^1; ears(cl[0],cl[1],&s->c[nx]); hearing(s->h[0][hprev],s->h[0][hcur],s->h[1][hprev],s->h[1][hcur],&s->c[s->ci],&s->c[nx],first,out); s->ci=nx; }
+    s->hi=hprev; }
   if(!still){ /* where every echo and copy is now */
+    float (*bg)[B]=bus[half][group]; int *ug=used[half][group];
     float q[3]={cy*x-sy*z,y,sy*x+cy*z}, dn=d<.5f?.5f:d;   /* into the room's frame: facing right by h turns the room left by h */
     static const signed char pair[18][2]={{0,-1},{1,-1},{2,-1},{3,-1},{4,-1},{5,-1},{0,2},{0,3},{1,2},{1,3},{0,5},{1,5},{2,5},{3,5},{0,4},{1,4},{2,4},{3,4}};
-    for(int i=0;i<NE;i++){ Echo*e=&s->e[i]; float p[3],g,to,w[NV]={0},c3[3]={0},rr[3]; 
-      if(i<18){ memcpy(p,q,sizeof p); g=i<order?echo:0; for(int j=0;j<3;j++) c3[j]=1; for(int j=0;j<2;j++){ int k=pair[i][j]; if(k<0)break; /* a wall between you and the sound has nothing to send back to you */ int ax=k<2?0:k<4?2:1, sg=(k==0||k==2||k==5)?-1:1; float a=sg*q[ax],m=wall[k]; if(a>m){ g*=a<m+.5f?1-2*(a-m):0; } if(m<a+.1f)m=a+.1f; p[ax]=sg*(2*m-a); for(int c=0;c<3;c++) c3[c]*=back[k][c]*s->vis[k][c]; }
-        if(pair[i][1]>=0) for(int c=0;c<3;c++) if(c3[c]>0){ float a=s->vis[(int)pair[i][0]][c], b=s->vis[(int)pair[i][1]][c], m=a>b?a:b; if(m>1) c3[c]/=sqrtf(a>1?a:1)*sqrtf(b>1?b:1); } /* it left the mouth once, not twice */
-        float r=sqrtf(p[0]*p[0]+p[1]*p[1]+p[2]*p[2]); g*=dn/(r>dn?r:dn); c3[1]*=1-.0005f*(r-d); c3[2]*=r-d<200?expf(-.0035f*(r-d)):0; to=base+fly+(r-d)/343*fs; float a=p[0],b=p[2]; p[0]=cy*a+sy*b; p[2]=-sy*a+cy*b; }
-      else { static const float off[6][3]={{.5f,0,113},{-.5f,0,197},{1,0,331},{-1,0,263},{0,.8f,419},{0,-.8f,157}}; const float*f=off[i-18]; float az=atan2f(x,-z)+f[0]*width*1.5f, el=atan2f(y,sqrtf(x*x+z*z))+f[1]*width; p[0]=sinf(az)*cosf(el); p[1]=sinf(el); p[2]=-cosf(az)*cosf(el);
-        c3[0]=c3[1]=c3[2]=1; g=width>0?sinf(width*PI*.4f)*.42f*(i&1?-1:1):0; to=base+fly+f[2]*fs/48000; }
-      to-=B+deep; if(to<1)to=1; if(to>RING-2*B)to=RING-2*B; /* the shared directions run a block behind and 24 samples deep, or more at the highest rates */ if(g&&hold) memcpy(w,e->w,sizeof w); else if(g){ turn(p); float l=1/sqrtf(p[0]*p[0]+p[1]*p[1]+p[2]*p[2]+1e-12f), sum=0; for(int v=0;v<NV;v++){ float c=(p[0]*V[v][0]+p[1]*V[v][1]+p[2]*V[v][2])*l-.72f; if(c>0){ w[v]=c*c; sum+=w[v]*w[v]; } } sum=1/sqrtf(sum+1e-20f); for(int v=0;v<NV;v++) w[v]*=sum; }
-      rr[0]=g*c3[2]; rr[1]=g*(c3[1]-c3[2]); rr[2]=g*(c3[0]-c3[1]); /* the whole sound at treble strength, plus what the middle and the bass have over it */
+    static const float wdel[6]={113,197,331,263,419,157};
+    float wc[6][3], wvi[6][3]; int has_boost=0;
+    if(echo>0){
+      for(int k=0;k<6;k++) for(int c=0;c<3;c++){
+        float v=s->vis[k][c]; wc[k][c]=back[k][c]*v;
+        if(v>1){ has_boost=1; wvi[k][c]=1/sqrtf(v); } else wvi[k][c]=1;
+      }
+    }
+    float gw=width>0?sinf(width*PI*.4f)*.42f:0;
+    float wdir[6][3];
+    if(gw>0&&!hold){
+      float xz=sqrtf(x*x+z*z), inv_d=1/d, inv_xz=xz>1e-12f?1/xz:0;
+      float sin_az0=xz>1e-12f?x*inv_xz:0, cos_az0=xz>1e-12f?-z*inv_xz:1;
+      float sin_el0=y*inv_d, cos_el0=xz*inv_d;
+      float da=.75f*width, c1=cosf(da), s1=sinf(da), c2=2*c1*c1-1, s2=2*s1*c1;
+      float de=.8f*width, ce=cosf(de), se=sinf(de);
+      float sa[4]={sin_az0*c1+cos_az0*s1, sin_az0*c1-cos_az0*s1, sin_az0*c2+cos_az0*s2, sin_az0*c2-cos_az0*s2};
+      float ca[4]={cos_az0*c1-sin_az0*s1, cos_az0*c1+sin_az0*s1, cos_az0*c2-sin_az0*s2, cos_az0*c2+sin_az0*s2};
+      for(int j=0;j<4;j++){ wdir[j][0]=sa[j]*cos_el0; wdir[j][1]=sin_el0; wdir[j][2]=-ca[j]*cos_el0; }
+      float se_p=sin_el0*ce+cos_el0*se, ce_p=cos_el0*ce-sin_el0*se;
+      float se_m=sin_el0*ce-cos_el0*se, ce_m=cos_el0*ce+sin_el0*se;
+      wdir[4][0]=sin_az0*ce_p; wdir[4][1]=se_p; wdir[4][2]=-cos_az0*ce_p;
+      wdir[5][0]=sin_az0*ce_m; wdir[5][1]=se_m; wdir[5][2]=-cos_az0*ce_m;
+    }
+    for(int i=0;i<NE;i++){ Echo*e=&s->e[i]; float p[3],g,to,c3[3]={0},rr[3],hx=0,hy=0,hz=0;
+      unsigned char wi[MV]; float ww[MV]; unsigned int nmask=0; int nw=0, same_w=0;
+      if(i<18){
+        memcpy(p,q,sizeof p); g=i<order?echo:0;
+        for(int j=0;j<2;j++){ int k=pair[i][j]; if(k<0)break; int ax=k<2?0:k<4?2:1, sg=(k==0||k==2||k==5)?-1:1; float a=sg*q[ax],m=wall[k]; if(a>m){ g*=a<m+.5f?1-2*(a-m):0; } if(m<a+.1f)m=a+.1f; p[ax]=sg*(2*m-a); }
+        float r=sqrtf(p[0]*p[0]+p[1]*p[1]+p[2]*p[2]);
+        to=base+fly+(r-d)/343*fs;
+        if(g!=0){
+          int k0=pair[i][0], k1=pair[i][1];
+          c3[0]=wc[k0][0]; c3[1]=wc[k0][1]; c3[2]=wc[k0][2];
+          if(k1>=0){
+            c3[0]*=wc[k1][0]; c3[1]*=wc[k1][1]; c3[2]*=wc[k1][2];
+            if(has_boost){ c3[0]*=wvi[k0][0]*wvi[k1][0]; c3[1]*=wvi[k0][1]*wvi[k1][1]; c3[2]*=wvi[k0][2]*wvi[k1][2]; }
+          }
+          g*=dn/(r>dn?r:dn); c3[1]*=1-.0005f*(r-d); c3[2]*=r-d<200?expf(-.0035f*(r-d)):0;
+          if(!hold){ hx=MR[0]*p[0]+MR[1]*p[1]+MR[2]*p[2]; hy=MR[3]*p[0]+MR[4]*p[1]+MR[5]*p[2]; hz=MR[6]*p[0]+MR[7]*p[1]+MR[8]*p[2]; }
+        }
+      } else {
+        int j=i-18;
+        c3[0]=c3[1]=c3[2]=1; g=(j&1)?-gw:gw; to=base+fly+wdel[j]*fs/48000;
+        if(g!=0&&!hold){ float p0=wdir[j][0],p1=wdir[j][1],p2=wdir[j][2]; hx=M[0]*p0+M[1]*p1+M[2]*p2; hy=M[3]*p0+M[4]*p1+M[5]*p2; hz=M[6]*p0+M[7]*p1+M[8]*p2; }
+      }
+      to-=B+deep; if(to<1)to=1; if(to>RING-2*B)to=RING-2*B;
+      if(!g||hold){ same_w=1; }
+      else {
+        float l=1/sqrtf(hx*hx+hy*hy+hz*hz+1e-12f);
+        float px=hx*l, py=hy*l, pz=hz*l;
+        f4 z4={0,0,0,0}, vsum=z4, wv[8];
+        const i4 bits={1,2,4,8};
+        for(int k=0;k<8;k++){
+          f4 c=px*Vx[k]+py*Vy[k]+pz*Vz[k]-.72f;
+          i4 gt=(c>z4);
+          f4 pos=(f4)((i4)c & gt);
+          f4 w2=pos*pos;
+          wv[k]=w2; vsum+=w2*w2;
+          i4 bm=gt & bits;
+          nmask |= (unsigned int)((bm[0]|bm[1]|bm[2]|bm[3])<<(k<<2));
+        }
+        float sum=(vsum[0]+vsum[1])+(vsum[2]+vsum[3]);
+        float inv=1/sqrtf(sum+1e-20f);
+        const float*wb=(const float*)wv;
+        unsigned int m=nmask;
+        while(m){ int v=__builtin_ctz(m); m&=m-1; wi[nw]=v; ww[nw++]=wb[v]*inv; }
+      }
+      rr[0]=g*c3[2]; rr[1]=g*(c3[1]-c3[2]); rr[2]=g*(c3[0]-c3[1]);
       if(first) memcpy(e->r,rr,sizeof rr);
-      if(!g) memcpy(w,e->w,sizeof w);
-      if(g||e->r[0]||e->r[1]||e->r[2]){ float tmp[B]; mix(s,e,(first||e->dl==0)?to:e->dl,to,rr,tmp); for(int v=0;v<NV;v++) if(w[v]!=0||e->w[v]!=0){ float a=first?w[v]:e->w[v], st=(w[v]-a)/B,*o=bus[half][group][v]; if(st==0) for(int n=0;n<B;n++) o[n]+=tmp[n]*a; else for(int n=0;n<B;n++) o[n]+=tmp[n]*(a+st*upto[n]); used[half][group][v]=1; } }
-      memcpy(e->w,w,sizeof w); memcpy(e->r,rr,sizeof rr); e->dl=to; } }
-  else for(int i=0;i<NE;i++){ Echo*e=&s->e[i]; if(!e->r[0]&&!e->r[1]&&!e->r[2]) continue; float tmp[B]; mix(s,e,e->dl,e->dl,e->r,tmp); for(int v=0;v<NV;v++) if(e->w[v]!=0){ float a=e->w[v],*o=bus[half][group][v]; for(int n=0;n<B;n++) o[n]+=tmp[n]*a; used[half][group][v]=1; } }
+      if(g||e->r[0]||e->r[1]||e->r[2]){
+        float tmp[B]; mix(s,e,(first||e->dl==0)?to:e->dl,to,rr,tmp);
+        if(same_w) spread_const(bg,ug,tmp,e->vi,e->vw,e->nw);
+        else if(first) spread_const(bg,ug,tmp,wi,ww,nw);
+        else if(e->vmask==nmask) spread_fade_same(bg,ug,tmp,wi,e->vw,ww,nw);
+        else spread_fade(bg,ug,tmp,e->vi,e->vw,e->nw,wi,ww,nw);
+      }
+      if(!same_w){ e->vmask=nmask; e->nw=nw; memcpy(e->vi,wi,nw); memcpy(e->vw,ww,nw*4); }
+      memcpy(e->r,rr,sizeof rr); e->dl=to; } }
+  else {
+    float (*bg)[B]=bus[half][group]; int *ug=used[half][group];
+    for(int i=0;i<NE;i++){ Echo*e=&s->e[i]; if(!e->r[0]&&!e->r[1]&&!e->r[2]) continue; float tmp[B]; mix(s,e,e->dl,e->dl,e->r,tmp); spread_const(bg,ug,tmp,e->vi,e->vw,e->nw); }
+  }
   s->wr=(s->wr+B)&(RING-1); return 1;
 }
 /* once per block: the shared directions filled during the previous block -> gout[group] */
 API void room(int half){ half&=1; { static float k; static float at; if(at!=fs){ at=fs; k=1-expf(-B/(.05f*fs)); } for(int i=0;i<6;i++) if(wall[i]!=goal[i]){ way[i]+=(goal[i]-way[i])*k; wall[i]+=(way[i]-wall[i])*k; if(fabsf(goal[i]-wall[i])+fabsf(goal[i]-way[i])<.002f) wall[i]=way[i]=goal[i]; ver++; } }
-  static Fq z,o; int any=0; memset(&o,0,sizeof o);
-  for(int g=0;g<NG;g++) for(int p=0;p<NP;p++){ int on=0; for(int v=p*8;v<p*8+8&&v<NV;v++){ if(used[half][g][v]) vlive[g][v]=3; else if(vlive[g][v]) vlive[g][v]--; else continue; on=1; } if(!on) continue; any=1;
-      for(int v=p*8;v<p*8+8;v++){ int l=(v&7)>>1; float*to=(float*)(v&1?z.im:z.re)+l; if(v>=NV){ for(int n=0;n<N;n++) to[4*n]=0; continue; } float*was=vh[g][v],*now=bus[half][g][v]; for(int n=0;n<B;n++){ to[4*n]=was[n]; to[4*(n+B)]=now[n]; } memcpy(was,now,B*4); if(used[half][g][v]) memset(now,0,B*4); used[half][g][v]=0; }
-      there(&z); const Fq*a=P+p,*b=Q+p; for(int i=0;i<N;i++){ int m=mirror[i]; f4 x=z.re[i],y=z.im[i],X=z.re[m],Y=z.im[m]; f4 re=x*a->re[i]-y*a->im[i]+X*b->re[i]+Y*b->im[i], im=x*a->im[i]+y*a->re[i]+X*b->im[i]-Y*b->re[i]; o.re[i][g]+=re[0]+re[1]+re[2]+re[3]; o.im[i][g]+=im[0]+im[1]+im[2]+im[3]; } }
-  if(!any){ memset(gout,0,sizeof gout); return; } again(&o); for(int g=0;g<NG;g++) for(int n=0;n<B;n++){ gout[g][n]=o.re[n+B][g]; gout[g][n+B]=o.im[n+B][g]; }
+  static Fq z,o; static f4 sr[NG][N],si[NG][N]; static float dummy[B]; int any=0, gon[NG]={0};
+  const f4 z4={0,0,0,0};
+  for(int p=0;p<NP;p++){
+    const Pq*pq0=PQ0[p]; const Pq2*pqp=PQP[p];
+    for(int g=0;g<NG;g++){
+      int on=0; for(int v=p*8;v<p*8+8&&v<NV;v++) on|=used[half][g][v];
+      if(!on) continue; any=1;
+      float*rn[4],*inw[4];
+      for(int l=0;l<4;l++){
+        int ve=p*8+2*l, vo=ve+1;
+        rn[l]=(ve<NV&&used[half][g][ve])?bus[half][g][ve]:dummy;
+        inw[l]=(vo<NV&&used[half][g][vo])?bus[half][g][vo]:dummy;
+      }
+      /* Overlap-Add: input is [bus[0..127], 0..0]. Fuse 4x4 SIMD transpose + bus zero + half-zero Stage 1 */
+      f4*a=z.re,*b=z.im;
+      for(int j=0;j<64;j+=4){
+        f4 a00=L4(rn[0]+j),a01=L4(rn[1]+j),a02=L4(rn[2]+j),a03=L4(rn[3]+j);
+        f4 a10=L4(rn[0]+64+j),a11=L4(rn[1]+64+j),a12=L4(rn[2]+64+j),a13=L4(rn[3]+64+j);
+        *(f4u*)(rn[0]+j)=z4; *(f4u*)(rn[1]+j)=z4; *(f4u*)(rn[2]+j)=z4; *(f4u*)(rn[3]+j)=z4;
+        *(f4u*)(rn[0]+64+j)=z4; *(f4u*)(rn[1]+64+j)=z4; *(f4u*)(rn[2]+64+j)=z4; *(f4u*)(rn[3]+64+j)=z4;
+        TURN(a00,a01,a02,a03) TURN(a10,a11,a12,a13)
+        f4 b00=L4(inw[0]+j),b01=L4(inw[1]+j),b02=L4(inw[2]+j),b03=L4(inw[3]+j);
+        f4 b10=L4(inw[0]+64+j),b11=L4(inw[1]+64+j),b12=L4(inw[2]+64+j),b13=L4(inw[3]+64+j);
+        *(f4u*)(inw[0]+j)=z4; *(f4u*)(inw[1]+j)=z4; *(f4u*)(inw[2]+j)=z4; *(f4u*)(inw[3]+j)=z4;
+        *(f4u*)(inw[0]+64+j)=z4; *(f4u*)(inw[1]+64+j)=z4; *(f4u*)(inw[2]+64+j)=z4; *(f4u*)(inw[3]+64+j)=z4;
+        TURN(b00,b01,b02,b03) TURN(b10,b11,b12,b13)
+        f4 A0[4]={a00,a01,a02,a03},A1[4]={a10,a11,a12,a13};
+        f4 B0[4]={b00,b01,b02,b03},B1[4]={b10,b11,b12,b13};
+        for(int k=0;k<4;k++){
+          int jj=j+k; const float*u=tw[0][jj],*v=tw[1][jj],*w=tw[2][jj];
+          f4 x0=A0[k],x1=A1[k],y0=B0[k],y1=B1[k];
+          a[jj]=x0+x1; b[jj]=y0+y1;
+          f4 xr=x0+y1,yi=y0-x1; a[jj+64]=xr*u[0]-yi*u[1]; b[jj+64]=xr*u[1]+yi*u[0];
+          xr=x0-x1; yi=y0-y1; a[jj+128]=xr*v[0]-yi*v[1]; b[jj+128]=xr*v[1]+yi*v[0];
+          xr=x0-y1; yi=y0+x1; a[jj+192]=xr*w[0]-yi*w[1]; b[jj+192]=xr*w[1]+yi*w[0];
+        }
+      }
+      for(int v=p*8;v<p*8+8&&v<NV;v++) used[half][g][v]=0;
+      for(int off=0;off<N;off+=64) there64(a+off,b+off);
+      f4*dr=sr[g],*di=si[g];
+      if(!gon[g]){
+        gon[g]=1;
+        { f4 x=z.re[0],y=z.im[0]; dr[0]=x*(pq0[0].pr+pq0[0].qr)+y*(pq0[0].qi-pq0[0].pi); di[0]=x*(pq0[0].pi+pq0[0].qi)+y*(pq0[0].pr-pq0[0].qr); }
+        { f4 x=z.re[2],y=z.im[2]; dr[2]=x*(pq0[1].pr+pq0[1].qr)+y*(pq0[1].qi-pq0[1].pi); di[2]=x*(pq0[1].pi+pq0[1].qi)+y*(pq0[1].pr-pq0[1].qr); }
+        for(int j=0;j<N/2-1;j++){ int i=mp_a[j],m=mp_b[j]; f4 x=z.re[i],y=z.im[i],X=z.re[m],Y=z.im[m]; const Pq2*q=pqp+j;
+          dr[i]=x*q->pr0-y*q->pi0+X*q->qr0+Y*q->qi0; di[i]=x*q->pi0+y*q->pr0+X*q->qi0-Y*q->qr0;
+          dr[m]=X*q->pr1-Y*q->pi1+x*q->qr1+y*q->qi1; di[m]=X*q->pi1+Y*q->pr1+x*q->qi1-y*q->qr1; }
+      } else {
+        { f4 x=z.re[0],y=z.im[0]; dr[0]+=x*(pq0[0].pr+pq0[0].qr)+y*(pq0[0].qi-pq0[0].pi); di[0]+=x*(pq0[0].pi+pq0[0].qi)+y*(pq0[0].pr-pq0[0].qr); }
+        { f4 x=z.re[2],y=z.im[2]; dr[2]+=x*(pq0[1].pr+pq0[1].qr)+y*(pq0[1].qi-pq0[1].pi); di[2]+=x*(pq0[1].pi+pq0[1].qi)+y*(pq0[1].pr-pq0[1].qr); }
+        for(int j=0;j<N/2-1;j++){ int i=mp_a[j],m=mp_b[j]; f4 x=z.re[i],y=z.im[i],X=z.re[m],Y=z.im[m]; const Pq2*q=pqp+j;
+          dr[i]+=x*q->pr0-y*q->pi0+X*q->qr0+Y*q->qi0; di[i]+=x*q->pi0+y*q->pr0+X*q->qi0-Y*q->qr0;
+          dr[m]+=X*q->pr1-Y*q->pi1+x*q->qr1+y*q->qi1; di[m]+=X*q->pi1+Y*q->pr1+x*q->qi1-y*q->qr1; }
+      }
+    }
+  }
+  if(!any){
+    memcpy(gout,rtail,sizeof gout);
+    memset(rtail,0,sizeof rtail);
+    return;
+  }
+  for(int g=0;g<NG;g++){
+    if(gon[g]){
+      f4*dr=sr[g],*di=si[g];
+      for(int i=0;i<N;i+=4){
+        f4 r0=dr[i],r1=dr[i+1],r2=dr[i+2],r3=dr[i+3]; TURN(r0,r1,r2,r3) f4 rs=(r0+r1)+(r2+r3);
+        f4 m0=di[i],m1=di[i+1],m2=di[i+2],m3=di[i+3]; TURN(m0,m1,m2,m3) f4 ms=(m0+m1)+(m2+m3);
+        o.re[i][g]=rs[0]; o.re[i+1][g]=rs[1]; o.re[i+2][g]=rs[2]; o.re[i+3][g]=rs[3];
+        o.im[i][g]=ms[0]; o.im[i+1][g]=ms[1]; o.im[i+2][g]=ms[2]; o.im[i+3][g]=ms[3];
+      }
+    } else {
+      for(int i=0;i<N;i++){ o.re[i][g]=0; o.im[i][g]=0; }
+    }
+  }
+  f4*a=o.re,*b=o.im;
+  for(int off=0;off<N;off+=64) again64(a+off,b+off);
+  /* Final stage len=256: output [0..127] + prev tail -> gout, save [128..255] -> rtail */
+  for(int j=0;j<64;j+=4){
+    f4 r0[4],r1[4],r2[4],r3[4],i0[4],i1[4],i2[4],i3[4];
+    for(int k=0;k<4;k++){
+      int jj=j+k, k1=jj+64, k2=jj+128, k3=jj+192;
+      const float*u=tw[0][jj],*v=tw[1][jj],*w=tw[2][jj];
+      f4 x1=a[k1]*u[0]+b[k1]*u[1],y1=b[k1]*u[0]-a[k1]*u[1];
+      f4 x2=a[k2]*v[0]+b[k2]*v[1],y2=b[k2]*v[0]-a[k2]*v[1];
+      f4 x3=a[k3]*w[0]+b[k3]*w[1],y3=b[k3]*w[0]-a[k3]*w[1];
+      f4 pr=a[jj]+x2,P1=b[jj]+y2,m=a[jj]-x2,M1=b[jj]-y2,rr=x1+x3,R1=y1+y3,d=x1-x3,D1=y1-y3;
+      r0[k]=pr+rr; i0[k]=P1+R1; r1[k]=m-D1; i1[k]=M1+d;
+      r2[k]=pr-rr; i2[k]=P1-R1; r3[k]=m+D1; i3[k]=M1-d;
+    }
+    TURN(r0[0],r0[1],r0[2],r0[3]) TURN(r1[0],r1[1],r1[2],r1[3])
+    TURN(r2[0],r2[1],r2[2],r2[3]) TURN(r3[0],r3[1],r3[2],r3[3])
+    TURN(i0[0],i0[1],i0[2],i0[3]) TURN(i1[0],i1[1],i1[2],i1[3])
+    TURN(i2[0],i2[1],i2[2],i2[3]) TURN(i3[0],i3[1],i3[2],i3[3])
+    for(int g=0;g<NG;g++){
+      *(f4u*)(gout[g]+j)=r0[g]+L4(rtail[g]+j);
+      *(f4u*)(gout[g]+64+j)=r1[g]+L4(rtail[g]+64+j);
+      *(f4u*)(gout[g]+B+j)=i0[g]+L4(rtail[g]+B+j);
+      *(f4u*)(gout[g]+B+64+j)=i1[g]+L4(rtail[g]+B+64+j);
+      *(f4u*)(rtail[g]+j)=r2[g]; *(f4u*)(rtail[g]+64+j)=r3[g];
+      *(f4u*)(rtail[g]+B+j)=i2[g]; *(f4u*)(rtail[g]+B+64+j)=i3[g];
+    }
+  }
 }
