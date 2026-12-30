@@ -4479,7 +4479,7 @@ const AIR={
     'Music room':['ep_rope',.12,.8,.3],'Long classroom':['ward_clock',.22,.8,.3],'Cloakroom':[null,0,1,.08],'Swimming bath':['ep_flood_amb',.26,1.3,.4],'Linen store':[null,0,1,.05],
     'Assembly hall':['nave',.13,.8,.3],'Listening booth':['tapehiss',.10,1,.1],'School corridor':['draft',.2,1.2,.4],'Punishment room':[null,0,1,.05]},
   20:{'Fallen pump hall':['lw_crypt',.14,.9,1],'Boiler house':['pipe_steam',.10,.55,.5],'Fallen passage':[null,0,1,.25],'Site office':['lw_vault',.05,1.4,.35],'Way out':['draft',.2,.9,.5],'Yard':['wind',.2,1.1,1]},
-  11:{'Narrow sluice walkway':['cistern_run',.2,.9,.45],'Low service bay':['yard_lift',.15,.7,.15],'Overflow inspection passage':['draft',.3,.7,.08],'Pump floor':['ep_waterpump',.6,1.1,.12]},
+  11:{'Narrow sluice walkway':['cistern_run',.2,.9,.45],'Low service bay':['yard_lift',.15,.7,.15],'Overflow inspection passage':['draft',.3,.7,.08],'Pump floor':['air_turbine',.34,.8,.2]},
   12:{'Open station island':['ep_rail_amb',.42,.9,.25],'Covered ticket bay':['lw_vault',.10,1.3,.2],'Covered maintenance spur':['ep_rope',.13,.8,.25],'Open platform':['tower_air',.2,.8,.7]},
   2:{'Covered passage':['draft',.22,.8,.25],'Cart workshop':['lw_cart',.24,.9,.08],'Courtyard':['wind',.17,.9,.45],'Forgotten archive':['lw_vault',.12,1,.1],
     'Disused listening post':['ep_comms_static',.07,.8,.15],'Workers’ memorial':[null,0,1,.35],'Covered works passage':['cistern_run',.13,.8,.2]},
@@ -4489,7 +4489,7 @@ const AIR={
   15:{'Service grate':['lw_market',.12,1,.4],'Maintenance bypass':['ep_rope',.14,1,.2],'Drain cistern':['cistern_run',.22,.8,.5],'Submerged intake':['ep_flood_amb',.28,.6,.5],'Pump galleries':['ep_waterpump',.34,.8,.45],'Iron catwalk':['wind',.24,1.1,.3]},
   5:{'Foot of the stairs':['draft',.16,.7,1],'Bone store':[null,0,1,.3],'Long ossuary':['lw_crypt',.26,.9,1]},
   22:{'The tank':['lw_crypt',.06,.5,1]},
-  19:{'Padded hall':[null,0,1,.03],'Admitting room':['ward_clock',.30,1,.12],'Paper archive':['last_spool',.08,1.1,.3],'Service room':['ep_flood_amb',.16,.8,.5],'Examination hall':['wind',.12,.7,.4],'Records station':['ep_comms_static',.05,.9,.4]},
+  19:{'Padded hall':[null,0,1,.03],'Admitting room':['ward_clock',.46,1,.08],'Paper archive':['last_spool',.08,1.1,.3],'Service room':['ep_flood_amb',.16,.8,.5],'Examination hall':['wind',.12,.7,.4],'Records station':['ep_comms_static',.05,.9,.4]},
   7:{'Entrance passage':['draft',.2,.8,.5],'Stone archive':['nave',.10,.7,.7],'Safe chamber':[null,0,1,.4],'Records alcove':['last_spool',.10,1,.2],'Maintenance room':['toolbox',.12,.9,.25],'Service calibration bay':['ns6_radio_carrier',.05,1,.2],'Shelves':['last_spool',.12,.8,.2],'Service passage':['pipe_steam',.09,.7,.4]},
   10:{'':['draft',.14,1,.5],'The vault':['lw_vault',.14,1,.6],'Records corridor':['last_spool',.10,.9,.3],'Bell stair':['tower_air',.24,.9,.4],'Under the frame':['ep_rope',.18,.7,.3],'Water stair':['cistern_run',.18,.8,.5]}
 };
@@ -4497,7 +4497,7 @@ for(const [i,places] of Object.entries(AIR)){const prior=SC[i].need,names=Object
 /* Lines the sound report could not make out over what is going on around them. */
 for(const id of ['nr_door_private','nr_price_help','nr_les_two','nr_les_four','nr_les_finn','nr_yard_call','nr_slater_match','nr_slater_estimate','nr_slater_sharp','dr_crypt_gate','nr_flood_blood','dc_tower_testimony','nm_church_exit','l3','epc_b16','nu_c_mother','nc_w_door','epd03','seal_mark','n3c_tower_flag','nb_r05','nb_r09','da_f_chart1','nr_flood_stuck','nr_les_finn','dc_tower_testimony','nr_slater_nobody','nb_r06','nb_w09','nr_shaft_hatch','d1','nc_w_keep','nf_cap_tune','nf_learn_done','nu_v_enter','nu_k_entry','nu_c_husk_pro','nr_hand_back','epc_t11','av_epc_t11_1','av_epc_t11_2','epc_t19','l4','m1','e2','epc_h2','nf_hand_water','nc_w_false_one'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.4);
 for(const id of ['da_near','nr_cover_train','nb_c_tap','nb_w10','nu_c_run','nr_shaft_echo','nr_shaft_hatch','epc_b27','nb_r05','nr_yard_guard','nb_r09','epc_t19'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.25);
-for(const [id,k] of Object.entries({nf_hand_scrape:1.3,nf_hand_ask:1.7,nf_charlie_stair:1.6,epc_h13:2.4,nr_flood_stuck:1.4,nf_hand_rail:1.8,nf_hand_load:1.35,epc_h9:1.4,e4:1.45,epc_h17:1.3,n3f_hand_action:1.6,n3f_hand_reply:1.2,nf_hand_thirst:1.6,nf_hand_just:1.35,nf_hand_before:1.4,c2:1.25,nr_credit_full:1.2,c6:1.25}))PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*k);
+for(const [id,k] of Object.entries({nf_hand_scrape:1.3,nf_hand_ask:1.7,nf_charlie_stair:1.6,epc_h13:2.4,nr_flood_stuck:1.4,e2:1.5,nf_hand_rail:1.8,nf_hand_load:1.35,epc_h9:1.4,e4:1.45,epc_h17:1.3,n3f_hand_action:1.6,n3f_hand_reply:1.2,nf_hand_thirst:1.6,nf_hand_just:1.35,nf_hand_before:1.4,c2:1.25,nr_credit_full:1.2,c6:1.25}))PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*k);
 /* One steady sound under each part of the story, made by pass10/airs.py and used nowhere else. It never stops, so a few
    seconds of any chapter say which one it is. [sound, level]; the rooms above change what is laid over it. */
 const GROUND={0:['school',.7],2:['street',.5],5:['tombs',1.15],20:['rubble',.5],11:['sluice',.7],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.85],4:['organ',.42],14:['clerks',.5],15:['turbine',.65],
