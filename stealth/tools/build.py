@@ -31,5 +31,9 @@ for f in site.glob('sounds-*.flac'):f.unlink()
 for j in range(0,len(blob),part):
     n=f'sounds-{j//part}.flac';(site/n).write_bytes(blob[j:j+part]);parts.append(n)
 (site/'data.js').write_text("'use strict';\nconst HUSH_DATA="+json.dumps(dict(parts=parts,part=part,size=len(blob),index=out,lines=lines),separators=(',',':'),ensure_ascii=False)+";\nif(typeof module!=='undefined')module.exports=HUSH_DATA;\n")
+# How each room rings was traced from its own materials and furniture (pb3d/places-listener.json). They have to match it, and MADE in site/world.js. Without the right ones the game still plays, on the engine's own sums, but that isn't what was tested, so say so and stop
+import hashlib
+need=dict(reversed(l.split()) for l in (R/'pb3d/echoes-listener.md5').read_text().splitlines() if l.strip());wrong=[f for f,m in need.items() if not (R/'pb3d'/f).exists() or hashlib.md5((R/'pb3d'/f).read_bytes()).hexdigest()!=m]
+if wrong and '--without-traced-rooms' not in sys.argv:sys.exit('STOPPED: not the traced rooms this version was tested with: '+', '.join(wrong)+'. Put them in pb3d/, or build with --without-traced-rooms')
 import shutil;shutil.rmtree(site/'pb3d',ignore_errors=True);shutil.copytree(R/'pb3d',site/'pb3d',ignore=shutil.ignore_patterns('*.md','places-*.json','echoes-ep2*','echoes-pong*','*-ep2.js','ears.js','src','D2.bin','H5.bin','H7.bin','H1?.bin','H20.bin')) # two heads: the first one, and a person's
 print(len(out),'sounds,',have,'of',len(lines),'voices,',round(len(blob)/1e6,1),'MB in',len(parts),'parts')

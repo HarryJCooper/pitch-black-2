@@ -13,14 +13,12 @@ class Mixer{
   G(v=1,to){const g=this.ctx.createGain();g.gain.value=v;if(to)g.connect(to);return g;}
   // The place as the engine wants it: made once, so that what it worked out beforehand still counts when you get there.
   scene(world){
-    if(world.asked)return world.asked;const S=world.scene(),m=world.me;
-    // Holding your breath: what you face comes forward and the rest drops back.
-    const own=S.rule;S.rule=(a,q,e)=>{own?.(a,q,e);const z=this.zoom;if(!z||!a.air||q.voice)return;const t=Math.atan2(q.x-m.x,-(q.z-m.z))-m.h,off=Math.abs(Math.atan2(Math.sin(t),Math.cos(t))),k=Math.exp(-Math.pow(off/.55,2));a.air.loss=a.air.loss.map(l=>l+z*(7-13*k));if(a.wall)a.wall.loss=a.wall.loss.map(l=>l+z*(7-11*k));};
+    if(world.asked)return world.asked;const S=world.scene();
     return world.asked={...S};
   }
   async prepare(world){const S=this.scene(world),r=world.L.rain;await this.pb.prepare?.(S);if(!r)return;
     // The rain on each thing it can fall on is made here too, one at a time, and not on the first step out of doors.
-    const sp=new PBSpace.Space(S,1),on=new Set(),hard=r.hard??.5,thick=hard<.3?0:hard<.7?1:2;
+    const sp=new PBSpace.Space(S,0,0),on=new Set(),hard=r.hard??.5,thick=hard<.3?0:hard<.7?1:2;
     for(const q of sp.rooms){if(!q.open){if(q.top)on.add(q.top);continue;}if(q.dry)continue;if(q.open==='wood')on.add('leaves');for(let x=q.x[0]+.25;x<q.x[1];x+=.5)for(let z=q.z[0]+.25;z<q.z[1];z+=.5)on.add(sp.ground(x,z));}
     for(const p of sp.props)if(!p.dry)on.add(p.top||p.mat);
     for(const m of on){await new Promise(ok=>setTimeout(ok,0));PBRain.patter(this.pb.ctx,m,thick);}}
@@ -41,7 +39,8 @@ class Mixer{
       const s=new Src(this,n,{...o,upper:0}),t=new Src(this,n,{...o,x:q.x,z:q.z,follow:g||undefined,storey:q.storey,upper:1});s.twin=t;t.from=at;return s;}
     return new Src(this,n,o);
   }
-  click(o){return this.pb.click(o);}
+  /* Everything is as in life but one thing: your own click is clearer than life (Harry picked how much), because at life's level a wall in reach changes it by less than a decibel (tests/clicks.js). 0 here puts it back */
+  click(o){return this.pb.click({...(o?.x===undefined&&!o?.follow?{easy:1,ring:1/* the walls clearer, the room itself as it is */}:{easy:0}),...o});}
   /* The Listener's radio: one small set, whatever is playing on it. What is in here is inside the radio, the tuning, the static and its little speaker; once it leaves the speaker it is a sound in the room like any other.
      .to(piece) turns the dial. .fine is how well the station comes in, 0 to 1. */
   radio(o){
@@ -65,12 +64,9 @@ class Mixer{
     const p=this.plug?.[ear];if(!p)return;for(const q of[p.a,p.b]){q.frequency.setValueAtTime(230,t);q.frequency.exponentialRampToValueAtTime(21000,t+.5);q.Q.setTargetAtTime(-3,t,.1);}p.g.gain.setTargetAtTime(1,t,.15);
   }
   unplug(){if(this.plug){this.plug=null;this.fader.disconnect();this.fader.connect(this.lim);}}
-  frame(dt,talking,others){
+  frame(dt){
     const w=this.world;if(!w)return;const t=this.ctx.currentTime,m=w.me;
-    this.zoom+=clamp((this.zoomOn?1:0)-this.zoom,-dt*4,dt*3);this.focus+=clamp(+talking-this.focus,-dt*1.6,dt*6);
-    // While people talk to each other, everything that drones gives them room.
-    const room=(this.room??1)+clamp((others===2?.2:others?.42:1)-(this.room??1),-dt*2,dt*.8);if(room!==this.room){this.room=room;if(this.rain)this.rain.g=this.rainG*room;for(const s of this.srcs)if(s.loop&&!s.flat)s.level=s.level;}
-    const duck=1-.76*this.focus;if(Math.abs(duck-(this.ducked??1))>.005){this.ducked=duck;this.sum.gain.setTargetAtTime(duck,t,.05);}
+    /* Nothing is turned down for anybody. If you can't hear him over it, it is too loud where he is standing */
     w.doors.forEach((d,i)=>{if(d.kind!=='curtain'&&d.ajar!==this.doors[i]&&(Math.abs(d.ajar-this.doors[i])>.04||d.ajar===0||d.ajar===1)){const far=Math.abs(d.ajar-this.doors[i]);this.doors[i]=d.ajar;this.pb.door('d'+i,d.ajar,far>.5?.5:.12);}});
     if((m.under||0)!==this.under){this.under=m.under||0;this.pb.dive(this.under);}
     this.pb.listener(m.x,m.z,m.h);for(const s of this.srcs)s.follow_();this.pb.frame(dt);
@@ -86,10 +82,10 @@ class Src{
     const at=ctx.currentTime+(o.delay||0),off=this.loop?W.rand()*(b.loop||b.duration)*.9:(o.offset||0);
     if(this.flat){this.vol=M.G(this.g,M.direct);node.connect(this.vol);}
     else{
-      const near=Math.max(1,this.ref*.55),say=!!o.voice,p={x:this.x,z:this.z,y:EAR+this.y,g:this.g*.8*this._level*sh,ref:near,wet:this.wet,plain:say&&(o.maxOcc??.8)<.85&&o.plain!==false,voice:say,under:o.under,round:o.round??ROUND.test(this.n),echo:o.echo??1,hum:o.hum,answered:o.answered,guide:!!o.guide,width:o.width||0,travel:o.travel||0,...(b.sampleRate?{clip:b,rate:this.rate||o.rate||1,delay:o.delay||0,offset:off,loop:!!this.loop}:{}),...(o.clear?{clear:o.clear}:{}),...(o.storey?{storey:o.storey,impact:o.impact}:{})};
+      const near=Math.max(1,this.ref*.55),say=!!o.voice,p={x:this.x,z:this.z,y:EAR+this.y,g:this.g*.8*this._level*sh,ref:near,wet:1/* a room answers everything by the same sums. What it does is decided by what it is made of and what stands in it */,voice:say,under:o.under,round:o.round??ROUND.test(this.n),echo:o.echo??1,hum:o.hum,answered:o.answered,guide:!!(o.guide&&Snd.lead),width:o.width||0,travel:o.travel||0,...(b.sampleRate?{clip:b,rate:this.rate||o.rate||1,delay:o.delay||0,offset:off,loop:!!this.loop}:{}),...(o.storey?{storey:o.storey,impact:o.impact}:{})};
       const tap=M.G(1);node.connect(tap);node=tap;
       if(this.fix)this.e=M.pb.mine(node,{...p,ref:1,x:this.x,y:this.y,z:this.z,g:this.g*.62});
-      else{if(this.follow){p.x=this.follow.x;p.z=this.follow.z;if((say||this.facing)&&this.follow.facing!=null){p.follow=this.follow;p.facing='follow';p.turned=this.turned??(say?.35:1);}}this.e=M.pb.play(node,p);}
+      else{if(this.follow){p.x=this.follow.x;p.z=this.follow.z;if((say||this.facing)&&this.follow.facing!=null){p.follow=this.follow;p.facing='follow';p.turned=1;}}this.e=M.pb.play(node,p);}
       if(this.fadeIn&&this.loop){this.e.level.gain.value=0;this.e.volume(this.g*.8*this._level,this.fadeIn);}
     }
     M.srcs.add(this);s.onended=()=>{this.dead=this.done=true;M.srcs.delete(this);this.e?.end();this.vol?.disconnect();};s.start(at,off);
@@ -109,7 +105,7 @@ async function create(ctx,clips,o={}){
   lim.connect(o.to||ctx.destination);const fader=g(1,lim),master=g(o.volume??.9,fader);c.connect(master);const sum=g(1,c),direct=g(1,c),world=g(o.gain??1,sum);
   // How each room answers, traced from what it is made of. Without the file the engine works it out as before
   if(PBWorld.echoes&&!Snd.echoes)Snd.echoes=PBWorld.echoes('pb3d/echoes-listener').catch(()=>[]);Snd.traced=await Snd.echoes;
-  const pb=await PBWorld.create(ctx,{out:world,flat:direct,push:1});
+  const pb=await PBWorld.create(ctx,{out:world,flat:direct,push:0,barriers:0});
   return new Mixer(ctx,clips,pb,{sum,direct,master,fader,lim});
 }
 Object.assign(Snd,{create,Mixer,Src});
