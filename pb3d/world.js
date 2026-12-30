@@ -35,6 +35,7 @@ const PBSpace=(()=>{
     REAL=[[.895,.079],[.827,.244],[.861,.666],[1.219,1.46]],
     /* a mouth sends its treble forwards, so less of it goes into the room than you hear from in front, and our sounds were all recorded close and from in front. Between six measured talkers (Leishman 2021) and a studio loudspeaker, decibels next to 1 kHz */
     OUT=[1.5,1,-1,-.5,0,-2.7,-4,-6,-8];
+  const TOLD=new Map; /* how loud each traced room is, by name, in the measure of E */
   const mat=m=>typeof m==='object'&&m?m:materials[m]||materials.stone, AIR=[.0003,.0011,.006], F=[250,1000,4000], EDGE=[.79,1.26],HOW=F.map(f=>EDGE.map(e=>2*Math.sqrt(f*e/343)));
   /* Fresnel's integrals, C and minus S, to within .002 */
   let fC=0,fS=0,cutS=0,cutE=0,fLoX=0,fLoZ=0,fLoK=0,fLoF=0,fHiX=0,fHiZ=0,fHiK=0,fHiF=0;const PS=[],PE=[],PR=[],MIX_ALL=[],EMPTY=[];const fres=v=>{const x=v<0?-v:v,f=(1+.926*x)/(2+1.792*x+3.104*x*x),g=1/(2+4.142*x+3.492*x*x+6.67*x*x*x),t=Math.PI*x*x/2,c=Math.cos(t),s=Math.sin(t),C=.5+f*s-g*c,S=.5-f*c-g*s;if(v<0){fC=-C;fS=S}else{fC=C;fS=-S}},NONE=[0,0,0],CX=[0,0,0,0],CZ=[0,0,0,0],CU=[0,0,0,0],CK=[0,0,0,0],F99C=new Float64Array(6),F99S=new Float64Array(6);for(let i=0;i<3;i++)for(let n=0;n<2;n++){fres(HOW[i][n]*99);F99C[i*2+n]=fC;F99S[i*2+n]=fS}
@@ -115,14 +116,14 @@ const PBSpace=(()=>{
     #sound(r){if(typeof r.open==='string')return outdoors(r,this.push);const p=this.push,X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],H=r.high,V=X*Z*H,walls=2*(X+Z)*H,fl=X*Z,S=walls+2*fl,w=mat(r.open?(r.wall_open??'sky'):r.wall).soak,f=mat(r.floor).soak,c=mat(r.open?'sky':r.roof??r.wall).soak,full=r.full??.03;
       const T=[],E=[];for(let i=0;i<3;i++){const A=walls*w[i]+fl*f[i]+fl*c[i]+S*full,a=Math.min(.95,A/S),t=.161*V/(-S*Math.log(1-a)+4*AIR[i]*V);T[i]=t;E[i]=16*Math.PI/(A/(1-a)+4*AIR[i]*V)}
       const mid=r.secs??T[1],long=clamp(.7*Math.pow(mid/.7,1+(mid>.7?.15:.2)*p),.12,5.5),real=1-Math.min(1,p),live=Math.pow(.19,1-real)*clamp(Math.pow(long/.7,(long>.7?.1:.42)*p),.12,2.6);   /* at push 1, kept under what a real empty room would do, so you can still tell where things are. At push 0, as loud as life. Never so far under the first echoes that a room answers at once and then hangs on, which no real one does (.13 up to 2.38), and hardly more for a big room, whose length already makes it louder: Harry found the big ones heavy */
-      r.tube=undefined;r.T=T.map(t=>clamp(t/T[1]*long,.08,7));r.E=E.map(e=>Math.min(e,1.4+40*real)*live*(r.wet??1)**2);if(r.open){r.T=[.5,.45,.3];r.E=[.004,.004,.002]}
+      /* a traced room knows how loud it is as well: a soft one answers far more quietly than its length says, because what little comes back has mostly been counted among the first echoes, and a dome more loudly */const known=TOLD.get(r.echo),as=known?clamp(known/E[1],.03,4):1;r.tube=undefined;r.T=T.map(t=>clamp(t/T[1]*long,.08,7));r.E=E.map(e=>Math.min(e*as,1.4+40*real)*live*(r.wet??1)**2);if(r.open){r.T=[.5,.45,.3];r.E=[.004,.004,.002]}
       if(r.dead){r.T=[.06,.05,.05];r.E=[1e-7,1e-7,1e-7]}          /* no echo at all */
       if(r.tank){r.T=(Array.isArray(r.tank)?r.tank:[24,15,3.5]).map(t=>t*(.7+.3*p));r.E=[.8,.8,.8].map(e=>e*(r.wet??1)**2)}
       /* the same answer in nine octaves, for the ear. Walls are stretched with push; the air is not */
       const flat=(q,u,o)=>OCT.map((_,i)=>{const A=(walls*q[i]+fl*u[i]+fl*o[i])/S+full;return -.161*V/(S*Math.log(1-Math.min(.95,A)))}),raw=flat(spread(w),spread(f),spread(c)),k=long/raw[4];
       r.tone=r.open||r.dead||r.tank?OCT.map((_,i)=>i<4?r.T[0]:i<6?r.T[1]:r.T[2]*[1,.7,.5][i-6]):raw.map((t,i)=>{const m=long*(i<4?1+(MOST[i]-1)*(1-.75*clamp((long-.6)/.8,0,1)):MOST[i]),w=t*Math.pow(k,k>1?HOLD[i]:1),q=REAL[i-5],like=long>mid?mid*Math.pow(long/mid,HOLD[i]):long,near=v=>q?v*Math.pow(1/(q[0]/like+q[1])/v,.65*Math.min(1,p)):v; return near(Math.max(.05,Math.min(long*LEAST[i]*(i<5?1:clamp((long-.3)/.4,0,1)),.8*60/343/AIR9[i]),1/(1/Math.min(w,m)+343*AIR9[i]/60)))});
       /* or give the decay as measured in a real room: lasts, nine numbers in seconds */
-      if(r.lasts){r.tone=[...r.lasts];if(!r.dead)r.E=[2,4,6].map(i=>Math.min(312*r.lasts[i]/V,1.4+40*real)*live*(r.wet??1)**2)} /* and how loud the room is follows from how long it lasts and how big it is */
+      if(r.lasts){r.tone=[...r.lasts];if(!r.dead)r.E=[2,4,6].map(i=>Math.min(312*r.lasts[i]/V*(known?clamp(known/(312*r.lasts[4]/V),.03,4):1),1.4+40*real)*live*(r.wet??1)**2)} /* and how loud the room is follows from how long it lasts and how big it is */
       if(!r.open&&!r.dead&&!r.tank)r.T=[r.tone[2],r.tone[4],r.tone[6]];r.A=r.dead||r.open?1e5:r.tank?60:r.lasts?.161*V/r.lasts[4]:16*Math.PI/E[1];
       r.out??=OUT;r.real=p<=0;
       r.free=4*V/S;r.V=V;r.back=(m,k)=>Math.sqrt(1-Math.min(1,mat(m).soak[1]+full*.5))*k}
@@ -558,7 +559,7 @@ const PBSpace=(()=>{
   }
   /* a steady note between two walls has loud and silent places, half a wavelength apart: hum {hz, along:'x' or 'z', from: where the wall is} */
   const hum=(h,p)=>h?Math.max(.05,Math.abs(Math.cos(2*Math.PI*h.hz/343*(p[h.along||'x']-(h.from||0))))):1;
-  return{Space,materials,db,EAR,hum,OCT,round};
+  return{Space,materials,db,EAR,hum,OCT,round,TOLD};
 })();
 globalThis.PBSpace=PBSpace;
 
@@ -602,11 +603,12 @@ const PBWorld=(()=>{
   const HEAD=.4,SPOTS=[[.41,.37,.62,.66],[.27,.71,.78,.22],[.68,.24,.19,.57],[.52,.81,.36,.14],[.55,.44,.33,.81]];
   /* Echoes traced ahead of time through a detailed model of a room (trace/README.md), by name. A room with `echo: name` uses them for its late sound in place of the made-up ones.
      await PBWorld.echoes('echoes')  reads echoes.json and echoes.bin, once, before any map is loaded */
-  const traced=new Map;async function echoes(base){const index=await fetch(base+'.json').then(r=>r.json());if(index.each){for(const [name,o] of Object.entries(index.rooms))waiting.set(name,{base,index,o});return Object.keys(index.rooms)}keepEchoes(index,await fetch(base+'.bin').then(r=>r.arrayBuffer()));return Object.keys(index.rooms)}
+  const traced=new Map;async function echoes(base){const index=await fetch(base+'.json').then(r=>r.json());if(index.each){for(const [name,o] of Object.entries(index.rooms)){waiting.set(name,{base,index,o});tell(name,o)}return Object.keys(index.rooms)}keepEchoes(index,await fetch(base+'.bin').then(r=>r.arrayBuffer()));return Object.keys(index.rooms)}
   /* A big game has one small file for each room (trace/pack.py --each). World.prepare fetches those a map needs, and the 24 rooms heard last are kept. A room whose file isn't here yet, or can't be had, makes its own sound */
   const waiting=new Map;async function bring(rooms){await Promise.all([...new Set(rooms.map(r=>r.echo))].map(async name=>{const w=name&&waiting.get(name);if(!w)return;const have=traced.get(name);if(have){traced.delete(name);traced.set(name,have);return}
     try{const r=await fetch(w.base+'/'+w.o.file);if(!r.ok)throw Error(r.status);keepEchoes({rate:w.index.rate,rooms:{[name]:w.o}},await r.arrayBuffer())}catch(e){console.warn('no traced echo for',name,e)}}));for(const name of traced.keys()){if(traced.size<=24)break;if(waiting.has(name)&&!rooms.some(r=>r.echo===name))traced.delete(name)}}
-  function keepEchoes(index,bytes){for(const [name,o] of Object.entries(index.rooms))traced.set(name,{rate:index.rate,parts:o.parts.map(([at,n,g,loud])=>({n,g,loud,pcm:new Int16Array(bytes,at,n*2)}))})}
+  const tell=(name,o)=>{const p=o.parts.slice(0,4);if(p.every(q=>q[3]))PBSpace.TOLD.set(name,25*p.reduce((s,q)=>s+q[3]**2,0)/p.length)};
+  function keepEchoes(index,bytes){for(const [name,o] of Object.entries(index.rooms))tell(name,o),traced.set(name,{rate:index.rate,parts:o.parts.map(([at,n,g,loud])=>({n,g,loud,pcm:new Int16Array(bytes,at,n*2)}))})}
   /* one ear of one part, at this machine's own rate */
   const sinc=new Map;function unpack(p,c,rate,sr){const x=new Float32Array(p.n),k=p.g/32767;for(let i=0;i<p.n;i++)x[i]=p.pcm[2*i+c]*k;if(rate===sr)return x;
     const step=rate/sr,n=Math.floor(p.n/step),y=new Float32Array(n),W=16,F=1024,cut=Math.min(1,1/step);let K=sinc.get(cut);if(!K){K=new Float32Array((F+1)*2*W);for(let f=0;f<=F;f++)for(let j=0;j<2*W;j++){const u=f/F+W-1-j,q=Math.PI*u*cut;K[f*2*W+j]=Math.cos(Math.PI*u/(2*W+1))**2*(Math.abs(q)<1e-6?1:Math.sin(q)/q)*cut}sinc.set(cut,K)}
