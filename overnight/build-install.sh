@@ -25,6 +25,7 @@ for f in asset-register.json technical-gate.json COMMERCIAL_RELEASE_GATE.md Apac
 done
 cp "$ROOT/overnight/voice-manifest.json" "$STAGE/rights/overnight-voice-manifest.json"
 cp "$ROOT/overnight/sfx-manifest.json" "$STAGE/rights/overnight-foley-manifest.json"
+python3 "$ROOT/tests/traced.py"
 python3 "$ROOT/rights/check_release.py" >"$OUT/rights.json"
 node "$ROOT/tests/market.cjs" >"$OUT/market.txt" || { cat "$OUT/market.txt"; exit 1; }
 find "$STAGE" -type f -print0 | sort -z | xargs -0 shasum -a 256 > "$OUT/staged-hashes.txt"

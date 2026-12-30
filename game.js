@@ -2898,7 +2898,7 @@ SC.push({ name: 'The crypt', need: () => [...LISTENER,...DOORWAYS,'husk','safe_c
     }
   }
   W.on=false;mode('none');world.phase='reveal';box&&box.stop(.4);for(const v of PB.srcs)if(/^v_(u6|uh[123])$/.test(v.n))v.stop(.13);cryptBed.fade(.007,.30);water.fade(.08,.35);h.g=.78;await wait(.48);await say('nu_c_after_creep',null,{gap:.16});await wait(.45);
-  const warning=play('captain_whistle',{fix:true,x:0,y:5,z:4,g:1.1,ref:4,wet:.79});await wait(.787);warning.stop(.085);h.g=.16;atHusk('cistern_alert',1.28);await wait(.24);await say('u7', { fix: true, x: .8, z: 4, g: 2 }, { skip: false });
+  const warning=play('captain_whistle',{fix:true,x:0,y:5,z:4,g:1.1,ref:4,wet:.79});await wait(.787);warning.stop(.085);h.g=.16;atHusk('cistern_alert',1.28);await wait(.24);await say('u7', { fix: true, x: .8, z: 2.2, g: 1.6 }, { skip: false });
 
   // the run: he is behind, and the way out is wherever the draught comes from
   const near_={...mum,clear:3,x:-.14,z:-.32,g:1.85},mus=play('mride',{mode:'music',loop:true,g:.035,sync:true});S.aid='nu_c_run';

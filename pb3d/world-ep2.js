@@ -133,16 +133,52 @@
     }
     return worklets.get(ctx);
   }
+  /* Rooms that would be too loud in life as they were first drawn. They have been drawn again, with the walls and the things in
+     them that such a place would have (places-ep2.json, under the same name with a 2), and ring for as long as that makes them. */
+  const AGAIN={'bells-weight/well':{},
+    'bells-passage/near':{},
+    'bells-passage/far':{},
+    'bells-passage/shaft':{},
+    'crypt-chase/leg1':{},
+    'crypt-chase/leg2':{},
+    'crypt-chase/leg3':{},
+    'crypt-chase/leg4':{},
+    'crypt-door/exit':{},
+    'crypt-door/behind':{},
+    'crypt-gallery/drain':{},
+    'crypt-gallery/sluice':{},
+    'crypt-gallery/names':{},
+    'ground-door metal 3.2 x 4.2 x 3.1':{},
+    'ground-door metal 3.2 x 4.2 x 4.0':{},
+    'ground-doors stone 3.0 x 3.2 x 2.3':{},
+    'ground-doors metal 3.0 x 3.2 x 2.7':{},
+    'nave-porch/lower':{},
+    'nave-porch/chapel':{},
+    'nave-patrol/nave':{},
+    'nave-patrol/side':{},
+    'nave-patrol/gallery':{},
+    'School corridor':{high:4.2},
+    'Fallen pump hall':{},
+    'Relay landing':{},
+    'Gallery 11':{},
+    'The vault':{},
+    'Pump floor':{},
+    'Tower stair':{},
+    'Narrow sluice walkway':{high:8},
+    'Pump gallery':{high:7}};
+  const again=r=>{const n=AGAIN[r.echo];if(n){Object.assign(r,n);r.echo+=' (2)';delete r.secs;}return r;};
   /* Everything a place needs before anyone is in it. ready() does the slow part of it beforehand, a room at a time between frames. */
   let coming=null;
   function plan(name,options){
     const made=PLACES[name](options);for(const [k,r] of Object.entries(made.world.rooms))r.echo??=/^ground-door/.test(name)?name+' '+r.wall+' '+[r.x[1]-r.x[0],r.z[1]-r.z[0],r.high].map(v=>v.toFixed(1)).join(' x '):name+(options?.far===true?'-far':'')+'/'+k;
+    for(const r of Object.values(made.world.rooms))again(r);
     const p={name,...made,map:options?.map,brief:options?.brief,key:options?.key,rain:options?.rain||0},up=prepare(PB.ctx).up;
     p.spec={...p.world,rooms:ringing(p.world.rooms,up),listener:{x:0,z:0,h:0}};p.up=up;return p;
   }
   /* The echoes traced through a detailed model of each place. Only the index is read here; each room's own come when it is got ready.
      A room with none, or whose file can't be had, makes up its own sound as before */
-  let index=null;const traced=()=>index??=PBWorld.echoes('pb3d/echoes-ep2').catch(e=>{index=null;console.warn('Traced echoes:',e);});
+  let index=null;/* The rooms drawn again have a set of their own, which isn't in the public repository (tests/traced.py) */
+  const traced=()=>index??=Promise.all(['pb3d/echoes-ep2','pb3d/echoes-ep2-life'].map(PBWorld.echoes)).catch(e=>{index=null;console.warn('Traced echoes:',e);});
   async function ready(name,options){
     if(!PLACES[name]||!allowed(name.split('-')[0]))return;
     await traced();
