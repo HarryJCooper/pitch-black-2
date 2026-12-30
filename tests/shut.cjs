@@ -1,0 +1,16 @@
+/* What a shut door takes from the ring of the room behind it, at 250 Hz, 1 and 4 kHz, and that shutting it under a steady note makes no click.   node tests/shut.cjs [ENGINE_ROOT]
+   Up to 2.48 the ring lost no more at 1 kHz than at 250 Hz. By the standard sums for two rooms (level behind = level before - loss of the door - 10 log of absorption over door), over 32 made-up pairs of rooms, 1 kHz was 2.4 dB too loud and is now .4 too quiet. */
+const {chromium}=require('./pw.cjs'),http=require('http'),fs=require('fs'),path=require('path'),root=path.resolve(process.argv[2]||path.join(__dirname,'..')),type={'.js':'text/javascript','.wasm':'application/wasm'};
+const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','text/html');return r.end(['pb3d','world'].map(f=>`<script src="pb3d/${f}.js"></script>`).join(''))}fs.readFile(path.join(root,path.normalize(q.url.split('?')[0])),(e,b)=>{r.statusCode=e?404:200;r.setHeader('content-type',type[path.extname(q.url)]||'application/octet-stream');r.end(b)})}).listen(0,async()=>{
+ const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>{console.log('ERR',e.message);process.exitCode=1});await p.goto('http://127.0.0.1:'+srv.address().port);
+ const r=await p.evaluate(async()=>{const sr=48000,go=async(f,open,to)=>{const S=2.4,c=new OfflineAudioContext(2,S*sr,sr),w=await PBWorld.create(c,{push:0,barriers:0}),room=(x)=>({x,z:[0,5],high:2.6,wall:'plaster',floor:'wood',lasts:Array(9).fill(.8),out:Array(9).fill(0)});
+     w.load({rooms:{a:room([0,5]),b:room([5.2,10])},doors:[{id:'d',a:'a',b:'b',x:5.1,z:2.5,w:.8,high:2,kind:'door',open}]});w.listener(8,1,0);w.frame(1/60);
+     const s=c.createBuffer(1,S*sr,sr),d=s.getChannelData(0),long=to==null?.6*sr:S*sr;for(let i=0;i<long;i++)d[i]=to==null?(()=>{let v=0;for(let k=0;k<24;k++)v+=Math.sin(2*Math.PI*f*Math.pow(2,(k-11.5)/48)*i/sr+k*k*2.4);return .06*v})()*Math.min(1,i/2000,(long-i)/200):.3*Math.sin(2*Math.PI*f*i/sr)*Math.min(1,i/2000);w.play(s,{x:2,z:3,g:1,ref:1,wet:1,delay:.1});
+     for(let i=1;i<S*60;i++){const t=Math.ceil(i/60*sr/128)*128/sr;if(t<S)c.suspend(t).then(()=>{if(to!=null&&i>60&&i<=90)w.space.door('d',open+(to-open)*(i-60)/30);w.frame(1/60);c.resume()})}
+     return (await c.startRendering()).getChannelData(0)};
+   const ring=async(f,open)=>{const y=await go(f,open);let e=0;for(let i=.75*sr|0;i<1.3*sr;i++)e+=y[i]*y[i];return 10*Math.log10(e+1e-14)};const out={lost:[]};for(const f of [250,1000,4000])out.lost.push(await ring(f,1)-await ring(f,0));
+   /* up to 2.48 .0007; a filter that came in all at once gave .003. Sharp edges stand out once the note itself and all near it are taken away */
+   const y=await go(250,1,0),edge=(a,z)=>{let m=0;for(let i=a*sr|0;i<z*sr;i++){let v=0;[1,-6,15,-20,15,-6,1].forEach((k,j)=>v+=k*y[i+j]);m=Math.max(m,Math.abs(v))}return m};out.before=edge(.6,.95);out.during=edge(1,1.7);return out});
+ const [l,m,h]=r.lost;console.log('the ring loses',r.lost.map(v=>v.toFixed(1)).join(', '),'dB at 250 Hz, 1 and 4 kHz');console.log('sharpest edge with the door still',r.before.toExponential(1),'and while it shuts',r.during.toExponential(1));
+ const ok=m-l>2.5&&m-l<5.5&&h-m>2.5&&r.during<1e-3;console.log(ok?'ok':'WRONG');if(!ok)process.exitCode=1;await b.close();srv.close()});
+process.on('unhandledRejection',e=>{console.error(e);process.exit(1)});
