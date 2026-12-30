@@ -1,0 +1,628 @@
+{
+ "about": {
+  "names": "the ids of the places in site/spaces.js of Audio Pong 2; plain is the room for anything else. Units and words as in places-listener.json"
+ },
+ "places": {
+  "mau": {
+   "ceiling": {
+    "shape": "flat",
+    "of": "plaster",
+    "top": 2.5,
+    "low": 2.5
+   },
+   "walls": {
+    "tile": 0.75,
+    "glass": 0.15,
+    "wood": 0.1
+   },
+   "relief": 0.04,
+   "things": [
+    {
+     "what": "shelf of cups",
+     "count": 5,
+     "of": "tile",
+     "size": [
+      1.4,
+      1.5,
+      0.3
+     ],
+     "at": "walls"
+    },
+    {
+     "what": "counter",
+     "count": 1,
+     "of": "wood",
+     "size": [
+      2.4,
+      1.1,
+      0.6
+     ],
+     "at": "end"
+    },
+    {
+     "what": "table",
+     "count": 3,
+     "of": "wood",
+     "size": [
+      0.6,
+      0.75,
+      0.6
+     ],
+     "at": "scattered"
+    },
+    {
+     "what": "chair",
+     "count": 4,
+     "of": "wood",
+     "size": [
+      0.4,
+      0.9,
+      0.4
+     ],
+     "at": "scattered"
+    },
+    {
+     "what": "hanging lamp",
+     "count": 2,
+     "of": "metal",
+     "size": [
+      0.4,
+      0.3,
+      0.4
+     ],
+     "at": "overhead"
+    }
+   ]
+  },
+  "sla": {
+   "ceiling": {
+    "shape": "beams",
+    "of": "plaster",
+    "top": 2.6,
+    "low": 2.35
+   },
+   "walls": {
+    "own": 0.8,
+    "plaster": 0.2
+   },
+   "relief": 0.08,
+   "things": [
+    {
+     "what": "pinball machine",
+     "count": 10,
+     "of": "metal",
+     "size": [
+      0.75,
+      1.8,
+      1.4
+     ],
+     "at": "walls"
+    },
+    {
+     "what": "pinball machine",
+     "count": 4,
+     "of": "wood",
+     "size": [
+      0.75,
+      1.1,
+      1.4
+     ],
+     "at": "scattered"
+    },
+    {
+     "what": "stool",
+     "count": 6,
+     "of": "wood",
+     "size": [
+      0.4,
+      0.7,
+      0.4
+     ],
+     "at": "scattered"
+    },
+    {
+     "what": "beam",
+     "count": 5,
+     "of": "wood",
+     "size": [
+      10,
+      0.2,
+      0.2
+     ],
+     "at": "overhead"
+    }
+   ]
+  },
+  "don": {
+   "ceiling": {
+    "shape": "pitched",
+    "of": "metal",
+    "top": 4,
+    "low": 3.1
+   },
+   "walls": {
+    "metal": 1.0
+   },
+   "relief": 0.09,
+   "things": [
+    {
+     "what": "workbench",
+     "count": 2,
+     "of": "wood",
+     "size": [
+      2.4,
+      0.9,
+      0.7
+     ],
+     "at": "walls"
+    },
+    {
+     "what": "tool cabinet",
+     "count": 2,
+     "of": "metal",
+     "size": [
+      0.9,
+      1.6,
+      0.5
+     ],
+     "at": "walls"
+    },
+    {
+     "what": "stack of tyres",
+     "count": 2,
+     "of": "cloth",
+     "size": [
+      0.7,
+      1.1,
+      0.7
+     ],
+     "at": "scattered"
+    },
+    {
+     "what": "girder",
+     "count": 4,
+     "of": "metal",
+     "size": [
+      6,
+      0.2,
+      0.15
+     ],
+     "at": "overhead"
+    }
+   ]
+  },
+  "meg": {
+   "ceiling": {
+    "shape": "barrel vault",
+    "of": "brick",
+    "top": 3,
+    "low": 1.6
+   },
+   "walls": {
+    "brick": 1.0
+   },
+   "relief": 0.04,
+   "things": [
+    {
+     "what": "ledge",
+     "count": 4,
+     "of": "concrete",
+     "size": [
+      14,
+      0.35,
+      0.4
+     ],
+     "at": "walls"
+    },
+    {
+     "what": "ladder",
+     "count": 2,
+     "of": "metal",
+     "size": [
+      0.5,
+      2.4,
+      0.12
+     ],
+     "at": "walls"
+    }
+   ]
+  },
+  "sis": {
+   "ceiling": {
+    "shape": "ribbed vault",
+    "of": "stone",
+    "top": 26,
+    "low": 18
+   },
+   "walls": {
+    "stone": 0.85,
+    "glass": 0.15
+   },
+   "relief": 0.35,
+   "things": [
+    {
+     "what": "column",
+     "count": 12,
+     "of": "stone",
+     "size": [
+      1.5,
+      17,
+      1.5
+     ],
+     "at": "rows"
+    },
+    {
+     "what": "bench",
+     "count": 16,
+     "of": "wood",
+     "size": [
+      5,
+      0.9,
+      0.5
+     ],
+     "at": "rows"
+    },
+    {
+     "what": "altar",
+     "count": 1,
+     "of": "stone",
+     "size": [
+      3,
+      1.1,
+      1.2
+     ],
+     "at": "end"
+    },
+    {
+     "what": "tomb",
+     "count": 4,
+     "of": "stone",
+     "size": [
+      2.2,
+      1.1,
+      1
+     ],
+     "at": "walls"
+    }
+   ]
+  },
+  "mum": {
+   "ceiling": {
+    "shape": "flat",
+    "of": "plaster",
+    "top": 2.3,
+    "low": 2.3
+   },
+   "walls": {
+    "plaster": 0.75,
+    "wood": 0.15,
+    "cloth": 0.1
+   },
+   "relief": 0.02,
+   "things": [
+    {
+     "what": "bed",
+     "count": 1,
+     "of": "cloth",
+     "size": [
+      1,
+      0.55,
+      1.9
+     ],
+     "at": "side"
+    },
+    {
+     "what": "wardrobe",
+     "count": 1,
+     "of": "wood",
+     "size": [
+      1,
+      1.9,
+      0.55
+     ],
+     "at": "walls"
+    },
+    {
+     "what": "chest of drawers",
+     "count": 1,
+     "of": "wood",
+     "size": [
+      0.8,
+      0.8,
+      0.45
+     ],
+     "at": "walls"
+    },
+    {
+     "what": "bookshelf",
+     "count": 1,
+     "of": "books",
+     "size": [
+      0.7,
+      1,
+      0.25
+     ],
+     "at": "walls"
+    }
+   ]
+  },
+  "emp": {
+   "ceiling": {
+    "shape": "coffered",
+    "of": "stone",
+    "top": 22,
+    "low": 22
+   },
+   "walls": {
+    "stone": 0.85,
+    "cloth": 0.15
+   },
+   "relief": 0.3,
+   "things": [
+    {
+     "what": "column",
+     "count": 14,
+     "of": "stone",
+     "size": [
+      1.6,
+      20,
+      1.6
+     ],
+     "at": "rows"
+    },
+    {
+     "what": "step",
+     "count": 3,
+     "of": "stone",
+     "size": [
+      12,
+      0.5,
+      1.2
+     ],
+     "at": "end"
+    },
+    {
+     "what": "throne",
+     "count": 1,
+     "of": "stone",
+     "size": [
+      2,
+      4,
+      1.6
+     ],
+     "at": "end"
+    },
+    {
+     "what": "banner",
+     "count": 8,
+     "of": "cloth",
+     "size": [
+      1.6,
+      7,
+      0.1
+     ],
+     "at": "walls"
+    }
+   ]
+  },
+  "cln": {
+   "ceiling": {
+    "shape": "dome",
+    "of": "own",
+    "top": 9,
+    "low": 4.6
+   },
+   "walls": {
+    "own": 1.0
+   },
+   "relief": 0.05,
+   "things": [
+    {
+     "what": "ladder",
+     "count": 1,
+     "of": "metal",
+     "size": [
+      0.5,
+      2,
+      0.1
+     ],
+     "at": "walls"
+    }
+   ]
+  },
+  "wal": {
+   "ceiling": {
+    "shape": "flat",
+    "of": "concrete",
+    "top": 5.8,
+    "low": 5.8
+   },
+   "walls": {
+    "concrete": 0.93,
+    "wood": 0.07
+   },
+   "relief": 0.015,
+   "things": [
+    {
+     "what": "metal strip",
+     "count": 1,
+     "of": "metal",
+     "size": [
+      6,
+      0.45,
+      0.05
+     ],
+     "at": "walls"
+    },
+    {
+     "what": "lamp",
+     "count": 4,
+     "of": "metal",
+     "size": [
+      1.2,
+      0.15,
+      0.3
+     ],
+     "at": "overhead"
+    }
+   ]
+  },
+  "end": {
+   "ceiling": {
+    "shape": "beams",
+    "of": "concrete",
+    "top": 3.2,
+    "low": 2.8
+   },
+   "walls": {
+    "concrete": 0.7,
+    "tile": 0.3
+   },
+   "relief": 0.05,
+   "things": [
+    {
+     "what": "beam",
+     "count": 9,
+     "of": "concrete",
+     "size": [
+      5,
+      0.35,
+      0.5
+     ],
+     "at": "overhead"
+    },
+    {
+     "what": "pipe",
+     "count": 2,
+     "of": "metal",
+     "size": [
+      14,
+      0.15,
+      0.15
+     ],
+     "at": "walls"
+    },
+    {
+     "what": "bin",
+     "count": 2,
+     "of": "metal",
+     "size": [
+      0.6,
+      1,
+      0.6
+     ],
+     "at": "walls"
+    }
+   ]
+  },
+  "vent": {
+   "ceiling": {
+    "shape": "flat",
+    "of": "metal",
+    "top": 0.7,
+    "low": 0.7
+   },
+   "walls": {
+    "metal": 1.0
+   },
+   "relief": 0.02,
+   "things": []
+  },
+  "sch": {
+   "ceiling": {
+    "shape": "beams",
+    "of": "plaster",
+    "top": 4.5,
+    "low": 4.1
+   },
+   "walls": {
+    "plaster": 0.6,
+    "wood": 0.35,
+    "glass": 0.05
+   },
+   "relief": 0.05,
+   "things": [
+    {
+     "what": "wall bars",
+     "count": 4,
+     "of": "wood",
+     "size": [
+      2.2,
+      2.6,
+      0.2
+     ],
+     "at": "walls"
+    },
+    {
+     "what": "bench",
+     "count": 4,
+     "of": "wood",
+     "size": [
+      2.6,
+      0.35,
+      0.3
+     ],
+     "at": "walls"
+    },
+    {
+     "what": "mat pile",
+     "count": 2,
+     "of": "cloth",
+     "size": [
+      2,
+      0.6,
+      1.2
+     ],
+     "at": "walls"
+    },
+    {
+     "what": "beam",
+     "count": 6,
+     "of": "wood",
+     "size": [
+      9,
+      0.35,
+      0.2
+     ],
+     "at": "overhead"
+    }
+   ]
+  },
+  "plain": {
+   "ceiling": {
+    "shape": "flat",
+    "of": "plaster",
+    "top": 3,
+    "low": 3
+   },
+   "walls": {
+    "plaster": 1.0
+   },
+   "relief": 0.04,
+   "things": [
+    {
+     "what": "shelf",
+     "count": 2,
+     "of": "wood",
+     "size": [
+      1.5,
+      1.8,
+      0.35
+     ],
+     "at": "walls"
+    },
+    {
+     "what": "table",
+     "count": 1,
+     "of": "wood",
+     "size": [
+      1.4,
+      0.75,
+      0.8
+     ],
+     "at": "middle"
+    }
+   ]
+  }
+ }
+}
