@@ -35,7 +35,8 @@ const PBSpace=(()=>{
     REAL=[[.895,.079],[.827,.244],[.861,.666],[1.219,1.46]],
     /* a mouth sends its treble forwards, so less of it goes into the room than you hear from in front, and our sounds were all recorded close and from in front. Between six measured talkers (Leishman 2021) and a studio loudspeaker, decibels next to 1 kHz */
     OUT=[1.5,1,-1,-.5,0,-2.7,-4,-6,-8];
-  const TOLD=new Map; /* how loud each traced room is, by name, in the measure of E */
+  const TOLD=new Map, RINGS=new Map; /* how loud each traced room is, by name, in the measure of E, and how long it rings at 250 Hz, 1 kHz and 4 kHz */
+  const WIDE=[.2,.25]; /* pushed, how much further from an ordinary room (.7 s) a traced one is taken, dry ones and ringing ones */
   const mat=m=>typeof m==='object'&&m?m:materials[m]||materials.stone, AIR=[.0003,.0011,.006], F=[250,1000,4000], EDGE=[.79,1.26],HOW=F.map(f=>EDGE.map(e=>2*Math.sqrt(f*e/343)));
   /* Fresnel's integrals, C and minus S, to within .002 */
   let fC=0,fS=0,cutS=0,cutE=0,fLoX=0,fLoZ=0,fLoK=0,fLoF=0,fHiX=0,fHiZ=0,fHiK=0,fHiF=0;const PS=[],PE=[],PR=[],MIX_ALL=[],EMPTY=[];const fres=v=>{const x=v<0?-v:v,f=(1+.926*x)/(2+1.792*x+3.104*x*x),g=1/(2+4.142*x+3.492*x*x+6.67*x*x*x),t=Math.PI*x*x/2,c=Math.cos(t),s=Math.sin(t),C=.5+f*s-g*c,S=.5-f*c-g*s;if(v<0){fC=-C;fS=S}else{fC=C;fS=-S}},NONE=[0,0,0],CX=[0,0,0,0],CZ=[0,0,0,0],CU=[0,0,0,0],CK=[0,0,0,0],F99C=new Float64Array(6),F99S=new Float64Array(6);for(let i=0;i<3;i++)for(let n=0;n<2;n++){fres(HOW[i][n]*99);F99C[i*2+n]=fC;F99S[i*2+n]=fS}
@@ -116,7 +117,7 @@ const PBSpace=(()=>{
     #sound(r){if(typeof r.open==='string')return outdoors(r,this.push);const p=this.push,X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],H=r.high,V=X*Z*H,walls=2*(X+Z)*H,fl=X*Z,S=walls+2*fl,w=mat(r.open?(r.wall_open??'sky'):r.wall).soak,f=mat(r.floor).soak,c=mat(r.open?'sky':r.roof??r.wall).soak,full=r.full??.03;
       const T=[],E=[];for(let i=0;i<3;i++){const A=walls*w[i]+fl*f[i]+fl*c[i]+S*full,a=Math.min(.95,A/S),t=.161*V/(-S*Math.log(1-a)+4*AIR[i]*V);T[i]=t;E[i]=16*Math.PI/(A/(1-a)+4*AIR[i]*V)}
       const mid=r.secs??T[1],long=clamp(.7*Math.pow(mid/.7,1+(mid>.7?.15:.2)*p),.12,5.5),real=1-Math.min(1,p),live=Math.pow(.19,1-real)*clamp(Math.pow(long/.7,(long>.7?.1:.42)*p),.12,2.6);   /* at push 1, kept under what a real empty room would do, so you can still tell where things are. At push 0, as loud as life. Never so far under the first echoes that a room answers at once and then hangs on, which no real one does (.13 up to 2.38), and hardly more for a big room, whose length already makes it louder: Harry found the big ones heavy */
-      /* a traced room knows how loud it is as well: a soft one answers far more quietly than its length says, because what little comes back has mostly been counted among the first echoes, and a dome more loudly */const told=TOLD.get(r.echo),known=told&&told/(1-Math.exp(-13.8*.41/(r.lasts?r.lasts[4]:clamp(long,.08,7))))/* what was measured is the first .41 s */,least=Math.pow(.03,1-.87*(1-real)*clamp((T[1]-.5)/1,0,1))/* pushed, a church stays grand: in life its echo is fainter than a tiled bathroom's or a street's, which is not what anyone expects of one, so a room that rings on is lowered by 2 dB at most */,as=known?clamp(known/E[1],least,1.6+2.4*real)/* pushed, it may lift a room by 2 dB at most: by ear these rooms have been called heavy, never thin */:1;r.tube=undefined;r.T=T.map(t=>clamp(t/T[1]*long,.08,7));r.E=E.map(e=>Math.min(e*as,1.4+40*real)*live*(r.wet??1)**2);if(r.open){r.T=[.5,.45,.3];r.E=[.004,.004,.002]}
+      /* a traced room knows how loud it is as well: a soft one answers far more quietly than its length says, because what little comes back has mostly been counted among the first echoes, and a dome more loudly */const told=TOLD.get(r.echo),known=told&&told*(1+real)/* against full simulations of eight rooms the real level is 3 dB higher than the one that keeps a pushed game as loud as it was */ /(1-Math.exp(-13.8*.41/(r.lasts?r.lasts[4]:RINGS.get(r.echo)?.[1]??clamp(long,.08,7))))/* what was measured is the first .41 s */,least=Math.pow(.03,1-.87*(1-real)*clamp((T[1]-.5)/1,0,1))/* pushed, a church stays grand: in life its echo is fainter than a tiled bathroom's or a street's, which is not what anyone expects of one, so a room that rings on is lowered by 2 dB at most */,as=known?clamp(known/E[1],least,1.6+2.4*real)/* pushed, it may lift a room by 2 dB at most: by ear these rooms have been called heavy, never thin */:1;r.tube=undefined;r.T=T.map(t=>clamp(t/T[1]*long,.08,7));r.E=E.map(e=>Math.min(e*as,1.4+40*real)*live*(r.wet??1)**2);if(r.open){r.T=[.5,.45,.3];r.E=[.004,.004,.002]}
       if(r.dead){r.T=[.06,.05,.05];r.E=[1e-7,1e-7,1e-7]}          /* no echo at all */
       if(r.tank){r.T=(Array.isArray(r.tank)?r.tank:[24,15,3.5]).map(t=>t*(.7+.3*p));r.E=[.8,.8,.8].map(e=>e*(r.wet??1)**2)}
       /* the same answer in nine octaves, for the ear. Walls are stretched with push; the air is not */
@@ -124,6 +125,10 @@ const PBSpace=(()=>{
       r.tone=r.open||r.dead||r.tank?OCT.map((_,i)=>i<4?r.T[0]:i<6?r.T[1]:r.T[2]*[1,.7,.5][i-6]):raw.map((t,i)=>{const m=long*(i<4?1+(MOST[i]-1)*(1-.75*clamp((long-.6)/.8,0,1)):MOST[i]),w=t*Math.pow(k,k>1?HOLD[i]:1),q=REAL[i-5],like=long>mid?mid*Math.pow(long/mid,HOLD[i]):long,near=v=>q?v*Math.pow(1/(q[0]/like+q[1])/v,.65*Math.min(1,p)):v; return near(Math.max(.05,Math.min(long*LEAST[i]*(i<5?1:clamp((long-.3)/.4,0,1)),.8*60/343/AIR9[i]),1/(1/Math.min(w,m)+343*AIR9[i]/60)))});
       /* or give the decay as measured in a real room: lasts, nine numbers in seconds */
       if(r.lasts){r.tone=[...r.lasts];if(!r.dead)r.E=[2,4,6].map(i=>Math.min(312*r.lasts[i]/V*(known?clamp(known/(312*r.lasts[4]/V),least,1.6+2.4*real):1),1.4+40*real)*live*(r.wet??1)**2)} /* and how loud the room is follows from how long it lasts and how big it is */
+      /* a traced room rings as long as the tracing found. That is as life has it, or near, so pushed it goes further from an ordinary room: a dry one drier, a ringing one longer, the treble least, because the air decides that. The sound itself is reshaped to match in `heard` */
+      const rings=!r.lasts&&!r.open&&!r.dead&&!r.tank&&RINGS.get(r.echo);r.wide=undefined;
+      if(rings){const far=clamp(Math.pow(rings[1]/.7,WIDE[rings[1]>.7?1:0]*p),.75,Math.max(1,4.5/rings[1]))/* and none past 4.5 s, which was heard as heavy */,k=Math.abs(far-1)<.08?1:far,by=k>1?[Math.pow(k,.8),k,Math.pow(k,.5)]:[k,k,k],to=[0,1,2].map(i=>Math.log(rings[i]*by[i]/r.tone[2+2*i]));
+        r.tone=r.tone.map((t,i)=>t*Math.exp(i<=2?to[0]:i<4?(to[0]+to[1])/2:i<5?to[1]:i<6?(to[1]+to[2])/2:to[2]));r.E=r.E.map((e,i)=>e*by[i]);r.wide={rings,by}}
       if(!r.open&&!r.dead&&!r.tank)r.T=[r.tone[2],r.tone[4],r.tone[6]];r.A=r.dead||r.open?1e5:r.tank?60:r.lasts?.161*V/r.lasts[4]:16*Math.PI/E[1];
       r.out??=OUT;r.real=p<=0;
       r.free=4*V/S;r.V=V;r.back=(m,k)=>Math.sqrt(1-Math.min(1,mat(m).soak[1]+full*.5))*k}
@@ -559,7 +564,7 @@ const PBSpace=(()=>{
   }
   /* a steady note between two walls has loud and silent places, half a wavelength apart: hum {hz, along:'x' or 'z', from: where the wall is} */
   const hum=(h,p)=>h?Math.max(.05,Math.abs(Math.cos(2*Math.PI*h.hz/343*(p[h.along||'x']-(h.from||0))))):1;
-  return{Space,materials,db,EAR,hum,OCT,round,TOLD};
+  return{Space,materials,db,EAR,hum,OCT,round,TOLD,RINGS,WIDE};
 })();
 globalThis.PBSpace=PBSpace;
 
@@ -607,7 +612,7 @@ const PBWorld=(()=>{
   /* A big game has one small file for each room (trace/pack.py --each). World.prepare fetches those a map needs, and the 24 rooms heard last are kept. A room whose file isn't here yet, or can't be had, makes its own sound */
   const waiting=new Map;async function bring(rooms){await Promise.all([...new Set(rooms.map(r=>r.echo))].map(async name=>{const w=name&&waiting.get(name);if(!w)return;const have=traced.get(name);if(have){traced.delete(name);traced.set(name,have);return}
     try{const r=await fetch(w.base+'/'+w.o.file);if(!r.ok)throw Error(r.status);keepEchoes({rate:w.index.rate,packed:w.index.packed,rooms:{[name]:w.o}},await r.arrayBuffer())}catch(e){console.warn('no traced echo for',name,e)}}));for(const name of traced.keys()){if(traced.size<=24)break;if(waiting.has(name)&&!rooms.some(r=>r.echo===name))traced.delete(name)}}
-  const tell=(name,o)=>{const p=o.parts.slice(o.away?2:0,4);if(p.every(q=>q[3]))PBSpace.TOLD.set(name,25*p.reduce((s,q)=>s+q[3]**2,0)/p.length)};
+  const tell=(name,o)=>{const p=o.parts.slice(o.away?2:0,4);if(p.every(q=>q[3]))PBSpace.TOLD.set(name,33*p.reduce((s,q)=>s+q[3]**2,0)/p.length);if(o.rings)PBSpace.RINGS.set(name,o.rings)};
   function keepEchoes(index,bytes){for(const [name,o] of Object.entries(index.rooms))tell(name,o),traced.set(name,{rate:index.rate,away:o.away,parts:o.parts.map(([at,n,g,loud])=>index.packed?{n,g,loud,at,bytes:new Uint8Array(bytes)}:{n,g,loud,pcm:new Int16Array(bytes,at,n*2)})})}
   /* a packed part is unpacked when it is wanted, and only the last one is kept */let last=null;const pcm=p=>{if(p.pcm)return p.pcm;if(last?.p!==p){let x;try{x=depack(p.bytes,p.at,p.n)}catch(e){console.warn('a traced echo is damaged',e);x=new Int16Array(p.n*2)}last={p,x}}return last.x};
   /* Packed room files (pb3d/src/pack-echoes.cjs): the same samples, bit for bit, in two fifths of the room. Each is foretold from up to 24 before it, a block at a time, and only what the forecast misses by is written, in as few bits as the last few misses say it needs (Rice coding, as in FLAC). Whole numbers only, so every machine gets the same. A damaged file throws */
@@ -624,8 +629,12 @@ const PBWorld=(()=>{
   /* the traced sound of one spot, as loud as the engine has worked out that this room should be at this push. Below the pitch where a small room has separate notes, rays know nothing, and the room's own notes stay */
   function* heard(sr,r,T,whole,n,nth){const p=T.parts[nth]||T.parts[0],join=!r.open&&r.V<150?Math.min(300,2000*Math.sqrt(r.tone[3]/r.V)):0,of=r.E[1]+r.tone.join()+sr,fresh=!T.level||T.of!==of,made=fresh||join?make(sr,r,whole,n,nth):null,out=[];if(made)yield;
     for(let c=0;c<2;c++){const y=new Float32Array(n);y.set(unpack(p,c,T.rate,sr).subarray(0,n));out.push(y);if(T.rate!==sr)yield}
-    if(fresh){T.level=level(sr,made[0],made[1])/Math.max(1e-9,yield* mean(T,sr,n));T.of=of;yield}
+    if(fresh){T.level=level(sr,made[0],made[1])/Math.max(1e-9,yield* mean(T,sr,n))/Math.sqrt(r.wide?.by[1]??1);T.of=of;yield}
+    if(r.wide&&Math.abs(r.wide.by[1]-1)>.01)for(const x of out){widen(sr,x,nth===4?p.n/T.rate*sr:1/0,r.wide);yield}
     for(let c=0;c<2;c++){const x=out[c];for(let i=0;i<n;i++)x[i]*=T.level;if(join){const lo=made[c];for(const [d,hi] of [[x,1],[lo,0]])for(let k=0;k<2;k++)split(d,join/sr,hi);for(let i=0;i<n;i++)x[i]+=lo[i]}}return out}
+  /* a traced sound made to ring for another time, in three bands: below 500 Hz, between, and above 2 kHz. Nothing is moved in time, so no echo is stretched away from the sound it belongs to */
+  function widen(sr,x,ends,{rings,by}){const lo=x.slice(),hi=x.slice(),f=by.map((k,i)=>Math.exp(-6.91*(1/k-1)/rings[i]/sr)),e=[1,1,1],n=x.length,fade=ends<1/0?ends*.12:1;split(lo,500/sr,0);split(hi,2000/sr,1);
+    for(let i=0;i<n;i++){const m=x[i]-lo[i]-hi[i];x[i]=(lo[i]*e[0]+m*e[1]+hi[i]*e[2])*(by[1]>1&&i>ends-fade?Math.max(0,(ends-i)/fade):1);e[0]*=f[0];e[1]*=f[1];e[2]*=f[2]}}
   /* loudness between 300 Hz and 5 kHz */
   function level(sr,...ch){const a=1-Math.exp(-2*Math.PI*5000/sr),b=1-Math.exp(-2*Math.PI*300/sr);let e=0;for(const x of ch){let l=0,q=0;for(let i=0;i<x.length;i++){l+=a*(x[i]-l);q+=b*(l-q);e+=(l-q)**2}}return Math.sqrt(e/ch.length)}
   function* mean(T,sr,n){let e=0;const N=Math.min(4,T.parts.length),from=T.away?2:0;for(let i=from;i<N;i++){const p=T.parts[i];if(p.loud&&n/sr>.95*p.n/T.rate){/* written down when the file was made */e+=2*p.loud**2*sr/T.rate;continue}for(let c=0;c<2;c++){e+=level(sr,unpack(p,c,T.rate,sr).subarray(0,n))**2;yield}}return Math.sqrt(e/(N-from)/2)}
@@ -906,6 +915,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};const [wasm]=await Promise.all([o.late===false?null:fetch(new URL('late.wasm',base)).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null),PB3D.load(ctx,o.fit||{}),add()]);/* the clicks are made now, so that the first one in play costs no more than the rest */for(const k of [0,1]){const b=tongue(ctx,k);for(let i=0;i<3;i++)spreadOut(ctx,b,i)}return new World(ctx,{...o,wasm})}
-  return{create,World,ring,echoes,bring,keepEchoes,depack,reply,wire,tongue,cutoff,version:'2.39.1'};
+  return{create,World,ring,echoes,bring,keepEchoes,depack,reply,wire,tongue,cutoff,version:'2.40'};
 })();
 globalThis.PBWorld=PBWorld;
