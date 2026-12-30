@@ -704,7 +704,7 @@ typedef struct {
   size_t near_bytes;
   int loaded_any;
   /* a ring kept by direction: up to four pairs of channels, each a room of its own that borrows the first one's inputs, already turned into pitches */
-  int pairs, kin[3], lead, pick;   /* lead: 1 + the first one's number, for the others */
+  int pairs, on, want, kin[3], lead, pick;   /* lead: 1 + the first one's number, for the others */
 } Room;
 
 static Room rooms[MAX_ROOMS];
@@ -2974,9 +2974,8 @@ static int run_room(int id) {
 API int room_run(int id) { return run_room(id); }
 
 /* ---- A ring that stays in the room. Its channels say how much comes from each direction there: all of it, then cos and sin of one, two and three times the bearing,
-   clockwise from ahead as the room was drawn. Every room you are in adds to the same seven, which are turned against the head and made into two ears once ---- */
-#define DIRS 8
-static _Alignas(16) float bus[DIRS][B]; static int bus_nz;
+   clockwise from ahead as the room was drawn. Rooms are added up channel by channel, and the sum is turned against the head and made into two ears once ---- */
+API float dirs[8 * B];              /* what dir_run gives and ears_run takes */
 API float ears_ir[7 * 2 * 2 * B];   /* what each channel sends to the left and the right ear, 256 samples each: 0 left, 0 right, 1 left ... */
 static _Alignas(16) H4 e_H[7][2][256 / 8 + 3]; static _Alignas(16) X4 e_F[8][2][256 / 8 + 6];
 static unsigned char e_nz[2]; static float e_tail[2][B]; static int e_wr, e_tail_nz;
@@ -2988,20 +2987,34 @@ API int dir_open(int l0, int l1, int l2, int l3, int pairs) {
     int q = open_room(l0, l1, l2, l3, 0, 0, id + 1); if (q < 0) { room_close(id); return -1; }
     rooms[id].kin[k - 1] = q; rooms[id].pairs = k + 1;
   }
-  return id;
+  rooms[id].on = rooms[id].want = rooms[id].pairs; return id;
 }
 
-/* plays the room into the shared seven, from one loudness to another over the block. out: the room from no direction, for a doorway */
-API int dir_run(int id, float g0, float g1) {
-  if (id < 0 || id >= MAX_ROOMS || !rooms[id].used) { memset(out, 0, sizeof(out)); return 0; }
-  Room *r = &rooms[id]; int any = 0; static _Alignas(16) float w[B]; memset(w, 0, sizeof(w)); const int on = g0 != 0 || g1 != 0; const float d = (g1 - g0) / B;
-  for (int k = 0; k < r->pairs; k++) {
-    if (!run_room(k ? r->kin[k - 1] : id)) continue;
-    any = 1; if (!k) memcpy(w, out, sizeof(w)); if (!on) continue; bus_nz = 1;
-    f4 g = { g0, g0 + d, g0 + 2 * d, g0 + 3 * d }; float *p = bus[2 * k], *q = bus[2 * k + 1];
-    for (int n = 0; n < B; n += 4, g += 4 * d) { S4(p + n, L4(p + n) + g * L4(out + n)); S4(q + n, L4(q + n) + g * L4(out + B + n)); }
+/* how many of the pairs to play: one where the room is only heard through a doorway, three to go lighter. They come and go over a block */
+API void dir_want(int id, int n) { if (id >= 0 && id < MAX_ROOMS && rooms[id].used) rooms[id].want = n < 1 ? 1 : n > rooms[id].pairs ? rooms[id].pairs : n; }
+
+/* a pair that has been left out starts again with nothing left over from before. What it is to play from is all there, as it was never its own */
+static void rejoin(Room *r, const Room *own) {
+  r->blk = own->blk; r->asleep = 0; r->s0_tail_nz = 0; memset(r->s0_tailL, 0, sizeof(r->s0_tailL)); memset(r->s0_tailR, 0, sizeof(r->s0_tailR));
+  for (int s = 0; s < r->n_stages; s++) {
+    Stage *st = &r->st[s]; if (!st->active) continue;
+    for (int c = 0; c < 5; c++) st->fdl_wr[c] = own->st[s].fdl_wr[c];
+    st->cycle_has_mac = st->total_fwd_ops = st->total_inv_ops = 0; if (!s) continue;
+    memset(st->out_ring_nz, 0, (size_t)st->out_ring_blks); st->out_ring_cnt = 0; st->ola_nz = 0; memset(st->ola_L, 0, 2 * (size_t)st->bs * sizeof(float));
   }
-  memcpy(out, w, sizeof(w)); memcpy(out + B, w, sizeof(w)); return any;
+}
+
+API int dir_run(int id) {
+  memset(dirs, 0, sizeof(dirs)); if (id < 0 || id >= MAX_ROOMS || !rooms[id].used) return 0;
+  Room *r = &rooms[id]; int any = 0; const int was = r->on, now = r->want, most = was > now ? was : now;
+  for (int k = was > 1 ? was : 1; k < now; k++) rejoin(&rooms[r->kin[k - 1]], r);
+  r->on = now;
+  for (int k = 0; k < most; k++) {
+    if (!run_room(k ? r->kin[k - 1] : id)) continue;
+    any = 1; float *p = dirs + 2 * k * B; memcpy(p, out, sizeof(out));
+    if (k >= was || k >= now) for (int n = 0; n < B; n++) { const float g = k >= was ? (n + 1) / (float)B : 1 - (n + 1) / (float)B; p[n] *= g; p[B + n] *= g; }
+  }
+  return any;
 }
 
 API void ears_set(void) {
@@ -3012,21 +3025,20 @@ API void ears_set(void) {
   }
 }
 
-/* turns the seven from one way of facing to another over the block, radians to the right, and gives two ears */
+/* turns `dirs` from one way of facing to another over the block, radians to the right, and gives two ears */
 API int ears_run(float h0, float h1) {
-  const int nz = bus_nz;
+  const int nz = is_block_nonzero(dirs) || is_block_nonzero(dirs + B) || is_block_nonzero(dirs + 2 * B);
   if (!nz && !e_nz[0] && !e_nz[1] && !e_tail_nz) { memset(out, 0, sizeof(out)); return 0; }
   if (nz) {
     for (int m = 1; m < 4; m++) {
-      const float a = cosf(m * h0), b = sinf(m * h0), da = (cosf(m * h1) - a) / B, db = (sinf(m * h1) - b) / B; float *C = bus[2 * m - 1], *D = bus[2 * m];
+      const float a = cosf(m * h0), b = sinf(m * h0), da = (cosf(m * h1) - a) / B, db = (sinf(m * h1) - b) / B; float *C = dirs + (2 * m - 1) * B, *D = C + B;
       f4 c = { a, a + da, a + 2 * da, a + 3 * da }, s = { b, b + db, b + 2 * db, b + 3 * db };
       for (int n = 0; n < B; n += 4, c += 4 * da, s += 4 * db) { f4 x = L4(C + n), y = L4(D + n); S4(C + n, c * x + s * y); S4(D + n, c * y - s * x); }
     }
     for (int k = 0; k < 4; k++) {
-      memcpy(g_r0, bus[2 * k], B * sizeof(float)); memcpy(g_i0, bus[2 * k + 1], B * sizeof(float));
+      memcpy(g_r0, dirs + 2 * k * B, B * sizeof(float)); memcpy(g_i0, dirs + (2 * k + 1) * B, B * sizeof(float));
       fft256_fast(g_r0, g_i0, g_r1, g_i1, 0, 1); unpack_pair_range(256, g_r0, g_i0, e_F[2 * k][e_wr], e_F[2 * k + 1][e_wr], 0, 256 / 8);
     }
-    memset(bus, 0, sizeof(bus)); bus_nz = 0;
   }
   e_nz[e_wr] = nz; const X4 *F[14]; const H4 *H[14]; int na = 0;
   for (int p = 0; p < 2; p++) if (e_nz[e_wr ^ p]) for (int c = 0; c < 7; c++) { F[na] = e_F[c][e_wr ^ p]; H[na++] = e_H[c][p]; }

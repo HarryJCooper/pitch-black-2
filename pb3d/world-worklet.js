@@ -22,8 +22,11 @@ registerProcessor('world-tank',Tank);
 /* Everything a room gives back, played by src/late.c: four starts, from four places, and the one end they share. The browser's own way takes five convolvers, each turning the same sound into pitches afresh. Here it is done once, and the long pieces are spread out evenly over the time there is for them.
    Inputs: the first two places, the other two, and the sound itself for the end. All rooms share one memory. A room plays from the block it is made in, and the rest of it is taken in while it plays, always ahead of when it is needed */
 let LATE=null,turn=-1,left=0;
+const start=wasm=>{if(LATE)return;const m=new WebAssembly.Instance(new WebAssembly.Module(wasm),{}).exports;m._initialize?.();m.tails_init();LATE={m,of:null,see(){if(this.of!==m.memory.buffer){const b=this.of=m.memory.buffer,F=(p,n)=>new Float32Array(b,p.value,n);this.in=F(m.in,640);this.out=F(m.out,256);this.ir=F(m.ir_in,16384);this.near=F(m.n_in,128);this.dirs=F(m.dirs,1024);this.ears=F(m.ears_ir,3584);this.info=new Int32Array(b,m.load_info.value,4)}return this}}};
+/* up to n pieces of a room, stopping at any that starts later than `far`. Whether there is more to come */
+const feed=(id,parts,n,far)=>{const m=LATE.m,{info,ir}=LATE.see();while(n-->0){if(!m.room_load_next(id))return false;const [c,at,k]=info;if(at>=far)return true;if(k)for(let e=0;e<2;e++){const x=parts[c][e],a=Math.max(0,-at),b=Math.min(k,x.length-at);ir.fill(0,e*k,e*k+k);if(b>a)ir.set(x.subarray(at+a,at+b),e*k+a)}m.room_load_step(id)}return true};
 class Late extends AudioWorkletProcessor{
-  constructor(o){super();const {wasm,parts,late,near}=o.processorOptions;if(!LATE){const m=new WebAssembly.Instance(new WebAssembly.Module(wasm),{}).exports;m._initialize?.();m.tails_init();LATE={m,of:null,see(){if(this.of!==m.memory.buffer){const b=this.of=m.memory.buffer,F=(p,n)=>new Float32Array(b,p.value,n);this.in=F(m.in,640);this.out=F(m.out,256);this.ir=F(m.ir_in,16384);this.near=F(m.n_in,128);this.info=new Int32Array(b,m.load_info.value,4)}return this}}}
+  constructor(o){super();const {wasm,parts,late,near}=o.processorOptions;start(wasm);
     this.m=LATE.m;this.parts=parts;this.id=this.m.room_open(...[0,1,2,3,4].map(i=>parts[i]?.[0].length||0),late);if(near)this.m.near_open(this.id,near);this.at=[];this.take(1e3,1024);
     /* A new sound is made known by samples, not by message: its number, whose it is (1 yours, 0 somebody else's) and its first settings, on an input beside its own, again and again for a while.
        1 is the end. A list is about one sound: its place, its number, and what is to change, each with which, how much and whether at once. Without any changes the place is given back. What comes before its sound waits for it */
@@ -32,7 +35,7 @@ class Late extends AudioWorkletProcessor{
   meet(k,x){const {m,at}=this;if(at[k]>=0)m.sound_close(at[k]);const s=at[k]=m.sound_open(this.id,x[1]);this.who[k]=x[0];if(s<0)return;for(let i=0;i<10;i++)m.sound_set(s,i,x[2+i],1);
     if(this.wait.length){const w=this.wait;this.wait=[];for(const d of w)if(d[0]===k&&d[1]===x[0])this.told(d);else if(d[0]!==k)this.wait.push(d)}}
   /* take in up to so many pieces, stopping at any that starts later than `far` */
-  take(n,far=1e9){const {m,id,parts}=this,{info,ir}=LATE.see();while(n-->0){if(!m.room_load_next(id)){this.parts=null;return}const [c,at,k]=info;if(at>=far)return;if(k)for(let e=0;e<2;e++){const x=parts[c][e],a=Math.max(0,-at),b=Math.min(k,x.length-at);ir.fill(0,e*k,e*k+k);if(b>a)ir.set(x.subarray(at+a,at+b),e*k+a)}m.room_load_step(id)}}
+  take(n,far=1e9){if(!feed(this.id,this.parts,n,far))this.parts=null}
   process(ins,[o]){if(this.end)return false;const [p,q,d]=ins,{m,id,at}=this,L=LATE.see(),x=L.in;let on=false;for(let i=0;i<4;i++){const c=(i<2?p:q)[i&1];if(c){x.set(c,i*128);on=true}else x.fill(0,i*128,i*128+128)}
     if(d[0]){const a=d[0],b=d[1]||a;for(let n=0;n<128;n++)x[512+n]=.5*(a[n]+b[n]);on=true}else x.fill(0,512,640);
     if(ins.length>3){const N=(ins.length-3)/2;for(let k=0;k<N;k++){const l=ins[3+N+k][0];if(l&&l[0]&&l[0]!==this.who[k])this.meet(k,l)}}
@@ -41,3 +44,27 @@ class Late extends AudioWorkletProcessor{
     if(m.room_run(id)){const y=L.out;o[0].set(y.subarray(0,128));o[1].set(y.subarray(128))}return true}
 }
 registerProcessor('world-late',Late);
+/* A room whose starts are kept by direction. Out: its long end, for two ears; its starts, seven channels that stay in the room; and what of them comes from no direction, for a doorway */
+const NONE=new Float32Array(0);
+class Turn extends AudioWorkletProcessor{
+  static get parameterDescriptors(){return[{name:'pairs',defaultValue:4,automationRate:'k-rate'}]}
+  constructor(o){super();const {wasm,starts,end,late}=o.processorOptions,K=starts[0].length+1>>1,m=start(wasm)||LATE.m,L=starts.map(x=>x[0].length);this.m=m;this.parts=[];for(let k=0;k<K;k++)for(let i=0;i<5;i++)this.parts.push(i<4?[starts[i][2*k],starts[i][2*k+1]||NONE]:null);
+    this.id=m.dir_open(...L,K);this.end=end?m.room_open(0,0,0,0,end[0].length,late):-1;this.tail=end&&[,,,,end];feed(this.id,this.parts,1e3,1024);this.port.onmessage=()=>{if(this.over)return;this.over=1;m.room_close(this.id);if(this.end>=0)m.room_close(this.end)}}
+  process(ins,[e,d,w],{pairs}){if(this.over)return false;const [p,q,s]=ins,{m,id,end}=this,L=LATE.see(),x=L.in;let on=false;for(let i=0;i<4;i++){const c=(i<2?p:q)[i&1];if(c){x.set(c,i*128);on=true}else x.fill(0,i*128,i*128+128)}
+    x.fill(0,512,640);if(turn!==currentFrame){turn=currentFrame;left=2}
+    if(this.parts){if(on||left-->0)if(!feed(id,this.parts,on?6:1,1e9))this.parts=null;while(this.parts&&m.room_need(id))if(!feed(id,this.parts,1,1e9))this.parts=null}
+    else if(this.tail&&(on||left-->0)&&!feed(end,this.tail,on?4:1,1e9))this.tail=null;
+    m.dir_want(id,pairs[0]);if(m.dir_run(id)){const y=L.dirs;for(let c=0;c<7;c++)d[c].set(y.subarray(c*128,c*128+128));w[0].set(d[0])}
+    if(end<0)return true;x.fill(0,0,512);if(s[0]){const a=s[0],b=s[1]||a;for(let n=0;n<128;n++)x[512+n]=.5*(a[n]+b[n])}while(this.tail&&m.room_need(end))if(!feed(end,this.tail,1,1e9))this.tail=null;
+    if(m.room_run(end)){e[0].set(L.out.subarray(0,128));e[1].set(L.out.subarray(128))}return true}
+}
+registerProcessor('world-turn',Turn);
+/* All such rooms together, turned against the head and made into two ears. The head's way is followed over about ten thousandths of a second, so that nothing steps */
+class Ears extends AudioWorkletProcessor{
+  static get parameterDescriptors(){return[{name:'heading',defaultValue:0,automationRate:'k-rate'},{name:'five',defaultValue:0,automationRate:'k-rate'}]}
+  constructor(o){super();start(o.processorOptions.wasm);this.sets=o.processorOptions.ears;this.h=null;this.five=-1}
+  process([i],[o],p){const m=LATE.m,L=LATE.see(),five=p.five[0]>.5?1:0;if(five!==this.five){this.five=five;L.ears.fill(0);L.ears.set(this.sets[five]);m.ears_set()}
+    for(let c=0;c<8;c++)if(i[c]&&c<7)L.dirs.set(i[c],c*128);else L.dirs.fill(0,c*128,c*128+128);
+    const to=p.heading[0],was=this.h??to,by=Math.atan2(Math.sin(to-was),Math.cos(to-was)),now=Math.abs(by)<1e-4?to:was+.25*by;if(m.ears_run(was,Math.abs(now-was)>1?was+by:now)){o[0].set(L.out.subarray(0,128));o[1].set(L.out.subarray(128))}this.h=now;return true}
+}
+registerProcessor('world-ears',Ears);
