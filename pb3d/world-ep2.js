@@ -135,7 +135,7 @@
   /* Everything a place needs before anyone is in it. ready() does the slow part of it beforehand, a room at a time between frames. */
   let coming=null;
   function plan(name,options){
-    const made=PLACES[name](options);for(const [k,r] of Object.entries(made.world.rooms))r.echo??=name+(options?.far?'-far':'')+'/'+k;
+    const made=PLACES[name](options);for(const [k,r] of Object.entries(made.world.rooms))r.echo??=/^ground-door/.test(name)?name+' '+r.wall+' '+[r.x[1]-r.x[0],r.z[1]-r.z[0],r.high].map(v=>v.toFixed(1)).join(' x '):name+(options?.far===true?'-far':'')+'/'+k;
     const p={name,...made,map:options?.map,brief:options?.brief,key:options?.key,rain:options?.rain||0},up=prepare(PB.ctx).up;
     p.spec={...p.world,rooms:ringing(p.world.rooms,up),listener:{x:0,z:0,h:0}};p.up=up;return p;
   }
