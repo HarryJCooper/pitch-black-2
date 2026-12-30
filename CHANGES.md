@@ -1,7 +1,8 @@
 # Next version
 
-- **The archive under the church is a low strongroom full of files**, not a second church. It rang for 1.5 seconds and now rings for 0.65 (`handover/life-rooms-6.json`), and it no longer has a church's hum laid over it, or thuds from beyond the walls. The echo itself is not in this repository.
+- **The archive under the church is a low strongroom full of files**, not a second church. It rang for 1.5 seconds and now rings for 0.65 (`handover/life-rooms-6.json`), and it no longer has a church's hum laid over it, or thuds from beyond the walls.
 - **Two instructions are a little louder:** the pressure chart, and what to do when the pipe whistles or knocks.
+- **The traced echoes of all 95 redrawn rooms are in this repository** (`pb3d/echoes-ep2-life`), so it builds from a clean copy.
 - No event, choice or ending has changed.
 
 # Version 1.21.0 (30 December 2026)
