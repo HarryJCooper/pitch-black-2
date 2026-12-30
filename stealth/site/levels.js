@@ -26,7 +26,7 @@ S.push({title:'The undercroft',id:0,make(){
     sounds:[/* the drain in the corner by the beds: running water, close enough to know it by, a minute before you have to */{n:'water_run',x:-4.5,z:-15.5,y:-1.4,g:.5,ref:1.8},{n:'sleeper0',x:-3.8,z:-5,y:-1,g:.55,ref:2},{n:'sleeper1',x:3.8,z:-8.5,y:-1,g:.5,ref:2},{n:'drip',x:12.6,z:-40.2,y:-.4,g:.7,ref:3},
       {n:'water_run',x:11,z:-88,y:-1.2,g:.4,ref:5},{n:'gust',x:-48,z:-78,y:2.4,g:.42,ref:5},
       /* the ringers live by the clock: one on the wall wherever they sleep, eat and work, and the great slow one that drives the bell, whose weights hang down through the vault */
-      {n:'clock',x:-4.7,z:-12,y:.3,g:.5,ref:2.2},{n:'clock',x:20.7,z:-23,y:.5,g:.6,ref:3},{n:'clock',x:13.7,z:-46,y:.4,g:.55,ref:2.4},{n:'clock',x:1.5,z:-88,y:4,g:.75,ref:7,rate:.5,cut:3200},
+      {n:'clock',x:-4.7,z:-12,y:.3,g:.5,ref:2.2},/* none in the refectory: that is where you learn to hear a wall */{n:'clock',x:-2.7,z:-40.4,y:.5,g:.6,ref:3},{n:'clock',x:13.7,z:-46,y:.4,g:.55,ref:2.4},{n:'clock',x:1.5,z:-88,y:4,g:.75,ref:7,rate:.5,cut:3200},
       /* and the river goes by under every floor. Through that much stone only the deep of it comes up */
       /* once in the open, at the scullery drain, before you reach the culvert it comes from */{n:'water_run',x:13.2,z:-44.6,y:-1.4,g:.3,ref:1.8},{n:'river',fix:true,x:0,z:-.1,y:-2,g:.42,ref:1}],
     items:[],
@@ -48,10 +48,10 @@ S.push({title:'The undercroft',id:0,make(){
     mark(0,-7,0);g.go(7,-18);await g.meet();
     // ---- a wall in the way of him. He says what to do while you can still hear him, and then the wall shows you what he meant
     await g.wait(1);await g.say('b_edge');await g.wait(1);
-    G.plain=true;g.go(11.5,-32.6,1.6);await g.until(()=>m.room==='refectory'&&G.way.length<=2);
+    G.plain=true;g.go(14.4,-32.4,1.6);await g.until(()=>m.room==='refectory'&&G.way.length<=2);
     // said as he goes behind it, so that you hear the change happen, with the start of it still in the clear
     if(G.way.length||!g.open()){G.v=.45;G.next=g.t+9;await g.say('b_wall',{gap:0,g:1.6})/* he calls it over his shoulder */;G.v=1.6;}await g.until(()=>!G.way.length);
-    for(;;){await g.until(()=>g.open());await g.wait(.8);if(g.open())break;}/* a glimpse in passing isn't it */G.plain=false;await g.say('b_clear',{g:1.4});mark(18.4,-30.5,-PI/2);
+    for(;;){await g.until(()=>g.open());await g.wait(.8);if(g.open())break;}/* a glimpse in passing isn't it */G.plain=false;/* from near enough to be sure of the words */await g.until(()=>hyp(G.x-m.x,G.z-m.z)<5,4);await g.say('b_clear',{g:1.4});mark(18.4,-30.5,-PI/2);
     await g.meet();await g.wait(1.5);await g.say('k_find',{low:true});
     // ---- the same again, twice over, and no help
     /* never further than one wall away. With two between you, his voice comes through them and leads you into a corner (tests/find.js) */g.go(1,-46.4,1.7);await g.until(()=>m.room==='kitchen');mark(5.5,-39,0);await g.meet();await g.wait(1.2);g.go(10.4,-50.6,1.7);await g.meet();await g.wait(1.2);g.go(-.6,-51.6,1.5);await g.meet();await g.wait(2);await g.say('o_rope',{low:true});await g.wait(4);G.low=true;await g.wait(1);
@@ -132,7 +132,7 @@ S.push({title:'The yard',id:2,make(){
     patches:[{...box(-16,-4,-44,-32),floor:'mud'},{...box(6,18,-14,-5),floor:'grit'}],
     sounds:[{n:'water_run',x:-14.6,z:-13,y:-.8,g:.6,ref:3}],
     items:[{id:'gravel',x:9,z:-11,auto:true,stones:5,r:3,use(g){g.w.stones+=5;g.own('pebble_pouch',.8);}}],
-    guards:[{id:'moss',who:'moss',says:1.65,/* over the rain */talks:[13,18],air:'dog',loud:1.1,tread:.8,x:8,z:-41,off:false,mutter:['ms_1','ms_2','ms_4','ms_5','ms_6','ms_3','ms_7'],speed:.8,ears:1,route:[{x:4.6,z:-41.6},{x:11.6,z:-41.6}],wait:[3,5],
+    guards:[{id:'moss',who:'moss',says:1.65,/* over the rain */talks:[8,12],air:'dog',loud:1.1,tread:.8,x:8,z:-41,off:false,mutter:['ms_1','ms_2','ms_4','ms_5','ms_6','ms_3','ms_7'],speed:.8,ears:1,route:[{x:4.6,z:-41.6},{x:11.6,z:-41.6}],wait:[3,5],
       bark:kind=>({huh:'ms_huh',no:'ms_no',stone:'ms_huh'})[kind],got:'ms_got'}],
     checks:[[0,1,0]],look:{yard:[[-9,-12],[4,-13]]}};
   L.onStone=(g,s)=>{L.thrown=(L.thrown||0)+1;if(hyp(s.x-g.G.moss.x,s.z-g.G.moss.z)<26){const D=g.G.moss.dog;g.fx('old_dog4',{follow:D,y:-.8,g:1.5,ref:4,delay:.35});g.fx('chain_handle2',{follow:D,y:-.8,g:.8,ref:3.6,delay:.2});}};
@@ -231,7 +231,7 @@ S.push({title:'The long way out',id:5,make(){
     const sea=g.fx('sea',{loop:true,x:6,z:-131,room:'shore',y:-1,g:.8,ref:12,width:9,fadeIn:4});L.sea=true;await g.go(0,-92,1.4);await g.until(()=>hyp(G.x-m.x,G.z-m.z)<5);G.away=false;G.quiet=true;await g.wait(2);await g.say('x_sea');await g.wait(1.2);g.dial('hopeful');await g.wait(2.6);await g.say('x_lead');await g.wait(1);
     L.pathto={x:3,z:-124};let n=g.clicks,c=0;L.ask=true;
     // Now it is the other way round: every click of yours brings him on to where you were
-    const t=g.t;const there=()=>m.room==='shore'&&m.z<-119&&hyp(G.x-m.x,G.z-m.z)<9;/* he only comes where he is called to */while(!there()){if(!await g.until(()=>g.clicks>n||there(),16)){await g.say('w_there');continue;}n=g.clicks;await g.wait(.5);g.go(m.x+(G.x>m.x?.8:-.8),m.z+1.6,1.7,{told:true});G.away=false;if(c++%4===0){await g.wait(.8);await g.say(c%8===1?'x_com':'x_com2');}}
+    const t=g.t;const there=()=>m.room==='shore'&&m.z<-119&&hyp(G.x-m.x,G.z-m.z)<9;/* he only comes where he is called to */while(!there()){if(!await g.until(()=>g.clicks>n||there(),16)){await g.say('w_there');continue;}n=g.clicks;await g.wait(.5);g.go(m.x+(G.x>m.x?.8:-.8),m.z+1.6,1.7,{told:true});G.away=false;if(c++%4===0){/* he answers once he is near enough to be made out */await g.wait(.8);await g.until(()=>hyp(G.x-m.x,G.z-m.z)<6,3);await g.say(c%8===1?'x_com':'x_com2');}}
     L.ask=false;await g.go(m.x+1,m.z+.6,1.6);await g.wait(2.5);await g.say('x_end',{g:1.4});/* anyone speaks up beside the sea */for(let k=1;k<16;k++){await g.wait(.4);sea.level=1-.5*k/15;}/* the wind drops, and the sea with it */await g.say('x_last',{g:1.4});await g.wait(3);g.own('hand_pat',.95,{x:.12,z:.05,y:-.2});await g.wait(1);/* and he gives you the radio */g.fx('cloth',{fix:true,x:.3,z:-.2,y:-.5,g:.8});G.mute=true;await g.wait(.4);const mine=g.mine('hopeful');await g.wait(7);
     // ---- and round again
     g.M.fader.gain.setTargetAtTime(0,g.M.ctx.currentTime,.9);await g.wait(4);sea.stop(.1);mine.stop(.1);g.done();
