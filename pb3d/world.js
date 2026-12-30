@@ -944,6 +944,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};const [wasm]=await Promise.all([o.late===false?null:fetch(new URL('late.wasm',base)).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null),PB3D.load(ctx,o.fit||{}),add()]);/* the clicks are made now, so that the first one in play costs no more than the rest */for(const k of [0,1]){const b=tongue(ctx,k);for(let i=0;i<3;i++)spreadOut(ctx,b,i)}return new World(ctx,{...o,wasm})}
-  return{create,World,ring,echoes,bring,keepEchoes,depack,reply,wire,tongue,cutoff,version:'2.42'};
+  return{create,World,ring,echoes,bring,keepEchoes,depack,reply,wire,tongue,cutoff,version:'2.43'};
 })();
 globalThis.PBWorld=PBWorld;

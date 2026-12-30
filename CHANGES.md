@@ -1,3 +1,9 @@
+# Next version
+
+- **The wardens at the tune lock walk.** They jumped a metre or two with every phrase they hummed. Now they come and go at one pace and the tune moves with them, so you can tell them from yourself.
+- **A faint line** in the Floodline is louder.
+- **Acoustic engine 2.43 as released.** Only its version number differs from 1.19.1's.
+
 # Version 1.19.1 (30 December 2026)
 
 - **Lighter reverb.** Acoustic engine 2.43, with all 186 rooms traced again: they had been about 3 dB too loud, with too much coming from overhead. The longer a room rings, the quieter its ring and its first echoes. Rooms still ring for as long as they were traced to. The crypt's cistern and the tank, which were never traced, are held back to match.
