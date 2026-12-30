@@ -29,7 +29,7 @@ PB.epicParts.push(api=>{
     fx('clang',{x:6,y:1,z:3,g:1,ref:5,wet:.5});fx('glass',{x:-4,y:2,z:4,g:.7,ref:5,wet:.5});await wait(.3);
     fx('fall',{fix:true,x:0,y:-1,z:-.4,g:1,wet:.3});PB.tone(240,.08);await wait(1.1);
     await stand([.66,.34,2500,.014],[-5.5,6.5,-5.5,6.5],{high:2.8,wall:'brick'});
-    const above=play('ns5_water_steady',{x:-3,y:7,z:6,g:.5,ref:5,wet:.3,occ:.8,loop:true}),drop=play('lw_drip',{x:3,z:2,y:-1,g:.25,ref:3,wet:.3,loop:true});
+    const above=play('ns5_water_steady',{x:-3,y:7,z:6,g:.14,ref:5,wet:.3,occ:.8,loop:true}),drop=play('lw_drip',{x:3,z:2,y:-1,g:.25,ref:3,wet:.3,loop:true});
     me_('heart',.34);await wait(1);me_('heart',.28);await wait(.9);me_('breath',.5);PB.tone(20000,3);await wait(2.4);
     await say('no_you');await wait(1.1);
     // The one thing to want, from the first minute: he is up there, a long way off, and he can't leave where he is.

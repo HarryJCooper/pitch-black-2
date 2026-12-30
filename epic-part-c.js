@@ -1185,7 +1185,7 @@ PB.epicParts.push(({arrive,into,prep,stand,around,manner,threeDoors,DOORWAYS,LIS
       pulse('pass_cupboard',.96,-.8,.57,.145,-.31);await wait(.607);
       pulse('pass_shoe0',.81,-.69,.65,.119,-.41);await wait(.264);
       pulse('pass_shoe1',.99,-.65,.55,.125,-.44);await wait(.35);
-      await say(id('h9'),null,{gap:.536});await say(id('h10'),charPos,{gap:.21});
+      await wait(.8);await say(id('h9'),null,{gap:.536});await say(id('h10'),charPos,{gap:.21});
       // Out from under the frame, bent low, after his knocking. The water gets nearer.
       PB.acoustics?.leave();S.world.part='a';
       const under=play('ns5_water_steady',{x:3.4,z:-21,y:-2,loop:true,g:.5,ref:4,wet:.39});
