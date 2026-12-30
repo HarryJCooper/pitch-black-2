@@ -42,6 +42,11 @@ big, no = [-200, 200], {'high': 400, 'open': True}
 scenes = []
 for b in [(-.5, 3), (-1.5, 3), (-3, 3), (-5, 3), (-6, 1.5)]:  # from the lit side to deep in shadow
     a = (2, -4); scenes.append(('corner', a, b, corner(a, b), {'rooms': {'a': {'x': [0, 200], 'z': big, **no}, 'b': {'x': big, 'z': [0, 200], **no}}}))
+close = [(-.1, 1), (.03, 1), (.1, 1), (.3, 1), (.9, 1), (.3, 3)]
+for off in (.1, 1):  # somebody close along the wall, and how far round the corner you are, in radians past the line of sight
+    for g, r in close:
+        a = (off, -5); d = np.array([-off, 5]) / np.hypot(off, 5); c_, s_ = np.cos(g), np.sin(g); b = (float(c_ * d[0] - s_ * d[1]) * r, float(s_ * d[0] + c_ * d[1]) * r)
+        scenes.append(('by a wall', a, b, corner(a, b), {'rooms': {'a': {'x': [0, 200], 'z': big, **no}, 'b': {'x': big, 'z': [0, 200], **no}}}))
 for x in (0, .5, 1, 2):
     a, b = (0, -3), (x, 2.5); scenes.append(('pillar', a, b, pillar(a, b, .6), {'rooms': {'a': {'x': big, 'z': big, **no}}, 'props': [{'x': 0, 'z': 0, 'w': 1.06, 'high': 400}]}))
 for x in (0, 1, 2, 4):
@@ -54,5 +59,5 @@ off = []
 for (kind, a, b, exact, _), o in zip(scenes, ours):
     if o is None: print(kind, b, 'no way through'); continue
     off += [x - max(0, y) for x, y in zip(o, exact)]
-    print(f'{kind:8} {str(b):10} exact', ' '.join(f'{v:5.1f}' for v in exact), '  ours', ' '.join(f'{v:5.1f}' for v in o))
-print('typical miss, dB', round(float(np.mean(np.abs(off))), 1), ' on average', round(float(np.mean(off)), 1))
+    print(f'{kind:9} {str(tuple(round(v, 2) for v in b)):13} exact', ' '.join(f'{v:5.1f}' for v in exact), '  ours', ' '.join(f'{v:5.1f}' for v in o))
+print('typical miss, dB', round(float(np.mean(np.abs(off))), 2), ' on average', round(float(np.mean(off)), 1))
