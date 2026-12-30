@@ -489,30 +489,9 @@ static void unpack_single_range(int N, const float *ar, const float *ai, X4 *ox,
   }
 }
 
-static void pack_stereo_range(int N, const f4 *ylr, const f4 *yli, const f4 *yrr, const f4 *yri,
-                              float *ar, float *ai, int g0, int g1) {
-  for (int g = g0; g < g1; g++) {
-    int k = g << 2;
-    f4 lr = ylr[g], li = yli[g], rr = yrr[g], ri = yri[g];
-    f4 pr = lr - ri, pi = li + rr;
-    f4 mr = lr + ri, mi = rr - li;
-    if (k == 0) {
-      ar[0]      = lr[0]; ai[0]      = rr[0];
-      ar[N >> 1] = li[0]; ai[N >> 1] = ri[0];
-      for (int j = 1; j < 4; j++) {
-        ar[j] = pr[j]; ai[j] = pi[j];
-        ar[N - j] = mr[j]; ai[N - j] = mi[j];
-      }
-    } else {
-      S4(ar + k, pr); S4(ai + k, pi);
-      S4(ar + N - k - 3, REV4(mr));
-      S4(ai + N - k - 3, REV4(mi));
-    }
-  }
-}
-
-static void mac_multi(const X4 *const *aF, const H4 *const *aH, int na,
-                      f4 *ylr, f4 *yli, f4 *yrr, f4 *yri, int g0, int g1) {
+/* Fused MAC + stereo Hermitian pack directly into IFFT input buffers (ar, ai) */
+static void mac_multi_pack(const X4 *const *aF, const H4 *const *aH, int na,
+                           int N, float *ar, float *ai, int g0, int g1) {
   const f4 z4 = {0, 0, 0, 0};
   int g = g0;
   if (g == 0 && g0 < g1) {
@@ -530,8 +509,14 @@ static void mac_multi(const X4 *const *aF, const H4 *const *aH, int na,
       rr += xr * h->rr - xi * h->ri;
       ri += xr * h->ri + xi * h->rr;
     }
-    lr[0] = dcL; li[0] = nyL; rr[0] = dcR; ri[0] = nyR;
-    ylr[0] = lr; yli[0] = li; yrr[0] = rr; yri[0] = ri;
+    f4 pr = lr - ri, pi = li + rr;
+    f4 mr = lr + ri, mi = rr - li;
+    ar[0]      = dcL; ai[0]      = dcR;
+    ar[N >> 1] = nyL; ai[N >> 1] = nyR;
+    for (int j = 1; j < 4; j++) {
+      ar[j] = pr[j]; ai[j] = pi[j];
+      ar[N - j] = mr[j]; ai[N - j] = mi[j];
+    }
     g = 1;
   }
   for (; g + 1 < g1; g += 2) {
@@ -551,8 +536,13 @@ static void mac_multi(const X4 *const *aF, const H4 *const *aH, int na,
       rr1 += xr1 * h[1].rr - xi1 * h[1].ri;
       ri1 += xr1 * h[1].ri + xi1 * h[1].rr;
     }
-    ylr[g] = lr0; yli[g] = li0; yrr[g] = rr0; yri[g] = ri0;
-    ylr[g+1] = lr1; yli[g+1] = li1; yrr[g+1] = rr1; yri[g+1] = ri1;
+    int k0 = g << 2, k1 = k0 + 4;
+    S4(ar + k0, lr0 - ri0); S4(ai + k0, li0 + rr0);
+    S4(ar + N - k0 - 3, REV4(lr0 + ri0));
+    S4(ai + N - k0 - 3, REV4(rr0 - li0));
+    S4(ar + k1, lr1 - ri1); S4(ai + k1, li1 + rr1);
+    S4(ar + N - k1 - 3, REV4(lr1 + ri1));
+    S4(ai + N - k1 - 3, REV4(rr1 - li1));
   }
   for (; g < g1; g++) {
     f4 lr = z4, li = z4, rr = z4, ri = z4;
@@ -565,13 +555,15 @@ static void mac_multi(const X4 *const *aF, const H4 *const *aH, int na,
       rr += xr * h->rr - xi * h->ri;
       ri += xr * h->ri + xi * h->rr;
     }
-    ylr[g] = lr; yli[g] = li; yrr[g] = rr; yri[g] = ri;
+    int k = g << 2;
+    S4(ar + k, lr - ri); S4(ai + k, li + rr);
+    S4(ar + N - k - 3, REV4(lr + ri));
+    S4(ai + N - k - 3, REV4(rr - li));
   }
 }
 
 /* Global shared scratch for Stage 0 and incremental IR loading */
 static _Alignas(16) float g_r0[MAX_FFT_N + 48], g_i0[MAX_FFT_N + 48], g_r1[MAX_FFT_N + 48], g_i1[MAX_FFT_N + 48];
-static _Alignas(16) f4 g_ylr[MAX_FFT_N / 8], g_yli[MAX_FFT_N / 8], g_yrr[MAX_FFT_N / 8], g_yri[MAX_FFT_N / 8];
 
 /* ---- Stage & Room State ---- */
 typedef struct {
@@ -593,7 +585,6 @@ typedef struct {
   float *ola_L, *ola_R;
   int ola_nz;
   float *wr0, *wi0, *wr1, *wi1;
-  f4 *ylr, *yli, *yrr, *yri;
   int cycle_has_mac, n_act_mac;
   int all; const X4 **act_F; const H4 **act_H;   /* the pieces with something in them this time: room for all */
   int n_fwd_jobs, fwd_c0[3], fwd_c1[3];
@@ -766,10 +757,6 @@ API int room_open(int l0, int l1, int l2, int l3, int lend, int delay) {
         st->wr1 = (float*)p; p += (size_t)st->ws * sizeof(float);
         st->wi1 = (float*)p; p += (size_t)st->ws * sizeof(float);
       }
-      st->ylr = (f4*)st->wr0;
-      st->yli = (f4*)(st->wr0 + st->ns / 2);
-      st->yrr = (f4*)st->wi0;
-      st->yri = (f4*)(st->wi0 + st->ns / 2);
     }
   }
 
@@ -931,8 +918,7 @@ static void run_stage0(Room *r, int nz_mask) {
     }
   }
   if (na > 0) {
-    mac_multi(aF, aH, na, g_ylr, g_yli, g_yrr, g_yri, 0, st->gs);
-    pack_stereo_range(256, g_ylr, g_yli, g_yrr, g_yri, g_r0, g_i0, 0, st->gs);
+    mac_multi_pack(aF, aH, na, 256, g_r0, g_i0, 0, st->gs);
     fft256_fast(g_r0, g_i0, g_r1, g_i1, 1, 0);
     for (int n = 0; n < B; n += 4) {
       S4(out + n,         L4(g_r0 + n) + L4(r->s0_tailL + n));
@@ -1004,23 +990,18 @@ static void stage_step_fwd_ops(Stage *st, int prev_buf, int target_ops) {
 }
 
 static void stage_step_inv_ops(Stage *st, uint32_t dst_blk0, int target_ops) {
-  int ns = st->ns, sl = st->fft_sl, psl = st->pack_sl, osl = st->ola_sl;
+  int ns = st->ns, sl = st->fft_sl, osl = st->ola_sl;
   int nst = fft_num_stages(ns);
   int fft_ops = nst * sl;
   int or_blks = st->out_ring_blks;
   while (st->inv_ops_done < target_ops) {
     int op = st->inv_op_idx;
-    if (op < psl) {
-      int g0 = (st->gs * op) / psl;
-      int g1 = (st->gs * (op + 1)) / psl;
-      pack_stereo_range(ns, st->ylr, st->yli, st->yrr, st->yri, st->wr1, st->wi1, g0, g1);
-    } else if (op < psl + fft_ops) {
-      int fop = op - psl;
-      int st_i = fop / sl;
-      int sl_i = fop - st_i * sl;
+    if (op < fft_ops) {
+      int st_i = op / sl;
+      int sl_i = op - st_i * sl;
       fft_exec_stage_slice(ns, st_i, 1, 0, st->wr1, st->wi1, st->wr0, st->wi0, sl_i, sl);
     } else {
-      int oi = op - psl - fft_ops;
+      int oi = op - fft_ops;
       const float *ar = (nst & 1) ? st->wr0 : st->wr1;
       const float *ai = (nst & 1) ? st->wi0 : st->wi1;
       int j0 = (st->ks * oi) / osl;
@@ -1127,7 +1108,7 @@ static void run_stage_large(Room *r, Stage *st, int nz_mask) {
       fwd_ops += fft_num_stages(fn) * sl + psl;
     }
     st->total_fwd_ops = fwd_ops;
-    st->total_inv_ops = st->cycle_has_mac ? (psl + fft_num_stages(st->ns) * sl + osl) : 0;
+    st->total_inv_ops = st->cycle_has_mac ? (fft_num_stages(st->ns) * sl + osl) : 0;
 
     if (ks == 2) {
       st->k_fwd_end = 1;
@@ -1174,13 +1155,13 @@ static void run_stage_large(Room *r, Stage *st, int nz_mask) {
         if (st->n_fwd_jobs < 2) g_split = st->gs / 2;
         else if (st->n_act_mac > 10) g_split = (st->gs * (st->n_act_mac - 10)) / (2 * st->n_act_mac);
         if (g_split > 0) {
-          mac_multi(st->act_F, st->act_H, st->n_act_mac, st->ylr, st->yli, st->yrr, st->yri, 0, g_split);
+          mac_multi_pack(st->act_F, st->act_H, st->n_act_mac, st->ns, st->wr1, st->wi1, 0, g_split);
           st->mac_g_done = g_split;
         }
       }
     } else {
       if (st->cycle_has_mac) {
-        mac_multi(st->act_F, st->act_H, st->n_act_mac, st->ylr, st->yli, st->yrr, st->yri, st->mac_g_done, st->gs);
+        mac_multi_pack(st->act_F, st->act_H, st->n_act_mac, st->ns, st->wr1, st->wi1, st->mac_g_done, st->gs);
         st->mac_g_done = st->gs;
         stage_step_inv_ops(st, dst_blk0, st->total_inv_ops);
       } else if (st->ola_nz) {
@@ -1208,7 +1189,7 @@ static void run_stage_large(Room *r, Stage *st, int nz_mask) {
       int m_idx = sub - kf;
       int g1 = (st->gs * (m_idx + 1)) / m_steps;
       if (g1 > st->mac_g_done) {
-        mac_multi(st->act_F, st->act_H, st->n_act_mac, st->ylr, st->yli, st->yrr, st->yri, st->mac_g_done, g1);
+        mac_multi_pack(st->act_F, st->act_H, st->n_act_mac, st->ns, st->wr1, st->wi1, st->mac_g_done, g1);
         st->mac_g_done = g1;
       }
     }
