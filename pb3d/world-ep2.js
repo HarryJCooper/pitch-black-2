@@ -319,7 +319,7 @@
     const FLOOR={stone:'stone',wood:'wood',metal:'metal',wet:'water',grit:'grit',soft:'carpet'};
     const rooms={},doors=[];
     zones.forEach((q,i)=>{if(!box[i])return;const [secs,wet,dark]=q.room,[a,b,c,d]=box[i];
-      rooms['r'+i]={/* the traced echo made for this place, by its name */echo:q.name==='here'?`${q.room} | ${(rects[0][1]-rects[0][0]).toFixed(1)} by ${(rects[0][3]-rects[0][2]).toFixed(1)}`:q.name==='Gallery'?'Gallery '+q.high:q.name,test:q.test,x:[a-C/2,b+C/2],z:[c-C/2,d+C/2],high:q.high||clamp(secs*4.5,2.2,16),floor:FLOOR[q.surface]||'stone',
+      rooms['r'+i]={/* the traced echo made for this place, by its name */echo:q.name==='here'?`${q.room} | ${(rects[0][1]-rects[0][0]).toFixed(1)} by ${(rects[0][3]-rects[0][2]).toFixed(1)}`:q.name==='Gallery'?'Gallery '+q.high:/* three names are used for two places each, and the second is not at all like the first */{'Low service bay':.7,'Covered ticket bay':.34,'Records corridor':.28}[q.name]===q.room?.[0]?q.name+' '+q.room[0]:q.name,test:q.test,x:[a-C/2,b+C/2],z:[c-C/2,d+C/2],high:q.high||clamp(secs*4.5,2.2,16),floor:FLOOR[q.surface]||'stone',
         wall:q.wall||(q.surface==='soft'?'cloth':q.surface==='metal'||q.surface==='wood'?q.surface:dark<1700?'earth':dark<2200?'brick':'stone'),
         ...(q.trees?{trees:q.trees}:{}),...(q.surfaceOf?{floor:q.surfaceOf}:{}),...(q.open?{open:q.open}:q.tank?{tank:q.tank,wet:.3}:q.dead||wet<.03?{dead:true}:{secs:rings(secs),wet:clamp(Math.sqrt(wet/.36),.5,1.3)})};});
     for(const [key,points] of gaps){const [a,b,way]=key.split(','),n=points.length,mid=i=>points.reduce((t,p)=>t+p[i],0)/n;
