@@ -487,7 +487,7 @@ static void mix(const float*rg0,const float*rg1,const float*rg2,int wr,Echo*e,fl
     }
     return;
   }
-  /* SIMD gliding delay: |st| <= 0.3, so across 4 samples di changes by at most +-1 */
+  /* Branchless SIMD gliding delay: |st| <= 0.3, so across 4 samples di changes by at most +-1 */
   int di_max=(int)(from>to?from:to)+1;
   int off0=(wr-di_max)&(RING-1);
   const float*r0=rg0+off0,*r1=rg1+off0,*r2=rg2+off0;
@@ -498,38 +498,28 @@ static void mix(const float*rg0,const float*rg1,const float*rg2,int wr,Echo*e,fl
     if(st>0){
       for(int n=0;n<B;n+=4){
         f4 vnn=L4(upto+n), vd=from+st*vnn, g0=a0+u0*vnn;
-        int di0=(int)vd[0], di3=(int)vd[3];
+        i4 vdi=__builtin_convertvector(vd,i4);
+        f4 vf=vd-__builtin_convertvector(vdi,f4);
+        int di0=vdi[0];
+        i4 mask=(vdi==(i4){di0,di0,di0,di0});
         const float*p0=r0+n+(di_max-di0);
-        if(di0==di3){
-          f4 vf=vd-(float)di0;
-          *(f4u*)(o+n)=(L4(p0)*(1.f-vf)+L4(p0-1)*vf)*g0;
-        } else {
-          i4 vdi=__builtin_convertvector(vd,i4);
-          f4 vf=vd-__builtin_convertvector(vdi,f4);
-          i4 mask=(vdi==(i4){di0,di0,di0,di0});
-          f4 v0=L4(p0), vm1=L4(p0-1), vm2=L4(p0-2);
-          f4 cur=(f4)(((i4)v0&mask)|((i4)vm1&~mask));
-          f4 prv=(f4)(((i4)vm1&mask)|((i4)vm2&~mask));
-          *(f4u*)(o+n)=(cur*(1.f-vf)+prv*vf)*g0;
-        }
+        f4 v0=L4(p0), vm2=L4(p0-2), vm1=__builtin_shufflevector(vm2,v0,1,2,3,6);
+        f4 cur=(f4)wasm_v128_bitselect(v0,vm1,mask);
+        f4 prv=(f4)wasm_v128_bitselect(vm1,vm2,mask);
+        *(f4u*)(o+n)=(cur*(1.f-vf)+prv*vf)*g0;
       }
     } else {
       for(int n=0;n<B;n+=4){
         f4 vnn=L4(upto+n), vd=from+st*vnn, g0=a0+u0*vnn;
-        int di0=(int)vd[0], di3=(int)vd[3];
+        i4 vdi=__builtin_convertvector(vd,i4);
+        f4 vf=vd-__builtin_convertvector(vdi,f4);
+        int di0=vdi[0];
+        i4 mask=(vdi==(i4){di0,di0,di0,di0});
         const float*p0=r0+n+(di_max-di0);
-        if(di0==di3){
-          f4 vf=vd-(float)di0;
-          *(f4u*)(o+n)=(L4(p0)*(1.f-vf)+L4(p0-1)*vf)*g0;
-        } else {
-          i4 vdi=__builtin_convertvector(vd,i4);
-          f4 vf=vd-__builtin_convertvector(vdi,f4);
-          i4 mask=(vdi==(i4){di0,di0,di0,di0});
-          f4 vp1=L4(p0+1), v0=L4(p0), vm1=L4(p0-1);
-          f4 cur=(f4)(((i4)v0&mask)|((i4)vp1&~mask));
-          f4 prv=(f4)(((i4)vm1&mask)|((i4)v0&~mask));
-          *(f4u*)(o+n)=(cur*(1.f-vf)+prv*vf)*g0;
-        }
+        f4 vp1=L4(p0+1), vm1=L4(p0-1), v0=__builtin_shufflevector(vm1,vp1,1,2,3,6);
+        f4 cur=(f4)wasm_v128_bitselect(v0,vp1,mask);
+        f4 prv=(f4)wasm_v128_bitselect(vm1,v0,mask);
+        *(f4u*)(o+n)=(cur*(1.f-vf)+prv*vf)*g0;
       }
     }
     return;
@@ -538,49 +528,41 @@ static void mix(const float*rg0,const float*rg1,const float*rg2,int wr,Echo*e,fl
     for(int n=0;n<B;n+=4){
       f4 vnn=L4(upto+n), vd=from+st*vnn;
       f4 g0=a0+u0*vnn, g1=a1+u1*vnn, g2=a2+u2*vnn;
-      int di0=(int)vd[0], di3=(int)vd[3];
+      i4 vdi=__builtin_convertvector(vd,i4);
+      f4 vf=vd-__builtin_convertvector(vdi,f4), vfm=1.f-vf;
+      int di0=vdi[0];
+      i4 mask=(vdi==(i4){di0,di0,di0,di0});
       int idx=n+(di_max-di0);
       const float*p0=r0+idx,*p1=r1+idx,*p2=r2+idx;
-      if(di0==di3){
-        f4 vf=vd-(float)di0, vfm=1.f-vf;
-        f4 cur=L4(p0)*g0+L4(p1)*g1+L4(p2)*g2;
-        f4 prv=L4(p0-1)*g0+L4(p1-1)*g1+L4(p2-1)*g2;
-        *(f4u*)(o+n)=cur*vfm+prv*vf;
-      } else {
-        i4 vdi=__builtin_convertvector(vd,i4);
-        f4 vf=vd-__builtin_convertvector(vdi,f4), vfm=1.f-vf;
-        i4 mask=(vdi==(i4){di0,di0,di0,di0});
-        f4 c0=L4(p0)*g0+L4(p1)*g1+L4(p2)*g2;
-        f4 cm1=L4(p0-1)*g0+L4(p1-1)*g1+L4(p2-1)*g2;
-        f4 cm2=L4(p0-2)*g0+L4(p1-2)*g1+L4(p2-2)*g2;
-        f4 cur=(f4)(((i4)c0&mask)|((i4)cm1&~mask));
-        f4 prv=(f4)(((i4)cm1&mask)|((i4)cm2&~mask));
-        *(f4u*)(o+n)=cur*vfm+prv*vf;
-      }
+      f4 v0_0=L4(p0), vm2_0=L4(p0-2), vm1_0=__builtin_shufflevector(vm2_0,v0_0,1,2,3,6);
+      f4 v0_1=L4(p1), vm2_1=L4(p1-2), vm1_1=__builtin_shufflevector(vm2_1,v0_1,1,2,3,6);
+      f4 v0_2=L4(p2), vm2_2=L4(p2-2), vm1_2=__builtin_shufflevector(vm2_2,v0_2,1,2,3,6);
+      f4 c0=(f4)wasm_v128_bitselect(v0_0,vm1_0,mask), q0=(f4)wasm_v128_bitselect(vm1_0,vm2_0,mask);
+      f4 c1=(f4)wasm_v128_bitselect(v0_1,vm1_1,mask), q1=(f4)wasm_v128_bitselect(vm1_1,vm2_1,mask);
+      f4 c2=(f4)wasm_v128_bitselect(v0_2,vm1_2,mask), q2=(f4)wasm_v128_bitselect(vm1_2,vm2_2,mask);
+      f4 cur=c0*g0+c1*g1+c2*g2;
+      f4 prv=q0*g0+q1*g1+q2*g2;
+      *(f4u*)(o+n)=cur*vfm+prv*vf;
     }
   } else {
     for(int n=0;n<B;n+=4){
       f4 vnn=L4(upto+n), vd=from+st*vnn;
       f4 g0=a0+u0*vnn, g1=a1+u1*vnn, g2=a2+u2*vnn;
-      int di0=(int)vd[0], di3=(int)vd[3];
+      i4 vdi=__builtin_convertvector(vd,i4);
+      f4 vf=vd-__builtin_convertvector(vdi,f4), vfm=1.f-vf;
+      int di0=vdi[0];
+      i4 mask=(vdi==(i4){di0,di0,di0,di0});
       int idx=n+(di_max-di0);
       const float*p0=r0+idx,*p1=r1+idx,*p2=r2+idx;
-      if(di0==di3){
-        f4 vf=vd-(float)di0, vfm=1.f-vf;
-        f4 cur=L4(p0)*g0+L4(p1)*g1+L4(p2)*g2;
-        f4 prv=L4(p0-1)*g0+L4(p1-1)*g1+L4(p2-1)*g2;
-        *(f4u*)(o+n)=cur*vfm+prv*vf;
-      } else {
-        i4 vdi=__builtin_convertvector(vd,i4);
-        f4 vf=vd-__builtin_convertvector(vdi,f4), vfm=1.f-vf;
-        i4 mask=(vdi==(i4){di0,di0,di0,di0});
-        f4 cp1=L4(p0+1)*g0+L4(p1+1)*g1+L4(p2+1)*g2;
-        f4 c0=L4(p0)*g0+L4(p1)*g1+L4(p2)*g2;
-        f4 cm1=L4(p0-1)*g0+L4(p1-1)*g1+L4(p2-1)*g2;
-        f4 cur=(f4)(((i4)c0&mask)|((i4)cp1&~mask));
-        f4 prv=(f4)(((i4)cm1&mask)|((i4)c0&~mask));
-        *(f4u*)(o+n)=cur*vfm+prv*vf;
-      }
+      f4 vp1_0=L4(p0+1), vm1_0=L4(p0-1), v0_0=__builtin_shufflevector(vm1_0,vp1_0,1,2,3,6);
+      f4 vp1_1=L4(p1+1), vm1_1=L4(p1-1), v0_1=__builtin_shufflevector(vm1_1,vp1_1,1,2,3,6);
+      f4 vp1_2=L4(p2+1), vm1_2=L4(p2-1), v0_2=__builtin_shufflevector(vm1_2,vp1_2,1,2,3,6);
+      f4 c0=(f4)wasm_v128_bitselect(v0_0,vp1_0,mask), q0=(f4)wasm_v128_bitselect(vm1_0,v0_0,mask);
+      f4 c1=(f4)wasm_v128_bitselect(v0_1,vp1_1,mask), q1=(f4)wasm_v128_bitselect(vm1_1,v0_1,mask);
+      f4 c2=(f4)wasm_v128_bitselect(v0_2,vp1_2,mask), q2=(f4)wasm_v128_bitselect(vm1_2,v0_2,mask);
+      f4 cur=c0*g0+c1*g1+c2*g2;
+      f4 prv=q0*g0+q1*g1+q2*g2;
+      *(f4u*)(o+n)=cur*vfm+prv*vf;
     }
   }
 }
@@ -954,11 +936,16 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
       rr[0]=g*c3[2]; rr[1]=g*(c3[1]-c3[2]); rr[2]=g*(c3[0]-c3[1]);
       if(first) memcpy(e->r,rr,sizeof rr);
       if(g||e->r[0]||e->r[1]||e->r[2]){
-        float tmp[B]; mix(rg0,rg1,rg2,s->wr,e,(first||e->dl==0)?to:e->dl,to,rr,tmp);
-        if(same_w){ um|=e->vmask; spread_const(bg,tmp,e->vi,e->vw,e->nw); }
-        else if(first){ um|=nmask; spread_const(bg,tmp,wi,ww,nw); }
-        else if(e->vmask==nmask){ um|=nmask; spread_fade_same(bg,tmp,wi,e->vw,ww,nw); }
-        else { um|=e->vmask|nmask; spread_fade(bg,tmp,e->vi,e->vw,e->nw,wi,ww,nw); }
+        float from=(first||e->dl==0)?to:e->dl;
+        if(same_w&&fabsf(to-from)<1e-4f&&!memcmp(rr,e->r,sizeof e->r)){
+          e->dl=to; um|=e->vmask; mix_spread_still(rg0,rg1,rg2,s->wr,e,bg);
+        } else {
+          float tmp[B]; mix(rg0,rg1,rg2,s->wr,e,from,to,rr,tmp);
+          if(same_w){ um|=e->vmask; spread_const(bg,tmp,e->vi,e->vw,e->nw); }
+          else if(first){ um|=nmask; spread_const(bg,tmp,wi,ww,nw); }
+          else if(e->vmask==nmask){ um|=nmask; spread_fade_same(bg,tmp,wi,e->vw,ww,nw); }
+          else { um|=e->vmask|nmask; spread_fade(bg,tmp,e->vi,e->vw,e->nw,wi,ww,nw); }
+        }
       }
       if(!same_w){ e->vmask=nmask; e->nw=nw; memcpy(e->vi,wi,nw); memcpy(e->vw,ww,nw*4); }
       memcpy(e->r,rr,sizeof rr); e->dl=to; }
