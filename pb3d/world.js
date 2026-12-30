@@ -178,7 +178,7 @@ const PBSpace=(()=>{
       if(at<1-edge-1e-4){if(!through)return null;gap(at,1,null)}
       return{doors,walls:walls||[],len}}
     /* a wall between two rooms is as solid as the more solid of its two faces, whichever side you are on: boards on stone are still stone */
-    #heavier(a,b){const u=a?.wall??'stone',v=b?.wall??u;return mat(v).stop[1]>mat(u).stop[1]?v:u}
+    #heavier(a,b){const u=a?.wall??'stone',v=b?.wall??u;const p=mat(u).stop,q=mat(v).stop;/* as solid at 1 kHz: the one that stops more in all, and never just the one named first */return(q[1]-p[1]||q[0]+q[2]-p[0]-p[2])>0?v:u}
     /* What is left of a sound that has to squeeze through an opening or bend round something, from the wave sum for an edge (Fresnel's integrals), checked against realism/corners.py.
        The same sum counts just before you lose sight of a thing, so nothing jumps as you step round a corner. */
     /* Most of a map stands still, and so do the corners a way turns at. What bends round a thing between two of those is worked out once, and kept until something solid moves. With the ear or a sound at one end it is kept for as long as that stays where it is.
