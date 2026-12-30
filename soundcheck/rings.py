@@ -29,7 +29,7 @@ if __name__=='__main__':
     O=sys.argv[1]
     if not __import__('os').path.isdir(O):      # bright-probe.cjs: OUT.f32 and OUT.json
         X=np.fromfile(O+'.f32','<f4').reshape(-1,2);Q=[dict(q,title=q['name'],k='',x=X[int((q['at']-.2)*SR):int((q['at']+q['secs'])*SR)].astype(float),t=0) for q in json.load(open(O+'.json'))]
-        for q in Q:q['t']=int((q['x']**2).sum(1).argmax())/SR
+        for q in Q:q['t']=int((q['x'][:int(.8*SR)]**2).sum(1).argmax())/SR   # the click, not a louder thing later
     else:Q=json.load(open(O+'/rings.json'))
     print('place, room: rings for (T from first 17 dB, 37 dB), dB under the start at .05 .15 .25 .33 .45 .55 .75 1 1.5 2 3 s, step');rows=[]
     for q in Q:
