@@ -165,7 +165,7 @@ S.push({title:'The bell',id:3,make(){
     rooms:{porch:room(box(-4,4,-6,2),'chapel','stone','wood'),nave:room(box(-11,11,-44,-6),'nave','stone'),vestry:room(box(-4,4,-53,-44),'cell','wood','wood')},
     doors:[{a:'porch',b:'nave',x:0,z:-6,dir:'ns',w:2},{a:'nave',b:'vestry',x:0,z:-44,dir:'ns',w:1.8}],props:[...pews,...[-18.2,-30.2].flatMap(z=>[-1,1].map(s=>({...box(s*3.6-.5,s*3.6+.5,z-.5,z+.5),mat:'stone',high:12})))],
     patches:[{...box(-11,-9.2,-38,-8),floor:'soft'}],masks:[{id:'bell',x:0,z:-26,ref:60}],
-    sounds:[{n:'fire',x:9.8,z:-10,y:-.4,g:.3,ref:2}],
+    sounds:[{n:'fire',x:9.8,z:-10,y:-.4,g:.6,ref:3},{n:'gust',x:-9,z:-34,y:7,g:.5,ref:9,wet:1},{n:'draught',x:0,z:1.6,y:.3,g:.28,ref:3},{n:'clock',x:3.7,z:-49,y:.3,g:.5,ref:2.4}],
     guards:[{id:'kneel',who:'nun',x:-3.6,z:-17,mutter:null,ears:1.6,keys:undefined,looks:[PI,PI*.6],route:[],bark:k=>({huh:'pr_huh',no:'pr_no',stone:'pr_huh'}[k]),got:'pr_got'},
       {id:'walks',who:'nun',x:-6,z:-40.5,off:true,tone:1.1,tread:.7,ears:1.5,mutter:null,route:[{x:-8,z:-40.5},{x:8,z:-40.5}],wait:[2,3.6],speed:.8,bark:k=>({huh:'pr_huh',no:'pr_no',stone:'pr_huh'}[k]),got:'pr_got'}],
     checks:[[0,1,0]],look:{nave:[[-3.4,-8.6]]}};
@@ -194,7 +194,7 @@ S.push({title:'The wool room',id:4,make(){
     doors:[{a:'lobby',b:'wool',x:0,z:-3,dir:'ns',w:1.6},{a:'wool',b:'back',x:0,z:-35,dir:'ns',w:1.6}],props:[],items:[],guards:[],sounds:[],
     checks:[[0,1.6,0]]};
   L.hint=()=>L.lost?'w_keep':'o_here';
-  L.tick=(g,dt)=>{if(g.w.me.room==='wool'&&g.w.me.still>1&&(L.pulse=(L.pulse||0)-dt)<0){L.pulse=.92;g.own('heart',.07,{wet:0});}}; // with no room to listen to, you hear yourself
+  L.tick=(g,dt)=>{if(g.w.me.room==='wool'&&g.w.me.still>1&&(L.pulse=(L.pulse||0)-dt)<0){L.pulse=.92;g.own('heart',.07,{wet:0});}if(g.w.me.room==='wool'&&(L.rub=(L.rub??1)-dt)<0){L.rub=rnd(1.1,1.7);g.own((L.odd=!L.odd)?'cloth':'breath',L.odd?.1:.09,{wet:0,rate:rnd(.85,1)});}}; // with no room to listen to, you hear yourself
   L.script=async g=>{
     const m=g.w.me,G=g.guide;await g.meet();await g.wait(2.5);await g.say('w_room',{low:true});await g.wait(1);G.clicks=true;G.quiet=false;g.go(.5,-9,1.3);await g.until(()=>m.room==='wool');await g.wait(5);
     G.quiet=true;await g.go(-3.6,-16.5,1.3);G.dead=true;/* the battery goes, and takes its time about it. Then nothing at all, for long enough to notice */await g.wait(11);L.lost=true;await g.say('w_lost',{low:true});await g.wait(4);await g.say('w_there',{low:true});L.ask=true;const n=g.clicks;await g.until(()=>g.clicks>n,14);L.ask=false;await g.wait(2.5);await g.say('w_here',{low:true});
@@ -212,7 +212,7 @@ S.push({title:'The long way out',id:5,make(){
     doors:[{a:'step',b:'drain',x:0,z:-6,dir:'ns',w:1.8},{a:'drain',b:'well',x:0,z:-48,dir:'ns',w:2},{a:'well',b:'bore',x:0,z:-68,dir:'ns',w:2},{a:'bore',b:'shore',x:0,z:-96,dir:'ns',w:3}],
     props:[{...box(-3,-1.4,-20,-17),mat:'stone',high:9},{...box(1.4,3,-33,-30),mat:'stone',high:9},{...box(-5,-2.6,-60,-55),mat:'stone',high:9},{...box(2.6,5,-62,-57),mat:'stone',high:9}],
     patches:[{...box(-9,-6,-68,-48),floor:'wet'}],
-    sounds:[{n:'water_run',x:-7.6,z:-58,y:-1,g:.7,ref:4,wet:.65},{n:'draught',x:0,z:-47,y:.4,g:.9,ref:6,wet:.65},{n:'draught',x:0,z:-94,y:.4,g:.9,ref:6,wet:.65}],items:[],
+    sounds:[{n:'water_run',x:-7.6,z:-58,y:-1,g:1,ref:4.5,wet:.65},{n:'drip',x:2.4,z:-13,y:.6,g:.8,ref:3.4,wet:.8},{n:'drip',x:-2.3,z:-40,y:.6,g:.8,ref:3.4,wet:.8,rate:.86},{n:'drip',x:1.8,z:-80,y:.6,g:.8,ref:3.4,wet:.8,rate:1.12},{n:'draught',x:0,z:-47,y:.4,g:.9,ref:6,wet:.65},{n:'draught',x:0,z:-94,y:.4,g:.9,ref:6,wet:.65}],items:[],
     guards:[{id:'pike',who:'pike',x:0,z:-52,off:true,keys:1,air:'wa',loud:1.3,tread:.5,mutter:['pk_x1','pk_x2'],speed:.95,ears:.95,route:[{x:0,z:-51},{x:0,z:-9}],wait:[2.4,4]}],
     checks:[[0,1,0]]};
   L.under=()=>L.sea?.5:1;

@@ -10,9 +10,9 @@ const FLOORS={stone:7,grit:7.5,wet:10,metal:11,wood:7.5,tile:9,glass:16,soft:1.8
 /* How each kind of place is built. secs is how long it rings before the acoustic world pushes it further. */
 /* A ceiling that eats bass, or treble, gives a place its colour. */
 const BRIGHT={soak:[.75,.09,.01],stop:[14,28,46]},DARK={soak:[.01,.12,.95],stop:[14,28,46]},BOOM={soak:[.005,.4,.98],stop:[14,28,46]};
-const REV={dorm:{high:3.2,secs:0.3,full:.25,wet:0.8,roof:DARK},cell:{high:2.1,secs:0.26,wet:0.95,roof:BRIGHT},linen:{high:2.5,secs:0.3,full:.4,wet:1.1,roof:BOOM},loft:{high:6,secs:0.9,full:.1,wet:0.95,roof:BOOM},undercroft:{high:11,secs:2.05,wet:0.95,roof:DARK},rubble:{high:1.9,secs:.13,full:.2,wet:.7},hall:{high:6,secs:1,wet:0.88,roof:DARK},stair:{high:5,secs:0.55,wet:0.85,roof:BRIGHT},tunnel:{uneven:0,high:2.6,secs:0.72,wet:0.85,roof:DARK},cistern:{high:7,secs:1.1,wet:0.95,roof:BOOM},pipe:{uneven:0,high:2.2,secs:.85,wet:1.6},
-  tile:{high:3.2,secs:0.6,wet:1,roof:BRIGHT},cloth:{high:2.4,secs:.15,full:.3},boiler:{high:4,secs:.72,wet:1.3,roof:BOOM},nave:{high:18,secs:2.4,wet:0.92},chapel:{high:2.8,secs:.3,roof:DARK},dome:{high:16,secs:2.2,wet:1.6,roof:BRIGHT},
-  archive:{uneven:2,high:3.2,secs:.2,full:.3},works:{high:7,secs:.85,wet:1.5,roof:BRIGHT},marble:{high:8,secs:1.05,wet:1,roof:BRIGHT},street:{open:'street',high:9},lake:{open:true,carry:1},tank:{uneven:0,high:12,tank:true},dead:{high:4,dead:true}};
+const REV={dorm:{high:3.2,secs:0.3,full:.25,roof:DARK},cell:{high:2.1,secs:0.26,roof:BRIGHT},linen:{high:2.5,secs:0.3,full:.4,roof:BOOM},loft:{high:6,full:.1,roof:BOOM},undercroft:{high:11,roof:DARK},rubble:{high:1.9,secs:.13,full:.2},hall:{high:6,roof:DARK},stair:{high:5,secs:0.55,roof:BRIGHT},tunnel:{uneven:2,high:2.6,secs:0.72,roof:DARK},cistern:{high:7,roof:BOOM},pipe:{high:2.2,secs:.85},
+  tile:{high:3.2,secs:0.6,roof:BRIGHT},cloth:{high:2.4,secs:.15,full:.3},boiler:{high:4,secs:.72,roof:BOOM},nave:{high:18},chapel:{high:2.8,secs:.3,roof:DARK},dome:{high:16,roof:BRIGHT},
+  archive:{uneven:2,high:3.2,secs:.2,full:.3},works:{high:7,roof:BRIGHT},marble:{high:8,roof:BRIGHT},street:{open:'street',high:9},lake:{open:true,carry:1},tank:{uneven:0,high:12,tank:true},dead:{high:4,dead:true}};
 // the usual room of each kind, as the distance between its walls
 const MID={cell:.75,hall:2.4,tile:1.25,stair:1.2,marble:3.6,undercroft:5,tunnel:1.1,cistern:2.9,loft:2.6,nave:5.7,archive:1.7,chapel:1.2,linen:1.5};
 const MATS={rubble:{soak:[.2,.4,.55],stop:[2,14,40]},soft:'carpet',wet:'water',mud:'earth',paper:'books',iron:'metal',deep:'water',mesh:'cloth'};
@@ -73,7 +73,7 @@ class World{
     const mat=m=>MATS[m]||m,rooms={};
     for(const k in this.rooms){const r=this.rooms[k],q=REV[r.rev];rooms[k]={wall:mat(r.wall),floor:mat(r.floor),flutter:0,...q,...r.air,x:[...r.x],z:[...r.z]};
       // no two rooms of a kind ring alike: a longer way between the walls is a longer ring, as it is in life
-      const o=rooms[k],X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],go=(X*Z*o.high)/(X*Z+(X+Z)*o.high);if(o.secs&&!r.air?.secs)o.secs*=clamp(Math.pow(go/(MID[r.rev]||go),.6),.7,1.45);if(r.round)rooms[k].round=true;}
+      const o=rooms[k],X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],go=(X*Z*o.high)/(X*Z+(X+Z)*o.high);if(o.secs&&!r.air?.secs)o.secs*=clamp(Math.pow(go/(MID[r.rev]||go),.6),.7,1.45);if(r.round)rooms[k].round=true;const e=this.L.def&&this.L.def.title+'/'+k;if(e)rooms[k].echo=e;/* traced from what the room is made of, where we have it */}
     const L=this.L;
     return {rooms,doors:this.doors.map((d,i)=>({id:'d'+i,a:d.a,b:d.b,x:d.x,z:d.z,w:d.w,...(d.high?{high:d.high}:{}),kind:d.kind,open:d.kind==='curtain'?0:d.ajar,mat:d.kind==='curtain'?'cloth':mat(d.mat||'wood'),...(d.swing?{swing:d.swing,hinge:d.hinge||0}:{})})),
       props:this.props.map(p=>({x:p.x,z:p.z,mat:mat(p.mat),occ:p.occ,high:p.low?1:p.high||2.6})),patches:this.patches.map(p=>({x:p.x,z:p.z,floor:mat(p.floor)})),
