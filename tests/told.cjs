@@ -6,7 +6,7 @@ const S=vm.runInContext('PBSpace',ctx),of=(push,echo)=>new S.Space({rooms:{a:{x:
 let bad=0;const say=(what,ok,v)=>{console.log((ok?'ok   ':'WRONG'),what,v);if(!ok)bad++};
 const plain=of(0,undefined);
 S.TOLD.set('same',plain);S.TOLD.set('soft',plain/10);S.TOLD.set('odd',plain*1e4);
-/* since 2.40 what is told counts double at push 0: full simulations of eight rooms are 3 dB louder than the level that keeps a pushed game as it was */say('told the same, twice as loud at push 0',Math.abs(of(0,'same')/plain/2-1)<.03,of(0,'same')/plain);
+/* at push 0 a decibel more: full simulations of eight rooms say so */say('told the same, a decibel louder at push 0',Math.abs(of(0,'same')/plain/1.26-1)<.03,of(0,'same')/plain);
 say('told a tenth, a tenth',Math.abs(of(0,'soft')/of(0,'same')-.1)<1e-9,of(0,'soft')/of(0,'same'));
 say('a mistake in a file cannot shout',of(0,'odd')/plain<=4.0001,of(0,'odd')/plain);
 say('a name nobody has traced changes nothing',of(0,'nobody')===plain,1);

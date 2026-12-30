@@ -1,0 +1,17 @@
+// A room's answer fits what made the sound: brighter to a step or a bell than to a voice, from the floor and benches far less for somebody far off than close by, and off walls as soft as those it was traced with.
+const {chromium}=require('./pw.cjs'),http=require('http'),fs=require('fs'),path=require('path'),root=path.join(__dirname,'..'),type={'.js':'text/javascript','.wasm':'application/wasm'};
+const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','text/html');return r.end('<script src="pb3d/pb3d.js"></script><script src="pb3d/world.js"></script>')}fs.readFile(path.join(root,path.normalize(q.url.split('?')[0])),(e,b)=>{r.statusCode=e?404:200;r.setHeader('content-type',type[path.extname(q.url)]||'application/octet-stream');r.end(b)})}).listen(0,async()=>{const b=await chromium.launch(),p=await b.newPage();let bad=0;const say=(w,ok,v)=>{console.log(ok?'ok   ':'WRONG',w,v);if(!ok)bad++};
+await p.goto('http://127.0.0.1:'+srv.address().port);
+const o=await p.evaluate(async()=>{const sr=48000,out={};let s=5;const rnd=()=>(s=s*16807%2147483647)/2147483647*2-1;
+ /* a hall whose first 30 ms are 20 dB stronger for somebody close by */
+ const n=19680,parts=[],pcm=new Int16Array(10*n);let at=0;for(let k=0;k<5;k++){let e=0;for(let i=0;i<n;i++)for(let c=0;c<2;c++){const v=rnd()*3000*(i<.03*sr&&k<2?1:i<.03*sr?.1:.5)*Math.exp(-3*i/sr);pcm[at/2+2*i+c]=v;e+=(v/32767)**2}parts.push([at,n,1,Math.sqrt(e/2)]);at+=4*n}
+ const keep=(name,more)=>PBWorld.keepEchoes({rate:sr,rooms:{[name]:{parts,rings:[1,1,1],away:[2.2,22],...more}}},pcm.buffer.slice(0));keep('old',{});keep('new',{drop:20});keep('soft',{soaks:[6,6,6]});
+ const go=async(echo,from,o={})=>{const c=new OfflineAudioContext(2,.5*sr,sr),w=await PBWorld.create(c,{push:0});w.load({rooms:{a:{x:o.walls?[14,26]:[0,40],z:o.walls?[14,26]:[0,40],high:o.walls?3:12,wall:'plaster',floor:'wood',uneven:0,echo}},listener:{x:20,z:20,h:0}});for(let i=0;i<4;i++)w.frame(1/60);const k=c.createBuffer(1,4800,sr);k.getChannelData(0)[0]=1;w.play(k,{delay:.02,x:20,z:20-from,y:1.6,...(o.walls?{wet:0}:{echo:0}),...o});for(let i=0;i<4;i++)w.frame(1/60);c.suspend(128*3/sr).then(()=>setTimeout(()=>c.resume(),60));const y=(await c.startRendering()).getChannelData(0);return y};
+ const e=(y,a,z,lo)=>{let l=0,s=0;for(let i=0;i<z*sr;i++){l+=(lo?.05:.33)*(y[i]-l);const v=lo?l:y[i]-l;if(i>=a*sr)s+=v*v}return 10*Math.log10(s+1e-20)};
+ const on=d=>.02,V=await go('new',8),R=await go('new',8,{round:true}),O=await go('old',8),N=await go('new',2.3),M=await go('old',2.3);out.high=e(R,on(8)+.05,.4)-e(V,on(8)+.05,.4);out.low=e(R,on(8)+.05,.4,1)-e(V,on(8)+.05,.4,1);
+ out.first=e(V,on(8)+.006,on(8)+.025)-e(O,on(8)+.006,on(8)+.025);out.rest=e(V,on(8)+.06,.4)-e(O,on(8)+.06,.4);out.close=e(N,on(2.3)+.006,on(2.3)+.025)-e(M,on(2.3)+.006,on(2.3)+.025);
+ const W=await go('new',3,{walls:1}),S=await go('soft',3,{walls:1});out.walls=e(S,on(3)+.02,.3,1)-e(W,on(3)+.02,.3,1);return out});
+say('a step or a bell gets a brighter answer than a voice, by 3 to 5 dB up high',o.high>2.5&&o.high<5.5,o.high);say('and hardly more bass',o.low>.3&&o.low<2.6,o.low);
+say('for somebody eight metres off the floor and benches answer less',o.first<-3,o.first);say('while the rest of the hall stays',Math.abs(o.rest)<1.5,o.rest);say('and close by nothing changes',Math.abs(o.close)<1,o.close);
+say('walls that had to soak more send less back at once',o.walls<-1,o.walls);
+await b.close();srv.close();process.exit(bad?1:0)});
