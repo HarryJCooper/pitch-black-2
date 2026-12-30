@@ -68,6 +68,12 @@ yard: {x: [-10, 10], z: [4, 24], high: 12, open: 'courtyard', wall: 'brick', flo
 
 A place at least 7 times as long as it is wide and high carries sound along its walls, so somebody far down a tunnel is louder than they would be in a hall.
 
+A side can be made of something else than `wall`, or be open: `ends: {front: true, left: 'glass'}`. `front` is the end at the least z, `back` at the most, `left` at the least x, `right` at the most. An open side sends nothing back, to a click or a voice, and an untraced room rings shorter for it (since 2.49). It is for a place that stops there, such as an underpass on a street nobody can walk into. Where people can walk on, use a room beyond it and a door or a gap.
+
+A doorway that stands open lets some of a room's own echo out as well as into the next room (since 2.49): 1.5 to 3 dB in a small hard room, hardly anything in a big soft one. So opening a door is heard in the room itself, and you need not make a room softer to allow for its doorways.
+
+An opening that never shuts (`kind: 'gap'`) also lets a room fall silent sooner, as long as what is beyond it doesn't ring on as long itself: a hard little room open on a big soft one rings half as long as shut. A room with `secs` or `lasts` rings as long as you say.
+
 ## Upstairs and down
 
 Give a sound `storey: 1` and it is on the floor above, over the point `x, z` of the map you already have. `-1` is the floor beneath. The map stays flat: nothing else needs to change.
