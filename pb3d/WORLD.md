@@ -39,6 +39,17 @@ A door with `swing: 'nave'` opens into that room (one of its two), and past half
 
 `open: true` is a field: nothing comes back but what the other rooms and props send. Three places have a sound of their own, taken from recordings and measurements of real ones:
 
+### Rooms traced ahead of time
+
+`await PBWorld.echoes('pb3d/echoes-mygame')` once, before any map is prepared or loaded, then `echo: 'name'` on each room. Its late sound then comes from following sound as it bounces through a detailed model of the place, made with `trace/` in the engine's own repository. The direct sound, the first echoes, doors and everything in the way stay live. A name nobody knows, or a file that can't be had, and the room makes its own sound.
+
+- Its loudness comes from the tracing too, so guards hear by it. Run guard tests again when the traced files change. At `push: 1` a tracing lifts a room by 2 dB at most, and lowers one that rings on, such as a church, by 2 dB at most: in life a church's echo is fainter than a tiled bathroom's, and a game wants it grand.
+- Big rooms hold what comes back from somebody two metres off as well as from far away, and a sound moves from one to the other by its distance.
+- `world.prepare(map)` fetches the files of every room in the map and waits for them. On a slow line load the map first and prepare one room at a time, `await world.prepare({rooms: {a: room}})`, the nearest first. That stays supported: a ring is kept by the shape of its room.
+- Packed files (`"packed": true` in the index, two fifths of the size) need 2.39 or later. An older `world.js` plays them as noise, so always copy the whole folder together. `node pb3d/src/pack-echoes.cjs pb3d/echoes-mygame` packs, and checks every sample.
+- `late.wasm` plays a room's four starts and its end in one go, for about a third less work. Without it the browser's own convolvers are used, and it sounds the same.
+
+
 - `open: 'courtyard'`: walls all round and no roof. The wall echoes come from each side. A deep, narrow yard rings a little, less than a room as large. A wide one rings longer, because sound flies low from wall to wall, but faintly: since 2.21 a hard yard 30 m across rings for about two seconds. `secs` holds it to a length of your own.
 - `open: 'street'`: walls along the two long sides, open at the ends. Echoes come from left and right as you walk down it.
 - `open: 'wood'`: a soft wash from the trunks and leaves, no walls. `trees` is how many stand in a square metre (.18), `trunk` how thick they are in metres (.18).

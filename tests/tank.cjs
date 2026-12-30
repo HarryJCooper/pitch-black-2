@@ -1,7 +1,7 @@
 /* Does a tank ring smoothly, or can one path round it be heard coming back at an even beat?   node tests/tank.cjs [ENGINE_ROOT]
    How strongly the ring matches itself 9 to 100 ms later, 1 being a perfect copy, in tanks of four sizes, and that it dies at the rate asked for. */
 const fs=require('fs'),path=require('path'),root=process.argv[2]||path.join(__dirname,'..'),sr=48000;let Tank;
-new Function('AudioWorkletProcessor','registerProcessor','sampleRate',fs.readFileSync(path.join(root,'pb3d/world-worklet.js'),'utf8'))(class{constructor(){this.port={}}},(n,k)=>{Tank=k},sr);
+new Function('AudioWorkletProcessor','registerProcessor','sampleRate',fs.readFileSync(path.join(root,'pb3d/world-worklet.js'),'utf8'))(class{constructor(){this.port={}}},(n,k)=>{if(n==='world-tank')Tank=k},sr);
 let bad=0;for(const [size,T] of [[.017,[5,4,1.5]],[.0246,[7,4.6,1.5]],[.0389,[24,15,3.5]],[.055,[24,15,3.5]]]){
   const t=new Tank({processorOptions:{T,E:.64,size}}),x=new Float32Array(128),n=sr*4,y=[new Float32Array(n),new Float32Array(n)];x[0]=1;
   for(let i=0;i+128<=n;i+=128){t.process([[x]],[[y[0].subarray(i,i+128),y[1].subarray(i,i+128)]]);x[0]=0}
