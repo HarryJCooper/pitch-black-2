@@ -528,21 +528,26 @@ const PBWorld=(()=>{
   const HEAD=.4,SPOTS=[[.41,.37,.62,.66],[.27,.71,.78,.22],[.68,.24,.19,.57],[.52,.81,.36,.14],[.55,.44,.33,.81]];
   /* Echoes traced ahead of time through a detailed model of a room (trace/README.md), by name. A room with `echo: name` uses them for its late sound in place of the made-up ones.
      await PBWorld.echoes('echoes')  reads echoes.json and echoes.bin, once, before any map is loaded */
-  const traced=new Map;async function echoes(base){const [index,bytes]=await Promise.all([fetch(base+'.json').then(r=>r.json()),fetch(base+'.bin').then(r=>r.arrayBuffer())]);keepEchoes(index,bytes);return Object.keys(index.rooms)}
-  function keepEchoes(index,bytes){for(const [name,o] of Object.entries(index.rooms))traced.set(name,{rate:index.rate,parts:o.parts.map(([at,n,g])=>({n,g,pcm:new Int16Array(bytes,at,n*2)}))})}
+  const traced=new Map;async function echoes(base){const index=await fetch(base+'.json').then(r=>r.json());if(index.each){for(const [name,o] of Object.entries(index.rooms))waiting.set(name,{base,index,o});return Object.keys(index.rooms)}keepEchoes(index,await fetch(base+'.bin').then(r=>r.arrayBuffer()));return Object.keys(index.rooms)}
+  /* A big game has one small file for each room (trace/pack.py --each). World.prepare fetches those a map needs, and the 24 rooms heard last are kept. A room whose file isn't here yet, or can't be had, makes its own sound */
+  const waiting=new Map;async function bring(rooms){await Promise.all([...new Set(rooms.map(r=>r.echo))].map(async name=>{const w=name&&waiting.get(name);if(!w)return;const have=traced.get(name);if(have){traced.delete(name);traced.set(name,have);return}
+    try{const r=await fetch(w.base+'/'+w.o.file);if(!r.ok)throw Error(r.status);keepEchoes({rate:w.index.rate,rooms:{[name]:w.o}},await r.arrayBuffer())}catch(e){console.warn('no traced echo for',name,e)}}));for(const name of traced.keys()){if(traced.size<=24)break;if(waiting.has(name)&&!rooms.some(r=>r.echo===name))traced.delete(name)}}
+  function keepEchoes(index,bytes){for(const [name,o] of Object.entries(index.rooms))traced.set(name,{rate:index.rate,parts:o.parts.map(([at,n,g,loud])=>({n,g,loud,pcm:new Int16Array(bytes,at,n*2)}))})}
   /* one ear of one part, at this machine's own rate */
-  function unpack(p,c,rate,sr){const x=new Float32Array(p.n),k=p.g/32767;for(let i=0;i<p.n;i++)x[i]=p.pcm[2*i+c]*k;if(rate===sr)return x;
-    const step=rate/sr,n=Math.floor(p.n/step),y=new Float32Array(n),W=16,cut=Math.min(1,1/step);for(let i=0;i<n;i++){const at=i*step,m=Math.floor(at);let v=0;for(let j=Math.max(0,m-W+1);j<=Math.min(p.n-1,m+W);j++){const u=at-j,w=Math.cos(Math.PI*u/(2*W+1))**2,q=Math.PI*u*cut;v+=x[j]*w*(Math.abs(q)<1e-6?1:Math.sin(q)/q)*cut}y[i]=v}return y}
+  const sinc=new Map;function unpack(p,c,rate,sr){const x=new Float32Array(p.n),k=p.g/32767;for(let i=0;i<p.n;i++)x[i]=p.pcm[2*i+c]*k;if(rate===sr)return x;
+    const step=rate/sr,n=Math.floor(p.n/step),y=new Float32Array(n),W=16,F=1024,cut=Math.min(1,1/step);let K=sinc.get(cut);if(!K){K=new Float32Array((F+1)*2*W);for(let f=0;f<=F;f++)for(let j=0;j<2*W;j++){const u=f/F+W-1-j,q=Math.PI*u*cut;K[f*2*W+j]=Math.cos(Math.PI*u/(2*W+1))**2*(Math.abs(q)<1e-6?1:Math.sin(q)/q)*cut}sinc.set(cut,K)}
+    for(let i=0;i<n;i++){const at=i*step,m=Math.floor(at),k=Math.round((at-m)*F)*2*W,o=m-W+1;let v=0;for(let j=Math.max(0,-o),e=Math.min(2*W,p.n-o);j<e;j++)v+=x[o+j]*K[k+j];y[i]=v}return y}
   /* the traced sound of one spot, as loud as the engine has worked out that this room should be at this push. Below the pitch where a small room has separate notes, rays know nothing, and the room's own notes stay */
-  function heard(sr,r,T,whole,n,nth){const p=T.parts[nth]||T.parts[0],made=make(sr,r,whole,n,nth),out=[0,1].map(c=>{const y=new Float32Array(n);y.set(unpack(p,c,T.rate,sr).subarray(0,n));return y});
-    const join=!r.open&&r.V<150?Math.min(300,2000*Math.sqrt(r.tone[3]/r.V)):0;if(!T.level||T.of!==r.E[1]+r.tone.join()+sr){T.level=level(sr,made[0],made[1])/Math.max(1e-9,mean(T,sr,n));T.of=r.E[1]+r.tone.join()+sr}
+  function* heard(sr,r,T,whole,n,nth){const p=T.parts[nth]||T.parts[0],join=!r.open&&r.V<150?Math.min(300,2000*Math.sqrt(r.tone[3]/r.V)):0,of=r.E[1]+r.tone.join()+sr,fresh=!T.level||T.of!==of,made=fresh||join?make(sr,r,whole,n,nth):null,out=[];if(made)yield;
+    for(let c=0;c<2;c++){const y=new Float32Array(n);y.set(unpack(p,c,T.rate,sr).subarray(0,n));out.push(y);if(T.rate!==sr)yield}
+    if(fresh){T.level=level(sr,made[0],made[1])/Math.max(1e-9,yield* mean(T,sr,n));T.of=of;yield}
     for(let c=0;c<2;c++){const x=out[c];for(let i=0;i<n;i++)x[i]*=T.level;if(join){const lo=made[c];for(const [d,hi] of [[x,1],[lo,0]])for(let k=0;k<2;k++)split(d,join/sr,hi);for(let i=0;i<n;i++)x[i]+=lo[i]}}return out}
   /* loudness between 300 Hz and 5 kHz */
   function level(sr,...ch){const a=1-Math.exp(-2*Math.PI*5000/sr),b=1-Math.exp(-2*Math.PI*300/sr);let e=0;for(const x of ch){let l=0,q=0;for(let i=0;i<x.length;i++){l+=a*(x[i]-l);q+=b*(l-q);e+=(l-q)**2}}return Math.sqrt(e/ch.length)}
-  function mean(T,sr,n){let e=0;const N=Math.min(4,T.parts.length);for(let i=0;i<N;i++)for(let c=0;c<2;c++)e+=level(sr,unpack(T.parts[i],c,T.rate,sr).subarray(0,n))**2;return Math.sqrt(e/N/2)}
+  function* mean(T,sr,n){let e=0;const N=Math.min(4,T.parts.length);for(let i=0;i<N;i++){const p=T.parts[i];if(p.loud&&n/sr>.95*p.n/T.rate){/* written down when the file was made */e+=2*p.loud**2*sr/T.rate;continue}for(let c=0;c<2;c++){e+=level(sr,unpack(p,c,T.rate,sr).subarray(0,n))**2;yield}}return Math.sqrt(e/N/2)}
   function split(x,f,hi){const w=2*Math.PI*f,a=Math.sin(w)/Math.SQRT2,c=Math.cos(w),k=1+a,b=hi?(1+c)/2/k:(1-c)/2/k,b1=hi?-2*b:2*b,a1=-2*c/k,a2=(1-a)/k;let x1=0,x2=0,y1=0,y2=0;for(let i=0;i<x.length;i++){const v=x[i],y=b*v+b1*x1+b*x2-a1*y1-a2*y2;x2=x1;x1=v;y2=y1;y1=y;x[i]=y}}
-  function* ring(ctx,r){const sr=ctx.sampleRate,T=r.echo&&traced.get(r.echo),take=T?(sr,r,n,cut,i)=>heard(sr,r,T,n,cut,i):make,secs=Math.min(r.longest??9,Math.max(...r.T)*(r.outdoor?.95:.8)+.05),n=Math.ceil(secs*sr),N=r.dead||r.tank||r.even?1:4,cut=N<2||secs<HEAD*1.35?n:Math.round(HEAD*sr),from=Math.round(cut*.7),takes=[];for(let i=0;i<N;i++){takes.push(take(sr,r,n,cut,i));yield}
-    let end=null,length=cut*N;if(cut<n){const e=take(sr,r,n,n,4);end=ctx.createBuffer(2,n-from,sr);length+=n-from;for(let c=0;c<2;c++){const x=e[c].subarray(from);for(let i=0;i<cut-from;i++)x[i]*=Math.sin(Math.PI/2*i/(cut-from));end.getChannelData(c).set(x);for(const o of takes)for(let i=from;i<cut;i++)o[c][i]*=Math.cos(Math.PI/2*(i-from)/(cut-from))}}
+  function* ring(ctx,r){const sr=ctx.sampleRate,T=r.echo&&traced.get(r.echo),take=T?(sr,r,n,cut,i)=>heard(sr,r,T,n,cut,i):function*(...a){return make(...a)},secs=Math.min(r.longest??9,Math.max(...r.T)*(r.outdoor?.95:.8)+.05),n=Math.ceil(secs*sr),N=r.dead||r.tank||r.even?1:4,cut=N<2||secs<HEAD*1.35?n:Math.round(HEAD*sr),from=Math.round(cut*.7),takes=[];for(let i=0;i<N;i++){takes.push(yield* take(sr,r,n,cut,i));yield}
+    let end=null,length=cut*N;if(cut<n){const e=yield* take(sr,r,n,n,4);end=ctx.createBuffer(2,n-from,sr);length+=n-from;for(let c=0;c<2;c++){const x=e[c].subarray(from);for(let i=0;i<cut-from;i++)x[i]*=Math.sin(Math.PI/2*i/(cut-from));end.getChannelData(c).set(x);for(const o of takes)for(let i=from;i<cut;i++)o[c][i]*=Math.cos(Math.PI/2*(i-from)/(cut-from))}}
     const starts=[];for(let k=0;k<N;k+=2){const b=ctx.createBuffer(N>1?4:2,cut,sr);takes.slice(k,k+2).forEach((t,i)=>t.forEach((x,c)=>b.getChannelData(2*i+c).set(x)));starts.push(b)}
     return{starts,end,late:from/sr,length}}
   function make(sr,r,whole,n,nth){
@@ -605,7 +610,7 @@ const PBWorld=(()=>{
   function wire(ctx,hz=400,secs=6,sharp=40){const sr=ctx.sampleRate,n=Math.floor(secs*sr),b=ctx.createBuffer(1,n,sr),d=b.getChannelData(0);let s=5,y1=0,y2=0,top=0;const w=2*Math.PI*hz/sr,r=1-w/(2*sharp);for(let p=0;p<2;p++)for(let i=0;i<n;i++){s=(Math.imul(1664525,s)+1013904223)>>>0;const y=(s/2147483648-1)+2*r*Math.cos(w)*y1-r*r*y2;y2=y1;y1=y;if(p){d[i]=y;top=Math.max(top,Math.abs(y))}}const f=Math.floor(.3*sr);for(let i=0;i<f;i++)d[i]=d[i]*Math.sqrt(i/f)+d[n-f+i]*Math.sqrt(1-i/f);const o=ctx.createBuffer(1,n-f,sr),q=o.getChannelData(0);for(let i=0;i<n-f;i++)q[i]=d[i]/top*.7;return o}
 
   /* A room's ring takes some hundredths of a second to work out, and is always the same for the same room, so the last few are kept: starting a place again costs nothing. As many as fit in 32 MB */
-  const rings=new Map;let bytes=0;function* wring(ctx,r){let key=null;try{key=ctx.sampleRate+JSON.stringify(r,(k,v)=>k==='id'||k==='tube'?undefined:v)}catch(e){}let b=key&&rings.get(key);if(b)rings.delete(key);else{b=yield* ring(ctx,r);if(!key)return b;if(rings.has(key))return rings.get(key);bytes+=b.length*8}rings.set(key,b);for(const [k,v] of rings){if(bytes<=32e6||v===b)break;rings.delete(k);bytes-=v.length*8}return b}
+  const rings=new Map;let bytes=0;function* wring(ctx,r){let key=null;try{key=ctx.sampleRate+(r.echo&&traced.has(r.echo)?'traced':'')+JSON.stringify(r,(k,v)=>k==='id'||k==='tube'?undefined:v)}catch(e){}let b=key&&rings.get(key);if(b)rings.delete(key);else{b=yield* ring(ctx,r);if(!key)return b;if(rings.has(key))return rings.get(key);bytes+=b.length*8}rings.set(key,b);for(const [k,v] of rings){if(bytes<=32e6||v===b)break;rings.delete(k);bytes-=v.length*8}return b}
   const rung=(ctx,r)=>{const g=wring(ctx,r);for(;;){const v=g.next();if(v.done)return v.value}};
 
   const plain=w=>{try{return JSON.stringify(w)}catch(e){return NaN}};
@@ -701,7 +706,7 @@ const PBWorld=(()=>{
     /* how a room is heard from here, worked out once a frame. nothing if it is too faint to matter */
     spill(r){if(r===this.here)return null;let v=this.spills.get(r);if(v===undefined){v=this.space.spill(this.tree,r);if(v&&v.score*Math.sqrt(r.E[1])<QUIET*2)v=null;this.spills.set(r,v)}return v}
     /* Do the heavy work for a place before it is needed, a room at a time with a breath between, while the player is still in the last one or on a loading screen. `load` with the same world then takes no time. No need to wait for it: whatever isn't ready is worked out in `load` as usual */
-    async prepare(world,{rain=this.weather?.hard??0}={}){const s=new Space(world,this.push),rest=()=>new Promise(r=>setTimeout(r,0));for(const r of s.rooms)if(!r.tank)for(const _ of wring(this.ctx,r))await rest();await rest();s.walk();
+    async prepare(world,{rain=this.weather?.hard??0}={}){const s=new Space(world,this.push),rest=()=>new Promise(r=>setTimeout(r,0));await bring(s.rooms);for(const r of s.rooms)if(!r.tank)for(const _ of wring(this.ctx,r))await rest();await rest();s.walk();
       /* a listener put down here and there works out ahead what bends round what, a bit at a time */const at=[...s.doors.filter(d=>!d.bare).map(d=>d.at),...(s.cover||s.rooms).map(r=>({x:(r.x[0]+r.x[1])/2,z:(r.z[0]+r.z[1])/2}))];for(const p of at.slice(0,40)){await rest();s.from({x:p.x,z:p.z,y:EAR})}
       if(rain&&globalThis.PBRain?.ready)await PBRain.ready(this.ctx,s,rain,rest);
       this.next={world,push:this.push,space:s,as:plain(world)}}
@@ -809,6 +814,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};await Promise.all([PB3D.load(ctx,o.fit||{}),add()]);/* the clicks are made now, so that the first one in play costs no more than the rest */for(const k of [0,1]){const b=tongue(ctx,k);for(let i=0;i<3;i++)spreadOut(ctx,b,i)}return new World(ctx,o)}
-  return{create,World,ring,echoes,keepEchoes,reply,wire,tongue,cutoff,version:'2.38'};
+  return{create,World,ring,echoes,bring,keepEchoes,reply,wire,tongue,cutoff,version:'2.38'};
 })();
 globalThis.PBWorld=PBWorld;
