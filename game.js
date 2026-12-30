@@ -4245,7 +4245,8 @@ SC.push({name:'Little brother',need:()=>[...ROAD,'tin_jostle0','tin_close','shau
     fx('radio_open',{fix:true,x:.49,z:-.12,wet:.018,g:.28});await wait(.162);
     await say('nr_door_phone',null,{gap:.21});
   }else await say('e5',null,{gap:.07});
-  alarm.fade(.3,.15);await say('nf_charlie_stair',c,{gap:.05});alarm.fade(.6,.8);
+  // He is hurt and quiet, and the siren up on the roof gives him a moment
+  alarm.fade(.16,.15);for(const q of PB.srcs)if(q.n==='siren'&&!q.stopping)q.fade(.12,.3);await say('nf_charlie_stair',c,{gap:.05});alarm.fade(.6,.8);
   fx('last_case',{fix:true,x:.51,z:-.42,y:-.52,g:.65,wet:.06,mode:'poi'});await wait(.304);
   await say('nf_choose_tape',null,{gap:.025});
   await say('nf_charlie_leave',c,{gap:.57});
@@ -4506,7 +4507,7 @@ for(const [id,k] of Object.entries({fi_nm_church_threshold:1.35,nu_c_mother:.8,n
 /* One steady sound under each part of the story, made by pass10/airs.py and used nowhere else. It never stops, so a few
    seconds of any chapter say which one it is. [sound, level]; the rooms above change what is laid over it. */
 const GROUND={0:['school',.7],2:['street',.5],5:['tombs',1.15],20:['rubble',.5],11:['sluice',.7],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.85],4:['organ',.42],14:['clerks',.5],15:['turbine',.65],
-  6:['gears',.35],22:['groan',.55],19:['breath',.8],7:['locks',.8],17:['howl',.66],18:['wires',.62],8:['rain',.4],10:['alarm',.8],9:['fan',.42]},SHARED=.55;
+  6:['gears',.35],22:['groan',.55],19:['breath',.8],7:['locks',.8],17:['howl',.66],18:['wires',.62],8:['rain',.4],10:['alarm',.7],9:['fan',.42]},SHARED=.55;
 /* Where wardens patrol the Lantern House the organ drops to four tenths. Louder, it hid their footsteps. */
 /* Where the chapter's own sound is shut out, or nearly. Everywhere else it carries on. */
 const HUSH={'Three doors':.08,'Entrance gallery':.46,'Great nave':.46,'Side chapel':.46,'Stair gallery':.46,'Dry service conduit':.08,'Padded hall':.1,'Punishment room':.12,'Linen store':.15,'Cloakroom':.25,'Listening booth':.3,'Safe chamber':.75,'Lined receiver recess':.4,'Dry registry':.7,
