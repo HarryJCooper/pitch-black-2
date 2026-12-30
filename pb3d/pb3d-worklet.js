@@ -11,7 +11,7 @@ class Host extends AudioWorkletProcessor{
 const P=['positionX','positionY','positionZ','echo','width','travel'];
 class Voice extends AudioWorkletProcessor{
   static get parameterDescriptors(){return P.map((name,i)=>({name,defaultValue:i===2?-1:i===3?1:0,automationRate:'k-rate'}))}
-  constructor(o){super();this.id=-1;this.group=0;this.sides=null;this.port.onmessage=({data:d})=>{if(d.group!=null)this.group=d.group;if(d.sides){this.sides=d.sides;if(this.id>=0)this.see()}if(d.end){this.free();this.end=1}}}
+  constructor(o){super();this.id=-1;this.group=0;this.sides=null;this.port.onmessage=({data:d})=>{if(d.group!=null)this.group=d.group;if(d.sides){this.sides=d.sides;if(this.id>=0)this.see()}if(d.rest){this.free();this.sides=null}if(d.end){this.free();this.end=1}}}
   see(){W.sides.set(this.sides);W.m.src_see(this.id)}
   free(){if(this.id>=0)W.m.src_free(this.id);this.id=-1}
   process(inp,[o],p){const h=half(this);
