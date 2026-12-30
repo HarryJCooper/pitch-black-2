@@ -1,6 +1,6 @@
 # Version 1.19.1 (30 December 2026)
 
-- **Lighter reverb.** Acoustic engine 2.42, with all 186 rooms traced again: they had been about 3 dB too loud, with too much coming from overhead. The longer a room rings, the quieter its ring and its first echoes. Rooms still ring for as long as they were traced to.
+- **Lighter reverb.** Acoustic engine 2.42, with all 186 rooms traced again: they had been about 3 dB too loud, with too much coming from overhead. The longer a room rings, the quieter its ring and its first echoes. Rooms still ring for as long as they were traced to. The cistern in the crypt, which was never traced, is 5 dB down to match.
 - **What stands about a sound answers it first.** A step in a corner gets more back at once than one in the open middle.
 - **Sounds high above you** fade with their true distance, not only with how far off they are along the floor.
 - No event, choice or ending has changed.

@@ -291,7 +291,7 @@
       if(s.mode==='music'||!s.input)return true;
       const st=state(s),here=world.here;
       /* a long, loud room is held back so as not to be heavy, and the first echoes off its walls with it */
-      if(s.pan?.echo)world.set(s.pan.echo,first(s)*(here?.soft??1),snap);
+      if(s.pan?.echo)world.set(s.pan.echo,first(s)*(here?.soft??1)*(here?.first??1),snap);
       let g=s.g*s.trim*clamp(Math.sqrt(s.ref/2.5),.7,1.6)*ROOM;
       if(phone(s))g*=.04;
       else if(s.voiceLane&&s.voiceLane!=='ambient')g*=1-.42*level.clarity;
@@ -445,7 +445,7 @@
     'crypt-steps':()=>({world:{rooms:{landing:{x:[-4.5,4.5],z:[-9,5],high:3,wall:'brick',floor:'water',secs:.85}}}}),
     /* the cistern: a drowned tank that keeps every sound for seconds. The player moves through it, so the ears do too */
     'crypt-cistern':({moved})=>({ear:()=>({x:0,z:-moved(),h:0}),world:{
-      rooms:{cistern:{x:[-8,8],z:[-26,6],high:7,wall:'stone',floor:'water',tank:[7,3.6,.7],wet:.42}}}}),
+      rooms:{cistern:{x:[-8,8],z:[-26,6],high:7,wall:'stone',floor:'water',tank:[7,3.6,.7],/* 5 dB down in 1.19.1, first echoes too: it was never traced, so the engine's rule for long rooms passes it by */wet:.236,first:.56}}}}),
     /* the run: five stretches joined at corners, laid out from the turns this playthrough picked */
     'crypt-chase':({sides,lengths,leg,step})=>{
       const kinds=[
