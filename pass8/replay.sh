@@ -26,6 +26,7 @@ for f in sorted(w.glob('*.json')):
     try:j=json.loads(f.read_text())
     except ValueError:continue
     for x in j.get('warns',[]):
+        if 'Acoustic world:' in x:bad+=1;print(f.stem,'ROOM ACOUSTICS SWITCHED OFF',x[:200])
         if 'LATE ECHO' in x:bad+=1;print(f.stem,x[:200])
         if 'NO TRACED ECHO: ' in x:own.setdefault(x.split('NO TRACED ECHO: ')[1],[]).append(f.stem)
 if own:print(len(own),'rooms make up their own echo:');print(*[f'  {k}  chapter {",".join(v)}' for k,v in own.items()],sep='\n')

@@ -4,7 +4,7 @@
    no more than 3 dB quieter than distance and air alone would make it. Close to corners some places are quieter than that:
    29 December 2026, 10 in 100, the worst 10.7 dB. It fails over 12 in 100, over 12 dB anywhere, or if anything can't be heard at all. */
 const path=require('path'),fs=require('fs'),{spawn}=require('child_process');process.chdir(path.join(__dirname,'..'));
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');(async()=>{const g=fs.readFileSync('game.js','utf8'),i=g.indexOf('const streetRects=['),j=g.indexOf('const map=acousticMap(streetRects'),src=g.slice(i,j)+';[streetRects,streetZones]';
+const {chromium}=require('./pw.cjs');(async()=>{const g=fs.readFileSync('game.js','utf8'),i=g.indexOf('const streetRects=['),j=g.indexOf('const map=acousticMap(streetRects'),src=g.slice(i,j)+';[streetRects,streetZones]';
 const port=23000+Math.floor(Math.random()*7000),server=spawn(process.execPath,['pass8/serve.cjs',port],{stdio:'ignore'});let b,bad=1;
 try{await new Promise(r=>setTimeout(r,2000));b=await chromium.launch({channel:'chrome',headless:true});const p=await b.newPage();
 await p.goto('http://127.0.0.1:'+port,{timeout:120000});await p.waitForFunction(()=>typeof PB!=='undefined'&&PB.acoustics?.places,{},{timeout:120000});

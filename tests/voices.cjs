@@ -2,7 +2,7 @@
      node tests/voices.cjs            what a player hears today
      node tests/voices.cjs --script   as if every line in pass10/lines.json were recorded
    Needs Playwright, and a server: GAME_URL (http://127.0.0.1:8772). */
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),fs=require('fs'),path=require('path');
+const {chromium}=require('./pw.cjs'),fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..'),script=process.argv.includes('--script');
 const lines=JSON.parse(fs.readFileSync(path.join(root,'pass10/lines.json'),'utf8'));
 (async()=>{

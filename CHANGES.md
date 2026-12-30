@@ -1,4 +1,4 @@
-# Next version
+# Version 1.21.0 (30 December 2026)
 
 - **Nothing is turned down while somebody speaks.** Real rooms don't do that. Backgrounds used to drop by 19 to 28 dB, guards by 22 and boots by 11. Now a line is clear because of what is near it and when it is said. The player's own Voice clarity setting still turns the rest down, as far as they choose (`PB.DUCK` and `PB.give` in `engine.js`).
 - **Empty places are about as quiet as real ones**, and machinery is much nearer to as loud: from 22 dB(A) in the Lantern House to 67 beside the pumps (`LIFE` and `WORKING` in `game.js`). `handover/levels.md` sets each chapter beside levels measured in real places, and says where it still differs and why.
@@ -9,6 +9,7 @@
 - **A line's second take is as loud as its first.** Some of the guards' were 3 dB down.
 - **Voices in the Examination Ward are in front of you**, not off to the right.
 - **The last chapter's alarm** is loud in the passages and dull in the vault, as an alarm out there would be.
+- **Tests fail if the room acoustics give up** (`PB.acoustics.failed`). The game plays on without them, so nothing used to notice.
 - **Acoustic engine 2.48.** Walls and doors stop what real ones do, and a room's ring passes on through a doorway: heard through a part-open door, the big room holds on to a drip 14.6 dB more than the cupboard (`tests/crack.cjs`). It was 7.7.
 - No event, choice or ending has changed.
 
