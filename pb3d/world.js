@@ -93,6 +93,8 @@ const PBSpace=(()=>{
     const live=Math.pow(.4,1-real)*clamp(Math.pow(r.T[1]/.7,.42*p),.35,2.2);r.E=[2,4,6].map(i=>Math.min(E(i),1.4+40*real)*live*(r.wet??1)**2);r.A=16*Math.PI/E(4);r.real=p<=0;r.outdoor=o;r.back=(m,k)=>Math.sqrt(1-Math.min(1,mat(m).soak[1]+full*.5))*k}
 
   /* what one side of a room is made of. ends: {front, back, left, right} gives a side a material of its own, or true where it is open: front is the end at the least z, left the side at the least x */
+  /* the tangent of half the angle to a point n out from a line and l along it */
+  const half=(n,l)=>{const r=Math.sqrt(n*n+l*l);return l<0?(r-l)/n:n/(r+l)};
   const endOf=(r,ax,s)=>{const m=r.ends?.[ax==='x'?s<0?'left':'right':s<0?'front':'back'];return m===true?'sky':m||r.wall};
   class Space{
     constructor(world={},push=1,barriers=push){this.push=push;this.barriers=barriers;this.load(world)}
@@ -230,8 +232,8 @@ const PBSpace=(()=>{
       /* a solid right-angled corner passes on more than a thin edge would, because sound also slides along its two faces (the wedge term of Kouyoumjian and Pathak) */
       let more=null,m0=1,m1=1,t0=0,t1=0;if(o.wall)more=hug(a,b,o);else if(!door&&!o.leaf&&only!=='top'){corners(a,o,b,!only||only==='beside',dx,dz,d);m0=G[0];m1=G[1];t0=G[2];t1=G[3];v0-=G[4];v1+=G[5]}const both=m0!==1||m1!==1||t0>0||t1>0;
       /* The wall a doorway is in is hard, so it passes on more round the edge than a thin screen that swallows sound: up to twice as much, close along the wall. A hard half plane's own answer, as Sommerfeld has it */
-      let e0=1,e1=1;if(door){const X=o.across==='x',t0=X?x0:z0,t1=X?x1:z1,ta=X?ax:az,tb=X?bx:bz,na=Math.abs((X?az:ax)-o.mid),nb=Math.abs((X?bz:bx)-o.mid),lo=t0<t1?t0:t1,hi=t0<t1?t1:t0,g=(e,s)=>{const p=Math.atan2(na,(ta-e)*s),q=Math.atan2(nb,(tb-e)*s);return 1+Math.cos((p+q)/2)/Math.max(1e-6,Math.cos((p-q)/2))};
-        const a=g(lo,-1),b=g(hi,1);/* v0 is always the lesser, on whichever side that is */if((t0<t1)!==swap){e0=a;e1=b}else{e0=b;e1=a}}
+      let e0=1,e1=1;if(door){const X=o.across==='x',t0=X?x0:z0,t1=X?x1:z1,ta=X?ax:az,tb=X?bx:bz,na=Math.abs((X?az:ax)-o.mid),nb=Math.abs((X?bz:bx)-o.mid),lo=t0<t1?t0:t1,hi=t0<t1?t1:t0,/* 1+cos((p+q)/2)/cos((p-q)/2), for the two angles p and q off the wall, without working either out */Na=na>1e-9?na:1e-9,Nb=nb>1e-9?nb:1e-9;
+        const a=2/(1+half(Na,lo-ta)*half(Nb,lo-tb)),b=2/(1+half(Na,ta-hi)*half(Nb,tb-hi));/* v0 is always the lesser, on whichever side that is */if((t0<t1)!==swap){e0=a;e1=b}else{e0=b;e1=a}}
       /* and over the top of something deep, where sound slides along it too, and turns twice */
       let lid=1,flat=0;if(h<99&&!door&&!o.wall&&!o.leaf&&!only){let u0=0,u1=1;
         if(dx>-1e-9&&dx<1e-9){if(ax<o.x[0]||ax>o.x[1])u1=-1}else{const s=(o.x[0]-ax)/dx,t=(o.x[1]-ax)/dx,lo=s<t?s:t,hi=s<t?t:s;if(lo>u0)u0=lo;if(hi<u1)u1=hi}
@@ -293,7 +295,7 @@ const PBSpace=(()=>{
       const loss=far?this.#astray(far[0],far[1],far[2]):air;if(leaf0||leaf1||leaf2){loss[0]+=leaf0;loss[1]+=leaf1;loss[2]+=leaf2}
       const turns=[];let upto=null,total=0;
       for(let i=0,ln=L.length;i<ln;i++){const l=L[i],o=l.o,p=i?(o.leaf&&L[i-1].o===o.leaf?this.#crossing(o.leaf,i>1?L[i-2].b:a,l.a):L[i-1].b):a,n=i+1<ln?(o.leaf&&L[i+1].o===o.leaf?this.#crossing(o.leaf,i+2<ln?L[i+2].a:b,l.b):L[i+1].a):b;
-        let tv;if(o.span||o.wall){tv=this.#bend(p,o,n,true);if(o.stand&&o.stand.part>0)tv=this.#off(p,o,n,tv)}
+        let tv;if(o.span||o.wall){tv=this.#bend(p,o,n,true);if(o.stand&&o.stand.part>0)tv=this.#offOnce(p,o,n,tv)}
         else if(!(i&&L[i-1].o.span)&&!(i+1<ln&&L[i+1].o.span)){
           if(!upto){upto=new Map;let c=a;for(let j=0,m=links.length;j<m;j++){const lk=links[j];total+=hyp(lk.a.x-c.x,lk.a.z-c.z);const s=total;total+=hyp(lk.b.x-lk.a.x,lk.b.z-lk.a.z);upto.set(lk,[s,total]);c=lk.b}total+=hyp(b.x-c.x,b.z-c.z)}
           const s=i?upto.get(L[i-1])?.[1]:0,e=i+1<ln?upto.get(L[i+1])?.[0]:total;
@@ -315,6 +317,7 @@ const PBSpace=(()=>{
       if(!far&&only){let hasDoor=false;if(all&&odd<9)for(let j=0,m=links.length;j<m;j++)if(links[j].o.span&&!links[j].o.bare){hasDoor=true;break}
         for(let j=0;j<only.length;j++){const l=only[j],at=links.indexOf(l);let i=0;/* where it stands along the way, and not how far off it is: a pillar past a doorway can be nearer than the doorway */while(i<L.length&&links.indexOf(L[i])<at)i++;const p=i?L[i-1].b:a,n=i<L.length?L[i].a:b;turns.push(this.#bend(p,l.o,n));if(hasDoor){const br=this.#brush(p,n,links);for(let k=0;k<br.length;k++)if(!br[k][0].wall)turns.push(br[k][1])}}}
       if(rim)for(let j=0;j<rim.length;j++)turns.push(rim[j]);return{loss,odd,turns,far,near:near||[]}}
+    #offOnce(p,o,n,tv){const m=this.#memo(),k=this.#keep(p,n),i=k&&m.id.get(o);if(!i)return this.#off(p,o,n,tv);const key=((m.i*2048+i)*2048+m.j)*16+12;let v=k.get(key);if(!v)k.set(key,v=this.#off(p,o,n,tv));return v}
     /* A door standing open is a hard flat thing right beside its doorway, so whoever is in front of it hears what comes through off the door as well. It is as if they stood behind it, and it were an opening */
     #off(p,o,n,tv){const f=o.stand,x=o.across==='x',u=x?'x':'z',w=x?'z':'x',c=(f[u][0]+f[u][1])/2,out=(f[w][0]+f[w][1])/2>o.mid?1:-1,here=(n[w]-o.mid)*out>0?n:p,far=here===n?p:n;if((far[w]-o.mid)*out>=0)return tv;
       const front=(o.span[0]+o.span[1])/2>c?1:-1;if((here[u]-c)*front<=0||(far[u]-c)*front<=0)return tv;
