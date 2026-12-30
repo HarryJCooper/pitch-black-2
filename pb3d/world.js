@@ -578,7 +578,7 @@ const PBWorld=(()=>{
   /* Bass, middle and treble each lose what the sums say: a shelf takes the middle down, and a low-pass the rest. Going round a corner loses 3 dB an octave, not a cliff, so words stay words */
   const middle=loss=>-clamp(loss[1]-loss[0],-12,40),/* What is lost above 1 kHz, in two: things in the way, for the low-pass, and the air, for a shelf of its own. ISO 9613-1 at 20 degrees and half damp: 3 dB at 4 kHz, 11 at 8 and 37 at 16 every hundred metres. One low-pass for both took 3 dB at 8 kHz and 13 at 16 the moment anything was more than two metres off */
     apart=(loss,len,push)=>{const x=loss?Math.max(0,loss[2]-loss[1]):0,k=.6+.7*push,a=.11*k*(len||0),q=Math.min(x,a);return[cutoff([0,0,x-q]),a>0?-Math.min(40,.4*(k/.6)*len*q/a):0]};
-  const cutoff=loss=>{if(!loss)return 20000;const r=Math.max(0,loss[2]-loss[0]);return r<.15?20000:clamp(4000/Math.pow(Math.pow(10,r/10)-1,.25),90,20000)};
+  const cutoff=loss=>{if(!loss)return 20000;let r=Math.max(0,loss[2]-loss[0]);/* from nothing it comes in smoothly: under a decibel, only as much of it as there is */r*=Math.min(1,r);return r<.001?20000:clamp(4000/Math.pow(Math.pow(10,r/10)-1,.25),90,20000)};
   /* what a talker sends off to one side, in decibels less than straight ahead, at 250 Hz, 1 kHz and 4 kHz: men and women averaged, every 45 degrees from the front to the back (Acta Acustica 2026, aacus260033, table B.3) */
   const TALK=[[0,0,1.6,3.5,5],[0,.2,0,6.2,6.2],[0,2.1,5.8,13.2,15.4]],mouth=(x,y,z,h)=>{const d=Math.hypot(x,y,z)||1,t=Math.acos(clamp((x*Math.sin(h)-z*Math.cos(h))/d,-1,1))*4/Math.PI,i=Math.min(3,Math.floor(t));return TALK.map(a=>a[i]+(a[i+1]-a[i])*(t-i))};
   /* A room's late sound. The same room always sounds the same.
