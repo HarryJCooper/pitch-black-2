@@ -4508,7 +4508,7 @@ for(const id of ['nr_door_private','nr_price_help','nr_les_two','nr_les_four','n
 for(const id of ['da_near','nr_cover_train','nb_c_tap','nb_w10','nu_c_run','nr_shaft_echo','nr_shaft_hatch','epc_b27','nb_r05','nr_yard_guard','nb_r09','epc_t19'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.25);
 /* He is shouting across a yard, not talking, and a shout is far louder than talk. */
 for(const id of ['fn_beam','fn_water','fn_call1','fn_call2','fn_call3','fn_off'])PB.voiceTrim[id]=1.5;
-for(const [id,k] of Object.entries({fi_nm_church_threshold:1.7,nr_owl_question:1.3,nr_door_password:1.2,epc_t11:1.4,epc_t12:1.4,nu_c_mother:.8,nu_c_husk_mum:.8,nu_c_tradeoff:.8,nu_c_choose:.8,nr_slater_nobody:1.4,nr_stall_lost:1.4,n4f_cap_mix:1.4,nr_stall_brother:1.7,nr_hand_back:1.3,nf_hand_scrape:1.3,nf_hand_ask:1.7,nf_charlie_stair:2.2,epc_h13:2.4,nr_flood_stuck:2.4,e2:1.5,nf_hand_rail:2.1,nf_hand_load:1.6,epc_h9:1.8,e4:1.8,epc_h17:1.3,n3f_hand_action:1.6,n3f_hand_reply:1.2,nf_hand_thirst:1.6,nf_hand_just:1.35,nf_hand_before:1.4,c2:1.25,nr_credit_full:1.2,c6:1.25}))PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*k);
+for(const [id,k] of Object.entries({fi_nm_church_threshold:1.7,nr_owl_question:1.3,nr_door_password:1.2,epc_t11:1.4,epc_t12:1.4,nu_c_mother:.8,nu_c_husk_mum:.8,nu_c_tradeoff:.8,nu_c_choose:.8,nr_slater_nobody:1.4,nr_stall_lost:1.4,n4f_cap_mix:1.4,nr_stall_brother:1.7,nr_hand_back:1.3,nf_hand_scrape:1.3,nf_hand_ask:1.7,nf_charlie_stair:2.2,epc_h13:2.4,nr_flood_stuck:2.4,e2:1.5,nf_hand_rail:2.1,nf_hand_load:1.6,epc_h9:2.4,epc_h14:1.4,e4:1.8,epc_h17:1.3,n3f_hand_action:1.6,n3f_hand_reply:1.2,nf_hand_thirst:1.6,nf_hand_just:1.35,nf_hand_before:1.4,c2:1.25,nr_credit_full:1.2,c6:1.25}))PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*k);
 /* People raise their voices where it is loud, without thinking (Lombard 1911; about half a decibel for each one of noise). Only
    whoever is really there: a tape or a voice on the radio was spoken somewhere else. By chapter. */
 const RAISED={3:1.2,10:1.25,11:1.25,12:1.15,15:1.35,17:1.15};
@@ -4555,7 +4555,7 @@ function airOf(i){
   tick(()=>{
     if(base?.wall&&now()>felt){felt=now()+.1;const near=wallsNear(),t=PB.ctx.currentTime;S.walls=near;base.wall.forEach((f,k)=>{const d=near[k];f.frequency.setTargetAtTime(clamp(.25*MIDDLE[ground[0]]/(d+.25),30,2400),t,.08);f.gain.setTargetAtTime(d<ARM-.01?SWELL*(S.world?.quiet?.6:1):0,t,.12);});}
     const place=(PB.map&&S.place)||S.area||S.world?.area||'';
-    if(place!==key){key=place;const a=table[place];own?.stop(.7);own=null;left=(a?a[3]:1)*(ground?SHARED:1);hush=HUSH[place]??(i===10&&(!place||place==='The vault')?.5:1);level=-1;}   // the alarm is out in the passages, and the vault has walls and a door
+    if(place!==key){key=place;const a=table[place];own?.stop(.7);own=null;left=(a?a[3]:1)*(ground?SHARED:1);hush=HUSH[place]??(i===10&&(!place||place==='The vault'||place==='Under the frame')?.5:1);level=-1;}   // the alarm is out in the passages, and the vault has walls and a door
     // Where someone is listening for you, he is what you need to hear.
     // It holds steady, then sinks for a few seconds every twenty or so, never quite on time, and the room itself can be heard.
     // It also makes way for Listen and for speech. Swelling all the time instead made places much harder to tell apart.

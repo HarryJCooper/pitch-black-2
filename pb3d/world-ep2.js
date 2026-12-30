@@ -71,7 +71,7 @@
     /* in the light version only the room you are in is heard */
     spill(r){return this.light?null:super.spill(r);}
     /* the few rooms that matter most ring; the rest are unplugged */
-    ringing(){
+    loudest(){
       const busy=new Map();
       for(const s of joined)for(const [room,send] of states.get(s)?.sends||[])if(send.gain.want>1e-4)busy.set(room,(busy.get(room)||0)+send.gain.want*(room===this.here?100:1));
       const most=this.light?RINGING_LIGHT:RINGING;
@@ -81,10 +81,18 @@
       const e=place.ear?place.ear():PB.me;
       this.count=(this.count||0)+1;this.keepUp();
       for(const [id,m] of this.moving){let o=m.d.open+m.rate*.033;if(!m.rate||(m.to-o)*m.rate<=0){o=m.to;this.moving.delete(id);}this.space.door(id,o);}
-      this.listener(e.x,e.z,e.h||0);this.turn++;this.around();this.rings(this.ringing(),true);
+      this.listener(e.x,e.z,e.h||0);this.turn++;this.around();this.sources=heardHere();this.rings(this.loudest(),true);
       this.shower?.frame();
     }
     end(){this.shower?.end();this.load({});setTimeout(()=>{this.late.disconnect();this.out.disconnect();},400);}
+  }
+
+  /* The engine passes the ring of one room on into the next (2.48), and wakes the rooms that takes. It goes by its own list of
+     sounds, and here the game keeps them, so this is that list, drawn up afresh each time. */
+  function heardHere(){
+    const all=new Set();
+    for(const s of joined){const st=states.get(s);if(!st||s.dead)continue;const a=st.at,mine=!a||own(s)||phone(s);all.add({mine,home:a?.home,sends:st.sends,passed:mine?null:st.passed,ended:false,stop(){}});}
+    return all;
   }
 
   /* as in world.js: worked out once a block, not at every sample while something moves */
@@ -387,11 +395,14 @@
       }
       const a=st.at,home=a.home;
       {const p=a.air;if(p)mirrors(s,st,home===a.here||p.seen!==false?g*db(Math.max(0,(p.loss[0]+p.loss[1])/2))*(p.seen===false?Math.min(1,1/Math.max(1,p.len-Math.hypot(p.x-world.ear.x,p.z-world.ear.z))):1):0,p.seen===false?p:where(s),snap);}
-      const inside=home===a.here||world.shares.get(home)>0||world.spill(home);
+      const inside=home===a.here||world.shares.get(home)>0||world.spill(home)||a.into>1e-3;
       feed(s,st,home,inside?g*a.far:0,20000,snap);
       /* the room you are in rings with what got through to it, not with what was said */
       if(home!==a.here){const shut=[0,1,2].map(i=>(a.air?.doors||[]).reduce((u,d)=>u+d.loss[i],0));   /* what comes through a doorway comes every way, so a corner takes nothing from it and only a shut door does */
-        feed(s,st,a.here,g*a.far*a.into*db(Math.max(0,Math.min(shut[0],shut[1]))),cutoff(shut),snap);}
+        const least=Math.max(0,Math.min(shut[0],shut[1]));st.passed={by:db(least)/db(shut[1]),dull:shut[2]-shut[1],much:(g*a.far)**2,home};
+        if(snap&&world.space.doors.length)world.ensureCoupled(home,{passed:st.passed,ended:false});
+        /* where the engine already lets the ring of the room it is in through to here, only what comes straight in is added */
+        feed(s,st,a.here,g*a.far*(world.isCoupled(home,a.here)?a.intoDirect??0:a.into)*db(Math.max(0,Math.min(shut[0],shut[1]))),cutoff(shut),snap);}
       for(const room of st.sends.keys())if(room!==home&&room!==a.here)feed(s,st,room,0,20000);
     }catch(error){failed(error);}
     return !!world;
