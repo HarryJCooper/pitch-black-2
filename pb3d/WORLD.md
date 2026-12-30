@@ -147,10 +147,13 @@ Metres. x is right, z is towards you, north is -z. Heading 0 faces north and pos
 
 Materials: stone, brick, concrete, tile, metal, glass, wood, plaster, earth, grit, cloth, carpet, books, water, or your own `{soak: [bass, middle, treble], stop: [dB, dB, dB], rough: 0 to 1}`. A room can also take `secs` (how long it rings) and `wet` (how loudly) to overrule the sums.
 
+A room can have small sounds of its own that no sum would give it, such as cups that rattle on a shelf when something is hit: `extra: {name: 'cups', add: (rate, left, right) => [left2, right2]}`. `add` is given the room's ring, to set levels by, and gives back only what is to be added, as long as it likes. Give it another `name` when what it adds changes, because rings are kept by name. (Until 2.38 games changed `tail` or `conv.buffer` themselves. Those now hold only part of a ring, so use `extra`.) `lasts: [nine seconds, 62 Hz to 16 kHz]` sets exactly how long a room rings, with no stretching.
+
 | Call | What it does |
 |---|---|
 | `world.frame(dt)` | Once per frame |
 | `world.listener(x, z, h)` | Where the player is and faces |
+| `world.amount(kind, g)` | How much of any room the sounds of one kind get, 1 at first. Give the sounds `kind: 'ball'` in `play`. It glides, so it can follow the game |
 | `s = world.play(sound, {x, z, y, g, ref, loop, rate, delay, fade, follow, facing, loud, masks, plain, width, wet, echo, travel, clear, keep, clip})` | **The one way to make a sound.** Move it with `s.x`, `s.z`, or give `follow`, anything with x and z. `s.volume(g)`, `s.stop(fade)`, `s.ended`, `s.onend` |
 | `world.step(side, sound, o)`, `world.mine(sound, {x, y, z})` | The player's own foot (beneath them) and body. They set off the room like anything else |
 | `world.outside(sound, {g, loop, clear})` | Only for what is outside the world: music, a narrator, the player's own earpiece. `play(…, {flat: true})` is the same |
