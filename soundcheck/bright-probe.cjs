@@ -20,7 +20,7 @@ if(game==='hush'){ // the stealth version records itself faster than life: its o
 (async()=>{
   const srv=cp.spawn('node',game==='pong'?[path.join(R,'tests/play/server.cjs')]:[path.join(R,'pass8/serve.cjs'),P],{stdio:'ignore',env:{...process.env,PORT:P}});await new Promise(r=>setTimeout(r,1200));
   const url=process.env.GAME_URL||`http://127.0.0.1:${game==='pong'?53950:P}/`;
-  const b=await chromium.launch({channel:'chrome',headless:true,args:['--autoplay-policy=no-user-gesture-required']}),p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
+  const b=await chromium.launch({...(process.env.PLAYWRIGHT_BROWSERS_PATH?{}:{channel:'chrome'}),headless:true,args:['--autoplay-policy=no-user-gesture-required']}),p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
   const fd=fs.openSync(out+'.f32','w');await p.exposeBinding('chunk',(_,x)=>{fs.writeSync(fd,Buffer.from(x,'base64'));});
   await p.addInitScript(()=>{
     const A=window.AudioContext;window.AudioContext=class extends A{constructor(o){super({...o,sampleRate:48000});}};
@@ -47,10 +47,10 @@ if(game==='hush'){ // the stealth version records itself faster than life: its o
   }else{
     const rooms=[],seen=new Set();for(const f of fs.readdirSync(R).filter(f=>/^(game|epic-part-.)\.js$/.test(f))){const s=fs.readFileSync(path.join(R,f),'utf8');
       for(const m of s.matchAll(/room:\[([\d.,\s]+)\]/g)){const a=s.lastIndexOf('{',m.index),z=s.indexOf('}',m.index),t=s.slice(a,z),n=t.match(/name:\s*(?:'([^']*)'|"([^"]*)"|`([^`]*)`)/),w=t.match(/stepWet:([\d.]+)/);if(!n)continue;const k=(n[1]||n[2]||n[3]);if(seen.has(k+m[1]))continue;seen.add(k+m[1]);rooms.push({name:k,room:m[1].split(',').map(Number),wet:w?+w[1]:.26});}}
-    for(const [place,x,z,name] of [['nave-patrol',0,-24,'Great nave'],['nave-porch',0,0,'Vestibule'],['nave-patrol',2,-42,'Side chapel'],['crypt-gallery',11,-2,'Names gallery'],['crypt-cistern',0,0,'Cistern'],['bells-passage',0,-11,'Bell shaft']])rooms.push({name:'* '+name,place,x,z,wet:.26});
+    for(const [place,x,z,name] of [['nave-patrol',0,-24,'Great nave'],['nave-porch',0,0,'Vestibule'],['nave-patrol',2,-42,'Side chapel'],['crypt-gallery',11,-2,'Names gallery'],['crypt-cistern',0,0,'Cistern'],['bells-passage',0,-11,'Bell shaft'],['nave-porch',0,-15,'Processional gate'],['nave-porch',8,-8,'Candle chapel'],['nave-patrol',0,-4,'Gallery']])rooms.push({name:'* '+name,place,x,z,wet:.26});
     await p.waitForFunction(()=>typeof PB!=='undefined'&&PB.scenes?.length&&/ready/i.test(document.getElementById('ready')?.textContent||''),{},{timeout:60000});
     rows=await p.evaluate(async list=>{const o=[],wait=s=>new Promise(r=>setTimeout(r,s*1000));await PB.start();await capReady;await PB.need(['st_stone0']);PB.map=null;PB.me.x=PB.me.z=PB.me.h=0;
-      for(const r of list){if(r.place){PB.me.x=r.x;PB.me.z=r.z;if(!PB.acoustics?.enter(r.place,{rects:[],moved:()=>0,far:true,len:12}))continue;}else{PB.acoustics?.leave();PB.me.x=PB.me.z=0;PB.setRoom(...r.room);}
+      for(const r of list){if(r.place){PB.me.x=r.x;PB.me.z=r.z;const how={rects:r.rects||[],moved:()=>0,far:true,len:12};await PB.acoustics?.ready?.(r.place,how);if(!PB.acoustics?.enter(r.place,how))continue;}else{PB.acoustics?.leave();PB.me.x=PB.me.z=0;PB.setRoom(...r.room);}
         await wait(1.6);const at=PB.ctx.currentTime;clickOn=true;PB.play('st_stone0',{fix:true,mode:'poi',ownFoot:true,invariant:true,x:0,y:-1.5,z:-.1,ref:3.4,wet:Math.min(.49,r.wet*.89),g:1});clickOn=false;
         const secs=r.place?7:Math.min(7,1.5+(PB.roomNow?.[0]||3));await wait(secs);o.push({name:r.name,at:at-capAt,secs:secs-.3,room:r.room});}
       await wait(1.2);return o;},rooms.filter(r=>r.name.includes(only)));
