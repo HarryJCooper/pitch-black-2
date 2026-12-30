@@ -37,8 +37,8 @@ typedef float f4u __attribute__((vector_size(16),aligned(4)));
 typedef int i4 __attribute__((vector_size(16)));
 #define L4(p) (*(const f4u*)(p))
 #define TURN(a,b,c,d) { f4 l=__builtin_shufflevector(a,b,0,4,1,5),m=__builtin_shufflevector(a,b,2,6,3,7),n=__builtin_shufflevector(c,d,0,4,1,5),o=__builtin_shufflevector(c,d,2,6,3,7); a=__builtin_shufflevector(l,n,0,1,4,5); b=__builtin_shufflevector(l,n,2,3,6,7); c=__builtin_shufflevector(m,o,0,1,4,5); d=__builtin_shufflevector(m,o,2,3,6,7); }
-typedef struct { f4 a,b,p,q; } Pz4;
-typedef struct { Pz4 v[N/4]; } Pz; /* the two ears' filters of one sound, as pitches */
+typedef struct { f4 lr,li,rr,ri; } Pz4;
+typedef struct { Pz4 v[32]; float l128, r128; } Pz; /* half-spectrum two-ear filter of one sound */
 typedef struct { int on, fresh, wr, idle, ver, fhver, erver, wvalid; unsigned int evalid_mask; float far, vel; int still, glide; int held, ci, hi; float lp1, lp2, p[5], sh[2][2], shz[2], dl[2]; float fx, fy, fz, fw, ft, fg[2][2]; float erx, ery, erz, eq[3], ewp[6], er[20], eair[20], ewfade[18]; float vis[6][3], see[6][3]; float h[2][2][B]; Pz c[2]; Echo e[NE]; } Src;
 typedef struct { float itd[EL][AZ], h[EL][AZ][T]; } Head;
 typedef struct { f4 a0,a1,d0,d1; } Sinc4;
@@ -374,25 +374,50 @@ static void tap(const float*ring,int wr,float from,float to,float*o){
 }
 /* The sound itself goes through its two ears' filters the same way, as pitches (Fz helpers defined above). */
 static void ears(const float*l,const float*r,Pz*o){ Fz f; whole_half(l,r,&f); const float k=.25f/N;
-  for(int i=0;i<64;i++){ f4 a=f.re[i],b=f.im[i],A=FLIP(f.re,i),D=FLIP(f.im,i); f4 lr=(a+A)*k,li=(b-D)*k,rr=(b+D)*k,ri=(A-a)*k;
-    o->v[i].a=lr+rr; o->v[i].b=li+ri; o->v[i].p=lr-rr; o->v[i].q=li-ri; } }
+  for(int j=0;j<32;j++){ int idx=h_idx[j]; f4 a=f.re[idx],b=f.im[idx],A=FLIP_H(f.re,j),D=FLIP_H(f.im,j);
+    o->v[j].lr=(a+A)*k; o->v[j].li=(b-D)*k; o->v[j].rr=(b+D)*k; o->v[j].ri=(A-a)*k; }
+  o->l128=f.re[2][0]/N; o->r128=f.im[2][0]/N; }
 /* h: 128 samples before and 128 now, for each ear */
 static void hearing(const float*l0,const float*l1,const float*r0,const float*r1,const Pz*c0,const Pz*c1,int still,float*o){ Fz z,w0; whole2(l0,l1,r0,r1,&z);
   if(still){
     const Pz4*v1=c1->v;
-    for(int i=0;i<64;i++){ f4 a=z.re[i],b=z.im[i],A=FLIP(z.re,i),D=FLIP(z.im,i); const Pz4*q=v1+i;
-      w0.re[i]=a*q->a-b*q->b+A*q->p+D*q->q;
-      w0.im[i]=a*q->b+b*q->a+A*q->q-D*q->p; }
+    float ur0[32], ui0[32];
+    for(int j=0;j<32;j++){ int idx=h_idx[j]; f4 a=z.re[idx],b=z.im[idx],A=FLIP_H(z.re,j),D=FLIP_H(z.im,j); const Pz4*q=v1+j;
+      f4 lri=a+A, lii=b-D, rri=b+D, rii=A-a;
+      f4 lo_r=lri*q->lr-lii*q->li, lo_i=lri*q->li+lii*q->lr;
+      f4 ro_r=rri*q->rr-rii*q->ri, ro_i=rri*q->ri+rii*q->rr;
+      w0.re[idx]=lo_r-ro_i; w0.im[idx]=lo_i+ro_r;
+      f4 ur=lo_r+ro_i, ui=ro_r-lo_i;
+      ur0[j]=ur[0]; ui0[j]=ui[0];
+      w0.re[h_rev[j]]=__builtin_shufflevector(ur,ur,0,3,2,1);
+      w0.im[h_rev[j]]=__builtin_shufflevector(ui,ui,0,3,2,1);
+    }
+    for(int j=1;j<32;j++){ int li=h_low[j]; w0.re[li]=(f4)wasm_f32x4_replace_lane(w0.re[li],0,ur0[j]); w0.im[li]=(f4)wasm_f32x4_replace_lane(w0.im[li],0,ui0[j]); }
+    w0.re[2]=(f4)wasm_f32x4_replace_lane(w0.re[2],0,z.re[2][0]*c1->l128);
+    w0.im[2]=(f4)wasm_f32x4_replace_lane(w0.im[2],0,z.im[2][0]*c1->r128);
     half2(&w0,o,o+B);
     return;
   }
-  Fz w1; float x0[B],y0[B];
+  Fz w1; float x0[B],y0[B], ur0[32], ui0[32], ur1[32], ui1[32];
   const Pz4*v0=c0->v,*v1=c1->v;
-  for(int i=0;i<64;i++){ f4 a=z.re[i],b=z.im[i],A=FLIP(z.re,i),D=FLIP(z.im,i); const Pz4*q1=v1+i,*q0=v0+i;
-    w1.re[i]=a*q1->a-b*q1->b+A*q1->p+D*q1->q;
-    w1.im[i]=a*q1->b+b*q1->a+A*q1->q-D*q1->p;
-    w0.re[i]=a*q0->a-b*q0->b+A*q0->p+D*q0->q;
-    w0.im[i]=a*q0->b+b*q0->a+A*q0->q-D*q0->p; }
+  for(int j=0;j<32;j++){ int idx=h_idx[j]; f4 a=z.re[idx],b=z.im[idx],A=FLIP_H(z.re,j),D=FLIP_H(z.im,j); const Pz4*q0=v0+j,*q1=v1+j;
+    f4 lri=a+A, lii=b-D, rri=b+D, rii=A-a;
+    f4 lo0r=lri*q0->lr-lii*q0->li, lo0i=lri*q0->li+lii*q0->lr, ro0r=rri*q0->rr-rii*q0->ri, ro0i=rri*q0->ri+rii*q0->rr;
+    w0.re[idx]=lo0r-ro0i; w0.im[idx]=lo0i+ro0r;
+    f4 u0r=lo0r+ro0i, u0i=ro0r-lo0i; ur0[j]=u0r[0]; ui0[j]=u0i[0];
+    w0.re[h_rev[j]]=__builtin_shufflevector(u0r,u0r,0,3,2,1);
+    w0.im[h_rev[j]]=__builtin_shufflevector(u0i,u0i,0,3,2,1);
+    f4 lo1r=lri*q1->lr-lii*q1->li, lo1i=lri*q1->li+lii*q1->lr, ro1r=rri*q1->rr-rii*q1->ri, ro1i=rri*q1->ri+rii*q1->rr;
+    w1.re[idx]=lo1r-ro1i; w1.im[idx]=lo1i+ro1r;
+    f4 u1r=lo1r+ro1i, u1i=ro1r-lo1i; ur1[j]=u1r[0]; ui1[j]=u1i[0];
+    w1.re[h_rev[j]]=__builtin_shufflevector(u1r,u1r,0,3,2,1);
+    w1.im[h_rev[j]]=__builtin_shufflevector(u1i,u1i,0,3,2,1);
+  }
+  for(int j=1;j<32;j++){ int li=h_low[j];
+    w0.re[li]=(f4)wasm_f32x4_replace_lane(w0.re[li],0,ur0[j]); w0.im[li]=(f4)wasm_f32x4_replace_lane(w0.im[li],0,ui0[j]);
+    w1.re[li]=(f4)wasm_f32x4_replace_lane(w1.re[li],0,ur1[j]); w1.im[li]=(f4)wasm_f32x4_replace_lane(w1.im[li],0,ui1[j]); }
+  w0.re[2]=(f4)wasm_f32x4_replace_lane(w0.re[2],0,z.re[2][0]*c0->l128); w0.im[2]=(f4)wasm_f32x4_replace_lane(w0.im[2],0,z.im[2][0]*c0->r128);
+  w1.re[2]=(f4)wasm_f32x4_replace_lane(w1.re[2],0,z.re[2][0]*c1->l128); w1.im[2]=(f4)wasm_f32x4_replace_lane(w1.im[2],0,z.im[2][0]*c1->r128);
   half2(&w0,x0,y0);
   half2_fade(&w1,x0,y0,o);
 }
