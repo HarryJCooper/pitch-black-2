@@ -813,7 +813,7 @@ const PBWorld=(()=>{
     walls(o){PB3D.walls(this.ctx,o)}
     near(){return true}
     glide(p,v){this.set(p,v,false)}
-    set(p,v,snap){if(!snap&&p.want!==undefined&&Math.abs(p.want-v)<=Math.abs(v)*.004+1e-5)return;const t=this.ctx.currentTime;if(snap||p.want===undefined){p.cancelScheduledValues(t);p.setValueAtTime(v,t)}else p.setTargetAtTime(v,t,.028);p.want=v}
+    set(p,v,snap){if(!snap&&p.want!==undefined&&Math.abs(p.want-v)<=Math.abs(v)*.004+1e-5)return;const t=this.ctx.currentTime;if(snap||p.want===undefined){p.cancelScheduledValues(t);p.value=v;/* and by the clock as well: in Safari an order for this very moment is sometimes a block late, and a new sound began in the wrong place */p.setValueAtTime(v,t)}else p.setTargetAtTime(v,t,.028);p.want=v}
     voice(to=this.out){const c=this.ctx,lp=slow(held(c.createBiquadFilter())),mid=slow(held(c.createBiquadFilter())),g=held(c.createGain()),pan=PB3D.create(c);mid.type='highshelf';mid.frequency.value=600;if(!pan)throw new Error('Load the 3D sound first');lp.type='lowpass';lp.Q.value=-3;lp.frequency.value=20000;lp.connect(mid);mid.connect(g);g.connect(pan.input);pan.connect(to);this.voices++;return{lp,mid,g,pan}}
     drop(v,wait=0){this.voices--;if(wait)setTimeout(()=>v.pan.disconnect(),wait);else v.pan.disconnect();setTimeout(()=>{v.lp.disconnect();v.mid?.disconnect();v.g.disconnect()},wait+260)}
     /* Everything glides to where it should be, so nothing clicks, and a glide always runs a little late: 36 thousandths of a second, which is half a metre for a fast ball. So a thing on the move is aimed at where it is about to be, and is heard where it is */
@@ -906,6 +906,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};const [wasm]=await Promise.all([o.late===false?null:fetch(new URL('late.wasm',base)).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null),PB3D.load(ctx,o.fit||{}),add()]);/* the clicks are made now, so that the first one in play costs no more than the rest */for(const k of [0,1]){const b=tongue(ctx,k);for(let i=0;i<3;i++)spreadOut(ctx,b,i)}return new World(ctx,{...o,wasm})}
-  return{create,World,ring,echoes,bring,keepEchoes,depack,reply,wire,tongue,cutoff,version:'2.39'};
+  return{create,World,ring,echoes,bring,keepEchoes,depack,reply,wire,tongue,cutoff,version:'2.39.1'};
 })();
 globalThis.PBWorld=PBWorld;
