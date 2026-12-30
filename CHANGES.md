@@ -1,3 +1,10 @@
+# Version 1.19.1 (30 December 2026)
+
+- **Lighter reverb.** Acoustic engine 2.42, with all 186 rooms traced again: they had been about 3 dB too loud, with too much coming from overhead. The longer a room rings, the quieter its ring and its first echoes. Rooms still ring for as long as they were traced to.
+- **What stands about a sound answers it first.** A step in a corner gets more back at once than one in the open middle.
+- **Sounds high above you** fade with their true distance, not only with how far off they are along the floor.
+- No event, choice or ending has changed.
+
 # Version 1.19.0 (30 December 2026)
 
 - **Repeating sounds no longer click.** Some looped past their own end, some had the wrong length, and a few were cut in the middle of a wave. `tests/loops.cjs` starts all 89 as the game does and checks every join.

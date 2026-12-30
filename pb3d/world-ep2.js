@@ -217,12 +217,14 @@
     if(s.guide)a=world.space.lead(world.tree,p,a);
     const plain=s.voiceLane==='script'||s.voiceLane==='hint'||s.priority==='critical'||s.guided>0;
     const near=len=>s.ref/(s.ref+Math.max(0,len-1)),st=state(s);
+    /* a bell overhead is as far off as it hangs, and not as far as the floor under it */
+    const far=path=>{const l=path.gain??path.len;return path===a.air&&path.seen!==false&&!s.storey&&s.y?Math.hypot(l,s.y):l;};
     let best=null,most=0;
     for(const [kind,path] of [['air',a.air],['wall',a.wall],...a.more.map(m=>['more',m])]){
       if(!path)continue;
       const loss=[...path.loss];
       if(plain){loss[0]*=.5;loss[2]=Math.min(loss[2],loss[0]+12);}
-      const g=db(Math.max(0,(loss[0]+loss[1])/2))*near(path.gain??path.len)*(st.kind===kind?1.35:1);
+      const g=db(Math.max(0,(loss[0]+loss[1])/2))*near(far(path))*(st.kind===kind?1.35:1);
       if(!best||g>most){best={kind,path,loss};most=g;}
     }
     if(!best)return null;
@@ -234,8 +236,8 @@
     /* anything that never stops, breath and running feet included, gives way to words */
     const way=s.loop&&!s.voiceRole?1-.6*PB.focus:1;
     /* where you are walking to stays within hearing from the far end of a big place: half as quiet, in decibels, as it would be. It still grows all the way there */
-    const lost=db(Math.max(0,loss[0])),held=(place.map||place.brief)&&s.guided>0?Math.pow(Math.max(1e-4,lost*near(path.gain??path.len)),-.5*Math.min(1,s.guided)):1;
-    return {r,f,d:Math.hypot(r,f),a:Math.atan2(r,f),len:path.gain??path.len,g:way*lost*held,
+    const lost=db(Math.max(0,loss[0])),held=(place.map||place.brief)&&s.guided>0?Math.pow(Math.max(1e-4,lost*near(far(path))),-.5*Math.min(1,s.guided)):1;
+    return {r,f,d:Math.hypot(r,f),a:Math.atan2(r,f),len:far(path),g:way*lost*held,
       /* open air dulls a sound gently, the way the rest of the game has it. Corners, doors and walls do the rest */
       cut:Math.min(20000/(1+path.len*.05),cutoff([loss[0],0,Math.max(loss[0],loss[2]-.17*path.len)])),
       y:s.storey?(path.y??1.6)-1.6:s.y*(path.seen===false?.4:1)};
@@ -268,20 +270,28 @@
       if(g<8e-4)return;
       send=held(world.ctx.createGain());send.gain.value=0;
       const lp=send.lp=slow(held(world.ctx.createBiquadFilter()));lp.type='lowpass';lp.Q.value=-3;lp.frequency.value=20000;
-      into(s,st).connect(lp);lp.connect(send);send.wait=send;world.room(room).take(send,spotOf(world,room,placeOf(s,st)));
+      into(s,st).connect(lp);lp.connect(send);send.wait=send;const q=placeOf(s,st);send.mine=!q;world.room(room).take(send,spotOf(world,room,q),send.mine);
       st.sends.set(room,send);joined.add(s);snap=true;
     }
     world.set(send.gain,g,snap);world.set(send.lp.frequency,cut,snap);
-    if(send.spot&&(g>8e-4||snap)){const at=spotOf(world,room,placeOf(s,st));send.spot.forEach(([a,p],i)=>{world.set(a.gain,at[2*i],snap);world.set(p.pan,at[2*i+1],snap);});}
+    if(send.spot&&(g>8e-4||snap)){
+      const q=placeOf(s,st),at=spotOf(world,room,q),put=(a,p,i)=>{world.set(a.gain,at[2*i],snap);world.set(p.pan,at[2*i+1],snap);};
+      send.spot.forEach(([a,p],i)=>put(a,p,i));for(const [a,p,i] of send.also||[])put(a,p,i);
+      /* what stands about the spot answers first: more in a corner, less in the open. Not for what has no spot: steady sounds and the phone */
+      if(send.near&&s.mode!=='bed'&&!phone(s)&&(q||send.mine)){const o=q||world.ear;world.room(room).stand(send,o.x,o.z,q?q.len??7:0,snap);}
+    }
   }
   /* where it is, and how far it came. Nothing for what goes with you */
   const placeOf=(s,st)=>{if(own(s)||phone(s)||!st.at)return null;const q=where(s);return {x:q.x,z:q.z,len:(st.at.air||st.at.wall)?.len};};
   /* how loudly a sound sets off the rooms. Stands in for the engine's single shared reverb */
+  const first=s=>clamp(s.earlyReflections??1,0,1);
   function send(s,device,snap=false){
     if(!world||device!==world.ctx||s.dead||s.stopping||s.routeFrom)return !!world;
     try{
       if(s.mode==='music'||!s.input)return true;
       const st=state(s),here=world.here;
+      /* a long, loud room is held back so as not to be heavy, and the first echoes off its walls with it */
+      if(s.pan?.echo)world.set(s.pan.echo,first(s)*(here?.soft??1),snap);
       let g=s.g*s.trim*clamp(Math.sqrt(s.ref/2.5),.7,1.6)*ROOM;
       if(phone(s))g*=.04;
       else if(s.voiceLane&&s.voiceLane!=='ambient')g*=1-.42*level.clarity;
@@ -303,6 +313,7 @@
   const join=(s,device)=>{if(world)send(s,device,true);};
   function end(s){
     const st=states.get(s);joined.delete(s);if(!st)return;states.delete(s);
+    if(s.pan?.echo&&!s.dead&&world)world.set(s.pan.echo,first(s));
     for(const gain of st.sends.values()){try{(st.whole||st.input).disconnect(gain.lp);}catch{}gain.lp.disconnect();gain.disconnect();gain.spot?.forEach(l=>l.forEach(n=>n.disconnect()));}
     if(st.whole){try{st.input.disconnect(st.whole.from);}catch{}st.whole.from.disconnect();st.whole.disconnect();}
   }
