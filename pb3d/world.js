@@ -274,7 +274,7 @@ const PBSpace=(()=>{
       const loss=far?this.#astray(far[0],far[1],far[2]):air;if(leaf0||leaf1||leaf2){loss[0]+=leaf0;loss[1]+=leaf1;loss[2]+=leaf2}
       const turns=[];let upto=null,total=0;
       for(let i=0,ln=L.length;i<ln;i++){const l=L[i],o=l.o,p=i?(o.leaf&&L[i-1].o===o.leaf?this.#crossing(o.leaf,i>1?L[i-2].b:a,l.a):L[i-1].b):a,n=i+1<ln?(o.leaf&&L[i+1].o===o.leaf?this.#crossing(o.leaf,i+2<ln?L[i+2].a:b,l.b):L[i+1].a):b;
-        let tv;if(o.span||o.wall)tv=this.#bend(p,o,n,true);
+        let tv;if(o.span||o.wall){tv=this.#bend(p,o,n,true);if(o.stand&&o.stand.part>0)tv=this.#off(p,o,n,tv)}
         else if(!(i&&L[i-1].o.span)&&!(i+1<ln&&L[i+1].o.span)){
           if(!upto){upto=new Map;let c=a;for(let j=0,m=links.length;j<m;j++){const lk=links[j];total+=hyp(lk.a.x-c.x,lk.a.z-c.z);const s=total;total+=hyp(lk.b.x-lk.a.x,lk.b.z-lk.a.z);upto.set(lk,[s,total]);c=lk.b}total+=hyp(b.x-c.x,b.z-c.z)}
           const s=i?upto.get(L[i-1])?.[1]:0,e=i+1<ln?upto.get(L[i+1])?.[0]:total;
@@ -296,6 +296,11 @@ const PBSpace=(()=>{
       if(!far&&only){let hasDoor=false;if(all&&odd<9)for(let j=0,m=links.length;j<m;j++)if(links[j].o.span&&!links[j].o.bare){hasDoor=true;break}
         for(let j=0;j<only.length;j++){const l=only[j],at=links.indexOf(l);let i=0;/* where it stands along the way, and not how far off it is: a pillar past a doorway can be nearer than the doorway */while(i<L.length&&links.indexOf(L[i])<at)i++;const p=i?L[i-1].b:a,n=i<L.length?L[i].a:b;turns.push(this.#bend(p,l.o,n));if(hasDoor){const br=this.#brush(p,n,links);for(let k=0;k<br.length;k++)if(!br[k][0].wall)turns.push(br[k][1])}}}
       if(rim)for(let j=0;j<rim.length;j++)turns.push(rim[j]);return{loss,odd,turns,far,near:near||[]}}
+    /* A door standing open is a hard flat thing right beside its doorway, so whoever is in front of it hears what comes through off the door as well. It is as if they stood behind it, and it were an opening */
+    #off(p,o,n,tv){const f=o.stand,x=o.across==='x',u=x?'x':'z',w=x?'z':'x',c=(f[u][0]+f[u][1])/2,out=(f[w][0]+f[w][1])/2>o.mid?1:-1,here=(n[w]-o.mid)*out>0?n:p,far=here===n?p:n;if((far[w]-o.mid)*out>=0)return tv;
+      const front=(o.span[0]+o.span[1])/2>c?1:-1;if((here[u]-c)*front<=0||(far[u]-c)*front<=0)return tv;
+      const m={...here,[u]:2*c-here[u]},gap={span:f[w],mid:c,across:w,at:{[u]:c,[w]:(f[w][0]+f[w][1])/2},w:f[w][1]-f[w][0],high:f.high},A=this.#bent(m,o,far,true),B=this.#bent(m,gap,far,true),k=f.part**2*hyp(p.x-n.x,p.z-n.z)**2/Math.max(.01,hyp(m.x-far.x,m.z-far.z)**2);
+      const v=[0,1,2].map(i=>-10*Math.log10(db(tv[i])**2+.9*k*db(A[i]+B[i])**2));if(tv.body!==undefined)v.body=tv.body;return v}
     /* A thing standing just past a doorway: only a strip beside it can be seen through the opening, so the two together stop more than each by itself. One sum over the width of the opening, each part of it getting what passes the thing (Kirchhoff's sum, with Fresnel's inside it). Checked by realism/blocks.py */
     #beyond(q,d,o,n){const m=this.#memo(),k=this.#keep(q,n),i=k&&m.id.get(d),j=k&&m.id.get(o);if(!i||!j)return this.#past(q,d,o,n);const key=-(((m.i*2048+i)*2048+j)*2048+m.j);let v=k.get(key);if(v===undefined)k.set(key,v=this.#past(q,d,o,n));return v}
     #past(q,d,o,n){const x=d.across==='x',Q=x?q.x:q.z,qd=Math.max(.05,Math.abs((x?q.z:q.x)-d.mid)),N=x?n.x:n.z,nd=Math.abs((x?n.z:n.x)-d.mid);if(nd<.05)return null;const M=Math.max(8,Math.min(20,Math.ceil((d.span[1]-d.span[0])/.12))),W=(d.span[1]-d.span[0])/M,len=hyp(q.x-n.x,q.z-n.z),out=[0,0];
