@@ -73,7 +73,7 @@ class World{
     const mat=m=>MATS[m]||m,rooms={};
     for(const k in this.rooms){const r=this.rooms[k],q=REV[r.rev];rooms[k]={wall:mat(r.wall),floor:mat(r.floor),flutter:0,...q,...r.air,x:[...r.x],z:[...r.z]};
       // no two rooms of a kind ring alike: a longer way between the walls is a longer ring, as it is in life
-      const o=rooms[k],X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],go=(X*Z*o.high)/(X*Z+(X+Z)*o.high);if(o.secs&&!r.air?.secs)o.secs*=clamp(Math.pow(go/(MID[r.rev]||go),.6),.7,1.45);if(r.round)rooms[k].round=true;if(r.wet)rooms[k].wet=r.wet;const e=this.L.def&&this.L.def.title+'/'+k;if(e)rooms[k].echo=e;/* traced from what the room is made of, where we have it */}
+      const o=rooms[k],X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],go=(X*Z*o.high)/(X*Z+(X+Z)*o.high);if(o.secs&&!r.air?.secs)o.secs*=clamp(Math.pow(go/(MID[r.rev]||go),.6),.7,1.45);if(r.round)rooms[k].round=true;if(r.wet)rooms[k].wet=r.wet;if(r.stretch===false)rooms[k].stretch=false;const e=this.L.def&&this.L.def.title+'/'+k;if(e)rooms[k].echo=e;/* traced from what the room is made of, where we have it */}
     const L=this.L;
     return {rooms,doors:this.doors.map((d,i)=>({id:'d'+i,a:d.a,b:d.b,x:d.x,z:d.z,w:d.w,...(d.high?{high:d.high}:{}),kind:d.kind,open:d.kind==='curtain'?0:d.ajar,mat:d.kind==='curtain'?'cloth':mat(d.mat||'wood'),...(d.swing?{swing:d.swing,hinge:d.hinge||0}:{})})),
       props:this.props.map(p=>({x:p.x,z:p.z,mat:mat(p.mat),occ:p.occ,high:p.low?1:p.high||2.6})),patches:this.patches.map(p=>({x:p.x,z:p.z,floor:mat(p.floor)})),
