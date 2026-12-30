@@ -550,13 +550,13 @@ const PBSpace=(()=>{
         for(const p of this.props){if(p.high<1.4||p[w][1]-p[w][0]<1.2||e[w]<p[w][0]||e[w]>p[w][1])continue;const f=p[ax][s<0?1:0],d=(f-e[ax])*s;if(d>.05&&d<o.d)o={ax,s,at:f,d,lo:p[w][0],hi:p[w][1],mat:p.mat,prop:p}}
         return o})}
     /* how much of each of them one sound can use: the place it would bounce has to be there, and in plain view of both. The edge of an opening is a blend a few tens of centimetres wide, as it is for real sound */
-    bounce(sides,e,q){const here=this.at(e.x,e.z),D=this.doors,R=this.rooms,P0=this.props,out=new Array(sides.length);
-      for(let i=0;i<sides.length;i++){const o=sides[i],ax=o.ax,s=o.s,at=o.at,xAx=ax==='x',w=xAx?'z':'x',a=(at-(xAx?e.x:e.z))*s,b=(at-(xAx?q.x:q.z))*s;if(b<=0||a<=0){out[i]=0;continue}
+    bounce(sides,e,q){const here=this.at(e.x,e.z),D=this.doors,R=this.rooms,P0=this.props,out=new Array(sides.length);let kept=0;
+      for(let i=0;i<sides.length;i++){const o=sides[i],ax=o.ax,s=o.s,at=o.at,xAx=ax==='x',w=xAx?'z':'x',a=(at-(xAx?e.x:e.z))*s,b=(at-(xAx?q.x:q.z))*s;if(b<=0||a<=0){out[i]=0;if(o.prop&&b<=0)kept++;continue}
         const ew=xAx?e.z:e.x,c=ew+((xAx?q.z:q.x)-ew)*(a/(a+b)),m=.35,d1=c-o.lo,d2=o.hi-c;let k=o.prop?clamp(((d1<d2?d1:d2)+m)/(2*m),0,1):1;
         if(!o.prop){for(let j=0;j<D.length;j++){const d=D[j];if(d.across===w){const da=d.at[ax]-at,dd=d.deep[1]-d.deep[0];if((da<0?-da:da)<=(dd<0?-dd:dd)/2+.3){const s1=c-d.span[0],s2=d.span[1]-c;k*=1-d.open*clamp(((s1<s2?s1:s2)+m)/(2*m),0,1)}}}
           const px=xAx?at+s*.3:c,pz=xAx?c:at+s*.3;for(let j=0;j<R.length;j++){const r=R[j];if(r!==here&&this.in(r,px,pz)){let hasD=false;for(let l=0;l<D.length;l++)if(D[l].a===r.id||D[l].b===r.id){hasD=true;break}if(!hasD)k=0}}} /* rooms that run into each other have no wall there */
         if(k<.02){out[i]=0;continue}const cw=clamp(c,o.lo+.05,o.hi-.05),P=xAx?{x:at-s*.06,z:cw,y:EAR}:{x:cw,z:at-s*.06,y:EAR};let hid=false;
-        for(let j=0;j<P0.length;j++){const p=P0[j];if(p!==o.prop&&(this.#blocks(p,e,P)||this.#blocks(p,q,P))){hid=true;break}}out[i]=hid?0:k}return out}
+        for(let j=0;j<P0.length;j++){const p=P0[j];if(p!==o.prop&&(this.#blocks(p,e,P)||this.#blocks(p,q,P))){hid=true;break}}out[i]=hid?0:k;if(hid)kept+=k}out.kept=kept;return out}
     /* What a single click brings back: every flat surface in plain view of p, as strips. A door standing open is a gap between two of them, and what is beyond it a strip of its own */
     faces(p){const key=[p.x,p.z,this.version].join();if(this.seen?.key===key)return this.seen.F;
       const far=60,e={x:p.x,z:p.z},ray=t=>{const X=Math.sin(t),Z=-Math.cos(t),b={x:e.x+X*far,z:e.z+Z*far},parts=[];
@@ -840,13 +840,17 @@ const PBWorld=(()=>{
     /* tell a voice what it sends to each wall, when that has changed: nothing where there is no wall, and the most to the wall it faces */
     bounce(v,q){const w=this.w;if(!v?.pan.sides)return;if(!w.sides){if(v.sent){v.pan.sides(Array(18).fill(1));v.sent=v.where=null}return}
       const e=w.ear,f=q===this?this.face():null,k=[e.x,e.z,q.x,q.z,f??9].map(n=>n.toFixed(1)).join()+w.space.version;if(k===v.where)return;v.where=k;
-      const b=w.space.bounce(w.sides,e,q),o=[],me=f==null?null:mouth(e.x-q.x,(e.y??EAR)-(q.y??EAR),e.z-q.z,f);
+      const b=w.space.bounce(w.sides,e,q),o=[];this.stays=b.kept;const me=f==null?null:mouth(e.x-q.x,(e.y??EAR)-(q.y??EAR),e.z-q.z,f);
       for(let i=0;i<6;i++){const g=b[i]??1;let t=null;if(me&&g){const s=w.sides[i],p={x:e.x,y:e.y??EAR,z:e.z};if(s)p[s.ax]=2*s.at-e[s.ax];else p.y=i===4?2*w.here.high-p.y:-p.y;t=mouth(p.x-q.x,p.y-(q.y??EAR),p.z-q.z,f)}const r=w.here,much=r.uneven??1,s=w.sides[i];let h=null;if(g&&much&&!(q===w.ear&&i<4)){const key=i*7+Math.round(r.x[0]*31+r.z[0]*57+r.free*101),ya=e.y??EAR,yb=q.y??EAR;
           if(s){const o=s.ax==='x'?'z':'x',a=Math.abs(s.at-e[s.ax]),b=Math.abs(s.at-q[s.ax]),u=a/(a+b+1e-6);h=patch(key,e[o]+(q[o]-e[o])*u,ya+(yb-ya)*u,much)}else{const a=i===4?r.high-ya:ya,b=i===4?r.high-yb:yb,u=clamp(a/(a+b+1e-6),0,1);h=patch(key,e.x+(q.x-e.x)*u,e.z+(q.z-e.z)*u,much)}}
         for(let c=0;c<3;c++)o.push(+(g*db((t?clamp(t[c]-me[c],-20,20):0)+(h?h[c]:0))).toFixed(2))}
       const s=o.join();if(s!==v.sent){v.sent=s;v.pan.sides(o)}}
     /* which way it faces: a heading, or 'follow' for wherever the thing it follows is facing */
     face(){return this.facing==='follow'?this.follow?.facing??null:this.facing??null}
+    /* What a wall can't send back as a first echo of its own, because something stands in the way, hasn't left the room. It goes round with the rest, so it is heard in the ring. How much there is: what the first two bounces take with them of all that a room holds, since the ring is made without them */
+    more(a){const w=this.w,r=a.home,life=1-Math.min(1,w.push),same=r===a.here,part=same?1:Math.min(1,2*(w.shares.get(r)||0));if(!life||!part||!w.sides||r.open||r.dead||r.tank||r.echo||!a.air)return 1;let stays=this.stays||0;
+      /* over the first step through a doorway it fades, as that room does, and is worked out from just inside it */if(!same){const e=w.ear,p={x:clamp(e.x,r.x[0]+.05,r.x[1]-.05),z:clamp(e.z,r.z[0]+.05,r.z[1]-.05)},S=w.space.sides(p);stays=S?w.space.bounce(S,p,this).kept:0}
+      if(!stays)return 1;const rest=Math.exp(-13.8*2*r.free/343/r.tone[3]);return Math.min(4,Math.sqrt(1+life*part*stays/6*(1-rest)/rest))}
     /* how long the room waits before answering something this far off */
     gap(r,far){return r.open||r.dead||r.tank||traced.get(r.echo)?.away?0:GAP*clamp(r.free/343,.002,.05)*Math.max(0,1-far/r.free)}
     update(snap){if(this.ended)return;const w=this.w,f=this.follow;if(f){this.x=f.x;this.z=f.z}this.fresh=snap;this.age++;if(this.thud)w.glide(this.thud.gain,10*Math.min(1,Math.abs(this.storey||0)));
@@ -859,7 +863,7 @@ const PBWorld=(()=>{
       this.deep(a.home===a.here&&a.air&&!this.storey&&!this.under?this.ref*db(loss[0]-a.air.loss[0])*still:0,this,snap);this.air=this.way(this.air,a.air,ga,loss,(a.dull?this.echo*.3:this.echo)*(1-.3*Math.min(1,w.push))*(w.here?.soft??1)/* the ring is held under life when pushed, so the first echoes are too */,snap);if(this.air&&a.air)this.bounce(this.air,a.home===a.here&&a.air.seen?this:a.air);this.through=this.way(this.through,a.wall,gt>ga*.1?gt:0,tl,.12,snap&&!this.air,true);
       for(const m of a.more)this.extra(m,near(m.gain)*db(m.loss[0]),snap);if(this.extras)for(const [k,v] of this.extras)if(v.used!==this.age){w.glide(v.g.gain,0);if(this.age-v.used>40){this.extras.delete(k);this.main.disconnect(v.hp);w.drop(v)}}
       for(const n of w.answers.values())this.ask(n,n.v?1/Math.max(1,Math.hypot(this.x-n.a.x,this.z-n.a.z))*(a.home===w.space.at(n.a.x,n.a.z)?1:a.into*db(Math.max(0,a.air?.loss[1]||0)))*this.ref:0);
-      const wet=this.wet*this.ref*a.far*still*db(26*Math.abs((this.under||0)-(w.ear.under||0)));const out=a.home===a.here||w.shares.get(a.home)>0||w.spill(a.home)||a.into>QUIET;this.send(a.home,out?wet*(a.floor??1):0,this.gap(a.home,a.home===a.here?a.air?.len||0:0));/* what gets into a room comes through the doorway in every direction, so in life it doesn't matter that you are round the corner from it: only a shut door does. Pushed, the corner takes its share, to keep near and far apart, but never more than 16 dB: a voice two rooms off still sets this one murmuring */
+      const wet=this.wet*this.ref*a.far*still*db(26*Math.abs((this.under||0)-(w.ear.under||0)));const out=a.home===a.here||w.shares.get(a.home)>0||w.spill(a.home)||a.into>QUIET;this.send(a.home,out?wet*(a.floor??1)*this.more(a):0,this.gap(a.home,a.home===a.here?a.air?.len||0:0));/* what gets into a room comes through the doorway in every direction, so in life it doesn't matter that you are round the corner from it: only a shut door does. Pushed, the corner takes its share, to keep near and far apart, but never more than 16 dB: a voice two rooms off still sets this one murmuring */
       const k=Math.min(1,w.push),lost=loss&&loss.map((l,i)=>{const d=a.air.doors.reduce((u,o)=>u+o.loss[i],0);return d+PBSpace.round(l-d)*k}),more=lost?wet*db(Math.max(0,Math.min(lost[0],lost[1]))):0,side=new Set([a.here,a.home]);
       /* the same for what comes by way of the ring of the room it is in. That is one wire for everything in there, so it goes by the loudest */this.passed=lost&&a.home!==a.here?{by:db(Math.max(0,Math.min(lost[0],lost[1])))/db(a.air.doors.reduce((u,o)=>u+o.loss[1],0)),dull:lost[2]-lost[1],much:(this.wet*this.ref*a.far*this.g)**2,home:a.home}:null;if(snap&&w.space.doors.length)w.ensureCoupled(a.home,this);
       const ring=(r,I)=>{this.send(r,more*I);const s=this.sends.get(r);if(s)this.dim(s,lost,snap)};if(a.home!==a.here)ring(a.here,w.isCoupled(a.home,a.here)?(a.intoDirect??0):a.into);
