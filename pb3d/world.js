@@ -9,9 +9,9 @@ const PBSpace=(()=>{
      A footstep on boards is as loud beneath as beside you in the bass and nearly gone at the top. On stone the knock itself comes through. Carpet leaves the thud */
   /* how much of what a corner takes is taken from the room's ring too */
   const round=l=>l<10?l:10+6*(1-Math.exp((10-l)/6));
-  /* what a shut wooden door stops, as hung. Sound leaks in round its edges, and treble best of all, so a voice behind one is quiet but crisp, where behind a wall it is dull. In life (HUNG0, `barriers` 0) between two measured doors: one with a 6 mm gap under it, 19 18 21, and one with seals, 15 18 29 */
-  const HUNG=[12,16,22],HUNG0=[17,18,25];
-  const FLOORS={wood:[[9,20,38],[-3,10,28],[23,40,47]],stone:[[14,30,48],[5,11,18],[42,56,62]],carpet:[[10,24,44],[2,24,50],[23,41,49]]}; /* a voice, a step, and a voice in life: joists with boards above and a plain ceiling below 23 40 47 (NRC IR-811), four inches of concrete 42 56 66 (BMS 144, Monograph 77) */
+  /* what a shut wooden door stops, as hung. Sound leaks in round its edges, and treble best of all, so a voice behind one is quiet but crisp, where behind a wall it is dull. In life (HUNG0, `barriers` 0) a wooden door with ordinary gaps and no seals: measured hollow 19 18 21, 45 mm solid 22 24 20, heavy 64 mm 24 25 22 (Quirt, NRC Canada IRC-1422; NBS Monograph 77). The gap sets the treble, whatever the door is made of: 25 needs a foam strip */
+  const HUNG=[12,16,22],HUNG0=[19,20,21];
+  const FLOORS={wood:[[9,20,38],[-3,10,28],[23,40,47]],stone:[[14,30,48],[5,11,18],[42,56,62]],carpet:[[10,24,44],[2,24,50],[23,40,47]]}; /* a voice, a step, and a voice in life: joists with boards above and a plain ceiling below 23 40 47 (NRC IR-811), four inches of concrete 42 56 66 (BMS 144, Monograph 77). Carpet quietens steps and does nothing to a voice: 54 bare, 55 with underlay and carpet (NRC A1-012467.2) */
   /* What things are made of, at 250 Hz, 1 kHz and 4 kHz. soak: share of a sound lost each time it bounces. stop: decibels lost going through.
      rough: share of a 1 kHz sound scattered at a bounce instead of mirrored, half that at 250 Hz and twice at 4 kHz.
      Real stone stops nearly everything; these figures let a little through, because a game needs you to know someone is there. At `barriers` 0 it is TRUE that counts. */

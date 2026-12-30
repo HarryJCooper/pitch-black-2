@@ -12,5 +12,5 @@ const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','
    /* up to 2.48 .0007; a filter that came in all at once gave .003. Sharp edges stand out once the note itself and all near it are taken away */
    const y=await go(250,1,0),edge=(a,z)=>{let m=0;for(let i=a*sr|0;i<z*sr;i++){let v=0;[1,-6,15,-20,15,-6,1].forEach((k,j)=>v+=k*y[i+j]);m=Math.max(m,Math.abs(v))}return m};out.before=edge(.6,.95);out.during=edge(1,1.7);return out});
  const [l,m,h]=r.lost;console.log('the ring loses',r.lost.map(v=>v.toFixed(1)).join(', '),'dB at 250 Hz, 1 and 4 kHz');console.log('sharpest edge with the door still',r.before.toExponential(1),'and while it shuts',r.during.toExponential(1));
- const ok=m-l>-.5&&m-l<2.5&&h-m>4.5&&h-m<8.5&&/* the door itself, as in life: 17 18 25 */r.during<1e-3;console.log(ok?'ok':'WRONG');if(!ok)process.exitCode=1;await b.close();srv.close()});
+ const ok=m-l>-.5&&m-l<2.5&&h-m>-1&&h-m<3&&/* the door itself, as in life: 19 20 21 */r.during<1e-3;console.log(ok?'ok':'WRONG');if(!ok)process.exitCode=1;await b.close();srv.close()});
 process.on('unhandledRejection',e=>{console.error(e);process.exit(1)});
