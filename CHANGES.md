@@ -1,3 +1,11 @@
+# Version 1.20.1 (30 December 2026)
+
+- **Three places easier to know by ear.** The vault fight has a steady sound of its own, an old extractor fan (`air_fan`, made by `pass10/airs.py`), and the ones under the last chapter and the pressure tunnels can be heard again.
+- **Every room indoors has a traced echo.** The cupboard behind one of three doors, and the sheltered corner up the tower, made up their own. `pass8/replay.sh` now lists any room that does. The open deck beside that corner counts as open air. 94 places are now drawn again (`handover/life-rooms-5.json`).
+- **Speech:** a hurt man waits for the alarm to run down before he speaks, and no siren starts over him. A few lines are clearer, and four remembered ones quieter.
+- **A press meant for the last thing** no longer skips the next line: Skip works from 0.6 seconds into a line.
+- No event, choice or ending has changed.
+
 # Version 1.20.0 (30 December 2026)
 
 - **As loud as in life.** Echoes, walls and distances follow what is measured in real places, with nothing set by ear (`PUSH` and `BARRIERS` are 0 in `pb3d/world-ep2.js`). `tests/life.cjs` plays a sound in four rooms, at three distances and all round, and holds the game to the engine within 1.5 dB.
