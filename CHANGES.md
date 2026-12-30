@@ -1,3 +1,9 @@
+# Next version
+
+- **The archive under the church is a low strongroom full of files**, not a second church. It rang for 1.5 seconds and now rings for 0.65 (`handover/life-rooms-6.json`), and it no longer has a church's hum laid over it, or thuds from beyond the walls. The echo itself is not in this repository.
+- **Two instructions are a little louder:** the pressure chart, and what to do when the pipe whistles or knocks.
+- No event, choice or ending has changed.
+
 # Version 1.21.0 (30 December 2026)
 
 - **Nothing is turned down while somebody speaks.** Real rooms don't do that. Backgrounds used to drop by 19 to 28 dB, guards by 22 and boots by 11. Now a line is clear because of what is near it and when it is said. The player's own Voice clarity setting still turns the rest down, as far as they choose (`PB.DUCK` and `PB.give` in `engine.js`).

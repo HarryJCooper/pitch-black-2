@@ -186,7 +186,9 @@
     /* and the rooms you spend longest in */
     'crypt-gallery/water':{},'crypt-steps/landing':{},'Foot of the stairs':{},'Entrance passage':{},'Maintenance room':{},'Safe chamber':{},'Service calibration bay':{},'Service passage':{},'The way in':{},'Drain cistern':{},'Iron catwalk':{},'Pump galleries':{},'Submerged intake':{},'Arcade entrance':{},'Arcade stairs':{},'Machine workshop':{},"Slater's back room":{},'Slater’s main hall':{},'Covered walk':{},'East arch':{},'The pass desk':{},'The waiting bench':{},
     /* and the last few that made up their own: a cupboard behind one of three doors, and the niches up the tower */
-    'ground-doors brick 1.5 x 1.4 x 2.2':{},'ground-doors metal 1.5 x 1.4 x 2.2':{},'ground-doors brick 1.4 x 1.5 x 2.2':{},'ground-doors metal 1.4 x 1.5 x 2.2':{},'Sheltered winch and radio niches':{}};
+    'ground-doors brick 1.5 x 1.4 x 2.2':{},'ground-doors metal 1.5 x 1.4 x 2.2':{},'ground-doors brick 1.4 x 1.5 x 2.2':{},'ground-doors metal 1.4 x 1.5 x 2.2':{},'Sheltered winch and radio niches':{},
+    /* and the strongroom under the church, which rang like the church itself. It is low, and full of files on shelves */
+    'Stone archive':{high:2.9}};
   const again=r=>{const n=AGAIN[r.echo];if(n){Object.assign(r,n);r.echo+=' (2)';delete r.secs;}return r;};
   /* Everything a place needs before anyone is in it. ready() does the slow part of it beforehand, a room at a time between frames. */
   let coming=null;

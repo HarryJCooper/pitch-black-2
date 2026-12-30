@@ -3316,7 +3316,7 @@ SC.push({ name: 'The vault', need: () => [...LISTENER,...V('cv_1','cv_2','cv_3')
     {test:(x,z)=>x<-11.8,name:'Records alcove',room:[.58,.24,1800,.016],stepWet:.28,rate:.89},
     {test:(x,z)=>x>12.7,name:'Maintenance room',room:[.69,.29,3700,.018],stepWet:.48,rate:1.08},
     {test:(x,z)=>z<-16,name:'Safe chamber',room:[.84,.23,1950,.016],stepWet:.35,rate:.89},
-    {test:(x,z)=>z<-8,name:'Stone archive',room:[3.6,.62,2250,.054],stepWet:.85,rate:.95},
+    {test:(x,z)=>z<-8,name:'Stone archive',room:[.65,.3,2250,.03],stepWet:.85,rate:.95},
     {test:()=>true,name:'Entrance passage',room:[1.2,.55,5600,.022],stepWet:.38,rate:1.05}
   ]);
   await prep(vaultMap);into(vaultMap);const goal={x:0,z:-21},secrets=[
@@ -3371,8 +3371,8 @@ SC.push({ name: 'The vault', need: () => [...LISTENER,...V('cv_1','cv_2','cv_3')
     world.stopRingCentered=false;world.stopRingOffset=null;world.part='vault-explore';world.phase='search';free=true;
     machineAir.fade(.13,.4);archivalAir.fade(.28,.4);vaultBed.fade(.035,.3);S.aid='navvault';mode('walk');
   }
-  // An ancient structural sound dies high above before anyone speaks.
-  fx('lw_creak',{x:-5,z:-11,y:4.8,g:.49,ref:6,wet:1.1});await wait(.69);
+  // A shelf creaks in the archive before anyone speaks.
+  fx('lw_creak',{x:-5,z:-11,y:1.8,g:.49,ref:6,wet:1.1});await wait(.69);
   await say('nu_v_enter',null,{gap:.16});
   // Open the doors before Finn says 'follow the ticking'. The instruction
   // and its point of reference should be audible at the same time.
@@ -3440,7 +3440,7 @@ SC.push({ name: 'The vault', need: () => [...LISTENER,...V('cv_1','cv_2','cv_3')
   // metal, no hint from behind until the first pin releases.
   // The dial is in a little steel room. The way in is behind you, to the right, and the archive is beyond the far wall.
   put(0,0);await stand([.64,.19,1800,.013],[-3.5,5,-4,6.2],{high:2.8,surface:'metal',rects:[[.5,2.5,6.2,7.2],[.5,6.5,7.2,19.5],[2,4,-5,-4],[-3,6,-26,-5]],
-    zones:[{name:'The way in',test:(x,z)=>z>6.2,surface:'stone',room:[1.2,.55,5600,.022]},{name:'Stone archive',test:(x,z)=>z<-4,surface:'stone',room:[3.6,.62,2250,.054]}]});
+    zones:[{name:'The way in',test:(x,z)=>z>6.2,surface:'stone',room:[1.2,.55,5600,.022]},{name:'Stone archive',test:(x,z)=>z<-4,surface:'stone',room:[.65,.3,2250,.03]}]});
   fx('safe_grip',{fix:true,x:.14,z:-.68,y:-.25,g:.94,mode:'poi',wet:.06});await wait(.74);
   await say('nu_v_safe',null,{gap:.08});
   if(world.stopRing){
@@ -3513,7 +3513,7 @@ SC.push({ name: 'The vault', need: () => [...LISTENER,...V('cv_1','cv_2','cv_3')
   await quietCrossing({
     rects:[[-3,3,-12,2],[-7,7,-31,-11],[6,11,-20,-15],[-12,-6,-27,-22],[2,5.5,-42,-30]],
     zones:[{name:'Safe chamber',test:(x,z)=>z>-11,surface:'stone',stepWet:.35,room:[.84,.23,1950,.016]},{name:'Shelves',test:(x,z)=>Math.abs(x)>6.5,surface:'wood',stepWet:.12,room:[.4,.16,1900,.012]},
-      {name:'Stone archive',test:(x,z)=>z>-30.5,surface:'stone',stepWet:.85,room:[3.6,.62,2250,.054]},{name:'Service passage',test:()=>true,surface:'metal',stepWet:.3,room:[.7,.36,4600,.012]}],
+      {name:'Stone archive',test:(x,z)=>z>-30.5,surface:'stone',stepWet:.85,room:[.65,.3,2250,.03]},{name:'Service passage',test:()=>true,surface:'metal',stepWet:.3,room:[.7,.36,4600,.012]}],
     start:{x:0,z:.8},goal:{x:3.7,z:-40.4},sound:'ns6_hatch_locator',soundGain:1.3,every:4.6,
     posts:[{x:-5,z:-15},{x:5,z:-21},{x:-5,z:-28},{x:5,z:-21}],cover:{sound:'ep_factory',low:'ep_waterpump',x:9,z:-17,on:[5,6.6],off:[3.2,4.8],g:1.9},
     manners:['captain'],inside:(x,z)=>z<-9.5&&z>-33,back:{x:0,z:-6,h:0},hint:null,voice:{who:['cv_1','cv_2'],calm:'cv_3'}});
@@ -4499,7 +4499,7 @@ const AIR={
   5:{'Foot of the stairs':['draft',.16,.7,1],'Bone store':[null,0,1,.3],'Long ossuary':['lw_crypt',.26,.9,1]},
   22:{'The tank':['lw_crypt',.06,.5,1]},
   19:{'Padded hall':[null,0,1,.03],'Admitting room':['ward_clock',.46,1,.08],'Paper archive':['last_spool',.08,1.1,.3],'Service room':['ep_flood_amb',.16,.8,.5],'Examination hall':['wind',.12,.7,.4],'Records station':['ep_comms_static',.05,.9,.4]},
-  7:{'Entrance passage':['draft',.2,.8,.5],'Stone archive':['nave',.10,.7,.7],'Safe chamber':[null,0,1,.4],'Records alcove':['last_spool',.10,1,.2],'Maintenance room':['toolbox',.12,.9,.25],'Service calibration bay':['ns6_radio_carrier',.05,1,.2],'Shelves':['last_spool',.12,.8,.2],'Service passage':['pipe_steam',.09,.7,.4]},
+  7:{'Entrance passage':['draft',.2,.8,.5],'Stone archive':['last_spool',.10,.8,.25],'Safe chamber':[null,0,1,.4],'Records alcove':['last_spool',.10,1,.2],'Maintenance room':['toolbox',.12,.9,.25],'Service calibration bay':['ns6_radio_carrier',.05,1,.2],'Shelves':['last_spool',.12,.8,.2],'Service passage':['pipe_steam',.09,.7,.4]},
   10:{'':['draft',.14,1,.5],'The vault':['lw_vault',.14,1,.6],'Records corridor':['last_spool',.10,.9,.3],'Bell stair':['tower_air',.24,.9,.4],'Under the frame':['ep_rope',.18,.7,.3],'Water stair':['cistern_run',.18,.8,.5]}
 };
 for(const [i,places] of Object.entries(AIR)){const prior=SC[i].need,names=Object.values(places).map(p=>p[0]).filter(Boolean);SC[i].need=()=>[...new Set([...prior(),...names])];}
@@ -4543,7 +4543,7 @@ function wallsNear(){
 /* Something that happens now and then in one part of the story and nowhere else, off beyond the walls, so that a place is known
    by more than its hum. [sounds, seconds between, how far off, level, height, speed]. Never while somebody listens for you,
    while anybody speaks, or while you hold Listen. */
-const PASSING={0:[['lw_creak'],[4,8],9,.5,3,.7],5:[['drip0','drip1'],[1.4,4],8,.5,0,.8],7:[['boom'],[8,14],22,.6,2,.6],3:[['tray_token','cabinet_load'],[1.5,4],9,.6,0,.9],12:[['chain'],[3,7],16,.5,4,1.2],20:[['tower_scrape0','tower_scrape1'],[5,9],12,.5,2,.7],10:[['siren'],[3,6],30,.55,5,.86],11:[['ep_valve_clunk'],[8,14],17,.85,-2,.72],13:[['radio_open','talk_button0','radio_cut'],[7,13],9,.55,0,.94],17:[['worker_knock0','worker_knock1'],[4,9],13,.6,1,1.5],19:[['ward_gate'],[7,12],19,.95,0,.8]};
+const PASSING={0:[['lw_creak'],[4,8],9,.5,3,.7],5:[['drip0','drip1'],[1.4,4],8,.5,0,.8],3:[['tray_token','cabinet_load'],[1.5,4],9,.6,0,.9],12:[['chain'],[3,7],16,.5,4,1.2],20:[['tower_scrape0','tower_scrape1'],[5,9],12,.5,2,.7],10:[['siren'],[3,6],30,.55,5,.86],11:[['ep_valve_clunk'],[8,14],17,.85,-2,.72],13:[['radio_open','talk_button0','radio_cut'],[7,13],9,.55,0,.94],17:[['worker_knock0','worker_knock1'],[4,9],13,.6,1,1.5],19:[['ward_gate'],[7,12],19,.95,0,.8]};
 for(const [i,[names]] of Object.entries(PASSING)){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),...names])];}
 function passingOf(i){
   const p=PASSING[i];if(!p)return;const [names,gap,far,g,y,rate]=p,side=Math.random()*6.28;let due=now()+rnd(3,6),last=null,low=false;

@@ -8,7 +8,7 @@ phone(11,async({page,assert,mode})=>{
     const PLACES=[   // name, the shape its chapter gives it, floor, room
       ['Pump floor',[-7,7,-10,3],'metal',[2.4,.6,2500,.06]],['Long ossuary',[-5,5,-13,3],'grit',[2.5,.55,1700,.045]],
       ['Registry corridors',[-3,3,-14,3],'stone',[.63,.24,2150,.014]],['Safe chamber',[-5,5,-9,3],'stone',[.84,.23,1950,.016]],
-      ['Padded passage',[-2,2,-12,3],'soft',[.4,.1,2000,.012]]];
+      ['Padded passage',[-2,2,-12,3],'soft',[.4,.1,2000,.012]],['Stone archive',[-5,5,-10,3],'stone',[.65,.3,2250,.03]],['Entrance passage',[-6,6,-12,3],'stone',[1.2,.55,5600,.022]]];
     const sleep=s=>new Promise(r=>setTimeout(r,s*1000));
     const c=PB.ctx,code='registerProcessor("tap",class extends AudioWorkletProcessor{process([i]){if(i[0])this.port.postMessage([i[0].slice(),(i[1]||i[0]).slice(),currentTime]);return true}})';
     await c.audioWorklet.addModule(URL.createObjectURL(new Blob([code],{type:'text/javascript'})));
