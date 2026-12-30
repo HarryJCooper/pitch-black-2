@@ -19,3 +19,17 @@ class Tank extends AudioWorkletProcessor{
     this.env+=.05*(e/128-this.env);return true}
 }
 registerProcessor('world-tank',Tank);
+/* Everything a room gives back, played by src/late.c: four starts, from four places, and the one end they share. The browser's own way takes five convolvers, each turning the same sound into pitches afresh. Here it is done once, and the long pieces are spread out evenly over the time there is for them.
+   Inputs: the first two places, the other two, and the sound itself for the end. All rooms share one memory. A room plays from the block it is made in, and the rest of it is taken in while it plays, always ahead of when it is needed */
+let LATE=null,turn=-1,left=0;
+class Late extends AudioWorkletProcessor{
+  constructor(o){super();const {wasm,parts,late}=o.processorOptions;if(!LATE){const m=new WebAssembly.Instance(new WebAssembly.Module(wasm),{}).exports;m._initialize?.();m.tails_init();LATE={m,of:null,see(){if(this.of!==m.memory.buffer){const b=this.of=m.memory.buffer,F=(p,n)=>new Float32Array(b,p.value,n);this.in=F(m.in,640);this.out=F(m.out,256);this.ir=F(m.ir_in,16384);this.info=new Int32Array(b,m.load_info.value,4)}return this}}}
+    this.m=LATE.m;this.parts=parts;this.id=this.m.room_open(...[0,1,2,3,4].map(i=>parts[i]?.[0].length||0),late);this.take(1e3,1024);this.port.onmessage=()=>{if(!this.end)this.m.room_close(this.id);this.end=1}}
+  /* take in up to so many pieces, stopping at any that starts later than `far` */
+  take(n,far=1e9){const {m,id,parts}=this,{info,ir}=LATE.see();while(n-->0){if(!m.room_load_next(id)){this.parts=null;return}const [c,at,k]=info;if(at>=far)return;if(k)for(let e=0;e<2;e++){const x=parts[c][e],a=Math.max(0,-at),b=Math.min(k,x.length-at);ir.fill(0,e*k,e*k+k);if(b>a)ir.set(x.subarray(at+a,at+b),e*k+a)}m.room_load_step(id)}}
+  process([p,q,d],[o]){if(this.end)return false;const {m,id}=this,L=LATE.see(),x=L.in;let on=false;for(let i=0;i<4;i++){const c=(i<2?p:q)[i&1];if(c){x.set(c,i*128);on=true}else x.fill(0,i*128,i*128+128)}
+    if(d[0]){const a=d[0],b=d[1]||a;for(let n=0;n<128;n++)x[512+n]=.5*(a[n]+b[n]);on=true}else x.fill(0,512,640);
+    if(this.parts){if(turn!==currentFrame){turn=currentFrame;left=2}if(on)this.take(4);else if(left>0){left--;this.take(1)}while(this.parts&&m.room_need(id))this.take(1)}
+    if(m.room_run(id)){const y=L.out;o[0].set(y.subarray(0,128));o[1].set(y.subarray(128))}return true}
+}
+registerProcessor('world-late',Late);

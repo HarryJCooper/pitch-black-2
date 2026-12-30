@@ -8,7 +8,7 @@ loops=json.loads(re.findall(r'PB\.loops = (\{.*?\});',data)[0])
 for m in re.findall(r'Object\.assign\(PB\.loops,\s*(\{.*?\})\)',data):loops.update(json.loads(m))
 src=''.join((site/f).read_text() for f in('game.js','levels.js'));names=set()
 for q in re.findall(r"'([A-Za-z_0-9]+)'",src):
-    if q in idx and not q.startswith('v_'):names.add(q)
+    if q in idx and not q.startswith('v_') and q not in('nave','vault'):names.add(q) # those two are only names of rooms here
 fam={f'st_{k}':10 for k in'stone grit wet metal wood soft wrapped'.split()}|{'st_soft_turn':2,'slap':8,'bolt_strike':2,'bell':3,'platform_step':4}
 for k,n in fam.items():names|={f'{k}{i}' for i in range(n) if f'{k}{i}' in idx}
 blob=bytearray();out={}
@@ -31,5 +31,5 @@ for f in site.glob('sounds-*.flac'):f.unlink()
 for j in range(0,len(blob),part):
     n=f'sounds-{j//part}.flac';(site/n).write_bytes(blob[j:j+part]);parts.append(n)
 (site/'data.js').write_text("'use strict';\nconst HUSH_DATA="+json.dumps(dict(parts=parts,part=part,size=len(blob),index=out,lines=lines),separators=(',',':'),ensure_ascii=False)+";\nif(typeof module!=='undefined')module.exports=HUSH_DATA;\n")
-import shutil;shutil.rmtree(site/'pb3d',ignore_errors=True);shutil.copytree(R/'pb3d',site/'pb3d',ignore=shutil.ignore_patterns('*.md','places-*.json','*-ep2.js','ears.js','src','D2.bin','H5.bin','H7.bin','H1?.bin','H20.bin')) # two heads: the first one, and a person's
+import shutil;shutil.rmtree(site/'pb3d',ignore_errors=True);shutil.copytree(R/'pb3d',site/'pb3d',ignore=shutil.ignore_patterns('*.md','places-*.json','echoes-ep2*','echoes-pong*','*-ep2.js','ears.js','src','D2.bin','H5.bin','H7.bin','H1?.bin','H20.bin')) # two heads: the first one, and a person's
 print(len(out),'sounds,',have,'of',len(lines),'voices,',round(len(blob)/1e6,1),'MB in',len(parts),'parts')

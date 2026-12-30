@@ -153,9 +153,10 @@ API void start(float rate,float size){ for(int n=0;n<B;n++) upto[n]=n+1; { float
   memset(rtail,0,sizeof rtail); shared(); ver++; }
 /* metres from the listener to each surface; how much walls and floor give back (0 = open air); treble they keep, Hz */
 /* a game measures the walls a few times a second. Walking towards one, they glide between measurements, because a step of ten centimetres is a chirp in every echo.
-   A big change is a different wall, which the echoes cross over to */
+   A big change is a different wall, which the echoes cross over to. With nothing playing there is no echo to chirp, so they are where they are at once:
+   otherwise the first sound in a new place meets walls still on their way there, and how far they have got depends on when the message came */
 API float walls[24]; /* metres to each of the six surfaces, then what each gives back in bass, middle and treble (250 Hz, 1 kHz, 4 kHz): left, right, front, back, up, down */
-API void set_walls(void){ for(int k=0;k<6;k++){ float w=walls[k]; goal[k]=w; if(fabsf(w-wall[k])>.6f) wall[k]=way[k]=w; for(int j=0;j<3;j++) back[k][j]=walls[6+3*k+j]; } ver++; }
+API void set_walls(void){ int heard=0; for(int i=0;i<NS;i++) heard|=S[i].on; for(int k=0;k<6;k++){ float w=walls[k]; goal[k]=w; if(!heard||fabsf(w-wall[k])>.6f) wall[k]=way[k]=w; for(int j=0;j<3;j++) back[k][j]=walls[6+3*k+j]; } ver++; }
 /* the simple way: every side alike, and one figure for the treble they keep, Hz */
 API void set_room(float left,float right,float front,float rear,float up,float down,float side,float floor,float hz){ float w[6]={left,right,front,rear,up,down}; static const float f[3]={250,1000,4000};
   for(int k=0;k<6;k++){ walls[k]=w[k]; for(int j=0;j<3;j++) walls[6+3*k+j]=(k==5?floor:side)/sqrtf(1+f[j]*f[j]/(hz*hz)); } set_walls(); }

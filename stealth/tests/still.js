@@ -2,7 +2,7 @@
    node stealth/tests/still.js [seconds] [places, from 0] */
 const fs=require('fs'),path=require('path'),vm=require('vm'),S=path.join(__dirname,'../site');
 const ctx=vm.createContext({console,setTimeout,Math,Promise});
-vm.runInContext(fs.readFileSync(path.join(S,'../../pb3d/world.js'),'utf8').split('const PBWorld=')[0],ctx);
+vm.runInContext(fs.readFileSync(path.join(S,'../../pb3d/world.js'),'utf8').split('const PBWorld=')[0],ctx);require('./traced')(ctx);
 for(const f of ['world.js','game.js','levels.js'])vm.runInContext(fs.readFileSync(path.join(S,f),'utf8').replace(/^const (W|Hush)=/m,'var $1=globalThis.$1='),ctx,{filename:f});
 const V=path.join(__dirname,'../voice/'),lines=JSON.parse(fs.readFileSync(V+'lines.json')),ready=JSON.parse(fs.readFileSync(V+'ready/seconds.json')),none={gain:{setTargetAtTime(){}}};
 const mixer=()=>({clips:Object.fromEntries(Object.entries(ready).map(([k,v])=>['v:'+k,{duration:v}])),ctx:{currentTime:0},fader:none,srcs:new Set(),play:()=>({stop(){},dur:1}),enter(){},click(){},frame(){}});
