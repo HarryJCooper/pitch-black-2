@@ -190,10 +190,29 @@
      A room with none, or whose file can't be had, makes up its own sound as before */
   let index=null;/* The rooms drawn again have a set of their own, which isn't in the public repository (tests/traced.py) */
   const traced=()=>index??=Promise.all([PBWorld.echoes('pb3d/echoes-ep2'),PBWorld.echoes('pb3d/echoes-ep2-life').catch(()=>console.info('the rooms drawn again have no traced echoes here'))]).catch(e=>{index=null;console.warn('Traced echoes:',e);});
+  /* Which rooms' files are here. The engine keeps the 24 it was asked for last, and any its next map needs */
+  const here=new Map(),listed=()=>PBSpace.TOLD;
+  async function bring(rooms){
+    const names=[...new Set(rooms.map(r=>r.echo).filter(n=>n&&listed().has(n)))];await PBWorld.bring(rooms);
+    for(const n of names){here.delete(n);here.set(n,true);}
+    for(const n of here.keys()){if(here.size<=24)break;if(!names.includes(n))here.delete(n);}
+  }
+  /* A map that grows while the chapter is played: fetch what its new rooms need before they are there */
+  async function also(name,options){
+    if(!PLACES[name]||!allowed(name.split('-')[0]))return;
+    await traced();try{await bring(Object.values(plan(name,options).world.rooms));}catch(error){console.warn('Acoustic world, getting more ready:',error);}
+  }
+  /* a room that came without warning made up its own ring. Fetch its file, and build the place again with it */
+  async function late(at){
+    const rooms=Object.values(at.world.rooms),gone=rooms.filter(r=>r.echo&&listed().has(r.echo)&&!here.has(r.echo));if(!gone.length)return;
+    console.warn('LATE ECHO:',at.name,gone.map(r=>r.echo).join(', '));
+    await bring(rooms);if(place!==at||!world)return;
+    try{const was=world;part(was);was.end();build();}catch(error){failed(error);}
+  }
   async function ready(name,options){
     if(!PLACES[name]||!allowed(name.split('-')[0]))return;
     await traced();
-    try{const p=plan(name,options),stub={ctx:PB.ctx,push:PUSH,barriers:BARRIERS};await PBWorld.World.prototype.prepare.call(stub,p.spec,{rain:p.rain});
+    try{const p=plan(name,options);await bring(Object.values(p.world.rooms));const stub={ctx:PB.ctx,push:PUSH,barriers:BARRIERS};await PBWorld.World.prototype.prepare.call(stub,p.spec,{rain:p.rain});
       coming={name,options,p,next:stub.next};}
     catch(error){coming=null;console.warn('Acoustic world, getting ready:',error);}
   }
@@ -229,6 +248,7 @@
       if(coming&&coming.name===name&&coming.options===options)place=Object.assign(coming.p,{next:coming.next});else place=plan(name,options);
       coming=null;build();
       if(!was)PB.classicRoom(false);
+      late(place);
       return true;
     }catch(error){failed(error);return false;}
   }
@@ -254,14 +274,19 @@
   /* How strong a sound is a metre away. That is one number for as long as it lasts: from there it falls off as sound does, by
      half for every doubling, and the room gets the same number. `ref` says what kind of thing it is, a small one or one that
      carries, and is set so that at four metres each is as loud as it was before. */
+  /* Everything at once is a good 6 dB louder at life's settings, because what is close is as loud as it would be. So the whole
+     lot is turned down together: otherwise the last stage, which only rounds off peaks, would flatten near and far alike. */
+  const LOUD=.47;
   function strength(s,len=1,lost=1){
-    let k=4*s.ref/(s.ref+3);
+    let k=LOUD*4*s.ref/(s.ref+3);
     /* people raise their voice to whoever is far off, up to a shout, and so does whatever has to be found */
-    if(s.voiceRole&&(s.voiceLane==='script'||s.voiceLane==='hint'||s.priority==='critical')||s.guided>0)k*=clamp(Math.pow(Math.max(1,len/4)/Math.max(.25,lost),.8),1,4);
+    if(s.voiceRole&&(s.voiceLane==='script'||s.voiceLane==='hint'||s.priority==='critical')||s.guided>0)k*=clamp(Math.pow(Math.max(1,len/4)/Math.max(.25,lost),.8),1,s.voiceRole?4:2.5);
+    /* and lower it for whoever is close, by about 1.8 dB for every halving of the way (Pelegrin-Garcia and others 2011, JASA 129, 1981) */
+    if(s.voiceRole)k*=Math.pow(clamp(len/4,.125,1),.3);
     return s.power=k;
   }
   /* what has no way through the world: things on you, in your hand or fixed to your head */
-  const plainly=(s,d)=>(s.power??strength(s))/Math.max(.5,d);
+  const plainly=(s,d)=>(s.power??strength(s,d))/Math.max(.5,d);
   /* the way in for one sound: where it seems to come from, how far it came, what was lost */
   const hear=guard(s=>{
     if(own(s)||phone(s)||place.direct?.(s))return null;
@@ -341,7 +366,7 @@
       /* a bed was recorded with its own room round it. Clothes and breath are a hand's breadth or two from your ears */
       const st=state(s),here=world.here;
       if(s.pan?.echo)world.set(s.pan.echo,here?.soft??1,snap);
-      let g=s.g*s.trim*(s.duck??1)*(s.power??strength(s));
+      let g=s.g*s.trim*(s.duck??1)*(s.power??strength(s,s.fix?Math.hypot(s.x,s.z):4));
       if(phone(s))g*=.04;
       else if(s.voiceLane&&s.voiceLane!=='ambient')g*=1-.42*level.clarity;
       if(s.mode==='world'||s.mode==='bed'||s.voiceLane==='ambient')g*=level.ambience*level.focus;
@@ -586,7 +611,7 @@
   const setRoom=PB.setRoom;
   PB.setRoom=(...a)=>{if(place?.brief&&place.brief!==a.join())place.over=true;setRoom(...a);};
 
-  PB.acoustics={plainly,enter,ready,leave,hear,send,join,end,quiet,frame,rebuild,prepare,
+  PB.acoustics={LOUD,plainly,enter,ready,also,leave,hear,send,join,end,quiet,frame,rebuild,prepare,
     get active(){return !!world;},get place(){return place;},get world(){return world;},
     chapters:CHAPTERS,allowed,places:PLACES,
     /* how much of a footstep the rain hides at a point: 0 none, 1 what steady rain hides. 0 under a roof */

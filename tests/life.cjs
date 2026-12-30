@@ -23,7 +23,7 @@ phone(11,async({page,assert,mode})=>{
         for(const turn of [0,.8,1.57,2.36,3.14,3.93,4.71,5.5]){
           PB.me.h=turn;w?.listener(0,1,turn);await sleep(.3);
           const tap=new AudioWorkletNode(c,'tap'),all=[];tap.port.onmessage=e=>all.push(e.data);PB.mixer.master.connect(tap);await sleep(.05);
-          if(w)w.play(clip,{x:0,z:1-far,y:1.6,g:.15,round:true});else PB.play('slap0',{x:0,z:1-far,y:0,g:.15,ref:1,mode:'poi'});await sleep(Math.min(3,.8+T));PB.mixer.master.disconnect(tap);
+          if(w)w.play(clip,{x:0,z:1-far,y:1.6,g:.15*PB.acoustics.LOUD,round:true});else PB.play('slap0',{x:0,z:1-far,y:0,g:.15,ref:1,mode:'poi'});await sleep(Math.min(3,.8+T));PB.mixer.master.disconnect(tap);
           const sr=c.sampleRate,kl=1-Math.exp(-2*Math.PI*2000/sr),kh=1-Math.exp(-2*Math.PI*500/sr);
           for(const ear of [0,1]){let l=0,q=0;for(const m of all)for(const v of m[ear]){l+=kl*(v-l);q+=kh*(l-q);sum+=(l-q)**2;}}
         }

@@ -29,11 +29,13 @@ PB.epicParts.push(api => {
       // needed; this preserves bounded spatial caches on smaller mobile devices.
       main.sideRoute=main.route;return main;
     }
-    let active=layout(rects),opened=false;
+    let active=layout(rects),opened=false,wider=null;
     const map={};
     for(const k of ['inside','clear','sight','route','sideRoute','zone'])
       map[k]=(...args)=>active[k](...args);
-    map.openAnnex=()=>{if(!opened&&annex.length){opened=true;active=layout([...rects,...annex]);if(PB.map===map)into(map);}return opened;};
+    map.openAnnex=()=>{if(!opened&&annex.length){opened=true;active=map.wider();if(PB.map===map)into(map);}return opened;};
+    // What it will be once opened, so its rooms' echoes can be fetched before anyone is there.
+    if(annex.length)map.wider=()=>wider??=layout([...rects,...annex]);
     Object.defineProperty(map,'annexOpen',{get:()=>opened});
     for(const k of ['rects','zones'])Object.defineProperty(map,k,{get:()=>active[k]});
     return map;
