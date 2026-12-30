@@ -25,8 +25,11 @@
 #define PI 3.14159265358979f
 #define PI_D 3.14159265358979323846
 typedef struct { float d[2]; int from, n; } Dl;
-#define MV 12            /* max active shared directions per echo (dot > 0.72 on 30-pt sphere is <= 6) */
+#define MV 8             /* max active shared directions per echo (dot > 0.72 on 30-pt sphere is <= 6); Echo is 64 bytes */
 typedef struct { float dl, r[3], vw[MV]; unsigned int vmask; unsigned char vi[MV], nw; } Echo;
+#define RPAD 16
+#define RTAIL (2*B+16)
+#define RSZ (RPAD+RING+RTAIL)
 #define N 256
 typedef float f4 __attribute__((vector_size(16)));
 typedef float f4u __attribute__((vector_size(16),aligned(4)));
@@ -35,10 +38,10 @@ typedef int i4 __attribute__((vector_size(16)));
 #define TURN(a,b,c,d) { f4 l=__builtin_shufflevector(a,b,0,4,1,5),m=__builtin_shufflevector(a,b,2,6,3,7),n=__builtin_shufflevector(c,d,0,4,1,5),o=__builtin_shufflevector(c,d,2,6,3,7); a=__builtin_shufflevector(l,n,0,1,4,5); b=__builtin_shufflevector(l,n,2,3,6,7); c=__builtin_shufflevector(m,o,0,1,4,5); d=__builtin_shufflevector(m,o,2,3,6,7); }
 typedef struct { f4 a,b,p,q; } Pz4;
 typedef struct { Pz4 v[N/4]; } Pz; /* the two ears' filters of one sound, as pitches */
-typedef struct { int on, fresh, wr, idle, ver; float far, vel; int still, glide; int held, ci, hi; float vis[6][3], see[6][3]; float ring[3][2*RING], lp1, lp2, p[5], sh[2][2], shz[2], dl[2], h[2][2][B]; Pz c[2]; Echo e[NE]; } Src;
+typedef struct { int on, fresh, wr, idle, ver; float far, vel; int still, glide; int held, ci, hi; float lp1, lp2, p[5], sh[2][2], shz[2], dl[2]; float vis[6][3], see[6][3]; float h[2][2][B]; Pz c[2]; Echo e[NE]; } Src;
 typedef struct { float itd[EL][AZ], h[EL][AZ][T]; } Head;
 typedef struct { f4 a0,a1,d0,d1; } Sinc4;
-static Src S[NS]; static float sinc[SQ+1][SP]; static Sinc4 sinc4[SQ+1];
+static Src S[NS]; static float rings[NS][3][RSZ]; static float sinc[SQ+1][SP]; static Sinc4 sinc4[SQ+1];
 static float V[NV][3]; static f4 Vx[8],Vy[8],Vz[8]; static float vf[2][NV][R]; static int vd[2][NV]; static float bus[2][NG][NV][B], rtail[NG][2*B]; static unsigned int used_mask[2][NG];
 static int deep=24; static float upto[B]; /* 1 to 128 */ static float fs=48000, wall[6]={3,3,3,3,1.8f,1.6f}, goal[6]={3,3,3,3,1.8f,1.6f}, way[6]={3,3,3,3,1.8f,1.6f}, back[6][3], keepA=.09f, keepB=.3f, cA=.91f, cB=.7f, cA2=.8281f, cB2=.49f, sh_b, sh_l, sh_lb, sh_b2, cy=1, sy=0, M[9]={1,0,0,0,1,0,0,0,1}, MR[9]={1,0,0,0,1,0,0,0,1}, headsize=1; static f4 pA, pB, pS; static int ver=1, order=18;
 API Head table[1]; API short pack[EL*AZ*T]; API float packitd[EL*AZ], in[B], out[2*B], gout[NG][2*B];
@@ -178,7 +181,7 @@ API void set_head(float yaw,float pitch,float roll){                      /* tra
   float r[3]={a,0,b},bk[3]={-b,0,a}; float u[3]={0,1,0}, fb[3]={bk[0]*c-u[0]*d*1,-d,bk[2]*c}, uu[3]={bk[0]*d,c,bk[2]*d};
   for(int i=0;i<3;i++){ M[i]=r[i]*e-uu[i]*f; M[3+i]=uu[i]*e+r[i]*f; M[6+i]=fb[i]; } update_MR(); ver++; }
 static void turn(float*p){ float x=p[0],y=p[1],z=p[2]; p[0]=M[0]*x+M[1]*y+M[2]*z; p[1]=M[3]*x+M[4]*y+M[5]*z; p[2]=M[6]*x+M[7]*y+M[8]*z; }
-API int src_new(void){ for(int i=0;i<NS;i++) if(!S[i].on){ memset(&S[i],0,sizeof(Src)); S[i].on=S[i].fresh=1; for(int k=0;k<18;k++) S[i].vis[0][k]=S[i].see[0][k]=1; return i; } return -1; }
+API int src_new(void){ for(int i=0;i<NS;i++) if(!S[i].on){ memset(&S[i],0,sizeof(Src)); memset(rings[i],0,sizeof rings[i]); S[i].on=S[i].fresh=1; for(int k=0;k<18;k++) S[i].vis[0][k]=S[i].see[0][k]=1; return i; } return -1; }
 API void src_free(int i){ if(i>=0&&i<NS) S[i].on=0; }
 
 static void shelf_pair(float d,float lat,float g[2][2]){ /* lat: cosine of angle to right ear (+p[0]/d); left is -lat */
@@ -229,7 +232,6 @@ static void apply_shelf(float*v,float*shz,float sh[2],const float g[2]){
 }
 /* read a ring this many samples ago, gliding; a jump too big to glide is a crossfade */
 static void tap(const float*ring,int wr,float from,float to,float*o){
-  const float*base=ring+RING+wr;
   if(fabsf(to-from)>B*.3f){
     float a[B],b[B]; tap(ring,wr,from,from,a); tap(ring,wr,to,to,b);
     const f4 invB={1.f/B,1.f/B,1.f/B,1.f/B};
@@ -241,7 +243,7 @@ static void tap(const float*ring,int wr,float from,float to,float*o){
     int di=(int)to; float f=(1-(to-di))*SQ; int k=(int)f; f-=k;
     const Sinc4*sc=sinc4+k;
     f4 c0=sc->a0+f*sc->d0, c1=sc->a1+f*sc->d1;
-    const float*p=base-di-1-(SP/2-1);
+    const float*p=ring+((wr-di-1-(SP/2-1))&(RING-1));
     float w0=c0[0],w1=c0[1],w2=c0[2],w3=c0[3],w4=c1[0],w5=c1[1],w6=c1[2],w7=c1[3];
     for(int n=0;n<B;n+=4){
       *(f4u*)(o+n)=L4(p+n)*w0+L4(p+n+1)*w1+L4(p+n+2)*w2+L4(p+n+3)*w3
@@ -249,13 +251,14 @@ static void tap(const float*ring,int wr,float from,float to,float*o){
     }
     return;
   }
-  const float*b0=base-1-(SP/2-1);
+  int di_max=(int)(from>to?from:to)+1;
+  const float*b0=ring+((wr-di_max-1-(SP/2-1))&(RING-1));
   for(int n=0;n<B;n+=4){
     f4 s[4];
     for(int m=0;m<4;m++){
       int nm=n+m;
       float d=from+st*(nm+1); int di=(int)d; float f=(1-(d-di))*SQ; int k=(int)f; f-=k;
-      const float*p=b0+nm-di; const Sinc4*sc=sinc4+k;
+      const float*p=b0+nm+(di_max-di); const Sinc4*sc=sinc4+k;
       s[m]=L4(p)*(sc->a0+f*sc->d0)+L4(p+4)*(sc->a1+f*sc->d1);
     }
     TURN(s[0],s[1],s[2],s[3])
@@ -313,12 +316,12 @@ static void hearing(const float*l0,const float*l1,const float*r0,const float*r1,
 /* one echo: the three rings in the shares that its walls leave */
 #define SHL1(a,b) __builtin_shufflevector(a,b,3,4,5,6)
 #define SHL2(a,b) __builtin_shufflevector(a,b,2,3,4,5)
-static void mix(Src*s,Echo*e,float from,float to,const float*r,float*o){ float far=fabsf(to-from);
+static void mix(const float*rg0,const float*rg1,const float*rg2,int wr,Echo*e,float from,float to,const float*r,float*o){ float far=fabsf(to-from);
   const float*k=e->r;
-  const float*r0=s->ring[0]+RING+s->wr,*r1=s->ring[1]+RING+s->wr,*r2=s->ring[2]+RING+s->wr;
   if(far<1.2f||far>B*.3f){ /* a slide of under a sample a block, which is anyone walking, is a fade from how it was to how it will be: the same sound to within a hair, four samples at a time, all three rings at once. So is a jump */
     int di=(int)to,dj=(int)from; float f=to-di,fm=1-f,g=from-dj,gm=1-g;
-    const float*p0=r0-di,*p1=r1-di,*p2=r2-di;
+    int offp=(wr-di)&(RING-1);
+    const float*p0=rg0+offp,*p1=rg1+offp,*p2=rg2+offp;
     int one=(r[1]==0&&r[2]==0&&k[1]==0&&k[2]==0);
     int same=far<1e-4f&&!memcmp(r,k,sizeof e->r);
     if(same){
@@ -382,7 +385,8 @@ static void mix(Src*s,Echo*e,float from,float to,const float*r,float*o){ float f
       return;
     }
     if(di==dj+1){ /* q = p + 1: q[n] = p[n+1], q[n-1] = p[n] */
-      const float*q0=p0+1,*q1=p1+1,*q2=p2+1;
+      int offq=(wr-dj)&(RING-1);
+      const float*q0=rg0+offq,*q1=rg1+offq,*q2=rg2+offq;
       if(one){
         float a0=r[0]*fm,b0=r[0]*f,c0=k[0]*gm,d0=k[0]*g; f4 v0=L4(q0-4);
         for(int n=0;n<B;n+=4){
@@ -404,7 +408,8 @@ static void mix(Src*s,Echo*e,float from,float to,const float*r,float*o){ float f
       }
       return;
     }
-    const float*q0=r0-dj,*q1=r1-dj,*q2=r2-dj;
+    int offq=(wr-dj)&(RING-1);
+    const float*q0=rg0+offq,*q1=rg1+offq,*q2=rg2+offq;
     if(one){
       float a0=r[0]*fm,b0=r[0]*f,c0=k[0]*gm,d0=k[0]*g;
       f4 vp0=L4(p0-4),vq0=L4(q0-4);
@@ -428,6 +433,9 @@ static void mix(Src*s,Echo*e,float from,float to,const float*r,float*o){ float f
     return;
   }
   /* SIMD gliding delay: |st| <= 0.3, so across 4 samples di changes by at most +-1 */
+  int di_max=(int)(from>to?from:to)+1;
+  int off0=(wr-di_max)&(RING-1);
+  const float*r0=rg0+off0,*r1=rg1+off0,*r2=rg2+off0;
   float st=(to-from)/B;
   float a0=k[0],u0=(r[0]-a0)/B,a1=k[1],u1=(r[1]-a1)/B,a2=k[2],u2=(r[2]-a2)/B;
   int one=(a1==0&&r[1]==0&&a2==0&&r[2]==0);
@@ -436,14 +444,14 @@ static void mix(Src*s,Echo*e,float from,float to,const float*r,float*o){ float f
       for(int n=0;n<B;n+=4){
         f4 vnn=L4(upto+n), vd=from+st*vnn, g0=a0+u0*vnn;
         int di0=(int)vd[0], di3=(int)vd[3];
+        const float*p0=r0+n+(di_max-di0);
         if(di0==di3){
-          f4 vf=vd-(float)di0; const float*p0=r0+n-di0;
+          f4 vf=vd-(float)di0;
           *(f4u*)(o+n)=(L4(p0)*(1.f-vf)+L4(p0-1)*vf)*g0;
         } else {
           i4 vdi=__builtin_convertvector(vd,i4);
           f4 vf=vd-__builtin_convertvector(vdi,f4);
           i4 mask=(vdi==(i4){di0,di0,di0,di0});
-          const float*p0=r0+n-di0;
           f4 v0=L4(p0), vm1=L4(p0-1), vm2=L4(p0-2);
           f4 cur=(f4)(((i4)v0&mask)|((i4)vm1&~mask));
           f4 prv=(f4)(((i4)vm1&mask)|((i4)vm2&~mask));
@@ -454,14 +462,14 @@ static void mix(Src*s,Echo*e,float from,float to,const float*r,float*o){ float f
       for(int n=0;n<B;n+=4){
         f4 vnn=L4(upto+n), vd=from+st*vnn, g0=a0+u0*vnn;
         int di0=(int)vd[0], di3=(int)vd[3];
+        const float*p0=r0+n+(di_max-di0);
         if(di0==di3){
-          f4 vf=vd-(float)di0; const float*p0=r0+n-di0;
+          f4 vf=vd-(float)di0;
           *(f4u*)(o+n)=(L4(p0)*(1.f-vf)+L4(p0-1)*vf)*g0;
         } else {
           i4 vdi=__builtin_convertvector(vd,i4);
           f4 vf=vd-__builtin_convertvector(vdi,f4);
           i4 mask=(vdi==(i4){di0,di0,di0,di0});
-          const float*p0=r0+n-di0;
           f4 vp1=L4(p0+1), v0=L4(p0), vm1=L4(p0-1);
           f4 cur=(f4)(((i4)v0&mask)|((i4)vp1&~mask));
           f4 prv=(f4)(((i4)vm1&mask)|((i4)v0&~mask));
@@ -476,7 +484,7 @@ static void mix(Src*s,Echo*e,float from,float to,const float*r,float*o){ float f
       f4 vnn=L4(upto+n), vd=from+st*vnn;
       f4 g0=a0+u0*vnn, g1=a1+u1*vnn, g2=a2+u2*vnn;
       int di0=(int)vd[0], di3=(int)vd[3];
-      int idx=n-di0;
+      int idx=n+(di_max-di0);
       const float*p0=r0+idx,*p1=r1+idx,*p2=r2+idx;
       if(di0==di3){
         f4 vf=vd-(float)di0, vfm=1.f-vf;
@@ -500,7 +508,7 @@ static void mix(Src*s,Echo*e,float from,float to,const float*r,float*o){ float f
       f4 vnn=L4(upto+n), vd=from+st*vnn;
       f4 g0=a0+u0*vnn, g1=a1+u1*vnn, g2=a2+u2*vnn;
       int di0=(int)vd[0], di3=(int)vd[3];
-      int idx=n-di0;
+      int idx=n+(di_max-di0);
       const float*p0=r0+idx,*p1=r1+idx,*p2=r2+idx;
       if(di0==di3){
         f4 vf=vd-(float)di0, vfm=1.f-vf;
@@ -539,9 +547,10 @@ static void spread_const(float (*bg)[B],const float*tmp,const unsigned char*vi,c
   }
   for(;j<nw;j++){ float*o=bg[vi[j]],a=vw[j]; for(int n=0;n<B;n+=4) *(f4u*)(o+n)+=L4(tmp+n)*a; }
 }
-static void mix_spread_still(const Src*s,const Echo*e,float (*bg)[B]){
+static void mix_spread_still(const float*rg0,const float*rg1,const float*rg2,int wr,const Echo*e,float (*bg)[B]){
   int di=(int)e->dl; float f=e->dl-di, fm=1-f;
-  const float*p0=s->ring[0]+RING+s->wr-di,*p1=s->ring[1]+RING+s->wr-di,*p2=s->ring[2]+RING+s->wr-di;
+  int off=(wr-di)&(RING-1);
+  const float*p0=rg0+off,*p1=rg1+off,*p2=rg2+off;
   const float k0=e->r[0],k1=e->r[1],k2=e->r[2];
   int one=(k1==0&&k2==0), nw=e->nw;
   const unsigned char*vi=e->vi; const float*vw=e->vw;
@@ -634,28 +643,48 @@ static void spread_fade(float (*bg)[B],const float*tmp,const unsigned char*oi,co
 API int run(int id,int group,int half,int silent,float x,float y,float z,float echo,float width,float travel){
   if(id<0||id>=NS){ memset(out,0,sizeof out); return 0; }
   Src*s=&S[id]; s->idle=silent?s->idle+1:0; if(s->idle>RING/B){ memset(out,0,sizeof out); return 0; } group&=NG-1; half&=1;
-  static const float zero[B]; const float*x0=silent?zero:in;
+  float*rg0=rings[id][0]+RPAD,*rg1=rings[id][1]+RPAD,*rg2=rings[id][2]+RPAD;
   {
     int wr=s->wr;
-    float*r0a=s->ring[0]+wr,*r0b=r0a+RING,*r1a=s->ring[1]+wr,*r1b=r1a+RING,*r2a=s->ring[2]+wr,*r2b=r2a+RING;
+    float*r0a=rg0+wr,*r1a=rg1+wr,*r2a=rg2+wr;
     float q=s->lp1, r=s->lp2;
-    const f4 kB={keepB,keepB,keepB,keepB}, kA={keepA,keepA,keepA,keepA}, eps={1e-20f,1e-20f,1e-20f,1e-20f};
-    const f4 z4={0,0,0,0}, s1B={0,cB,0,cB}, s2B={0,0,cB,cB2}, s1A={0,cA,0,cA}, s2A={0,0,cA,cA2};
-    for(int n=0;n<B;n+=4){
-      f4 vx=L4(x0+n);
-      *(f4u*)(r0a+n)=vx; *(f4u*)(r0b+n)=vx;
-      f4 uB=vx*kB+eps;
-      f4 tB=uB+s1B*__builtin_shufflevector(z4,uB,0,4,0,6);
+    const f4 z4={0,0,0,0}, eps={1e-20f,1e-20f,1e-20f,1e-20f};
+    const f4 s1B={0,cB,0,cB}, s2B={0,0,cB,cB2}, s1A={0,cA,0,cA}, s2A={0,0,cA,cA2};
+    if(silent){
+      f4 tB=eps+s1B*__builtin_shufflevector(z4,eps,0,4,0,6);
       f4 wB=tB+s2B*__builtin_shufflevector(z4,tB,0,0,5,5);
-      f4 yB=wB+pB*q; q=yB[3];
-      *(f4u*)(r1a+n)=yB; *(f4u*)(r1b+n)=yB;
-      f4 uA=vx*kA+eps;
-      f4 tA=uA+s1A*__builtin_shufflevector(z4,uA,0,4,0,6);
+      f4 tA=eps+s1A*__builtin_shufflevector(z4,eps,0,4,0,6);
       f4 wA=tA+s2A*__builtin_shufflevector(z4,tA,0,0,5,5);
-      f4 yA=wA+pA*r; r=yA[3];
-      *(f4u*)(r2a+n)=yA; *(f4u*)(r2b+n)=yA;
+      for(int n=0;n<B;n+=4){
+        *(f4u*)(r0a+n)=z4;
+        f4 yB=wB+pB*q; q=yB[3]; *(f4u*)(r1a+n)=yB;
+        f4 yA=wA+pA*r; r=yA[3]; *(f4u*)(r2a+n)=yA;
+      }
+    } else {
+      const f4 kB={keepB,keepB,keepB,keepB}, kA={keepA,keepA,keepA,keepA};
+      for(int n=0;n<B;n+=4){
+        f4 vx=L4(in+n);
+        *(f4u*)(r0a+n)=vx;
+        f4 uB=vx*kB+eps;
+        f4 tB=uB+s1B*__builtin_shufflevector(z4,uB,0,4,0,6);
+        f4 wB=tB+s2B*__builtin_shufflevector(z4,tB,0,0,5,5);
+        f4 yB=wB+pB*q; q=yB[3];
+        *(f4u*)(r1a+n)=yB;
+        f4 uA=vx*kA+eps;
+        f4 tA=uA+s1A*__builtin_shufflevector(z4,uA,0,4,0,6);
+        f4 wA=tA+s2A*__builtin_shufflevector(z4,tA,0,0,5,5);
+        f4 yA=wA+pA*r; r=yA[3];
+        *(f4u*)(r2a+n)=yA;
+      }
     }
     s->lp1=q; s->lp2=r;
+    if(wr<2*B){
+      memcpy(r0a+RING,r0a,B*4); memcpy(r1a+RING,r1a,B*4); memcpy(r2a+RING,r2a,B*4);
+    } else if(wr==2*B){
+      memcpy(r0a+RING,r0a,16*4); memcpy(r1a+RING,r1a,16*4); memcpy(r2a+RING,r2a,16*4);
+    } else if(wr==RING-B){
+      memcpy(rg0-RPAD,r0a+B-RPAD,RPAD*4); memcpy(rg1-RPAD,r1a+B-RPAD,RPAD*4); memcpy(rg2-RPAD,r2a+B-RPAD,RPAD*4);
+    }
   }
   /* the distance used for travel time glides, because games move things in steps and steps would warble */
   float go=travel*sqrtf(x*x+y*y+z*z), off=go-s->far, dt=B/fs; if(s->fresh||fabsf(off)>12){ s->far=go; s->vel=0; off=0; } else { s->vel+=dt*25*(25*off-2*s->vel); s->far+=dt*s->vel; }
@@ -678,7 +707,7 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
     for(int c=0;c<2;c++){
       float to=still?s->dl[c]:base+fly+(c?-t:t)*.5f;
       if(first){ s->dl[c]=to; memcpy(s->sh[c],g[c],8); }
-      float*v=s->h[c][hcur]; tap(s->ring[0],s->wr,s->dl[c],to,v); s->dl[c]=to;
+      float*v=s->h[c][hcur]; tap(rg0,s->wr,s->dl[c],to,v); s->dl[c]=to;
       if(g[c][0]!=1||g[c][1]!=1||s->sh[c][0]!=1||s->sh[c][1]!=1) apply_shelf(v,&s->shz[c],s->sh[c],g[c]);
       else s->shz[c]=0;
     }
@@ -760,7 +789,7 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
       rr[0]=g*c3[2]; rr[1]=g*(c3[1]-c3[2]); rr[2]=g*(c3[0]-c3[1]);
       if(first) memcpy(e->r,rr,sizeof rr);
       if(g||e->r[0]||e->r[1]||e->r[2]){
-        float tmp[B]; mix(s,e,(first||e->dl==0)?to:e->dl,to,rr,tmp);
+        float tmp[B]; mix(rg0,rg1,rg2,s->wr,e,(first||e->dl==0)?to:e->dl,to,rr,tmp);
         if(same_w){ um|=e->vmask; spread_const(bg,tmp,e->vi,e->vw,e->nw); }
         else if(first){ um|=nmask; spread_const(bg,tmp,wi,ww,nw); }
         else if(e->vmask==nmask){ um|=nmask; spread_fade_same(bg,tmp,wi,e->vw,ww,nw); }
@@ -771,7 +800,7 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
     used_mask[half][group]|=um; }
   else {
     float (*bg)[B]=bus[half][group]; unsigned int um=0;
-    for(int i=0;i<NE;i++){ Echo*e=&s->e[i]; if(!e->r[0]&&!e->r[1]&&!e->r[2]) continue; um|=e->vmask; mix_spread_still(s,e,bg); }
+    for(int i=0;i<NE;i++){ Echo*e=&s->e[i]; if(!e->r[0]&&!e->r[1]&&!e->r[2]) continue; um|=e->vmask; mix_spread_still(rg0,rg1,rg2,s->wr,e,bg); }
     used_mask[half][group]|=um;
   }
   s->wr=(s->wr+B)&(RING-1); return 1;
