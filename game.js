@@ -4484,16 +4484,16 @@ PB.epicOrder=EPIC_ORDER;PB.epicChapters=SC.slice(11).map((v,i)=>({scene:i+11,id:
    shut and the words ignored, so no two places next to each other share an air. tests/places.py checks it.
    The Lantern House (4) and the crypt (5) only have the one under GROUND. */
 const AIR={
-  0:{'Buried schoolroom':['lw_vault',.10,1,.7],'Low schoolroom':['draft',.16,.8,.5],'Tiled washroom':['chapel_drops',.5,1.25,.3],'Stone stairwell':['wind',.15,.75,.3],
-    'Music room':['ep_rope',.12,.8,.3],'Long classroom':['ward_clock',.22,.8,.3],'Cloakroom':[null,0,1,.08],'Swimming bath':['ep_flood_amb',.26,1.3,.4],'Linen store':[null,0,1,.05],
-    'Assembly hall':['nave',.13,.8,.3],'Listening booth':['tapehiss',.10,1,.1],'School corridor':['draft',.2,1.2,.4],'Punishment room':[null,0,1,.05]},
+  0:{'Buried schoolroom':['lw_vault',.045,1,.7],'Low schoolroom':['draft',.072,.8,.5],'Tiled washroom':['chapel_drops',.225,1.25,.3],'Stone stairwell':['wind',.068,.75,.3],
+    'Music room':['ep_rope',.054,.8,.3],'Long classroom':['ward_clock',.099,.8,.3],'Cloakroom':[null,0,1,.08],'Swimming bath':['ep_flood_amb',.117,1.3,.4],'Linen store':[null,0,1,.05],
+    'Assembly hall':['nave',.059,.8,.3],'Listening booth':['tapehiss',.045,1,.1],'School corridor':['draft',.09,1.2,.4],'Punishment room':[null,0,1,.05]},
   20:{'Fallen pump hall':['lw_crypt',.14,.9,1],'Boiler house':['pipe_steam',.10,.55,.5],'Fallen passage':[null,0,1,.25],'Site office':['lw_vault',.05,1.4,.35],'Way out':['draft',.2,.9,.5],'Yard':['wind',.2,1.1,1]},
   11:{'Narrow sluice walkway':['cistern_run',.2,.9,.45],'Low service bay':['yard_lift',.15,.7,.15],'Overflow inspection passage':['draft',.3,.7,.08],'Pump floor':['air_turbine',.34,.8,.2]},
   12:{'Open station island':['ep_rail_amb',.42,.9,.25],'Covered ticket bay':['lw_vault',.10,1.3,.2],'Covered maintenance spur':['ep_rope',.13,.8,.25],'Open platform':['tower_air',.2,.8,.7]},
   2:{'Covered passage':['draft',.22,.8,.25],'Cart workshop':['lw_cart',.24,.9,.08],'Courtyard':['wind',.17,.9,.45],'Forgotten archive':['lw_vault',.12,1,.1],
     'Disused listening post':['ep_comms_static',.07,.8,.15],'Workers’ memorial':[null,0,1,.35],'Covered works passage':['cistern_run',.13,.8,.2]},
   3:{'Arcade entrance':['lw_market',.10,1,.35],'Receiver alcove':['ep_comms_static',.07,1,.2],'Machine workshop':['toolbox',.16,1,.3]},
-  13:{'The pass desk':['radio_hiss',.75,1,.6],'The waiting bench':['radio_hiss',.5,1,.15],'Lined receiver recess':['radio_hiss',1,1,.2],'A quiet listening booth':['radio_hiss',.6,1.12,.5],'':['radio_hiss',.7,1,.7]},
+  13:{'The pass desk':['radio_hiss',.42,1,.6],'The waiting bench':['radio_hiss',.3,1,.15],'Lined receiver recess':['radio_hiss',.55,1,.2],'A quiet listening booth':['radio_hiss',.35,1.12,.5],'':['radio_hiss',.4,1,.7]},
   14:{'The rotunda':['nave',.12,1.15,.2],'Dry registry':['last_spool',.12,1,.6],'Ledger stacks':['wind',.14,1.3,.12],'Dispatch annex':['ep_factory',.10,1.2,.4],'Staff passage':['draft',.2,1,.2],'Registry corridors':['ward_clock',.10,.6,1]},
   15:{'Service grate':['lw_market',.12,1,.4],'Maintenance bypass':['ep_rope',.14,1,.2],'Drain cistern':['cistern_run',.22,.8,.5],'Submerged intake':['ep_flood_amb',.28,.6,.5],'Pump galleries':['ep_waterpump',.46,.8,.45],'Iron catwalk':['wind',.42,1.1,.3]},
   5:{'Foot of the stairs':['draft',.16,.7,1],'Bone store':[null,0,1,.3],'Long ossuary':['lw_crypt',.26,.9,1]},
@@ -4506,11 +4506,19 @@ for(const [i,places] of Object.entries(AIR)){const prior=SC[i].need,names=Object
 /* Lines the sound report could not make out over what is going on around them. */
 for(const id of ['nr_door_private','nr_price_help','nr_les_two','nr_les_four','nr_les_finn','nr_yard_call','nr_slater_match','nr_slater_estimate','nr_slater_sharp','dr_crypt_gate','nr_flood_blood','dc_tower_testimony','nm_church_exit','l3','epc_b16','nu_c_mother','nc_w_door','epd03','seal_mark','n3c_tower_flag','nb_r05','nb_r09','da_f_chart1','nr_flood_stuck','nr_les_finn','dc_tower_testimony','nr_slater_nobody','nb_r06','nb_w09','nr_shaft_hatch','d1','nc_w_keep','nf_cap_tune','nf_learn_done','nu_v_enter','nu_k_entry','nu_c_husk_pro','nr_hand_back','epc_t11','av_epc_t11_1','av_epc_t11_2','epc_t19','l4','m1','e2','epc_h2','nf_hand_water','nc_w_false_one'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.4);
 for(const id of ['da_near','nr_cover_train','nb_c_tap','nb_w10','nu_c_run','nr_shaft_echo','nr_shaft_hatch','epc_b27','nb_r05','nr_yard_guard','nb_r09','epc_t19'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.25);
-for(const [id,k] of Object.entries({fi_nm_church_threshold:1.35,epc_t11:1.4,epc_t12:1.4,nu_c_mother:.8,nu_c_husk_mum:.8,nu_c_tradeoff:.8,nu_c_choose:.8,nr_slater_nobody:1.4,nr_stall_lost:1.4,n4f_cap_mix:1.4,nr_stall_brother:1.7,nr_hand_back:1.3,nf_hand_scrape:1.3,nf_hand_ask:1.7,nf_charlie_stair:2.2,epc_h13:2.4,nr_flood_stuck:2.4,e2:1.5,nf_hand_rail:2.1,nf_hand_load:1.6,epc_h9:1.8,e4:1.8,epc_h17:1.3,n3f_hand_action:1.6,n3f_hand_reply:1.2,nf_hand_thirst:1.6,nf_hand_just:1.35,nf_hand_before:1.4,c2:1.25,nr_credit_full:1.2,c6:1.25}))PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*k);
+/* He is shouting across a yard, not talking, and a shout is far louder than talk. */
+for(const id of ['fn_beam','fn_water','fn_call1','fn_call2','fn_call3','fn_off'])PB.voiceTrim[id]=1.5;
+for(const [id,k] of Object.entries({fi_nm_church_threshold:1.7,nr_owl_question:1.3,nr_door_password:1.2,epc_t11:1.4,epc_t12:1.4,nu_c_mother:.8,nu_c_husk_mum:.8,nu_c_tradeoff:.8,nu_c_choose:.8,nr_slater_nobody:1.4,nr_stall_lost:1.4,n4f_cap_mix:1.4,nr_stall_brother:1.7,nr_hand_back:1.3,nf_hand_scrape:1.3,nf_hand_ask:1.7,nf_charlie_stair:2.2,epc_h13:2.4,nr_flood_stuck:2.4,e2:1.5,nf_hand_rail:2.1,nf_hand_load:1.6,epc_h9:1.8,e4:1.8,epc_h17:1.3,n3f_hand_action:1.6,n3f_hand_reply:1.2,nf_hand_thirst:1.6,nf_hand_just:1.35,nf_hand_before:1.4,c2:1.25,nr_credit_full:1.2,c6:1.25}))PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*k);
+/* People raise their voices where it is loud, without thinking (Lombard 1911; about half a decibel for each one of noise). Only
+   whoever is really there: a tape or a voice on the radio was spoken somewhere else. By chapter. */
+const RAISED={3:1.2,10:1.25,11:1.25,12:1.15,15:1.35,17:1.15};
+PB.raised=v=>v.voiceRole==='tape'||v.voiceRole==='ear'||v.radio||v.voiceLane==='ambient'?1:RAISED[S.scene]??1;
 /* One steady sound under each part of the story, made by pass10/airs.py and used nowhere else. It never stops, so a few
    seconds of any chapter say which one it is. [sound, level]; the rooms above change what is laid over it. */
-const GROUND={0:['school',.7],2:['street',.5],5:['tombs',1.15],20:['rubble',.5],11:['sluice',.7],21:['night',.65],12:['rail',.5],3:['arcade',.45],13:['radio',.85],4:['organ',.42],14:['clerks',.5],15:['turbine',.65],
-  6:['gears',.35],22:['groan',.55],19:['breath',.8],7:['locks',.8],17:['howl',.66],18:['wires',.62],8:['rain',.4],10:['alarm',.7],9:['fan',.42]},SHARED=.55;
+// Nothing is turned down while somebody speaks, so each is set against a voice as the real place would be: an empty building
+// some 15 to 20 dB under somebody a step or two away, and machinery and water nearer.
+const GROUND={0:['school',.23],2:['street',.36],5:['tombs',.8],20:['rubble',.32],11:['sluice',.52],21:['night',.65],12:['rail',.42],3:['arcade',.34],13:['radio',.48],4:['organ',.21],14:['clerks',.4],15:['turbine',.5],
+  6:['gears',.35],22:['groan',.42],19:['breath',.7],7:['locks',.58],17:['howl',.55],18:['wires',.55],8:['rain',.34],10:['alarm',.52],9:['fan',.32]},SHARED=.55;
 /* Where wardens patrol the Lantern House the organ drops to four tenths. Louder, it hid their footsteps. */
 /* Where the chapter's own sound is shut out, or nearly. Everywhere else it carries on. */
 const HUSH={'Three doors':.08,'Entrance gallery':.46,'Great nave':.46,'Side chapel':.46,'Stair gallery':.46,'Dry service conduit':.08,'Padded hall':.1,'Punishment room':.12,'Linen store':.15,'Cloakroom':.25,'Listening booth':.3,'Safe chamber':.75,'Lined receiver recess':.4,'Dry registry':.7,
@@ -4528,7 +4536,7 @@ function wallsNear(){
 /* Something that happens now and then in one part of the story and nowhere else, off beyond the walls, so that a place is known
    by more than its hum. [sounds, seconds between, how far off, level, height, speed]. Never while somebody listens for you,
    while anybody speaks, or while you hold Listen. */
-const PASSING={10:[['siren'],[9,15],30,.5,5,.86],11:[['ep_valve_clunk'],[8,14],17,.85,-2,.72],13:[['radio_open','talk_button0','radio_cut'],[7,13],9,.55,0,.94],17:[['worker_knock0','worker_knock1'],[4,9],13,.6,1,1.5],19:[['ward_gate'],[7,12],19,.95,0,.8]};
+const PASSING={10:[['siren'],[3,6],30,.55,5,.86],11:[['ep_valve_clunk'],[8,14],17,.85,-2,.72],13:[['radio_open','talk_button0','radio_cut'],[7,13],9,.55,0,.94],17:[['worker_knock0','worker_knock1'],[4,9],13,.6,1,1.5],19:[['ward_gate'],[7,12],19,.95,0,.8]};
 for(const [i,[names]] of Object.entries(PASSING)){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),...names])];}
 function passingOf(i){
   const p=PASSING[i];if(!p)return;const [names,gap,far,g,y,rate]=p,side=Math.random()*6.28;let due=now()+rnd(3,6),last=null,low=false;
@@ -4537,8 +4545,9 @@ function passingOf(i){
     const said=activeSpeech().some(v=>v.voiceLane==='script'||v.voiceLane==='hint');
     if(last&&!last.dead&&said!==low){low=said;last.fade(g*(low?1-.7*PB.giving():1),low?.15:.8);}
     if(said){due=Math.max(due,t+.8);return;}
-    if(t<due||S.between||S.mode!=='walk'&&i!==10||S.world?.quiet||PB.focus>.12||PB.zoomOn)return;
-    due=t+rnd(...gap);low=false;const a=side+rnd(-.5,.5);last=fx(pick(names),{x:me.x+Math.sin(a)*far,z:me.z-Math.cos(a)*far,y,g,ref:6,wet:.5,mode:'poi',skipMap:true,rate:rate*rnd(.95,1.05)});
+    if(t<due||S.between||S.mode!=='walk'||S.world?.quiet||PB.focus>.12||PB.zoomOn)return;
+    due=t+rnd(...gap)+(i===10?6:0);low=false;const a=side+rnd(-.5,.5);last=fx(pick(names),{x:me.x+Math.sin(a)*far,z:me.z-Math.cos(a)*far,y,g,ref:6,wet:.5,mode:'poi',skipMap:true,rate:rate*rnd(.95,1.05)});
+    if(i===10){const s=last;wait(6).then(()=>{if(!s.dead&&!s.stopping)s.stop(2);}).catch(()=>{});}   // one turn of it, and it winds down
   });
 }
 function airOf(i){

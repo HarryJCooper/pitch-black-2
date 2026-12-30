@@ -188,7 +188,7 @@ PB.epicParts.push(api=>{
   }
   async function record(q,i){
     const w=S.world;
-    await say(q.statement,{fix:true,x:.35,z:-.62,g:1.12,wet:.025});
+    await say(q.statement,{fix:true,x:0,z:-.7,g:1.12,wet:.025});
     w.phase='evidence';w.stage=i;
     const r=w.record={first:q.first,second:q.second,played:[],misses:0,reference:null,isolated:false};
     const expected=q.events.indexOf(q.first)<q.events.indexOf(q.second)?'L':'R';

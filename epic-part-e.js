@@ -45,11 +45,11 @@ PB.epicParts.push(api=>{
       // One room, one sound. Walk to it and touch it.
       await enter([[-4.2,4.2,-6,3]],step('Buried schoolroom','wood',[.66,.34,2500,.014]));
       w.phase='wake';w.lesson=0;
-      const clock=play('ep_clockwork',{...MACHINE,g:.95,ref:4,wet:.2,loop:true});
+      const clock=play('ep_clockwork',{...MACHINE,g:.5,ref:4,wet:.2,loop:true});
       setConfirmGoal(MACHINE,1.7,'da_near');S.nav={...MACHINE};S.goalCall={name:'ep_clockwork',rate:1,loop:true};S.replayAction=guide(map,()=>MACHINE);mode('walk');
       await until(()=>{if(confirmArrival(MACHINE,1.7,map,'da_near'))return true;take('I');return false;});
       free=false;mode('none');S.goal=null;clock.stop(.4);
-      fx('cylinder_set',{...MACHINE,g:.9,ref:3});await wait(1.05);machine=play('cylinder_spin',{...MACHINE,g:.36,ref:3,wet:.15,loop:true,skipMap:true});await wait(.6);
+      fx('cylinder_set',{...MACHINE,g:.9,ref:3});await wait(1.05);machine=play('cylinder_spin',{...MACHINE,g:.2,ref:3,wet:.15,loop:true,skipMap:true});await wait(.6);
       w.lesson=1;S.aid='nr_les_one';await say('nr_les_one',teacher());await say('nr_les_school');
 
       // Lesson one. Two doors, a bell behind each. One is open. One has a screen across it.
@@ -57,7 +57,7 @@ PB.epicParts.push(api=>{
       for(let r=0;r<ROOMS.length;r++){
         const [name,surface,room]=ROOMS[r],clear=Math.random()<.5?-1:1;w.phase='clear';w.round=r+1;w.clear=clear;
         await enter([[-4.2,4.2,-5.6,3],[-3.6,-1.4,-11,-5],[1.4,3.6,-11,-5]],step(name,surface,room));
-        machine.x=0;machine.z=2.4;machine.g=.16;
+        machine.x=0;machine.z=2.4;machine.g=.1;
         const door={x:clear*2.5,z:-8.2};S.goal=door;S.nav=null;S.goalCall=null;
         let next=now()+.5,side=-1,heard=0;
         const bells=tick((dt,t)=>{if(S.mode!=='walk'||t<next||PB.focus>.2)return;next=t+1.75;const open=side===clear;heard++;
@@ -171,7 +171,7 @@ PB.epicParts.push(api=>{
       {name:'Fallen pump hall',test:()=>true,surface:'stone',stepWet:.5,room:HALL}],map=acousticMap(rects,zones);
     await prep(map,{rain:.4,map:undefined});PB.map=map;PB.acoustics?.enter('ground-map',spot(map));const w=S.world={part:'e',phase:'wake',near:null,found:[],water:true};
     S.saved=false;store.set('saved',false);put(0,2.4);PB.setRoom(...HALL);PB.tone(20000,.01);
-    const main=play('ns5_water_steady',{x:5.6,z:-6.6,g:1.5,ref:4.2,wet:.4,loop:true}),spray=play('ep_waterpump',{x:5.6,z:-6.6,y:-.6,g:.45,ref:4,wet:.35,loop:true});
+    const main=play('ns5_water_steady',{x:5.6,z:-6.6,g:1.1,ref:4.2,wet:.4,loop:true}),spray=play('ep_waterpump',{x:5.6,z:-6.6,y:-.6,g:.45,ref:4,wet:.35,loop:true});
     const fire=play('fire',{x:-6,z:-20,g:.7,ref:5,wet:.12,loop:true}),sky=play('wind',{x:2,z:-30,y:6,g:.5,ref:9,wet:.05,loop:true}),alarm=play('siren',{x:30,z:-70,y:8,g:.8,ref:12,wet:.5,loop:true});
     const RADIO={id:'radio',x:-6,z:-11.8},WHEEL={id:'wheel',x:-16.4,z:-6.6},SHAUN={x:15.2,z:-10.2},FINN={x:14.2,z:-9.4},HATCH={x:9,z:-35.4};
     const set=play('ep_comms_static',{x:RADIO.x,z:RADIO.z,g:.34,ref:3,wet:.12,loop:true});
@@ -185,7 +185,7 @@ PB.epicParts.push(api=>{
       if(t>settle){settle=t+rnd(5,10);const s=pick([['lw_creak',-4,-6,4],['ep_platform_creak',4,2,3],['lw_grit',-13,-3,3]]);fx(s[0],{x:s[1],z:s[2],y:s[3],g:.5,ref:5,wet:.5});}
       if(t>drip){drip=t+rnd(1.7,3.4);fx(pick(['drip0','drip1']),{x:-13,z:-7,y:-1,g:.6,ref:4,wet:.6});}
       // Finn, always there to be heard: the tin on his belt with one coin in it, going as he shakes, and the beam he is under.
-      if(holding&&t>tin){tin=t+rnd(.75,1.35);fx('tin_jostle'+pick([0,1,2]),{x:FINN.x,z:FINN.z,y:-.5,g:1.15,ref:4.6,wet:.3,mode:'poi',guide:true});}
+      if(holding&&t>tin&&PB.focus<.3){tin=t+rnd(.75,1.35);fx('tin_jostle'+pick([0,1,2]),{x:FINN.x,z:FINN.z,y:-.5,g:1.15,ref:4.6,wet:.3,mode:'poi',guide:true});}
       if(holding&&t>strain){strain=t+rnd(7,12);fx('ep_platform_creak',{x:SHAUN.x,z:SHAUN.z,y:1.4,g:1,ref:5,wet:.3});fx(pick(['timber0','timber1','timber2']),{x:SHAUN.x,z:SHAUN.z,y:-1,g:.6,ref:4,wet:.2});}
       if(holding&&t>air&&!w.water){air=t+rnd(8,12);fx('worker_air',{x:SHAUN.x,z:SHAUN.z,y:-1.2,g:.9,ref:4,wet:.1});}
       if(w.water&&t>rattle){rattle=t+rnd(2.6,4);fx('rattle',{x:WHEEL.x,z:WHEEL.z,g:.9,ref:4.2,wet:.4,guide:true});}
@@ -197,7 +197,7 @@ PB.epicParts.push(api=>{
     const found=async id=>{
       free=false;mode('none');w.found.push(id);w.near=null;const s=S.surveyLandmarks.find(x=>x.id===id);if(s)s.found=true;
       if(id==='wheel'){
-        for(let i=0;i<3;i++){fx('ns3_wheel_ratchet',{x:WHEEL.x,z:WHEEL.z,g:1,ref:3,wet:.3,rate:1-.05*i});main.fade(1.5-.45*(i+1),.4);main.speed(1-.18*(i+1),.3);await wait(.72);}
+        for(let i=0;i<3;i++){fx('ns3_wheel_ratchet',{x:WHEEL.x,z:WHEEL.z,g:1,ref:3,wet:.3,rate:1-.05*i});main.fade(1.1-.33*(i+1),.4);main.speed(1-.18*(i+1),.3);await wait(.72);}
         w.water=false;main.stop(.6);spray.stop(.9);await wait(1.2);
       }else if(id==='radio'){
         set.fade(.12,.3);fx('radio_open',{x:RADIO.x,z:RADIO.z,g:.7,ref:3});await wait(.7);await say('nr_yard_order',{x:RADIO.x,z:RADIO.z,g:1.5,ref:4,radio:true});set.stop(.3);fx('radio_cut',{x:RADIO.x,z:RADIO.z,g:.6,ref:3});await wait(.5);

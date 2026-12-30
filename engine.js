@@ -549,7 +549,7 @@ class Src {
     if(origin&&(!origin.input||origin.dead||origin.stopping)){this.dur=0;this.dead=true;return;}
     const chosen=this.asset=origin?origin.asset:selectTake(n,o);const speaker=chosen.startsWith('v_')?PB.lines?.[chosen.slice(2)]?.[0]:null;
     const role=o.inPerson&&speaker==='ear'?'finn':speaker;
-    this.trim=chosen.startsWith('v_')?PB.voiceTrim?.[chosen.slice(2)]??1:1;this.voiceRole=role;if(role&&!this.voiceLane)this.voiceLane=this.mode==='poi'?'direct':this.mode==='world'?'ambient':null;const b=origin?origin.s.buffer:buf[chosen]||buf[n]; if (!b) { console.warn('missing sound', n); this.dur = 0; return; }
+    this.trim=chosen.startsWith('v_')?PB.voiceTrim?.[chosen.slice(2)]??PB.voiceTrim?.[chosen.slice(2).replace(/^av_(.+)_\d+$/,'$1')]??1:1;this.voiceRole=role;if(role&&!this.voiceLane)this.voiceLane=this.mode==='poi'?'direct':this.mode==='world'?'ambient':null;if(role)this.trim*=PB.raised?.(this)??1;const b=origin?origin.s.buffer:buf[chosen]||buf[n]; if (!b) { console.warn('missing sound', n); this.dur = 0; return; }
     const sampleOffset=!this.loop&&Number.isFinite(o.offset)?clamp(o.offset,0,Math.max(0,b.duration-.02)):0;
     this.dur = (b.duration-sampleOffset) / this.rate;this.startedAt=now();this.deviceStart=ctx.currentTime;
     const P=PB.loops[chosen]||PB.loops[n];
