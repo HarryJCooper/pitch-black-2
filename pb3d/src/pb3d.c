@@ -8,6 +8,7 @@
    The late reverberation is left to the host, which can share one tail. */
 #include <math.h>
 #include <string.h>
+#include <wasm_simd128.h>
 #include "near.h"
 #define API __attribute__((visibility("default")))
 #define B 128            /* samples per block */
@@ -661,36 +662,102 @@ static void mix_spread_still(const float*rg0,const float*rg1,const float*rg2,int
   spread_const(bg,tmp,vi,vw,nw);
 }
 static void spread_fade_same(float (*bg)[B],const float*tmp,const unsigned char*vi,const float*ow,const float*nw_w,int nw){
+  switch(nw){
+    case 0: return;
+    case 1: { float*o0=bg[vi[0]],a0=ow[0],s0=(nw_w[0]-a0)*(1.f/B); for(int n=0;n<B;n+=4){ f4 t=L4(tmp+n),tu=t*L4(upto+n); *(f4u*)(o0+n)+=t*a0+tu*s0; } return; }
+    case 2: { float*o0=bg[vi[0]],*o1=bg[vi[1]],a0=ow[0],s0=(nw_w[0]-a0)*(1.f/B),a1=ow[1],s1=(nw_w[1]-a1)*(1.f/B); for(int n=0;n<B;n+=4){ f4 t=L4(tmp+n),tu=t*L4(upto+n); *(f4u*)(o0+n)+=t*a0+tu*s0; *(f4u*)(o1+n)+=t*a1+tu*s1; } return; }
+    case 3: { float*o0=bg[vi[0]],*o1=bg[vi[1]],*o2=bg[vi[2]],a0=ow[0],s0=(nw_w[0]-a0)*(1.f/B),a1=ow[1],s1=(nw_w[1]-a1)*(1.f/B),a2=ow[2],s2=(nw_w[2]-a2)*(1.f/B); for(int n=0;n<B;n+=4){ f4 t=L4(tmp+n),tu=t*L4(upto+n); *(f4u*)(o0+n)+=t*a0+tu*s0; *(f4u*)(o1+n)+=t*a1+tu*s1; *(f4u*)(o2+n)+=t*a2+tu*s2; } return; }
+    case 4: { float*o0=bg[vi[0]],*o1=bg[vi[1]],*o2=bg[vi[2]],*o3=bg[vi[3]],a0=ow[0],s0=(nw_w[0]-a0)*(1.f/B),a1=ow[1],s1=(nw_w[1]-a1)*(1.f/B),a2=ow[2],s2=(nw_w[2]-a2)*(1.f/B),a3=ow[3],s3=(nw_w[3]-a3)*(1.f/B); for(int n=0;n<B;n+=4){ f4 t=L4(tmp+n),tu=t*L4(upto+n); *(f4u*)(o0+n)+=t*a0+tu*s0; *(f4u*)(o1+n)+=t*a1+tu*s1; *(f4u*)(o2+n)+=t*a2+tu*s2; *(f4u*)(o3+n)+=t*a3+tu*s3; } return; }
+    case 5: { float*o0=bg[vi[0]],*o1=bg[vi[1]],*o2=bg[vi[2]],*o3=bg[vi[3]],*o4=bg[vi[4]],a0=ow[0],s0=(nw_w[0]-a0)*(1.f/B),a1=ow[1],s1=(nw_w[1]-a1)*(1.f/B),a2=ow[2],s2=(nw_w[2]-a2)*(1.f/B),a3=ow[3],s3=(nw_w[3]-a3)*(1.f/B),a4=ow[4],s4=(nw_w[4]-a4)*(1.f/B); for(int n=0;n<B;n+=4){ f4 t=L4(tmp+n),tu=t*L4(upto+n); *(f4u*)(o0+n)+=t*a0+tu*s0; *(f4u*)(o1+n)+=t*a1+tu*s1; *(f4u*)(o2+n)+=t*a2+tu*s2; *(f4u*)(o3+n)+=t*a3+tu*s3; *(f4u*)(o4+n)+=t*a4+tu*s4; } return; }
+    case 6: { float*o0=bg[vi[0]],*o1=bg[vi[1]],*o2=bg[vi[2]],*o3=bg[vi[3]],*o4=bg[vi[4]],*o5=bg[vi[5]],a0=ow[0],s0=(nw_w[0]-a0)*(1.f/B),a1=ow[1],s1=(nw_w[1]-a1)*(1.f/B),a2=ow[2],s2=(nw_w[2]-a2)*(1.f/B),a3=ow[3],s3=(nw_w[3]-a3)*(1.f/B),a4=ow[4],s4=(nw_w[4]-a4)*(1.f/B),a5=ow[5],s5=(nw_w[5]-a5)*(1.f/B); for(int n=0;n<B;n+=4){ f4 t=L4(tmp+n),tu=t*L4(upto+n); *(f4u*)(o0+n)+=t*a0+tu*s0; *(f4u*)(o1+n)+=t*a1+tu*s1; *(f4u*)(o2+n)+=t*a2+tu*s2; *(f4u*)(o3+n)+=t*a3+tu*s3; *(f4u*)(o4+n)+=t*a4+tu*s4; *(f4u*)(o5+n)+=t*a5+tu*s5; } return; }
+  }
   int j=0;
   for(;j+3<nw;j+=4){
     float*o0=bg[vi[j]],*o1=bg[vi[j+1]],*o2=bg[vi[j+2]],*o3=bg[vi[j+3]];
     float a0=ow[j],s0=(nw_w[j]-a0)*(1.f/B),a1=ow[j+1],s1=(nw_w[j+1]-a1)*(1.f/B);
     float a2=ow[j+2],s2=(nw_w[j+2]-a2)*(1.f/B),a3=ow[j+3],s3=(nw_w[j+3]-a3)*(1.f/B);
     for(int n=0;n<B;n+=4){
-      f4 t=L4(tmp+n), u=L4(upto+n);
-      *(f4u*)(o0+n)+=t*(a0+s0*u); *(f4u*)(o1+n)+=t*(a1+s1*u);
-      *(f4u*)(o2+n)+=t*(a2+s2*u); *(f4u*)(o3+n)+=t*(a3+s3*u);
+      f4 t=L4(tmp+n), tu=t*L4(upto+n);
+      *(f4u*)(o0+n)+=t*a0+tu*s0; *(f4u*)(o1+n)+=t*a1+tu*s1;
+      *(f4u*)(o2+n)+=t*a2+tu*s2; *(f4u*)(o3+n)+=t*a3+tu*s3;
     }
   }
   for(;j<nw;j++){
     float*o=bg[vi[j]],a=ow[j],st=(nw_w[j]-a)*(1.f/B);
-    for(int n=0;n<B;n+=4) *(f4u*)(o+n)+=L4(tmp+n)*(a+st*L4(upto+n));
+    for(int n=0;n<B;n+=4){ f4 t=L4(tmp+n), tu=t*L4(upto+n); *(f4u*)(o+n)+=t*a+tu*st; }
   }
 }
 static void spread_fade(float (*bg)[B],const float*tmp,const unsigned char*oi,const float*ow,int onw,const unsigned char*ni,const float*nw_w,int nnw){
+  unsigned char mv[2*MV]; float ma[2*MV], mb[2*MV]; int nm=0;
   int ia=0,ib=0;
   while(ia<onw||ib<nnw){
-    int v; float a,b;
-    if(ia<onw&&(ib>=nnw||oi[ia]<ni[ib])){ v=oi[ia]; a=ow[ia]; b=0; ia++; }
-    else if(ib<nnw&&(ia>=onw||ni[ib]<oi[ia])){ v=ni[ib]; a=0; b=nw_w[ib]; ib++; }
-    else { v=oi[ia]; a=ow[ia]; b=nw_w[ib]; ia++; ib++; }
-    float*o=bg[v], st=(b-a)*(1.f/B);
-    if(st==0){
-      for(int n=0;n<B;n+=4) *(f4u*)(o+n)+=L4(tmp+n)*a;
-    } else {
-      for(int n=0;n<B;n+=4) *(f4u*)(o+n)+=L4(tmp+n)*(a+st*L4(upto+n));
+    if(ia<onw&&(ib>=nnw||oi[ia]<ni[ib])){ mv[nm]=oi[ia]; ma[nm]=ow[ia]; mb[nm]=0; ia++; nm++; }
+    else if(ib<nnw&&(ia>=onw||ni[ib]<oi[ia])){ mv[nm]=ni[ib]; ma[nm]=0; mb[nm]=nw_w[ib]; ib++; nm++; }
+    else { mv[nm]=oi[ia]; ma[nm]=ow[ia]; mb[nm]=nw_w[ib]; ia++; ib++; nm++; }
+  }
+  spread_fade_same(bg,tmp,mv,ma,mb,nm);
+}
+static inline f4 r2_add(f4 a,f4 b,f4 c){
+#pragma clang fp reassociate(off)
+  return (a+b)+c;
+}
+static inline float to_exact(float base,float fly,float r,float d,float k_to){
+#pragma clang fp reassociate(off)
+  return (base+fly)+(r-d)*k_to;
+}
+static inline float to_wdel(float base,float fly,float wdel,float fs){
+#pragma clang fp reassociate(off)
+  return (base+fly)+(wdel/48000.f)*fs;
+}
+static inline f4 exp_neg_simd(f4 x){
+  /* Accurate to <0.5 ULP (>145 dB) for x in [-0.75, 0.05] via exp(x/2)^2 */
+  f4 t=x*.5f;
+  f4 e=1.f+t*(1.f+t*(.5f+t*(1.f/6.f+t*(1.f/24.f+t*(1.f/120.f+t*(1.f/720.f+t*(1.f/5040.f)))))));
+  return e*e;
+}
+static inline int sphere_weights(float px,float py,float pz,unsigned char*wi,float*ww,unsigned int*omask){
+  const f4 z4={0,0,0,0};
+  f4 vsum=z4; float wb[32]; unsigned int nmask=0;
+  if(py*py<.483f){
+    for(int k=0;k<3;k++){
+      f4 c=px*Vx[k]+pz*Vz[k]-.72f;
+      i4 gt=(c>z4);
+      f4 pos=(f4)((i4)c&gt);
+      f4 w2=pos*pos;
+      *(f4u*)(wb+k*4)=w2; vsum+=w2*w2;
+      nmask|=(unsigned int)wasm_i32x4_bitmask(gt)<<(k<<2);
     }
   }
+  if(py<-.015f){
+    float pyl=py*(-.70710678f)-.72f;
+    for(int k=3;k<5;k++){
+      f4 c=px*Vx[k]+pz*Vz[k]+pyl;
+      i4 gt=(c>z4);
+      f4 pos=(f4)((i4)c&gt);
+      f4 w2=pos*pos;
+      *(f4u*)(wb+k*4)=w2; vsum+=w2*w2;
+      nmask|=(unsigned int)wasm_i32x4_bitmask(gt)<<(k<<2);
+    }
+  }
+  if(py>.015f){
+    float pyh=py*.70710678f-.72f;
+    for(int k=5;k<7;k++){
+      f4 c=px*Vx[k]+pz*Vz[k]+pyh;
+      i4 gt=(c>z4);
+      f4 pos=(f4)((i4)c&gt);
+      f4 w2=pos*pos;
+      *(f4u*)(wb+k*4)=w2; vsum+=w2*w2;
+      nmask|=(unsigned int)wasm_i32x4_bitmask(gt)<<(k<<2);
+    }
+  }
+  float sum=(vsum[0]+vsum[1])+(vsum[2]+vsum[3]);
+  if(py>.72f){ float p=py-.72f, w2=p*p; wb[28]=w2; sum+=w2*w2; nmask|=1u<<28; }
+  else if(py<-.72f){ float p=-py-.72f, w2=p*p; wb[29]=w2; sum+=w2*w2; nmask|=1u<<29; }
+  float inv=1/sqrtf(sum+1e-20f);
+  int nw=0; unsigned int m=nmask;
+  while(m){ int v=__builtin_ctz(m); m&=m-1; wi[nw]=v; ww[nw++]=wb[v]*inv; }
+  *omask=nmask;
+  return nw;
 }
 /* in -> out[0..B) left, out[B..2B) right; echoes and width -> shared directions of this group. half: which of two buffers to fill, alternating
    every block; the host plays the other. Returns 0 once the sound has rung out. */
@@ -796,50 +863,79 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
       wdir[4][0]=sin_az0*ce_p; wdir[4][1]=se_p; wdir[4][2]=-cos_az0*ce_p;
       wdir[5][0]=sin_az0*ce_m; wdir[5][1]=se_m; wdir[5][2]=-cos_az0*ce_m;
     }
-    for(int i=0;i<NE;i++){ Echo*e=&s->e[i]; float p[3],g,to,c3[3]={0},rr[3],hx=0,hy=0,hz=0;
+    /* Precompute 6 wall reflections, their squared coords, fade factors, and MR deltas */
+    static const unsigned char wax[6]={0,0,2,2,1,1};
+    static const float wsg[6]={-1,1,-1,1,1,-1};
+    float wp[6], wp2[6], wfade[6];
+    for(int k=0;k<6;k++){
+      int ax=wax[k]; float sg=wsg[k], a=sg*q[ax], m=wall[k];
+      wfade[k]=a>m?(a<m+.5f?1-2*(a-m):0):1;
+      if(m<a+.1f) m=a+.1f;
+      wp[k]=sg*(2*m-a); wp2[k]=wp[k]*wp[k];
+    }
+    float q02=q[0]*q[0], q12=q[1]*q[1], q22=q[2]*q[2];
+    f4 r2_v[5]={
+      r2_add((f4){wp2[0],wp2[1],q02,q02},(f4){q12,q12,q12,q12},(f4){q22,q22,wp2[2],wp2[3]}),
+      r2_add((f4){q02,q02,wp2[0],wp2[0]},(f4){wp2[4],wp2[5],q12,q12},(f4){q22,q22,wp2[2],wp2[3]}),
+      r2_add((f4){wp2[1],wp2[1],wp2[0],wp2[1]},(f4){q12,q12,wp2[5],wp2[5]},(f4){wp2[2],wp2[3],q22,q22}),
+      r2_add((f4){q02,q02,wp2[0],wp2[1]},(f4){wp2[5],wp2[5],wp2[4],wp2[4]},(f4){wp2[2],wp2[3],q22,q22}),
+      r2_add((f4){q02,q02,1,1},(f4){wp2[4],wp2[4],0,0},(f4){wp2[2],wp2[3],0,0})
+    };
+    float r_arr[20], air_arr[20];
+    const f4 vd={d,d,d,d}, v200={200,200,200,200}, vatt={-.0035f,-.0035f,-.0035f,-.0035f};
+    int ne_calc=order>0?order:0;
+    for(int i=0;i<18;i+=4){
+      f4 vr=(f4)wasm_f32x4_sqrt(r2_v[i>>2]);
+      *(f4u*)(r_arr+i)=vr;
+      if(i<ne_calc&&echo>0){
+        f4 rd=vr-vd;
+        i4 ok=(rd<v200);
+        f4 ex=exp_neg_simd(rd*vatt);
+        *(f4u*)(air_arr+i)=(f4)((i4)ex&ok);
+      }
+    }
+    float hq0=0,hq1=0,hq2=0, dh[6][3];
+    if(echo>0&&ne_calc>0&&!hold){
+      hq0=MR[0]*q[0]+MR[1]*q[1]+MR[2]*q[2];
+      hq1=MR[3]*q[0]+MR[4]*q[1]+MR[5]*q[2];
+      hq2=MR[6]*q[0]+MR[7]*q[1]+MR[8]*q[2];
+      for(int k=0;k<6;k++){
+        int ax=wax[k]; float dp=wp[k]-q[ax];
+        dh[k][0]=MR[ax]*dp; dh[k][1]=MR[3+ax]*dp; dh[k][2]=MR[6+ax]*dp;
+      }
+    }
+    const float k_to=(1.f/343.f)*fs;
+    for(int i=0;i<NE;i++){ Echo*e=&s->e[i]; float g,to,c3[3]={0},rr[3];
       unsigned char wi[MV]; float ww[MV]; unsigned int nmask=0; int nw=0, same_w=0;
       if(i<18){
-        memcpy(p,q,sizeof p); g=i<order?echo:0;
-        for(int j=0;j<2;j++){ int k=pair[i][j]; if(k<0)break; int ax=k<2?0:k<4?2:1, sg=(k==0||k==2||k==5)?-1:1; float a=sg*q[ax],m=wall[k]; if(a>m){ g*=a<m+.5f?1-2*(a-m):0; } if(m<a+.1f)m=a+.1f; p[ax]=sg*(2*m-a); }
-        float r=sqrtf(p[0]*p[0]+p[1]*p[1]+p[2]*p[2]);
-        to=base+fly+(r-d)/343*fs;
+        int k0=pair[i][0], k1=pair[i][1];
+        float r=r_arr[i];
+        to=to_exact(base,fly,r,d,k_to);
+        g=i<order?echo*wfade[k0]*(k1>=0?wfade[k1]:1.f):0;
         if(g!=0){
-          int k0=pair[i][0], k1=pair[i][1];
           c3[0]=wc[k0][0]; c3[1]=wc[k0][1]; c3[2]=wc[k0][2];
           if(k1>=0){
             c3[0]*=wc[k1][0]; c3[1]*=wc[k1][1]; c3[2]*=wc[k1][2];
             if(has_boost){ c3[0]*=wvi[k0][0]*wvi[k1][0]; c3[1]*=wvi[k0][1]*wvi[k1][1]; c3[2]*=wvi[k0][2]*wvi[k1][2]; }
           }
-          g*=dn/(r>dn?r:dn); c3[1]*=1-.0005f*(r-d); c3[2]*=r-d<200?expf(-.0035f*(r-d)):0;
-          if(!hold){ hx=MR[0]*p[0]+MR[1]*p[1]+MR[2]*p[2]; hy=MR[3]*p[0]+MR[4]*p[1]+MR[5]*p[2]; hz=MR[6]*p[0]+MR[7]*p[1]+MR[8]*p[2]; }
-        }
+          g*=dn/(r>dn?r:dn); c3[1]*=1-.0005f*(r-d); c3[2]*=air_arr[i];
+          if(!hold){
+            float hx=hq0+dh[k0][0], hy=hq1+dh[k0][1], hz=hq2+dh[k0][2];
+            if(k1>=0){ hx+=dh[k1][0]; hy+=dh[k1][1]; hz+=dh[k1][2]; }
+            float inv_r=r>1e-3f?1.f/r:1.f/sqrtf(r*r+1e-12f);
+            nw=sphere_weights(hx*inv_r,hy*inv_r,hz*inv_r,wi,ww,&nmask);
+          } else same_w=1;
+        } else same_w=1;
       } else {
         int j=i-18;
-        c3[0]=c3[1]=c3[2]=1; g=(j&1)?-gw:gw; to=base+fly+wdel[j]*fs/48000;
-        if(g!=0&&!hold){ float p0=wdir[j][0],p1=wdir[j][1],p2=wdir[j][2]; hx=M[0]*p0+M[1]*p1+M[2]*p2; hy=M[3]*p0+M[4]*p1+M[5]*p2; hz=M[6]*p0+M[7]*p1+M[8]*p2; }
+        c3[0]=c3[1]=c3[2]=1; g=(j&1)?-gw:gw; to=to_wdel(base,fly,wdel[j],fs);
+        if(g!=0&&!hold){
+          float p0=wdir[j][0],p1=wdir[j][1],p2=wdir[j][2];
+          float hx=M[0]*p0+M[1]*p1+M[2]*p2, hy=M[3]*p0+M[4]*p1+M[5]*p2, hz=M[6]*p0+M[7]*p1+M[8]*p2;
+          nw=sphere_weights(hx,hy,hz,wi,ww,&nmask);
+        } else same_w=1;
       }
       to-=B+deep; if(to<1)to=1; if(to>RING-2*B)to=RING-2*B;
-      if(!g||hold){ same_w=1; }
-      else {
-        float l=1/sqrtf(hx*hx+hy*hy+hz*hz+1e-12f);
-        float px=hx*l, py=hy*l, pz=hz*l;
-        f4 z4={0,0,0,0}, vsum=z4, wv[8];
-        const i4 bits={1,2,4,8};
-        for(int k=0;k<8;k++){
-          f4 c=px*Vx[k]+py*Vy[k]+pz*Vz[k]-.72f;
-          i4 gt=(c>z4);
-          f4 pos=(f4)((i4)c & gt);
-          f4 w2=pos*pos;
-          wv[k]=w2; vsum+=w2*w2;
-          i4 bm=gt & bits;
-          nmask |= (unsigned int)((bm[0]|bm[1]|bm[2]|bm[3])<<(k<<2));
-        }
-        float sum=(vsum[0]+vsum[1])+(vsum[2]+vsum[3]);
-        float inv=1/sqrtf(sum+1e-20f);
-        const float*wb=(const float*)wv;
-        unsigned int m=nmask;
-        while(m){ int v=__builtin_ctz(m); m&=m-1; wi[nw]=v; ww[nw++]=wb[v]*inv; }
-      }
       rr[0]=g*c3[2]; rr[1]=g*(c3[1]-c3[2]); rr[2]=g*(c3[0]-c3[1]);
       if(first) memcpy(e->r,rr,sizeof rr);
       if(g||e->r[0]||e->r[1]||e->r[2]){
