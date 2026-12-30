@@ -528,6 +528,7 @@ PB.epicParts.push(api => {
     const factory=worldCue('ep_factory',22,-34,{y:5,mode:'world',g:.33,ref:17,wet:.75,rate:.86});
     const flood=worldCue('ep_flood_amb',40,-41,{y:-6,mode:'world',g:.43,ref:12,wet:.72});
     let streetLife,streetFlow,lowerFlow,servicePump;
+    for(const s of [pump,flood])s.trim*=3;   // nearer to what real pumps and falling water are: 10 dB up
     ZONE_MIXES.set(w,name=>{
       // These are the same three existing fixed emitters, not extra layers.
       // Near the pump hear the low rotating mass; over the bridge hear the
@@ -570,11 +571,12 @@ PB.epicParts.push(api => {
       await walkTo(w,map,at(-26,-14,'Intake pump'),'intake_locator',line('w',4),{gain:.92,speed:2.8,approachSpeed:true,stepGain:.58,enterSound:null,confirmUse:true,stopDist:1.85});
       if(servicePump){servicePump.stop(.24);servicePump=null;}
       fx('ep_platform_creak',{fix:true,x:-.7,z:-.55,y:-1.2,g:.42,wet:.16});await wait(.32);
-      await beat('nb_w03',.05);pump.fade(.10,.23);factory.fade(.05,.28);flood.fade(.08,.25);
+      w.pumpOut=true;pump.fade(.03,.8);factory.fade(.05,.8);flood.fade(.03,.8);await wait(.9);   // the pump cuts out as he reaches it, so he can be heard
+      await beat('nb_w03',.05);
       await pressure(w);w.pressureSet=true;
       // Tiny valve opens, then a large distant structure answers.
       await wait(.30);fx('ep_hatch',{...pos(-25,-37,{y:-4,g:.82,ref:12,wet:.65})});
-      pump.fade(.39,.7);factory.fade(.29,.75);flood.fade(.36,.8);await wait(.38);
+      w.pumpOut=false;pump.fade(.39,.7);factory.fade(.29,.75);flood.fade(.36,.8);await wait(.38);
       await beat(line('w',11),.03);
       await walkTo(w,map,at(6,-22,'Distribution bridge'),'bridge_locator',line('w',11),{gain:1.1,speed:2.8,stepGain:.56,enterSound:null,confirmUse:true,stopDist:1.85});
       streetLife=worldCue('lw_market',2,-19,{mode:'world',y:5,g:.28,ref:6,wet:.44,occ:.28});

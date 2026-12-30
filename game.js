@@ -4519,6 +4519,13 @@ PB.raised=v=>v.voiceRole==='tape'||v.voiceRole==='ear'||v.radio||v.voiceLane==='
 // 16 dB in an empty building, less by machinery and water. Real empty ones are quieter still (handover/levels.md).
 const GROUND={0:['school',.23],2:['street',.36],5:['tombs',1],20:['rubble',.32],11:['sluice',.52],21:['night',.65],12:['rail',.42],3:['arcade',.38],13:['radio',.48],4:['organ',.21],14:['clerks',.4],15:['turbine',.5],
   6:['gears',.35],22:['groan',.58],19:['breath',.7],7:['locks',.72],17:['howl',.55],18:['wires',.66],8:['rain',.34],10:['alarm',.95],9:['fan',.32]},SHARED=.55;
+/* How far the steady sounds of a chapter are from where they were first set, in dB, so that empty places are as quiet as real
+   ones and machinery nearer to as loud (handover/levels.md): [its own running sound, everything laid over it]. */
+const LIFE={0:[-18,-18],2:[-4,-4],4:[-18,-18],5:[-20,-20],6:[-14,-14],7:[-16,-16],8:[-9,-9],10:[0,-14],11:[-7,-7],12:[-8,-8],13:[-9,-9],14:[-16,-16],15:[-6,-6],17:[-8,-8],18:[-4,-4],19:[-14,-14],20:[-14,-14],21:[-6,-6],22:[-18,-18]},
+  /* and in the rooms where a machine runs, or water falls: what is laid over */
+  WORKING={'Pump floor':22,'Pump galleries':26,'Narrow sluice walkway':-3,'Drain cistern':6,'Submerged intake':8},dB=v=>10**(v/20),
+  /* the same for what stands somewhere in such a place and only fills it. One marked as a must (often it is also how you find your way) goes half as far, in dB */
+  FILLS=new Set(['tapehiss','nave','lw_church','lw_vault','lw_crypt','lw_market','lw_drip','draft','wind','tower_air','ep_wind_tower','vault','ep_comms_static','radio_hiss','ep_flood_amb','ns5_water_steady','ep_clockwork','cylinder_spin','ep_factory','pipe_steam','ns4_train_roll','ep_rail_amb','ns6_radio_carrier','ep_rope']),STILL=new Set([0,4,5,6,7,8,12,13,14,17,19,20,21,22]);
 /* Where wardens patrol the Lantern House the organ drops to four tenths. Louder, it hid their footsteps. */
 /* Where the chapter's own sound is shut out, or nearly. Everywhere else it carries on. */
 const HUSH={'Three doors':.08,'Entrance gallery':.46,'Great nave':.46,'Side chapel':.46,'Stair gallery':.46,'Dry service conduit':.08,'Padded hall':.1,'Punishment room':.12,'Linen store':.15,'Cloakroom':.25,'Listening booth':.3,'Safe chamber':.75,'Lined receiver recess':.4,'Dry registry':.7,
@@ -4536,7 +4543,7 @@ function wallsNear(){
 /* Something that happens now and then in one part of the story and nowhere else, off beyond the walls, so that a place is known
    by more than its hum. [sounds, seconds between, how far off, level, height, speed]. Never while somebody listens for you,
    while anybody speaks, or while you hold Listen. */
-const PASSING={10:[['siren'],[3,6],30,.55,5,.86],11:[['ep_valve_clunk'],[8,14],17,.85,-2,.72],13:[['radio_open','talk_button0','radio_cut'],[7,13],9,.55,0,.94],17:[['worker_knock0','worker_knock1'],[4,9],13,.6,1,1.5],19:[['ward_gate'],[7,12],19,.95,0,.8]};
+const PASSING={0:[['lw_creak'],[4,8],9,.5,3,.7],5:[['drip0','drip1'],[1.4,4],8,.5,0,.8],7:[['boom'],[8,14],22,.6,2,.6],3:[['tray_token','cabinet_load'],[1.5,4],9,.6,0,.9],12:[['chain'],[3,7],16,.5,4,1.2],20:[['tower_scrape0','tower_scrape1'],[5,9],12,.5,2,.7],10:[['siren'],[3,6],30,.55,5,.86],11:[['ep_valve_clunk'],[8,14],17,.85,-2,.72],13:[['radio_open','talk_button0','radio_cut'],[7,13],9,.55,0,.94],17:[['worker_knock0','worker_knock1'],[4,9],13,.6,1,1.5],19:[['ward_gate'],[7,12],19,.95,0,.8]};
 for(const [i,[names]] of Object.entries(PASSING)){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),...names])];}
 function passingOf(i){
   const p=PASSING[i];if(!p)return;const [names,gap,far,g,y,rate]=p,side=Math.random()*6.28;let due=now()+rnd(3,6),last=null,low=false;
@@ -4551,21 +4558,23 @@ function passingOf(i){
   });
 }
 function airOf(i){
-  const table=AIR[i]||{},ground=GROUND[i];if(!AIR[i]&&!ground)return;let key=null,own=null,left=ground?SHARED:1,base=null,hush=1,level=-1,next=0,listening=false,talk=0,felt=0,ended=0;const drift=rnd(0,90);
+  const table=AIR[i]||{},ground=GROUND[i];if(!AIR[i]&&!ground)return;const [deep,over]=(LIFE[i]||[0,0]).map(dB);let key=null,own=null,left=(ground?SHARED:1)*over,base=null,hush=1,level=-1,next=0,out=false,listening=false,talk=0,felt=0,ended=0;const drift=rnd(0,90);
   tick(()=>{
     if(base?.wall&&now()>felt){felt=now()+.1;const near=wallsNear(),t=PB.ctx.currentTime;S.walls=near;base.wall.forEach((f,k)=>{const d=near[k];f.frequency.setTargetAtTime(clamp(.25*MIDDLE[ground[0]]/(d+.25),30,2400),t,.08);f.gain.setTargetAtTime(d<ARM-.01?SWELL*(S.world?.quiet?.6:1):0,t,.12);});}
     const place=(PB.map&&S.place)||S.area||S.world?.area||'';
-    if(place!==key){key=place;const a=table[place];own?.stop(.7);own=null;left=(a?a[3]:1)*(ground?SHARED:1);hush=HUSH[place]??(i===10&&(!place||place==='The vault'||place==='Under the frame')?.5:1);level=-1;}   // the alarm is out in the passages, and the vault has walls and a door
+    if(place!==key){key=place;const a=table[place];own?.stop(.7);own=null;left=(a?a[3]:1)*(ground?SHARED:1)*over;hush=HUSH[place]??(i===10&&(!place||place==='The vault'||place==='Under the frame')?.5:1);level=-1;}   // the alarm is out in the passages, and the vault has walls and a door
     // Where someone is listening for you, he is what you need to hear.
     // It holds steady, then sinks for a few seconds every twenty or so, never quite on time, and the room itself can be heard.
     // It also makes way for Listen and for speech. Swelling all the time instead made places much harder to tell apart.
     if(ground&&(level<0||now()>next||!!PB.zoomOn!==listening||Math.abs(PB.focus-talk)>.2)){next=now()+.7;const speech=Math.abs(PB.focus-talk)>.2;talk=PB.focus;listening=!!PB.zoomOn;const t=now()+drift,swell=1-.78*clamp((Math.sin(t*.29+.9*Math.sin(t*.071))-.72)*5,0,1);
-      level=ground[1]*hush*swell*(S.world?.quiet?.72:1)*(listening?.4:1)*(1-.65*PB.give);base?.fade(level,speech?.25:listening?.5:.9);}
+      level=ground[1]*deep*hush*swell*(S.world?.quiet?.72:1)*(listening?.4:1)*(1-.65*PB.give);base?.fade(level,speech?.25:listening?.5:.9);}
     const a=table[key];
+    if(own&&!!S.world?.pumpOut!==out){out=!out;own.fade(own.full*(out?.12:1),.5);}
     // As a chapter ends everything is let go. Its steady sound must not start up again for the last second.
     if(base&&(base.dead||base.stopping)&&S.mode==='none'){ended||=now();if(now()-ended<2)return;}else ended=0;
     if(ground&&S.air!==false&&(!base||base.dead||base.stopping)&&PB.srcs.size)base=Object.assign(play('air_'+ground[0],{mode:'bed',loop:true,g:Math.max(0,level),wet:.12}),{air:true});
-    if(a?.[0]&&(!own||own.dead||own.stopping)&&PB.srcs.size)own=Object.assign(play(a[0],{mode:'bed',loop:true,g:a[1]*(ground?.75:1),rate:a[2],wet:.3}),{air:true});
+    if(a?.[0]&&(!own||own.dead||own.stopping)&&PB.srcs.size)own=Object.assign(play(a[0],{mode:'bed',loop:true,g:a[1]*(ground?.75:1)*(WORKING[place]!=null?dB(WORKING[place]):over),rate:a[2],wet:.3}),{air:true}),own.full=own.g,out=false;
+    if(STILL.has(i))for(const s of PB.srcs)if(s.loop&&!s.air&&!s.voiceRole&&!s.guide&&FILLS.has(s.n)&&!(s.mode==='bed'||s.mode==='world'&&s.priority!=='critical'))s.placeGain=s.priority==='critical'?Math.sqrt(over):over;
     for(const s of PB.srcs)if(s.loop&&!s.air&&!s.voiceRole&&(s.mode==='bed'||s.mode==='world')&&s.priority!=='critical'&&(s.placeGain??1)!==left){s.placeGain=left;if(!s.pan)s.fade(s.g,.7);}
   });
 }

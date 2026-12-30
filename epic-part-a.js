@@ -370,7 +370,7 @@ PB.epicParts.push(api=>{
       rects:[[-6.5,6.5,-25,2],[-11,-6,-19,-13],[6,11,-12,-6]],
       zones:[{name:'Low service bay',test:(x,z)=>Math.abs(x)>6.3,surface:'wet',stepWet:.5,room:[.7,.5,1900,.02]},{name:'Pump floor',test:()=>true,surface:'metal',stepWet:.4,room:[2.4,.6,2500,.06]}],
       start:{x:0,z:.6},goal:{x:-3,z:-23.6},sound:'ep_valve_clunk',
-      posts:[{x:-4.5,z:-13},{x:4.8,z:-15}],cover:{sound:'ep_waterpump',x:4.5,z:-9,on:[4.8,6],off:[3,4.3],g:2.1},
+      posts:[{x:-4.5,z:-13},{x:4.8,z:-15}],cover:{sound:'ep_waterpump',x:4.5,z:-9,on:[4.8,6],off:[3,4.3],g:5.2},
       manners:['mutter_a','hum_a','radio_a'],inside:(x,z)=>z<-2.5&&z>-22.5,hint:'nr_cover_pump'});
     await stand([.9,.35,4200,.05],[-7.5,7.5,-11.5,3],{high:3.4,wall:'brick',surface:'wet'});
     if(w().chart)await voice('na_f_chart_use',null,.035);else await sayN('f',27,null,.015);
