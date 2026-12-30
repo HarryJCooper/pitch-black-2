@@ -1,8 +1,8 @@
 """Our corners, pillars and doorways against the exact answers from wave theory. python realism/corners.py
-Corner: a hard right-angled corner. Pillar: a hard round post. Both as series of Bessel functions, for a source as tall as the scene. Doorway: Fresnel's sum for a slit."""
+Corner: a hard right-angled corner. Pillar: a hard round post. Both as series of Bessel functions, for a source as tall as the scene. Doorway: a hard thin wall with a gap, solved for the gap."""
 import json, os, subprocess, sys
 import numpy as np
-from scipy.special import fresnel, hankel1, jv, jvp, h1vp
+from scipy.special import hankel1, jv, jvp, h1vp
 here = os.path.dirname(os.path.abspath(__file__))
 F, C = (250, 1000, 4000), 343
 octave = lambda f: f * 2 ** np.linspace(-.5, .5, 15)
@@ -30,12 +30,15 @@ def pillar(a, b, r):
         out.append(-10 * np.log10(np.mean(e)))
     return out
 
-def doorway(a, b, w):
-    d = np.hypot(a[0] - b[0], a[1] - b[1]); x = a[0] + (b[0] - a[0]) * a[1] / (a[1] - b[1]); out = []
-    E = lambda v: (lambda s, c: c - 1j * s)(*fresnel(v))
+def doorway(a, b, w):  # a hard thin wall along x with an opening w wide. What moves in the opening is whatever makes the sound the same on both sides of it
+    out = []
     for f in F:
-        v = [np.sign(p - x) * 2 * np.sqrt(np.maximum(0, np.hypot(a[0] - p, a[1]) + np.hypot(b[0] - p, b[1]) - d) * octave(f) / C) for p in (-w / 2, w / 2)]
-        out.append(-10 * np.log10(np.mean(abs(E(v[1]) - E(v[0])) ** 2) / 2))
+        e = []
+        for k in 2 * np.pi * octave(f) / C:
+            n = int(max(80, 14 * w * k / 2 / np.pi)); t = (np.arange(n) + .5) * np.pi / n; x = -w / 2 * np.cos(t); m = w / 2 * np.sin(t) * np.pi / n  # closer together towards the edges, where it moves most
+            r = abs(x[:, None] - x[None]); np.fill_diagonal(r, 1); G = .25j * hankel1(0, k * r) * m; np.fill_diagonal(G, m * (.25j - (np.log(k * m / 4) + .5772 - 1) / 2 / np.pi))
+            v = np.linalg.solve(4 * G, 2 * .25j * hankel1(0, k * np.hypot(x - a[0], a[1]))); e.append(abs(2 * (.25j * hankel1(0, k * np.hypot(x - b[0], b[1])) * m * v).sum() / (.25 * free(k, np.hypot(a[0] - b[0], a[1] - b[1])))) ** 2)
+        out.append(-10 * np.log10(np.mean(e)))
     return out
 
 big, no = [-200, 200], {'high': 400, 'open': True}
