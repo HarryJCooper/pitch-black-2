@@ -3,7 +3,7 @@
 'use strict';
 const phone=require('./phone.cjs');
 phone(11,async({page,assert,mode})=>{
-  await mode('walk');
+  await mode('walk');await page.evaluate(()=>PB.cancel());   // loading every loop pushes the chapter's own sounds out of memory, so it must not go on playing
   const rows=await page.evaluate(async()=>{
     const out=[],names=Object.keys(PB.loops).filter(n=>PB.index[n]);
     for(let i=0;i<names.length;i+=12){
