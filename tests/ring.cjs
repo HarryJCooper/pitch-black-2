@@ -12,7 +12,7 @@ phone(11,async({page,assert,mode})=>{
     const sleep=s=>new Promise(r=>setTimeout(r,s*1000));
     const c=PB.ctx,code='registerProcessor("tap",class extends AudioWorkletProcessor{process([i]){if(i[0])this.port.postMessage([i[0].slice(),(i[1]||i[0]).slice(),currentTime]);return true}})';
     await c.audioWorklet.addModule(URL.createObjectURL(new Blob([code],{type:'text/javascript'})));
-    const index=(await (await fetch('pb3d/echoes-ep2.json')).json()).rooms,clip='slap0',out=[];
+    const read=async n=>(await (await fetch('pb3d/'+n+'.json')).json()).rooms,index={...await read('echoes-ep2'),...await read('echoes-ep2-life')},clip='slap0',out=[];
     PB.cancel();PB.silence(.05);await sleep(.5);await PB.need([clip]);PB.map=null;PB.state.map=null;
     for(const [name,[a,b,z0,z1],surface,room] of PLACES)for(const far of [2,8]){
       const options={rects:[[a,b,z0,z1]],zones:[{name,test:()=>true,surface,room}],brief:name+far};
@@ -25,7 +25,7 @@ phone(11,async({page,assert,mode})=>{
       const from=Math.round(.34*sr);let sum=0;const back=new Float64Array(n);for(let i=n-1;i>=0;i--){sum+=e[i];back[i]=sum;}
       const db=i=>10*Math.log10(back[i]/back[from]+1e-12),when=d=>{let i=from;while(i<n&&db(i)>-d)i++;return (i-from)/sr;};
       let late=0;for(let i=Math.round(.62*sr);i<n;i++)late+=e[i];
-      out.push({name,far,traced:index[name].rings[1],rings:+(60*(when(22)-when(4))/18).toFixed(2),late:+(10*Math.log10(late/back[0]+1e-12)).toFixed(1),state:PB.acoustics.status(),failed:PB.acoustics.failed||''});
+      out.push({name,far,traced:(index[name+' (2)']||index[name]).rings[1],rings:+(60*(when(22)-when(4))/18).toFixed(2),late:+(10*Math.log10(late/back[0]+1e-12)).toFixed(1),state:PB.acoustics.status(),failed:PB.acoustics.failed||''});
     }
     return out;
   });
