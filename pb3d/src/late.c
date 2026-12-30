@@ -2934,3 +2934,22 @@ API int room_run(int id) {
   r->blk++;
   return 1;
 }
+/* The deep notes of small rooms (Low in world-worklet.js): two rooms at a time, the one you are in and the one you have just left. A resonator for each note, struck by up to 16 sounds, heard at two ears */
+#define LO_K 1536
+#define LO_N 16
+typedef float lo4 __attribute__((vector_size(16)));
+static struct{float a[LO_K],b[LO_K],re[LO_K],im[LO_K],now[2][LO_K],to[2][LO_K],hit[16][2][LO_K];}lo_bank[2] __attribute__((aligned(16)));
+static float lo_x[16][LO_N],lo_y[2][LO_N];
+void*low_bank(int i){return &lo_bank[i];}
+float*low_in(void){return lo_x[0];}
+float*low_out(void){return lo_y[0];}
+void low_clear(int i,int all){for(int k=0;k<LO_K;k++)lo_bank[i].re[k]=lo_bank[i].im[k]=0;if(all)for(int e=0;e<2;e++)for(int k=0;k<LO_K;k++)lo_bank[i].now[e][k]=lo_bank[i].to[e][k];}
+/* one stretch of n moments. mask: which sounds. How loud it was */
+float low_run(int i,int K,int n,int mask,int moved){__typeof__(lo_bank[0])*q=&lo_bank[i];const int V=(K+3)>>2;int s[16],S=0;for(int j=0;j<16;j++)if(mask>>j&1)s[S++]=j;
+  lo4*re=(lo4*)q->re,*im=(lo4*)q->im;const lo4*a=(lo4*)q->a,*b=(lo4*)q->b;float loud=0;
+  for(int t=0;t<n;t++){for(int j=0;j<S;j++){const float v=lo_x[s[j]][t];if(v==0)continue;const lo4*hr=(lo4*)q->hit[s[j]][0],*hi=(lo4*)q->hit[s[j]][1];for(int k=0;k<V;k++){re[k]+=v*hr[k];im[k]+=v*hi[k];}}
+    lo4 l={0},r={0};const lo4*l0=(lo4*)q->now[0],*r0=(lo4*)q->now[1],*l1=(lo4*)q->to[0],*r1=(lo4*)q->to[1];
+    if(moved){const float u=(t+1.f)/n;for(int k=0;k<V;k++){const lo4 x=re[k],z=im[k],y=x*b[k]+z*a[k];re[k]=x*a[k]-z*b[k];im[k]=y;l+=y*(l0[k]+(l1[k]-l0[k])*u);r+=y*(r0[k]+(r1[k]-r0[k])*u);}}
+    else for(int k=0;k<V;k++){const lo4 x=re[k],z=im[k],y=x*b[k]+z*a[k];re[k]=x*a[k]-z*b[k];im[k]=y;l+=y*l0[k];r+=y*r0[k];}
+    const float L=l[0]+l[1]+l[2]+l[3],R=r[0]+r[1]+r[2]+r[3];lo_y[0][t]=L;lo_y[1][t]=R;loud+=L*L+R*R;}
+  if(moved)for(int e=0;e<2;e++)for(int k=0;k<K;k++)q->now[e][k]=q->to[e][k];return loud;}

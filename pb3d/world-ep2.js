@@ -18,7 +18,7 @@
   const allowed=chapter=>speed>0&&CHAPTERS[chapter]&&!old.has(chapter)&&!old.has('all');
   /* As in life: nothing about how loud or how long a room rings is set by ear. A place that is too loud gets another shape,
      other walls, more in it, or people standing closer. (Up to 1.19.1 rooms were pushed apart and turned down here.) */
-  const PUSH=0;
+  const PUSH=0, BARRIERS=0;
   /* The most rooms that may ring at once, and the same once the phone has fallen behind. Set from an estimate, not from a
      real iPhone SE: WORLD.md says how it was made. If one room is still too much, the old sound comes back. */
   // How much the walls vary along their length: bare pipe and tile hardly, shelves and rough digging a lot.
@@ -30,11 +30,18 @@
 
   /* world.js draws its sounds with pb3d. Here they keep whichever 3D sound the player has chosen. */
   class Place extends PBWorld.World{
-    constructor(ctx,out,push){super(ctx,{out,push,wasm:worklets.get(ctx)?.up?worklets.get(ctx).wasm:null});this.fps=30;this.light=speed<2;}
+    constructor(ctx,out,push){super(ctx,{out,push,barriers:BARRIERS,wasm:worklets.get(ctx)?.up?worklets.get(ctx).wasm:null});this.fps=30;this.light=speed<2;}
     pb3d(){return PBHRTF.selected==='pb3d'&&PB3D.ready(this.ctx);}
-    near(){return this.pb3d();}
+    near(){return this.pb3d()||!this.light;}
     face(h){if(this.pb3d())PB3D.heading(this.ctx,h);}
-    walls(o){if(this.pb3d())PB3D.walls(this.ctx,o);}
+    walls(o){this.surfaces=o;if(this.pb3d())PB3D.walls(this.ctx,o);}
+    /* The browser's 3D sound knows nothing of walls, so there the first echo off each surface is made here (`mirrors`), and
+       heard through eight places round the head that never move */
+    ring(){
+      if(!this.round){const c=this.ctx;this.round=[...Array(8)].map((_,i)=>{const n=held(PB.standardPanner(c)),a=i*Math.PI/4,x=Math.sin(a),z=-Math.cos(a);
+        if(n.positionX){n.positionX.value=x;n.positionY.value=0;n.positionZ.value=z;}else n.setPosition(x,0,z);n.connect(this.out);return n;});}
+      return this.round;
+    }
     setLight(on){this.light=on;if(this.pb3d())PB3D.echoes(this.ctx,on?6:18);}
     /* the audio clock falling behind the real one means the phone can't keep up */
     keepUp(){
@@ -87,7 +94,7 @@
   class Shower{
     constructor(world,hard){
       const me=this;this.all=new Set();this.world=world;this.hard=hard;this.turn=0;
-      const w={ctx:world.ctx,space:world.space,push:PUSH,weather:null,get ear(){return world.ear;},get here(){return world.here;},get light(){return speed<2;},play:(buffer,o)=>me.drop(buffer,o)};
+      const w={ctx:world.ctx,space:world.space,push:PUSH,barriers:BARRIERS,weather:null,get ear(){return world.ear;},get here(){return world.here;},get light(){return speed<2;},play:(buffer,o)=>me.drop(buffer,o)};
       this.rain=PBRain.fall(w,{hard});
     }
     drop(buffer,o){
@@ -165,7 +172,9 @@
     'Pump floor':{},
     'Tower stair':{},
     'Narrow sluice walkway':{high:8},
-    'Pump gallery':{high:7}};
+    'Pump gallery':{high:7},
+    /* and the older rooms that open straight onto those */
+    'crypt-chase/leg0':{},'nave-porch/gate':{},'nave-porch/stair':{},'nave-porch/vestibule':{},'nave-patrol/stair':{},'Boiler house':{},'Site office':{},'Fallen passage':{},'Way out':{},'Iron stair':{},'Drain':{},'Gallery 5':{},'Gallery 2.4':{},'Under the street':{},'Narrow end':{},'Top of the stairs':{},'Foot of the tower':{},'Relay platform':{},'Buried schoolroom':{},'Low schoolroom':{},'Stone stairwell':{},'Music room':{},'Long classroom':{},'Swimming bath':{},'Records corridor':{},'Under the frame':{},'Water stair':{},'Overflow inspection passage':{},'Low service bay':{},'Low service bay 0.7':{},'ground-door stone 12.2 x 16.0 x 11.7':{},'ground-door stone 13.7 x 18.0 x 6.8':{},'ground-doors metal 15.0 x 11.0 x 12.0':{},'ground-doors metal 11.0 x 15.0 x 12.0':{},'ground-doors stone 11.0 x 15.0 x 12.0':{},'ground-doors stone 15.0 x 11.0 x 12.0':{}};
   const again=r=>{const n=AGAIN[r.echo];if(n){Object.assign(r,n);r.echo+=' (2)';delete r.secs;}return r;};
   /* Everything a place needs before anyone is in it. ready() does the slow part of it beforehand, a room at a time between frames. */
   let coming=null;
@@ -178,11 +187,11 @@
   /* The echoes traced through a detailed model of each place. Only the index is read here; each room's own come when it is got ready.
      A room with none, or whose file can't be had, makes up its own sound as before */
   let index=null;/* The rooms drawn again have a set of their own, which isn't in the public repository (tests/traced.py) */
-  const traced=()=>index??=Promise.all(['pb3d/echoes-ep2','pb3d/echoes-ep2-life'].map(PBWorld.echoes)).catch(e=>{index=null;console.warn('Traced echoes:',e);});
+  const traced=()=>index??=Promise.all([PBWorld.echoes('pb3d/echoes-ep2'),PBWorld.echoes('pb3d/echoes-ep2-life').catch(()=>console.info('the rooms drawn again have no traced echoes here'))]).catch(e=>{index=null;console.warn('Traced echoes:',e);});
   async function ready(name,options){
     if(!PLACES[name]||!allowed(name.split('-')[0]))return;
     await traced();
-    try{const p=plan(name,options),stub={ctx:PB.ctx,push:PUSH};await PBWorld.World.prototype.prepare.call(stub,p.spec,{rain:p.rain});
+    try{const p=plan(name,options),stub={ctx:PB.ctx,push:PUSH,barriers:BARRIERS};await PBWorld.World.prototype.prepare.call(stub,p.spec,{rain:p.rain});
       coming={name,options,p,next:stub.next};}
     catch(error){coming=null;console.warn('Acoustic world, getting ready:',error);}
   }
@@ -306,7 +315,7 @@
       if(g<8e-4)return;
       send=held(world.ctx.createGain());send.gain.value=0;
       const lp=send.lp=slow(held(world.ctx.createBiquadFilter()));lp.type='lowpass';lp.Q.value=-3;lp.frequency.value=20000;
-      into(s,st).connect(lp);lp.connect(send);send.wait=send;const q=placeOf(s,st);send.mine=!q;world.room(room).take(send,spotOf(world,room,q),send.mine,s.s?.buffer?.numberOfChannels===1);
+      into(s,st).connect(lp);lp.connect(send);send.wait=send;const q=placeOf(s,st);send.mine=!q;world.room(room).rouse();world.room(room).take(send,spotOf(world,room,q),send.mine,s.s?.buffer?.numberOfChannels===1);
       st.sends.set(room,send);joined.add(s);snap=true;
     }
     world.set(send.gain,g,snap);world.set(send.lp.frequency,cut,snap);
@@ -336,10 +345,12 @@
       if(s.mode==='world'||s.mode==='bed'||s.voiceLane==='ambient')g*=level.ambience*level.focus;
       if(own(s)||phone(s)||place.direct?.(s)||!st.at){
         feed(s,st,here,s.mode==='bed'?0:s.mode==='self'?g*.3/s.power:g,20000,snap);
+        if(own(s))mirrors(s,st,s.mode==='self'?g*.3/s.power:g,null,snap);
         for(const room of st.sends.keys())if(room!==here)feed(s,st,room,0,20000);
         return true;
       }
       const a=st.at,home=a.home;
+      {const p=a.air;if(p)mirrors(s,st,home===a.here||p.seen!==false?g*db(Math.max(0,(p.loss[0]+p.loss[1])/2))*(p.seen===false?Math.min(1,1/Math.max(1,p.len-Math.hypot(p.x-world.ear.x,p.z-world.ear.z))):1):0,p.seen===false?p:where(s),snap);}
       const inside=home===a.here||world.shares.get(home)>0||world.spill(home);
       feed(s,st,home,inside?g*a.far:0,20000,snap);
       /* the room you are in rings with what got through to it, not with what was said */
@@ -349,11 +360,42 @@
     }catch(error){failed(error);}
     return !!world;
   }
+  /* The first echo off each wall, the floor and the ceiling, each as a copy of the sound from where the mirror would show it.
+     g is how strong the sound is a metre off, q where it comes from. "Our own 3D sound" makes them itself, and is only told
+     which walls are really there. */
+  let bounceOf=null;
+  function mirrors(s,st,g,q,snap){
+    const w=world,mine=own(s),p=mine?w.ear:q;
+    if(!bounceOf){const still=w.play(w.ctx.createBuffer(1,64,w.ctx.sampleRate),{x:w.ear.x,z:w.ear.z,g:0});bounceOf=Object.getPrototypeOf(still).bounce;still.end();}
+    if(!p||s.mode==='bed'||phone(s))return;
+    const y=mine?.1:Math.max(.05,1.6+(s.storey?0:s.y||0)),v=w.surfaces,ours=w.pb3d();
+    if(st.pan!==s.pan){st.pan=s.pan;st.v={pan:ours&&s.pan?.sides?s.pan:{sides:a=>st.sides=a}};}
+    bounceOf.call({w,face:()=>null},st.v,mine?w.ear:{x:p.x,z:p.z,y});
+    if(ours||!v||w.light){if(st.mirror)for(const m of st.mirror)w.set(m.g.gain,0);return;}
+    if(!st.mirror){
+      if(g<.02)return;
+      const c=w.ctx;st.mirror=[...Array(6)].map(()=>{const d=held(c.createDelay(.4)),lp=slow(held(c.createBiquadFilter())),m={d,lp,g:held(c.createGain()),to:new Map()};
+        lp.type='highshelf';lp.frequency.value=2200;m.g.gain.value=0;s.input.connect(d);d.connect(lp);lp.connect(m.g);return m;});snap=true;joined.add(s);
+    }
+    const e=w.ear,cos=Math.cos(e.h),sin=Math.sin(e.h),dx=p.x-e.x,dz=p.z-e.z,dy=y-(e.y??1.6),D=mine?0:Math.hypot(dx,dz,dy),S=w.sides||[['x',-1],['x',1],['z',-1],['z',1]].map(([ax,k],i)=>({ax,at:e[ax]+k*v[i]})),high=w.here.high,ring=w.ring();
+    st.mirror.forEach((m,i)=>{
+      let x=dx,h=dy,z=dz;
+      if(i<4){const o=S[i];if(o.ax==='x')x=2*o.at-p.x-e.x;else z=2*o.at-p.z-e.z;}else h=(i===4?2*high-y:-y)-(e.y??1.6);
+      const L=Math.max(.5,Math.hypot(x,z,h)),k=c=>v[6+3*i+c]*(st.sides?.[3*i+c]??1),mid=k(1),amp=g*mid/L;
+      w.set(m.g.gain,L-D>120?0:amp,snap);if(amp<1e-4)return;
+      w.set(m.d.delayTime,Math.min(.39,Math.max(0,(L-D)/343)),snap);w.set(m.lp.gain,Math.max(-18,20*Math.log10(Math.max(.05,k(2)/Math.max(1e-3,mid)))),snap);
+      const t=((Math.atan2(cos*x+sin*z,sin*x-cos*z)/(Math.PI/4))%8+8)%8,a=Math.floor(t)%8,u=t-Math.floor(t),want=new Map([[a,Math.cos(u*Math.PI/2)],[(a+1)%8,Math.sin(u*Math.PI/2)]]);
+      for(const j of new Set([...m.to.keys(),...want.keys()])){let n=m.to.get(j);const to=want.get(j)||0;
+        if(!n){if(to<.02)continue;n=held(w.ctx.createGain());n.gain.value=0;m.g.connect(n);n.connect(ring[j]);m.to.set(j,n);w.set(n.gain,to,snap);}else w.set(n.gain,to,snap);}
+    });
+  }
+  function unmirror(st){for(const m of st.mirror||[]){try{st.input.disconnect(m.d);}catch{}for(const n of [m.d,m.lp,m.g,...m.to.values()])n.disconnect();}st.mirror=null;}
   const join=(s,device)=>{if(world)send(s,device,true);};
   function end(s){
     const st=states.get(s);joined.delete(s);if(!st)return;states.delete(s);
     if(s.pan?.echo&&!s.dead&&world)world.set(s.pan.echo,1);
     for(const gain of st.sends.values()){try{(st.whole||st.input).disconnect(gain.lp);}catch{}gain.lp.disconnect();gain.disconnect();gain.spot?.forEach(l=>l.forEach(n=>n.disconnect()));}
+    unmirror(st);
     if(st.whole){try{st.input.disconnect(st.whole.from);}catch{}st.whole.from.disconnect();st.whole.disconnect();}
   }
   function quiet(s,secs){

@@ -18,9 +18,9 @@ phone(11,async({page,assert,mode})=>{
         const options={rects:[[a,b,z0,z1]],zones:[{name,test:()=>true,surface,room}],brief:name+far};
         Object.assign(PB.me,{x:0,z:1,h:0});await PB.acoustics.ready('ground-map',options);PB.acoustics.enter('ground-map',options);await sleep(1);
         const h=PB.acoustics.world.here;let w=null;
-        if(alone){w=await PBWorld.create(c,{out:PB.mixer.master,push:0});const spec={...PB.acoustics.place.spec,listener:{x:0,z:1,h:0}};await w.prepare(spec);w.load(spec);w.timer=setInterval(()=>w.frame(.033),33);await sleep(.6);}
+        if(alone){w=await PBWorld.create(c,{out:PB.mixer.master,push:0,barriers:0});const spec={...PB.acoustics.place.spec,listener:{x:0,z:1,h:0}};await w.prepare(spec);w.load(spec);w.timer=setInterval(()=>w.frame(.033),33);await sleep(.6);}
         V=h.V;T=h.T[1];E=h.E[1];let sum=0;
-        for(const turn of [0,1.57,3.14,4.71]){
+        for(const turn of [0,.8,1.57,2.36,3.14,3.93,4.71,5.5]){
           PB.me.h=turn;w?.listener(0,1,turn);await sleep(.3);
           const tap=new AudioWorkletNode(c,'tap'),all=[];tap.port.onmessage=e=>all.push(e.data);PB.mixer.master.connect(tap);await sleep(.05);
           if(w)w.play(clip,{x:0,z:1-far,y:1.6,g:.15,round:true});else PB.play('slap0',{x:0,z:1-far,y:0,g:.15,ref:1,mode:'poi'});await sleep(Math.min(3,.8+T));PB.mixer.master.disconnect(tap);
