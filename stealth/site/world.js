@@ -7,14 +7,12 @@ const W={};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 /* How far one careful step can be heard, in metres, in a plain room with nothing else going on. */
 const FLOORS={stone:7,grit:7.5,wet:10,metal:11,wood:7.5,tile:9,glass:16,soft:1.8,mud:2.6,deep:6,mesh:7};
-/* How each kind of place is built. secs is how long it rings before the acoustic world pushes it further. */
-/* A ceiling that eats bass, or treble, gives a place its colour. */
-const BRIGHT={soak:[.75,.09,.01],stop:[14,28,46]},DARK={soak:[.01,.12,.95],stop:[14,28,46]},BOOM={soak:[.005,.4,.98],stop:[14,28,46]};
-const REV={dorm:{high:3.2,secs:0.3,full:.25,roof:DARK},cell:{high:2.1,secs:0.26,roof:BRIGHT},linen:{high:2.5,secs:0.3,full:.4,roof:BOOM},loft:{high:6,full:.1,roof:BOOM},undercroft:{high:11,roof:DARK},rubble:{high:1.9,secs:.13,full:.2},hall:{high:6,roof:DARK},stair:{high:5,secs:0.55,roof:BRIGHT},tunnel:{uneven:2,high:2.6,secs:0.72,roof:DARK},cistern:{high:7,roof:BOOM},pipe:{high:2.2,secs:.85},
-  tile:{high:3.2,secs:0.6,roof:BRIGHT},cloth:{high:2.4,secs:.15,full:.3},boiler:{high:4,secs:.72,roof:BOOM},nave:{high:18},chapel:{high:2.8,secs:.3,roof:DARK},dome:{high:16,roof:BRIGHT},
-  archive:{uneven:2,high:3.2,secs:.2,full:.3},works:{high:7,roof:BRIGHT},marble:{high:8,roof:BRIGHT},street:{open:'street',high:9},lake:{open:true,carry:1},tank:{uneven:0,high:12,tank:true},dead:{high:4,dead:true}};
-// the usual room of each kind, as the distance between its walls
-const MID={cell:.75,hall:2.4,tile:1.25,stair:1.2,marble:3.6,undercroft:5,tunnel:1.1,cistern:2.9,loft:2.6,nave:5.7,archive:1.7,chapel:1.2,linen:1.5};
+/* What each kind of place is, and how high unless MADE says otherwise. */
+const REV={dorm:{high:3.2},cell:{high:2.1},linen:{high:2.5},loft:{high:6},undercroft:{high:11},rubble:{high:1.9},hall:{high:6},stair:{high:5},tunnel:{high:2.6},cistern:{high:7},pipe:{high:2.2},
+  tile:{high:3.2},cloth:{high:2.4},boiler:{high:4},nave:{high:18},chapel:{high:2.8},dome:{high:16},
+  archive:{high:3.2},works:{high:7},marble:{high:8},street:{open:'street',high:9},lake:{open:true,carry:1},tank:{high:12,tank:true},dead:{high:4,dead:true}};
+/* Each room as it is built: how high, what the ceiling is made of, and what its walls soak up (250 Hz, 1 kHz, 4 kHz) and how rough they are. Written from pb3d/places-listener.json, where the furniture is too. Nothing sets how long or how loud a room rings: that comes out of this */
+const MADE={"The undercroft/dorm":[3.2,"wood",[0.144,0.108,0.124],0.16],"The undercroft/lobby":[2.3,"wood",[0.105,0.083,0.098],0.12],"The undercroft/refectory":[5,"wood",[0.14,0.105,0.12],0.15],"The undercroft/servery":[3.6,"wood",[0.136,0.102,0.116],0.14],"The undercroft/kitchen":[3.2,"wood",[0.079,0.071,0.088],0.15],"The undercroft/scullery":[3.2,"wood",[0.07,0.057,0.07],0.1],"The undercroft/wash":[3.2,"plaster",[0.032,0.043,0.064],0.16],"The undercroft/neck":[2.1,"wood",[0.099,0.084,0.1],0.14],"The undercroft/vault":[6.5,"brick",[0.049,0.067,0.098],0.24],"The undercroft/stores":[3.2,"wood",[0.126,0.1,0.125],0.2],"The undercroft/walk":[6,"wood",[0.105,0.085,0.105],0.15],"The undercroft/stairs":[4,"wood",[0.136,0.102,0.116],0.14],"Under the boards/landing":[2.3,"wood",[0.132,0.099,0.112],0.13],"Under the boards/press":[2.5,"wood",[0.216,0.332,0.404],0.32],"Under the boards/steps":[4,"wood",[0.14,0.105,0.12],0.15],"Under the boards/beds":[6,"wood",[0.148,0.111,0.128],0.17],"Under the boards/loft":[2.1,"wood",[0.16,0.12,0.14],0.2],"The yard/door":[2.3,"wood",[0.09,0.076,0.096],0.14],"The yard/porch":[2.8,"wood",[0.103,0.087,0.115],0.2],"The bell/porch":[2.8,"wood",[0.14,0.105,0.12],0.15],"The bell/nave":[15,"wood",[0.077,0.066,0.087],0.16],"The bell/vestry":[2.1,"wood",[0.202,0.279,0.338],0.29],"The wool room/lobby":[2.3,"wood",[0.132,0.099,0.112],0.13],"The wool room/back":[2.3,"wood",[0.045,0.055,0.09],0.2],"The long way out/step":[2.1,"brick",[0.083,0.085,0.112],0.23],"The long way out/drain":[2.6,"brick",[0.09,0.156,0.21],0.3],"The long way out/well":[6,"brick",[0.09,0.156,0.21],0.3],"The long way out/bore":[2.6,"brick",[0.11,0.199,0.265],0.32],"Another bed/dorm":[3.2,"wood",[0.144,0.108,0.124],0.16]};
 const MATS={rubble:{soak:[.2,.4,.55],stop:[2,14,40]},soft:'carpet',wet:'water',mud:'earth',paper:'books',iron:'metal',deep:'water',mesh:'cloth'};
 /* What a thrown stone does when it lands. */
 const RING={stone:15,grit:12,wet:9,metal:20,wood:15,tile:19,glass:22,soft:2.5,mud:3,deep:10,mesh:6};
@@ -72,15 +70,14 @@ class World{
   scene(){
     const mat=m=>MATS[m]||m,rooms={};
     for(const k in this.rooms){const r=this.rooms[k],q=REV[r.rev];rooms[k]={wall:mat(r.wall),floor:mat(r.floor),flutter:0,...q,...r.air,x:[...r.x],z:[...r.z]};
-      // no two rooms of a kind ring alike: a longer way between the walls is a longer ring, as it is in life
-      const o=rooms[k],X=r.x[1]-r.x[0],Z=r.z[1]-r.z[0],go=(X*Z*o.high)/(X*Z+(X+Z)*o.high);if(o.secs&&!r.air?.secs)o.secs*=clamp(Math.pow(go/(MID[r.rev]||go),.6),.7,1.45);if(r.round)rooms[k].round=true;if(r.wet)rooms[k].wet=r.wet;if(r.stretch===false)rooms[k].stretch=false;const e=this.L.def&&this.L.def.title+'/'+k;if(e)rooms[k].echo=e;/* traced from what the room is made of, where we have it */}
+      const o=rooms[k],own=MADE[(this.L.def?.title||'')+'/'+k];if(own){const w=o.wall;o.high=own[0];o.roof=own[1];o.wall={soak:own[2],rough:own[3],stop:w==='wood'?[6,13,27]:w==='cloth'?[1.5,5,12]:[12,25,44]};}if(r.round)o.round=true;const e=this.L.def&&this.L.def.title+'/'+k;if(e)rooms[k].echo=e;/* traced from what the room is made of, where we have it */}
     const L=this.L;
     return {rooms,doors:this.doors.map((d,i)=>({id:'d'+i,a:d.a,b:d.b,x:d.x,z:d.z,w:d.w,...(d.high?{high:d.high}:{}),kind:d.kind,open:d.kind==='curtain'?0:d.ajar,mat:d.kind==='curtain'?'cloth':mat(d.mat||'wood'),...(d.swing?{swing:d.swing,hinge:d.hinge||0}:{})})),
       props:this.props.map(p=>({x:p.x,z:p.z,mat:mat(p.mat),occ:p.occ,high:p.low?1:p.high||2.6})),patches:this.patches.map(p=>({x:p.x,z:p.z,floor:mat(p.floor)})),
       curves:L.curves||[],domes:L.domes||[],answers:L.answers||[],rule:L.rule||null,...(L.over?{stairs:[{x:L.over.x,z:L.over.foot,w:L.over.w,top:L.over.spot({x:L.over.x,z:L.over.head})}]}:{})};
   }
   get space(){ // the same sums with no sound, for everybody who listens
-    const s=this._s||(this._s=new PBSpace.Space(this.scene(),1),this._o=this.doors.map(d=>d.ajar),this._s);
+    const s=this._s||(this._s=new PBSpace.Space(this.scene(),0,0),this._o=this.doors.map(d=>d.ajar),this._s);
     this.doors.forEach((d,i)=>{if(d.kind!=='curtain'&&d.ajar!==this._o[i]&&(Math.abs(d.ajar-this._o[i])>.12||d.ajar===0||d.ajar===1)){this._o[i]=d.ajar;s.door('d'+i,d.ajar);}});return s;
   }
   // How much of a sound of 1 at a metre gets from one point to another, echoes and all.

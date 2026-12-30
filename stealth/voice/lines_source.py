@@ -72,6 +72,7 @@ L+=[ # 2 boards
 ('n_two','li',"There's a sister praying by the pillar, and one who walks. I'll be at the far door.","A whisper, leaving."),
 ('n_over','li',"Has it stopped? ...Yes. Yes, it has.","A whisper. He could not tell. The first time it is plain."),
 ('pr_1','nun',"Keep us from the quiet.","Whispered prayer, a woman, quick and dry."),('pr_2','nun',"Keep the bell in our bones.","Whispered prayer."),('pr_3','nun',"Forgive the ones who listen.","Whispered prayer."),
+("pr_4","nun","Count them over, and keep the count. One for the rope, and one for the hand that pulls it.","Murmured prayer, walking."),("pr_5","nun","Walk softly in the dark, walk slowly in the dark, and be home before the morning.","Murmured prayer, walking."),("pr_6","nun","Bless them asleep, bless them awake, and bless the ones still walking home.","Murmured prayer, walking."),
 ('pr_huh','nun',"Who is walking?","A sharp whisper."),('pr_no','nun',"Forgive me.","A whisper, going back to prayer."),('pr_got','nun',"Here! Here, by the pew!","A whisper that breaks into a shout."),
 # 5 wool room
 ('w_room', 'li', 'This next room is where they teach people not to listen. It gives you nothing back. Keep close in there. If you lose me, click.', 'Low, uneasy.'),

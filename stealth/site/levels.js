@@ -13,8 +13,8 @@ S.push({title:'The undercroft',id:0,make(){
   const L={stones:0,start:[0,.6,PI/2],radio:'warm',guide:[.75,.6],end:{x:-66,z:-80,room:'stairs'},
     rooms:{dorm:room(box(-5,5,-17,2.2),'dorm','wood'),lobby:room(box(5,9,-20,-11),'cell','stone'),
       refectory:room(box(3,21,-29,-20),'hall','stone'),servery:room(box(3,21,-38,-29),'hall','stone'),kitchen:room(box(-3,14,-43,-38),'tile','tile','tile'),scullery:room(box(-3,14,-48.5,-43),'tile','tile','tile'),wash:room(box(-3,14,-54,-48.5),'tile','tile','tile'),
-      neck:room(box(-1.4,1.4,-64,-54),'cell','stone'),vault:{...room(box(-17,13,-100,-64),'undercroft','stone'),wet:0.82},
-      stores:room(box(-33,-17,-100,-85),'archive','wood','wood'),walk:{...room(box(-63,-33,-108,-76),'marble','stone'),wet:0.85},stairs:room(box(-69,-63,-84,-76),'stair','stone')},
+      neck:room(box(-1.4,1.4,-64,-54),'cell','stone'),vault:room(box(-17,13,-100,-64),'undercroft','stone'),
+      stores:room(box(-33,-17,-100,-85),'archive','wood','wood'),walk:room(box(-63,-33,-108,-76),'marble','stone'),stairs:room(box(-69,-63,-84,-76),'stair','stone')},
     doors:[{a:'dorm',b:'lobby',x:5,z:-14,dir:'ew',w:1.8},{a:'lobby',b:'refectory',x:7,z:-20,dir:'ns',w:1.8},{a:'refectory',b:'servery',x:18.4,z:-29,dir:'ns',w:4.4},{a:'servery',b:'kitchen',x:5.5,z:-38,dir:'ns',w:1.8},{a:'kitchen',b:'scullery',x:-.8,z:-43,dir:'ns',w:3.4},{a:'scullery',b:'wash',x:11.6,z:-48.5,dir:'ns',w:3.4},{a:'wash',b:'neck',x:0,z:-54,dir:'ns',w:1.6},
       {a:'neck',b:'vault',x:0,z:-64,dir:'ns',w:1.6},{a:'vault',b:'stores',x:-17,z:-92,dir:'ew',w:1.6,kind:'door',mat:'wood',open:false,crack:.16},{a:'stores',b:'walk',x:-33,z:-92,dir:'ew',w:1.8},{a:'walk',b:'stairs',x:-63,z:-80,dir:'ew',w:1.8}],
     props:[/* beds, two rows */...[-1.5,-5,-8.5].flatMap(z=>[{...box(-4.8,-2.8,z-.5,z+.5),mat:'soft',low:true},{...box(2.8,4.8,z-.5,z+.5),mat:'soft',low:true}]),
@@ -23,12 +23,12 @@ S.push({title:'The undercroft',id:0,make(){
       ...[[-41,-99],[-41,-85],[-50,-99],[-50,-85]].map(([x,z])=>({...box(x-1.2,x+1.2,z-1.2,z+1.2),mat:'stone',high:12})),{...box(-58,-56.8,-98,-84),mat:'stone',high:12}],
     patches:[{...box(8,13,-100,-64),floor:'wet'}],
     // One or two things to hear in each room, and in some of them nothing but him.
-    sounds:[/* the drain in the corner by the beds: running water, close enough to know it by, a minute before you have to */{n:'water_run',x:-4.5,z:-15.5,y:-1.4,g:.5,ref:1.8,wet:.65},{n:'sleeper0',x:-3.8,z:-5,y:-1,g:.55,ref:2},{n:'sleeper1',x:3.8,z:-8.5,y:-1,g:.5,ref:2},{n:'drip',x:12.6,z:-40.2,y:-.4,g:.7,ref:3},
-      {n:'water_run',x:11,z:-88,y:-1.2,g:.4,ref:5,wet:.65},{n:'gust',x:-48,z:-78,y:2.4,g:.42,ref:5},
+    sounds:[/* the drain in the corner by the beds: running water, close enough to know it by, a minute before you have to */{n:'water_run',x:-4.5,z:-15.5,y:-1.4,g:.5,ref:1.8},{n:'sleeper0',x:-3.8,z:-5,y:-1,g:.55,ref:2},{n:'sleeper1',x:3.8,z:-8.5,y:-1,g:.5,ref:2},{n:'drip',x:12.6,z:-40.2,y:-.4,g:.7,ref:3},
+      {n:'water_run',x:11,z:-88,y:-1.2,g:.4,ref:5},{n:'gust',x:-48,z:-78,y:2.4,g:.42,ref:5},
       /* the ringers live by the clock: one on the wall wherever they sleep, eat and work, and the great slow one that drives the bell, whose weights hang down through the vault */
-      {n:'clock',x:-4.7,z:-12,y:.3,g:.5,ref:2.2,wet:.65},{n:'clock',x:20.7,z:-23,y:.5,g:.6,ref:3,wet:.65},{n:'clock',x:13.7,z:-46,y:.4,g:.55,ref:2.4,wet:.65},{n:'clock',x:1.5,z:-88,y:4,g:.75,ref:7,wet:.65,rate:.5,cut:3200},
+      {n:'clock',x:-4.7,z:-12,y:.3,g:.5,ref:2.2},{n:'clock',x:20.7,z:-23,y:.5,g:.6,ref:3},{n:'clock',x:13.7,z:-46,y:.4,g:.55,ref:2.4},{n:'clock',x:1.5,z:-88,y:4,g:.75,ref:7,rate:.5,cut:3200},
       /* and the river goes by under every floor. Through that much stone only the deep of it comes up */
-      /* once in the open, at the scullery drain, before you reach the culvert it comes from */{n:'water_run',x:13.2,z:-44.6,y:-1.4,g:.3,ref:1.8,wet:.65},{n:'river',fix:true,x:0,z:-.1,y:-2,g:.42,ref:1,wet:.4}],
+      /* once in the open, at the scullery drain, before you reach the culvert it comes from */{n:'water_run',x:13.2,z:-44.6,y:-1.4,g:.3,ref:1.8},{n:'river',fix:true,x:0,z:-.1,y:-2,g:.42,ref:1}],
     items:[],
     guards:[{id:'pike',who:'pike',x:-60,z:-104,off:true,keys:1,air:'wa',loud:1.9,tread:.42,mutter:['pk_m1','pk_m2','pk_m4','pk_m3'],speed:1,ears:.9,route:[{x:-60,z:-104},{x:-46,z:-104}],wait:[1.5,3]}],
     checks:[[0,.6,0]],
@@ -38,7 +38,7 @@ S.push({title:'The undercroft',id:0,make(){
     const m=g.w.me,G=g.guide,P=g.G.pike,M=g.M,mark=(x,z,h)=>{g.checks.push([x,z,h]);g.check=g.checks.length-1;};
     const settle=async(r,s)=>{await g.until(()=>m.room===r);await g.wait(s);};
     // ---- wax
-    g.heard.add('d_lean');L.pinned=true;M.wax?.(true);g.fx('bell2',{x:2,z:-16,y:6,g:1.25,ref:6,wet:1});await g.wait(4);
+    g.heard.add('d_lean');L.pinned=true;M.wax?.(true);g.fx('bell2',{x:2,z:-16,y:6,g:1.25,ref:6});await g.wait(4);
     await g.say('o_still',{gap:.6});g.own('cloth',.6);await g.wait(.7);g.own('ear_rub0',.7,{x:-.1});M.wax?.(false,0);await g.wait(2.2);g.own('ear_rub1',.7,{x:.1});M.wax?.(false,1);await g.wait(1.6);M.unplug?.();
     await g.say('o_wax',{gap:.8,low:true});await g.wait(3.5);await g.say('o_world',{low:true});await g.wait(1.5);
     g.go(-.6,-7.5,1.6);await g.until(()=>!G.way.length);await g.wait(.6);
@@ -50,11 +50,11 @@ S.push({title:'The undercroft',id:0,make(){
     await g.wait(1);await g.say('b_edge');await g.wait(1);
     G.plain=true;g.go(11.5,-32.6,1.6);await g.until(()=>m.room==='refectory'&&G.way.length<=2);
     // said as he goes behind it, so that you hear the change happen, with the start of it still in the clear
-    if(G.way.length||!g.open()){G.v=.45;G.next=g.t+9;await g.say('b_wall',{gap:0});G.v=1.6;}await g.until(()=>!G.way.length);
-    for(;;){await g.until(()=>g.open());await g.wait(.8);if(g.open())break;}/* a glimpse in passing isn't it */G.plain=false;await g.say('b_clear');mark(18.4,-30.5,-PI/2);
+    if(G.way.length||!g.open()){G.v=.45;G.next=g.t+9;await g.say('b_wall',{gap:0,g:1.6})/* he calls it over his shoulder */;G.v=1.6;}await g.until(()=>!G.way.length);
+    for(;;){await g.until(()=>g.open());await g.wait(.8);if(g.open())break;}/* a glimpse in passing isn't it */G.plain=false;await g.say('b_clear',{g:1.4});mark(18.4,-30.5,-PI/2);
     await g.meet();await g.wait(1.5);await g.say('k_find',{low:true});
     // ---- the same again, twice over, and no help
-    g.go(-.6,-51.6,1.7);await g.until(()=>m.room==='kitchen');mark(5.5,-39,0);await g.meet();await g.wait(2);await g.say('o_rope',{low:true});await g.wait(4);G.low=true;await g.wait(1);
+    /* never further than one wall away. With two between you, his voice comes through them and leads you into a corner (tests/find.js) */g.go(1,-46.4,1.7);await g.until(()=>m.room==='kitchen');mark(5.5,-39,0);await g.meet();await g.wait(1.2);g.go(10.4,-50.6,1.7);await g.meet();await g.wait(1.2);g.go(-.6,-51.6,1.5);await g.meet();await g.wait(2);await g.say('o_rope',{low:true});await g.wait(4);G.low=true;await g.wait(1);
     // ---- clicks. First a wall, there and then gone, because that is what anyone can hear. Then your own
     G.quiet=true;mark(1.4,-51.4,-PI/2);await g.go(-1.5,-51.6,1);await g.wait(.6);await g.say('c_this',{gap:.6,low:true});g.tongue(2);await g.wait(3);
     await g.go(2.4,-51.4,1);await g.say('w_wall',{gap:.6,low:true});g.tongue(2);await g.wait(3.2);await g.say('w_you',{low:true});
@@ -86,8 +86,8 @@ S.push({title:'The undercroft',id:0,make(){
     await g.until(()=>m.room==='walk');mark(-34.4,-92,-PI/2);
     await g.meet();mark(-46,-106,-PI/2);g.go(-60.4,-103,1.4);await g.meet();mark(-59.6,-104,0);g.go(-66.6,-79.6,1.4);
     await g.until(()=>m.room==='stairs');P.mutter=null;P.off=P.startOff=true;await g.meet();G.quiet=true;await g.wait(1.6);await g.say('f_stair',{low:true});L.pinned=true;
-    for(let i=0;i<4;i++)g.own('st_wood'+i,.5,{delay:i*.62,wet:1,cut:1300});await g.wait(3.4);
-    const far={x:-61.4,z:-81.6,room:'walk',who:'pike',state:'script',facing:0};await g.talk([['sr_4',far,{radio:true,g:1.2,ref:6,wet:.08,guide:true}]]);await g.wait(.9);await g.talk([['pk_4',far,{g:1.1,ref:6,wet:.2,guide:true}]]);await g.wait(2.2);g.done();
+    for(let i=0;i<4;i++)g.own('st_wood'+i,.5,{delay:i*.62,cut:1300});await g.wait(3.4);
+    const far={x:-61.4,z:-81.6,room:'walk',who:'pike',state:'script',facing:0};await g.talk([['sr_4',far,{radio:true,g:1.2,ref:6,guide:true}]]);await g.wait(.9);await g.talk([['pk_4',far,{g:1.1,ref:6,guide:true}]]);await g.wait(2.2);g.done();
   };
   return L;}});
 
@@ -125,21 +125,21 @@ S.push({title:'Under the boards',id:1,make(){
 // ------------------------------------------------------------ 3. The yard: rain, and a stone
 S.push({title:'The yard',id:2,make(){
   /* Between the house and the church, in steady rain. It falls on everything, so everything can be heard, and it hides your feet. A man and an old dog are on the church door. */
-  const L={start:[0,1,0],guide:[1,-3.2],radio:'wistful',from:'uneasy',end:{x:8,z:-50,room:'porch'},rain:{hard:.5},ring:4,least:0,
+  const L={start:[0,1,0],guide:[1,-3.2],radio:'wistful',from:'uneasy',end:{x:8,z:-50,room:'porch'},rain:{hard:.38},ring:4,least:0,
     rooms:{door:room(box(-3,3,-5,2),'cell','stone'),yard:room(box(-16,18,-44,-5),'street','stone'),porch:room(box(5,11,-52,-44),'chapel','stone')},
     doors:[{a:'door',b:'yard',x:0,z:-5,dir:'ns',w:1.8},{a:'yard',b:'porch',x:8,z:-44,dir:'ns',w:2}],
     props:[{...box(-13,-7,-20,-14),mat:'metal',high:2.4,top:'metal'},{...box(2,6,-17,-15),mat:'wood',high:1.4},{...box(-2,2,-31,-28),mat:'stone',high:3},{...box(11,15,-30,-26),mat:'metal',high:1.3,top:'metal'}],
     patches:[{...box(-16,-4,-44,-32),floor:'mud'},{...box(6,18,-14,-5),floor:'grit'}],
     sounds:[{n:'water_run',x:-14.6,z:-13,y:-.8,g:.6,ref:3}],
     items:[{id:'gravel',x:9,z:-11,auto:true,stones:5,r:3,use(g){g.w.stones+=5;g.own('pebble_pouch',.8);}}],
-    guards:[{id:'moss',who:'moss',says:1.6,/* over the rain */talks:[13,18],air:'dog',loud:1.1,tread:.8,x:8,z:-41,off:false,mutter:['ms_1','ms_2','ms_4','ms_5','ms_6','ms_3','ms_7'],speed:.8,ears:1,route:[{x:4.6,z:-41.6},{x:11.6,z:-41.6}],wait:[3,5],
+    guards:[{id:'moss',who:'moss',says:1.65,/* over the rain */talks:[13,18],air:'dog',loud:1.1,tread:.8,x:8,z:-41,off:false,mutter:['ms_1','ms_2','ms_4','ms_5','ms_6','ms_3','ms_7'],speed:.8,ears:1,route:[{x:4.6,z:-41.6},{x:11.6,z:-41.6}],wait:[3,5],
       bark:kind=>({huh:'ms_huh',no:'ms_no',stone:'ms_huh'})[kind],got:'ms_got'}],
     checks:[[0,1,0]],look:{yard:[[-9,-12],[4,-13]]}};
   L.onStone=(g,s)=>{L.thrown=(L.thrown||0)+1;if(hyp(s.x-g.G.moss.x,s.z-g.G.moss.z)<26){const D=g.G.moss.dog;g.fx('old_dog4',{follow:D,y:-.8,g:1.5,ref:4,delay:.35});g.fx('chain_handle2',{follow:D,y:-.8,g:.8,ref:3.6,delay:.2});}};
   // The dog has a place of his own: at the man's heel, a little behind, nails on the stone and a chain at his neck
   L.tick=(g,dt)=>{const M=g.G.moss,D=M.dog||(M.dog={x:M.x+1.4,z:M.z+.5,room:M.room,step:0,ring:3});D.room=M.room;const dx=M.x-D.x,dz=M.z-D.z,d=hyp(dx,dz);
-    if(d>1.5){const v=Math.min(d-1.5,1.5*dt);D.x+=dx/d*v;D.z+=dz/d*v;if((D.step-=v)<0){D.step=.34;g.fx('st_grit'+Math.floor(rnd(0,10)),{follow:D,y:-1.45,g:.5,ref:3.2,wet:.6,rate:rnd(1.75,2)});}}
-    if((D.ring-=dt*(d>1.55?2.2:1))<0){D.ring=rnd(5,10);g.fx('chain_handle'+(1+Math.floor(rnd(0,2))),{follow:D,y:-1,g:.45,ref:3.2,wet:.6});}};
+    if(d>1.5){const v=Math.min(d-1.5,1.5*dt);D.x+=dx/d*v;D.z+=dz/d*v;if((D.step-=v)<0){D.step=.34;g.fx('st_grit'+Math.floor(rnd(0,10)),{follow:D,y:-1.45,g:.5,ref:3.2,rate:rnd(1.75,2)});}}
+    if((D.ring-=dt*(d>1.55?2.2:1))<0){D.ring=rnd(5,10);g.fx('chain_handle'+(1+Math.floor(rnd(0,2))),{follow:D,y:-1,g:.45,ref:3.2});}};
   L.hint=(g,hide)=>L.throwing?(m=>m.z<-30?'y_more':'y_stone')(g.w.me):hide?'h_wait':'o_here';
   L.script=async g=>{
     const m=g.w.me,G=g.guide,M=g.G.moss,mark=(x,z,h)=>{g.checks.push([x,z,h]);g.check=g.checks.length-1;};
@@ -165,24 +165,24 @@ S.push({title:'The bell',id:3,make(){
     rooms:{porch:room(box(-4,4,-6,2),'chapel','stone','wood'),nave:room(box(-11,11,-44,-6),'nave','stone'),vestry:room(box(-4,4,-53,-44),'cell','wood','wood')},
     doors:[{a:'porch',b:'nave',x:0,z:-6,dir:'ns',w:2},{a:'nave',b:'vestry',x:0,z:-44,dir:'ns',w:1.8}],props:[...pews,...[-18.2,-30.2].flatMap(z=>[-1,1].map(s=>({...box(s*3.6-.5,s*3.6+.5,z-.5,z+.5),mat:'stone',high:12})))],
     patches:[{...box(-11,-9.2,-38,-8),floor:'soft'}],masks:[{id:'bell',x:0,z:-26,ref:60}],
-    sounds:[{n:'fire',x:9.8,z:-10,y:-.4,g:.6,ref:3},{n:'gust',x:-9,z:-34,y:7,g:.5,ref:9,wet:1},{n:'draught',x:0,z:1.6,y:.3,g:.28,ref:3},{n:'clock',x:3.7,z:-49,y:.3,g:.5,ref:2.4}],
-    guards:[{id:'kneel',who:'nun',x:-3.6,z:-17,mutter:null,ears:1.6,keys:undefined,looks:[PI,PI*.6],route:[],bark:k=>({huh:'pr_huh',no:'pr_no',stone:'pr_huh'}[k]),got:'pr_got'},
-      {id:'walks',who:'nun',x:-6,z:-40.5,off:true,tone:1.1,tread:.7,ears:1.5,mutter:null,route:[{x:-8,z:-40.5},{x:8,z:-40.5}],wait:[2,3.6],speed:.8,bark:k=>({huh:'pr_huh',no:'pr_no',stone:'pr_huh'}[k]),got:'pr_got'}],
+    sounds:[{n:'fire',x:9.8,z:-10,y:-.4,g:.6,ref:3},{n:'gust',x:-9,z:-34,y:7,g:.5,ref:9},{n:'draught',x:0,z:1.6,y:.3,g:.28,ref:3},{n:'clock',x:3.7,z:-49,y:.3,g:.5,ref:2.4}],
+    guards:[{id:'kneel',who:'nun',x:-3.6,z:-17,mutter:null,ears:1.1/* she can't hear much over her own praying */,keys:undefined,looks:[PI,PI*.6],route:[],bark:k=>({huh:'pr_huh',no:'pr_no',stone:'pr_huh'}[k]),got:'pr_got'},
+      {id:'walks',who:'nun',x:-6,z:-40.5,off:true,tone:1.1,tread:.7,ears:.95,mutter:null,route:[{x:-8,z:-40.5},{x:8,z:-40.5}],wait:[2,3.6],speed:.8,bark:k=>({huh:'pr_huh',no:'pr_no',stone:'pr_huh'}[k]),got:'pr_got'}],
     checks:[[0,1,0]],look:{nave:[[-3.4,-8.6]]}};
   L.hint=(g,hide)=>L.ringing?'n_bell':'o_here';L.under=g=>1-.6*g.masks.bell.level;// the bell has the room to itself
   /* Two or three strikes, a little uneven, each left to ring itself out. Full cover for two seconds after a stroke, gone about five after the last. */
   const peals=[3,2,3,3,2,3];
   L.tick=(g,dt)=>{const b=g.masks.bell;if(!L.ringing)return;L.next-=dt;const s=g.t-(L.struck??-99);b.level=clamp(s<2?1:1-(s-2)/3.2,0,1);
-    if(L.next<0){if(!(L.left>0)){L.n=(L.n??-1)+1;L.left=peals[L.n%6];g.fx('ns3_screen_latch',{x:0,z:-26,y:6,room:'nave',g:.9,ref:12,wet:1.1});}
-      L.left--;const k=L.k=((L.k??-1)+1)%3;L.struck=g.t;g.fx('bell'+k,{x:0,z:-26,y:9,room:'nave',g:1.15*(k===2?1.25:1)*(L.n||L.left<2?1:1.6)*rnd(.88,1.05),ref:9,wet:.7});L.next=L.left>0?rnd(2.1,2.4):rnd(9,11.5);}};
+    if(L.next<0){if(!(L.left>0)){L.n=(L.n??-1)+1;L.left=peals[L.n%6];g.fx('ns3_screen_latch',{x:0,z:-26,y:6,room:'nave',g:.9,ref:12});}
+      L.left--;const k=L.k=((L.k??-1)+1)%3;L.struck=g.t;g.fx('bell'+k,{x:0,z:-26,y:9,room:'nave',g:1.15*(k===2?1.25:1)*(L.n||L.left<2?1:1.6)*rnd(.88,1.05),ref:9});L.next=L.left>0?rnd(2.1,2.4):rnd(9,11.5);}};
   L.script=async g=>{
     const m=g.w.me,G=g.guide,A=g.G.kneel,B=g.G.walks,mark=(x,z,h)=>{g.checks.push([x,z,h]);g.check=g.checks.length-1;};
-    const pray=async()=>{let i=0;for(;;){await g.wait(rnd(2.6,4.4));const W=!B.off&&B.state==='patrol'&&i%5!==4?B:A;if(!W.off&&['post','patrol'].includes(W.state)&&!g.now&&!g.onAir&&!(L.ringing&&g.masks.bell.level>.7)&&!g.queue.length)await g.talk([[['pr_1','pr_2','pr_3'][i++%3],W,{g:W===B?1.15:.8}]]);}};
+    const pray=async()=>{let i=0,j=0;const P1=['pr_1','pr_2','pr_3'],P2=['pr_4','pr_1','pr_5','pr_2','pr_6','pr_3'];/* the walking one prays without a break: it's how you know where she is */for(;;){await g.wait(B.off?rnd(2.6,4.4):rnd(1.2,2.4));const W=!B.off&&B.state==='patrol'&&i%5!==4?B:A;if(!W.off&&['post','patrol'].includes(W.state)&&!g.now&&!g.onAir&&(W===B||!(L.ringing&&g.masks.bell.level>.7))&&!g.queue.length)await g.talk([[(i++,W===B?P2[j++%6]:P1[i%3]),W,{g:W===B?1.1:.7}]]);}};
     G.quiet=true;await g.meet();await g.wait(2.5);await g.say('n_rope');await g.wait(3);L.next=0;L.ringing=true;await g.wait(12);g.go(0,-8.6,1.2);await g.until(()=>m.room==='nave');await g.meet();await g.wait(3);mark(0,-8,0);
     await g.until(()=>g.masks.bell.level<.05&&!g.now,20);await g.say('n_bell',{low:true});pray().catch(()=>{});await g.wait(2);G.clicks=true;G.quiet=false;
     // He only ever moves on the first stroke of a peal
     const peal=()=>g.until(()=>L.left>0&&g.t-L.struck<.4),leg=async(x,z,r=3.2)=>{await peal();await g.wait(.5);g.go(x,z,1.7);await g.until(()=>g.guide.way.length===0&&hyp(g.guide.x-x,g.guide.z-z)<.6,20);await g.meet(r);mark(x+(x>1?-.8:x<-1?.8:0),z+.5,0);await g.wait(1.5);};
-    await leg(-9.4,-13.6);await leg(-9.4,-25);B.off=B.startOff=false;await g.wait(4);await g.until(()=>!g.now);await g.say('n_two',{low:true});await peal();await g.wait(.5);g.go(0,-49.6,1.7);
+    await leg(-9.4,-13.6);await leg(-9.4,-25);B.off=B.startOff=false;await g.wait(4);await g.until(()=>!g.now);await g.say('n_two',{g:1.2});await peal();await g.wait(.5);g.go(0,-49.6,1.7);
     await g.until(()=>m.room==='vestry');mark(0,-46,0);await g.meet();B.off=A.off=true;L.left=0;await g.until(()=>g.t-(L.struck??0)>6);L.ringing=false;g.masks.bell.level=0;await g.wait(3.5);await g.say('n_over',{low:true});await g.wait(3);g.done();
   };
   return L;}});
@@ -208,11 +208,11 @@ S.push({title:'The wool room',id:4,make(){
 // ------------------------------------------------------------ 6. The long way out: through to the sea, and the last of it he follows you
 S.push({title:'The long way out',id:5,make(){
   const L={hushed:true,start:[0,1,0],guide:[0,-3],radio:'church',from:'hopeful',end:{x:2,z:-126,room:'shore'},stones:3,least:2,
-    rooms:{step:room(box(-2.4,2.4,-6,2),'cell','stone'),drain:{...room(box(-3,3,-48,-6),'tunnel','stone'),wet:0.8},well:{...room(box(-9,9,-68,-48),'cistern','stone'),wet:1.26/* the one room whose ring was judged right by ear as it stood */},bore:{...room(box(-2.4,2.4,-96,-68),'tunnel','stone'),wet:0.9},shore:room(box(-24,24,-132,-96),'lake','grit')},
+    rooms:{step:room(box(-2.4,2.4,-6,2),'cell','stone'),drain:room(box(-3,3,-48,-6),'tunnel','stone'),well:room(box(-9,9,-68,-48),'cistern','stone'),bore:room(box(-2.4,2.4,-96,-68),'tunnel','stone'),shore:room(box(-24,24,-132,-96),'lake','grit')},
     doors:[{a:'step',b:'drain',x:0,z:-6,dir:'ns',w:1.8},{a:'drain',b:'well',x:0,z:-48,dir:'ns',w:2},{a:'well',b:'bore',x:0,z:-68,dir:'ns',w:2},{a:'bore',b:'shore',x:0,z:-96,dir:'ns',w:3}],
     props:[{...box(-3,-1.4,-20,-17),mat:'stone',high:9},{...box(1.4,3,-33,-30),mat:'stone',high:9},{...box(-5,-2.6,-60,-55),mat:'stone',high:9},{...box(2.6,5,-62,-57),mat:'stone',high:9}],
     patches:[{...box(-9,-6,-68,-48),floor:'wet'}],
-    sounds:[{n:'water_run',x:-7.6,z:-58,y:-1,g:1,ref:4.5,wet:.65},{n:'drip',x:2.4,z:-13,y:.6,g:.8,ref:3.4,wet:.8},{n:'drip',x:-2.3,z:-40,y:.6,g:.8,ref:3.4,wet:.8,rate:.86},{n:'drip',x:1.8,z:-80,y:.6,g:.8,ref:3.4,wet:.8,rate:1.12},{n:'draught',x:0,z:-47,y:.4,g:.9,ref:6,wet:.65},{n:'draught',x:0,z:-94,y:.4,g:.9,ref:6,wet:.65}],items:[],
+    sounds:[{n:'water_run',x:-7.6,z:-58,y:-1,g:1,ref:4.5},{n:'drip',x:2.4,z:-13,y:.6,g:.8,ref:3.4},{n:'drip',x:-2.3,z:-40,y:.6,g:.8,ref:3.4,rate:.86},{n:'drip',x:1.8,z:-80,y:.6,g:.8,ref:3.4,rate:1.12},{n:'draught',x:0,z:-47,y:.4,g:.9,ref:6},{n:'draught',x:0,z:-94,y:.4,g:.9,ref:6}],items:[],
     guards:[{id:'pike',who:'pike',x:0,z:-52,off:true,keys:1,air:'wa',loud:1.3,tread:.5,mutter:['pk_x1','pk_x2'],speed:.95,ears:.95,route:[{x:0,z:-51},{x:0,z:-9}],wait:[2.4,4]}],
     checks:[[0,1,0]]};
   L.under=()=>L.sea?.5:1;
@@ -228,11 +228,11 @@ S.push({title:'The long way out',id:5,make(){
     await g.wait(3);L.hold=false;await g.until(()=>!g.now,6);await g.say('x_did',{low:true});await g.wait(1);G.mute=false;G.safe=9;G.quiet=false;g.go(-3.8,-62.4,1.5);await g.until(()=>m.room==='well');back();await g.meet();mark(-3.8,-62.4,0);await g.wait(2);g.go(0,-84,1.5);
     await g.until(()=>m.room==='bore'&&m.z<-74);mark(0,-75,0);P.mutter=null;P.off=P.startOff=false;P.keep=false;go([{x:0,z:-60},{x:0,z:-66}],[4,6]);P.home={x:0,z:-60,i:0};L.onReset=null;await g.meet();await g.until(()=>P.state==='patrol'&&!g.now,20);await g.wait(1);await g.talk([['pk_x3',P,{g:3,ref:7}]]);await g.wait(4);P.off=P.startOff=true;
     // The sea. He can't tell where it is
-    const sea=g.fx('sea',{loop:true,x:6,z:-131,room:'shore',y:-1,g:1.2,ref:12,wet:.4,width:9,fadeIn:4});L.sea=true;await g.go(0,-92,1.4);await g.until(()=>hyp(G.x-m.x,G.z-m.z)<5);G.away=false;G.quiet=true;await g.wait(2);await g.say('x_sea');await g.wait(1.2);g.dial('hopeful');await g.wait(2.6);await g.say('x_lead');await g.wait(1);
+    const sea=g.fx('sea',{loop:true,x:6,z:-131,room:'shore',y:-1,g:.8,ref:12,width:9,fadeIn:4});L.sea=true;await g.go(0,-92,1.4);await g.until(()=>hyp(G.x-m.x,G.z-m.z)<5);G.away=false;G.quiet=true;await g.wait(2);await g.say('x_sea');await g.wait(1.2);g.dial('hopeful');await g.wait(2.6);await g.say('x_lead');await g.wait(1);
     L.pathto={x:3,z:-124};let n=g.clicks,c=0;L.ask=true;
     // Now it is the other way round: every click of yours brings him on to where you were
     const t=g.t;const there=()=>m.room==='shore'&&m.z<-119&&hyp(G.x-m.x,G.z-m.z)<9;/* he only comes where he is called to */while(!there()){if(!await g.until(()=>g.clicks>n||there(),16)){await g.say('w_there');continue;}n=g.clicks;await g.wait(.5);g.go(m.x+(G.x>m.x?.8:-.8),m.z+1.6,1.7,{told:true});G.away=false;if(c++%4===0){await g.wait(.8);await g.say(c%8===1?'x_com':'x_com2');}}
-    L.ask=false;await g.go(m.x+1,m.z+.6,1.6);await g.wait(2.5);await g.say('x_end');for(let k=1;k<16;k++){await g.wait(.4);sea.level=1-.37*k/15;}/* the wind drops, and the sea with it */await g.say('x_last');await g.wait(3);g.own('hand_pat',.95,{x:.12,z:.05,y:-.2,wet:.3});await g.wait(1);/* and he gives you the radio */g.fx('cloth',{fix:true,x:.3,z:-.2,y:-.5,g:.8});G.mute=true;await g.wait(.4);const mine=g.mine('hopeful');await g.wait(7);
+    L.ask=false;await g.go(m.x+1,m.z+.6,1.6);await g.wait(2.5);await g.say('x_end',{g:1.4});/* anyone speaks up beside the sea */for(let k=1;k<16;k++){await g.wait(.4);sea.level=1-.5*k/15;}/* the wind drops, and the sea with it */await g.say('x_last',{g:1.4});await g.wait(3);g.own('hand_pat',.95,{x:.12,z:.05,y:-.2});await g.wait(1);/* and he gives you the radio */g.fx('cloth',{fix:true,x:.3,z:-.2,y:-.5,g:.8});G.mute=true;await g.wait(.4);const mine=g.mine('hopeful');await g.wait(7);
     // ---- and round again
     g.M.fader.gain.setTargetAtTime(0,g.M.ctx.currentTime,.9);await g.wait(4);sea.stop(.1);mine.stop(.1);g.done();
   };
@@ -242,17 +242,17 @@ S.push({title:'The long way out',id:5,make(){
 S.push({title:'Another bed',id:6,make(){
   const L={start:[0,-12.4,PI],guide:[4,-15],alone:true,noRadio:true,end:{x:0,z:-5},
     rooms:{dorm:room(box(-5,5,-17,2.2),'dorm','wood')},doors:[],props:[],items:[],guards:[],
-    sounds:[{n:'water_run',x:-4.5,z:-15.5,y:-1.4,g:.4,ref:1.8,wet:.65},{n:'sleeper0',x:-3.8,z:-5,y:-1,g:.7,ref:2},{n:'sleeper1',x:3.8,z:-8.5,y:-1,g:.65,ref:2}],checks:[[0,-12.4,PI]]};
+    sounds:[{n:'water_run',x:-4.5,z:-15.5,y:-1.4,g:.4,ref:1.8},{n:'sleeper0',x:-3.8,z:-5,y:-1,g:.7,ref:2},{n:'sleeper1',x:3.8,z:-8.5,y:-1,g:.65,ref:2}],checks:[[0,-12.4,PI]]};
   L.hint=()=>'z_1';
   L.script=async g=>{const G=g.guide,at={x:.4,z:-4.4,ref:3};G.quiet=true;L.pinned=true;g.M.fader.gain.setTargetAtTime(1,g.M.ctx.currentTime,.5);
     // The room first: the same sleepers, the same drain, the same bell through the ceiling. Then your own thumb on the radio
-    g.fx('bell2',{x:2,z:-16,y:6,g:1.03,ref:6,wet:1});await g.wait(8);g.own('radio_wind',.8,{x:.2});await g.wait(1.5);const mine=g.mine('warm',.42);await g.wait(6);
+    g.fx('bell2',{x:2,z:-16,y:6,g:1.03,ref:6});await g.wait(8);g.own('radio_wind',.8,{x:.2});await g.wait(1.5);const mine=g.mine('warm',.42);await g.wait(6);
     // Somebody sits up, and you do for them what was done for you
     g.fx('cloth',{...at,y:-.6,g:1.1});await g.wait(1.4);mine.level=.2;g.fx('ear_rub0',{...at,y:-.4,g:1.5});await g.wait(2.2);g.fx('ear_rub1',{...at,y:-.4,g:1.5});await g.wait(1.8);g.fx('catch_breath',{...at,y:-.4,g:1.3});await g.wait(2.2);
     await g.say('z_1',{gap:.8});mine.level=.6;const n=g.clicks;L.ask=true;for(let i=0;!await g.until(()=>g.clicks>n,14);i++){mine.level=.2;await g.wait(.5);await g.say(i%2?'z_1':'c_you',{gap:.8});mine.level=.6;}await g.wait(2.2);
     // Bare feet on the boards, a few at a time, coming to where you are
     let z=-4.8;const walk=async k=>{for(;k--;){z-=.95;g.fx('st_wood'+Math.floor(rnd(0,10)),{x:.3+(k%2?.12:-.12),z,y:-1.5,g:1.2,ref:3,cut:1300});await g.wait(rnd(.78,.95));}};
-    await walk(3);await g.until(()=>g.clicks>n+1,7);await g.wait(.6);await walk(4);L.ask=false;await g.wait(.7);g.own('hand_pat',.95,{x:.12,z:.05,y:-.2,wet:.3});await g.wait(1);mine.level=1;await g.wait(3);
-    g.fx('bell2',{x:2,z:-16,y:6,g:1.03,ref:6,wet:1});await g.wait(9);g.done();};
+    await walk(3);await g.until(()=>g.clicks>n+1,7);await g.wait(.6);await walk(4);L.ask=false;await g.wait(.7);g.own('hand_pat',.95,{x:.12,z:.05,y:-.2});await g.wait(1);mine.level=1;await g.wait(3);
+    g.fx('bell2',{x:2,z:-16,y:6,g:1.03,ref:6});await g.wait(9);g.done();};
   return L;}});
 }

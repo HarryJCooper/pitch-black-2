@@ -1,0 +1,8 @@
+// every room as the engine gets it, with no fade set by hand:  mkrooms.js ROOT OUT
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');const [,,root,out]=process.argv,site=root+'/stealth/site';
+const srv=http.createServer((q,r)=>{const p=q.url;if(p==='/b'){r.writeHead(200,{'content-type':'text/html'});return r.end(['pb3d/pb3d.js','pb3d/world.js','pb3d/rain.js','world.js','sound.js','data.js','game.js','levels.js'].map(x=>`<script src="/${x}"></script>`).join(''));}fs.readFile(p.startsWith('/pb3d/')?root+p:site+p,(e,b)=>{r.writeHead(e?404:200,{'content-type':p.endsWith('.js')?'text/javascript':'application/octet-stream'});r.end(b);});});
+srv.listen(0,async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.stack));await p.goto(`http://localhost:${srv.address().port}/b`);
+const o=await p.evaluate(()=>{const R={};for(let i=0;i<7;i++){const g=new Hush.Game({mixer:{},lines:{},store:{}}),w=g.make(i).w,S=w.scene();for(const k in S.rooms){delete S.rooms[k].echo;}
+ const asked={};for(const k in S.rooms){asked[k]=S.rooms[k].secs;delete S.rooms[k].secs;}
+ const sp=new PBSpace.Space(JSON.parse(JSON.stringify(S)),0);const rs=sp.rooms;for(const k in S.rooms){const r=rs instanceof Map?rs.get(k):Array.isArray(rs)?rs.find(q=>q.id===k||q.name===k):rs[k];R[w.L.def.title+'/'+k]={spec:S.rooms[k],tone:r&&r.tone?Array.from(r.tone):null,asked:asked[k],props:S.props};}}return R;});
+fs.writeFileSync(out,JSON.stringify(o));for(const k in o)console.log(k,o[k].asked,o[k].tone&&o[k].tone.map(v=>+v.toFixed(2)).join(' '));await b.close();process.exit();});
