@@ -8,7 +8,7 @@ their echoes come on top, and so do sounds with a place of their own.
 
 | Chapter | Usually | Quietest to loudest room |
 |---|---|---|
-| The lesson | 27 | 24 to 27 |
+| The lesson | 31 | 27 to 31 |
 | District Five | 41 | 40 to 44 |
 | Slater's arcade | 50 | 49 to 50 |
 | The Lantern House | 23 | 22 to 29 |
@@ -20,10 +20,10 @@ their echoes come on top, and so do sounds with a place of their own.
 | Little brother | 50 | 50 to 54 |
 | The Floodline | 48 | 41 to 67 |
 | The last train | 43 | 33 to 43 |
-| The listening post | 43 | 41 to 43 |
+| The listening post | 47 | 45 to 47 |
 | Register of the Lost | 26 | 26 to 29 |
 | The Drowned Works | 50 | 50 to 67 |
-| Pressure Tunnels | 44 | 44 to 44 |
+| Pressure Tunnels | 50 | 50 to 50 |
 | Broken Signal Tower | 45 | 45 to 46 |
 | The Examination Ward | 36 | 16 to 40 |
 | After the fall | 30 | 30 to 30 |
@@ -50,6 +50,12 @@ churches, which are the nearest real thing found. Streets and the station at nig
   the game past a safe level in headphones for anybody who has the voices at a usual level.
 - **The arcade** is about 20 dB quieter than a video arcade. Its games are mechanical, and nobody could follow the talk there.
 - **The alarm in the last chapter** is far quieter than a real one, for the same reason.
+
+## What it cost
+
+With quiet backgrounds a chapter is harder to know from a few seconds of it: 54% on Standard against 67% before, by the sound
+check's own test, where guessing gets 5%. Rooms, tested the same way, went from 75% to 68%, though fewer pairs of rooms sound
+alike (12, was 22). The vault, the crypt and Little brother are the weakest.
 
 ## What keeps it safe
 

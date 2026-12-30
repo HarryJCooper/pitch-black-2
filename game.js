@@ -4521,7 +4521,7 @@ const GROUND={0:['school',.23],2:['street',.36],5:['tombs',1],20:['rubble',.32],
   6:['gears',.35],22:['groan',.58],19:['breath',.7],7:['locks',.72],17:['howl',.55],18:['wires',.66],8:['rain',.34],10:['alarm',.95],9:['fan',.32]},SHARED=.55;
 /* How far the steady sounds of a chapter are from where they were first set, in dB, so that empty places are as quiet as real
    ones and machinery nearer to as loud (handover/levels.md): [its own running sound, everything laid over it]. */
-const LIFE={0:[-11,-16],2:[-1,-2],3:[6,3],4:[-11,-16],5:[-18,-18],6:[-12,-14],7:[-15,-16],8:[-7,-9],10:[0,-14],11:[-7,-7],12:[-4,-8],13:[0,-6],14:[-14,-16],15:[-2,-5],17:[-2,-6],18:[0,-2],19:[-11,-14],20:[-11,-14],21:[-4,-6],22:[-15,-18]},
+const LIFE={0:[-7,-16],2:[-1,-2],3:[6,3],4:[-11,-16],5:[-18,-18],6:[-12,-14],7:[-15,-16],8:[-7,-9],10:[0,-14],11:[-7,-7],12:[-4,-8],13:[4,-3],14:[-14,-16],15:[-2,-5],17:[4,-6],18:[0,-2],19:[-11,-14],20:[-11,-14],21:[-4,-6],22:[-15,-18]},
   /* and in the rooms where a machine runs, or water falls: what is laid over */
   WORKING={'Pump floor':22,'Pump galleries':26,'Narrow sluice walkway':-3,'Drain cistern':6,'Submerged intake':8},dB=v=>10**(v/20),
   /* the same for what stands somewhere in such a place and only fills it. One marked as a must (often it is also how you find your way) goes half as far, in dB */
