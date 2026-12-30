@@ -23,12 +23,12 @@ S.push({title:'The undercroft',id:0,make(){
       ...[[-41,-99],[-41,-85],[-50,-99],[-50,-85]].map(([x,z])=>({...box(x-1.2,x+1.2,z-1.2,z+1.2),mat:'stone',high:12})),{...box(-58,-56.8,-98,-84),mat:'stone',high:12}],
     patches:[{...box(8,13,-100,-64),floor:'wet'}],
     // One or two things to hear in each room, and in some of them nothing but him.
-    sounds:[/* the drain in the corner by the beds: running water, close enough to know it by, a minute before you have to */{n:'water_run',x:-4.5,z:-15.5,y:-1.4,g:.5,ref:1.8},{n:'sleeper0',x:-3.8,z:-5,y:-1,g:.55,ref:2},{n:'sleeper1',x:3.8,z:-8.5,y:-1,g:.5,ref:2},{n:'drip',x:12.6,z:-40.2,y:-.4,g:.7,ref:3},
-      {n:'water_run',x:11,z:-88,y:-1.2,g:.4,ref:5},{n:'gust',x:-48,z:-78,y:2.4,g:.42,ref:5},
+    sounds:[/* the drain in the corner by the beds: running water, close enough to know it by, a minute before you have to */{n:'water_run',x:-4.5,z:-15.5,y:-1.4,g:.27,ref:1.8},{n:'sleeper0',x:-3.8,z:-5,y:-1,g:.14,ref:2},{n:'sleeper1',x:3.8,z:-8.5,y:-1,g:.14,ref:2},{n:'drip',x:12.6,z:-40.2,y:-.4,g:.7,ref:3},
+      {n:'water_run',x:11,z:-88,y:-1.2,g:.1,ref:5},{n:'gust',x:-48,z:-78,y:2.4,g:.1,ref:5},
       /* the ringers live by the clock: one on the wall wherever they sleep, eat and work, and the great slow one that drives the bell, whose weights hang down through the vault */
-      {n:'clock',x:-4.7,z:-12,y:.3,g:.5,ref:2.2},/* none in the refectory: that is where you learn to hear a wall */{n:'clock',x:-2.7,z:-40.4,y:.5,g:.6,ref:3},{n:'clock',x:13.7,z:-46,y:.4,g:.55,ref:2.4},{n:'clock',x:1.5,z:-88,y:4,g:.75,ref:7,rate:.5,cut:3200},
+      {n:'clock',x:-4.7,z:-12,y:.3,g:.11,ref:2.2},/* none in the refectory: that is where you learn to hear a wall */{n:'clock',x:-2.7,z:-40.4,y:.5,g:.081,ref:3},{n:'clock',x:13.7,z:-46,y:.4,g:.1,ref:2.4},{n:'clock',x:1.5,z:-88,y:4,g:.2,ref:7,rate:.5,cut:3200},
       /* and the river goes by under every floor. Through that much stone only the deep of it comes up */
-      /* once in the open, at the scullery drain, before you reach the culvert it comes from */{n:'water_run',x:13.2,z:-44.6,y:-1.4,g:.3,ref:1.8},{n:'river',fix:true,x:0,z:-.1,y:-2,g:.42,ref:1}],
+      /* once in the open, at the scullery drain, before you reach the culvert it comes from */{n:'water_run',x:13.2,z:-44.6,y:-1.4,g:.3,ref:1.8},{n:'river',fix:true,x:0,z:-.1,y:-2,g:.14,ref:1}],
     items:[],
     guards:[{id:'pike',who:'pike',x:-60,z:-104,off:true,keys:1,air:'wa',loud:1.9,tread:.42,mutter:['pk_m1','pk_m2','pk_m4','pk_m3'],speed:1,ears:.9,route:[{x:-60,z:-104},{x:-46,z:-104}],wait:[1.5,3]}],
     checks:[[0,.6,0]],
@@ -100,7 +100,7 @@ S.push({title:'Under the boards',id:1,make(){
     doors:[{a:'landing',b:'press',x:0,z:-5,dir:'ns',w:1.8},{a:'press',b:'steps',x:0,z:-27,dir:'ns',w:1.8},{a:'steps',b:'beds',x:0,z:-39,dir:'ns',w:1.8},{a:'beds',b:'loft',x:0,z:-61,dir:'ns',w:1.8}],
     props:[{...box(-4.6,-3.4,-13,-9),mat:'wood',high:1.6},{...box(2,3.2,-17,-12),mat:'wood',high:1.6},{...box(-5,-1.6,-21.6,-20.4),mat:'soft',high:2.4}],
     patches:[{...box(5,8,-27,-5),floor:'soft'}],
-    sounds:[{/* slow, heavy drops: the first place has no rain, and the yard's is lighter */n:'rain_glass',rate:.62,x:7.8,z:-10,y:.4,g:.825,ref:3.4,width:4},{n:'rain_glass',rate:.62,x:7.8,z:-22,y:.4,g:.825,ref:3.4,width:4},{n:'rain_glass',rate:.62,x:-7.8,z:-44,y:.4,g:.605,ref:3.4,width:4},{n:'rain_glass',rate:.62,x:7.8,z:-56,y:.4,g:.605,ref:3.4,width:4},{n:'gust',x:0,z:-66,y:.6,g:.25,ref:4},{n:'sleeper1',x:6,z:-55,y:-1,g:.5,ref:2},{n:'sleeper0',x:-6,z:-47,y:-1,g:.5,ref:2}],
+    sounds:[{/* slow, heavy drops: the first place has no rain, and the yard's is lighter */n:'rain_glass',rate:.62,x:7.8,z:-10,y:.4,g:.255,ref:3.4,width:4},{n:'rain_glass',rate:.62,x:7.8,z:-22,y:.4,g:.255,ref:3.4,width:4},{n:'rain_glass',rate:.62,x:-7.8,z:-44,y:.4,g:.203,ref:3.4,width:4},{n:'rain_glass',rate:.62,x:7.8,z:-56,y:.4,g:.203,ref:3.4,width:4},{n:'gust',x:0,z:-66,y:.6,g:.02,ref:4},{n:'sleeper1',x:6,z:-55,y:-1,g:.14,ref:2},{n:'sleeper0',x:-6,z:-47,y:-1,g:.14,ref:2}],
     items:[],guards:[{id:'pike',who:'pike',x:5,z:-43,off:true,keys:1,air:'wa',loud:1.7,tread:1.25,mutter:['pk_u2','pk_u1'],speed:.9,ears:1,route:[{x:-5,z:-43},{x:5,z:-48},{x:-5,z:-53},{x:5,z:-58},{x:-5,z:-58},{x:5,z:-53},{x:-5,z:-48},{x:5,z:-43}],wait:[2.6,4.6]}],
     checks:[[0,1,0]],look:{press:[[5.6,-9]],beds:[[-4,-49]]}};
   L.hint=(g,hide)=>g.w.me.room==='press'&&g.G.pike.room==='beds'?'u_walk':hide?'h_wait':!g.open()?'h_dull':g.cycle(['o_here','o_here2']);
@@ -130,7 +130,7 @@ S.push({title:'The yard',id:2,make(){
     doors:[{a:'door',b:'yard',x:0,z:-5,dir:'ns',w:1.8},{a:'yard',b:'porch',x:8,z:-44,dir:'ns',w:2}],
     props:[{...box(-13,-7,-20,-14),mat:'metal',high:2.4,top:'metal'},{...box(2,6,-17,-15),mat:'wood',high:1.4},{...box(-2,2,-31,-28),mat:'stone',high:3},{...box(11,15,-30,-26),mat:'metal',high:1.3,top:'metal'}],
     patches:[{...box(-16,-4,-44,-32),floor:'mud'},{...box(6,18,-14,-5),floor:'grit'}],
-    sounds:[{n:'water_run',x:-14.6,z:-13,y:-.8,g:.6,ref:3}],
+    sounds:[{n:'water_run',x:-14.6,z:-13,y:-.8,g:.256,ref:3}],
     items:[{id:'gravel',x:9,z:-11,auto:true,stones:5,r:3,use(g){g.w.stones+=5;g.own('pebble_pouch',.8);}}],
     guards:[{id:'moss',who:'moss',says:1.65,/* over the rain */talks:[8,12],air:'dog',loud:1.1,tread:.8,x:8,z:-41,off:false,mutter:['ms_1','ms_2','ms_4','ms_5','ms_6','ms_3','ms_7'],speed:.8,ears:1,route:[{x:4.6,z:-41.6},{x:11.6,z:-41.6}],wait:[3,5],
       bark:kind=>({huh:'ms_huh',no:'ms_no',stone:'ms_huh'})[kind],got:'ms_got'}],
@@ -165,7 +165,7 @@ S.push({title:'The bell',id:3,make(){
     rooms:{porch:room(box(-4,4,-6,2),'chapel','stone','wood'),nave:room(box(-11,11,-44,-6),'nave','stone'),vestry:room(box(-4,4,-53,-44),'cell','wood','wood')},
     doors:[{a:'porch',b:'nave',x:0,z:-6,dir:'ns',w:2},{a:'nave',b:'vestry',x:0,z:-44,dir:'ns',w:1.8}],props:[...pews,...[-18.2,-30.2].flatMap(z=>[-1,1].map(s=>({...box(s*3.6-.5,s*3.6+.5,z-.5,z+.5),mat:'stone',high:12})))],
     patches:[{...box(-11,-9.2,-38,-8),floor:'soft'}],masks:[{id:'bell',x:0,z:-26,ref:60}],
-    sounds:[{n:'fire',x:9.8,z:-10,y:-.4,g:.6,ref:3},{n:'gust',x:-9,z:-34,y:7,g:.5,ref:9},{n:'draught',x:0,z:1.6,y:.3,g:.28,ref:3},{n:'clock',x:3.7,z:-49,y:.3,g:.5,ref:2.4}],
+    sounds:[{n:'fire',x:9.8,z:-10,y:-.4,g:.6,ref:3},{n:'gust',x:-9,z:-34,y:7,g:.045,ref:9},{n:'draught',x:0,z:1.6,y:.3,g:.11,ref:3},{n:'clock',x:3.7,z:-49,y:.3,g:.102,ref:2.4}],
     guards:[{id:'kneel',who:'nun',x:-3.6,z:-17,mutter:null,ears:1.1/* she can't hear much over her own praying */,keys:undefined,looks:[PI,PI*.6],route:[],bark:k=>({huh:'pr_huh',no:'pr_no',stone:'pr_huh'}[k]),got:'pr_got'},
       {id:'walks',who:'nun',x:-6,z:-40.5,off:true,tone:1.1,tread:.7,ears:.95,mutter:null,route:[{x:-8,z:-40.5},{x:8,z:-40.5}],wait:[2,3.6],speed:.8,bark:k=>({huh:'pr_huh',no:'pr_no',stone:'pr_huh'}[k]),got:'pr_got'}],
     checks:[[0,1,0]],look:{nave:[[-3.4,-8.6]]}};
@@ -212,7 +212,7 @@ S.push({title:'The long way out',id:5,make(){
     doors:[{a:'step',b:'drain',x:0,z:-6,dir:'ns',w:1.8},{a:'drain',b:'well',x:0,z:-48,dir:'ns',w:2},{a:'well',b:'bore',x:0,z:-68,dir:'ns',w:2},{a:'bore',b:'shore',x:0,z:-96,dir:'ns',w:3}],
     props:[{...box(-3,-1.4,-20,-17),mat:'stone',high:9},{...box(1.4,3,-33,-30),mat:'stone',high:9},{...box(-5,-2.6,-60,-55),mat:'stone',high:9},{...box(2.6,5,-62,-57),mat:'stone',high:9}],
     patches:[{...box(-9,-6,-68,-48),floor:'wet'}],
-    sounds:[{n:'water_run',x:-7.6,z:-58,y:-1,g:1,ref:4.5},{n:'drip',x:2.4,z:-13,y:.6,g:.8,ref:3.4},{n:'drip',x:-2.3,z:-40,y:.6,g:.8,ref:3.4,rate:.86},{n:'drip',x:1.8,z:-80,y:.6,g:.8,ref:3.4,rate:1.12},{n:'draught',x:0,z:-47,y:.4,g:.9,ref:6},{n:'draught',x:0,z:-94,y:.4,g:.9,ref:6}],items:[],
+    sounds:[{n:'water_run',x:-7.6,z:-58,y:-1,g:1,ref:4.5},{n:'drip',x:2.4,z:-13,y:.6,g:.8,ref:3.4},{n:'drip',x:-2.3,z:-40,y:.6,g:.8,ref:3.4,rate:.86},{n:'drip',x:1.8,z:-80,y:.6,g:.8,ref:3.4,rate:1.12},{n:'draught',x:0,z:-47,y:.4,g:.16,ref:6},{n:'draught',x:0,z:-94,y:.4,g:.16,ref:6}],items:[],
     guards:[{id:'pike',who:'pike',x:0,z:-52,off:true,keys:1,air:'wa',loud:1.3,tread:.5,mutter:['pk_x1','pk_x2'],speed:.95,ears:.95,route:[{x:0,z:-51},{x:0,z:-9}],wait:[2.4,4]}],
     checks:[[0,1,0]]};
   L.under=()=>L.sea?.5:1;
@@ -242,7 +242,7 @@ S.push({title:'The long way out',id:5,make(){
 S.push({title:'Another bed',id:6,make(){
   const L={start:[0,-12.4,PI],guide:[4,-15],alone:true,noRadio:true,end:{x:0,z:-5},
     rooms:{dorm:room(box(-5,5,-17,2.2),'dorm','wood')},doors:[],props:[],items:[],guards:[],
-    sounds:[{n:'water_run',x:-4.5,z:-15.5,y:-1.4,g:.4,ref:1.8},{n:'sleeper0',x:-3.8,z:-5,y:-1,g:.7,ref:2},{n:'sleeper1',x:3.8,z:-8.5,y:-1,g:.65,ref:2}],checks:[[0,-12.4,PI]]};
+    sounds:[{n:'water_run',x:-4.5,z:-15.5,y:-1.4,g:.265,ref:1.8},{n:'sleeper0',x:-3.8,z:-5,y:-1,g:.14,ref:2},{n:'sleeper1',x:3.8,z:-8.5,y:-1,g:.14,ref:2}],checks:[[0,-12.4,PI]]};
   L.hint=()=>'z_1';
   L.script=async g=>{const G=g.guide,at={x:.4,z:-4.4,ref:3};G.quiet=true;L.pinned=true;g.M.fader.gain.setTargetAtTime(1,g.M.ctx.currentTime,.5);
     // The room first: the same sleepers, the same drain, the same bell through the ceiling. Then your own thumb on the radio
