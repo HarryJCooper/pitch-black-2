@@ -4,8 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
-extern float in[],out[],ir_in[],ears_ir[];extern int load_info[];
-int dir_open(int,int,int,int,int),dir_run(int,float,float),room_load_next(int),room_load_step(int),room_need(int),room_pool_used(void),ears_run(float,float),room_open(int,int,int,int,int,int),room_run(int);void room_close(int),ears_set(void);
+extern float in[],out[],ir_in[],ears_ir[],dirs[];extern int load_info[];
+int dir_open(int,int,int,int,int),dir_run(int),room_load_next(int),room_load_step(int),room_need(int),room_pool_used(void),ears_run(float,float),room_open(int,int,int,int,int,int),room_run(int);void room_close(int),ears_set(void),dir_want(int,int);
 static double rnd(void){return rand()/(double)RAND_MAX*2-1;}
 enum{NB=130,N=NB*128};
 int main(void){int bad=0,was=room_pool_used();
@@ -18,9 +18,16 @@ int main(void){int bad=0,was=room_pool_used();
   for(int m=1;m<P;m++)for(int n=0;n<N;n++){int k=n/128;double f=(n%128)/128.,c=cos(m*a[k])*(1-f)+cos(m*a[k+1])*f,s=sin(m*a[k])*(1-f)+sin(m*a[k+1])*f,p=b[2*m-1][n],q=b[2*m][n];b[2*m-1][n]=c*p+s*q;b[2*m][n]=c*q-s*p;}
   for(int c=0;c<7;c++)for(int s=0;s<2;s++)for(int n=0;n<N;n++)for(int i=0;i<256&&n+i<N;i++)w[s][n+i]+=b[c][n]*e[c][s][i];
   double err=0,all=0,worst=0;int late=0,at=0;
-  for(int k=0;k<NB;k++){for(int r=0;r<R;r++){for(int j=0;(j<8||room_need(id[r]))&&room_load_next(id[r]);j++){late+=j>=8&&k;int c=load_info[0]%5,q=load_info[0]/5,s=load_info[1],n=load_info[2];if(n)for(int u=0;u<2;u++)for(int i=0;i<n;i++)ir_in[u*n+i]=s+i<len?h[r][2*q+u][c][s+i]:0;room_load_step(id[r]);}
-    for(int s=0;s<4;s++)memcpy(in+s*128,x[r][s]+k*128,512);memset(in+512,0,512);dir_run(id[r],g[k][r],g[k+1][r]);}
+  for(int k=0;k<NB;k++){static float sum[1024];memset(sum,0,sizeof sum);for(int r=0;r<R;r++){for(int j=0;(j<8||room_need(id[r]))&&room_load_next(id[r]);j++){late+=j>=8&&k;int c=load_info[0]%5,q=load_info[0]/5,s=load_info[1],n=load_info[2];if(n)for(int u=0;u<2;u++)for(int i=0;i<n;i++)ir_in[u*n+i]=s+i<len?h[r][2*q+u][c][s+i]:0;room_load_step(id[r]);}
+    for(int s=0;s<4;s++)memcpy(in+s*128,x[r][s]+k*128,512);memset(in+512,0,512);dir_run(id[r]);for(int c=0;c<7;c++)for(int i=0;i<128;i++)sum[c*128+i]+=dirs[c*128+i]*(g[k][r]+(g[k+1][r]-g[k][r])*i/128);}
+   memcpy(dirs,sum,sizeof sum);
    ears_run(a[k],a[k+1]);double be=0;for(int s=0;s<2;s++)for(int i=0;i<128;i++){double d=out[s*128+i]-w[s][k*128+i];be+=d*d;all+=w[s][k*128+i]*w[s][k*128+i];}err+=be;if(be>worst){worst=be;at=k;}}
-  double q=10*log10(err/all);int mem=0;for(int k=0;k<400;k++)ears_run(0,0);mem=room_pool_used();for(int r=0;r<R;r++)room_close(id[r]);for(int k=0;k<o;k++)room_close(other[k]);
+  double q=10*log10(err/all);int mem=0;for(int k=0;k<400;k++){memset(dirs,0,4096);ears_run(0,0);}mem=room_pool_used();for(int r=0;r<R;r++)room_close(id[r]);for(int k=0;k<o;k++)room_close(other[k]);
   printf("%s case %d: %d room%s, %d channels, error %.1f dB, worst block %d, %d pieces at the last moment, %d KB a room\n",q<-115?"ok  ":"FAIL",t,R,R>1?"s":"",2*P-1,q,at,late,(mem-was)/R/1024);bad|=!(q<-115);}
+ /* pairs left out for a while and taken up again: what was played throughout is untouched, nothing jumps, and a fifth of a second later all is as if they had never gone */
+ {int id[2];static float y[2][300][1024];static const int turns[6][2]={{20,1},{61,4},{97,3},{140,4},{171,1},{190,3}};srand(5);for(int q=0;q<2;q++){id[q]=dir_open(9600,9000,9600,8000,4);srand(7);while(room_load_next(id[q])){int s=load_info[1],n=load_info[2];for(int i=0;i<2*n;i++)ir_in[i]=rnd()*exp(-(s+i%n)/2500.);room_load_step(id[q]);}}
+  static float x[300][512];for(int k=0;k<300;k++)for(int i=0;i<512;i++)x[k][i]=k<220?sin(.02*(k*128+i%128))+.01*rnd():0;
+  for(int k=0;k<300;k++)for(int q=0;q<2;q++){if(q)for(int i=0;i<6;i++)if(turns[i][0]==k)dir_want(id[1],turns[i][1]);memcpy(in,x[k],2048);memset(in+512,0,512);dir_run(id[q]);memcpy(y[q][k],dirs,4096);}
+  double e[4]={0},a[4]={0},late=0,all=0;for(int k=0;k<300;k++)for(int p=0;p<4;p++){double u=0,v=0;for(int i=0;i<256;i++){double d=y[0][k][p*256+i]-y[1][k][p*256+i];u+=d*d;v+=y[0][k][p*256+i]*y[0][k][p*256+i];}if(!p){e[0]+=u;a[0]+=v;}if(p<3&&k>=280||k>=61+76&&k<140&&p<3){late+=u;all+=v;}}
+  double A=10*log10(e[0]/a[0]+1e-30),Z=10*log10(late/(all+1e-9)+1e-30);int ok=A<-115&&Z<-115;printf("%s pairs left out and taken up again: the first pair %.0f dB, the rest once settled %.0f dB\n",ok?"ok  ":"FAIL",A,Z);bad|=!ok;room_close(id[0]);room_close(id[1]);}
  if(room_pool_used()!=was){printf("FAIL %d bytes left behind\n",room_pool_used()-was);bad=1;}return bad;}
