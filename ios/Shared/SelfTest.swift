@@ -6,8 +6,10 @@ enum SelfTest {
     static let perf = CommandLine.arguments.contains("--perfcheck")
     static let offlinePerf = CommandLine.arguments.contains("--offlineperf")
     static let transitionPerf = CommandLine.arguments.contains("--transitionperf")
-    static let wanted = CommandLine.arguments.contains("--selftest") || perf || offlinePerf || transitionPerf
+    static let phoneCheck = CommandLine.arguments.contains("--phonecheck")
+    static let wanted = CommandLine.arguments.contains("--selftest") || perf || offlinePerf || transitionPerf || phoneCheck
     @MainActor static func run(_ v: WKWebView) async {
+        if phoneCheck { await phoneCheck(v); return }
         if transitionPerf { await transitionPerformance(v); return }
         if offlinePerf { await offlinePerformance(v); return }
         if perf { await performance(v); return }
@@ -34,6 +36,19 @@ enum SelfTest {
         """
         do { print("SELFTEST \(try await v.callAsyncJavaScript(js, contentWorld: .page) ?? "nil")") }
         catch { print("SELFTEST FAILED \(error)") }
+        exit(0)
+    }
+    /// --phonecheck --place=<whatever the script understands>: runs phonecheck.js from the app's own files, on a store that is
+    /// thrown away. The script is the body of an async function: it is given `place` and returns text.
+    @MainActor static func phoneCheck(_ v: WKWebView) async {
+        let place = CommandLine.arguments.first(where: { $0.hasPrefix("--place=") }).map { String($0.dropFirst(8)) } ?? ""
+        let web = Bundle.main.resourceURL!.appendingPathComponent("web")
+        let found = ["phonecheck.js", "pb3d/phonecheck.js"].lazy.compactMap { try? String(contentsOf: web.appendingPathComponent($0), encoding: .utf8) }.first
+        print("PHONECHECK START \(place)")
+        guard let js = found else { print("PHONECHECK FAILED no phonecheck.js in this build"); exit(0) }
+        do { print("PHONECHECK \(try await v.callAsyncJavaScript(js, arguments: ["place": place], contentWorld: .page) ?? "nil")") }
+        catch { print("PHONECHECK FAILED \(error)") }
+        print("PHONECHECK_THERMAL \(ProcessInfo.processInfo.thermalState.rawValue)")
         exit(0)
     }
     /// A silent on-device, production-engine workload. No save, campaign or user
