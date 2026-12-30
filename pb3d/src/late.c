@@ -38,6 +38,7 @@ API float in[5 * B];                        /* 5 mono inputs: a1, a2, a3, a4, d 
 API float out[2 * B];                       /* stereo output: L[0..127], R[0..127] */
 API float ir_in[2 * LOAD_MAX];              /* load staging: L[0..n-1], R[0..n-1] */
 API int load_info[4];                       /* [part (0..4), start_frame, n_frames, remaining_steps] */
+API float n_in[B];                          /* one mono block for sound_run */
 
 /* Which piece of a response is done in which size of block. Every size but the first starts at least two of its blocks in, which leaves a whole block's time to spread its work over */
 typedef struct { int bs, o_start, o_end; } PlanStage;
@@ -596,6 +597,97 @@ typedef struct {
 
 typedef struct { int s, c, q, sub_step, total_steps; } LoadState;   /* q: which block of the stage, counted from the stage's own start */
 
+#define MAX_SOUNDS 128
+#define NEAR_TAU 0.028
+#define NEAR_S0_GS (256 / 8)
+#define NEAR_S0_HS (NEAR_S0_GS + 3)
+#define NEAR_S0_FS (NEAR_S0_GS + 6)
+#define NEAR_S1_GS (1024 / 8)
+#define NEAR_S1_HS (NEAR_S1_GS + 3)
+#define NEAR_S1_FS (NEAR_S1_GS + 6)
+
+/* Step 2: NearRoom shares Stage 0 & Stage 1 transforms, spectra, and IFFTs with late.c
+   using P0 + P1 = P2 and P2 == S before the 25 ms fade.
+   - Stage 0 (0..1023) gets in[c] + V[c] + D[c] (c=0,1) and in[c] + V[c] (c=2,3).
+     Only D[0..1] needs delta H4 for p = first_w .. np0-1 (p < 8: -S*w; p >= 8: +S*(1-w)).
+   - Stage 1 (1024..4095) gets in[c] + V[c] (c=0..3).
+     Only V[0..3] needs delta H4 for p = s1_first_p .. s1_last_p (p < 6: P2-S; p >= 6: +P2).
+   - Stage 2 & 3 get original in[0..4] unchanged: zero extra work. */
+typedef struct {
+  int sr;
+  int a, z, fade, ms95;
+  int N[4];
+  /* Stage 0 delta for D[0..1] = U0 - U1 (FD + d_ring lazy-allocated on first mine=1 sound) */
+  int first_w, np0[2], d_nparts[2], d_ring_len, d_ring_wr, d_wr[2];
+  int d_fdl_nz_cnt, d_ring_nz_cnt;
+  H4 *HD[2];
+  unsigned char *d_have[2];
+  void *d_mem;
+  size_t d_bytes;
+  X4 *FD[2];
+  float *d_ring[2];
+  unsigned char *d_fnz[2];
+  unsigned char *d_ring_nz[2];
+  /* Stage 1 delta for V[0..3] = U1 + U2 (c=0,1) or U2 (c=2,3) with time-domain delay ring */
+  int s1_first_p[4], s1_nparts[4], v_ring_len[4], v_ring_wr[4], v_wr[4];
+  int v_fdl_nz_cnt, v_ring_nz_cnt, v_acc_dirty_cnt;
+  H4 *HV[4];
+  X4 *FV[4];
+  float *v_ring[4];
+  unsigned char *v_fnz[4];
+  unsigned char *v_ring_nz[4];
+  unsigned char *v_ring_same[4];
+  unsigned char *s1_have[4];
+  unsigned char v_acc_dirty[4], in_was_nz[4], v_cur_same[4];
+  /* Stage 1 extended scheduler buffers (for up to 5 + 4 channels) */
+  int s1_all;
+  const X4 **s1_act_F;
+  const H4 **s1_act_H;
+  int s1_n_fwd_jobs, s1_fwd_c0[5], s1_fwd_c1[5];
+  float s1_w_fwd, s1_w_mac, s1_w_inv;
+  /* Per-block mix buses: V[0..3] and D[0..1] */
+  float bus_v[4][B];
+  float bus_d[2][B];
+  int bus_dirty; /* bits 0..3: V[0..3], bits 4..5: D[0..1] */
+  _Alignas(16) float decay_tab[B];
+  double decay128;
+  double cw_lo, sw_lo, cw_hi, sw_hi;
+  double g_lo_base, g_hi_base;
+} NearRoom;
+
+typedef struct {
+  float x1, x2, y1, y2, ic1, ic2;
+} NearBiquad;
+
+typedef struct {
+  int used;
+  int room;
+  int mine;
+  uint16_t moving;
+  unsigned char dirty_coef, dirty_pan, bq_nz[2], queued;
+  double tgt[10];
+  double dif[10];
+  float lo_svf[2][5]; /* g, a1, a2, m1, m2 (m0 is always 1) */
+  float hi_svf[2][6]; /* g, a1, a2, m0, m1, m2 */
+  float pan_c[2], pan_s[2];
+  NearBiquad lo[2], hi[2];
+} NearSound;
+
+static NearSound n_sounds[MAX_SOUNDS];
+
+/* Global 4-lane SIMD biquad shelf batch queue (zero extra memory per room) */
+typedef struct {
+  int cnt;
+  int sid[4];
+  unsigned char band[4];
+  unsigned char silent[4];
+  _Alignas(16) float x[4][B];
+  _Alignas(16) float z[4][B];
+} BandQueue;
+
+static BandQueue g_bq;
+static void flush_band_queue(void);
+
 typedef struct {
   int used;
   size_t bytes, bytes_H, bytes_F, bytes_io, bytes_work;
@@ -608,6 +700,9 @@ typedef struct {
   float s0_tailL[B], s0_tailR[B];
   int s0_tail_nz;
   LoadState ld;
+  NearRoom *near;
+  size_t near_bytes;
+  int loaded_any;
 } Room;
 
 static Room rooms[MAX_ROOMS];
@@ -771,8 +866,11 @@ API int room_open(int l0, int l1, int l2, int l3, int lend, int delay) {
   return id;
 }
 
+API void near_close(int id);
+
 API void room_close(int id) {
   if (id < 0 || id >= MAX_ROOMS || !rooms[id].used) return;
+  near_close(id);
   pool_free(rooms[id].mem); if (l_who == id) l_who = -1;
   memset(&rooms[id], 0, sizeof(Room));
 }
@@ -828,21 +926,112 @@ API int room_load_next(int id) {
 /* The longest pieces take several goes, so they have a workspace of their own that nothing else writes in. One room uses it at a time: another that wants it finishes that one's piece first, which needs nothing more from outside */
 static _Alignas(16) float l_r0[MAX_FFT_N], l_i0[MAX_FFT_N], l_r1[MAX_FFT_N], l_i1[MAX_FFT_N];
 
+static void near_load_piece(NearRoom *nr, int c, int part_start, int bs, const float *irL, const float *irR) {
+  if (c < 0 || c >= 4) return;
+  int N = nr->N[c];
+  if (N <= 0) return;
+  int a = nr->a, z = nr->z, fade = nr->fade;
+
+  /* 1. Stage 0 delta HD[c] for c < 2 (p = first_w .. np0[c]-1, bs = 128) */
+  if (c < 2 && nr->d_nparts[c] > 0) {
+    for (int p = nr->first_w; p < nr->np0[c]; p++) {
+      int k0 = p * B, k1 = k0 + B;
+      if (k0 >= part_start && k1 <= part_start + bs) {
+        int off0 = k0 - part_start;
+        for (int i = 0; i < B; i++) {
+          int n = k0 + i;
+          double sL = (n < N) ? (double)irL[off0 + i] : 0.0;
+          double sR = (n < N) ? (double)irR[off0 + i] : 0.0;
+          double w = (z > a) ? (double)(n - a) / (double)(z - a) : (n >= a ? 1.0 : 0.0);
+          if (w < 0.0) w = 0.0; if (w > 1.0) w = 1.0;
+          double g;
+          if (p < 8) {
+            /* Inside Stage 0 (0..1023): subtract D * (S * w) */
+            g = -w;
+          } else {
+            /* Past Stage 0 (>= 1024): add D * (S * (1 - w)) for n < z */
+            g = (n < z) ? (1.0 - w) : 0.0;
+          }
+          g_r0[i] = (float)(sL * g);
+          g_i0[i] = (float)(sR * g);
+        }
+        fft256_fast(g_r0, g_i0, g_r1, g_i1, 0, 1);
+        unpack_pair_to_H4(256, g_r0, g_i0, nr->HD[c] + (size_t)(p - nr->first_w) * NEAR_S0_HS);
+      }
+    }
+  }
+
+  /* 2. Stage 1 delta HV[c] for c = 0..3 (p = s1_first_p[c] .. s1_first_p[c]+s1_nparts[c]-1, bs = 512) */
+  if (nr->s1_nparts[c] > 0) {
+    int nst1 = fft_num_stages(1024); /* 5 */
+    for (int pi = 0; pi < nr->s1_nparts[c]; pi++) {
+      int p = nr->s1_first_p[c] + pi;
+      int k0 = 1024 + p * 512, k1 = k0 + 512;
+      if (k0 >= part_start && k1 <= part_start + bs) {
+        int off0 = k0 - part_start;
+        for (int i = 0; i < 512; i++) {
+          int n = k0 + i;
+          double sL = (double)irL[off0 + i];
+          double sR = (double)irR[off0 + i];
+          double f = (fade > 0) ? (double)(N - n) / (double)fade : 1.0;
+          if (f > 1.0) f = 1.0; if (f < 0.0) f = 0.0;
+          double p2_w = (n < N) ? f : 0.0;
+          double g = (p < 6) ? (p2_w - 1.0) : p2_w;
+          g_r0[i] = (float)(sL * g);
+          g_i0[i] = (float)(sR * g);
+        }
+        for (int k = 0; k < nst1; k++) {
+          fft_exec_stage_slice(1024, k, 0, k == 0, g_r0, g_i0, g_r1, g_i1, 0, 1);
+        }
+        unpack_pair_to_H4(1024, (nst1 & 1) ? g_r1 : g_r0, (nst1 & 1) ? g_i1 : g_i0,
+                          nr->HV[c] + (size_t)pi * NEAR_S1_HS);
+      }
+    }
+  }
+}
+
+static void near_mark_piece_have(NearRoom *nr, int c, int part_start, int bs) {
+  if (c < 0 || c >= 4 || nr->N[c] <= 0) return;
+  if (c < 2 && nr->d_nparts[c] > 0) {
+    for (int p = nr->first_w; p < nr->np0[c]; p++) {
+      int k0 = p * B, k1 = k0 + B;
+      if (k0 >= part_start && k1 <= part_start + bs) nr->d_have[c][p - nr->first_w] = 1;
+    }
+  }
+  if (nr->s1_nparts[c] > 0) {
+    for (int pi = 0; pi < nr->s1_nparts[c]; pi++) {
+      int p = nr->s1_first_p[c] + pi;
+      int k0 = 1024 + p * 512, k1 = k0 + 512;
+      if (k0 >= part_start && k1 <= part_start + bs) nr->s1_have[c][pi] = 1;
+    }
+  }
+}
+
 API int room_load_step(int id) {
   if (id < 0 || id >= MAX_ROOMS || !rooms[id].used) return 0;
   Room *r = &rooms[id];
   load_advance(r);
   if (r->ld.s >= r->n_stages) return 0;
+  r->loaded_any = 1;
   Stage *st = &r->st[r->ld.s];
   int c = r->ld.c, p = r->ld.q - st->first_p[c], ns = st->ns, bs = st->bs;
+  int part_start = st->o_start + r->ld.q * bs - ((c == 4) ? r->delay : 0);
   int nst = fft_num_stages(ns), nsub = load_substeps_for_ns(ns), sub = r->ld.sub_step;
   if (nsub > 1) { while (l_who >= 0 && l_who != id) room_load_step(l_who); l_who = id; }
   float *r0 = nsub > 1 ? l_r0 : g_r0, *i0 = nsub > 1 ? l_i0 : g_i0, *r1 = nsub > 1 ? l_r1 : g_r1, *i1 = nsub > 1 ? l_i1 : g_i1;
-  if (sub == 0) { memcpy(r0, ir_in, (size_t)bs * sizeof(float)); memcpy(i0, ir_in + bs, (size_t)bs * sizeof(float)); }
+  if (sub == 0) {
+    memcpy(r0, ir_in, (size_t)bs * sizeof(float));
+    memcpy(i0, ir_in + bs, (size_t)bs * sizeof(float));
+    if (r->near && c < 4 && nsub > 1) near_load_piece(r->near, c, part_start, bs, ir_in, ir_in + bs);
+  }
   for (int k = nst * sub / nsub; k < nst * (sub + 1) / nsub; k++) fft_exec_stage_slice(ns, k, 0, k == 0, r0, i0, r1, i1, 0, 1);
   r->ld.total_steps--;
   if (++r->ld.sub_step >= nsub) {
     unpack_pair_to_H4(ns, nst & 1 ? r1 : r0, nst & 1 ? i1 : i0, st->H[c] + (size_t)p * st->hs);
+    if (r->near && c < 4) {
+      if (nsub == 1) near_load_piece(r->near, c, part_start, bs, ir_in, ir_in + bs);
+      near_mark_piece_have(r->near, c, part_start, bs);
+    }
     r->ld.sub_step = 0; st->have[c]++; r->ld.c++; if (l_who == id) l_who = -1;
     load_advance(r);
   }
@@ -859,6 +1048,42 @@ API int room_need(int id) {
     for (int c = 0; c < 5; c++) for (int p = st->have[c]; p < st->nparts[c]; p++) {
       int back = st->first_p[c] + p, slot = st->fdl_wr[c] - back;
       if (back == 0 ? s == 0 || st->ready_nz[c] : st->fnz[c][slot < 0 ? slot + st->fdl_len[c] : slot]) return 1;
+    }
+  }
+  if (r->near) {
+    NearRoom *nr = r->near;
+    /* Stage 0 delta D[0..1] */
+    if (nr->d_mem) {
+      for (int c = 0; c < 2; c++) {
+        int np = nr->d_nparts[c];
+        for (int pi = 0; pi < np; pi++) {
+          if (nr->d_have[c][pi]) continue;
+          if (pi == 0) {
+            if (nr->d_ring_len == 0 || nr->d_ring_nz[c][nr->d_ring_wr]) return 1;
+          } else {
+            int slot = nr->d_wr[c] - pi; if (slot < 0) slot += np;
+            if (nr->d_fnz[c][slot]) return 1;
+          }
+        }
+      }
+    }
+    /* Stage 1 delta V[0..3] (checked on Stage 1 sub == 0) */
+    Stage *st1 = &r->st[1];
+    if (st1->active && ((r->blk + st1->phase_off) & (uint32_t)(st1->ks - 1)) == 0) {
+      for (int c = 0; c < 4; c++) {
+        int np = nr->s1_nparts[c];
+        if (np == 0) continue;
+        int rd = nr->v_ring_wr[c] + 1; if (rd >= nr->v_ring_len[c]) rd = 0;
+        for (int pi = 0; pi < np; pi++) {
+          if (nr->s1_have[c][pi]) continue;
+          if (pi == 0) {
+            if (nr->v_ring_nz[c][rd]) return 1;
+          } else {
+            int slot = nr->v_wr[c] - pi; if (slot < 0) slot += np;
+            if (nr->v_fnz[c][slot]) return 1;
+          }
+        }
+      }
     }
   }
   return 0;
@@ -1263,6 +1488,1371 @@ static void run_stage_large(Room *r, Stage *st, int nz_mask) {
   }
 }
 
+static int near_ms(int t_ms, int sr) {
+  return (int)floor((double)t_ms * (double)sr / 1000.0 + 0.5);
+}
+
+API int near_open(int id, int sr_hz) {
+  if (id < 0 || id >= MAX_ROOMS || !rooms[id].used) return 0;
+  Room *r = &rooms[id];
+  if (r->near || r->loaded_any || sr_hz < 8000 || sr_hz > 384000) return 0;
+
+  int ms95 = near_ms(95, sr_hz);
+  int a = near_ms(16, sr_hz);
+  int z = near_ms(24, sr_hz);
+  int fade = near_ms(25, sr_hz);
+  int first_w = a / B;
+
+  int N[4], np0[2], d_nparts[2];
+  int s1_first_p[4], s1_nparts[4], v_ring_len[4];
+  int v_all = 0;
+  size_t need = (sizeof(NearRoom) + 15u) & ~(size_t)15u;
+
+  for (int c = 0; c < 4; c++) {
+    N[c] = r->len[c] < ms95 ? r->len[c] : ms95;
+    if (c < 2) {
+      int n0 = N[c] < z ? N[c] : z;
+      np0[c] = n0 > 0 ? (n0 + B - 1) / B : 0;
+      d_nparts[c] = (np0[c] > first_w) ? (np0[c] - first_w) : 0;
+      if (d_nparts[c] > 0) {
+        need += (size_t)d_nparts[c] * NEAR_S0_HS * sizeof(H4);
+        need += ((size_t)d_nparts[c] + 15u) & ~(size_t)15u;  /* d_have */
+      }
+    }
+    if (N[c] > 1024) {
+      int fade_start = N[c] - fade;
+      int fp = (fade_start > 1024) ? ((fade_start - 1024) / 512) : 0;
+      int lp = (N[c] - 1 - 1024) / 512;
+      int s1_end = r->len[c] < 4096 ? r->len[c] : 4096;
+      if (s1_end > N[c]) {
+        int lp2 = (s1_end - 1 - 1024) / 512;
+        if (lp2 > lp) lp = lp2;
+      }
+      s1_first_p[c] = fp;
+      s1_nparts[c] = lp - fp + 1;
+      v_ring_len[c] = fp + 2;
+      v_all += s1_nparts[c];
+      need += (size_t)s1_nparts[c] * NEAR_S1_HS * sizeof(H4);
+      need += (size_t)s1_nparts[c] * NEAR_S1_FS * sizeof(X4);
+      need += (size_t)v_ring_len[c] * 512u * sizeof(float);
+      need += ((size_t)s1_nparts[c] + 15u) & ~(size_t)15u;  /* v_fnz */
+      need += ((size_t)v_ring_len[c] + 15u) & ~(size_t)15u; /* v_ring_nz */
+      need += ((size_t)v_ring_len[c] + 15u) & ~(size_t)15u; /* v_ring_same */
+      need += ((size_t)s1_nparts[c] + 15u) & ~(size_t)15u;  /* s1_have */
+    } else {
+      s1_first_p[c] = 0;
+      s1_nparts[c] = 0;
+      v_ring_len[c] = 0;
+    }
+  }
+  int s1_all = r->st[1].all + v_all;
+  if (s1_all > 0) {
+    need += ((size_t)s1_all * 2u * sizeof(void *) + 15u) & ~(size_t)15u;
+  }
+
+  size_t charged = 0;
+  void *mem = pool_alloc(need, &charged);
+  if (!mem) return 0;
+  memset(mem, 0, need);
+
+  NearRoom *nr = (NearRoom *)mem;
+  unsigned char *p = (unsigned char *)mem + ((sizeof(NearRoom) + 15u) & ~(size_t)15u);
+
+  nr->sr = sr_hz;
+  nr->a = a; nr->z = z; nr->fade = fade; nr->ms95 = ms95;
+  nr->first_w = first_w;
+  nr->d_ring_len = first_w;
+  nr->s1_all = s1_all;
+  nr->decay128 = exp(-128.0 / (NEAR_TAU * (double)sr_hz));
+  for (int n = 0; n < B; n++) nr->decay_tab[n] = (float)exp(-(double)n / (NEAR_TAU * (double)sr_hz));
+  double wlo = 2.0 * PI_D * 500.0 / (double)sr_hz;
+  double whi = 2.0 * PI_D * 2000.0 / (double)sr_hz;
+  nr->cw_lo = cos(wlo); nr->sw_lo = sin(wlo);
+  nr->cw_hi = cos(whi); nr->sw_hi = sin(whi);
+  nr->g_lo_base = tan(PI_D * 500.0 / (double)sr_hz);
+  nr->g_hi_base = tan(PI_D * 2000.0 / (double)sr_hz);
+
+  if (s1_all > 0) {
+    nr->s1_act_F = (const X4 **)p;
+    nr->s1_act_H = (const H4 **)p + s1_all;
+    p += ((size_t)s1_all * 2u * sizeof(void *) + 15u) & ~(size_t)15u;
+  }
+  for (int c = 0; c < 4; c++) {
+    nr->N[c] = N[c];
+    if (c < 2) {
+      nr->np0[c] = np0[c];
+      nr->d_nparts[c] = d_nparts[c];
+      if (d_nparts[c] > 0) {
+        nr->HD[c] = (H4 *)p;     p += (size_t)d_nparts[c] * NEAR_S0_HS * sizeof(H4);
+        nr->d_have[c] = p;       p += ((size_t)d_nparts[c] + 15u) & ~(size_t)15u;
+      }
+    }
+    nr->s1_first_p[c] = s1_first_p[c];
+    nr->s1_nparts[c] = s1_nparts[c];
+    nr->v_ring_len[c] = v_ring_len[c];
+    if (s1_nparts[c] > 0) {
+      nr->HV[c] = (H4 *)p;          p += (size_t)s1_nparts[c] * NEAR_S1_HS * sizeof(H4);
+      nr->FV[c] = (X4 *)p;          p += (size_t)s1_nparts[c] * NEAR_S1_FS * sizeof(X4);
+      nr->v_ring[c] = (float *)p;   p += (size_t)v_ring_len[c] * 512u * sizeof(float);
+      nr->v_fnz[c] = p;             p += ((size_t)s1_nparts[c] + 15u) & ~(size_t)15u;
+      nr->v_ring_nz[c] = p;         p += ((size_t)v_ring_len[c] + 15u) & ~(size_t)15u;
+      nr->v_ring_same[c] = p;       p += ((size_t)v_ring_len[c] + 15u) & ~(size_t)15u;
+      nr->s1_have[c] = p;           p += ((size_t)s1_nparts[c] + 15u) & ~(size_t)15u;
+    }
+  }
+
+  r->near = nr;
+  r->near_bytes = charged;
+  r->bytes += charged;
+  return 1;
+}
+
+static int near_ensure_d_mem(Room *r, NearRoom *nr) {
+  if (nr->d_mem) return 1;
+  if (nr->d_nparts[0] == 0 && nr->d_nparts[1] == 0) return 1;
+  size_t need = 0;
+  for (int c = 0; c < 2; c++) {
+    if (nr->d_nparts[c] == 0) continue;
+    need += (size_t)nr->d_nparts[c] * NEAR_S0_FS * sizeof(X4);
+    need += ((size_t)nr->d_nparts[c] + 15u) & ~(size_t)15u; /* d_fnz */
+    if (nr->d_ring_len > 0) {
+      need += (size_t)nr->d_ring_len * B * sizeof(float);
+      need += ((size_t)nr->d_ring_len + 15u) & ~(size_t)15u; /* d_ring_nz */
+    }
+  }
+  size_t charged = 0;
+  void *mem = pool_alloc(need, &charged);
+  if (!mem) return 0;
+  memset(mem, 0, need);
+  unsigned char *p = (unsigned char *)mem;
+  for (int c = 0; c < 2; c++) {
+    if (nr->d_nparts[c] == 0) continue;
+    nr->FD[c] = (X4 *)p;        p += (size_t)nr->d_nparts[c] * NEAR_S0_FS * sizeof(X4);
+    nr->d_fnz[c] = p;           p += ((size_t)nr->d_nparts[c] + 15u) & ~(size_t)15u;
+    if (nr->d_ring_len > 0) {
+      nr->d_ring[c] = (float *)p; p += (size_t)nr->d_ring_len * B * sizeof(float);
+      nr->d_ring_nz[c] = p;       p += ((size_t)nr->d_ring_len + 15u) & ~(size_t)15u;
+    }
+  }
+  nr->d_mem = mem;
+  nr->d_bytes = charged;
+  r->near_bytes += charged;
+  r->bytes += charged;
+  return 1;
+}
+
+API void near_close(int id) {
+  if (id < 0 || id >= MAX_ROOMS || !rooms[id].used) return;
+  Room *r = &rooms[id];
+  if (!r->near) return;
+  if (g_bq.cnt) flush_band_queue();
+  for (int s = 0; s < MAX_SOUNDS; s++) {
+    if (n_sounds[s].used && n_sounds[s].room == id) {
+      memset(&n_sounds[s], 0, sizeof(NearSound));
+    }
+  }
+  if (r->near->d_mem) pool_free(r->near->d_mem);
+  pool_free(r->near);
+  r->bytes -= r->near_bytes;
+  r->near = 0;
+  r->near_bytes = 0;
+}
+
+API int sound_open(int room, int mine) {
+  if (room < 0 || room >= MAX_ROOMS || !rooms[room].used || !rooms[room].near) return -1;
+  if (mine && !near_ensure_d_mem(&rooms[room], rooms[room].near)) return -1;
+  for (int i = 0; i < MAX_SOUNDS; i++) {
+    if (!n_sounds[i].used) {
+      NearSound *s = &n_sounds[i];
+      memset(s, 0, sizeof(*s));
+      s->used = 1;
+      s->room = room;
+      s->mine = mine ? 1 : 0;
+      s->tgt[6] = 1.0;
+      s->tgt[9] = 1.0;
+      s->dirty_coef = 0x0F;
+      s->dirty_pan = 0x03;
+      return i;
+    }
+  }
+  return -1;
+}
+
+API void sound_close(int s) {
+  if (s < 0 || s >= MAX_SOUNDS || !n_sounds[s].used) return;
+  if (n_sounds[s].queued) flush_band_queue();
+  memset(&n_sounds[s], 0, sizeof(NearSound));
+}
+
+API void sound_set(int s, int which, float value, int snap) {
+  if (s < 0 || s >= MAX_SOUNDS || !n_sounds[s].used) return;
+  if (which < 0 || which >= 10) return;
+  NearSound *sn = &n_sounds[s];
+  if (sn->queued) flush_band_queue();
+  if (snap) {
+    sn->tgt[which] = (double)value;
+    sn->dif[which] = 0.0;
+    sn->moving &= (uint16_t)~(1u << which);
+  } else {
+    double cur = sn->tgt[which] + sn->dif[which];
+    sn->tgt[which] = (double)value;
+    double d = cur - sn->tgt[which];
+    if (fabs(d) <= 1e-12 * (fabs(sn->tgt[which]) + 1.0)) {
+      sn->dif[which] = 0.0;
+      sn->moving &= (uint16_t)~(1u << which);
+    } else {
+      sn->dif[which] = d;
+      sn->moving |= (uint16_t)(1u << which);
+    }
+  }
+  if (which == 4) sn->dirty_coef |= 1;
+  else if (which == 5) sn->dirty_coef |= 2;
+  else if (which == 7) sn->dirty_coef |= 4;
+  else if (which == 8) sn->dirty_coef |= 8;
+  else if (which == 1) sn->dirty_pan |= 1;
+  else if (which == 3) sn->dirty_pan |= 2;
+}
+
+/* Fast inline 10^(db/40) = 2^(db * log2(10)/40), relative error < 1e-11 (>220 dB), no libm call */
+static inline double fast_pow10_40(double db) {
+  double x = db * 0.08304820237218405869; /* log2(10) / 40 */
+  if (x > 20.0) x = 20.0;
+  if (x < -20.0) x = -20.0;
+  int k = (int)floor(x + 0.5);
+  double u = (x - (double)k) * 0.69314718055994530942; /* ln(2) */
+  double p = 1.0 / 362880.0;
+  p = p * u + 1.0 / 40320.0;
+  p = p * u + 1.0 / 5040.0;
+  p = p * u + 1.0 / 720.0;
+  p = p * u + 1.0 / 120.0;
+  p = p * u + 1.0 / 24.0;
+  p = p * u + 1.0 / 6.0;
+  p = p * u + 0.5;
+  p = p * u + 1.0;
+  p = p * u + 1.0;
+  union { double d; uint64_t u; } sc;
+  sc.u = (uint64_t)(k + 1023) << 52;
+  return p * sc.d;
+}
+
+/* Compute both DF-I and Cytomic SVF shelf coefficients from a single fast_pow10_40/sqrt */
+static inline void near_lowshelf_both(double cw, double sw, double g_base, double db_gain,
+                                      double c[5], double s[6]) {
+  double A = fast_pow10_40(db_gain);
+  double sA = sqrt(A);
+  double beta = 1.4142135623730950488 * sA * sw;
+  double ap1 = A + 1.0, am1 = A - 1.0;
+  double am1c = am1 * cw, ap1c = ap1 * cw;
+  double inv_a0 = 1.0 / (ap1 + am1c + beta);
+  c[0] = (A * (ap1 - am1c + beta)) * inv_a0;
+  c[1] = (2.0 * A * (am1 - ap1c)) * inv_a0;
+  c[2] = (A * (ap1 - am1c - beta)) * inv_a0;
+  c[3] = (-2.0 * (am1 + ap1c)) * inv_a0;
+  c[4] = (ap1 + am1c - beta) * inv_a0;
+
+  double g = g_base / sA;
+  double k = 1.4142135623730950488;
+  double a1 = 1.0 / (1.0 + g * (g + k));
+  s[0] = g;
+  s[1] = a1;
+  s[2] = g * a1;
+  s[3] = 1.0;
+  s[4] = k * (A - 1.0);
+  s[5] = A * A - 1.0;
+}
+
+static inline void near_highshelf_both(double cw, double sw, double g_base, double db_gain,
+                                       double c[5], double s[6]) {
+  double A = fast_pow10_40(db_gain);
+  double sA = sqrt(A);
+  double beta = 1.4142135623730950488 * sA * sw;
+  double ap1 = A + 1.0, am1 = A - 1.0;
+  double am1c = am1 * cw, ap1c = ap1 * cw;
+  double inv_a0 = 1.0 / (ap1 - am1c + beta);
+  c[0] = (A * (ap1 + am1c + beta)) * inv_a0;
+  c[1] = (-2.0 * A * (am1 + ap1c)) * inv_a0;
+  c[2] = (A * (ap1 + am1c - beta)) * inv_a0;
+  c[3] = (2.0 * (am1 - ap1c)) * inv_a0;
+  c[4] = (ap1 - am1c - beta) * inv_a0;
+
+  double g = g_base * sA;
+  double k = 1.4142135623730950488;
+  double a1 = 1.0 / (1.0 + g * (g + k));
+  s[0] = g;
+  s[1] = a1;
+  s[2] = g * a1;
+  s[3] = A * A;
+  s[4] = k * (1.0 - A) * A;
+  s[5] = 1.0 - A * A;
+}
+
+/* Convert DF-I state (x1,x2,y1,y2) to SVF state (ic1,ic2) matching zero-input response */
+static inline int df1_to_svf_state(NearBiquad *q, const double c[5], const double s[6]) {
+  double x1 = (double)q->x1, x2 = (double)q->x2, y1 = (double)q->y1, y2 = (double)q->y2;
+  double y0_zi = c[1] * x1 + c[2] * x2 - c[3] * y1 - c[4] * y2;
+  double y1_zi = c[2] * x1 - c[3] * y0_zi - c[4] * y1;
+  if (fabs(y0_zi) + fabs(y1_zi) < 1e-25) {
+    q->ic1 = 0.f; q->ic2 = 0.f;
+    return 1;
+  }
+  double g = s[0], a1 = s[1], a2 = s[2], m1 = s[4], m2 = s[5];
+  double v1a = a1, v2a = a2;
+  double c10 = m1 * v1a + m2 * v2a;
+  double s1a = 2.0 * v1a - 1.0, s2a = 2.0 * v2a;
+  double v1a2 = a1 * s1a - a2 * s2a, v2a2 = s2a + g * v1a2;
+  double c11 = m1 * v1a2 + m2 * v2a2;
+  double v1b = -a2, v2b = 1.0 - g * a2;
+  double c20 = m1 * v1b + m2 * v2b;
+  double s1b = 2.0 * v1b, s2b = 2.0 * v2b - 1.0;
+  double v1b2 = a1 * s1b - a2 * s2b, v2b2 = s2b + g * v1b2;
+  double c21 = m1 * v1b2 + m2 * v2b2;
+  double det = c10 * c21 - c20 * c11;
+  if (fabs(det) < 1e-7) return 0;
+  q->ic1 = (float)((y0_zi * c21 - c20 * y1_zi) / det);
+  q->ic2 = (float)((c10 * y1_zi - y0_zi * c11) / det);
+  return 1;
+}
+
+static inline int flush_bq(NearBiquad *q) {
+  if (fabsf(q->ic1) + fabsf(q->ic2) + fabsf(q->x1) + fabsf(q->x2) + fabsf(q->y1) + fabsf(q->y2) < 1e-18f) {
+    q->x1 = q->x2 = q->y1 = q->y2 = q->ic1 = q->ic2 = 0.f;
+    return 0;
+  }
+  return 1;
+}
+
+static inline f4 splat4(float x) {
+  return (f4){x, x, x, x};
+}
+
+/* Equal-power mono panner cos/sin for 4 pan values in [-1, 1], accurate to < 2e-8 (>150 dB) */
+static inline void pan_sincos4(f4 p, f4 *oc, f4 *os) {
+  const f4 lo = {-1.f, -1.f, -1.f, -1.f}, hi = {1.f, 1.f, 1.f, 1.f};
+  p = __builtin_elementwise_min(__builtin_elementwise_max(p, lo), hi);
+  const f4 pi4 = splat4((float)(PI_D * 0.25));
+  const f4 s12 = splat4(0.7071067811865475244f);
+  f4 u = p * pi4;
+  f4 u2 = u * u;
+  /* cos(u) = 1 - u^2/2 + u^4/24 - u^6/720 + u^8/40320 */
+  f4 cu = splat4(2.48015873e-5f);
+  cu = cu * u2 + splat4(-1.38888889e-3f);
+  cu = cu * u2 + splat4(4.16666667e-2f);
+  cu = cu * u2 + splat4(-0.5f);
+  cu = cu * u2 + splat4(1.0f);
+  /* sin(u) = u * (1 - u^2/6 + u^4/120 - u^6/5040 + u^8/362880) */
+  f4 su = splat4(2.75573192e-6f);
+  su = su * u2 + splat4(-1.98412698e-4f);
+  su = su * u2 + splat4(8.33333333e-3f);
+  su = su * u2 + splat4(-0.166666667f);
+  su = su * u2 + splat4(1.0f);
+  su = su * u;
+  *oc = (cu - su) * s12;
+  *os = (cu + su) * s12;
+}
+
+static inline void advance_param(NearSound *sn, int w, double decay128, int coef_bit, int pan_bit) {
+  if (sn->moving & (1u << w)) {
+    double d = sn->dif[w] * decay128;
+    if (fabs(d) <= 1e-12 * (fabs(sn->tgt[w]) + 1.0)) {
+      sn->dif[w] = 0.0;
+      sn->moving &= (uint16_t)~(1u << w);
+      if (coef_bit) sn->dirty_coef |= (unsigned char)coef_bit;
+      if (pan_bit) sn->dirty_pan |= (unsigned char)pan_bit;
+    } else {
+      sn->dif[w] = d;
+    }
+  }
+}
+
+static inline void mix_pair_const(const float *u, float gL, float gR, float *dstL, float *dstR) {
+  f4 vL = splat4(gL), vR = splat4(gR);
+  for (int n = 0; n < B; n += 4) {
+    f4 vu = L4(u + n);
+    S4(dstL + n, L4(dstL + n) + vu * vL);
+    S4(dstR + n, L4(dstR + n) + vu * vR);
+  }
+}
+
+static inline void mix_pair_moving(const float *u, const float *dtab,
+                                   float gt, float gd, int g_mov,
+                                   float pt, float pd, int p_mov,
+                                   float pc_const, float ps_const,
+                                   float *dstL, float *dstR) {
+  if (!p_mov) {
+    f4 vgtL = splat4(gt * pc_const), vgdL = splat4(gd * pc_const);
+    f4 vgtR = splat4(gt * ps_const), vgdR = splat4(gd * ps_const);
+    for (int n = 0; n < B; n += 4) {
+      f4 dt = L4(dtab + n), vu = L4(u + n);
+      S4(dstL + n, L4(dstL + n) + vu * (vgtL + vgdL * dt));
+      S4(dstR + n, L4(dstR + n) + vu * (vgtR + vgdR * dt));
+    }
+  } else if (!g_mov) {
+    f4 vgt = splat4(gt), vpt = splat4(pt), vpd = splat4(pd);
+    for (int n = 0; n < B; n += 4) {
+      f4 dt = L4(dtab + n), c, s;
+      pan_sincos4(vpt + vpd * dt, &c, &s);
+      f4 vg = L4(u + n) * vgt;
+      S4(dstL + n, L4(dstL + n) + vg * c);
+      S4(dstR + n, L4(dstR + n) + vg * s);
+    }
+  } else {
+    f4 vgt = splat4(gt), vgd = splat4(gd), vpt = splat4(pt), vpd = splat4(pd);
+    for (int n = 0; n < B; n += 4) {
+      f4 dt = L4(dtab + n), c, s;
+      pan_sincos4(vpt + vpd * dt, &c, &s);
+      f4 vg = L4(u + n) * (vgt + vgd * dt);
+      S4(dstL + n, L4(dstL + n) + vg * c);
+      S4(dstR + n, L4(dstR + n) + vg * s);
+    }
+  }
+}
+
+/* Run up to 4 queued sound bands side-by-side using f32x4 Cytomic SVF shelves */
+static void flush_band_queue(void) {
+  int cnt = g_bq.cnt;
+  if (cnt == 0) return;
+  g_bq.cnt = 0;
+
+  f4 lg = {0}, la1 = {0}, la2 = {0}, lm1 = {0}, lm2 = {0}, lic1 = {0}, lic2 = {0};
+  f4 hg = {0}, ha1 = {0}, ha2 = {0}, hm0 = {0}, hm1 = {0}, hm2 = {0}, hic1 = {0}, hic2 = {0};
+  int fallback_mask = 0;
+  double fb_lo_db[4], fb_hi_db[4];
+
+  for (int L = 0; L < cnt; L++) {
+    NearSound *sn = &n_sounds[g_bq.sid[L]];
+    NearRoom *nr = rooms[sn->room].near;
+    int b = g_bq.band[L];
+    double decay128 = nr->decay128;
+    uint16_t mov = sn->moving;
+    int w_lo = b ? 7 : 4, w_hi = b ? 8 : 5;
+    unsigned char bit_lo = b ? 4 : 1, bit_hi = b ? 8 : 2;
+
+    double db_lo = sn->tgt[w_lo] + sn->dif[w_lo];
+    double db_hi = sn->tgt[w_hi] + sn->dif[w_hi];
+    fb_lo_db[L] = db_lo;
+    fb_hi_db[L] = db_hi;
+
+    int lo_chg = ((sn->dirty_coef & bit_lo) || (mov & (1u << w_lo)));
+    int hi_chg = ((sn->dirty_coef & bit_hi) || (mov & (1u << w_hi)));
+
+    if (lo_chg) {
+      double lc[5], ls[6];
+      near_lowshelf_both(nr->cw_lo, nr->sw_lo, nr->g_lo_base, db_lo, lc, ls);
+      sn->lo_svf[b][0] = (float)ls[0]; sn->lo_svf[b][1] = (float)ls[1];
+      sn->lo_svf[b][2] = (float)ls[2]; sn->lo_svf[b][3] = (float)ls[4];
+      sn->lo_svf[b][4] = (float)ls[5];
+      sn->dirty_coef &= (unsigned char)~bit_lo;
+      advance_param(sn, w_lo, decay128, bit_lo, 0);
+      if (!df1_to_svf_state(&sn->lo[b], lc, ls)) fallback_mask |= (1 << L);
+    }
+    if (hi_chg) {
+      double hc[5], hs[6];
+      near_highshelf_both(nr->cw_hi, nr->sw_hi, nr->g_hi_base, db_hi, hc, hs);
+      sn->hi_svf[b][0] = (float)hs[0]; sn->hi_svf[b][1] = (float)hs[1];
+      sn->hi_svf[b][2] = (float)hs[2]; sn->hi_svf[b][3] = (float)hs[3];
+      sn->hi_svf[b][4] = (float)hs[4]; sn->hi_svf[b][5] = (float)hs[5];
+      sn->dirty_coef &= (unsigned char)~bit_hi;
+      advance_param(sn, w_hi, decay128, bit_hi, 0);
+      if (!df1_to_svf_state(&sn->hi[b], hc, hs)) fallback_mask |= (1 << L);
+    }
+
+    const float *ls = sn->lo_svf[b], *hs = sn->hi_svf[b];
+    lg[L] = ls[0]; la1[L] = ls[1]; la2[L] = ls[2]; lm1[L] = ls[3]; lm2[L] = ls[4];
+    lic1[L] = sn->lo[b].ic1; lic2[L] = sn->lo[b].ic2;
+
+    hg[L] = hs[0]; ha1[L] = hs[1]; ha2[L] = hs[2];
+    hm0[L] = hs[3]; hm1[L] = hs[4]; hm2[L] = hs[5];
+    hic1[L] = sn->hi[b].ic1; hic2[L] = sn->hi[b].ic2;
+  }
+
+  /* 4x unrolled transposed 4-lane f32x4 SVF lowshelf -> highshelf */
+  const f4 z4 = {0, 0, 0, 0}, two4 = {2.f, 2.f, 2.f, 2.f};
+  f4 y2_end = z4, y3_end = z4, z2_end = z4, z3_end = z4;
+  for (int n = 0; n < B; n += 4) {
+    f4 x0 = L4(g_bq.x[0] + n);
+    f4 x1 = (cnt > 1) ? L4(g_bq.x[1] + n) : z4;
+    f4 x2 = (cnt > 2) ? L4(g_bq.x[2] + n) : z4;
+    f4 x3 = (cnt > 3) ? L4(g_bq.x[3] + n) : z4;
+    TURN(x0, x1, x2, x3);
+
+    f4 v3 = x0 - lic2, v1 = la1 * lic1 + la2 * v3, v2 = lic2 + lg * v1;
+    lic1 = two4 * v1 - lic1; lic2 = two4 * v2 - lic2;
+    f4 y0 = x0 + lm1 * v1 + lm2 * v2;
+    v3 = y0 - hic2; v1 = ha1 * hic1 + ha2 * v3; v2 = hic2 + hg * v1;
+    hic1 = two4 * v1 - hic1; hic2 = two4 * v2 - hic2;
+    f4 z0 = hm0 * y0 + hm1 * v1 + hm2 * v2;
+
+    v3 = x1 - lic2; v1 = la1 * lic1 + la2 * v3; v2 = lic2 + lg * v1;
+    lic1 = two4 * v1 - lic1; lic2 = two4 * v2 - lic2;
+    f4 y1 = x1 + lm1 * v1 + lm2 * v2;
+    v3 = y1 - hic2; v1 = ha1 * hic1 + ha2 * v3; v2 = hic2 + hg * v1;
+    hic1 = two4 * v1 - hic1; hic2 = two4 * v2 - hic2;
+    f4 z1 = hm0 * y1 + hm1 * v1 + hm2 * v2;
+
+    v3 = x2 - lic2; v1 = la1 * lic1 + la2 * v3; v2 = lic2 + lg * v1;
+    lic1 = two4 * v1 - lic1; lic2 = two4 * v2 - lic2;
+    f4 y2 = x2 + lm1 * v1 + lm2 * v2;
+    v3 = y2 - hic2; v1 = ha1 * hic1 + ha2 * v3; v2 = hic2 + hg * v1;
+    hic1 = two4 * v1 - hic1; hic2 = two4 * v2 - hic2;
+    f4 z2 = hm0 * y2 + hm1 * v1 + hm2 * v2;
+
+    v3 = x3 - lic2; v1 = la1 * lic1 + la2 * v3; v2 = lic2 + lg * v1;
+    lic1 = two4 * v1 - lic1; lic2 = two4 * v2 - lic2;
+    f4 y3 = x3 + lm1 * v1 + lm2 * v2;
+    v3 = y3 - hic2; v1 = ha1 * hic1 + ha2 * v3; v2 = hic2 + hg * v1;
+    hic1 = two4 * v1 - hic1; hic2 = two4 * v2 - hic2;
+    f4 z3 = hm0 * y3 + hm1 * v1 + hm2 * v2;
+
+    if (n == B - 4) { y2_end = y2; y3_end = y3; z2_end = z2; z3_end = z3; }
+
+    TURN(z0, z1, z2, z3);
+    S4(g_bq.z[0] + n, z0);
+    if (cnt > 1) S4(g_bq.z[1] + n, z1);
+    if (cnt > 2) S4(g_bq.z[2] + n, z2);
+    if (cnt > 3) S4(g_bq.z[3] + n, z3);
+  }
+
+  /* Save SVF + DF-I boundary state (and handle rare near-0 dB jump fallback) */
+  for (int L = 0; L < cnt; L++) {
+    NearSound *sn = &n_sounds[g_bq.sid[L]];
+    int b = g_bq.band[L];
+    NearBiquad *lo = &sn->lo[b], *hi = &sn->hi[b];
+    if (fallback_mask & (1 << L)) {
+      NearRoom *nr = rooms[sn->room].near;
+      double lc[5], ls[6], hc[5], hs[6];
+      near_lowshelf_both(nr->cw_lo, nr->sw_lo, nr->g_lo_base, fb_lo_db[L], lc, ls);
+      near_highshelf_both(nr->cw_hi, nr->sw_hi, nr->g_hi_base, fb_hi_db[L], hc, hs);
+      double lx1 = (double)lo->x1, lx2 = (double)lo->x2, ly1 = (double)lo->y1, ly2 = (double)lo->y2;
+      double hx1 = (double)hi->x1, hx2 = (double)hi->x2, hy1 = (double)hi->y1, hy2 = (double)hi->y2;
+      for (int n = 0; n < B; n++) {
+        double x = (double)g_bq.x[L][n];
+        double y = lc[0] * x + lc[1] * lx1 + lc[2] * lx2 - lc[3] * ly1 - lc[4] * ly2;
+        lx2 = lx1; lx1 = x; ly2 = ly1; ly1 = y;
+        double z = hc[0] * y + hc[1] * hx1 + hc[2] * hx2 - hc[3] * hy1 - hc[4] * hy2;
+        hx2 = hx1; hx1 = y; hy2 = hy1; hy1 = z;
+        g_bq.z[L][n] = (float)z;
+      }
+      lo->x1 = (float)lx1; lo->x2 = (float)lx2; lo->y1 = (float)ly1; lo->y2 = (float)ly2;
+      hi->x1 = (float)hx1; hi->x2 = (float)hx2; hi->y1 = (float)hy1; hi->y2 = (float)hy2;
+      lo->ic1 = lo->ic2 = hi->ic1 = hi->ic2 = 0.f;
+      sn->dirty_coef |= (unsigned char)(b ? 12 : 3);
+    } else {
+      lo->ic1 = lic1[L]; lo->ic2 = lic2[L];
+      hi->ic1 = hic1[L]; hi->ic2 = hic2[L];
+      lo->x2 = g_bq.x[L][B - 2]; lo->x1 = g_bq.x[L][B - 1];
+      lo->y2 = y2_end[L];        lo->y1 = y3_end[L];
+      hi->x2 = y2_end[L];        hi->x1 = y3_end[L];
+      hi->y2 = z2_end[L];        hi->y1 = z3_end[L];
+    }
+    sn->bq_nz[b] = (unsigned char)(flush_bq(lo) | flush_bq(hi));
+    sn->queued = 0;
+  }
+
+  /* Apply G, equal-power pan, and accumulate into room mix buses */
+  if (cnt == 4) {
+    NearSound *s0 = &n_sounds[g_bq.sid[0]], *s1 = &n_sounds[g_bq.sid[1]];
+    NearSound *s2 = &n_sounds[g_bq.sid[2]], *s3 = &n_sounds[g_bq.sid[3]];
+    int r0 = s0->room;
+    if (!s0->mine && !s1->mine && !s2->mine && !s3->mine &&
+        s1->room == r0 && s2->room == r0 && s3->room == r0 &&
+        !((s0->moving | s1->moving | s2->moving | s3->moving) & 0x4Fu) &&
+        !(g_bq.silent[0] | g_bq.silent[1] | g_bq.silent[2] | g_bq.silent[3])) {
+      NearRoom *nr = rooms[r0].near;
+      NearSound *ss[4] = {s0, s1, s2, s3};
+      f4 vG[4], v0L[4], v0R[4], v1L[4], v1R[4];
+      for (int L = 0; L < 4; L++) {
+        NearSound *sn = ss[L];
+        if (sn->dirty_pan & 1) {
+          double pc = sn->tgt[1] < -1.0 ? -1.0 : (sn->tgt[1] > 1.0 ? 1.0 : sn->tgt[1]);
+          double a = (pc + 1.0) * (0.25 * PI_D);
+          sn->pan_c[0] = (float)cos(a); sn->pan_s[0] = (float)sin(a);
+          sn->dirty_pan &= (unsigned char)~1;
+        }
+        if (sn->dirty_pan & 2) {
+          double pc = sn->tgt[3] < -1.0 ? -1.0 : (sn->tgt[3] > 1.0 ? 1.0 : sn->tgt[3]);
+          double a = (pc + 1.0) * (0.25 * PI_D);
+          sn->pan_c[1] = (float)cos(a); sn->pan_s[1] = (float)sin(a);
+          sn->dirty_pan &= (unsigned char)~2;
+        }
+        float g0 = (float)sn->tgt[0], g1 = (float)sn->tgt[2];
+        vG[L] = splat4((float)sn->tgt[6]);
+        v0L[L] = splat4(g0 * sn->pan_c[0]); v0R[L] = splat4(g0 * sn->pan_s[0]);
+        v1L[L] = splat4(g1 * sn->pan_c[1]); v1R[L] = splat4(g1 * sn->pan_s[1]);
+      }
+      float *bv0 = nr->bus_v[0], *bv1 = nr->bus_v[1], *bv2 = nr->bus_v[2], *bv3 = nr->bus_v[3];
+      for (int n = 0; n < B; n += 4) {
+        f4 u0 = vG[0] * L4(g_bq.z[0] + n) - L4(g_bq.x[0] + n);
+        f4 u1 = vG[1] * L4(g_bq.z[1] + n) - L4(g_bq.x[1] + n);
+        f4 u2 = vG[2] * L4(g_bq.z[2] + n) - L4(g_bq.x[2] + n);
+        f4 u3 = vG[3] * L4(g_bq.z[3] + n) - L4(g_bq.x[3] + n);
+        S4(bv0 + n, L4(bv0 + n) + u0 * v0L[0] + u1 * v0L[1] + u2 * v0L[2] + u3 * v0L[3]);
+        S4(bv1 + n, L4(bv1 + n) + u0 * v0R[0] + u1 * v0R[1] + u2 * v0R[2] + u3 * v0R[3]);
+        S4(bv2 + n, L4(bv2 + n) + u0 * v1L[0] + u1 * v1L[1] + u2 * v1L[2] + u3 * v1L[3]);
+        S4(bv3 + n, L4(bv3 + n) + u0 * v1R[0] + u1 * v1R[1] + u2 * v1R[2] + u3 * v1R[3]);
+      }
+      nr->bus_dirty |= 0x0F;
+      return;
+    }
+  }
+
+  for (int L = 0; L < cnt; ) {
+    NearSound *sn = &n_sounds[g_bq.sid[L]];
+    NearRoom *nr = rooms[sn->room].near;
+    double decay128 = nr->decay128;
+    uint16_t mov = sn->moving;
+    int silent = g_bq.silent[L];
+    float *u0 = g_bq.z[L];
+    const float *x0 = g_bq.x[L];
+
+    if (mov & (1u << 6)) {
+      f4 vGt = splat4((float)sn->tgt[6]), vGd = splat4((float)sn->dif[6]);
+      if (silent) {
+        for (int n = 0; n < B; n += 4) S4(u0 + n, (vGt + vGd * L4(nr->decay_tab + n)) * L4(u0 + n));
+      } else {
+        for (int n = 0; n < B; n += 4) S4(u0 + n, (vGt + vGd * L4(nr->decay_tab + n)) * L4(u0 + n) - L4(x0 + n));
+      }
+      advance_param(sn, 6, decay128, 0, 0);
+    } else {
+      f4 vG = splat4((float)sn->tgt[6]);
+      if (silent) {
+        for (int n = 0; n < B; n += 4) S4(u0 + n, vG * L4(u0 + n));
+      } else {
+        for (int n = 0; n < B; n += 4) S4(u0 + n, vG * L4(u0 + n) - L4(x0 + n));
+      }
+    }
+
+    int g0_mov = (mov & (1u << 0)) != 0;
+    int p0_mov = (mov & (1u << 1)) != 0;
+    if (!p0_mov && (sn->dirty_pan & 1)) {
+      double p0c = sn->tgt[1] < -1.0 ? -1.0 : (sn->tgt[1] > 1.0 ? 1.0 : sn->tgt[1]);
+      double a0 = (p0c + 1.0) * (0.25 * PI_D);
+      sn->pan_c[0] = (float)cos(a0);
+      sn->pan_s[0] = (float)sin(a0);
+      sn->dirty_pan &= (unsigned char)~1;
+    }
+
+    if (!sn->mine) {
+      if (!g0_mov && !p0_mov) {
+        float g0 = (float)sn->tgt[0];
+        if (g0 != 0.f) {
+          mix_pair_const(u0, g0 * sn->pan_c[0], g0 * sn->pan_s[0], nr->bus_v[0], nr->bus_v[1]);
+          nr->bus_dirty |= 0x03;
+        }
+      } else {
+        mix_pair_moving(u0, nr->decay_tab, (float)sn->tgt[0], (float)sn->dif[0], g0_mov,
+                        (float)sn->tgt[1], (float)sn->dif[1], p0_mov, sn->pan_c[0], sn->pan_s[0],
+                        nr->bus_v[0], nr->bus_v[1]);
+        nr->bus_dirty |= 0x03;
+      }
+
+      int g1_mov = (mov & (1u << 2)) != 0;
+      int p1_mov = (mov & (1u << 3)) != 0;
+      if (!p1_mov && (sn->dirty_pan & 2)) {
+        double p1c = sn->tgt[3] < -1.0 ? -1.0 : (sn->tgt[3] > 1.0 ? 1.0 : sn->tgt[3]);
+        double a1 = (p1c + 1.0) * (0.25 * PI_D);
+        sn->pan_c[1] = (float)cos(a1);
+        sn->pan_s[1] = (float)sin(a1);
+        sn->dirty_pan &= (unsigned char)~2;
+      }
+      if (!g1_mov && !p1_mov) {
+        float g1 = (float)sn->tgt[2];
+        if (g1 != 0.f) {
+          mix_pair_const(u0, g1 * sn->pan_c[1], g1 * sn->pan_s[1], nr->bus_v[2], nr->bus_v[3]);
+          nr->bus_dirty |= 0x0C;
+        }
+      } else {
+        mix_pair_moving(u0, nr->decay_tab, (float)sn->tgt[2], (float)sn->dif[2], g1_mov,
+                        (float)sn->tgt[3], (float)sn->dif[3], p1_mov, sn->pan_c[1], sn->pan_s[1],
+                        nr->bus_v[2], nr->bus_v[3]);
+        nr->bus_dirty |= 0x0C;
+      }
+
+      if (g0_mov) advance_param(sn, 0, decay128, 0, 0);
+      if (p0_mov) advance_param(sn, 1, decay128, 0, 1);
+      if (g1_mov) advance_param(sn, 2, decay128, 0, 0);
+      if (p1_mov) advance_param(sn, 3, decay128, 0, 2);
+      L += 1;
+    } else {
+      float *u1 = g_bq.z[L + 1];
+      if (mov & (1u << 9)) {
+        f4 vGt = splat4((float)sn->tgt[9]), vGd = splat4((float)sn->dif[9]);
+        if (silent) {
+          for (int n = 0; n < B; n += 4) S4(u1 + n, (vGt + vGd * L4(nr->decay_tab + n)) * L4(u1 + n));
+        } else {
+          for (int n = 0; n < B; n += 4) S4(u1 + n, (vGt + vGd * L4(nr->decay_tab + n)) * L4(u1 + n) - L4(x0 + n));
+        }
+        advance_param(sn, 9, decay128, 0, 0);
+      } else {
+        f4 vG = splat4((float)sn->tgt[9]);
+        if (silent) {
+          for (int n = 0; n < B; n += 4) S4(u1 + n, vG * L4(u1 + n));
+        } else {
+          for (int n = 0; n < B; n += 4) S4(u1 + n, vG * L4(u1 + n) - L4(x0 + n));
+        }
+      }
+      for (int n = 0; n < B; n += 4) S4(u0 + n, L4(u0 + n) - L4(u1 + n));
+
+      if (!g0_mov && !p0_mov) {
+        float g0 = (float)sn->tgt[0];
+        if (g0 != 0.f) {
+          float gL = g0 * sn->pan_c[0], gR = g0 * sn->pan_s[0];
+          mix_pair_const(u1, gL, gR, nr->bus_v[0], nr->bus_v[1]);
+          mix_pair_const(u0, gL, gR, nr->bus_d[0], nr->bus_d[1]);
+          nr->bus_dirty |= 0x33;
+        }
+      } else {
+        f4 vgt = splat4((float)sn->tgt[0]), vgd = splat4((float)sn->dif[0]);
+        f4 vpt = splat4((float)sn->tgt[1]), vpd = splat4((float)sn->dif[1]);
+        f4 vc = splat4(sn->pan_c[0]), vs = splat4(sn->pan_s[0]);
+        for (int n = 0; n < B; n += 4) {
+          f4 dt = L4(nr->decay_tab + n);
+          f4 gv = g0_mov ? (vgt + vgd * dt) : vgt;
+          f4 c = vc, s_ = vs;
+          if (p0_mov) pan_sincos4(vpt + vpd * dt, &c, &s_);
+          f4 gL = gv * c, gR = gv * s_;
+          f4 vu1 = L4(u1 + n), vdu = L4(u0 + n);
+          S4(nr->bus_v[0] + n, L4(nr->bus_v[0] + n) + vu1 * gL);
+          S4(nr->bus_v[1] + n, L4(nr->bus_v[1] + n) + vu1 * gR);
+          S4(nr->bus_d[0] + n, L4(nr->bus_d[0] + n) + vdu * gL);
+          S4(nr->bus_d[1] + n, L4(nr->bus_d[1] + n) + vdu * gR);
+        }
+        nr->bus_dirty |= 0x33;
+      }
+
+      if (g0_mov) advance_param(sn, 0, decay128, 0, 0);
+      if (p0_mov) advance_param(sn, 1, decay128, 0, 1);
+      L += 2;
+    }
+  }
+}
+
+API void sound_run(int s, int silent) {
+  if (s < 0 || s >= MAX_SOUNDS || !n_sounds[s].used) return;
+  NearSound *sn = &n_sounds[s];
+  Room *r = &rooms[sn->room];
+  NearRoom *nr = r->near;
+  if (!nr) return;
+
+  if (sn->queued) flush_band_queue();
+
+  /* Fast path: silent sound whose biquad filters have already rung out */
+  if (silent && !sn->bq_nz[0] && (!sn->mine || !sn->bq_nz[1])) {
+    uint16_t mov = sn->moving;
+    if (mov) {
+      double decay128 = nr->decay128;
+      advance_param(sn, 0, decay128, 0, 0);
+      advance_param(sn, 1, decay128, 0, 1);
+      advance_param(sn, 4, decay128, 1, 0);
+      advance_param(sn, 5, decay128, 2, 0);
+      advance_param(sn, 6, decay128, 0, 0);
+      if (!sn->mine) {
+        advance_param(sn, 2, decay128, 0, 0);
+        advance_param(sn, 3, decay128, 0, 2);
+      } else {
+        advance_param(sn, 7, decay128, 4, 0);
+        advance_param(sn, 8, decay128, 8, 0);
+        advance_param(sn, 9, decay128, 0, 0);
+      }
+    }
+    return;
+  }
+
+  int need = sn->mine ? 2 : 1;
+  if (g_bq.cnt + need > 4) flush_band_queue();
+
+  int L = g_bq.cnt;
+  g_bq.sid[L] = s;
+  g_bq.band[L] = 0;
+  g_bq.silent[L] = silent ? 1 : 0;
+  if (silent) memset(g_bq.x[L], 0, B * sizeof(float));
+  else memcpy(g_bq.x[L], n_in, B * sizeof(float));
+  if (sn->mine) {
+    g_bq.sid[L + 1] = s;
+    g_bq.band[L + 1] = 1;
+    g_bq.silent[L + 1] = silent ? 1 : 0;
+    if (silent) memset(g_bq.x[L + 1], 0, B * sizeof(float));
+    else memcpy(g_bq.x[L + 1], n_in, B * sizeof(float));
+  }
+  sn->queued = 1;
+  g_bq.cnt = L + need;
+  if (g_bq.cnt == 4) flush_band_queue();
+}
+
+static inline void near_set_dfnz(NearRoom *nr, int c, int wr, unsigned char val) {
+  unsigned char old = nr->d_fnz[c][wr];
+  if (old != val) { nr->d_fnz[c][wr] = val; nr->d_fdl_nz_cnt += val ? 1 : -1; }
+}
+
+static inline void near_set_dring_nz(NearRoom *nr, int c, int slot, unsigned char val) {
+  unsigned char old = nr->d_ring_nz[c][slot];
+  if (old != val) { nr->d_ring_nz[c][slot] = val; nr->d_ring_nz_cnt += val ? 1 : -1; }
+}
+
+static inline void near_set_vfnz(NearRoom *nr, int c, int wr, unsigned char val) {
+  unsigned char old = nr->v_fnz[c][wr];
+  if (old != val) { nr->v_fnz[c][wr] = val; nr->v_fdl_nz_cnt += val ? 1 : -1; }
+}
+
+static inline void near_set_vring_nz(NearRoom *nr, int c, int slot, unsigned char val) {
+  unsigned char old = nr->v_ring_nz[c][slot];
+  if (old != val) { nr->v_ring_nz[c][slot] = val; nr->v_ring_nz_cnt += val ? 1 : -1; }
+}
+
+static inline int near_s1_idle(const NearRoom *nr) {
+  return nr->v_fdl_nz_cnt == 0 && nr->v_ring_nz_cnt == 0 && nr->v_acc_dirty_cnt == 0;
+}
+
+/* Stage 0 with near fused into the same FFT/MAC/IFFT */
+static void run_stage0_near(Room *r, NearRoom *nr, int nz_mask, int v_nz, int d_nz) {
+  Stage *st = &r->st[0];
+  /* Build Stage 0 combined inputs for c=0..3: in[c] + V[c] (+ D[c] for c=0,1) */
+  _Alignas(16) float s0_in[4][B];
+  int s0_nz = nz_mask;
+  for (int c = 0; c < 4; c++) {
+    if (st->nparts[c] == 0) continue;
+    int has_in = (nz_mask & (1 << c)) != 0;
+    int has_v = (v_nz & (1 << c)) != 0;
+    int has_d = (c < 2) && ((d_nz & (1 << c)) != 0);
+    if (!has_in && !has_v && !has_d) continue;
+    if (has_v || has_d) {
+      float *dst = s0_in[c];
+      const float *src_in = in + c * B;
+      const float *src_v = nr->bus_v[c];
+      if (has_in && has_v && has_d) {
+        const float *src_d = nr->bus_d[c];
+        for (int n = 0; n < B; n += 4) S4(dst + n, L4(src_in + n) + L4(src_v + n) + L4(src_d + n));
+      } else if (has_in && has_v) {
+        for (int n = 0; n < B; n += 4) S4(dst + n, L4(src_in + n) + L4(src_v + n));
+      } else if (has_in && has_d) {
+        const float *src_d = nr->bus_d[c];
+        for (int n = 0; n < B; n += 4) S4(dst + n, L4(src_in + n) + L4(src_d + n));
+      } else if (has_v && has_d) {
+        const float *src_d = nr->bus_d[c];
+        for (int n = 0; n < B; n += 4) S4(dst + n, L4(src_v + n) + L4(src_d + n));
+      } else if (has_v) {
+        memcpy(dst, src_v, B * sizeof(float));
+      } else {
+        memcpy(dst, nr->bus_d[c], B * sizeof(float));
+      }
+      if (is_block_nonzero(dst)) s0_nz |= (1 << c);
+      else s0_nz &= ~(1 << c);
+    }
+  }
+
+  int d_active = (nr->d_mem != 0);
+  int d_in_nz = d_active ? d_nz : 0;
+
+  if ((!st->active || ((s0_nz & st->chan_mask) == 0 && st->fdl_nz_cnt == 0 && !r->s0_tail_nz)) &&
+      d_in_nz == 0 && nr->d_fdl_nz_cnt == 0 && nr->d_ring_nz_cnt == 0) {
+    memset(out, 0, sizeof(out));
+    return;
+  }
+
+  const float *act_src[7];
+  X4 *act_dst[7];
+  int n_act = 0;
+
+  for (int c = 0; c < 5; c++) {
+    if (st->nparts[c] == 0) continue;
+    int wr = st->fdl_wr[c];
+    if (s0_nz & (1 << c)) {
+      set_fnz(st, c, wr, 1);
+      int modified = (c < 4) && (((v_nz & (1 << c)) != 0) || (c < 2 && (d_nz & (1 << c)) != 0));
+      act_src[n_act] = modified ? s0_in[c] : (in + c * B);
+      act_dst[n_act] = st->F[c] + (size_t)wr * st->fs;
+      n_act++;
+    } else {
+      set_fnz(st, c, wr, 0);
+    }
+  }
+  if (d_active) {
+    int rlen = nr->d_ring_len, rwr = nr->d_ring_wr;
+    for (int c = 0; c < 2; c++) {
+      if (nr->d_nparts[c] == 0) continue;
+      int wr = nr->d_wr[c];
+      if (rlen > 0) {
+        if (nr->d_ring_nz[c][rwr]) {
+          near_set_dfnz(nr, c, wr, 1);
+          act_src[n_act] = nr->d_ring[c] + (size_t)rwr * B;
+          act_dst[n_act] = nr->FD[c] + (size_t)wr * NEAR_S0_FS;
+          n_act++;
+        } else {
+          near_set_dfnz(nr, c, wr, 0);
+        }
+      } else {
+        if (d_nz & (1 << c)) {
+          near_set_dfnz(nr, c, wr, 1);
+          act_src[n_act] = nr->bus_d[c];
+          act_dst[n_act] = nr->FD[c] + (size_t)wr * NEAR_S0_FS;
+          n_act++;
+        } else {
+          near_set_dfnz(nr, c, wr, 0);
+        }
+      }
+    }
+  }
+
+  int i = 0;
+  while (i + 1 < n_act) {
+    memcpy(g_r0, act_src[i], B * sizeof(float));
+    memcpy(g_i0, act_src[i + 1], B * sizeof(float));
+    fft256_fast(g_r0, g_i0, g_r1, g_i1, 0, 1);
+    unpack_pair_range(256, g_r0, g_i0, act_dst[i], act_dst[i + 1], 0, NEAR_S0_GS);
+    i += 2;
+  }
+  if (i < n_act) {
+    pack_real_evenodd(256, act_src[i], g_r0, g_i0);
+    fft128_fast(g_r0, g_i0, g_r1, g_i1, 0, 1);
+    unpack_single_range(256, g_r0, g_i0, act_dst[i], 0, 64);
+  }
+
+  /* Now push current block's D[0..1] into d_ring (after FFT read the old slot!) */
+  if (d_active && nr->d_ring_len > 0) {
+    int rwr = nr->d_ring_wr;
+    for (int c = 0; c < 2; c++) {
+      if (nr->d_nparts[c] == 0) continue;
+      if (d_nz & (1 << c)) {
+        memcpy(nr->d_ring[c] + (size_t)rwr * B, nr->bus_d[c], B * sizeof(float));
+        near_set_dring_nz(nr, c, rwr, 1);
+      } else {
+        near_set_dring_nz(nr, c, rwr, 0);
+      }
+    }
+    int nrwr = rwr + 1; if (nrwr >= nr->d_ring_len) nrwr = 0;
+    nr->d_ring_wr = nrwr;
+  }
+
+  const X4 *aF[64];
+  const H4 *aH[64];
+  int na = 0;
+
+  if (st->fdl_nz_cnt > 0) {
+    for (int c = 0; c < 5; c++) {
+      int np = st->nparts[c];
+      if (np == 0) continue;
+      int wr = st->fdl_wr[c], flen = st->fdl_len[c], fp = st->first_p[c];
+      const unsigned char *fnz = st->fnz[c];
+      for (int p = 0; p < np; p++) {
+        int slot = wr - (fp + p);
+        if (slot < 0) slot += flen;
+        if (fnz[slot] && p < st->have[c]) {
+          aF[na] = st->F[c] + (size_t)slot * st->fs;
+          aH[na] = st->H[c] + (size_t)p * st->hs;
+          na++;
+        }
+      }
+      int nwr = wr + 1; if (nwr >= flen) nwr = 0;
+      st->fdl_wr[c] = nwr;
+    }
+  }
+  if (d_active && nr->d_fdl_nz_cnt > 0) {
+    for (int c = 0; c < 2; c++) {
+      int np = nr->d_nparts[c];
+      if (np == 0) continue;
+      int wr = nr->d_wr[c];
+      const unsigned char *fnz = nr->d_fnz[c], *hv = nr->d_have[c];
+      for (int pi = 0; pi < np; pi++) {
+        int slot = wr - pi; if (slot < 0) slot += np;
+        if (fnz[slot] && hv[pi]) {
+          aF[na] = nr->FD[c] + (size_t)slot * NEAR_S0_FS;
+          aH[na] = nr->HD[c] + (size_t)pi * NEAR_S0_HS;
+          na++;
+        }
+      }
+      int nwr = wr + 1; if (nwr >= np) nwr = 0;
+      nr->d_wr[c] = nwr;
+    }
+  }
+
+  if (na > 0) {
+    mac_multi_pack(aF, aH, na, 256, g_r0, g_i0, 0, NEAR_S0_GS);
+    fft256_fast(g_r0, g_i0, g_r1, g_i1, 1, 0);
+    for (int n = 0; n < B; n += 4) {
+      S4(out + n,         L4(g_r0 + n) + L4(r->s0_tailL + n));
+      S4(out + B + n,     L4(g_i0 + n) + L4(r->s0_tailR + n));
+      S4(r->s0_tailL + n, L4(g_r0 + B + n));
+      S4(r->s0_tailR + n, L4(g_i0 + B + n));
+    }
+    r->s0_tail_nz = 1;
+  } else if (r->s0_tail_nz) {
+    memcpy(out, r->s0_tailL, B * sizeof(float));
+    memcpy(out + B, r->s0_tailR, B * sizeof(float));
+    memset(r->s0_tailL, 0, B * sizeof(float));
+    memset(r->s0_tailR, 0, B * sizeof(float));
+    r->s0_tail_nz = 0;
+  } else {
+    memset(out, 0, sizeof(out));
+  }
+}
+
+/* Stage 1 forward ops supporting both late channels (0..4) and near V channels (5..8) */
+static void stage1_near_step_fwd_ops(Stage *st, NearRoom *nr, int prev_buf, int target_ops) {
+  int ns = st->ns, sl = st->fft_sl, usl = st->pack_sl;
+  float *r0 = st->wr0, *i0 = st->wi0, *r1 = st->wr1, *i1 = st->wi1;
+  while (st->fwd_ops_done < target_ops && st->fwd_job_idx < nr->s1_n_fwd_jobs) {
+    int c0 = nr->s1_fwd_c0[st->fwd_job_idx];
+    int c1 = nr->s1_fwd_c1[st->fwd_job_idx];
+    int is_pair = (c1 >= 0);
+    int fft_n = is_pair ? ns : (ns >> 1);
+    int nst = fft_num_stages(fft_n);
+    int fft_ops = nst * sl;
+    int op = st->fwd_op_in_job;
+    if (op == 0) {
+      const float *src0;
+      if (c0 < 5) src0 = st->in_buf[prev_buf][c0];
+      else {
+        int vc = c0 - 5;
+        int rd = nr->v_ring_wr[vc] + 1; if (rd >= nr->v_ring_len[vc]) rd = 0;
+        src0 = nr->v_ring[vc] + (size_t)rd * 512u;
+      }
+      if (is_pair) {
+        const float *src1;
+        if (c1 < 5) src1 = st->in_buf[prev_buf][c1];
+        else {
+          int vc = c1 - 5;
+          int rd = nr->v_ring_wr[vc] + 1; if (rd >= nr->v_ring_len[vc]) rd = 0;
+          src1 = nr->v_ring[vc] + (size_t)rd * 512u;
+        }
+        memcpy(r0, src0, (size_t)st->bs * sizeof(float));
+        memcpy(i0, src1, (size_t)st->bs * sizeof(float));
+      } else {
+        pack_real_evenodd(ns, src0, r0, i0);
+      }
+    }
+    if (op < fft_ops) {
+      int st_i = op / sl;
+      int sl_i = op - st_i * sl;
+      fft_exec_stage_slice(fft_n, st_i, 0, (st_i == 0), r0, i0, r1, i1, sl_i, sl);
+    } else {
+      int ui = op - fft_ops;
+      const float *rr = (nst & 1) ? r1 : r0;
+      const float *ri = (nst & 1) ? i1 : i0;
+      X4 *dst0 = (c0 < 5) ? (st->F[c0] + (size_t)st->fdl_wr[c0] * st->fs)
+                          : (nr->FV[c0 - 5] + (size_t)nr->v_wr[c0 - 5] * NEAR_S1_FS);
+      if (is_pair) {
+        X4 *dst1 = (c1 < 5) ? (st->F[c1] + (size_t)st->fdl_wr[c1] * st->fs)
+                            : (nr->FV[c1 - 5] + (size_t)nr->v_wr[c1 - 5] * NEAR_S1_FS);
+        int g0 = (st->gs * ui) / usl;
+        int g1 = (st->gs * (ui + 1)) / usl;
+        unpack_pair_range(ns, rr, ri, dst0, dst1, g0, g1);
+      } else {
+        int q = ns >> 2;
+        int q0 = ((q >> 2) * ui / usl) << 2;
+        int q1 = ((q >> 2) * (ui + 1)) / usl << 2;
+        unpack_single_range(ns, rr, ri, dst0, q0, q1);
+      }
+    }
+    st->fwd_op_in_job++;
+    st->fwd_ops_done++;
+    if (st->fwd_op_in_job >= fft_ops + usl) {
+      st->fwd_job_idx++;
+      st->fwd_op_in_job = 0;
+    }
+  }
+  /* Once all forward FFTs finish, copy any aliased V[c] from st->F[c] */
+  if (st->fwd_ops_done == st->total_fwd_ops) {
+    for (int c = 0; c < 4; c++) {
+      if (nr->s1_nparts[c] > 0 && nr->v_cur_same[c]) {
+        int fp = nr->s1_first_p[c];
+        int sslot = st->fdl_wr[c] - fp;
+        if (sslot < 0) sslot += st->fdl_len[c];
+        memcpy(nr->FV[c] + (size_t)nr->v_wr[c] * NEAR_S1_FS,
+               st->F[c] + (size_t)sslot * st->fs,
+               (size_t)NEAR_S1_GS * sizeof(X4));
+        nr->v_cur_same[c] = 0;
+      }
+    }
+  }
+}
+
+/* Stage 1 with near V[0..3] fused into the same scheduler, MAC, and IFFT */
+static void run_stage1_near(Room *r, Stage *st, NearRoom *nr, int nz_mask, int v_nz) {
+  int stage_in_nz = (nz_mask | v_nz) & st->chan_mask;
+  if (!stage_in_nz && stage_is_idle(st) && near_s1_idle(nr)) return;
+
+  uint32_t blk_s = r->blk + st->phase_off;
+  int ks = st->ks; /* 4 */
+  int sub = (int)(blk_s & (uint32_t)(ks - 1));
+  int cur = (int)((blk_s >> st->log2_ks) & 1u);
+  int prev = cur ^ 1;
+  uint32_t dst_blk0 = (blk_s - (uint32_t)sub) + (uint32_t)(st->o_blk - ks);
+
+  /* Step A: Read output block from out_ring */
+  if (st->out_ring_cnt > 0) {
+    int ridx = (int)(blk_s % (uint32_t)st->out_ring_blks);
+    if (st->out_ring_nz[ridx]) {
+      const float *srcL = st->out_ring_L + ridx * B;
+      const float *srcR = st->out_ring_R + ridx * B;
+      for (int n = 0; n < B; n += 4) {
+        S4(out + n,     L4(out + n) + L4(srcL + n));
+        S4(out + B + n, L4(out + B + n) + L4(srcR + n));
+      }
+      set_oring_nz(st, ridx, 0);
+    }
+  }
+
+  /* Step B: Scheduled micro-ops for `sub` */
+  if (sub == 0) {
+    int act[9], n_act = 0;
+    for (int c = 0; c < 5; c++) {
+      if (st->nparts[c] == 0) continue;
+      int wr = st->fdl_wr[c];
+      if (st->ready_nz[c]) { set_fnz(st, c, wr, 1); act[n_act++] = c; }
+      else                 { set_fnz(st, c, wr, 0); }
+    }
+    for (int c = 0; c < 4; c++) {
+      if (nr->s1_nparts[c] == 0) continue;
+      int wr = nr->v_wr[c];
+      int rd = nr->v_ring_wr[c] + 1; if (rd >= nr->v_ring_len[c]) rd = 0;
+      nr->v_cur_same[c] = 0;
+      if (nr->v_ring_nz[c][rd]) {
+        near_set_vfnz(nr, c, wr, 1);
+        int fp = nr->s1_first_p[c];
+        if (nr->v_ring_same[c][rd] && fp < st->fdl_len[c]) {
+          if (fp > 0) {
+            /* Already FFT'd in st->F[c] fp cycles ago: copy right now! */
+            int sslot = st->fdl_wr[c] - fp;
+            if (sslot < 0) sslot += st->fdl_len[c];
+            memcpy(nr->FV[c] + (size_t)wr * NEAR_S1_FS,
+                   st->F[c] + (size_t)sslot * st->fs,
+                   (size_t)NEAR_S1_GS * sizeof(X4));
+          } else {
+            nr->v_cur_same[c] = 1;
+          }
+        } else {
+          act[n_act++] = 5 + c;
+        }
+      } else {
+        near_set_vfnz(nr, c, wr, 0);
+      }
+    }
+
+    nr->s1_n_fwd_jobs = 0;
+    int ai = 0;
+    while (ai + 1 < n_act) {
+      nr->s1_fwd_c0[nr->s1_n_fwd_jobs] = act[ai];
+      nr->s1_fwd_c1[nr->s1_n_fwd_jobs] = act[ai + 1];
+      nr->s1_n_fwd_jobs++; ai += 2;
+    }
+    if (ai < n_act) {
+      nr->s1_fwd_c0[nr->s1_n_fwd_jobs] = act[ai];
+      nr->s1_fwd_c1[nr->s1_n_fwd_jobs] = -1;
+      nr->s1_n_fwd_jobs++;
+    }
+
+    int na = 0;
+    if (st->fdl_nz_cnt > 0) {
+      for (int c = 0; c < 5; c++) {
+        int np = st->nparts[c];
+        if (np == 0) continue;
+        int wr = st->fdl_wr[c], flen = st->fdl_len[c], fp = st->first_p[c];
+        const unsigned char *fnz = st->fnz[c];
+        for (int p = 0; p < np; p++) {
+          int slot = wr - (fp + p);
+          if (slot < 0) slot += flen;
+          if (fnz[slot] && p < st->have[c]) {
+            nr->s1_act_F[na] = st->F[c] + (size_t)slot * st->fs;
+            nr->s1_act_H[na] = st->H[c] + (size_t)p * st->hs;
+            na++;
+          }
+        }
+      }
+    }
+    if (nr->v_fdl_nz_cnt > 0) {
+      for (int c = 0; c < 4; c++) {
+        int np = nr->s1_nparts[c];
+        if (np == 0) continue;
+        int wr = nr->v_wr[c];
+        const unsigned char *fnz = nr->v_fnz[c], *hv = nr->s1_have[c];
+        for (int pi = 0; pi < np; pi++) {
+          int slot = wr - pi; if (slot < 0) slot += np;
+          if (fnz[slot] && hv[pi]) {
+            nr->s1_act_F[na] = nr->FV[c] + (size_t)slot * NEAR_S1_FS;
+            nr->s1_act_H[na] = nr->HV[c] + (size_t)pi * NEAR_S1_HS;
+            na++;
+          }
+        }
+      }
+    }
+
+    st->n_act_mac = na;
+    st->cycle_has_mac = (na > 0);
+    st->fwd_job_idx = 0; st->fwd_op_in_job = 0; st->fwd_ops_done = 0;
+    st->inv_op_idx = 0;  st->inv_ops_done = 0;
+    st->mac_g_done = 0;
+
+    int sl = 1, psl = 1, osl = 1;
+    st->fft_sl = sl; st->pack_sl = psl; st->ola_sl = osl;
+
+    int fwd_ops = 0;
+    for (int j = 0; j < nr->s1_n_fwd_jobs; j++) {
+      int fn = (nr->s1_fwd_c1[j] >= 0) ? st->ns : (st->ns >> 1);
+      fwd_ops += fft_num_stages(fn) * sl + psl;
+    }
+    st->total_fwd_ops = fwd_ops;
+    st->total_inv_ops = st->cycle_has_mac ? (fft_num_stages(st->ns) * sl + osl) : 0;
+
+    double w_fwd = 0.0;
+    for (int j = 0; j < nr->s1_n_fwd_jobs; j++) {
+      double fn = (nr->s1_fwd_c1[j] >= 0) ? 1.0 : 0.5;
+      w_fwd += fn * (double)fft_num_stages(st->ns) * 1.0 + 0.35;
+    }
+    double w_inv = st->cycle_has_mac ? ((double)fft_num_stages(st->ns) * 1.0 + 0.85) : 0.0;
+    double w_mac = (double)na * 1.15;
+    nr->s1_w_fwd = (float)w_fwd;
+    nr->s1_w_mac = (float)w_mac;
+    nr->s1_w_inv = (float)w_inv;
+  }
+
+  float w_tot = nr->s1_w_fwd + nr->s1_w_mac + nr->s1_w_inv;
+  float target_w = (sub == ks - 1) ? w_tot : (w_tot * (float)(sub + 1) * 0.25f);
+
+  if (st->fwd_ops_done < st->total_fwd_ops) {
+    int target;
+    if (sub == ks - 1 || target_w >= nr->s1_w_fwd) {
+      target = st->total_fwd_ops;
+    } else {
+      target = (int)floorf((float)st->total_fwd_ops * (target_w / nr->s1_w_fwd) + 0.5f);
+      if (target < st->fwd_ops_done) target = st->fwd_ops_done;
+      if (target > st->total_fwd_ops) target = st->total_fwd_ops;
+    }
+    if (target > st->fwd_ops_done) stage1_near_step_fwd_ops(st, nr, prev, target);
+  }
+  if (st->fwd_ops_done == st->total_fwd_ops && st->cycle_has_mac && st->mac_g_done < st->gs) {
+    float rem_w = target_w - nr->s1_w_fwd;
+    if (sub == ks - 1 || rem_w > 0.f) {
+      int g1;
+      if (sub == ks - 1 || rem_w >= nr->s1_w_mac) {
+        g1 = st->gs;
+      } else {
+        g1 = ((int)floorf((float)st->gs * (rem_w / nr->s1_w_mac) + 0.5f)) & ~1;
+        if (g1 > st->gs) g1 = st->gs;
+      }
+      if (g1 > st->mac_g_done) {
+        mac_multi_pack(nr->s1_act_F, nr->s1_act_H, st->n_act_mac, st->ns, st->wr1, st->wi1, st->mac_g_done, g1);
+        st->mac_g_done = g1;
+      }
+    }
+  }
+  if (st->cycle_has_mac && st->mac_g_done == st->gs && st->inv_ops_done < st->total_inv_ops) {
+    float rem_w = target_w - (nr->s1_w_fwd + nr->s1_w_mac);
+    if (sub == ks - 1 || rem_w > 0.f) {
+      int target;
+      if (sub == ks - 1) {
+        target = st->total_inv_ops;
+      } else {
+        int pre_ola = st->total_inv_ops - st->ola_sl;
+        target = (int)floorf((float)st->total_inv_ops * (rem_w / nr->s1_w_inv) + 0.5f);
+        if (target > pre_ola) target = pre_ola;
+        if (target < st->inv_ops_done) target = st->inv_ops_done;
+      }
+      if (target > st->inv_ops_done) stage_step_inv_ops(st, dst_blk0, target);
+    }
+  } else if (!st->cycle_has_mac && st->ola_nz && sub == ks - 1) {
+    int or_blks = st->out_ring_blks;
+    for (int j = 0; j < ks; j++) {
+      int slot = (int)((dst_blk0 + (uint32_t)j) % (uint32_t)or_blks);
+      memcpy(st->out_ring_L + slot * B, st->ola_L + j * B, B * sizeof(float));
+      memcpy(st->out_ring_R + slot * B, st->ola_R + j * B, B * sizeof(float));
+      set_oring_nz(st, slot, 1);
+    }
+    memset(st->ola_L, 0, (size_t)st->bs * sizeof(float));
+    memset(st->ola_R, 0, (size_t)st->bs * sizeof(float));
+    st->ola_nz = 0;
+  }
+
+  /* Step C: Accumulate in[c] + V[c] into st->in_buf[cur][c] and V[c] into nr->v_ring[c][v_ring_wr] */
+  if (stage_in_nz || st->acc_dirty_cnt > 0 || nr->v_acc_dirty_cnt > 0 ||
+      (sub == ks - 1 && (st->ready_nz_cnt > 0 || nr->v_ring_nz_cnt > 0))) {
+    for (int c = 0; c < 5; c++) {
+      if (st->nparts[c] == 0) continue;
+      float *dst = st->in_buf[cur][c];
+      int has_in = (nz_mask & (1 << c)) != 0;
+      int has_v = (c < 4) && ((v_nz & (1 << c)) != 0);
+      if (has_in || has_v) {
+        if (!st->acc_dirty[c]) {
+          if (sub > 0) memset(dst, 0, (size_t)(sub * B) * sizeof(float));
+          st->acc_dirty[c] = 1;
+          st->acc_dirty_cnt++;
+        }
+        if (has_in && has_v) {
+          const float *si = in + c * B, *sv = nr->bus_v[c];
+          float *d = dst + sub * B;
+          for (int n = 0; n < B; n += 4) S4(d + n, L4(si + n) + L4(sv + n));
+        } else if (has_in) {
+          memcpy(dst + sub * B, in + c * B, B * sizeof(float));
+        } else {
+          memcpy(dst + sub * B, nr->bus_v[c], B * sizeof(float));
+        }
+      } else if (st->acc_dirty[c]) {
+        memset(dst + sub * B, 0, B * sizeof(float));
+      }
+
+      if (c < 4 && nr->s1_nparts[c] > 0) {
+        if (has_in) nr->in_was_nz[c] = 1;
+        float *vdst = nr->v_ring[c] + (size_t)nr->v_ring_wr[c] * 512u;
+        if (has_v) {
+          if (!nr->v_acc_dirty[c]) {
+            if (sub > 0) memset(vdst, 0, (size_t)(sub * B) * sizeof(float));
+            nr->v_acc_dirty[c] = 1;
+            nr->v_acc_dirty_cnt++;
+          }
+          memcpy(vdst + sub * B, nr->bus_v[c], B * sizeof(float));
+        } else if (nr->v_acc_dirty[c]) {
+          memset(vdst + sub * B, 0, B * sizeof(float));
+        }
+      }
+
+      if (sub == ks - 1) {
+        unsigned char new_r = st->acc_dirty[c];
+        if (st->ready_nz[c] != new_r) {
+          st->ready_nz[c] = new_r;
+          st->ready_nz_cnt += new_r ? 1 : -1;
+        }
+        if (st->acc_dirty[c]) {
+          st->acc_dirty[c] = 0;
+          st->acc_dirty_cnt--;
+        }
+      }
+    }
+  }
+
+  /* End of cycle: advance FDL & ring pointers */
+  if (sub == ks - 1) {
+    st->cycle_has_mac = 0;
+    st->total_fwd_ops = 0;
+    st->total_inv_ops = 0;
+    for (int c = 0; c < 5; c++) {
+      if (st->fdl_len[c] == 0) continue;
+      int nwr = st->fdl_wr[c] + 1;
+      if (nwr >= st->fdl_len[c]) nwr = 0;
+      st->fdl_wr[c] = nwr;
+    }
+    for (int c = 0; c < 4; c++) {
+      int np = nr->s1_nparts[c];
+      if (np == 0) continue;
+      int rwr = nr->v_ring_wr[c];
+      int rlen = nr->v_ring_len[c];
+      int rd = rwr + 1; if (rd >= rlen) rd = 0;
+      /* Clear consumed read slot (about to become next write slot) */
+      near_set_vring_nz(nr, c, rd, 0);
+      nr->v_ring_same[c][rd] = 0;
+      /* Commit accumulated current write slot */
+      unsigned char new_vr = nr->v_acc_dirty[c];
+      near_set_vring_nz(nr, c, rwr, new_vr);
+      nr->v_ring_same[c][rwr] = (new_vr && !nr->in_was_nz[c]) ? 1 : 0;
+      if (nr->v_acc_dirty[c]) {
+        nr->v_acc_dirty[c] = 0;
+        nr->v_acc_dirty_cnt--;
+      }
+      nr->in_was_nz[c] = 0;
+      nr->v_ring_wr[c] = rd;
+      int nwr = nr->v_wr[c] + 1; if (nwr >= np) nwr = 0;
+      nr->v_wr[c] = nwr;
+    }
+  }
+}
+
 API int room_run(int id) {
   if (id < 0 || id >= MAX_ROOMS || !rooms[id].used) {
     memset(out, 0, sizeof(out));
@@ -1273,23 +2863,74 @@ API int room_run(int id) {
   for (int c = 0; c < 5; c++) {
     if (r->len[c] > 0 && is_block_nonzero(in + c * B)) nz_mask |= (1 << c);
   }
-  if (nz_mask) {
+  NearRoom *nr = r->near;
+  if (!nr) {
+    if (nz_mask) {
+      r->asleep = 0;
+    } else if (r->asleep) {
+      memset(out, 0, sizeof(out));
+      r->blk++;
+      return 0;
+    }
+
+    run_stage0(r, nz_mask);
+    int any_busy = (r->st[0].fdl_nz_cnt > 0) || r->s0_tail_nz;
+    for (int s = 1; s < r->n_stages; s++) {
+      Stage *st = &r->st[s];
+      if (!st->active) continue;
+      run_stage_large(r, st, nz_mask);
+      if (!stage_is_idle(st)) any_busy = 1;
+    }
+    if (!nz_mask && !any_busy) r->asleep = 1;
+    r->blk++;
+    return 1;
+  }
+
+  if (g_bq.cnt) flush_band_queue();
+  int dirty = nr->bus_dirty;
+  int v_nz = 0, d_nz = 0;
+  if (dirty) {
+    for (int c = 0; c < 4; c++) {
+      if ((dirty & (1 << c)) && nr->N[c] > 0 && is_block_nonzero(nr->bus_v[c])) v_nz |= (1 << c);
+    }
+    for (int c = 0; c < 2; c++) {
+      if ((dirty & (1 << (4 + c))) && nr->N[c] > 0 && is_block_nonzero(nr->bus_d[c])) d_nz |= (1 << c);
+    }
+  }
+
+  if (nz_mask || v_nz || d_nz) {
     r->asleep = 0;
   } else if (r->asleep) {
+    if (dirty) {
+      if (dirty & 0x0F) memset(nr->bus_v, 0, sizeof(nr->bus_v));
+      if (dirty & 0x30) memset(nr->bus_d, 0, sizeof(nr->bus_d));
+      nr->bus_dirty = 0;
+    }
     memset(out, 0, sizeof(out));
     r->blk++;
     return 0;
   }
 
-  run_stage0(r, nz_mask);
-  int any_busy = (r->st[0].fdl_nz_cnt > 0) || r->s0_tail_nz;
-  for (int s = 1; s < r->n_stages; s++) {
+  run_stage0_near(r, nr, nz_mask, v_nz, d_nz);
+  int any_busy = (r->st[0].fdl_nz_cnt > 0) || r->s0_tail_nz || (nr->d_fdl_nz_cnt > 0) || (nr->d_ring_nz_cnt > 0);
+  if (r->st[1].active) {
+    run_stage1_near(r, &r->st[1], nr, nz_mask, v_nz);
+    if (!stage_is_idle(&r->st[1]) || !near_s1_idle(nr)) any_busy = 1;
+  }
+  for (int s = 2; s < r->n_stages; s++) {
     Stage *st = &r->st[s];
     if (!st->active) continue;
     run_stage_large(r, st, nz_mask);
     if (!stage_is_idle(st)) any_busy = 1;
   }
-  if (!nz_mask && !any_busy) r->asleep = 1;
+
+  if (dirty) {
+    if (dirty & 0x0F) memset(nr->bus_v, 0, sizeof(nr->bus_v));
+    if (dirty & 0x30) memset(nr->bus_d, 0, sizeof(nr->bus_d));
+    nr->bus_dirty = 0;
+  }
+
+  if (!nz_mask && !v_nz && !d_nz && !any_busy) r->asleep = 1;
   r->blk++;
   return 1;
 }

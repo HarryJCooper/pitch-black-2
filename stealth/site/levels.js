@@ -10,11 +10,11 @@ const room=(a,rev,floor,wall='stone',air)=>({...a,rev,floor,wall,...(air?{air}:{
 S.push({title:'The undercroft',id:0,make(){
   /* Cellars under the Church's bell, where the people who ring it sleep with wax in their ears.
      A voice; walking to it; a wall in the way of it; finding the way round with no help; a click, in a small room and a huge one; a door open a crack; and only then somebody whistling. */
-  const L={stones:0,start:[0,.6,PI/2],radio:'warm',say:.45,speakUp:1.19,/* these are the biggest, hardest rooms, and their ring blurs his words */guide:[.75,.6],end:{x:-66,z:-80,room:'stairs'},
+  const L={stones:0,start:[0,.6,PI/2],radio:'warm',guide:[.75,.6],end:{x:-66,z:-80,room:'stairs'},
     rooms:{dorm:room(box(-5,5,-17,2.2),'dorm','wood'),lobby:room(box(5,9,-20,-11),'cell','stone'),
       refectory:room(box(3,21,-29,-20),'hall','stone'),servery:room(box(3,21,-38,-29),'hall','stone'),kitchen:room(box(-3,14,-43,-38),'tile','tile','tile'),scullery:room(box(-3,14,-48.5,-43),'tile','tile','tile'),wash:room(box(-3,14,-54,-48.5),'tile','tile','tile'),
-      neck:room(box(-1.4,1.4,-64,-54),'cell','stone'),vault:room(box(-17,13,-100,-64),'undercroft','stone'),
-      stores:room(box(-33,-17,-100,-85),'archive','wood','wood'),walk:room(box(-63,-33,-108,-76),'marble','stone'),stairs:room(box(-69,-63,-84,-76),'stair','stone')},
+      neck:room(box(-1.4,1.4,-64,-54),'cell','stone'),vault:{...room(box(-17,13,-100,-64),'undercroft','stone'),wet:0.82},
+      stores:room(box(-33,-17,-100,-85),'archive','wood','wood'),walk:{...room(box(-63,-33,-108,-76),'marble','stone'),wet:0.85},stairs:room(box(-69,-63,-84,-76),'stair','stone')},
     doors:[{a:'dorm',b:'lobby',x:5,z:-14,dir:'ew',w:1.8},{a:'lobby',b:'refectory',x:7,z:-20,dir:'ns',w:1.8},{a:'refectory',b:'servery',x:18.4,z:-29,dir:'ns',w:4.4},{a:'servery',b:'kitchen',x:5.5,z:-38,dir:'ns',w:1.8},{a:'kitchen',b:'scullery',x:-.8,z:-43,dir:'ns',w:3.4},{a:'scullery',b:'wash',x:11.6,z:-48.5,dir:'ns',w:3.4},{a:'wash',b:'neck',x:0,z:-54,dir:'ns',w:1.6},
       {a:'neck',b:'vault',x:0,z:-64,dir:'ns',w:1.6},{a:'vault',b:'stores',x:-17,z:-92,dir:'ew',w:1.6,kind:'door',mat:'wood',open:false,crack:.16},{a:'stores',b:'walk',x:-33,z:-92,dir:'ew',w:1.8},{a:'walk',b:'stairs',x:-63,z:-80,dir:'ew',w:1.8}],
     props:[/* beds, two rows */...[-1.5,-5,-8.5].flatMap(z=>[{...box(-4.8,-2.8,z-.5,z+.5),mat:'soft',low:true},{...box(2.8,4.8,z-.5,z+.5),mat:'soft',low:true}]),
@@ -100,7 +100,7 @@ S.push({title:'Under the boards',id:1,make(){
     doors:[{a:'landing',b:'press',x:0,z:-5,dir:'ns',w:1.8},{a:'press',b:'steps',x:0,z:-27,dir:'ns',w:1.8},{a:'steps',b:'beds',x:0,z:-39,dir:'ns',w:1.8},{a:'beds',b:'loft',x:0,z:-61,dir:'ns',w:1.8}],
     props:[{...box(-4.6,-3.4,-13,-9),mat:'wood',high:1.6},{...box(2,3.2,-17,-12),mat:'wood',high:1.6},{...box(-5,-1.6,-21.6,-20.4),mat:'soft',high:2.4}],
     patches:[{...box(5,8,-27,-5),floor:'soft'}],
-    sounds:[{n:'rain_glass',x:7.8,z:-10,y:.4,g:.75,ref:3.4,width:4},{n:'rain_glass',x:7.8,z:-22,y:.4,g:.75,ref:3.4,width:4},{n:'rain_glass',x:-7.8,z:-44,y:.4,g:.55,ref:3.4,width:4},{n:'rain_glass',x:7.8,z:-56,y:.4,g:.55,ref:3.4,width:4},{n:'gust',x:0,z:-66,y:.6,g:.25,ref:4},{n:'sleeper1',x:6,z:-55,y:-1,g:.5,ref:2},{n:'sleeper0',x:-6,z:-47,y:-1,g:.5,ref:2}],
+    sounds:[{/* slow, heavy drops: the first place has no rain, and the yard's is lighter */n:'rain_glass',rate:.62,x:7.8,z:-10,y:.4,g:.825,ref:3.4,width:4},{n:'rain_glass',rate:.62,x:7.8,z:-22,y:.4,g:.825,ref:3.4,width:4},{n:'rain_glass',rate:.62,x:-7.8,z:-44,y:.4,g:.605,ref:3.4,width:4},{n:'rain_glass',rate:.62,x:7.8,z:-56,y:.4,g:.605,ref:3.4,width:4},{n:'gust',x:0,z:-66,y:.6,g:.25,ref:4},{n:'sleeper1',x:6,z:-55,y:-1,g:.5,ref:2},{n:'sleeper0',x:-6,z:-47,y:-1,g:.5,ref:2}],
     items:[],guards:[{id:'pike',who:'pike',x:5,z:-43,off:true,keys:1,air:'wa',loud:1.7,tread:1.25,mutter:['pk_u2','pk_u1'],speed:.9,ears:1,route:[{x:-5,z:-43},{x:5,z:-48},{x:-5,z:-53},{x:5,z:-58},{x:-5,z:-58},{x:5,z:-53},{x:-5,z:-48},{x:5,z:-43}],wait:[2.6,4.6]}],
     checks:[[0,1,0]],look:{press:[[5.6,-9]],beds:[[-4,-49]]}};
   L.hint=(g,hide)=>g.w.me.room==='press'&&g.G.pike.room==='beds'?'u_walk':hide?'h_wait':!g.open()?'h_dull':g.cycle(['o_here','o_here2']);
@@ -132,7 +132,7 @@ S.push({title:'The yard',id:2,make(){
     patches:[{...box(-16,-4,-44,-32),floor:'mud'},{...box(6,18,-14,-5),floor:'grit'}],
     sounds:[{n:'water_run',x:-14.6,z:-13,y:-.8,g:.6,ref:3}],
     items:[{id:'gravel',x:9,z:-11,auto:true,stones:5,r:3,use(g){g.w.stones+=5;g.own('pebble_pouch',.8);}}],
-    guards:[{id:'moss',who:'moss',talks:[13,18],air:'dog',loud:1.1,tread:.8,x:8,z:-41,off:false,mutter:['ms_1','ms_2','ms_4','ms_5','ms_6','ms_3','ms_7'],speed:.8,ears:1,route:[{x:4.6,z:-41.6},{x:11.6,z:-41.6}],wait:[3,5],
+    guards:[{id:'moss',who:'moss',says:1.6,/* over the rain */talks:[13,18],air:'dog',loud:1.1,tread:.8,x:8,z:-41,off:false,mutter:['ms_1','ms_2','ms_4','ms_5','ms_6','ms_3','ms_7'],speed:.8,ears:1,route:[{x:4.6,z:-41.6},{x:11.6,z:-41.6}],wait:[3,5],
       bark:kind=>({huh:'ms_huh',no:'ms_no',stone:'ms_huh'})[kind],got:'ms_got'}],
     checks:[[0,1,0]],look:{yard:[[-9,-12],[4,-13]]}};
   L.onStone=(g,s)=>{L.thrown=(L.thrown||0)+1;if(hyp(s.x-g.G.moss.x,s.z-g.G.moss.z)<26){const D=g.G.moss.dog;g.fx('old_dog4',{follow:D,y:-.8,g:1.5,ref:4,delay:.35});g.fx('chain_handle2',{follow:D,y:-.8,g:.8,ref:3.6,delay:.2});}};
@@ -208,7 +208,7 @@ S.push({title:'The wool room',id:4,make(){
 // ------------------------------------------------------------ 6. The long way out: through to the sea, and the last of it he follows you
 S.push({title:'The long way out',id:5,make(){
   const L={hushed:true,start:[0,1,0],guide:[0,-3],radio:'church',from:'hopeful',end:{x:2,z:-126,room:'shore'},stones:3,least:2,
-    rooms:{step:room(box(-2.4,2.4,-6,2),'cell','stone'),drain:room(box(-3,3,-48,-6),'tunnel','stone'),well:{...room(box(-9,9,-68,-48),'cistern','stone'),wet:1.26/* the one room whose ring was judged right by ear as it stood */},bore:room(box(-2.4,2.4,-96,-68),'tunnel','stone'),shore:room(box(-24,24,-132,-96),'lake','grit')},
+    rooms:{step:room(box(-2.4,2.4,-6,2),'cell','stone'),drain:{...room(box(-3,3,-48,-6),'tunnel','stone'),wet:0.8},well:{...room(box(-9,9,-68,-48),'cistern','stone'),wet:1.26/* the one room whose ring was judged right by ear as it stood */},bore:{...room(box(-2.4,2.4,-96,-68),'tunnel','stone'),wet:0.9},shore:room(box(-24,24,-132,-96),'lake','grit')},
     doors:[{a:'step',b:'drain',x:0,z:-6,dir:'ns',w:1.8},{a:'drain',b:'well',x:0,z:-48,dir:'ns',w:2},{a:'well',b:'bore',x:0,z:-68,dir:'ns',w:2},{a:'bore',b:'shore',x:0,z:-96,dir:'ns',w:3}],
     props:[{...box(-3,-1.4,-20,-17),mat:'stone',high:9},{...box(1.4,3,-33,-30),mat:'stone',high:9},{...box(-5,-2.6,-60,-55),mat:'stone',high:9},{...box(2.6,5,-62,-57),mat:'stone',high:9}],
     patches:[{...box(-9,-6,-68,-48),floor:'wet'}],
