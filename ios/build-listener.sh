@@ -6,7 +6,7 @@ set -eu
 cd "$(dirname "$0")"
 stage="$PWD/games/listener"; mkdir -p "$stage"
 rsync -a --delete --exclude pb3d ../stealth/site/ "$stage/"
-rsync -a --delete --exclude '*.md' --exclude pb3d-ep2.js ../pb3d "$stage/"
+rsync -a --delete --exclude '*.md' --exclude '*-ep2.js' --exclude 'echoes-ep2*' --exclude 'echoes-pong*' --exclude 'places-*.json' --exclude src ../pb3d "$stage/"
 rm -rf build/listener                                        # a second build into the same place leaves a broken signature
 xcodebuild -project PitchBlack.xcodeproj -target PitchBlackListener -configuration Release -sdk iphoneos -arch arm64 -allowProvisioningUpdates \
   DEVELOPMENT_TEAM="${PB_TEAM:?set PB_TEAM to your Apple team ID}" WEB_SOURCE="$stage" MARKETING_VERSION="$1" CURRENT_PROJECT_VERSION="$2" \
