@@ -13,8 +13,8 @@ const PB3D=(()=>{
   const use=a=>{files=Promise.resolve([raw(a[0])]);a.slice(1).forEach((t,i)=>kept.set(heads[i],Promise.resolve(raw(t))));if(!kept.has(heads[FIRST]))FIRST=0};
   const addModule=async ctx=>{const u=new URL('pb3d-worklet.js',base);try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};
   /* the head's filters are worked out here, off the audio thread, then handed over */
-  async function table(rate,{profile=FIRST,ear=1}){const [f,p]=await Promise.all([get(),head(profile).catch(e=>{if(!profile)throw e;return head(0)})]),m=maker||=(async()=>{const x=(await WebAssembly.instantiate(f[0],{})).instance.exports;x._initialize?.();return x})(),x=await m,N=37*72;
-    new Float32Array(x.memory.buffer,x.packitd.value,N).set(new Float32Array(p,4,N));new Int16Array(x.memory.buffer,x.pack.value,N*128).set(new Int16Array(p,4+N*4,N*128));x.build(rate,ear,new Float32Array(p,0,1)[0]);return new Float32Array(x.memory.buffer,x.table.value,x.tablesize()).slice()}
+  async function table(rate,{profile=FIRST,ear=1,head:size=1}){const [f,p]=await Promise.all([get(),head(profile).catch(e=>{if(!profile)throw e;return head(0)})]),m=maker||=(async()=>{const x=(await WebAssembly.instantiate(f[0],{})).instance.exports;x._initialize?.();return x})(),x=await m,N=37*72;
+    new Float32Array(x.memory.buffer,x.packitd.value,N).set(new Float32Array(p,4,N));new Int16Array(x.memory.buffer,x.pack.value,N*128).set(new Int16Array(p,4+N*4,N*128));x.build(rate,ear,new Float32Array(p,0,1)[0]);x.join(rate,size);return new Float32Array(x.memory.buffer,x.table.value,x.tablesize()).slice()}
   const say=(ctx,m)=>{const s=at.get(ctx);if(!s)return;Object.assign(s.set,m);if(s.up)s.host.port.postMessage(m)};
   // AudioWorkletNodes emit silence for the rest of their life after a
   // processor error. Report a live failure once, scoped to this context.
