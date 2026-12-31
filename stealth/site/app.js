@@ -3,6 +3,8 @@
 {
 const $=i=>document.getElementById(i),D=HUSH_DATA,KEY='listener.save';
 let save={};try{save=JSON.parse(localStorage.getItem(KEY)||'{}');}catch{}
+/* When a device can't keep up the engine makes its echoes lighter. That is written down on this device only, the last twenty times, with the version and the place. It is sent nowhere. */
+const note=what=>{try{const k='listener.sound',L=JSON.parse(localStorage.getItem(k)||'[]');L.push({when:new Date().toISOString(),version:document.querySelector('meta[name=version]')?.content,what,place:window.HUSH&&Hush.levels[HUSH.i]?.title,room:window.HUSH?.w?.me?.room});localStorage.setItem(k,JSON.stringify(L.slice(-20)));}catch{}};
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(save));}catch{}};
 let ctx,mixer,game,clips={},loading,raf,last,playing=false,paused=false,token=0;
 const names={li:'The Listener',pike:'Pike',sister:'Sister, on the radio',moss:'Moss',nun:'Sister at prayer',you:'You'};
@@ -30,7 +32,7 @@ async function ready(){
     ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});}
   ctx.resume();await decode(await bytes);
   if(!mixer)await PB3D.load(ctx,save.oldears?{profile:0}:{});
-  if(!mixer){mixer=await Snd.create(ctx,clips,{volume:$('volume').value/100});}
+  if(!mixer){mixer=await Snd.create(ctx,clips,{volume:$('volume').value/100});const pb=mixer.pb,light=pb.setLight;pb.setLight=function(on){if(on&&!this.light)note('lighter');return light.call(this,on);};}
   if(ctx.state!=='running')await ctx.resume();
 }
 

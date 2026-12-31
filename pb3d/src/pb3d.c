@@ -879,7 +879,7 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
   { float u=x-s->gx, v=y-s->gy, w=z-s->gz, m=fabsf(u)+fabsf(v)+fabsf(w); if(s->fresh||m>12||m<.0005f){ s->gx=x; s->gy=y; s->gz=z; } else { static float k, at; if(at!=fs){ at=fs; k=1-expf(-B/(EASE*fs)); } s->gx+=u*k; s->gy+=v*k; s->gz+=w*k; slid=1; } }
   float now[5]={x,y,z,echo,width}; int first=s->fresh, still=!first&&!slid&&s->ver==ver&&s->far==go&&s->vel==0&&!memcmp(now,s->p,sizeof now)&&s->still==0&&!s->held, hold=!first&&!still&&!s->held; /* where a moving sound is, and how late, is worked out every block; which filters that calls for, every other one, fading in between: five thousandths of a second is far quicker than anyone can hear a direction change */ s->held=hold; s->still=s->far!=go||slid; s->fresh=0; s->ver=ver; memcpy(s->p,now,sizeof now);
   float d=dist; if(d<1e-3f){ d=1e-3f; x=y=0; z=-1e-3f; }
-  if(width<0)width=0; if(width>1)width=1; float fly=s->far/343*fs; const float base=SP+44*fs/48000; if(fly>RING*.5f)fly=RING*.5f;
+  if(width<0)width=0; if(width>1)width=1; float fly=s->far/343*fs; const float base=SP+145*fs/48000;/* the echoes are played a block later than they are gathered (room), so nothing they do can come sooner than 3.2 ms from now. Up to 2.74 a sound itself went out after 1.1, and its echoes could not follow it closer than 2.1: right for a wall beside you, but the floor sends back a voice 8 m off after 1.4 ms, one 16 m off after .7 and your own step after .3. The sound now waits those 2.1 ms too */ if(fly>RING*.5f)fly=RING*.5f;
   int same_dir=!first&&s->fhver==head_ver&&x==s->fx&&y==s->fy&&z==s->fz&&width==s->fw;
   { float cl[2][T], g[2][2], t=0;
     if(!still){
