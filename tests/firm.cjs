@@ -1,0 +1,10 @@
+/* No wall, floor or ceiling sends back more than reached it, however uneven it is: a floor's echo of a voice that says nothing about where it faces is never louder than the voice came down to it.   node tests/firm.cjs [ENGINE_ROOT] */
+const http=require('http'),fs=require('fs'),path=require('path'),{chromium}=require('./pw.cjs'),root=process.argv[2]||path.join(__dirname,'..');
+const srv=http.createServer((q,r)=>{const p=q.url.split('?')[0];if(p==='/')return r.writeHead(200,{'content-type':'text/html'}),r.end('<script src="/pb3d/pb3d.js"></script><script src="/pb3d/world.js"></script>');fs.readFile(path.join(root,path.normalize(p)),(e,b)=>{r.writeHead(e?404:200,{'content-type':p.endsWith('.wasm')?'application/wasm':'text/javascript'});r.end(b)})});
+srv.listen(0,'127.0.0.1',async()=>{const b=await chromium.launch(),p=await b.newPage();let bad=0;p.on('pageerror',e=>{console.log('ERR',e.message);bad++});await p.goto('http://127.0.0.1:'+srv.address().port);
+const o=await p.evaluate(async()=>{const c=new OfflineAudioContext(2,48000,48000),w=await PBWorld.create(c,{push:0}),k=c.createBuffer(1,4800,48000);let q=5;const R=()=>(q=q*16807%2147483647)/2147483647;const top=[0,0,0];let n=0,sum=0;
+  for(const [wall,floor] of [['stone','stone'],['plaster','wood'],['brick','tile']]){w.load({rooms:{a:{x:[0,30],z:[0,14],high:6,wall,floor}},listener:{x:9,z:5,h:0}});for(let i=0;i<4;i++)w.frame(1/60);
+    for(let j=0;j<60;j++){w.listener(1+28*R(),1+12*R(),6*R());for(let i=0;i<4;i++)w.frame(1/60);const s=w.play(k,{x:1+28*R(),z:1+12*R(),y:.4+1.4*R(),round:true,delay:.05}),v=s.air;let last=null;const f=v.pan.sides;v.pan.sides=a=>{last=a;return f.call(v.pan,a)};v.where=v.sent=null;s.bounce(v,s);if(last)for(let i=0;i<18;i++){const x=last[i]*w.met.v[6+i];top[i%3]=Math.max(top[i%3],x);sum+=x;n++}s.stop(0)}}
+  return{top,n,mean:sum/n}});
+const db=x=>(20*Math.log10(x)).toFixed(1);console.log('most that a surface sends back, against what met it, at 250 Hz, 1 and 4 kHz:',o.top.map(db).join(', '),'dB, of',o.n,'; usual',db(o.mean));if(!(o.n>1000)||o.top.some(x=>x>1.01))bad++;
+console.log(bad?'FAILED':'ok');await b.close();srv.close();process.exitCode=bad?1:0});

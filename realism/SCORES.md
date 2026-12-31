@@ -75,6 +75,23 @@ From 2.13 score.py counts four more things: corners against exact answers, doorw
 
 The ears column got worse on purpose. It rests on six clips from one hall, where the late echo at 250 Hz is .6 to .74 alike at the two ears. Eighteen places in three Cologne rooms say .29 to .44. 2.12 was .47 to .71 there. 2.13 sits between the two sets, at .39 to .65.
 
+**2.60, rooms several openings away.** 2.59 left them 3 to 6 dB too loud. It was a counting error, as old as the way rooms pass their ring on. A sound's own room was heard through the last doorway with everything that had reached that doorway, by way of every room between. But those rooms are played too, each rung by the one before, and each is heard through the same doorway: two openings away it counted twice, four away four times. Now a room's ring brings only what goes straight on from opening to opening, wherever the rooms between are being played.
+- The first bounces of a ring that comes in from next door were made twice, by the room's own (`entry`) and by the walls' echoes of the doorway. Now once.
+- What passes from room to room gets back what a talker's mouth doesn't throw round a room. It was given back as for a made-up ring to traced rooms as well, whose files were worked out for a less sharp mouth: 1 dB too much at 250 Hz and at 4 kHz, at every doorway.
+- Surfaces are uneven, but no spot gives back more than reached it. Up to 7.5 dB more came off a good spot at 4 kHz (tests/firm.cjs; found in the Listener's undercroft).
+
+New: four rooms in a row, traced together ray by ray, 48 places in four layouts, each room with its own traced file (the tracer is private). Typical miss 1.20 dB; 2.59 2.65, 2.58 2.63. At 1 kHz one, two and three doorways away: .5, .9, .5.
+
+| | 2.58 | 2.59 | 2.60 |
+|---|---|---|---|
+| doors in sight, never tuned on | 1.88 | 1.81 | 1.68 |
+| doors out of sight, used for tuning | 2.02 | 2.29 | 2.18 |
+| offices | 2.36 | 2.46 | 2.28 |
+| hallways, never tuned on | 2.63 | 2.75 | 2.53 |
+| 72 places through one doorway, traced | 1.51 | 1.38 | 1.26 |
+
+Doors out of sight are still .16 further off than in 2.58. In the offices the furthest room is still 3 to 5 dB too loud: all its openings lie in one line, and what glances along bare rooms from one to the next would be broken up by furniture that nobody has written down. Tried and left out: the rooms between set by their own sum (hallways 2.39, but offices 2.58 and the traced rows 2.44 for 1.83). Score .61 as before, computing no higher.
+
 **2.59, what comes through a doorway.** Taken apart on pairs of traced rooms: with the far room made to swallow everything, what is left is the near room's echo as its opening lets it out, and with the near room dead, what the far room does with a sound that comes in. Four faults:
 - A room's ring has two ears and a sound in a doorway one channel. The two are never in step, so added up they lost 3 dB, everywhere and at every moment. With one ear's share, 48 places in four pairs are within about 1 dB in all, and a made-up room is within .2 dB of S cos / (4 pi r2), what an opening that size lets out (tests/opening.cjs; 2.58: 2.9 short).
 - The same loss where one room's ring goes into the long end of the next one's: half a second on, a hall behind a small room was 2.4 dB short, now .4.
