@@ -14,3 +14,5 @@ Real recordings, all CC0, from Freesound by way of FSDKaggle2019 (Zenodo 3612637
 | river | water_run with only its deep part kept, as heard through a stone floor | CC0 |
 | rain_roof | Rain on roof recorded from attic by shawnjamesseymour, made to loop, Freesound 107187 | CC0 |
 | copper | Boiling Pot by Uzbazur, made to loop, Freesound 370933 | CC0 |
+| gutter | rain - gutter - outside laudry room window by Anthousai, made to loop, Freesound 398742 | CC0 |
+| pail | rain dripping on metal pail, by a user since deleted, made to loop, Freesound 584391 | CC0 |

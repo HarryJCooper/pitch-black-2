@@ -20,7 +20,7 @@ srv.listen(0,async()=>{
       list=Hush.levels.map((_,i)=>i);}
     let store={},heard=[...(list[0]>0?['d_lean','h_again']:[])],logs=[],base=0;
     for(const i of list){
-      const max=tour?12:900,ctx=new OfflineAudioContext(2,48000*max,48000),M=await Snd.create(ctx,clips);W.seed(seed*7919+i);
+      const max=tour?12:900,ctx=new OfflineAudioContext(2,48000*max,48000),M=await Snd.create(ctx,clips,{seats:true});W.seed(seed*7919+i);
       if(!tour)console.log('traced rooms',(Snd.traced||[]).length);const g=new Hush.Game({mixer:M,lines:D.lines,store:{...store,heard},caption:(who,text)=>logs.push({t:base+g.t,cap:who+': '+text})}),bot0=new Player(g,bot);let end=0,err=null;
       g.load(i).then(()=>end=g.t+1.7,e=>{err=e;end=g.t;});
       const dt=1536/48000,t0=performance.now();let stopAt;

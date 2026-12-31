@@ -105,7 +105,7 @@ async function create(ctx,clips,o={}){
   lim.connect(o.to||ctx.destination);const fader=g(1,lim),master=g(o.volume??.9,fader);c.connect(master);const sum=g(1,c),direct=g(1,c),world=g(o.gain??1,sum);
   // How each room answers, traced from what it is made of. Without the file the engine works it out as before
   if(PBWorld.echoes&&!Snd.echoes)Snd.echoes=PBWorld.echoes('pb3d/echoes-listener').catch(()=>[]);Snd.traced=await Snd.echoes;
-  const pb=await PBWorld.create(ctx,{out:world,flat:direct,push:0,barriers:0});
+  const pb=await PBWorld.create(ctx,{out:world,flat:direct,push:0,barriers:0,...(o.seats?{seats:true}:{})});
   return new Mixer(ctx,clips,pb,{sum,direct,master,fader,lim});
 }
 Object.assign(Snd,{create,Mixer,Src});

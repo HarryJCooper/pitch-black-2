@@ -45,7 +45,7 @@ const PB3D=(()=>{
   /* which way you face, radians, to the right. It glides there just as the places of sounds do (28 thousandths of a second): the two together say where a sound is in the room, and up to 2.56 the turn came 60 times a second in steps while the sounds glided, so every wall's echo shook as you turned. `ahead` is how much further you will have turned by the time it gets there, `snap` is at once */
   function heading(ctx,h,ahead=0,snap){const s=at.get(ctx);if(!s)return;const p=s.host?.parameters?.get('heading'),t=ctx.currentTime,old=s.turn;s.turn=old===undefined?h:h-2*Math.PI*Math.round((h-old)/(2*Math.PI));if(!p||!s.up)return s.turn;if(old===undefined||snap){p.cancelScheduledValues(t);p.value=s.turn;p.setValueAtTime(s.turn,t)}else p.setTargetAtTime(s.turn+ahead,t,.028);return s.turn}
   /* a tracked head, called as often as there is news of it. The sound glides after it by some 25 thousandths of a second, so it is told where the head is about to be: as far ahead as that, by how fast it turns, and never by more than an eighth of a turn */
-  const heads_=new WeakMap,look=(ctx,yaw,pitch=0,roll=0)=>{const to=[yaw,pitch,roll],t=globalThis.performance?.now()/1000||0,was=heads_.get(ctx),now=ctx.startRendering?ctx.currentTime:t,d=was?now-was.t:0;if(was&&d<=0)return say(ctx,{look:to});const turn=v=>v-2*Math.PI*Math.round(v/(2*Math.PI)),rate=was&&d<.12?to.map((v,i)=>was.rate[i]+(turn(v-was.to[i])/d-was.rate[i])*Math.min(1,d/.03)):[0,0,0];heads_.set(ctx,{t:now,to,rate});say(ctx,{look:to.map((v,i)=>v+Math.max(-.8,Math.min(.8,rate[i]*.025)))})},echoes=(ctx,n)=>say(ctx,{order:n});
+  const heads_=new WeakMap,look=(ctx,yaw,pitch=0,roll=0)=>{const to=[yaw,pitch,roll],t=globalThis.performance?.now()/1000||0,was=heads_.get(ctx),now=ctx.startRendering?ctx.currentTime:t,d=was?now-was.t:0;if(was&&d<=0)return say(ctx,{look:to});const turn=v=>v-2*Math.PI*Math.round(v/(2*Math.PI)),rate=was&&d<.12?to.map((v,i)=>was.rate[i]+(turn(v-was.to[i])/d-was.rate[i])*Math.min(1,d/.03)):[0,0,0];heads_.set(ctx,{t:now,to,rate});say(ctx,{look:to.map((v,i)=>v+Math.max(-.8,Math.min(.8,rate[i]*.025)))})},/* how far round a tracked head is just now */looking=ctx=>heads_.get(ctx)?.to[0]||0,echoes=(ctx,n)=>say(ctx,{order:n});
   /* echoes and width leave by a shared path. It follows the first place a sound is connected to, so volume and muffling there still apply */
   function group(st,ctx,d){let g=st.dest.findIndex(e=>e.d===d);if(g<0){if(st.dest.length>3)return 3;g=st.dest.length;const v=ctx.createGain();v.gain.value=LEVEL;st.host.connect(v,g);v.connect(d);st.dest.push({d,v})}return g}
   function create(ctx){
@@ -65,6 +65,6 @@ const PB3D=(()=>{
       for(let c=0;c<2;c++){const x=rnd();let lo=0,y=0;for(let j=0;j<3;j++){const z=lp[c*3+j]+=k[j]*(x-lp[c*3+j]);y+=(z-lo)*e[j];lo=z}if(c)s=y;else m=y}
       q+=coh*(s-q);const d=s-q;L[i]=(m+d)*on*end;R[i]=(m-d)*on*end}
     return b}
-  return {use,heads,get first(){return FIRST},head,load,ready,fit,create,room,walls,heading,look,echoes,tail};
+  return {use,heads,get first(){return FIRST},head,load,ready,fit,create,room,walls,heading,look,looking,echoes,tail};
 })();
 globalThis.PB3D=PB3D;
