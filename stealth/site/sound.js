@@ -69,7 +69,7 @@ class Mixer{
     /* Nothing is turned down for anybody. If you can't hear him over it, it is too loud where he is standing */
     w.doors.forEach((d,i)=>{if(d.kind!=='curtain'&&d.ajar!==this.doors[i]&&(Math.abs(d.ajar-this.doors[i])>.04||d.ajar===0||d.ajar===1)){const far=Math.abs(d.ajar-this.doors[i]);this.doors[i]=d.ajar;this.pb.door('d'+i,d.ajar,far>.5?.5:.12);}});
     if((m.under||0)!==this.under){this.under=m.under||0;this.pb.dive(this.under);}
-    this.pb.listener(m.x,m.z,m.h);for(const s of this.srcs)s.follow_();this.pb.frame(dt);
+    this.pb.listener(m.x,m.z,m.h);for(const s of this.srcs)s.follow_();this.pb.people=w.people||null;this.pb.frame(dt);
   }
 }
 class Src{

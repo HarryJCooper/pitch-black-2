@@ -165,8 +165,8 @@ S.push({title:'The bell',id:3,make(){
     rooms:{porch:room(box(-4,4,-6,2),'chapel','stone','wood'),nave:room(box(-11,11,-44,-6),'nave','stone'),vestry:room(box(-4,4,-53,-44),'cell','wood','wood')},
     doors:[{a:'porch',b:'nave',x:0,z:-6,dir:'ns',w:2},{a:'nave',b:'vestry',x:0,z:-44,dir:'ns',w:1.8}],props:[...pews,...[-18.2,-30.2].flatMap(z=>[-1,1].map(s=>({...box(s*3.6-.5,s*3.6+.5,z-.5,z+.5),mat:'stone',high:12})))],
     patches:[{...box(-11,-9.2,-38,-8),floor:'soft'}],masks:[{id:'bell',x:0,z:-26,ref:60}],
-    sounds:[{n:'fire',x:9.8,z:-10,y:-.4,g:.6,ref:3},{n:'gust',x:-9,z:-34,y:7,g:.045,ref:9},{n:'draught',x:0,z:1.6,y:.3,g:.11,ref:3},{n:'clock',x:3.7,z:-49,y:.3,g:.102,ref:2.4}],
-    guards:[{id:'kneel',who:'nun',x:-3.6,z:-17,mutter:null,prays:true,ears:1.1/* she can't hear much over her own praying */,keys:undefined,looks:[PI,PI*.6],route:[],bark:k=>({huh:'pr_huh',no:'pr_no',stone:'pr_huh'}[k]),got:'pr_got'},
+    sounds:[{n:'fire',x:9.8,z:-10,y:-.4,g:.6,ref:3},{n:'gust',x:-9,z:-34,y:7,g:.045,ref:9},{/* the porch has a low roof of its own, and it is still raining */n:'rain_roof',rate:1.08,x:0,z:-2,y:1.1,g:.05,ref:3.4,width:5},{n:'draught',x:0,z:1.6,y:.3,g:.11,ref:3},{n:'clock',x:3.7,z:-49,y:.3,g:.102,ref:2.4}],
+    guards:[{id:'kneel',who:'nun',x:-3.6,z:-17,high:1.25/* on her knees */,mutter:null,prays:true,ears:1.1/* she can't hear much over her own praying */,keys:undefined,looks:[PI,PI*.6],route:[],bark:k=>({huh:'pr_huh',no:'pr_no',stone:'pr_huh'}[k]),got:'pr_got'},
       {id:'walks',who:'nun',x:-6,z:-40.5,off:true,tone:1.1,tread:.7,prays:true,ears:.95,mutter:null,route:[{x:-8,z:-40.5},{x:8,z:-40.5}],wait:[2,3.6],speed:.8,bark:k=>({huh:'pr_huh',no:'pr_no',stone:'pr_huh'}[k]),got:'pr_got'}],
     checks:[[0,1,0]],look:{nave:[[-3.4,-8.6]]}};
   L.hint=(g,hide)=>L.ringing?'n_bell':'o_here';L.under=g=>1-.6*g.masks.bell.level;// the bell has the room to itself
