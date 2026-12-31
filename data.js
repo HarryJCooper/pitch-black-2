@@ -2058,7 +2058,8 @@ PB.loops["radio_hiss"] = 3.2;
 PB.loops["ward_clock"] = 8.0;
 // These were cut in the middle of a wave, so their ends are faded into their starts (seconds).
 PB.seams={"air_howl":.04,"cab":.03,"nave":.04,"wind":.04,"vault":.04,"grind":.02,"mride":.008,"air_alarm":.03};
-PB.soften={"air_rain":[[5.29,5.4,.4],[2.4,2.47,.7]]};
+// The first half of the bell passage line is 3 dB up, so that it comes over the bells; the change falls in the pause.
+PB.soften={"air_rain":[[5.29,5.4,.4],[2.4,2.47,.7]],"v_nf_hand_bells":[[0,1.81,1.413]]};
 // end pass 11
 
 // pass 12

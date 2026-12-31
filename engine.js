@@ -481,7 +481,7 @@ async function decode(n){if(!useFallback){try{return await bounded(new Promise((
 // A few older recordings were cut in the middle of a wave where they repeat. The last moments are faded into
 // the first, and the loop starts again just after them.
 function mend(n,b){
-  // One loud drop in a loop of rain gives away how long it is. [from, to, how much of it is left] in seconds.
+  // One loud drop in a loop of rain gives away how long it is. [from, to, how much of it is left] in seconds. More than 1 is louder.
   for(const [t,u,g] of PB.soften?.[n]||[])for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c),i=Math.round(t*b.sampleRate),j=Math.min(d.length,Math.round(u*b.sampleRate)),e=.008*b.sampleRate;for(let k=i;k<j;k++)d[k]*=1-(1-g)*Math.min(1,(k-i)/e,(j-k)/e);}
   const w=PB.seams?.[n],P=PB.loops[n];if(!w||!P)return b;
   const r=b.sampleRate,W=Math.round(w*r),from=Math.round(.12*r),end=Math.min(b.length,Math.round((.12+P)*r));

@@ -490,76 +490,43 @@ static void unpack_single_range(int N, const float *ar, const float *ai, X4 *ox,
   }
 }
 
-/* Fused MAC + stereo Hermitian pack directly into IFFT input buffers (ar, ai) */
-static void mac_multi_pack(const X4 *const *aF, const H4 *const *aH, int na,
-                           int N, float *ar, float *ai, int g0, int g1) {
-  const f4 z4 = {0, 0, 0, 0};
-  int g = g0;
-  if (g == 0 && g0 < g1) {
-    float dcL = 0.f, nyL = 0.f, dcR = 0.f, nyR = 0.f;
-    f4 lr = z4, li = z4, rr = z4, ri = z4;
-    for (int a = 0; a < na; a++) {
-      const X4 *x = aF[a];
-      const H4 *h = aH[a];
-      f4 xr = x->re, xi = x->im;
-      dcL += xr[0] * h->lr[0]; nyL += xi[0] * h->li[0];
-      dcR += xr[0] * h->rr[0]; nyR += xi[0] * h->ri[0];
-      xr[0] = 0.f; xi[0] = 0.f;
-      lr += xr * h->lr - xi * h->li;
-      li += xr * h->li + xi * h->lr;
-      rr += xr * h->rr - xi * h->ri;
-      ri += xr * h->ri + xi * h->rr;
+/* Every part of a response times its part of the sound, added up, and packed for the way back.
+   A few parts at a time, each from end to end: between two blocks a room's numbers have mostly gone from the fast memory, and the processor
+   fetches a few long runs ahead of time where it can't follow eighty short ones. The sums are the same, in the same order */
+#define RUNS 2
+#define MAC_G 512
+static _Alignas(16) H4 mac_a[MAC_G];
+static inline __attribute__((always_inline)) void mac_run(const X4 *const *aF, const H4 *const *aH, const int n, H4 *A, int g0, int g1, int first) {
+  const X4 *x[RUNS]; const H4 *h[RUNS]; for (int a = 0; a < n; a++) { x[a] = aF[a]; h[a] = aH[a]; }
+  for (int g = g0; g < g1; g++, A++) {
+    f4 lr, li, rr, ri; if (first) lr = li = rr = ri = (f4){0, 0, 0, 0}; else { lr = A->lr; li = A->li; rr = A->rr; ri = A->ri; }
+    for (int a = 0; a < n; a++) {
+      const f4 xr = x[a][g].re, xi = x[a][g].im, hlr = h[a][g].lr, hli = h[a][g].li, hrr = h[a][g].rr, hri = h[a][g].ri;
+      lr += xr * hlr - xi * hli; li += xr * hli + xi * hlr; rr += xr * hrr - xi * hri; ri += xr * hri + xi * hrr;
     }
-    f4 pr = lr - ri, pi = li + rr;
-    f4 mr = lr + ri, mi = rr - li;
-    ar[0]      = dcL; ai[0]      = dcR;
-    ar[N >> 1] = nyL; ai[N >> 1] = nyR;
-    for (int j = 1; j < 4; j++) {
-      ar[j] = pr[j]; ai[j] = pi[j];
-      ar[N - j] = mr[j]; ai[N - j] = mi[j];
-    }
-    g = 1;
+    A->lr = lr; A->li = li; A->rr = rr; A->ri = ri;
   }
-  for (; g + 1 < g1; g += 2) {
-    f4 lr0 = z4, li0 = z4, rr0 = z4, ri0 = z4;
-    f4 lr1 = z4, li1 = z4, rr1 = z4, ri1 = z4;
-    for (int a = 0; a < na; a++) {
-      const X4 *x = aF[a] + g;
-      const H4 *h = aH[a] + g;
-      f4 xr0 = x[0].re, xi0 = x[0].im;
-      lr0 += xr0 * h[0].lr - xi0 * h[0].li;
-      li0 += xr0 * h[0].li + xi0 * h[0].lr;
-      rr0 += xr0 * h[0].rr - xi0 * h[0].ri;
-      ri0 += xr0 * h[0].ri + xi0 * h[0].rr;
-      f4 xr1 = x[1].re, xi1 = x[1].im;
-      lr1 += xr1 * h[1].lr - xi1 * h[1].li;
-      li1 += xr1 * h[1].li + xi1 * h[1].lr;
-      rr1 += xr1 * h[1].rr - xi1 * h[1].ri;
-      ri1 += xr1 * h[1].ri + xi1 * h[1].rr;
+}
+static void mac_multi_pack(const X4 *const *aF, const H4 *const *aH, int na, int N, float *ar, float *ai, int g0, int g1) {
+  while (g0 < g1) {
+    const int g2 = g1 - g0 > MAC_G ? g0 + MAC_G : g1; int a = 0;
+    if (!na) memset(mac_a, 0, (size_t)(g2 - g0) * sizeof(H4));
+    for (; a + RUNS <= na; a += RUNS) { if (a) mac_run(aF + a, aH + a, RUNS, mac_a, g0, g2, 0); else mac_run(aF, aH, RUNS, mac_a, g0, g2, 1); }
+    for (; a < na; a++) { if (a) mac_run(aF + a, aH + a, 1, mac_a, g0, g2, 0); else mac_run(aF, aH, 1, mac_a, g0, g2, 1); }
+    int g = g0; const H4 *A = mac_a;
+    if (!g) {
+      /* the first of all is the lowest and the highest pitch in one place, and neither turns */
+      float dcL = 0, nyL = 0, dcR = 0, nyR = 0;
+      for (int b = 0; b < na; b++) { const X4 *x = aF[b]; const H4 *h = aH[b]; dcL += x->re[0] * h->lr[0]; nyL += x->im[0] * h->li[0]; dcR += x->re[0] * h->rr[0]; nyR += x->im[0] * h->ri[0]; }
+      const f4 pr = A->lr - A->ri, pi = A->li + A->rr, mr = A->lr + A->ri, mi = A->rr - A->li;
+      ar[0] = dcL; ai[0] = dcR; ar[N >> 1] = nyL; ai[N >> 1] = nyR;
+      for (int j = 1; j < 4; j++) { ar[j] = pr[j]; ai[j] = pi[j]; ar[N - j] = mr[j]; ai[N - j] = mi[j]; }
+      g++; A++;
     }
-    int k0 = g << 2, k1 = k0 + 4;
-    S4(ar + k0, lr0 - ri0); S4(ai + k0, li0 + rr0);
-    S4(ar + N - k0 - 3, REV4(lr0 + ri0));
-    S4(ai + N - k0 - 3, REV4(rr0 - li0));
-    S4(ar + k1, lr1 - ri1); S4(ai + k1, li1 + rr1);
-    S4(ar + N - k1 - 3, REV4(lr1 + ri1));
-    S4(ai + N - k1 - 3, REV4(rr1 - li1));
-  }
-  for (; g < g1; g++) {
-    f4 lr = z4, li = z4, rr = z4, ri = z4;
-    for (int a = 0; a < na; a++) {
-      const X4 *x = aF[a] + g;
-      const H4 *h = aH[a] + g;
-      f4 xr = x->re, xi = x->im;
-      lr += xr * h->lr - xi * h->li;
-      li += xr * h->li + xi * h->lr;
-      rr += xr * h->rr - xi * h->ri;
-      ri += xr * h->ri + xi * h->rr;
+    for (; g < g2; g++, A++) {
+      const int k = g << 2; S4(ar + k, A->lr - A->ri); S4(ai + k, A->li + A->rr); S4(ar + N - k - 3, REV4(A->lr + A->ri)); S4(ai + N - k - 3, REV4(A->rr - A->li));
     }
-    int k = g << 2;
-    S4(ar + k, lr - ri); S4(ai + k, li + rr);
-    S4(ar + N - k - 3, REV4(lr + ri));
-    S4(ai + N - k - 3, REV4(rr - li));
+    g0 = g2;
   }
 }
 
@@ -3147,8 +3114,15 @@ API int room_run(int id) { return run_room(id); }
    clockwise from ahead as the room was drawn. Rooms are added up channel by channel, and the sum is turned against the head and made into two ears once ---- */
 API float dirs[8 * B];              /* what dir_run gives and ears_run takes */
 API float ears_ir[7 * 2 * 2 * B];   /* what each channel sends to the left and the right ear, 256 samples each: 0 left, 0 right, 1 left ... */
-static _Alignas(16) H4 e_H[7][2][256 / 8 + 3]; static _Alignas(16) X4 e_F[8][2][256 / 8 + 6];
-static unsigned char e_nz[2]; static float e_tail[2][B]; static int e_wr, e_tail_nz;
+/* Each place has ears of its own, as an old one may still be heard, or still be running, when the next has begun. Up to 2.74 they all wrote over one another, which crackled */
+#define MAX_EARS 256
+typedef struct { H4 H[7][2][256 / 8 + 3]; X4 F[8][2][256 / 8 + 6]; float tail[2][B]; int wr, tail_nz; unsigned char nz[2]; } Two;
+static Two *ears[MAX_EARS];
+API int ears_open(void) {
+  for (int i = 0; i < MAX_EARS; i++) if (!ears[i]) { size_t n; Two *e = ears[i] = pool_alloc(sizeof(Two), &n); if (!e) return -1; memset(e, 0, sizeof(Two)); return i; }
+  return -1;
+}
+API void ears_close(int id) { if (id >= 0 && id < MAX_EARS && ears[id]) { pool_free(ears[id]); ears[id] = 0; } }
 
 /* pairs: 4 for third order, 3 for second. l0 to l3: how long each start is */
 API int dir_open(int l0, int l1, int l2, int l3, int pairs) {
@@ -3186,18 +3160,21 @@ API int dir_run(int id) {
   return any;
 }
 
-API void ears_set(void) {
-  tails_init();
+API void ears_set(int id) {
+  if (id < 0 || id >= MAX_EARS || !ears[id]) return;
+  Two *e = ears[id]; tails_init();
   for (int c = 0; c < 7; c++) for (int p = 0; p < 2; p++) {
     memcpy(g_r0, ears_ir + (4 * c + p) * B, B * sizeof(float)); memcpy(g_i0, ears_ir + (4 * c + 2 + p) * B, B * sizeof(float));
-    fft256_fast(g_r0, g_i0, g_r1, g_i1, 0, 1); unpack_pair_to_H4(256, g_r0, g_i0, e_H[c][p]);
+    fft256_fast(g_r0, g_i0, g_r1, g_i1, 0, 1); unpack_pair_to_H4(256, g_r0, g_i0, e->H[c][p]);
   }
 }
 
 /* turns `dirs` from one way of facing to another over the block, radians to the right, and gives two ears */
-API int ears_run(float h0, float h1) {
+API int ears_run(int id, float h0, float h1) {
+  if (id < 0 || id >= MAX_EARS || !ears[id]) { memset(out, 0, sizeof(out)); return 0; }
+  Two *e = ears[id];
   const int nz = is_block_nonzero(dirs) || is_block_nonzero(dirs + B) || is_block_nonzero(dirs + 2 * B);
-  if (!nz && !e_nz[0] && !e_nz[1] && !e_tail_nz) { memset(out, 0, sizeof(out)); return 0; }
+  if (!nz && !e->nz[0] && !e->nz[1] && !e->tail_nz) { memset(out, 0, sizeof(out)); return 0; }
   if (nz) {
     for (int m = 1; m < 4; m++) {
       const float a = cosf(m * h0), b = sinf(m * h0), da = (cosf(m * h1) - a) / B, db = (sinf(m * h1) - b) / B; float *C = dirs + (2 * m - 1) * B, *D = C + B;
@@ -3206,30 +3183,35 @@ API int ears_run(float h0, float h1) {
     }
     for (int k = 0; k < 4; k++) {
       memcpy(g_r0, dirs + 2 * k * B, B * sizeof(float)); memcpy(g_i0, dirs + (2 * k + 1) * B, B * sizeof(float));
-      fft256_fast(g_r0, g_i0, g_r1, g_i1, 0, 1); unpack_pair_range(256, g_r0, g_i0, e_F[2 * k][e_wr], e_F[2 * k + 1][e_wr], 0, 256 / 8);
+      fft256_fast(g_r0, g_i0, g_r1, g_i1, 0, 1); unpack_pair_range(256, g_r0, g_i0, e->F[2 * k][e->wr], e->F[2 * k + 1][e->wr], 0, 256 / 8);
     }
   }
-  e_nz[e_wr] = nz; const X4 *F[14]; const H4 *H[14]; int na = 0;
-  for (int p = 0; p < 2; p++) if (e_nz[e_wr ^ p]) for (int c = 0; c < 7; c++) { F[na] = e_F[c][e_wr ^ p]; H[na++] = e_H[c][p]; }
-  e_wr ^= 1;
+  e->nz[e->wr] = nz; const X4 *F[14]; const H4 *H[14]; int na = 0;
+  for (int p = 0; p < 2; p++) if (e->nz[e->wr ^ p]) for (int c = 0; c < 7; c++) { F[na] = e->F[c][e->wr ^ p]; H[na++] = e->H[c][p]; }
+  e->wr ^= 1;
   if (na) { mac_multi_pack(F, H, na, 256, g_r0, g_i0, 0, 256 / 8); fft256_fast(g_r0, g_i0, g_r1, g_i1, 1, 0); }
   else { memset(g_r0, 0, 2 * B * sizeof(float)); memset(g_i0, 0, 2 * B * sizeof(float)); }
-  for (int n = 0; n < B; n++) { out[n] = g_r0[n] + e_tail[0][n]; out[B + n] = g_i0[n] + e_tail[1][n]; e_tail[0][n] = g_r0[B + n]; e_tail[1][n] = g_i0[B + n]; }
-  e_tail_nz = na > 0; return 1;
+  for (int n = 0; n < B; n++) { out[n] = g_r0[n] + e->tail[0][n]; out[B + n] = g_i0[n] + e->tail[1][n]; e->tail[0][n] = g_r0[B + n]; e->tail[1][n] = g_i0[B + n]; }
+  e->tail_nz = na > 0; return 1;
 }
 
 /* The deep notes of small rooms (Low in world-worklet.js): two rooms at a time, the one you are in and the one you have just left. A resonator for each note, struck by up to 16 sounds, heard at two ears */
 #define LO_K 1536
 #define LO_N 16
 typedef float lo4 __attribute__((vector_size(16)));
-static struct{float a[LO_K],b[LO_K],re[LO_K],im[LO_K],now[2][LO_K],to[2][LO_K],hit[16][2][LO_K];}lo_bank[2] __attribute__((aligned(16)));
+typedef struct{float a[LO_K],b[LO_K],re[LO_K],im[LO_K],now[2][LO_K],to[2][LO_K],hit[16][2][LO_K];}LoBank;
+/* two for each place that has any, from the same store as the rooms. Up to 2.74 there were two for all places together */
+#define LO_MOST 64
+static LoBank*lo_bank[2*LO_MOST];
+int low_open(void){for(int i=0;i<2*LO_MOST;i+=2)if(!lo_bank[i]){size_t n;LoBank*q=pool_alloc(2*sizeof(LoBank),&n);if(!q)return -1;memset(q,0,2*sizeof(LoBank));lo_bank[i]=q;lo_bank[i+1]=q+1;return i;}return -1;}
+void low_close(int i){if(i>=0&&i<2*LO_MOST&&lo_bank[i]){pool_free(lo_bank[i]);lo_bank[i]=lo_bank[i+1]=0;}}
 static float lo_x[16][LO_N],lo_y[2][LO_N];
-void*low_bank(int i){return &lo_bank[i];}
+void*low_bank(int i){return lo_bank[i];}
 float*low_in(void){return lo_x[0];}
 float*low_out(void){return lo_y[0];}
-void low_clear(int i,int all){for(int k=0;k<LO_K;k++)lo_bank[i].re[k]=lo_bank[i].im[k]=0;if(all)for(int e=0;e<2;e++)for(int k=0;k<LO_K;k++)lo_bank[i].now[e][k]=lo_bank[i].to[e][k];}
+void low_clear(int i,int all){for(int k=0;k<LO_K;k++)lo_bank[i]->re[k]=lo_bank[i]->im[k]=0;if(all)for(int e=0;e<2;e++)for(int k=0;k<LO_K;k++)lo_bank[i]->now[e][k]=lo_bank[i]->to[e][k];}
 /* one stretch of n moments. mask: which sounds. How loud it was */
-float low_run(int i,int K,int n,int mask,int moved){__typeof__(lo_bank[0])*q=&lo_bank[i];const int V=(K+3)>>2;int s[16],S=0;for(int j=0;j<16;j++)if(mask>>j&1)s[S++]=j;
+float low_run(int i,int K,int n,int mask,int moved){LoBank*q=lo_bank[i];const int V=(K+3)>>2;int s[16],S=0;for(int j=0;j<16;j++)if(mask>>j&1)s[S++]=j;
   lo4*re=(lo4*)q->re,*im=(lo4*)q->im;const lo4*a=(lo4*)q->a,*b=(lo4*)q->b;float loud=0;
   for(int t=0;t<n;t++){for(int j=0;j<S;j++){const float v=lo_x[s[j]][t];if(v==0)continue;const lo4*hr=(lo4*)q->hit[s[j]][0],*hi=(lo4*)q->hit[s[j]][1];for(int k=0;k<V;k++){re[k]+=v*hr[k];im[k]+=v*hi[k];}}
     lo4 l={0},r={0};const lo4*l0=(lo4*)q->now[0],*r0=(lo4*)q->now[1],*l1=(lo4*)q->to[0],*r1=(lo4*)q->to[1];

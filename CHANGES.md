@@ -1,5 +1,7 @@
-# Next version
+# Version 1.28.0 (31 December 2026)
 
+- **Engine 2.81.** Still sounds stay put while you turn, whispers close up no longer bring too much echo, and busy rooms take less computing.
+- One spoken line that has to be heard over bells is 3 dB louder in its first half.
 - When the rooms become lighter or go plain because a device can't keep up, the game writes that down on the device itself (`pbnight.sound`, the last twenty times). It is sent nowhere. `tests/noted.cjs` checks it.
 - No event, choice or ending has changed.
 
