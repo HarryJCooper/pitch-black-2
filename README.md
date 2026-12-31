@@ -1,6 +1,6 @@
 # Pitch Black 2
 
-An audio-first adventure of about an hour: 21 chapters, played by ear with headphones. The game is plain JavaScript; the iPhone app is a thin wrapper around it. The newest version is 1.23.0. Tags mark each version.
+An audio-first adventure of about an hour: 21 chapters, played by ear with headphones. The game is plain JavaScript; the iPhone app is a thin wrapper around it. The newest version is 1.26.0. Tags mark each version.
 
 ## Play it
 ```sh

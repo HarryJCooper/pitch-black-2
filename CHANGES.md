@@ -1,11 +1,21 @@
-# Next version
+# Version 1.26.0 (31 December 2026)
 
 - **Rooms hold still as you turn your head.** All 96 traced rooms are kept with the direction every echo comes from, and by a wall more of it comes from that wall.
 - **Acoustic engine 2.74.** Rooms are ready sooner, and a new sound's echoes off the walls start in the right place. The first echoes of a sound reach both ears, as in life. A mouth sends less into the room than a bell does, and somebody turned away is as quiet as seven studies of real voices say.
+- No event, choice or ending has changed.
+
+# Version 1.25.0 (31 December 2026)
+
+- **Acoustic engine 2.71.** The first echoes of a sound reach both ears, as in life. A mouth sends less into the room than a bell does, and somebody turned away is as quiet as seven studies of real voices say.
 - **The bass changes as you walk about a room.** Rooms up to 500 cubic metres ring in low notes of their own, strong in some places and gone in others, for every sound in the room with you. `tests/deep.cjs` checks it.
+- **The bell under the old passage rings out before anybody speaks**, and the next stroke waits for the end of the line.
+- No event, choice or ending has changed.
+
+# Version 1.24.0 (31 December 2026)
+
+- **Acoustic engine 2.70.** The first echoes of a sound reach both ears, as in life, and the bass of rooms up to 500 cubic metres rings in notes of its own.
 - **Guards on their rounds are in the way.** One who passes between you and a sound takes a little of its treble. `tests/between.cjs` checks it.
 - **Nobody explains a guarded place over the noise that hides you there.** They wait for the pump, train or bell to stop, and it starts nothing until they have finished.
-- **The bell under the old passage rings out before anybody speaks**, and the next stroke waits for the end of the line.
 - **One voice in the Examination Ward no longer repeats faintly off the ceiling.** The speaker stands closer to you in the last room, so the voice itself hides it.
 - No event, choice or ending has changed.
 
