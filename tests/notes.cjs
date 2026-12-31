@@ -1,37 +1,15 @@
-// A small shut room answers low sounds in notes of its own: the bass is stronger in some places than in others, much more than without
-// them, nothing is lost or doubled, and a sound that outlives the place is whole again.
-'use strict';
-const assert=require('node:assert/strict'),{chromium}=require('./pw.cjs');
-(async()=>{
-  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--autoplay-policy=no-user-gesture-required']}),page=await browser.newPage(),errors=[];
-  page.on('pageerror',e=>errors.push(String(e)));await page.goto(process.env.GAME_URL||'http://127.0.0.1:8765');
-  await page.waitForFunction(()=>document.getElementById('ready').textContent==='Sound ready');
-  // a chapter that does nothing, to stand in
-  await page.evaluate(()=>{const s=PB.scenes[PB.epicOrder[0]];s.need=()=>['ep_waterpump'];s.go=()=>new Promise(()=>{window.inside=true;});PB.progress?.set?.('x',1);});
-  await page.getByRole('button',{name:'Play',exact:true}).click();await page.waitForFunction(()=>window.inside&&PB.ctx?.state==='running'&&!PB.isFrozen(),null,{timeout:60000});
-  const v=await page.evaluate(async()=>{
-    const A=PB.acoustics,wait=s=>new Promise(r=>setTimeout(r,s*1000)),c=PB.ctx,o={};
-    const map={rects:[[-3,3,-3,3]],zones:[{name:'here',test:()=>true,surface:'stone',room:[.6,.2,4000,.02],high:2.8}],brief:'x',key:'x'};
-    PB.map=null;await new Promise(r=>A.ready('ground-map',map).finally(r));PB.setRoom(.6,.2,4000,.02);A.enter('ground-map',{...map,brief:undefined});
-    o.notes=!!A.world?.low;o.room=A.world?.space.rooms.map(r=>[r.id,r.V]);
-    PB.map=null;
-    const src=c.createAnalyser();src.fftSize=32768;src.smoothingTimeConstant=0;PB.mixer.master.connect(src);const f=new Float32Array(src.frequencyBinCount);
-    const band=(a,b)=>{let e=0;for(let i=Math.round(a*src.fftSize/c.sampleRate);i<b*src.fftSize/c.sampleRate;i++)e+=10**(f[i]/10);return e;};
-    const level=async()=>{let lo=0,mid=0,hi=0;for(let k=0;k<4;k++){await wait(.7);src.getFloatFrequencyData(f);lo+=band(50,160);mid+=band(250,500);hi+=band(800,4000);}return [lo,mid,hi].map(v=>+(10*Math.log10(v)).toFixed(1));};
-    const walk=async()=>{const out=[];for(const [x,z] of [[0,0],[1.3,0],[2.4,0],[0,1.4],[0,2.5],[2.5,2.5],[1.2,1.4],[-2.4,2.2]]){PB.me.x=x;PB.me.z=z;PB.me.h=0;await wait(.6);out.push(await level());}return out;};
-    /* steady noise, stronger the lower it is, in place of the pump */
-    {const t=PB.play('ep_waterpump',{x:0,z:0,mode:'poi',loop:true,g:.001}),b=t.s.buffer;t.stop(.01);for(let k=0;k<b.numberOfChannels;k++){const d=b.getChannelData(k);let y=0,seed=7;for(let i=0;i<d.length;i++){seed=(Math.imul(seed,1664525)+1013904223)|0;y=.985*y+seed/2147483648*.17;d[i]=y*.5;}}await wait(.3);}
-    const s=PB.play('ep_waterpump',{x:-1.8,z:-1.6,mode:'poi',loop:true,g:.12,priority:'critical'});s.guide=false;
-    o.on=await walk();o.slot=A.world.slots.filter(Boolean).length;
-    // while it sounds, the place is left and entered again without the notes
-    A.leave();const low=PBWorld.World.prototype.sound;PBWorld.World.prototype.sound=function(){this.low=null;this.notes=null;this.slots=[];};
-    A.enter('ground-map',{...map,brief:undefined});o.off=await walk();PBWorld.World.prototype.sound=low;o.dead=s.dead;
-    return o;});
-  await browser.close();console.log(JSON.stringify(v));assert.deepEqual(errors,[]);
-  const mean=(k,b)=>v[k].reduce((n,x)=>n+x[b],0)/v[k].length,apart=v.on.map((x,i)=>x[0]-v.off[i][0]);
-  assert(v.notes&&v.slot===1&&!v.dead);
-  for(const b of [1,2])for(const [i,x] of v.on.entries())assert(Math.abs(x[b]-v.off[i][b])<4,'more than the bass changed at spot '+i);
-  assert(Math.abs(mean('on',0)-mean('off',0))<4.5,'the bass is lost or doubled');
-  assert(Math.max(...apart)-Math.min(...apart)>4,'the bass is the same everywhere');
-  console.log('notes ok');
-})();
+/* The deep notes of a small room: is each as loud as it should be where you stand, and does nothing crackle while you walk about and out of the door?   node tests/notes.cjs [ENGINE_ROOT]
+   Held against the exact sum of a box's own notes, at eight places in two rooms, 56 to 180 Hz. */
+const {chromium}=require('./pw.cjs'),http=require('http'),fs=require('fs'),path=require('path'),root=path.resolve(process.argv[2]||path.join(__dirname,'..')),type={'.js':'text/javascript','.wasm':'application/wasm'};
+const TH=[63,80,100,125,160],c=343;
+function exact([X,Z,H],T,s,e){const top=900,out=TH.map(()=>0),n=TH.map(()=>0);for(let f=56;f<180;f+=1){const i=TH.findIndex(b=>f>=b*2**(-1/6)&&f<b*2**(1/6));if(i<0)continue;const q=2*Math.PI*f/c,de=6.91/T/c;let re=0,im=0;for(let a=0;a*c/2/X<top;a++)for(let b=0;b*c/2/Z<top;b++)for(let g=0;g*c/2/H<top;g++){const k=Math.PI*Math.hypot(a/X,b/Z,g/H);if(k*c/2/Math.PI>top)continue;const C=(m,d,p,q)=>(m?2:1)*Math.cos(Math.PI*m*p/d)*Math.cos(Math.PI*m*q/d),A=C(a,X,s[0],e[0])*C(b,Z,s[1],e[1])*C(g,H,s[2],e[2]),u=k*k+de*de-q*q,v=2*q*de,w=u*u+v*v;re+=A*u/w;im-=A*v/w}out[i]+=(re*re+im*im)*(4*Math.PI/X/Z/H)**2;n[i]++}return out.map((v,i)=>10*Math.log10(v/n[i]))}
+const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','text/html');return r.end(['pb3d','world'].map(f=>`<script src="pb3d/${f}.js"></script>`).join(''))}fs.readFile(path.join(root,path.normalize(q.url.split('?')[0])),(e,b)=>{r.statusCode=e?404:200;r.setHeader('content-type',type[path.extname(q.url)]||'application/octet-stream');r.end(b)})}).listen(0,async()=>{
+ const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>{console.log('ERR',e.message);process.exitCode=1});await p.goto('http://127.0.0.1:'+srv.address().port);let bad=0;
+ for(const [n,D,T] of [['small room',[3.4,4.6,2.6],.5],['bathroom',[2.2,2.8,2.4],.35]]){let seed=n.length*77;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,at=[];while(at.length<8){const s=[.4+rnd()*(D[0]-.8),.4+rnd()*(D[1]-.8),1.5],e=[.3+rnd()*(D[0]-.6),.3+rnd()*(D[1]-.6),1.6];if(Math.hypot(s[0]-e[0],s[1]-e[1])>1)at.push([s,e])}
+  const got=await Promise.all(at.map(([s,e])=>p.evaluate(async([D,T,s,e,TH])=>{const sr=48000,c=new OfflineAudioContext(2,sr*1.2,sr),w=await PBWorld.create(c,{push:0});w.load({rooms:{r:{x:[0,D[0]],z:[0,D[1]],high:D[2],wall:'plaster',floor:'wood',lasts:Array(9).fill(T),out:Array(9).fill(0)}}});w.listener(e[0],e[1],0);w.frame(1/60);const b=c.createBuffer(1,64,sr);b.getChannelData(0)[0]=1;w.play(b,{ref:1,x:s[0],z:s[1],y:s[2]});w.frame(1/60);const y=await c.startRendering(),o=TH.map(()=>[0,0]);
+    for(let f=56;f<180;f+=1){const i=TH.findIndex(b=>f>=b*2**(-1/6)&&f<b*2**(1/6));if(i<0)continue;for(const x of [y.getChannelData(0),y.getChannelData(1)]){let u=0,v=0;const d=2*Math.PI*f/sr;for(let j=0;j<x.length;j++){u+=x[j]*Math.cos(d*j);v-=x[j]*Math.sin(d*j)}o[i][0]+=u*u+v*v;o[i][1]++}}return o.map(([a,n])=>10*Math.log10(a/n))},[D,T,s,e,TH])));
+  const d=got.flatMap((g,i)=>{const x=exact(D,T,...at[i]);return g.map((v,j)=>v-x[j])}),mid=[...d].sort((a,b)=>a-b)[d.length>>1],off=d.reduce((u,v)=>u+Math.abs(v-mid),0)/d.length;console.log(`${n}: ${mid>=0?'+':''}${mid.toFixed(1)} dB in all, ${off.toFixed(2)} dB off from place to place`);if(off>1.2||Math.abs(mid)>2.5)bad++}
+ /* a low, steady sound, walked past and out of the door: nothing above 1.2 kHz may appear that isn't there while standing still */
+ const hiss=await p.evaluate(async()=>{const sr=48000,S=4,run=async walk=>{const c=new OfflineAudioContext(2,sr*S,sr),w=await PBWorld.create(c,{push:1,barriers:0});w.load({rooms:{a:{x:[0,3.4],z:[0,4],high:2.6,wall:'plaster',floor:'wood'},b:{x:[3.6,6.6],z:[0,4],high:2.6,wall:'tile',floor:'tile'}},doors:[{id:'d',a:'a',b:'b',x:3.5,z:2,w:.9,kind:'gap'}]});const b=c.createBuffer(1,sr*S,sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=.3*Math.sin(2*Math.PI*90*i/sr)*Math.min(1,i/4800);w.listener(.8,2,1.57);w.frame(1/60);w.play(b,{ref:1,x:.9,z:.8});for(let i=1;i<S*60;i++)c.suspend(Math.ceil(i/60*sr/128)*128/sr).then(()=>{if(walk)w.listener(Math.min(5.6,.8+Math.max(0,i/60-.5)*1.5),2,1.57);w.frame(1/60);c.resume()});const y=await c.startRendering(),hp=new OfflineAudioContext(2,sr*S,sr),n=hp.createBufferSource(),f=[0,1,2].map(()=>{const f=hp.createBiquadFilter();f.type='highpass';f.frequency.value=1200;return f});n.buffer=y;n.connect(f[0]);f[0].connect(f[1]);f[1].connect(f[2]);f[2].connect(hp.destination);n.start();const h=(await hp.startRendering()).getChannelData(0),x=y.getChannelData(0);let top=0,all=0;for(let i=sr*.4;i<sr*(S-.3);i++){top=Math.max(top,Math.abs(h[i]));all=Math.max(all,Math.abs(x[i]))}return 20*Math.log10(top/all)};return[await run(false),await run(true)]});
+ console.log(`crackle under a low hum: standing ${hiss[0].toFixed(0)} dB, walking out of the door ${hiss[1].toFixed(0)} dB`);if(hiss[1]>-45)bad++;
+ console.log(bad?bad+' wrong':'ok');if(bad)process.exitCode=1;await b.close();srv.close()});
