@@ -227,6 +227,8 @@ In the Listener's undercroft, first 80 s, it takes 5% more computing than 2.49. 
 
 **2.73, opening echo files** (609 stretches of a game's file, one core). 5.8 s of work before, .33 now, the same numbers to the last bit (tests/packed.cjs). Getting a room ready takes about 15% less time on the page. Not audible.
 
+**2.81, first bounces next door.** A room kept by direction now plays the first bounces its doorways hear itself, where a convolver of the browser's own did, three of them in a busy place. The sound is the same to 83 dB under it. Same two rooms as 2.80, middle of five runs each on a quieter machine: 2.79 took 39.5 and 40.6% of a core, 2.80 37.5 and 37.4, this 36.3 and 36.6.
+
 **2.80, busy rooms cost a little less.** Nothing in it should be heard: the same .60, and .91 on the tuning rooms. Timed live in two rooms of episode 2's second chapter, eight or nine sounds and five or six rooms awake: the audio thread takes 5% less in one and 10% less in the other (44 to 42 and 49 to 44% of a core, four runs each, which differ by several points from run to run).
 - A room costs two to three times as much in a game as alone on a bench. Between two blocks its numbers have gone from the fast memory, and the sums hopped between up to eighty places in them at once, more than a processor can fetch ahead. Now two at a time are read from end to end. The same sums in the same order. A quarter off a room alone.
 - What plays the notes of small rooms is unplugged where no small room is near.

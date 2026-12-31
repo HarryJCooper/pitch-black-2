@@ -55,17 +55,18 @@ class Late extends Host{
     if(m.room_run(id)){const y=L.out;o[0].set(y.subarray(0,128));o[1].set(y.subarray(128))}return true}
 }
 registerProcessor('world-late',Late);
-/* A room whose starts are kept by direction. Out: its long end, for two ears; its starts, seven channels that stay in the room; and what of them comes from no direction, for a doorway */
+/* A room whose starts are kept by direction. Out: its long end, for two ears; its starts, seven channels that stay in the room; what of them comes from no direction, for a doorway; and, once a doorway asks (`door`), the first bounces it hears besides */
 const NONE=new Float32Array(0);
 class Turn extends Host{
-  static get parameterDescriptors(){return['pairs','across','along'].map((name,i)=>({name,defaultValue:i?0:4,automationRate:'k-rate'}))}
-  constructor(o){super();const {wasm,starts,end,late,near,lean,drift}=o.processorOptions,K=starts[0].length+1>>1,m=start(wasm)||LATE.m,L=starts.map(x=>x[0].length);this.lean=lean&&[0,0];this.parts=[];for(let k=0;k<K;k++)for(let i=0;i<5;i++)this.parts.push(i<4?[starts[i][2*k],starts[i][2*k+1]||NONE]:null);
-    const id=m.dir_open(...L,K);if(near)m.near_open(id,near);if(drift)m.room_drift(id,...drift);this.open(m,id,()=>{m.room_close(id);if(this.end>=0)m.room_close(this.end)});this.end=end?m.room_open(0,0,0,0,end[0].length,late):-1;this.tail=end&&[,,,,end];this.late=late;this.heard=0}
-  process(ins,[e,d,w],{pairs,across,along}){if(this.over)return false;const [p,q,s]=ins,{m,id,end}=this,L=LATE.see(),x=L.in;let on=false;for(let i=0;i<4;i++){const c=(i<2?p:q)[i&1];if(c){x.set(c,i*128);on=true}else x.fill(0,i*128,i*128+128)}
+  static get parameterDescriptors(){return['pairs','across','along','door'].map((name,i)=>({name,defaultValue:i?0:4,automationRate:'k-rate'}))}
+  constructor(o){super();const {wasm,starts,end,late,near,lean,drift,first}=o.processorOptions,K=starts[0].length+1>>1,m=start(wasm)||LATE.m,L=starts.map(x=>x[0].length);this.lean=lean&&[0,0];this.parts=[];for(let k=0;k<K;k++)for(let i=0;i<5;i++)this.parts.push(i<4?[starts[i][2*k],starts[i][2*k+1]||NONE]:null);
+    const id=m.dir_open(...L,K);if(near)m.near_open(id,near);if(drift)m.room_drift(id,...drift);this.open(m,id,()=>{m.room_close(id);if(this.end>=0)m.room_close(this.end);if(this.hop>=0)m.room_close(this.hop)});this.hop=-1;this.first=first;this.end=end?m.room_open(0,0,0,0,end[0].length,late):-1;this.tail=end&&[,,,,end];this.late=late;this.heard=0}
+  process(ins,[e,d,w,f],{pairs,across,along,door}){if(this.over)return false;const [p,q,s]=ins,{m,id,end}=this,L=LATE.see(),x=L.in;let on=false;for(let i=0;i<4;i++){const c=(i<2?p:q)[i&1];if(c){x.set(c,i*128);on=true}else x.fill(0,i*128,i*128+128)}
     if(this.sounds(ins))on=true;x.fill(0,512,640);const far=this.ahead(on);if(this.parts&&!keep(id,this.parts,far))this.parts=null;
     m.dir_want(id,pairs[0]);if(m.dir_run(id)){const y=L.dirs;const g=this.lean;for(let c=0;c<7;c++){const k=g&&c===5?7:c;d[c].set(y.subarray(k*128,k*128+128))}w[0].set(d[0]);if(g)for(let c=0;c<2;c++){const z=(c?along:across)[0],by=(z-g[c])/128,o=d[c+1];if(z||g[c])for(let n=0;n<128;n++)o[n]+=(g[c]+=by)*y[640+n];g[c]=z}}
-    if(end<0)return true;x.fill(0,0,512);if(s[0]){const a=s[0],b=s[1]||a;for(let n=0;n<128;n++)x[512+n]=.5*(a[n]+b[n])}if(this.tail&&!keep(end,this.tail,far,this.late))this.tail=null;
-    if(m.room_run(end)){e[0].set(L.out.subarray(0,128));e[1].set(L.out.subarray(128))}return true}
+    const next=this.first&&door[0]>.5;if(end<0&&!next)return true;x.fill(0,0,512);if(s[0]){const a=s[0],b=s[1]||a;for(let n=0;n<128;n++)x[512+n]=.5*(a[n]+b[n])}if(this.tail&&!keep(end,this.tail,far,this.late))this.tail=null;
+    if(end>=0&&m.room_run(end)){e[0].set(L.out.subarray(0,128));e[1].set(L.out.subarray(128))}
+    if(next){if(this.hop<0){this.hop=m.room_open(0,0,0,0,this.first[0].length,0);this.bits=[,,,,this.first]}if(this.bits&&!keep(this.hop,this.bits,far))this.bits=null;if(m.room_run(this.hop)){const y=LATE.see().out;f[0].set(y.subarray(0,128));f[1].set(y.subarray(128))}}return true}
 }
 registerProcessor('world-turn',Turn);
 /* All such rooms together, turned against the head and made into two ears. The head's way is followed over about ten thousandths of a second, so that nothing steps */
