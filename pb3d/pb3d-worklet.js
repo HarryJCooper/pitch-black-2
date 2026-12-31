@@ -16,7 +16,7 @@ class Voice extends AudioWorkletProcessor{
   see(){W.sides.set(this.sides);W.m.src_see(this.id)}
   free(){if(this.id>=0)W.m.src_free(this.id);this.id=-1}
   process(inp,[o],p){const h=half(this);
-    if(this.end)return false;let x=inp[0][0];if(x){let i=0;while(i<128&&x[i]===0)i++;if(i===128)x=null}
+    if(this.end)return false;let x=inp[0][0];if(x){/* a millionth is nothing yet. Filters used before let go of a last trace of the sound before, and up to 2.71 that alone could begin the new sound, where the old one was: it then slid over, and its echoes off the walls were still some centimetres out when it was heard (tests/again.cjs) */const o=this.id<0?1e-6:0;let i=0;while(i<128&&Math.abs(x[i])<=o)i++;if(i===128)x=null}
     if(this.id<0){if(!x||!W?.up)return true;if((this.id=W.m.src_new())<0)return true;this.few=false;this.loud=0;if(this.sides)this.see()}      // a place is taken only while there is something to hear
     if(x)W.i.set(x);let e=0;if(x)for(let i=0;i<128;i+=2)e+=x[i]*x[i];/* the loudest of the last quarter of a second or so */this.loud=Math.max(e*p.echo[0]*p.echo[0],this.loud*.99);W.live.push(this.loud);const few=this.loud<W.least*(this.few?1.4:.7);if(few!==this.few)W.m.src_few(this.id,(this.few=few)?1:0);
     if(W.m.run(this.id,this.group,h,x?0:1,p.positionX[0],p.positionY[0],p.positionZ[0],p.echo[0],p.width[0],p.travel[0])){o[0].set(W.l);o[1].set(W.r)}else this.free();

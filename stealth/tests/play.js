@@ -4,6 +4,8 @@
 'use strict';
 (function(root){
 const world=typeof W!=='undefined'?W:root.W||require('../site/world.js'),{hyp,rnd,clamp}=world;
+/* R and L are an eighth of a circle, a dot is a moment to listen */
+const LOOKS={0:{refectory:{turn:'RR.LLLL.RR',click:1},vault:{turn:'RRRR.RRRR',click:0}},2:{yard:{turn:'LL.RR',click:0}},3:{nave:{turn:'RRRR.RRRR',click:0}},5:{drain:{turn:'LL.RR',click:1},well:{turn:'RRRR.RRRR',click:1}}};
 class Player{
   constructor(g,o={}){this.g=g;this.o={care:1.0,slip:.10,wander:true,pause:1,answer:true,...o};this.plan=[];this.waitT=2;this.mode='';this.r=.5;}
   turnTo(x,z){const m=this.g.w.me,a=Math.atan2(x-m.x,-(z-m.z));let d=((a-m.h)%6.2832+9.4248)%6.2832-3.1416;return d;}
@@ -32,6 +34,8 @@ class Player{
     if(g.L.touch&&!g.now){k.F=true;if((this.askT=(this.askT||0)+dt)>2.5){this.askT=0;g.taps.push('C');}return;}
     if(g.L.ask&&!g.now&&(this.askT=(this.askT||0)+dt)>2.5){this.askT=0;g.taps.push('C');return;}
     if(this.waitT>0){this.waitT-=dt;if(this.z===undefined)this.z=world.rand()<.4;if(this.z&&m.air>.45&&this.waitT>.4)k.Z=true;return;}this.z=undefined;
+    // LOOK=1 in BOT: in a few places, the big ones above all, stop and turn your head to hear the room, an eighth at a time as the game does it.
+    if(this.o.look&&this.lookAbout(D,dt,k))return;
     // A new room: most people have a look round it first.
     const seen=this.seen||=new Set(),key=g.i+m.room;if(!seen.has(key)&&this.plan[0]?.to){seen.add(key);if(world.rand()<(this.o.extra??.8))for(const p of g.L.look?.[m.room]||[])this.plan.unshift({p,wait:rnd(1.5,3.5),look:g.t});}
     if(this.plan[0]?.look&&(g.t-this.plan[0].look>25||w.guards.some(q=>!q.off))){this.plan.shift();this.way=null;return;}
@@ -55,6 +59,19 @@ class Player{
     const p={x:q.p[0],z:q.p[1]};
     if(hyp(p.x-m.x,p.z-m.z)<.55){if(q.click){for(let i=0;i<q.click;i++)g.wait(.3+i*.7).then(()=>g.taps.push('C'),()=>{});}this.waitT=(q.wait||rnd(.2,1.2))*this.o.pause+(q.click||0)*.7;this.next(q);return;}
     this.walk(p,dt,k,q.near);
+  }
+  lookAbout(D,dt,k){
+    const g=this.g,m=g.w.me,key=(g.L.def?.title||world.title||'')+m.room,had=this.looked||=new Set();
+    if(!this.eye){
+      if(this.inRoom!==m.room){this.inRoom=m.room;this.inAt={x:m.x,z:m.z};}
+      const how=LOOKS[g.i]?.[m.room];if(!how||had.has(key)||hyp(m.x-this.inAt.x,m.z-this.inAt.z)<(how.in||4)||D.near<9||g.now||g.turning||g.fallen)return false;
+      had.add(key);this.eye={q:how.turn.split(''),t:.9,click:how.click};g.log.push({e:'look',t:g.t,room:m.room,turn:how.turn});this.going=false;}
+    const e=this.eye;if(D.near<6){this.eye=null;return false;}
+    if((e.t-=dt)>0||g.turning)return true;
+    if(e.click){e.click=0;g.taps.push('C');e.t=1.7;return true;}
+    const c=e.q.shift();if(!c){this.eye=null;this.way=null;this.waitT=.5;return true;}
+    if(c==='.')e.t=1.1;else{k[c]=true;e.t=.85;}
+    return true;
   }
   pick(t,near){ // the way to throw that takes them furthest from where you want to go
     const w=this.g.w,m=w.me;let best=0,bs=-9;for(let i=0;i<8;i++){const h=i*Math.PI/4;let x=m.x,z=m.z;for(let d=0;d<11;d+=.4){const a=x+Math.sin(h)*.4,b=z-Math.cos(h)*.4;if(!w.free(a,b,.12))break;x=a;z=b;}

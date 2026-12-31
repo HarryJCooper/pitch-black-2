@@ -35,5 +35,5 @@ for j in range(0,len(blob),part):
 import hashlib
 need=dict(reversed(l.split()) for l in (R/'pb3d/echoes-listener.md5').read_text().splitlines() if l.strip());wrong=[f for f,m in need.items() if not (R/'pb3d'/f).exists() or hashlib.md5((R/'pb3d'/f).read_bytes()).hexdigest()!=m]
 if wrong and '--without-traced-rooms' not in sys.argv:sys.exit('STOPPED: not the traced rooms this version was tested with: '+', '.join(wrong)+'. Put them in pb3d/, or build with --without-traced-rooms')
-import shutil;shutil.rmtree(site/'pb3d',ignore_errors=True);shutil.copytree(R/'pb3d',site/'pb3d',ignore=shutil.ignore_patterns('*.md','places-*.json','echoes-ep2*','echoes-pong*','*-ep2.js','ears.js','src','D2.bin','H5.bin','H7.bin','H1?.bin','H20.bin')) # two heads: the first one, and a person's
+import shutil;shutil.rmtree(site/'pb3d',ignore_errors=True);shutil.copytree(R/'pb3d',site/'pb3d',ignore=shutil.ignore_patterns('*.md','places-*.json','echoes-ep2*','echoes-pong*','*-ep2.js','ears.js','src','D2.bin','H5.bin','H7.bin','H1?.bin','H20.bin','turn-D2.bin','turn-H5.bin','turn-H7.bin','turn-H1?.bin','turn-H20.bin')) # two heads: the first one, and a person's
 print(len(out),'sounds,',have,'of',len(lines),'voices,',round(len(blob)/1e6,1),'MB in',len(parts),'parts')

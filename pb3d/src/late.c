@@ -11,7 +11,7 @@
 
 #define API __attribute__((visibility("default")))
 #define B 128
-#define MAX_ROOMS 48
+#define MAX_ROOMS 160   /* a room kept by direction takes up to five of these */
 #define MAX_STAGES 4
 #define MAX_FFT_N 16384
 #define LOAD_MAX 8192
@@ -704,6 +704,8 @@ typedef struct {
   NearRoom *near;
   size_t near_bytes;
   int loaded_any;
+  /* a ring kept by direction: up to four pairs of channels, each a room of its own that borrows the first one's inputs, already turned into pitches */
+  int pairs, on, want, kin[3], lead, pick;   /* lead: 1 + the first one's number, for the others */
   /* how late each of the four starts gets the sound, in samples: now and where that is going (room_drift). hist: the last of what each input was, for in, V and D */
   int drift; float late_now[4], late_by[4], late_to[4], hist[10][DR_H]; unsigned char hist_nz[10];
 } Room;
@@ -746,7 +748,7 @@ static int load_substeps_for_ns(int ns) {
   return 8;
 }
 
-API int room_open(int l0, int l1, int l2, int l3, int lend, int delay) {
+static int open_room(int l0, int l1, int l2, int l3, int lend, int delay, int lead) {
   tails_init();
   int id = -1;
   for (int i = 0; i < MAX_ROOMS; i++) {
@@ -794,11 +796,11 @@ API int room_open(int l0, int l1, int l2, int l3, int lend, int delay) {
       st->chan_mask |= (1 << c); st->all += st->nparts[c];
       any = 1;
       size_t szH = (size_t)st->nparts[c] * st->hs * sizeof(H4);
-      size_t szF = (size_t)st->fdl_len[c] * st->fs * sizeof(X4);
-      size_t szFnz = ((size_t)st->fdl_len[c] + 15u) & ~(size_t)15u;
+      size_t szF = lead ? 0 : (size_t)st->fdl_len[c] * st->fs * sizeof(X4);
+      size_t szFnz = lead ? 0 : ((size_t)st->fdl_len[c] + 15u) & ~(size_t)15u;
       bH += szH; bF += szF + szFnz;
       need += szH + szF + szFnz;
-      if (s > 0) {
+      if (s > 0 && !lead) {
         size_t szIn = 2u * (size_t)st->bs * sizeof(float);
         bIO += szIn; need += szIn;
       }
@@ -831,6 +833,7 @@ API int room_open(int l0, int l1, int l2, int l3, int lend, int delay) {
     for (int c = 0; c < 5; c++) {
       if (st->nparts[c] > 0) {
         st->H[c] = (H4*)p; p += (size_t)st->nparts[c] * st->hs * sizeof(H4);
+        if (lead) { Stage *own = &rooms[lead - 1].st[s]; st->F[c] = own->F[c]; st->fnz[c] = own->fnz[c]; continue; }
         st->F[c] = (X4*)p; p += (size_t)st->fdl_len[c] * st->fs * sizeof(X4);
         memset(p, 0, (size_t)st->fdl_len[c]); st->fnz[c] = p;    p += ((size_t)st->fdl_len[c] + 15u) & ~(size_t)15u;
         if (s > 0) {
@@ -863,17 +866,21 @@ API int room_open(int l0, int l1, int l2, int l3, int lend, int delay) {
   r->mem = mem;
   r->bytes = charged + sizeof(Room);
   r->bytes_H = bH; r->bytes_F = bF; r->bytes_io = bIO; r->bytes_work = bW;
-  r->blk = (uint32_t)((id * 21) & 127);
+  r->lead = lead; r->pairs = 1;
+  r->blk = lead ? rooms[lead - 1].blk : (uint32_t)((id * 21) & 127);
   r->asleep = 1;
   
   r->ld.total_steps = total_load_steps;
   return id;
 }
 
+API int room_open(int l0, int l1, int l2, int l3, int lend, int delay) { return open_room(l0, l1, l2, l3, lend, delay, 0); }
+
 API void near_close(int id);
 
 API void room_close(int id) {
   if (id < 0 || id >= MAX_ROOMS || !rooms[id].used) return;
+  for (int k = 1; k < rooms[id].pairs; k++) room_close(rooms[id].kin[k - 1]);
   near_close(id);
   pool_free(rooms[id].mem); if (l_who == id) l_who = -1;
   memset(&rooms[id], 0, sizeof(Room));
@@ -909,9 +916,24 @@ static void load_advance(Room *r) {
   }
 }
 
+/* which of a room's pairs has the earliest sound still to come */
+static int load_pick(Room *r) {
+  int best = -1; long when = 0;
+  for (int k = 0; k < r->pairs; k++) {
+    Room *q = k ? &rooms[r->kin[k - 1]] : r; load_advance(q); if (q->ld.s >= q->n_stages) continue;
+    long t = ((long)(q->st[q->ld.s].o_start + q->ld.q * q->st[q->ld.s].bs) << 3) + q->ld.c; if (best < 0 || t < when) { best = k; when = t; }
+  }
+  return best;
+}
+
+/* load_info[0] is the part, 0 to 4, plus 5 for every pair of channels before this one */
 API int room_load_next(int id) {
   if (id < 0 || id >= MAX_ROOMS || !rooms[id].used) return 0;
   Room *r = &rooms[id];
+  if (r->pairs > 1) {
+    int k = r->pick = load_pick(r); if (k < 0) { load_info[0] = load_info[1] = load_info[2] = load_info[3] = 0; return 0; }
+    if (k) { room_load_next(r->kin[k - 1]); load_info[0] += 5 * k; return 1; }
+  }
   load_advance(r);
   if (r->ld.s >= r->n_stages) {
     load_info[0] = load_info[1] = load_info[2] = load_info[3] = 0;
@@ -1014,6 +1036,7 @@ static void near_mark_piece_have(NearRoom *nr, int c, int part_start, int bs) {
 API int room_load_step(int id) {
   if (id < 0 || id >= MAX_ROOMS || !rooms[id].used) return 0;
   Room *r = &rooms[id];
+  if (r->pairs > 1 && r->pick > 0) return room_load_step(r->kin[r->pick - 1]);
   load_advance(r);
   if (r->ld.s >= r->n_stages) return 0;
   r->loaded_any = 1;
@@ -1045,46 +1068,47 @@ API int room_load_step(int id) {
 /* Would the next block want a piece that isn't in yet? Then it has to be taken in first. Rooms keep different times, so that their work doesn't all fall together, and one that has just been made can want its first pieces at once */
 API int room_need(int id) {
   if (id < 0 || id >= MAX_ROOMS || !rooms[id].used) return 0;
-  Room *r = &rooms[id];
+  Room *r = &rooms[id]; const Room *own = r->lead ? &rooms[r->lead - 1] : r;   /* own: whose inputs these are */
+  for (int k = 1; k < r->pairs; k++) if (room_need(r->kin[k - 1])) return 1;
   for (int s = 0; s < r->n_stages; s++) {
-    Stage *st = &r->st[s];
-    if (!st->active || ((r->blk + st->phase_off) & (uint32_t)(st->ks - 1) && s)) continue;
+    const Stage *st = &r->st[s], *of = &own->st[s];
+    if (!st->active || ((own->blk + st->phase_off) & (uint32_t)(st->ks - 1) && s)) continue;
     for (int c = 0; c < 5; c++) for (int p = st->have[c]; p < st->nparts[c]; p++) {
-      int back = st->first_p[c] + p, slot = st->fdl_wr[c] - back;
-      if (back == 0 ? s == 0 || st->ready_nz[c] : st->fnz[c][slot < 0 ? slot + st->fdl_len[c] : slot]) return 1;
+      int back = st->first_p[c] + p, slot = of->fdl_wr[c] - back;
+      if (back == 0 ? s == 0 || of->ready_nz[c] : of->fnz[c][slot < 0 ? slot + st->fdl_len[c] : slot]) return 1;
     }
   }
-  if (r->near) {
-    NearRoom *nr = r->near;
+  if (r->near && own->near) {
+    const NearRoom *nr = r->near, *of = own->near;
     /* Stage 0 delta D[0..1] */
-    if (nr->d_mem) {
+    if (of->d_mem) {
       for (int c = 0; c < 2; c++) {
         int np = nr->d_nparts[c];
         for (int pi = 0; pi < np; pi++) {
           if (nr->d_have[c][pi]) continue;
           if (pi == 0) {
-            if (nr->d_ring_len == 0 || nr->d_ring_nz[c][nr->d_ring_wr]) return 1;
+            if (of->d_ring_len == 0 || of->d_ring_nz[c][of->d_ring_wr]) return 1;
           } else {
-            int slot = nr->d_wr[c] - pi; if (slot < 0) slot += np;
-            if (nr->d_fnz[c][slot]) return 1;
+            int slot = of->d_wr[c] - pi; if (slot < 0) slot += np;
+            if (of->d_fnz[c][slot]) return 1;
           }
         }
       }
     }
     /* Stage 1 delta V[0..3] (checked on Stage 1 sub == 0) */
-    Stage *st1 = &r->st[1];
-    if (st1->active && ((r->blk + st1->phase_off) & (uint32_t)(st1->ks - 1)) == 0) {
+    const Stage *st1 = &own->st[1];
+    if (st1->active && ((own->blk + st1->phase_off) & (uint32_t)(st1->ks - 1)) == 0) {
       for (int c = 0; c < 4; c++) {
         int np = nr->s1_nparts[c];
         if (np == 0) continue;
-        int rd = nr->v_ring_wr[c] + 1; if (rd >= nr->v_ring_len[c]) rd = 0;
+        int rd = of->v_ring_wr[c] + 1; if (rd >= nr->v_ring_len[c]) rd = 0;
         for (int pi = 0; pi < np; pi++) {
           if (nr->s1_have[c][pi]) continue;
           if (pi == 0) {
-            if (nr->v_ring_nz[c][rd]) return 1;
+            if (of->v_ring_nz[c][rd]) return 1;
           } else {
-            int slot = nr->v_wr[c] - pi; if (slot < 0) slot += np;
-            if (nr->v_fnz[c][slot]) return 1;
+            int slot = of->v_wr[c] - pi; if (slot < 0) slot += np;
+            if (of->v_fnz[c][slot]) return 1;
           }
         }
       }
@@ -1257,8 +1281,9 @@ static void stage_step_inv_ops(Stage *st, uint32_t dst_blk0, int target_ops) {
 }
 
 static void run_stage_large(Room *r, Stage *st, int nz_mask) {
+  Stage *own = r->lead ? &rooms[r->lead - 1].st[st - r->st] : 0;   /* whose inputs these are, when they are not its own */
   int stage_in_nz = nz_mask & st->chan_mask;
-  if (!stage_in_nz && stage_is_idle(st)) return;
+  if (!stage_in_nz && stage_is_idle(st) && (!own || stage_is_idle(own))) return;
 
   uint32_t blk_s = r->blk + st->phase_off;
   int ks = st->ks;
@@ -1287,9 +1312,11 @@ static void run_stage_large(Room *r, Stage *st, int nz_mask) {
     for (int c = 0; c < 5; c++) {
       if (st->nparts[c] == 0) continue;
       int wr = st->fdl_wr[c];
+      if (own) continue;
       if (st->ready_nz[c]) { set_fnz(st, c, wr, 1); act[n_act++] = c; }
       else                 { set_fnz(st, c, wr, 0); }
     }
+    if (own) st->fdl_nz_cnt = own->fdl_nz_cnt;
     st->n_fwd_jobs = 0;
     int ai = 0;
     while (ai + 1 < n_act) {
@@ -1371,6 +1398,7 @@ static void run_stage_large(Room *r, Stage *st, int nz_mask) {
           else break;
         }
       }
+      if (own) { kf = own->k_fwd_end; if (kf > ks - ki - 1) ki = ks - kf - 1; }   /* its inputs are ready when the first one has seen to them */
       st->k_fwd_end = kf;
       st->k_inv_start = ks - ki;
     }
@@ -1463,7 +1491,7 @@ static void run_stage_large(Room *r, Stage *st, int nz_mask) {
   }
 
   /* Step C: Accumulate current 128-sample input into in_buf[cur] with lazy silence zeroing */
-  if (stage_in_nz || st->acc_dirty_cnt > 0 || (sub == ks - 1 && st->ready_nz_cnt > 0)) {
+  if (!own && (stage_in_nz || st->acc_dirty_cnt > 0 || (sub == ks - 1 && st->ready_nz_cnt > 0))) {
     for (int c = 0; c < 5; c++) {
       if (st->nparts[c] == 0) continue;
       float *dst = st->in_buf[cur][c];
@@ -1498,7 +1526,7 @@ static int near_ms(int t_ms, int sr) {
 
 API int near_open(int id, int sr_hz) {
   if (id < 0 || id >= MAX_ROOMS || !rooms[id].used) return 0;
-  Room *r = &rooms[id];
+  Room *r = &rooms[id]; const int lead = r->lead;
   if (r->near || r->loaded_any || sr_hz < 8000 || sr_hz > 384000) return 0;
 
   int ms95 = near_ms(95, sr_hz);
@@ -1537,11 +1565,13 @@ API int near_open(int id, int sr_hz) {
       v_ring_len[c] = fp + 2;
       v_all += s1_nparts[c];
       need += (size_t)s1_nparts[c] * NEAR_S1_HS * sizeof(H4);
-      need += (size_t)s1_nparts[c] * NEAR_S1_FS * sizeof(X4);
-      need += (size_t)v_ring_len[c] * 512u * sizeof(float);
-      need += ((size_t)s1_nparts[c] + 15u) & ~(size_t)15u;  /* v_fnz */
-      need += ((size_t)v_ring_len[c] + 15u) & ~(size_t)15u; /* v_ring_nz */
-      need += ((size_t)v_ring_len[c] + 15u) & ~(size_t)15u; /* v_ring_same */
+      if (!lead) {
+        need += (size_t)s1_nparts[c] * NEAR_S1_FS * sizeof(X4);
+        need += (size_t)v_ring_len[c] * 512u * sizeof(float);
+        need += ((size_t)s1_nparts[c] + 15u) & ~(size_t)15u;  /* v_fnz */
+        need += ((size_t)v_ring_len[c] + 15u) & ~(size_t)15u; /* v_ring_nz */
+        need += ((size_t)v_ring_len[c] + 15u) & ~(size_t)15u; /* v_ring_same */
+      }
       need += ((size_t)s1_nparts[c] + 15u) & ~(size_t)15u;  /* s1_have */
     } else {
       s1_first_p[c] = 0;
@@ -1596,11 +1626,13 @@ API int near_open(int id, int sr_hz) {
     nr->v_ring_len[c] = v_ring_len[c];
     if (s1_nparts[c] > 0) {
       nr->HV[c] = (H4 *)p;          p += (size_t)s1_nparts[c] * NEAR_S1_HS * sizeof(H4);
-      nr->FV[c] = (X4 *)p;          p += (size_t)s1_nparts[c] * NEAR_S1_FS * sizeof(X4);
-      nr->v_ring[c] = (float *)p;   p += (size_t)v_ring_len[c] * 512u * sizeof(float);
-      nr->v_fnz[c] = p;             p += ((size_t)s1_nparts[c] + 15u) & ~(size_t)15u;
-      nr->v_ring_nz[c] = p;         p += ((size_t)v_ring_len[c] + 15u) & ~(size_t)15u;
-      nr->v_ring_same[c] = p;       p += ((size_t)v_ring_len[c] + 15u) & ~(size_t)15u;
+      if (!lead) {
+        nr->FV[c] = (X4 *)p;          p += (size_t)s1_nparts[c] * NEAR_S1_FS * sizeof(X4);
+        nr->v_ring[c] = (float *)p;   p += (size_t)v_ring_len[c] * 512u * sizeof(float);
+        nr->v_fnz[c] = p;             p += ((size_t)s1_nparts[c] + 15u) & ~(size_t)15u;
+        nr->v_ring_nz[c] = p;         p += ((size_t)v_ring_len[c] + 15u) & ~(size_t)15u;
+        nr->v_ring_same[c] = p;       p += ((size_t)v_ring_len[c] + 15u) & ~(size_t)15u;
+      }
       nr->s1_have[c] = p;           p += ((size_t)s1_nparts[c] + 15u) & ~(size_t)15u;
     }
   }
@@ -1608,6 +1640,7 @@ API int near_open(int id, int sr_hz) {
   r->near = nr;
   r->near_bytes = charged;
   r->bytes += charged;
+  for (int k = 1; k < r->pairs; k++) if (!near_open(r->kin[k - 1], sr_hz)) { near_close(id); return 0; }
   return 1;
 }
 
@@ -1648,6 +1681,7 @@ static int near_ensure_d_mem(Room *r, NearRoom *nr) {
 API void near_close(int id) {
   if (id < 0 || id >= MAX_ROOMS || !rooms[id].used) return;
   Room *r = &rooms[id];
+  for (int k = 1; k < r->pairs; k++) near_close(r->kin[k - 1]);
   if (!r->near) return;
   if (g_bq.cnt) flush_band_queue();
   for (int s = 0; s < MAX_SOUNDS; s++) {
@@ -2950,16 +2984,90 @@ static void run_stage1_near(Room *r, Stage *st, NearRoom *nr, int nz_mask, int v
   }
 }
 
-API int room_run(int id) {
+/* ---- The other pairs of a room kept by direction. Their inputs, and those of the sounds' own answers, are the first pair's, in pitches already: it has gone first this block,
+   and `follow` has noted where it was writing. All that is left is their own filters and the way back ---- */
+static void follow(Room *r, const Room *own) {
+  for (int s = 0; s < r->n_stages; s++) memcpy(r->st[s].fdl_wr, own->st[s].fdl_wr, sizeof(own->st[s].fdl_wr));
+  if (r->near && own->near) { memcpy(r->near->d_wr, own->near->d_wr, sizeof(own->near->d_wr)); memcpy(r->near->v_wr, own->near->v_wr, sizeof(own->near->v_wr)); }
+}
+
+static int pieces(const Stage *st, const Stage *of, const X4 **aF, const H4 **aH) {
+  int na = 0; if (!of->fdl_nz_cnt) return 0;
+  for (int c = 0; c < 5; c++) for (int p = 0; p < st->nparts[c] && p < st->have[c]; p++) {
+    int slot = st->fdl_wr[c] - st->first_p[c] - p; if (slot < 0) slot += st->fdl_len[c];
+    if (of->fnz[c][slot]) { aF[na] = of->F[c] + (size_t)slot * st->fs; aH[na++] = st->H[c] + (size_t)p * st->hs; }
+  }
+  return na;
+}
+
+static void follow_stage0(Room *r, const Room *own) {
+  const X4 *aF[64]; const H4 *aH[64]; int na = r->st[0].active ? pieces(&r->st[0], &own->st[0], aF, aH) : 0;
+  const NearRoom *nr = r->near, *of = own->near;
+  if (nr && of && of->d_mem && of->d_fdl_nz_cnt > 0) for (int c = 0; c < 2; c++) for (int p = 0, np = nr->d_nparts[c]; p < np; p++) {
+    int slot = nr->d_wr[c] - p; if (slot < 0) slot += np;
+    if (of->d_fnz[c][slot] && nr->d_have[c][p]) { aF[na] = of->FD[c] + (size_t)slot * NEAR_S0_FS; aH[na++] = nr->HD[c] + (size_t)p * NEAR_S0_HS; }
+  }
+  if (na) { mac_multi_pack(aF, aH, na, 256, g_r0, g_i0, 0, NEAR_S0_GS); fft256_fast(g_r0, g_i0, g_r1, g_i1, 1, 0); }
+  for (int n = 0; n < B; n += 4) {
+    const f4 z = {0, 0, 0, 0}, l = L4(r->s0_tailL + n), q = L4(r->s0_tailR + n);
+    S4(out + n, na ? L4(g_r0 + n) + l : l); S4(out + B + n, na ? L4(g_i0 + n) + q : q);
+    S4(r->s0_tailL + n, na ? L4(g_r0 + B + n) : z); S4(r->s0_tailR + n, na ? L4(g_i0 + B + n) : z);
+  }
+  r->s0_tail_nz = na > 0;
+}
+
+static void follow_stage1(Room *r, const Room *own) {
+  Stage *st = &r->st[1]; const Stage *os = &own->st[1]; NearRoom *nr = r->near; const NearRoom *of = own->near;
+  if (stage_is_idle(st) && stage_is_idle(os) && near_s1_idle(of)) return;
+  const uint32_t blk = r->blk + st->phase_off; const int ks = st->ks, sub = (int)(blk & (uint32_t)(ks - 1)), slot = (int)(blk % (uint32_t)st->out_ring_blks);
+  const uint32_t to = blk - (uint32_t)sub + (uint32_t)(st->o_blk - ks);
+  if (st->out_ring_nz[slot]) {
+    for (int n = 0; n < B; n += 4) { S4(out + n, L4(out + n) + L4(st->out_ring_L + slot * B + n)); S4(out + B + n, L4(out + B + n) + L4(st->out_ring_R + slot * B + n)); }
+    set_oring_nz(st, slot, 0);
+  }
+  if (sub == 0) {
+    int na = pieces(st, os, nr->s1_act_F, nr->s1_act_H);
+    if (of->v_fdl_nz_cnt > 0) for (int c = 0; c < 4; c++) for (int p = 0, np = nr->s1_nparts[c]; p < np; p++) {
+      int k = nr->v_wr[c] - p; if (k < 0) k += np;
+      if (of->v_fnz[c][k] && nr->s1_have[c][p]) { nr->s1_act_F[na] = of->FV[c] + (size_t)k * NEAR_S1_FS; nr->s1_act_H[na++] = nr->HV[c] + (size_t)p * NEAR_S1_HS; }
+    }
+    st->n_act_mac = na; st->cycle_has_mac = na > 0; st->mac_g_done = st->inv_op_idx = st->inv_ops_done = 0; st->fft_sl = st->pack_sl = st->ola_sl = 1; st->total_inv_ops = na ? fft_num_stages(st->ns) + 1 : 0;
+  }
+  if (st->cycle_has_mac) {
+    /* the filters over the second and third block, the way back in the third and last, once the first pair has its inputs ready */
+    const int last = sub == ks - 1, ready = last || (os->fwd_ops_done == os->total_fwd_ops && sub > 0);
+    if (ready && st->mac_g_done < st->gs) {
+      const int g = sub == 1 ? st->gs / 2 : st->gs;
+      mac_multi_pack(nr->s1_act_F, nr->s1_act_H, st->n_act_mac, st->ns, st->wr1, st->wi1, st->mac_g_done, g); st->mac_g_done = g;
+    }
+    if (last) stage_step_inv_ops(st, to, st->total_inv_ops);
+    else if (sub == ks - 2 && st->mac_g_done == st->gs) stage_step_inv_ops(st, to, st->total_inv_ops / 2);
+    if (last) st->cycle_has_mac = st->total_inv_ops = 0;
+  } else if (st->ola_nz && sub == ks - 1) {
+    for (int j = 0; j < ks; j++) {
+      const int k = (int)((to + (uint32_t)j) % (uint32_t)st->out_ring_blks);
+      memcpy(st->out_ring_L + k * B, st->ola_L + j * B, B * sizeof(float)); memcpy(st->out_ring_R + k * B, st->ola_R + j * B, B * sizeof(float)); set_oring_nz(st, k, 1);
+    }
+    memset(st->ola_L, 0, (size_t)st->bs * sizeof(float)); memset(st->ola_R, 0, (size_t)st->bs * sizeof(float)); st->ola_nz = 0;
+  }
+}
+
+static int run_room(int id) {
   if (id < 0 || id >= MAX_ROOMS || !rooms[id].used) {
     memset(out, 0, sizeof(out));
     return 0;
   }
   Room *r = &rooms[id];
-  if (r->drift) drift(r);
+  if (r->drift && !r->lead) drift(r);
   int nz_mask = 0;
   for (int c = 0; c < 5; c++) {
     if (r->len[c] > 0 && is_block_nonzero(in + c * B)) nz_mask |= (1 << c);
+  }
+  if (r->lead) {
+    Room *own = &rooms[r->lead - 1]; if (own->asleep && r->asleep) { memset(out, 0, sizeof(out)); r->blk++; return 0; }
+    r->asleep = 0; follow_stage0(r, own); int busy = r->s0_tail_nz;
+    for (int s = 1; s < r->n_stages; s++) if (r->st[s].active) { if (s == 1 && r->near && own->near) follow_stage1(r, own); else run_stage_large(r, &r->st[s], nz_mask); if (!stage_is_idle(&r->st[s])) busy = 1; }
+    if (own->asleep && !busy) r->asleep = 1; r->blk++; return 1;
   }
   NearRoom *nr = r->near;
   if (!nr) {
@@ -3032,6 +3140,84 @@ API int room_run(int id) {
   r->blk++;
   return 1;
 }
+
+API int room_run(int id) { return run_room(id); }
+
+/* ---- A ring that stays in the room. Its channels say how much comes from each direction there: all of it, then cos and sin of one, two and three times the bearing,
+   clockwise from ahead as the room was drawn. Rooms are added up channel by channel, and the sum is turned against the head and made into two ears once ---- */
+API float dirs[8 * B];              /* what dir_run gives and ears_run takes */
+API float ears_ir[7 * 2 * 2 * B];   /* what each channel sends to the left and the right ear, 256 samples each: 0 left, 0 right, 1 left ... */
+static _Alignas(16) H4 e_H[7][2][256 / 8 + 3]; static _Alignas(16) X4 e_F[8][2][256 / 8 + 6];
+static unsigned char e_nz[2]; static float e_tail[2][B]; static int e_wr, e_tail_nz;
+
+/* pairs: 4 for third order, 3 for second. l0 to l3: how long each start is */
+API int dir_open(int l0, int l1, int l2, int l3, int pairs) {
+  int id = open_room(l0, l1, l2, l3, 0, 0, 0); if (id < 0) return -1;
+  for (int k = 1; k < pairs && k < 4; k++) {
+    int q = open_room(l0, l1, l2, l3, 0, 0, id + 1); if (q < 0) { room_close(id); return -1; }
+    rooms[id].kin[k - 1] = q; rooms[id].pairs = k + 1;
+  }
+  rooms[id].on = rooms[id].want = rooms[id].pairs; return id;
+}
+
+/* how many of the pairs to play: one where the room is only heard through a doorway, three to go lighter. They come and go over a block */
+API void dir_want(int id, int n) { if (id >= 0 && id < MAX_ROOMS && rooms[id].used) rooms[id].want = n < 1 ? 1 : n > rooms[id].pairs ? rooms[id].pairs : n; }
+
+/* a pair that has been left out starts again with nothing left over from before. What it is to play from is all there, as it was never its own */
+static void rejoin(Room *r, const Room *own) {
+  r->blk = own->blk; r->asleep = 0; r->s0_tail_nz = 0; memset(r->s0_tailL, 0, sizeof(r->s0_tailL)); memset(r->s0_tailR, 0, sizeof(r->s0_tailR));
+  for (int s = 0; s < r->n_stages; s++) {
+    Stage *st = &r->st[s]; if (!st->active) continue;
+    st->cycle_has_mac = st->total_fwd_ops = st->total_inv_ops = 0; if (!s) continue;
+    memset(st->out_ring_nz, 0, (size_t)st->out_ring_blks); st->out_ring_cnt = 0; st->ola_nz = 0; memset(st->ola_L, 0, 2 * (size_t)st->bs * sizeof(float));
+  }
+}
+
+API int dir_run(int id) {
+  memset(dirs, 0, sizeof(dirs)); if (id < 0 || id >= MAX_ROOMS || !rooms[id].used) return 0;
+  Room *r = &rooms[id]; int any = 0; const int was = r->on, now = r->want, most = was > now ? was : now;
+  for (int k = was > 1 ? was : 1; k < now; k++) rejoin(&rooms[r->kin[k - 1]], r);
+  r->on = now; for (int k = 1; k < most; k++) follow(&rooms[r->kin[k - 1]], r);
+  for (int k = 0; k < most; k++) {
+    if (!run_room(k ? r->kin[k - 1] : id)) continue;
+    any = 1; float *p = dirs + 2 * k * B; memcpy(p, out, sizeof(out));
+    if (k >= was || k >= now) for (int n = 0; n < B; n++) { const float g = k >= was ? (n + 1) / (float)B : 1 - (n + 1) / (float)B; p[n] *= g; p[B + n] *= g; }
+  }
+  return any;
+}
+
+API void ears_set(void) {
+  tails_init();
+  for (int c = 0; c < 7; c++) for (int p = 0; p < 2; p++) {
+    memcpy(g_r0, ears_ir + (4 * c + p) * B, B * sizeof(float)); memcpy(g_i0, ears_ir + (4 * c + 2 + p) * B, B * sizeof(float));
+    fft256_fast(g_r0, g_i0, g_r1, g_i1, 0, 1); unpack_pair_to_H4(256, g_r0, g_i0, e_H[c][p]);
+  }
+}
+
+/* turns `dirs` from one way of facing to another over the block, radians to the right, and gives two ears */
+API int ears_run(float h0, float h1) {
+  const int nz = is_block_nonzero(dirs) || is_block_nonzero(dirs + B) || is_block_nonzero(dirs + 2 * B);
+  if (!nz && !e_nz[0] && !e_nz[1] && !e_tail_nz) { memset(out, 0, sizeof(out)); return 0; }
+  if (nz) {
+    for (int m = 1; m < 4; m++) {
+      const float a = cosf(m * h0), b = sinf(m * h0), da = (cosf(m * h1) - a) / B, db = (sinf(m * h1) - b) / B; float *C = dirs + (2 * m - 1) * B, *D = C + B;
+      f4 c = { a, a + da, a + 2 * da, a + 3 * da }, s = { b, b + db, b + 2 * db, b + 3 * db };
+      for (int n = 0; n < B; n += 4, c += 4 * da, s += 4 * db) { f4 x = L4(C + n), y = L4(D + n); S4(C + n, c * x + s * y); S4(D + n, c * y - s * x); }
+    }
+    for (int k = 0; k < 4; k++) {
+      memcpy(g_r0, dirs + 2 * k * B, B * sizeof(float)); memcpy(g_i0, dirs + (2 * k + 1) * B, B * sizeof(float));
+      fft256_fast(g_r0, g_i0, g_r1, g_i1, 0, 1); unpack_pair_range(256, g_r0, g_i0, e_F[2 * k][e_wr], e_F[2 * k + 1][e_wr], 0, 256 / 8);
+    }
+  }
+  e_nz[e_wr] = nz; const X4 *F[14]; const H4 *H[14]; int na = 0;
+  for (int p = 0; p < 2; p++) if (e_nz[e_wr ^ p]) for (int c = 0; c < 7; c++) { F[na] = e_F[c][e_wr ^ p]; H[na++] = e_H[c][p]; }
+  e_wr ^= 1;
+  if (na) { mac_multi_pack(F, H, na, 256, g_r0, g_i0, 0, 256 / 8); fft256_fast(g_r0, g_i0, g_r1, g_i1, 1, 0); }
+  else { memset(g_r0, 0, 2 * B * sizeof(float)); memset(g_i0, 0, 2 * B * sizeof(float)); }
+  for (int n = 0; n < B; n++) { out[n] = g_r0[n] + e_tail[0][n]; out[B + n] = g_i0[n] + e_tail[1][n]; e_tail[0][n] = g_r0[B + n]; e_tail[1][n] = g_i0[B + n]; }
+  e_tail_nz = na > 0; return 1;
+}
+
 /* The deep notes of small rooms (Low in world-worklet.js): two rooms at a time, the one you are in and the one you have just left. A resonator for each note, struck by up to 16 sounds, heard at two ears */
 #define LO_K 1536
 #define LO_N 16
