@@ -81,7 +81,9 @@ S.push({title:'The undercroft',id:0,make(){
     const come=()=>go([{x:-35,z:-92},{x:-25,z:-91.8},{x:-13,z:-92.4},{x:-12.4,z:-80}],[1.2,2.4]);
     L.onReset=come;P.home={x:-46,z:-104,i:0};come();await g.say('e_still',{low:true});await g.wait(2.5);mark(-24.6,-96,-PI/2);await g.say('rd_2',{low:true,gap:0});G.mute=true;
     // He walks straight past you, and is told off for it.
-    await g.until(()=>P.room==='vault');const t0=g.t;P.keep=true;await g.until(()=>P.pause>0,6);P.pause=60;await g.wait(1);await g.radio(P,['sr_1','pk_1','sr_2','pk_2'],1.8);P.pause=1;await g.wait(5);L.hold=false;await g.say('f_close',{low:true});await g.wait(.6);G.low=G.mute=false;G.safe=9;await g.wait(1.2);g.dial('uneasy');await g.wait(2);await g.say('g_on',{low:true});G.quiet=false;g.go(-46,-107,1.4);
+    await g.until(()=>P.room==='vault');const t0=g.t;P.keep=true;await g.until(()=>P.pause>0,6);P.pause=60;await g.wait(1);await g.radio(P,['sr_1','pk_1','sr_2','pk_2'],1.8);P.pause=1;await g.wait(5);L.hold=false;await g.say('f_close',{low:true});await g.wait(4.4);
+    /* the music stops: be still. Two clicks: come quietly, music or none. Taught here, with the radio still off, because from here on it is off for long stretches while you have to move */
+    await g.say('g_on',{low:true});G.low=false;G.quiet=false;G.comes=true;g.go(-46,-107,1.4);G.next=g.t+3;await g.until(()=>m.room==='walk',14);g.dial('uneasy');G.mute=false;G.safe=9;
     await g.until(()=>g.t-t0>40);P.loud=1.2;await g.radio(P,['sr_3','pk_3'],2.2);P.home={x:-12.4,z:-86,i:0};L.onReset=()=>go(round,[1.4,3]);go(round,[1.4,3]);
     await g.until(()=>m.room==='walk');mark(-34.4,-92,-PI/2);
     await g.meet();mark(-46,-106,-PI/2);g.go(-60.4,-103,1.4);await g.meet();mark(-59.6,-104,0);g.go(-66.6,-79.6,1.4);
