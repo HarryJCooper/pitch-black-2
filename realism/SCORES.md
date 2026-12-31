@@ -227,6 +227,14 @@ In the Listener's undercroft, first 80 s, it takes 5% more computing than 2.49. 
 
 **2.73, opening echo files** (609 stretches of a game's file, one core). 5.8 s of work before, .33 now, the same numbers to the last bit (tests/packed.cjs). Getting a room ready takes about 15% less time on the page. Not audible.
 
+**2.75, first echoes: when they come, and what stops them.** Four faults found by the Antigravity thread, each with a test.
+- No echo came sooner than 2.1 ms after its sound. Every sound now waits those 2.1 ms with its rooms, so the order is right. The floor under a voice 16 metres off answers after .86 ms (exact .92; 2.03 before). `tests/soon.cjs`.
+- On maps of overlapping rectangles (`cover`) the first echoes came off each rectangle's own sides, gaps or not. They now walk out to the wall that is there. 11,920 sides on random maps: 25 differ from the same map drawn as rooms that touch, all narrow and left out on purpose. `tests/rims.cjs`.
+- Rooms with echoes by direction began 2.2 ms late in live play. Mended.
+- Behind a pillar every echo lost as much as the voice, about 25 dB at 4 kHz. Off walls that both can see it now loses 3.5, and the voice 20. `tests/pillar.cjs`.
+
+Against recordings, 2.74 in brackets: score .60 (.59), echoes .91 (.91), doors.py in sight 1.70 (1.73), out of sight 2.33 (2.22). That last one is mostly bass at 250 Hz in a few spots and wanders between 2.24 and 2.34 when the timing moves by a millisecond either way, so it says nothing. Finding the ways round corners takes an eighth less time (Antigravity).
+
 **2.74, rooms that hold still as you turn** (files with `dirs`; without them nothing changes). What reaches each ear 10 to 40 ms after a sound, turned eight ways, against an exact calculation for that place and heading: 2.9 dB off in episode 2's nave where 2.73 is 5.1, and 3.5 for 4.3 in a church. Loudness of the whole within .35 dB. Turned right round, the first echoes swap ears. A walk with every room so takes about a quarter more computing (tests/turn.cjs, tests/lean.cjs).
 
 **2.74, getting a traced room ready**: up to a third less time than in 2.73 on a busy machine. The room's own deep notes no longer have its high ones worked out with them; what is left differs by less than -45 dB.

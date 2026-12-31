@@ -7,7 +7,7 @@ What it works out, for each sound:
 - **Straight there**: direction, distance, and duller air further off.
 - **Round corners and through doorways**: the shortest way round (worked out with wave theory, so a narrow gap passes less bass than a wide one, a slim pillar hides little of a deep voice, and a low shelf leaks over its top), how much each turn takes off, and where it seems to come from. A voice in the next room comes from the doorway, and slides to its true place as you come level with it.
 - **Through walls and shut doors**: what the material lets past, mostly bass.
-- **First echoes**: from the real walls round you, each with its own material, worked out for every sound. An open doorway is a gap in them, a pillar in the way hides them, and a broad pillar or counter sends back its own.
+- **First echoes**: from the real walls round you, each with its own material, worked out for every sound. An open doorway is a gap in them, a pillar in the way hides them, and a broad pillar or counter sends back its own. All sound waits 2.1 ms, so that an echo that follows close can come on time.
 - **The room**: size and materials decide how long bass, middle and treble ring on. Small tiled or metal rooms ring at a note. You hear the room you are in all round you, and other rooms through their doors. A sound from next door also sets off the room you are in.
 
 ```html
