@@ -15,4 +15,5 @@ cd "$H"; export OPENBLAS_NUM_THREADS=1
 python3 whole/fl.py "$O"/*.pcm > "$O-repeats.txt" 2>&1 & python3 low.py "$O" > "$O-bass.txt" 2>&1 & wait
 python3 said.py "$O" --jobs 2 > "$O-said.txt" 2>&1; python3 whole/missed.py "$R" "$O-said.txt" > "$O-missed.txt"
 echo "Faults (must be empty):"; grep -ho "TypeError.\{0,120\}\|Acoustic world.\{0,120\}" "$O".log "$O"/*.log | sort | uniq -c
+echo "Crackle (jumps there: hundreds is a fault):"; python3 blocks.py "$O"/*.pcm
 grep "recognised with\|buried" "$O-report.txt" | cut -c1-200; echo "guard rows not ok:"; grep -v "^ok" "$O-guards.txt"; head -1 "$O-said.txt"; echo "Then read $O-report.txt, delete $O/*.pcm"
