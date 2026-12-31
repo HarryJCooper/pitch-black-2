@@ -886,15 +886,18 @@ PB.epicParts.push(({arrive,into,prep,stand,around,manner,threeDoors,DOORWAYS,LIS
        fx('step'+slot,{mode:'poi',x:-.81+side*.116,z:-partner,y:-1.4,wet:.18,ref:3.3,g:.51});
      }
      w.following=w.y>before;
-     if(t>=after){
-       const far=11-w.y;
+     if(t>=after&&!w.speaking){
+       const far=11-w.y;w.rung=t;
        ring=pulse('ep_bell_air',far>0?-2.62:1.39,-11,PB.focus>.15?.38:.62,.51,5.6);
        after=t+(far>0?5.81:7.72);
      }
    });
    S.replayAction=()=>{if(S.aid){const s=bark(S.aid,charPos);if(s?.dur)w.repeating=PB.now()+s.dur;}};
    try{
-     await say('nf_hand_bells',charPos,{gap:.07});
+     // One stroke first, let ring, then the line in the quiet after it. The next stroke waits for the end of it.
+     await until(()=>w.rung&&PB.now()-w.rung>4);
+     w.speaking=true;await say('nf_hand_bells',charPos,{gap:.07});w.speaking=false;
+     after=Math.max(after,PB.now()+.61);
      S.aid='h1';
      const rest=PB.now();
      let called=false;
