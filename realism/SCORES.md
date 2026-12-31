@@ -227,6 +227,8 @@ In the Listener's undercroft, first 80 s, it takes 5% more computing than 2.49. 
 
 **2.73, opening echo files** (609 stretches of a game's file, one core). 5.8 s of work before, .33 now, the same numbers to the last bit (tests/packed.cjs). Getting a room ready takes about 15% less time on the page. Not audible.
 
+**2.76, live against drawn.** `tests/live.cjs` plays the same sounds through a real AudioContext and an offline one and holds them together by ear, pitch and time: eleven kinds of place, started at once or a tenth of a second ahead, and six of the Listener's rooms by direction. All the same to .1 dB but one: a sound that starts at once in a silent room next door began up to 1.4 dB too loud, because that room was let in by its doorway before it was known that the two rooms share their ring. Now .4. So what the checks find holds for a game as it is played (in Chrome; not tried on an iPhone, and nothing in it walks).
+
 **2.75, first echoes: when they come, and what stops them.** Four faults found by the Antigravity thread, each with a test.
 - No echo came sooner than 2.1 ms after its sound. Every sound now waits those 2.1 ms with its rooms, so the order is right. The floor under a voice 16 metres off answers after .86 ms (exact .92; 2.03 before). `tests/soon.cjs`.
 - On maps of overlapping rectangles (`cover`) the first echoes came off each rectangle's own sides, gaps or not. They now walk out to the wall that is there. 11,920 sides on random maps: 25 differ from the same map drawn as rooms that touch, all narrow and left out on purpose. `tests/rims.cjs`.
