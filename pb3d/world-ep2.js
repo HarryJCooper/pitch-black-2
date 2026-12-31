@@ -313,6 +313,11 @@
   }
   /* what has no way through the world: things on you, in your hand or fixed to your head */
   const plainly=(s,d)=>(s.power??strength(s,d))/Math.max(.5,d);
+  let shadeOf=null;
+  function shade(q,y,loss,corner){
+    if(!shadeOf){const still=world.play(world.ctx.createBuffer(1,64,world.ctx.sampleRate),{x:world.ear.x,z:world.ear.z,g:0});shadeOf=Object.getPrototypeOf(still).shade;still.end();}
+    const it={x:q.x,z:q.z,y};shadeOf.call(it,loss,corner||it,world);
+  }
   /* the way in for one sound: where it seems to come from, how far it came, what was lost */
   const hear=guard(s=>{
     if(own(s)||phone(s)||place.direct?.(s))return null;
@@ -331,6 +336,8 @@
       if(!best||g>most){best={kind,path,loss};most=g;}
     }
     if(!best)return null;
+    /* and what somebody standing in between takes off its treble (2.68), worked out by the engine */
+    if(best.kind==='air'&&world.people?.length&&!s.storey)shade(q,1.6+(s.y||0),best.loss,a.air.seen===false?a.air:null);
     st.kind=best.kind;st.at=a;st.loss=best.loss;
     const {path,loss}=best,e=world.ear,dx=path.x-e.x,dz=path.z-e.z,c=Math.cos(e.h),n=Math.sin(e.h);
     const r=dx*c+dz*n,f=dx*n-dz*c;
@@ -469,7 +476,7 @@
   const frame=guard(mix=>{
     /* a place that came with its map ends when the game puts the map away */
     if(place.over||place.map&&PB.map!==place.map){leave();return true;}
-    level=mix;world.tick();
+    level=mix;world.people=PB.people?.()||null;world.tick();
     for(const s of PB.srcs)if(s.mode==='self'||s.mode==='bed')send(s,world.ctx);
     return true;
   });

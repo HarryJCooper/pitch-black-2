@@ -1077,6 +1077,9 @@ const MANNERS={
 const mannerClips=(...names)=>[...new Set(names.flatMap(n=>{const m=MANNERS[n];return m.calls?['radio_open','radio_cut','talk_button0','talk_button1','talk_button2','radio_hiss',...m.calls.flat()]:m.say;}))];
 // What each guard has already said, kept for the whole game, so nobody starts his list again in the next place.
 const decks=new Map();
+// Everybody walking a round just now, and when he was last seen to. Whoever passes between you and a sound dulls it a little (PB.people).
+const rounds=new Map();
+PB.people=()=>{const t=PB.now(),out=[];for(const [at,seen] of rounds)if(t-seen>1||t<seen)rounds.delete(at);else out.push(at);return out;};
 function manner(at,names,{emit=(n,o)=>play(n,{x:at.x,z:at.z,mode:'poi',...o}),reach=26,first=.6}={}){
   const all=[].concat(names).map(n=>MANNERS[n]),other=all.length>1?all.find(m=>m.calls):null,habits=all.filter(m=>m!==other);let clock=null,next=first,current=null,line=[],hiss=null,turns=0;
   const start=Math.floor(rnd(0,3)),out={sounding:false,radio:false};
@@ -1100,7 +1103,7 @@ function manner(at,names,{emit=(n,o)=>play(n,{x:at.x,z:at.z,mode:'poi',...o}),re
     out.sounding=true;
   }
   out.tick=(t,hold=false)=>{   // any clock will do, so a chapter that stops its own while it explains something stops this too
-    if(clock===null)next+=t;clock=t;
+    rounds.set(at,PB.now());if(clock===null)next+=t;clock=t;
     for(const s of [current,hiss])if(s&&!s.dead){s.x=at.x;s.z=at.z;}
     const said=activeSpeech().some(v=>v.voiceLane==='script');
     // Somebody in the story has begun: he drops his voice, and leaves the rest of a radio call unsaid.
