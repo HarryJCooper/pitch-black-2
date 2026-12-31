@@ -10,6 +10,6 @@ for i in range(len(list(D.glob('[0-9].wav')))):
 base=['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',D/'list.txt']
 j=subprocess.run([*base[:1],'-hide_banner',*base[4:],'-af','loudnorm=print_format=json','-f','null','-'],capture_output=True,text=True).stderr;m=json.loads(re.findall(r'\{[^{}]*\}',j)[-1]);gain=min(-19-float(m['input_i']),-1-float(m['input_tp'])+3)
 print('loudness',m['input_i'],'range',m['input_lra'],'gain',round(gain,1),'length',round(t/60,1),'min')
-fx=f'volume={gain:.2f}dB,alimiter=limit=0.89:level=false'
 for name,codec in(('follow-the-listener-lossless.m4a',['-c:a','alac','-sample_fmt','s32p']),('follow-the-listener-iphone.m4a',['-c:a','aac','-b:a','256k'])):
+    fx=f"volume={gain:.2f}dB,alimiter=limit={.89 if 'alac' in codec else .71}:level=false" # the phone's format overshoots, so it gets 2 dB more room
     subprocess.run([*base,'-i',D/'meta.txt','-map','0:a','-map_metadata','1','-map_chapters','1','-af',fx,*codec,'-movflags','+faststart',O/name],check=True);print(name,round((O/name).stat().st_size/1e6),'MB')
