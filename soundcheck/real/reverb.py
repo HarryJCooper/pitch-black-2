@@ -91,7 +91,7 @@ def main():
         w,l,h=r['size'];p=np.array([s['src'] for s in r['spots']]+[s['ear'] for s in r['spots']],float);mid=np.array(r['middle']) if 'middle' in r else (p[:,:2].min(0)+p[:,:2].max(0))/2;m=np.array([[real[n,i]['T'][j] for j in range(7)] for i in range(len(r['spots']))]);T=np.nanmedian(m,0);ok=np.isfinite(T);T=np.interp(range(7),np.flatnonzero(ok),T[ok]);lasts=[float(v) for v in(T[0],*T,T[-1]*.8)]
         for i,s in enumerate(r['spots']):
             c=lambda q:(float(np.clip(q[0]-mid[0]+w/2,.3,w-.3)),float(np.clip(q[1]-mid[1]+l/2,.3,l-.3)));a,b=c(s['src']),c(s['ear'])
-            P[f'{n}~{i}']=dict(world=dict(rooms=dict(r=dict(x=[0,w],z=[0,l],high=h,wall='plaster' if w*l*h<600 else 'stone',floor='wood',lasts=lasts,out=[0]*9))),**{'from':dict(x=a[0],z=a[1],y=max(.3,s['src'][2]))},ear=dict(x=b[0],z=b[1],h=float(np.arctan2(a[0]-b[0],-(a[1]-b[1]))+s.get('head',0)*np.pi/180)),push=push,secs=float(np.clip(max(lasts)*1.3,1,5)))
+            P[f'{n}~{i}']=dict(world=dict(rooms=dict(r=dict(x=[0,w],z=[0,l],high=h,wall='plaster' if w*l*h<600 else 'stone',floor='wood',lasts=lasts,out=[0]*9))),**{'from':dict(x=a[0],z=a[1],y=max(.3,s['src'][2]),**({'round':True} if r.get('omni') else {}))},ear=dict(x=b[0],z=b[1],h=float(np.arctan2(a[0]-b[0],-(a[1]-b[1]))+s.get('head',0)*np.pi/180)),push=push,secs=float(np.clip(max(lasts)*1.3,1,5)))
     render(root,P,out+'/w');H=[]
     for k in range(12):
         x=read(f'{out}/w/head{k}.wav');H.append([(band(x[:,:1],f)**2).sum() for f in F])
