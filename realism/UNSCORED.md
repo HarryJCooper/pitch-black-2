@@ -74,3 +74,12 @@ Zenodo 21264202, CC BY-SA 4.0, for checking only. Hard board in an echo-free cha
 - Off for both: with only the ceiling hard, real 500 Hz and 1 kHz last .59 and .42 s, ours .30 and .23. Sound goes on between floor and ceiling there. That is flutter, which the engine leaves out on purpose.
 - With all walls hard ours is 2 dB under at 1 and 2 kHz, the tracer 1: partly the panels as worked out.
 - 250 Hz isn't compared: the loudspeaker's own sound runs on into the echo in so narrow a band.
+
+## Two rooms in Valencia, 31 December 2026 (engine 2.68)
+
+UPV_RIR_DB (zenodo 19051416, CC BY 4.0), rooms with sizes and places written down, none of it used before. The third room, 4P13, is kept back and was not downloaded. Its files stop at .37 s, so the fade was read off the loudness and ours was cut at the same moment. Push 0, the loudspeaker allowed for as in the sound tools' reverb.py.
+
+- 3.6 by 7.8 by 2.8 m, 40 places: echo against voice +.2 dB, 5 to 20 ms after the sound +.9, bumps in the fade as in life.
+- 11.7 by 5.9 by 3 m, 19 places with a plain microphone and 32 in the ears of two real people: echo against voice +.6 and +1.1 dB. The ring is as alike in the two ears as in life (.01 off), the first 80 ms .1 less.
+- The made-up ring of the second is too smooth: single echoes stand out more in the real one (`spiky` -.26, `grain` +.11; in the first room -.07 and +.05).
+- The same room traced, with a soft ceiling and the real fade: empty with flat walls +.09 and -.02, twelve things along the walls +.02 and +.03, 36 things all over the floor -.21 and +.10. So the tracing has it, and what stands in the room decides. Fill a room with no more than would be there: things along the walls leave its echoes, things all over the floor wash them out.

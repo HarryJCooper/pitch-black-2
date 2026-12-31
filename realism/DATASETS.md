@@ -318,6 +318,10 @@ Every dataset below was checked by opening its own canonical web page (and, wher
 
 Checked directly and **excluded** under the licence, availability, or measured-data rules:
 
+### Added 31 December 2026
+- **UPV_RIR_DB, Valencia (`https://zenodo.org/records/19051416`):** CC BY 4.0 on the record. Three rooms with sizes and every place, 18,976 echoes, 2.3 GB; plain microphones in dense groups, a KU 100 head and real people's ears along paths. Two rooms used (UNSCORED.md); the third, 4P13, is kept back.
+- **SoundCam (`https://purl.stanford.edu/xq364hd5023`):** echoes with people standing in the room, the one set that could check what a person in the way takes off a sound (2.68). Not fetched: the cloud machines can't reach it, and its licence hasn't been read.
+
 ### Could Not Open / Verify
 - **OpenAIR Library (`https://www.openairlib.net/` / `https://www.openair.hosted.york.ac.uk/`)** — Both HTTPS endpoints returned HTTP 502 due to an expired TLS certificate (`x509: certificate has expired` for `cpanel.openair.hosted.york.ac.uk`), and HTTP redirects to HTTPS. The York Pure record (`https://doi.org/10.15124/d0483441-24cb-4f34-9e48-8e651781cad3`) returned a JavaScript/cookie challenge (`Just a moment...`). Because OpenAIR assigns licences per space (a mix of CC BY and CC BY-NC), individual OpenAIR spaces (such as *Innocent Railway Tunnel*, *Alcuin College Courtyard*, *Koli National Park*, *Wheldrake Wood*, *R1 Nuclear Reactor Hall*, *York Minster*) could not be verified from their canonical pages and are therefore not listed above.
 
