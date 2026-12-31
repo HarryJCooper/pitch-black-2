@@ -2,6 +2,7 @@
 
 - **Acoustic engine 2.70.** The first echoes of a sound reach both ears, as in life, and the bass of rooms up to 500 cubic metres rings in notes of its own.
 - **Guards on their rounds are in the way.** One who passes between you and a sound takes a little of its treble. `tests/between.cjs` checks it.
+- **Nobody explains a guarded place over the noise that hides you there.** They wait for the pump, train or bell to stop, and it starts nothing until they have finished.
 - **One voice in the Examination Ward no longer repeats faintly off the ceiling.** The speaker stands closer to you in the last room, so the voice itself hides it.
 - No event, choice or ending has changed.
 

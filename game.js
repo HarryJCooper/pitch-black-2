@@ -1158,7 +1158,7 @@ function quietGround(map,{posts,cover,inside,back,free=()=>true,hearing=11,galle
     if(busy)return;
     own?.tick(t);
     // The covering noise. It winds down with a clank, and the last half second still hides you.
-    if(t>=nextChange){
+    if(t>=nextChange&&(covered||!q.explaining)){   // it starts nothing while the place is being explained
       if(!covered){covered=true;roar=play(cover.sound,{x:cover.x,z:cover.z,y:cover.y||0,g:cover.g||1.6,ref:cover.ref||9,wet:.24,loop:true,mode:'poi',priority:'critical',guide:true,skipMap:true});if(cover.low)under=play(cover.low,{x:cover.x,z:cover.z,g:(cover.g||1.6)*.8,ref:cover.ref||9,wet:.24,loop:true,mode:'poi',priority:'critical',guide:true,skipMap:true});nextChange=t+span(cover.on)*soft();}
       else if(!coverEnds){coverEnds=t+.62;roar?.stop(.5);under?.stop(.5);fx(cover.end||'pipe_close',{x:cover.x,z:cover.z,g:1.35,ref:9,wet:.2,mode:'poi',skipMap:true,priority:'critical',invariant:true});}
     }
@@ -1232,7 +1232,9 @@ async function quietCrossing({rects,zones,start,goal,sound,every=4.4,soundGain=1
   const walk=navigateMap(map,{free:()=>free,speed,stepGain:.34,onZone:z=>{w.area=z.name;PB.setRoom(...z.room);},onStep:({turn})=>{if(!turn)quiet.step();}});
   if(hint!==null&&!L[hint])hint='nr_cover_stone';
   // Time to hear the place and whoever is in it before anybody explains it.
-  await wait(hint?6:1.6);S.aid=hint||aid;if(hint)await say(hint);
+  await wait(hint?6:1.6);S.aid=hint||aid;
+  // And nobody explains it over the pump: they let it stop, and its ring die away.
+  if(hint){const q=w.quiet;q.explaining=true;if(cover){let still=0;const most=now()+14;await until(()=>{if(q.covered)still=0;else still||=now();return still&&now()-still>.8||now()>most;});}await say(hint);q.explaining=false;}
   setConfirmGoal(goal,radius,'da_near');mode('walk');
   S.replayAction=()=>{const p=map.route(goal),a=rel(p.x,p.z).a;bark(Math.abs(a)<.45?'hf':Math.abs(a)>2.2?'hb':a<0?'hl':'hr');};
   const call=callingFrom(map,goal,sound,every,{g:soundGain,after:.5});
