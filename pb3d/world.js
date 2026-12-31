@@ -1267,6 +1267,6 @@ const PBWorld=(()=>{
   const turning=ctx=>fetch(new URL('heads/turn-'+PB3D.heads[PB3D.first]+'.bin',base)).then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&turnEars(b,ctx.sampleRate)).catch(()=>null);
   /* the filters that make two ears of a ring kept by direction (src/turn-ears.py), at this machine's own rate: for seven channels and for five */
   function turnEars(b,sr){if(sr>48000)return null;const x=new Float32Array(b),k=48000/sr,sets=[x.subarray(0,3584),x.subarray(3584)].map(s=>{if(k===1)return s.slice();const y=new Float32Array(s.length);for(let f=0;f<s.length;f+=256)for(let i=0;i<256;i++){let v=0;for(let j=0;j<256;j++){const u=(i*k-j)/k,w=Math.PI*u;if(Math.abs(u)<24)v+=s[f+j]*(Math.abs(w)<1e-6?1:Math.sin(w)/w)*Math.cos(w/48)**2}y[f+i]=v}return y});deep=x.subarray(0,256).reduce((a,v)=>a+v,0);return sets}
-  return{create,turning,World,ring,echoes,bring,keepEchoes,depack,quick,reply,wire,tongue,cutoff,version:'2.82'};
+  return{create,turning,World,ring,echoes,bring,keepEchoes,depack,quick,reply,wire,tongue,cutoff,version:'2.82.1'};
 })();
 globalThis.PBWorld=PBWorld;
