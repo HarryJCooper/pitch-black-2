@@ -921,7 +921,7 @@ const FLOORS=[
   [/listening booth|listening post|cart workshop|archive|main hall|registry$|ledger|practice room|lesson|correction office|records station|winch/i,'wood'],
   [/works passage|courtyard|maintenance spur/i,'grit'],
 ];
-const EXACT_FLOORS={'Stone archive':'stone','Records alcove':'wood','Old sleeping alcove':'grit','Carved screen alcove':'wood','Maintenance room':'metal'};
+const EXACT_FLOORS={'Stone archive':'metal','Safe chamber':'metal','Records alcove':'wood','Old sleeping alcove':'grit','Carved screen alcove':'wood','Maintenance room':'metal'};
 const floorOf=z=>z?.surface||EXACT_FLOORS[z?.name]||FLOORS.find(([r])=>r.test(z?.name||''))?.[1]||'stone';
 // Each material and movement has its own shuffled deck. Even after a
 // doorway or a pivot, finishing the deck never repeats the last contact.
@@ -2636,7 +2636,7 @@ const cryptGalleryZones=[
 const makeCryptGallery=open=>acousticMap(open?[...cryptGalleryRects,...cryptShortcutRects]:cryptGalleryRects,cryptGalleryZones);
 const cryptPull=(count,last,k)=>k==='L'||k==='R'?(k!==last?{count:count+1,last:k}:{count,last}):{count,last};
 const cryptQuietLimit=(wrapped,drained,K,ease)=>((wrapped?.33:.42)-(drained?.07:0))/(K*ease);
-SC.push({ name: 'The crypt', need: () => [...LISTENER,...DOORWAYS,'husk','safe_clock','ep_waterpump','cistern_settle','cistern_alert',...V('uh1','uh2','uh3','nu_c_stop'),...V('u4b','u4c','u6','u7','u8b','u10','u15','ul','ur','uc','ux','uh1','uh2','uo1','uo2','us2','x3', 'pt', /^nu_c_/, /^n3u_c_/, /^h[lrbf]$/, 'dr_crypt_gate','da_near'), 'lw_crypt','lw_drip','lw_grit','lw_creak','lw_vault','ep_comms_static','ep_flood_amb','ep_waterpump','ep_valve_clunk','ep_platform_creak','ep_shutter','ns3_sluice_release','grind','husk','cistern_run','cistern_alert','cistern_settle','stone_names','bottle_roll','cistern_bolt0','cistern_bolt1','cistern_knock0','cistern_knock1','cistern_knock2','draft', 'drip0', 'drip1', 'slap0', 'slap1', 'slap2', 'trip', 'breath', 'heart', 'bump', 'bell1', 'captain_whistle', 'doorc', 'creak', 'clunk', 'chain', 'woosh', 'tapeon', 'tapehiss', 'mbox', 'mride', 'good','no','ok','cloth','glass','zin','zout', 'step0', 'step1', 'step2', 'step3', 'step4'], async go() {
+SC.push({ name: 'The crypt', need: () => [...LISTENER,...DOORWAYS,'husk','chain','ep_waterpump','cistern_settle','cistern_alert',...V('uh1','uh2','uh3','nu_c_stop'),...V('u4b','u4c','u6','u7','u8b','u10','u15','ul','ur','uc','ux','uh1','uh2','uo1','uo2','us2','x3', 'pt', /^nu_c_/, /^n3u_c_/, /^h[lrbf]$/, 'dr_crypt_gate','da_near'), 'lw_crypt','lw_drip','lw_grit','lw_creak','lw_vault','ep_comms_static','ep_flood_amb','ep_waterpump','ep_valve_clunk','ep_platform_creak','ep_shutter','ns3_sluice_release','grind','husk','cistern_run','cistern_alert','cistern_settle','stone_names','bottle_roll','cistern_bolt0','cistern_bolt1','cistern_knock0','cistern_knock1','cistern_knock2','draft', 'drip0', 'drip1', 'slap0', 'slap1', 'slap2', 'trip', 'breath', 'heart', 'bump', 'bell1', 'captain_whistle', 'doorc', 'creak', 'clunk', 'chain', 'woosh', 'tapeon', 'tapehiss', 'mbox', 'mride', 'good','no','ok','cloth','glass','zin','zout', 'step0', 'step1', 'step2', 'step3', 'step4'], async go() {
   // A saturated, suffocating lower world. The first sound is real water
   // just below the feet; no generic suspense score over the loss of contact.
   PB.setRoom(.84,.38,1650,.018);put(0,0);await arrive('crypt-gallery',{rects:cryptGalleryRects});
@@ -3062,7 +3062,7 @@ SC.push({ name: 'The crypt', need: () => [...LISTENER,...DOORWAYS,'husk','safe_c
     fx('cistern_knock2',{...door,g:.45,rate:.94,mode:'poi'});await wait(1.23);
   }
   h.stop(.62);cryptBed.fade(.02,.3);water.fade(.06,.4);await wait(S.freed?.76:1.3);
-  // The way on, with nobody to help you: another of them, walking up and down between you and the ticking.
+  // The way on, with nobody to help you: another of them, walking up and down between you and the stairs.
   // If you left the door unlocked he is listening to what comes through it, not to you. If the sluice is open the floor is dry.
   W.on=false;
   await threeDoors({hint:'nr_three_doors',aid:'nr_three_doors'});
@@ -3070,7 +3070,7 @@ SC.push({ name: 'The crypt', need: () => [...LISTENER,...DOORWAYS,'husk','safe_c
     rects:[[-3.5,3.5,-11,2],[-11,-2,-14,-9],[-11,-7,-25,-13],[-9,5,-30,-23],[1,5,-39,-29]],
     zones:[{name:'Bone store',test:(x,z)=>z<-12&&x<-6.5,surface:'grit',stepWet:.12,room:[.42,.2,1500,.012]},{name:'Long ossuary',test:(x,z)=>z<-22,surface:world.sluiceOpened?'grit':'wet',stepWet:.6,room:[2.5,.55,1700,.045]},
       {name:'Foot of the stairs',test:()=>true,surface:'stone',stepWet:.35,room:[1.1,.34,2300,.02]}],
-    start:{x:0,z:.8},goal:{x:3,z:-37.4},sound:'safe_clock',soundGain:1.7,every:.92,
+    start:{x:0,z:.8},goal:{x:3,z:-37.4},sound:'chain',soundGain:1.9,every:1.7,   // the chain on the vault's gate, stirring in the draught down the stairs. The clock waits for the vault itself
     posts:[{x:-6,z:-25.5},{x:3,z:-25.5},{x:3,z:-29},{x:3,z:-25.5}],cover:{sound:'ep_waterpump',low:'ep_waterpump',x:-8,z:-27,on:[4.6,6],off:[3,4.4],g:1.7},
     inside:(x,z)=>z<-13&&z>-34,back:{x:-6,z:-11.4,h:0},hint:null,aid:'nu_c_stop',hearing:(S.freed?8:11)-(world.sluiceOpened?1.5:0),
     feet:['slap0','slap1','slap2'],tell:['cistern_settle'],turns:'cistern_alert',voice:{who:['uh2','uh3'],calm:'uh1'}});
@@ -3440,7 +3440,7 @@ SC.push({ name: 'The vault', need: () => [...LISTENER,...V('cv_1','cv_2','cv_3')
   // metal, no hint from behind until the first pin releases.
   // The dial is in a little steel room. The way in is behind you, to the right, and the archive is beyond the far wall.
   put(0,0);await stand([.64,.19,1800,.013],[-3.5,5,-4,6.2],{high:2.8,surface:'metal',rects:[[.5,2.5,6.2,7.2],[.5,6.5,7.2,19.5],[2,4,-5,-4],[-3,6,-26,-5]],
-    zones:[{name:'The way in',test:(x,z)=>z>6.2,surface:'stone',room:[1.2,.55,5600,.022]},{name:'Stone archive',test:(x,z)=>z<-4,surface:'stone',room:[.65,.3,2250,.03]}]});
+    zones:[{name:'The way in',test:(x,z)=>z>6.2,surface:'stone',room:[1.2,.55,5600,.022]},{name:'Stone archive',test:(x,z)=>z<-4,surface:'metal',room:[.65,.3,2250,.03]}]});
   fx('safe_grip',{fix:true,x:.14,z:-.68,y:-.25,g:.94,mode:'poi',wet:.06});await wait(.74);
   await say('nu_v_safe',null,{gap:.08});
   if(world.stopRing){
@@ -3512,13 +3512,13 @@ SC.push({ name: 'The vault', need: () => [...LISTENER,...V('cv_1','cv_2','cv_3')
   {const far=play('captain_whistle',{x:3,z:-24,g:1.2,ref:7,wet:.5,mode:'poi'});await wait(2.2);far.stop(.4);}
   await quietCrossing({
     rects:[[-3,3,-12,2],[-7,7,-31,-11],[6,11,-20,-15],[-12,-6,-27,-22],[2,5.5,-42,-30]],
-    zones:[{name:'Safe chamber',test:(x,z)=>z>-11,surface:'stone',stepWet:.35,room:[.84,.23,1950,.016]},{name:'Shelves',test:(x,z)=>Math.abs(x)>6.5,surface:'wood',stepWet:.12,room:[.4,.16,1900,.012]},
-      {name:'Stone archive',test:(x,z)=>z>-30.5,surface:'stone',stepWet:.85,room:[.65,.3,2250,.03]},{name:'Service passage',test:()=>true,surface:'metal',stepWet:.3,room:[.7,.36,4600,.012]}],
+    zones:[{name:'Safe chamber',test:(x,z)=>z>-11,surface:'metal',stepWet:.35,room:[.84,.23,1950,.016]},{name:'Shelves',test:(x,z)=>Math.abs(x)>6.5,surface:'wood',stepWet:.12,room:[.4,.16,1900,.012]},
+      {name:'Stone archive',test:(x,z)=>z>-30.5,surface:'metal',stepWet:.85,room:[.65,.3,2250,.03]},{name:'Service passage',test:()=>true,surface:'stone',stepWet:.3,room:[.7,.36,4600,.012]}],
     start:{x:0,z:.8},goal:{x:3.7,z:-40.4},sound:'ns6_hatch_locator',soundGain:1.3,every:4.6,
     posts:[{x:-5,z:-15},{x:5,z:-21},{x:-5,z:-28},{x:5,z:-21}],cover:{sound:'ep_factory',low:'ep_waterpump',x:9,z:-17,on:[5,6.6],off:[3.2,4.8],g:1.9},
     manners:['captain'],inside:(x,z)=>z<-9.5&&z>-33,back:{x:0,z:-6,h:0},hint:null,voice:{who:['cv_1','cv_2'],calm:'cv_3'}});
   // The hatch out. It hasn't been oiled, and somebody is on the other side of it.
-  await easeDoor({near:{room:[.7,.36,4600,.012],surface:'metal'},far:{room:[2.6,.5,2600,.05],surface:'stone',deep:16},posts:[{x:-3,z:-6},{x:3.2,z:-10}],
+  await easeDoor({near:{room:[.7,.36,4600,.012],surface:'stone'},far:{room:[2.6,.5,2600,.05],surface:'stone',deep:16},posts:[{x:-3,z:-6},{x:3.2,z:-10}],
     manners:['mutter_b','hum_b'],cover:{sound:'ep_waterpump',x:4,z:-8,g:2,on:[3.6,4.8],off:[2.8,3.8]},beyond:{sound:'ward_clock',x:-1.5,z:-11,g:.9}});
   play('captain_whistle',{fix:true,x:-.35,z:1.1,g:.73,ref:3,wet:.13,mode:'poi'});
   await wait(1.286);world.phase='complete';silence(.097);await wait(.42);
@@ -4508,7 +4508,7 @@ for(const id of ['nr_door_private','nr_price_help','nr_les_two','nr_les_four','n
 for(const id of ['da_near','nr_cover_train','nb_c_tap','nb_w10','nu_c_run','nr_shaft_echo','nr_shaft_hatch','epc_b27','nb_r05','nr_yard_guard','nb_r09','epc_t19'])PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*1.25);
 /* He is shouting across a yard, not talking, and a shout is far louder than talk. */
 for(const id of ['fn_beam','fn_water','fn_call1','fn_call2','fn_call3','fn_off'])PB.voiceTrim[id]=1.5;
-for(const [id,k] of Object.entries({da_f_chart1:1.26,sy_nb_w03:1.26,nf_charlie_leave:1.3,nr_works_cost:1.3,nb_w09:1.3,epbw23:1.25,x3:1.35,nr_slater_shaun:1.2,nm_arcade_arrival:1.2,nr_flood_blood:1.2,fi_nm_church_threshold:1.7,nr_owl_question:1.3,nr_door_password:1.2,epc_t11:1.4,epc_t12:1.4,nu_c_mother:.8,nu_c_husk_mum:.8,nu_c_tradeoff:.8,nu_c_choose:.8,nr_slater_nobody:1.4,nr_stall_lost:1.4,n4f_cap_mix:1.4,nr_stall_brother:1.7,nr_hand_back:1.3,nf_hand_scrape:1.3,nf_hand_ask:1.7,nf_charlie_stair:2.2,epc_h13:2.4,nr_flood_stuck:2.4,e2:1.5,nf_hand_rail:2.1,nf_hand_load:1.6,epc_h9:2.4,epc_h14:1.4,e4:1.8,epc_h17:1.3,n3f_hand_action:1.6,n3f_hand_reply:1.2,nf_hand_thirst:1.6,nf_hand_just:1.35,nf_hand_before:1.4,c2:1.25,nr_credit_full:1.2,c6:1.25}))PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*k);
+for(const [id,k] of Object.entries({da_f_chart1:1.59,sy_nb_w03:1.59,nf_charlie_leave:1.3,nr_works_cost:1.3,nb_w09:1.3,epbw23:1.25,x3:1.35,nr_slater_shaun:1.2,nm_arcade_arrival:1.4,nr_flood_blood:1.2,fi_nm_church_threshold:1.7,nr_owl_question:1.3,nr_door_password:1.2,epc_t11:1.4,epc_t12:1.4,nu_c_mother:.8,nu_c_husk_mum:.8,nu_c_tradeoff:.8,nu_c_choose:.8,nr_slater_nobody:1.4,nr_stall_lost:1.4,n4f_cap_mix:1.4,nr_stall_brother:1.7,nr_hand_back:1.3,nf_hand_scrape:1.3,nf_hand_ask:1.7,nf_charlie_stair:2.2,epc_h13:2.4,nr_flood_stuck:2.4,e2:1.5,nf_hand_rail:2.1,nf_hand_load:1.6,epc_h9:2.4,epc_h14:1.6,e4:1.8,epc_h17:1.3,n3f_hand_action:1.6,n3f_hand_reply:1.2,nf_hand_thirst:1.6,nf_hand_just:1.35,nf_hand_before:1.4,c2:1.25,nr_credit_full:1.2,c6:1.25}))PB.voiceTrim[id]=Math.min(2,(PB.voiceTrim[id]??1)*k);
 /* People raise their voices where it is loud, without thinking (the Lombard effect). Here by 1 to 3 dB. Only
    whoever is really there: a tape or a voice on the radio was spoken somewhere else. By chapter. */
 const RAISED={3:1.5,10:1.25,11:1.25,12:1.15,15:1.35,17:1.15};

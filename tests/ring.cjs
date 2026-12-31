@@ -13,10 +13,13 @@ phone(11,async({page,assert,mode})=>{
     const c=PB.ctx,code='registerProcessor("tap",class extends AudioWorkletProcessor{process([i]){if(i[0])this.port.postMessage([i[0].slice(),(i[1]||i[0]).slice(),currentTime]);return true}})';
     await c.audioWorklet.addModule(URL.createObjectURL(new Blob([code],{type:'text/javascript'})));
     const read=async n=>(await (await fetch('pb3d/'+n+'.json')).json()).rooms,index={...await read('echoes-ep2'),...await read('echoes-ep2-life')},clip='slap0',out=[];
-    PB.cancel();PB.silence(.05);await sleep(.5);await PB.need([clip]);PB.map=null;PB.state.map=null;
+    PB.cancel();PB.silence(.05);await sleep(.5);
+    // the first time a control comes up the world waits while it is explained, and nothing sounds until that is over
+    const taught=async()=>{for(let i=0;i<300&&PB.isFrozen();i++)await sleep(.1);if(PB.isFrozen())throw Error('the game never went on');};
+    await PB.need([clip]);PB.map=null;PB.state.map=null;
     for(const [name,[a,b,z0,z1],surface,room] of PLACES)for(const far of [2,8]){
       const options={rects:[[a,b,z0,z1]],zones:[{name,test:()=>true,surface,room}],brief:name+far};
-      Object.assign(PB.me,{x:0,z:1,h:0});await PB.acoustics.ready('ground-map',options);PB.acoustics.enter('ground-map',options);await sleep(1.2);
+      Object.assign(PB.me,{x:0,z:1,h:0});await PB.acoustics.ready('ground-map',options);PB.acoustics.enter('ground-map',options);await sleep(1.2);await taught();
       const tap=new AudioWorkletNode(c,'tap'),got=[];tap.port.onmessage=e=>got.push(e.data);PB.mixer.master.connect(tap);await sleep(.1);
       const at=c.currentTime;PB.play(clip,{x:0,z:1-far,g:1,ref:3,mode:'world'});await sleep(3.4);PB.mixer.master.disconnect(tap);
       // 500 Hz to 2 kHz, summed backwards, and how fast that falls once the clip itself is over

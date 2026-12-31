@@ -39,7 +39,7 @@ typedef int i4 __attribute__((vector_size(16)));
 #define TURN(a,b,c,d) { f4 l=__builtin_shufflevector(a,b,0,4,1,5),m=__builtin_shufflevector(a,b,2,6,3,7),n=__builtin_shufflevector(c,d,0,4,1,5),o=__builtin_shufflevector(c,d,2,6,3,7); a=__builtin_shufflevector(l,n,0,1,4,5); b=__builtin_shufflevector(l,n,2,3,6,7); c=__builtin_shufflevector(m,o,0,1,4,5); d=__builtin_shufflevector(m,o,2,3,6,7); }
 typedef struct { f4 lr,li,rr,ri; } Pz4;
 typedef struct { Pz4 v[32]; float l128, r128; } Pz; /* half-spectrum two-ear filter of one sound */
-typedef struct { int on, fresh, wr, idle, ver, fhver, erver, wvalid; unsigned int evalid_mask; float far, vel; int still, glide; int held, ci, hi; float lp1, lp2, p[5], sh[2][2], shz[2], dl[2]; float fx, fy, fz, fw, ft, fg[2][2]; float erx, ery, erz, eq[3], ewp[6], er[20], eair[20], ewfade[18]; float vis[6][3], see[6][3]; float h[2][2][B]; Pz c[2]; Echo e[NE]; } Src;
+typedef struct { int on, fresh, few, wr, idle, ver, fhver, erver, wvalid; unsigned int evalid_mask; float far, vel; int still, glide; int held, ci, hi; float lp1, lp2, p[5], sh[2][2], shz[2], dl[2]; float fx, fy, fz, fw, ft, fg[2][2]; float erx, ery, erz, eq[3], ewp[6], er[20], eair[20], ewfade[18]; float vis[6][3], see[6][3]; float h[2][2][B]; Pz c[2]; Echo e[NE]; } Src;
 typedef struct { float itd[EL][AZ], h[EL][AZ][T]; } Head;
 typedef struct { f4 a0,a1,d0,d1; } Sinc4;
 static Src S[NS]; static float rings[NS][3][RSZ]; static float sinc[SQ+1][SP]; static Sinc4 sinc4[SQ+1];
@@ -275,6 +275,7 @@ static void update_MR(void){
 }
 API void set_heading(float h){ cy=cosf(h); sy=sinf(h); update_MR(); ver++; geom_ver++; }          /* which way the listener faces inside the room, radians, to the right */
 API void set_order(int n){ order=n<0?0:n>18?18:n; ver++; }
+API void src_few(int i,int few){ if(i<0||i>=NS||S[i].few==few)return; S[i].few=few; S[i].ver=0; } /* only the walls themselves answer this sound, not the corners */
 API void set_head(float yaw,float pitch,float roll){                      /* tracked head on top of that: right, up, tilt to the right */
   float a=cosf(yaw),b=sinf(yaw),c=cosf(pitch),d=sinf(pitch),e=cosf(roll),f=sinf(roll);
   /* columns: the head's own right, up, back axes in the listener's frame; M is the inverse (transpose) */
@@ -939,7 +940,7 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
       memcpy(s->ewp,wp,sizeof wp);
       s->erver=geom_ver; s->erx=x; s->ery=y; s->erz=z; s->evalid_mask=0;
     }
-    int ne_calc=order>0?order:0;
+    const int most=s->few&&order>6?6:order; int ne_calc=most>0?most:0;
     unsigned int need_mask=ne_calc?((1u<<ne_calc)-1u):0u;
     int need_sphere=(echo>0&&ne_calc>0&&!hold&&(s->evalid_mask&need_mask)!=need_mask);
     float hq0=0,hq1=0,hq2=0, dh[6][3];
@@ -960,7 +961,7 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
         int k0=pair[i][0], k1=pair[i][1];
         float r=s->er[i];
         to=to_exact(base,fly,r,d,k_to);
-        g=i<order?echo*s->ewfade[i]:0;
+        g=i<most?echo*s->ewfade[i]:0;
         if(g!=0){
           c3[0]=wc[k0][0]; c3[1]=wc[k0][1]; c3[2]=wc[k0][2];
           if(k1>=0){
