@@ -1,0 +1,30 @@
+/* Does a room hold still while you turn your head, and does turning make a noise?
+   node turn.cjs PB3D_FOLDER OUT MAPS.json ECHOES   then   python3 turn.py OUT
+   First, drawn at once: a click 3 m off in every traced room, you off the middle, facing four ways, with the room kept by direction and with {turn:false}.
+   Then live (engines leave parts out when drawing): four steady notes while you turn slowly, fast and in jumps, walk, and while the sound walks. */
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),http=require('http'),fs=require('fs'),path=require('path');
+const [,,DIR,OUT,MAPS,ECHOES]=process.argv,W=JSON.parse(fs.readFileSync(MAPS));fs.mkdirSync(OUT,{recursive:true});
+const rooms=[],seen=new Set();for(const w of Object.values(W))for(const [n,r] of Object.entries(w.rooms)){const a=r.x[1]-r.x[0],b=r.z[1]-r.z[0];if(!r.echo||seen.has(r.echo)||Math.max(a,b)<6||Math.min(a,b)<2.5)continue;seen.add(r.echo);rooms.push({name:r.echo,world:{rooms:{[n]:r}},x:r.x,z:r.z})}
+const big=[...rooms].sort((a,b)=>(b.x[1]-b.x[0])*(b.z[1]-b.z[0])-(a.x[1]-a.x[0])*(a.z[1]-a.z[0])),some=[big[0],big[big.length>>1],big[big.length-1]];
+const still=rooms.flatMap(r=>[0,1,2,3].flatMap(h=>[true,false].map(turn=>({r,h,turn})))),live=some.flatMap(r=>['still','turn','spin','me','them'].flatMap(k=>[true,false].map(turn=>({r,k,turn}))));
+const type={'.js':'text/javascript','.wasm':'application/wasm'},srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','text/html');return r.end('<script src="pb3d/pb3d.js"></script><script src="pb3d/world.js"></script>')}
+ fs.readFile(path.join(DIR,decodeURIComponent(q.url.split('?')[0]).replace(/^\/pb3d/,'')),(e,b)=>{r.statusCode=e?404:200;r.setHeader('content-type',type[path.extname(q.url)]||'application/octet-stream');r.end(b)})}).listen(0,async()=>{
+ const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']}),open=async()=>{const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()==='error'&&console.log(m.text()));await p.goto('http://127.0.0.1:'+srv.address().port+'/');return p};
+ const pack=`const pack=O=>{const y=new Uint8Array(O.buffer);let o='';for(let i=0;i<y.length;i+=8192)o+=String.fromCharCode(...y.subarray(i,i+8192));return btoa(o)};`,rows=[];
+ const spread=async(list,n,f)=>{let i=0;await Promise.all([...Array(n)].map(async()=>{let p,c=0;while(i<list.length){const k=i++;if(c++%25===0){if(p)await p.close();p=await open()}try{await f(p,list[k],k)}catch(e){console.log(list[k].r.name,String(e).slice(0,200))}}await p?.close()}))};
+ await spread(still,4,async(p,{r,h,turn},i)=>{const a=await p.evaluate(async([r,h,turn,ECHOES,pack])=>{const pk=new Function(pack+'return pack')(),sr=48000,c=new OfflineAudioContext(2,sr*1.8,sr),w=await PBWorld.create(c,{push:0,barriers:0,turn});await PBWorld.echoes('pb3d/'+ECHOES);await w.prepare(r.world);w.load(r.world);
+   const [x,z]=[r.x,r.z],me={x:x[0]+Math.min(1.2,(x[1]-x[0])*.22),z:z[0]+(z[1]-z[0])*.5},it={x:me.x,z:Math.max(z[0]+.4,me.z-3)},k=c.createBuffer(1,480,sr);k.getChannelData(0)[0]=1;w.listener(me.x,me.z,h*Math.PI/2);w.frame(1/60);
+   for(let i=1;i<100;i++){const t=Math.round(i*sr/60/128)*128/sr;c.suspend(t).then(()=>{if(i===20)w.play(k,{x:it.x,z:it.z,ref:3});w.listener(me.x,me.z,h*Math.PI/2);w.frame(1/60);c.resume()})}
+   const t0=performance.now(),o=await c.startRendering(),ms=performance.now()-t0,l=o.getChannelData(0),q=o.getChannelData(1),O=new Float32Array(2*l.length);for(let i=0;i<l.length;i++){O[2*i]=l[i];O[2*i+1]=q[i]}return[pk(O),ms]},[r,h,turn,ECHOES,pack]);
+  fs.writeFileSync(`${OUT}/s${i}.f32`,Buffer.from(a[0],'base64'));rows.push({f:'s'+i,name:r.name,h,turn,ms:a[1]})});
+ await spread(live,3,async(p,{r,k,turn},i)=>{const a=await p.evaluate(async([r,k,turn,ECHOES,pack])=>{const pk=new Function(pack+'return pack')(),nap=s=>new Promise(r=>setTimeout(r,s*1000)),c=new AudioContext({sampleRate:48000});await c.resume();
+   await c.audioWorklet.addModule(URL.createObjectURL(new Blob([`registerProcessor('cap',class extends AudioWorkletProcessor{process([i]){this.n=Math.max((this.n??0)+128,currentFrame);const l=i[0];if(l)this.port.postMessage([this.n,l.slice(),(i[1]||l).slice()]);return true}})`],{type:'application/javascript'})));
+   const cap=new AudioWorkletNode(c,'cap',{channelCount:2,channelCountMode:'explicit'}),z=c.createGain(),got=[];z.gain.value=0;cap.connect(z);z.connect(c.destination);cap.port.onmessage=e=>got.push(e.data);
+   const w=await PBWorld.create(c,{out:cap,flat:cap,push:0,barriers:0,turn});await PBWorld.echoes('pb3d/'+ECHOES);await w.prepare(r.world);w.load(r.world);
+   const L=r.z[1]-r.z[0],mid=(r.z[0]+r.z[1])/2,X=r.x[1]-r.x[0],len=Math.min(8,L-1.2),me={x:r.x[0]+X*.3,z:k==='me'?mid-len/2:mid,h:0},it={x:r.x[0]+X*.75,z:k==='them'?mid-len/2:mid-Math.min(1.5,L/4)};w.listener(me.x,me.z,0);
+   const B=c.createBuffer(1,48000,48000),y=B.getChannelData(0);for(let i=0;i<48000;i++)y[i]=[331,997,2503,5003].reduce((s,f,j)=>s+.05*Math.sin(2*Math.PI*f*i/48000+j),0);
+   let t0=null;const id=setInterval(()=>{const s=t0===null?0:Math.max(0,c.currentTime-t0-2),u=Math.min(1,s*1.4/len);if(k==='me')me.z=mid-len/2+len*u;if(k==='them')it.z=mid-len/2+len*u;if(k==='turn')me.h=Math.sin(s*1.5);if(k==='spin')me.h=1.6*Math.sin(s*4);w.listener(me.x,me.z,me.h);w.frame(1/60)},16);
+   await nap(.5);w.play(B,{loop:true,follow:it,x:it.x,z:it.z,y:1.4,g:1,ref:1});t0=c.currentTime;await nap(8.6);const F=got[0][0],N=Math.round(8.4*48000),S=Math.round(t0*48000),O=new Float32Array(2*N);let heard=0;for(const [f,l,q] of got)for(let i=0;i<128;i++){const n=f+i-S;if(n>=0&&n<N){O[2*n]=l[i];O[2*n+1]=q[i];heard++}}
+   clearInterval(id);await c.close();return[pk(O),heard/N]},[r,k,turn,ECHOES,pack]);
+  fs.writeFileSync(`${OUT}/l${i}.f32`,Buffer.from(a[0],'base64'));rows.push({f:'l'+i,name:r.name,k,turn,heard:a[1]})});
+ fs.writeFileSync(OUT+'/rows.json',JSON.stringify(rows));console.log(rows.length+' of '+(still.length+live.length));await b.close();srv.close()});
