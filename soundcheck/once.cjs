@@ -9,7 +9,7 @@ const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','
  const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});let bad=0,n=0;const all={};
  for(const j of pick){const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://127.0.0.1:'+srv.address().port+'/');
   try{const rows=await p.evaluate(async({j,ECHOES,PUSH,LEN,LATER})=>{const nap=s=>new Promise(r=>setTimeout(r,s*1000)),c=new AudioContext({sampleRate:48000});await c.resume();if(ECHOES!=='-')await PBWorld.echoes('pb3d/'+ECHOES);
-    /* each piece says when it was heard: a busy page can skip some */const code=`registerProcessor('cap',class extends AudioWorkletProcessor{process([i]){const l=i[0];this.n=(this.n??currentFrame-128)+128;if(l)this.port.postMessage([this.n,l.slice(),(i[1]||l).slice()]);return true}})`;
+    /* each piece says when it was heard: a busy page can skip some */const code=`registerProcessor('cap',class extends AudioWorkletProcessor{process([i]){const l=i[0];this.n=Math.max((this.n??0)+128,currentFrame);if(l)this.port.postMessage([this.n,l.slice(),(i[1]||l).slice()]);return true}})`;
     await c.audioWorklet.addModule(URL.createObjectURL(new Blob([code],{type:'application/javascript'})));const rows=[];
     for(const mine of [true,false,'click'])for(const len of mine==='click'?[.02]:LEN){const row={mine,len};for(const ahead of [0,.15]){
       const cap=new AudioWorkletNode(c,'cap',{outputChannelCount:[2],channelCount:2,channelCountMode:'explicit'}),z=c.createGain(),got=[];let t0=null;z.gain.value=0;cap.connect(z);z.connect(c.destination);cap.port.onmessage=({data})=>got.push(data);
