@@ -1,10 +1,14 @@
+# Version 1.23.0 (31 December 2026)
+
+- **Acoustic engine 2.67.** A room's echo changes with every step you take and as you turn, as it does in a real room.
+- No event, choice or ending has changed.
+
 # Version 1.22.0 (31 December 2026)
 
 - **The archive under the church is a low strongroom full of files**, not a second church. It rang for 1.5 seconds and now rings for 0.65 (`handover/life-rooms-6.json`), and it no longer has a church's hum laid over it, or thuds from beyond the walls.
 - **The vault has a machine of its own.** The noise that hides your steps there was the crypt's water pump, so the two places sounded alike. It's now the machine that keeps the vault's papers dry, a real compressor recording (CC0, KingBowser, Freesound 253628), and the tunnels after it have moving air in place of the crypt's drips.
 - **Your own steps no longer flutter.** On Standard, the ceiling's echo of each step came 4 thousandths of a second late, as if your ears were at your feet.
 - **The service passage's door has its own traced room**, the last one that still made up its echo on either way through.
-- **Acoustic engine 2.67.** A room's echo changes with every step you take and as you turn, as it does in a real room.
 - **Acoustic engine 2.64.** Two rooms that share a doorway fill each other as fast as in life, and a traced room gives its neighbours what it really has. Rooms several openings away are as loud as they would be, steps and bells ring a traced room with their own bass and treble, and it takes less computing. It also has what 2.58 brought: Echoes off walls stay smooth as you turn and walk, heads have true bass, a door that has moved no longer costs sounds next door their first bounces, and the walls get less of a voice's treble, as a mouth throws it forwards. It also has what 2.54.1 brought: Traced rooms are exactly as loud as they were worked out, which brings small soft rooms up most. A door standing open lets a room's ring out, and more of it comes in from next door. The game now tells the engine each turn what is sounding and where (`told` in `pb3d/world-ep2.js`).
 - **The vault has a steel floor** in the archive and round the safe, and its clock is heard nowhere before it. The way on out of the crypt is marked by the chain on the vault's gate, stirring in the draught.
 - **Four lines are a little louder:** the pressure chart, what to do when the pipe whistles or knocks, the arrival at the arcade, and one of Little brother's beside the siren.
