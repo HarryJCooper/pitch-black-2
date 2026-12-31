@@ -662,7 +662,7 @@ typedef struct {
 typedef struct {
   int used;
   int room;
-  int mine;
+  int mine, seat;   /* seat: 1 + its Seat, if it has one */
   uint16_t moving;
   unsigned char dirty_coef, dirty_pan, bq_nz[2], queued;
   double tgt[10];
@@ -688,6 +688,7 @@ typedef struct {
 static BandQueue g_bq;
 static void flush_band_queue(void);
 
+#define DR_H 384     /* the longest a start or a sound in it can be held back, and a little over */
 typedef struct {
   int used;
   size_t bytes, bytes_H, bytes_F, bytes_io, bytes_work;
@@ -703,11 +704,14 @@ typedef struct {
   NearRoom *near;
   size_t near_bytes;
   int loaded_any;
+  /* how late each of the four starts gets the sound, in samples: now and where that is going (room_drift). hist: the last of what each input was, for in, V and D */
+  int drift; float late_now[4], late_by[4], late_to[4], hist[10][DR_H]; unsigned char hist_nz[10];
 } Room;
 
 static Room rooms[MAX_ROOMS];
 static int l_who = -1;   /* the room part way through loading a long piece */
 
+static int is_block_nonzero_n(const float *x, int n) { for (int i = 0; i < n; i++) if (x[i] != 0) return 1; return 0; }
 static int is_block_nonzero(const float *x) {
   f4 acc = {0, 0, 0, 0};
   for (int n = 0; n < B; n += 4) { f4 v = L4(x + n); acc += v * v; }
@@ -1713,6 +1717,99 @@ API void sound_set(int s, int which, float value, int snap) {
   else if (which == 3) sn->dirty_pan |= 2;
 }
 
+static inline f4 splat4(float x) {
+  return (f4){x, x, x, x};
+}
+
+/* ---- The way a ring changes with every step. In a room sound comes from everywhere, and as you walk it gets to you sooner from ahead and later from behind, so what adds up at one place cancels a hand's
+   width on. The four starts each stand for sound from some direction, and each is made as much sooner or later as it would be from there. In 41 places 5 cm apart in a real room the ring at 2 kHz has nothing in
+   common with itself 5 cm on. It goes into the inputs, so whatever rings already stays as it was ---- */
+#define DR_T 12
+#define DR_P 128
+static _Alignas(16) float dr_k[DR_P + 1][DR_T]; static int dr_made;
+static double dr_i0(double x) { double t = 1, s = 1; for (int k = 1; k < 24; k++) { t *= x * x / (4.0 * k * k); s += t; } return s; }
+static void dr_make(void) {
+  if (dr_made) return; dr_made = 1;
+  for (int p = 0; p <= DR_P; p++) { double sum = 0; for (int k = 0; k < DR_T; k++) {
+    double u = k - (DR_T / 2 - 1) - (double)p / DR_P, w = u / (DR_T / 2), v = fabs(w) >= 1 ? 1 / dr_i0(5) : dr_i0(5 * sqrt(1 - w * w)) / dr_i0(5), q = M_PI * u;
+    dr_k[p][k] = (float)(v * (fabs(q) < 1e-9 ? 1 : sin(q) / q)); sum += dr_k[p][k]; }
+    for (int k = 0; k < DR_T; k++) dr_k[p][k] /= (float)sum; }
+}
+/* four delays in samples, 6 to 57. A room that is still gets them at once */
+API void room_drift(int id, float a, float b, float c, float d) {
+  if (id < 0 || id >= MAX_ROOMS || !rooms[id].used) return;
+  Room *r = &rooms[id]; const float v[4] = {a, b, c, d}; dr_make();
+  for (int i = 0; i < 4; i++) { r->late_to[i] = v[i] < 6 ? 6 : v[i] > DR_H - 7 ? DR_H - 7 : v[i]; if (!r->drift || r->asleep) r->late_now[i] = r->late_by[i] = r->late_to[i]; }
+  r->drift = 1;
+}
+/* y gets b, read d0 to d1 samples late, times g0 to g1. b: the last DR_H samples and then this block. A whole number of samples that stays put needs no working out */
+static void dr_add(float *y, const float *b, float d0, float d1, float g0, float g1) {
+  const float gs = (g1 - g0) / B; const f4 up = splat4(4 * gs); f4 g = {g0 + gs, g0 + 2 * gs, g0 + 3 * gs, g0 + 4 * gs};
+  if (d0 == d1 && d0 == (int)d0) { const float *s = b + DR_H - (int)d0; for (int n = 0; n < B; n += 4) { S4(y + n, L4(y + n) + g * L4(s + n)); g += up; } return; }
+  const float step = (d1 - d0) / B; float d = d0;
+  for (int n = 0; n < B; n++) {
+    d += step; const float at = DR_H + n - d; const int i = (int)at; const float f = (at - i) * DR_P; const int p = (int)f; const f4 u = splat4(f - p);
+    const float *k = dr_k[p], *q = dr_k[p + 1], *s = b + i - (DR_T / 2 - 1);
+    f4 v = {0, 0, 0, 0}; for (int j = 0; j < DR_T; j += 4) v += (L4(k + j) + u * (L4(q + j) - L4(k + j))) * L4(s + j);
+    y[n] += (g0 + gs * (n + 1)) * (v[0] + v[1] + v[2] + v[3]);
+  }
+}
+/* x behind what came before it. Whether there is anything in either */
+static int dr_join(float *b, const float *x, float *hist, unsigned char *nz) {
+  const int on = is_block_nonzero(x); if (!on && !*nz) return 0;
+  memcpy(b, hist, DR_H * sizeof(float)); memcpy(b + DR_H, x, B * sizeof(float));
+  memcpy(hist, b + B, DR_H * sizeof(float)); *nz = (unsigned char)is_block_nonzero_n(hist, DR_H); return 1;
+}
+static int dr_run(float *x, float *hist, unsigned char *nz, float d0, float d1) {
+  _Alignas(16) float b[DR_H + B + 16]; if (!dr_join(b, x, hist, nz)) return 0;
+  memset(x, 0, B * sizeof(float)); dr_add(x, b, d0, d1, 1, 1); return 1;
+}
+/* over some 30 ms, evenly, or the sixty steps a second of a game are heard as a buzz round a steady note */
+static inline float dr_glide(float now, float *by, float to) { *by += .1f * (to - *by); return fabsf(to - now) < .01f && fabsf(to - *by) < .01f ? to : now + .1f * (*by - now); }
+static void drift(Room *r) {
+  NearRoom *nr = r->near; if (nr && g_bq.cnt) flush_band_queue();
+  for (int i = 0; i < 4; i++) {
+    const float d0 = r->late_now[i], d1 = dr_glide(d0, &r->late_by[i], r->late_to[i]);
+    if (r->len[i] > 0) dr_run(in + i * B, r->hist[i], &r->hist_nz[i], d0, d1);
+    if (nr) { if (dr_run(nr->bus_v[i], r->hist[4 + i], &r->hist_nz[4 + i], d0, d1)) nr->bus_dirty |= 1 << i;
+      if (i < 2 && dr_run(nr->bus_d[i], r->hist[8 + i], &r->hist_nz[8 + i], d0, d1)) nr->bus_dirty |= 1 << (4 + i); }
+    r->late_now[i] = d1;
+  }
+}
+
+/* ---- A sound's own place in a room's four starts: how loud it is in each, and how late, by where it stands, as its echo changes with its steps just as with yours. Its first answer (NearSound) goes the same way */
+typedef struct { int used, moves; float g0[4], g1[4], to[4], d0[4], d1[4], by[4], late[4], k, hx[DR_H], hu[DR_H], hd[DR_H]; unsigned char nx, nu, nd; } Seat;
+static Seat seats[MAX_SOUNDS];
+API int seat_open(int sr_hz) {
+  for (int i = 0; i < MAX_SOUNDS; i++) if (!seats[i].used) { Seat *t = &seats[i]; memset(t, 0, sizeof(*t)); dr_make(); t->used = 1; t->k = 1 - expf(-(float)B / ((float)NEAR_TAU * sr_hz)); for (int c = 0; c < 4; c++) t->d0[c] = t->d1[c] = t->by[c] = t->late[c] = 32; return i; }
+  return -1;
+}
+API void seat_close(int i) { if (i >= 0 && i < MAX_SOUNDS) { if (g_bq.cnt) flush_band_queue(); memset(&seats[i], 0, sizeof(Seat)); } }
+/* which: 0 to 3 how loud in each, 4 to 7 how late, in samples, 6 to DR_H - 7 */
+API void seat_set(int i, int which, float v, int snap) {
+  if (i < 0 || i >= MAX_SOUNDS || !seats[i].used || which < 0 || which > 7) return; Seat *t = &seats[i];
+  if (which < 4) { t->to[which] = v; if (snap) t->g0[which] = t->g1[which] = v; }
+  else { const int c = which - 4; t->late[c] = v < 6 ? 6 : v > DR_H - 7 ? DR_H - 7 : v; if (snap) t->d0[c] = t->d1[c] = t->by[c] = t->late[c]; }
+}
+static void seat_add(Seat *t, const float *x, float *hist, unsigned char *nz, float *y0, float *y1, float *y2, float *y3) {
+  _Alignas(16) float b[DR_H + B + 16]; if (!dr_join(b, x, hist, nz)) return; float *y[4] = {y0, y1, y2, y3};
+  for (int c = 0; c < 4; c++) if (y[c] && (t->g0[c] != 0 || t->g1[c] != 0)) dr_add(y[c], b, t->d0[c], t->d1[c], t->g0[c], t->g1[c]);
+}
+/* the sound in n_in goes into the room whose turn it is, before room_run. First of all that is done for it in a block */
+API void seat_run(int i, int silent) {
+  if (i < 0 || i >= MAX_SOUNDS || !seats[i].used) return; Seat *t = &seats[i];
+  for (int c = 0; c < 4; c++) { t->d0[c] = t->d1[c]; t->d1[c] = dr_glide(t->d0[c], &t->by[c], t->late[c]); t->g0[c] = t->g1[c]; const float gap = t->to[c] - t->g0[c]; t->g1[c] = fabsf(gap) < 1e-6f ? t->to[c] : t->g0[c] + t->k * gap; }
+  if (silent) memset(n_in, 0, sizeof(n_in));
+  seat_add(t, n_in, t->hx, &t->nx, in, in + B, in + 2 * B, in + 3 * B);
+}
+/* u: its answer. first: of your own, what the first 20 ms get on top */
+static void seat_answer(NearSound *sn, const float *u, const float *first, NearRoom *nr) {
+  Seat *t = &seats[sn->seat - 1]; seat_add(t, u, t->hu, &t->nu, nr->bus_v[0], nr->bus_v[1], nr->bus_v[2], nr->bus_v[3]); nr->bus_dirty |= 0x0F;
+  if (first) { seat_add(t, first, t->hd, &t->nd, nr->bus_d[0], nr->bus_d[1], 0, 0); nr->bus_dirty |= 0x30; }
+}
+/* and its first answer goes the way it goes itself */
+API void sound_seat(int s, int seat) { if (s >= 0 && s < MAX_SOUNDS && n_sounds[s].used && seat >= 0 && seat < MAX_SOUNDS) n_sounds[s].seat = seat + 1; }
+
 /* Fast inline 10^(db/40) = 2^(db * log2(10)/40), relative error < 1e-11 (>220 dB), no libm call */
 static inline double fast_pow10_40(double db) {
   double x = db * 0.08304820237218405869; /* log2(10) / 40 */
@@ -1821,9 +1918,6 @@ static inline int flush_bq(NearBiquad *q) {
   return 1;
 }
 
-static inline f4 splat4(float x) {
-  return (f4){x, x, x, x};
-}
 
 /* Equal-power mono panner cos/sin for 4 pan values in [-1, 1], accurate to < 2e-8 (>150 dB) */
 static inline void pan_sincos4(f4 p, f4 *oc, f4 *os) {
@@ -2053,7 +2147,7 @@ static void flush_band_queue(void) {
     NearSound *s0 = &n_sounds[g_bq.sid[0]], *s1 = &n_sounds[g_bq.sid[1]];
     NearSound *s2 = &n_sounds[g_bq.sid[2]], *s3 = &n_sounds[g_bq.sid[3]];
     int r0 = s0->room;
-    if (!s0->mine && !s1->mine && !s2->mine && !s3->mine &&
+    if (!s0->seat && !s1->seat && !s2->seat && !s3->seat && !s0->mine && !s1->mine && !s2->mine && !s3->mine &&
         s1->room == r0 && s2->room == r0 && s3->room == r0 &&
         !((s0->moving | s1->moving | s2->moving | s3->moving) & 0x4Fu) &&
         !(g_bq.silent[0] | g_bq.silent[1] | g_bq.silent[2] | g_bq.silent[3])) {
@@ -2121,6 +2215,7 @@ static void flush_band_queue(void) {
       }
     }
 
+    if (sn->seat && !sn->mine) { seat_answer(sn, u0, 0, nr); L += 1; continue; }
     int g0_mov = (mov & (1u << 0)) != 0;
     int p0_mov = (mov & (1u << 1)) != 0;
     if (!p0_mov && (sn->dirty_pan & 1)) {
@@ -2191,6 +2286,7 @@ static void flush_band_queue(void) {
         }
       }
       for (int n = 0; n < B; n += 4) S4(u0 + n, L4(u0 + n) - L4(u1 + n));
+      if (sn->seat) { seat_answer(sn, u1, u0, nr); L += 2; continue; }
 
       if (!g0_mov && !p0_mov) {
         float g0 = (float)sn->tgt[0];
@@ -2237,6 +2333,7 @@ API void sound_run(int s, int silent) {
 
   /* Fast path: silent sound whose biquad filters have already rung out */
   if (silent && !sn->bq_nz[0] && (!sn->mine || !sn->bq_nz[1])) {
+    if (sn->seat && (seats[sn->seat - 1].nu || seats[sn->seat - 1].nd)) { static const float none[B]; seat_answer(sn, none, sn->mine ? none : 0, nr); }
     uint16_t mov = sn->moving;
     if (mov) {
       double decay128 = nr->decay128;
@@ -2859,6 +2956,7 @@ API int room_run(int id) {
     return 0;
   }
   Room *r = &rooms[id];
+  if (r->drift) drift(r);
   int nz_mask = 0;
   for (int c = 0; c < 5; c++) {
     if (r->len[c] > 0 && is_block_nonzero(in + c * B)) nz_mask |= (1 << c);

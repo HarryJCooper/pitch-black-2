@@ -382,7 +382,7 @@
       const q=placeOf(s,st),at=spotOf(world,room,q),put=(a,p,i)=>{world.set(a.gain,at[2*i],snap);world.set(p.pan,at[2*i+1],snap);};
       send.spot.forEach(([a,p],i)=>put(a,p,i));for(const [a,p,i] of send.also||[])put(a,p,i);
       /* what stands about the spot answers first: more in a corner, less in the open. Not for what has no spot: steady sounds and the phone */
-      if(send.said)world.room(room).tell(send,0,send.whose?at.slice(0,2):at,snap);
+      if(send.said)world.room(room).tell(send,0,send.whose&&!send.whole?at.slice(0,2):at,snap);
       if((send.near||send.said)&&s.mode!=='bed'&&!phone(s)&&(q||send.mine)){const o=q||world.ear;world.room(room).stand(send,o.x,o.z,q?q.len??7:0,snap);}
     }
     /* told all of that before it starts: only then does the room's player get its wire */
