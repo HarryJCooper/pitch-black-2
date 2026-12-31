@@ -725,7 +725,7 @@ class Src {
       const h=typeof this.facing==='object'?this.facing.facing:this.facing;
       if(Number.isFinite(h)){const dx=PB.me.x-this.x,dz=PB.me.z-this.z,l=Math.hypot(dx,dz)||1,q=Math.acos(clamp((dx*Math.sin(h)-dz*Math.cos(h))/l,-1,1))/Math.PI*4,i=Math.min(3,Math.floor(q)),at=a=>a[i]+(a[i+1]-a[i])*(q-i);
         const need=this.voiceLane==='script'||this.voiceLane==='hint'?(life?1:.5):1;
-        g*=Math.pow(10,-at([0,.2,0,6.2,6.2])*need/20);f=Math.min(f,20000*Math.pow(2,-at([0,2.1,5.8,13.2,15.4])*need/5));}
+        g*=Math.pow(10,-at([0,.8,1.6,6.8,6.8])*need/20);f=Math.min(f,20000*Math.pow(2,-at([0,1.8,5.8,12.8,17])*need/5));}
     }
     if(this.voiceLane==='ambient')duck*=1-.83*PB.give;
     if (this.loop && !(this.mode==='poi'&&CRITICAL.has(this.n)) && this.priority!=='critical') duck *= 1 - .74 * PB.give;

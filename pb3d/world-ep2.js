@@ -366,14 +366,42 @@
   const isRound=s=>!s.voiceRole&&!s.radio&&s.mode!=='bed'&&(!!s.ownFoot||ROUND.test(s.asset||s.n));
   /* the engine's own figures (`sent` in world.js): a made-up ring, a traced one, and a traced one whose bass is its own (2.62) */
   function into(s,st,room){
-    if(!isRound(s))return s.input;
+    const from=st.notes?.main||s.input;if(!isRound(s))return from;
     const c=world.ctx,told=!!room?.real&&PBSpace.TOLD.has(room.echo),k=told?PBSpace.bassy(room)?'deep':'told':'made',all=st.whole||={};
     if(!all[k]){
-      const g=held(c.createGain()),f=slow(held(c.createBiquadFilter()));f.type='highshelf';f.frequency.value=told?3440:2500;f.gain.value=told?3.73:4.2;g.gain.value=told?1.027:1.1;s.input.connect(g);
+      const g=held(c.createGain()),f=slow(held(c.createBiquadFilter()));f.type='highshelf';f.frequency.value=told?3440:2500;f.gain.value=told?3.73:4.2;g.gain.value=told?1.027:1.1;from.connect(g);
       const b=k==='deep'?slow(held(c.createBiquadFilter())):null;if(b){b.type='lowshelf';b.frequency.value=426;b.gain.value=-2.36;g.connect(b);b.connect(f);}else g.connect(f);
       all[k]={f,g,b};
     }
     return all[k].f;
+  }
+  /* Below its limit a room answers in separate notes, each strong in some places and gone in others, so the bass changes as you
+     walk about. The engine plays them (`split` and `deep` in world.js), and everything else takes only what is above. Both are
+     worked out by the engine's own sums, on an object that stands in for one of its sounds. */
+  let voiceSum=null;
+  function notes(s,st){
+    if(st.notes!==undefined)return st.notes;
+    st.notes=null;
+    if(!world.low||world.light||!s.lp||s.mode==='bed'||s.mode==='self'||s.mode==='music'||phone(s))return null;
+    if(!voiceSum){const still=world.play(world.ctx.createBuffer(1,64,world.ctx.sampleRate),{x:world.ear.x,z:world.ear.z,g:0});voiceSum=Object.getPrototypeOf(still);still.end();}
+    const it={w:world,level:s.input,wet:1,echo:1,y:1.6,lp:s.lp},main=voiceSum.split.call(it);
+    if(!it.halves)return null;
+    it.main=main;main.connect(s.lp);s.input.disconnect(s.lp);joined.add(s);
+    return st.notes=it;
+  }
+  function unnote(s,st){
+    const it=st.notes;st.notes=undefined;if(!it)return;
+    /* the sound may go on without us, as when the place is left: then it is whole again */
+    if(!s.dead&&s.input===it.level&&s.lp===it.lp)try{it.level.connect(it.lp);}catch{}
+    const o=it.halves;for(const n of [o.pass,o.cuts?.[0],o.cuts?.[2]])if(n)try{it.level.disconnect(n);}catch{}
+    voiceSum.unsplit.call(it);try{it.main.disconnect();}catch{}
+  }
+  function strike(s,st,g,q,snap){
+    const it=notes(s,st);if(!it)return;
+    /* listening hard to one side is not something a room does: it works on the sound as it was */
+    if(!q||PB.zoom>.05)g=0;
+    if(q)it.y=s.ownFoot||s.footResidue?.1:Math.max(.05,1.6+(s.y||0));
+    voiceSum.deep.call(it,g,q||world.ear,snap);
   }
   function feed(s,st,room,g,cut,snap){
     let send=st.sends.get(room);
@@ -406,25 +434,30 @@
       const st=state(s),here=world.here;
       if(s.pan?.echo)world.set(s.pan.echo,here?.soft??1,snap);
       let g=s.g*s.trim*(s.duck??1)*(s.power??strength(s,s.fix?Math.hypot(s.x,s.z):4));
+      const whole=phone(s)?0:g*(s.placeGain??1)*(s.mode==='world'||s.voiceLane==='ambient'?level.ambience*level.focus:1);   /* for the room's notes, which are the sound itself as well as its echo */
       if(phone(s))g*=.04;
       else if(s.voiceLane&&s.voiceLane!=='ambient')g*=1-.42*level.clarity;
       if(s.mode==='world'||s.mode==='bed'||s.voiceLane==='ambient')g*=level.ambience*level.focus;
       if(own(s)||phone(s)||place.direct?.(s)||!st.at){
+        strike(s,st,whole,place.direct?.(s)||s.storey?null:s.ownFoot||s.footResidue?world.ear:s.fix?where(s):null,snap);
         feed(s,st,here,s.mode==='bed'?0:s.mode==='self'?g*.3/s.power:g,20000,snap);
         if(own(s))mirrors(s,st,s.mode==='self'?g*.3/s.power:g,null,snap);
         for(const room of st.sends.keys())if(room!==here)feed(s,st,room,0,20000);
         return true;
       }
       const a=st.at,home=a.home;
+      strike(s,st,whole,home===a.here&&a.air&&!s.storey?where(s):null,snap);
+      /* what comes from a mouth, or a horn, goes mostly forwards, so the room gets less of it than of what sounds all ways (2.71) */
+      const sent=!isRound(s)&&(home.own_out??home.out)===PBSpace.OUT?g*.84:g;
       {const p=a.air;if(p)mirrors(s,st,home===a.here||p.seen!==false?g*db(Math.max(0,(p.loss[0]+p.loss[1])/2))*(p.seen===false?Math.min(1,1/Math.max(1,p.len-Math.hypot(p.x-world.ear.x,p.z-world.ear.z))):1):0,p.seen===false?p:where(s),snap);}
       const inside=home===a.here||world.shares.get(home)>0||world.spill(home)||a.into>1e-3;
-      feed(s,st,home,inside?g*a.far:0,20000,snap);
+      feed(s,st,home,inside?sent*a.far:0,20000,snap);
       /* the room you are in rings with what got through to it, not with what was said */
       if(home!==a.here){const shut=[0,1,2].map(i=>(a.air?.doors||[]).reduce((u,d)=>u+d.loss[i],0));   /* what comes through a doorway comes every way, so a corner takes nothing from it and only a shut door does */
         const least=Math.max(0,Math.min(shut[0],shut[1]));st.passed={by:db(least)/db(shut[1]),dull:shut[2]-shut[1],much:(g*a.far)**2,home};
         if(snap&&world.space.doors.length)world.ensureCoupled(home,{...told(s,st),ended:false});
         /* where the engine already lets the ring of the room it is in through to here, only what comes straight in is added */
-        feed(s,st,a.here,g*a.far*(world.isCoupled(home,a.here)?a.intoDirect??0:a.into)*db(Math.max(0,Math.min(shut[0],shut[1]))),cutoff(shut),snap);}
+        feed(s,st,a.here,sent*a.far*(world.isCoupled(home,a.here)?a.intoDirect??0:a.into)*db(Math.max(0,Math.min(shut[0],shut[1]))),cutoff(shut),snap);}
       for(const room of st.sends.keys())if(room!==home&&room!==a.here)feed(s,st,room,0,20000);
     }catch(error){failed(error);}
     return !!world;
@@ -445,7 +478,7 @@
     if(!st.mirror){
       if(g<.02)return;
       const c=w.ctx;st.mirror=[...Array(6)].map(()=>{const d=held(c.createDelay(.4)),lp=slow(held(c.createBiquadFilter())),m={d,lp,g:held(c.createGain()),to:new Map()};
-        lp.type='highshelf';lp.frequency.value=2200;m.g.gain.value=0;s.input.connect(d);d.connect(lp);lp.connect(m.g);return m;});snap=true;joined.add(s);
+        lp.type='highshelf';lp.frequency.value=2200;m.g.gain.value=0;(st.notes?.main||s.input).connect(d);d.connect(lp);lp.connect(m.g);return m;});snap=true;joined.add(s);
     }
     const e=w.ear,cos=Math.cos(e.h),sin=Math.sin(e.h),dx=p.x-e.x,dz=p.z-e.z,dy=y-(e.y??1.6),D=mine?Math.abs(dy):Math.hypot(dx,dz,dy),S=w.sides||[['x',-1],['x',1],['z',-1],['z',1]].map(([ax,k],i)=>({ax,at:e[ax]+k*v[i]})),high=w.here.high,ring=w.ring();
     st.mirror.forEach((m,i)=>{
@@ -459,17 +492,19 @@
         if(!n){if(to<.02)continue;n=held(w.ctx.createGain());n.gain.value=0;m.g.connect(n);n.connect(ring[j]);m.to.set(j,n);w.set(n.gain,to,snap);}else w.set(n.gain,to,snap);}
     });
   }
-  function unmirror(st){for(const m of st.mirror||[]){try{st.input.disconnect(m.d);}catch{}for(const n of [m.d,m.lp,m.g,...m.to.values()])n.disconnect();}st.mirror=null;}
+  function unmirror(st){for(const m of st.mirror||[]){try{(st.notes?.main||st.input).disconnect(m.d);}catch{}for(const n of [m.d,m.lp,m.g,...m.to.values()])n.disconnect();}st.mirror=null;}
   const join=(s,device)=>{if(world)send(s,device,true);};
   function end(s){
     const st=states.get(s);joined.delete(s);if(!st)return;states.delete(s);
     if(s.pan?.echo&&!s.dead&&world)world.set(s.pan.echo,1);
     for(const gain of st.sends.values()){try{gain.from.disconnect(gain.lp);}catch{}gain.lp.disconnect();gain.disconnect();gain.spot?.forEach(l=>l.forEach(n=>n.disconnect()));}
     unmirror(st);
-    for(const {f,g,b} of Object.values(st.whole||{})){try{st.input.disconnect(g);}catch{}g.disconnect();b?.disconnect();f.disconnect();}
+    for(const {f,g,b} of Object.values(st.whole||{})){try{(st.notes?.main||st.input).disconnect(g);}catch{}g.disconnect();b?.disconnect();f.disconnect();}
+    unnote(s,st);
   }
   function quiet(s,secs){
     if(!world)return;
+    const low=states.get(s)?.notes?.halves.low;if(low){const t=world.ctx.currentTime;low.gain.cancelScheduledValues(t);low.gain.setTargetAtTime(0,t,Math.max(.003,secs/3));low.gain.want=0;}
     for(const gain of states.get(s)?.sends.values()||[]){const t=world.ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setTargetAtTime(0,t,Math.max(.003,secs/3));gain.gain.want=0;}
   }
   /* 30 times a second, before the sounds are placed */

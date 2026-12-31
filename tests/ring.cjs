@@ -24,7 +24,7 @@ phone(11,async({page,assert,mode})=>{
       const at=c.currentTime;PB.play(clip,{x:0,z:1-far,g:1,ref:3,mode:'world'});await sleep(3.4);PB.mixer.master.disconnect(tap);
       // 500 Hz to 2 kHz, summed backwards, and how fast that falls once the clip itself is over
       const all=got.filter(g=>g[2]>=at),n=all.length*128,sr=c.sampleRate,e=new Float64Array(n);
-      for(const ear of [0,1]){let l=0,h=0;const kl=1-Math.exp(-2*Math.PI*2000/sr),kh=1-Math.exp(-2*Math.PI*500/sr);for(let i=0;i<n;i++){const v=all[i>>7][ear][i&127];l+=kl*(v-l);h+=kh*(l-h);e[i]+=(l-h)**2;}}
+      for(const ear of [0,1]){/* cut off steeply below: a room's own low notes last longer than this */let l=0;const h=[0,0,0,0],kl=1-Math.exp(-2*Math.PI*2000/sr),kh=1-Math.exp(-2*Math.PI*350/sr);for(let i=0;i<n;i++){l+=kl*(all[i>>7][ear][i&127]-l);let v=l;for(let k=0;k<4;k++){h[k]+=kh*(v-h[k]);v-=h[k];}e[i]+=v*v;}}
       const from=Math.round(.34*sr);let sum=0;const back=new Float64Array(n);for(let i=n-1;i>=0;i--){sum+=e[i];back[i]=sum;}
       const db=i=>10*Math.log10(back[i]/back[from]+1e-12),when=d=>{let i=from;while(i<n&&db(i)>-d)i++;return (i-from)/sr;};
       let late=0;for(let i=Math.round(.62*sr);i<n;i++)late+=e[i];

@@ -1,6 +1,7 @@
 # Next version
 
-- **Acoustic engine 2.70.** The first echoes of a sound reach both ears, as in life, and the bass of rooms up to 500 cubic metres rings in notes of its own.
+- **Acoustic engine 2.71.** The first echoes of a sound reach both ears, as in life. A mouth sends less into the room than a bell does, and somebody turned away is as quiet as seven studies of real voices say.
+- **The bass changes as you walk about a room.** Rooms up to 500 cubic metres ring in low notes of their own, strong in some places and gone in others, for every sound in the room with you. `tests/notes.cjs` checks it.
 - **Guards on their rounds are in the way.** One who passes between you and a sound takes a little of its treble. `tests/between.cjs` checks it.
 - **Nobody explains a guarded place over the noise that hides you there.** They wait for the pump, train or bell to stop, and it starts nothing until they have finished.
 - **One voice in the Examination Ward no longer repeats faintly off the ceiling.** The speaker stands closer to you in the last room, so the voice itself hides it.
