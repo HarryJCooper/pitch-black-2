@@ -47216,5 +47216,28 @@
     "license": "Original work",
     "source_pack": 196,
     "encoded_sha256": "c5667b572e7adc3b7229d93aeee9d8350114ef53d0b50666ef79d48390b0ee9c"
+  },
+  "vault_drier": {
+    "made_by": "pass12/drier.py",
+    "rate": 48000,
+    "channels": 1,
+    "frames": 672000,
+    "duration": 14.0,
+    "manifest": "rights/believable-credits.json",
+    "class": "CC0 recorded Foley, edited and mixed",
+    "replaces_unverified": false,
+    "source": [
+      {
+        "id": "253628",
+        "title": "Compressors #2.",
+        "creator": "KingBowser",
+        "license": "CC0-1.0",
+        "url": "https://freesound.org/people/KingBowser/sounds/253628/",
+        "file": "pump"
+      }
+    ],
+    "source_sha256": "a258090fcd5e3780902c7be15d52bc6a95a7250e89b6e4c2741d581a2ff3196f",
+    "source_pack": 197,
+    "encoded_sha256": "d7ccf8f8991eb4086575721beecc424c645d695d5bcac9076db23c9e456308be"
   }
 }

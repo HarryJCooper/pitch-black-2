@@ -30,10 +30,10 @@
 
   /* world.js draws its sounds with pb3d. Here they keep whichever 3D sound the player has chosen. */
   class Place extends PBWorld.World{
-    constructor(ctx,out,push){super(ctx,{out,push,barriers:BARRIERS,wasm:worklets.get(ctx)?.up?worklets.get(ctx).wasm:null});this.fps=30;this.light=speed<2;}
+    constructor(ctx,out,push){super(ctx,{out,push,barriers:BARRIERS,wasm:worklets.get(ctx)?.up?worklets.get(ctx).wasm:null});this.fps=30;/* and `dt` says how far a turn has gone by the next tick */this.dt=1/30;this.light=speed<2;}
     pb3d(){return PBHRTF.selected==='pb3d'&&PB3D.ready(this.ctx);}
     near(){return this.pb3d()||!this.light;}
-    face(h){if(this.pb3d())PB3D.heading(this.ctx,h);}
+    turned(h,ahead,snap){if(this.pb3d())PB3D.heading(this.ctx,h,ahead,snap);}
     walls(o){this.surfaces=o;if(this.pb3d())PB3D.walls(this.ctx,o);}
     /* The browser's 3D sound knows nothing of walls, so there the first echo off each surface is made here (`mirrors`), and
        heard through eight places round the head that never move */
@@ -426,7 +426,8 @@
     if(!p||s.mode==='bed'||phone(s))return;
     const y=mine?.1:Math.max(.05,1.6+(s.storey?0:s.y||0)),v=w.surfaces,ours=w.pb3d();
     if(st.pan!==s.pan){st.pan=s.pan;st.v={pan:ours&&s.pan?.sides?s.pan:{sides:a=>st.sides=a}};}
-    bounceOf.call({w,face:()=>null},st.v,mine?w.ear:{x:p.x,z:p.z,y});
+    /* a mouth throws its treble forwards, so the walls get less of a voice's (2.55). Everything else sounds all ways */
+    const it={w,face:()=>null,round:!s.voiceRole,x:p.x,z:p.z,y};bounceOf.call(it,st.v,mine?w.ear:it);
     if(ours||!v||w.light){if(st.mirror)for(const m of st.mirror)w.set(m.g.gain,0);return;}
     if(!st.mirror){
       if(g<.02)return;

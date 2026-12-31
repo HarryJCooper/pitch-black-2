@@ -402,9 +402,9 @@ PB.epicParts.push(({arrive,into,prep,stand,around,manner,threeDoors,DOORWAYS,LIS
  const huntSounds=['pipe_script','pipe_worn','v_nr_rail_letters','v_nr_drawer_throat','v_nr_pipes_done',
    'hatch_rap','ns6_hatch_locator','bolt_take','bolt_toss','bolt_strike0','bolt_strike1',
    'toolbox','pipe_steam','pipe_close','coat_down','coat_up','warden_keys0','warden_keys1','warden_keys2','warden_turn','catch_breath'];
- const tunnels={id:'pressure-tunnels',after:7,name:'Pressure Tunnels',need:()=>[...need('t',[...DOORWAYS,'air_breath',...V('nr_watch_there'),...common,...huntSounds,'queue_brass0','radio_open','radio_cut','ep_comms_static','ns5_water_steady','ep_waterpump','ep_valve_clunk','ep_factory','lw_drip','lw_crypt','tapehiss']),...V(/^dc_tunnel_/,/^nc_p_/,/^n3c_pressure_/,'n3c_ward_post','da_near',/^h[lrbf]$/)],async go(){
+ const tunnels={id:'pressure-tunnels',after:7,name:'Pressure Tunnels',need:()=>[...need('t',[...DOORWAYS,'air_breath',...V('nr_watch_there'),...common,...huntSounds,'queue_brass0','radio_open','radio_cut','ep_comms_static','ns5_water_steady','ep_waterpump','ep_valve_clunk','ep_factory','lw_drip','draft','tapehiss']),...V(/^dc_tunnel_/,/^nc_p_/,/^n3c_pressure_/,'n3c_ward_post','da_near',/^h[lrbf]$/)],async go(){
    state('tunnel-intro');store.set('epic.pressureWalkwayUsed',false);store.set('epic.pressureSpareBolt',false);put(0,0);await stand([3.3,.65,1650,.07],[-7,7,-19,4],{high:14,surface:'wet',wall:'brick'});
-   const amb=play('lw_crypt',{loop:true,mode:'bed',g:.18});
+   const amb=play('draft',{loop:true,mode:'bed',g:.14});   // air moving through the tunnel. The crypt's dripping bed stays in the crypt
    const whistle=pulse('captain_whistle',-4,-17,1.4,.54);
    await say(id('t1'));whistle.stop(.32);
    const crouched=await inlet();

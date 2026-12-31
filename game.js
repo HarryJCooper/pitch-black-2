@@ -3301,8 +3301,8 @@ function safeWheel(world,{modeName,side,drift,tolerance,aid,bench=false,shim=fal
   S.replayAction=guide;
   return {centre,reset,end,ready:()=>!voice};
 }
-SC.push({ name: 'The vault', need: () => [...LISTENER,...V('cv_1','cv_2','cv_3'),'ep_waterpump','ns6_hatch_locator',...V('s2','s3','s6','sm','t1','t2','t3',/^h[lrbf]$/,'navvault',/^nu_v_(?!whistle$)/,
-  /^n3u_v_/, 'dr_vault_gate','da_near'), 'lw_vault','lw_creak','lw_grit','ep_archive_paper','ep_factory','ns3_wheel_ratchet',
+SC.push({ name: 'The vault', need: () => [...LISTENER,...V('cv_1','cv_2','cv_3'),'vault_drier','ns6_hatch_locator',...V('s2','s3','s6','sm','t1','t2','t3',/^h[lrbf]$/,'navvault',/^nu_v_(?!whistle$)/,
+  /^n3u_v_/, 'dr_vault_gate','da_near'), 'lw_vault','lw_creak','lw_grit','ep_archive_paper','ns3_wheel_ratchet',
   'vault','tick','clunk','no','good','captain_whistle','tapeon','tapehiss','zin','zout','bump',...safeParts,...BOOTS],async go(){
   PB.setRoom(3.9,.57,2200,.061);put(0,0);
   const world=S.world={part:'vault-explore',area:'Entrance passage',phase:'search',near:null,discoveries:[],wedge:false,stopRing:false,stopRingCentered:false,stopRingFitAttempts:0,pins:0};store.set('epic.vault.stopRing',false);S.goalCall={name:'tick',rate:1,loop:false};
@@ -3310,7 +3310,7 @@ SC.push({ name: 'The vault', need: () => [...LISTENER,...V('cv_1','cv_2','cv_3')
   // They disappear as the player's attention narrows to the cool metal dial.
   const vaultBed=play('vault',{mode:'bed',loop:true,g:.19});
   const archivalAir=play('lw_vault',{x:-7,z:-12,y:2.1,loop:true,g:.28,ref:5,wet:.66});
-  const machineAir=play('ep_factory',{x:12,z:-7,y:-.8,loop:true,g:.13,ref:4,wet:.36,rate:.87});
+  const machineAir=play('vault_drier',{x:12,z:-7,y:-.8,loop:true,g:.11,ref:4,wet:.36});   // the machine that keeps the papers dry. The crypt has the water pump, so the vault never does
   const vaultMap=acousticMap([[-5,5,-5,4],[3,10,-3,1],[7,13,-12,1],[1,10,-15,-10],[-5,4,-19,-10],[-2,2,-23,-16],[-11,-3,-3,1],[-12,-8,-14,1],[-11,-3,-17,-12],[-16,-10,-11,-6],[11,17,-9,-4],[13,17,-13.5,-8]],[
     {test:(x,z)=>x>13&&z<-9.1,name:'Service calibration bay',room:[.34,.12,3900,.009],stepWet:.12,rate:.97},
     {test:(x,z)=>x<-11.8,name:'Records alcove',room:[.58,.24,1800,.016],stepWet:.28,rate:.89},
@@ -3515,11 +3515,11 @@ SC.push({ name: 'The vault', need: () => [...LISTENER,...V('cv_1','cv_2','cv_3')
     zones:[{name:'Safe chamber',test:(x,z)=>z>-11,surface:'metal',stepWet:.35,room:[.84,.23,1950,.016]},{name:'Shelves',test:(x,z)=>Math.abs(x)>6.5,surface:'wood',stepWet:.12,room:[.4,.16,1900,.012]},
       {name:'Stone archive',test:(x,z)=>z>-30.5,surface:'metal',stepWet:.85,room:[.65,.3,2250,.03]},{name:'Service passage',test:()=>true,surface:'stone',stepWet:.3,room:[.7,.36,4600,.012]}],
     start:{x:0,z:.8},goal:{x:3.7,z:-40.4},sound:'ns6_hatch_locator',soundGain:1.3,every:4.6,
-    posts:[{x:-5,z:-15},{x:5,z:-21},{x:-5,z:-28},{x:5,z:-21}],cover:{sound:'ep_factory',low:'ep_waterpump',x:9,z:-17,on:[5,6.6],off:[3.2,4.8],g:1.9},
+    posts:[{x:-5,z:-15},{x:5,z:-21},{x:-5,z:-28},{x:5,z:-21}],cover:{sound:'vault_drier',x:9,z:-17,on:[5,6.6],off:[3.2,4.8],g:1.8},
     manners:['captain'],inside:(x,z)=>z<-9.5&&z>-33,back:{x:0,z:-6,h:0},hint:null,voice:{who:['cv_1','cv_2'],calm:'cv_3'}});
   // The hatch out. It hasn't been oiled, and somebody is on the other side of it.
   await easeDoor({near:{room:[.7,.36,4600,.012],surface:'stone'},far:{room:[2.6,.5,2600,.05],surface:'stone',deep:16},posts:[{x:-3,z:-6},{x:3.2,z:-10}],
-    manners:['mutter_b','hum_b'],cover:{sound:'ep_waterpump',x:4,z:-8,g:2,on:[3.6,4.8],off:[2.8,3.8]},beyond:{sound:'ward_clock',x:-1.5,z:-11,g:.9}});
+    manners:['mutter_b','hum_b'],cover:{sound:'vault_drier',x:4,z:-8,g:1.8,on:[3.6,4.8],off:[2.8,3.8]},beyond:{sound:'ward_clock',x:-1.5,z:-11,g:.9}});
   play('captain_whistle',{fix:true,x:-.35,z:1.1,g:.73,ref:3,wet:.13,mode:'poi'});
   await wait(1.286);world.phase='complete';silence(.097);await wait(.42);
 } });
@@ -4470,7 +4470,7 @@ for(const [key,stems] of Object.entries(chapterFeet)){
   const prior=SC[i].need;
   SC[i].need=()=>[...new Set([...prior(),...names])];
 }
-for(const i of [3,7]){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),...HINGES,...BOOTS,'ep_bell_air','ep_waterpump','ward_clock','pipe_close'])];}
+for(const i of [3,7]){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),...HINGES,...BOOTS,'ep_bell_air',...(i===3?['ep_waterpump']:[]),'ward_clock','pipe_close'])];}
 for(const i of [14,19]){const prior=SC[i].need;SC[i].need=()=>[...new Set([...prior(),...LISTENER,'ep_factory','chime0'])];}
 {const prior=SC[6].need;SC[6].need=()=>[...new Set([...prior(),'warden_keys0','warden_keys1','warden_keys2'])];}
 // What each round-walker is known by (MANNERS). One whistler to a chapter, and never the same one twice.
