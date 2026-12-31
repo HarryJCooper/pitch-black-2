@@ -310,6 +310,7 @@ class Game{
     for(const e of w.events.splice(0))this.event(e);
     this.lead(dt);this.voices();this.L.tick?.(this,dt);
     // The world drops well back for Finn, in your ear. For someone who is really there it barely moves, because they are part of it.
+    /* everybody who can stand between you and a sound */w.people=[...w.guards.filter(g=>!g.off),...(this.guide?[this.guide]:[])];
     this.M.frame(dt);
   }
   /* His own noise. It dulls when his back is turned and stops dead when he has heard something. */
