@@ -1,4 +1,4 @@
-# Next version
+# Version 1.24.0 (31 December 2026)
 
 - **Acoustic engine 2.70.** The first echoes of a sound reach both ears, as in life, and the bass of rooms up to 500 cubic metres rings in notes of its own.
 - **Guards on their rounds are in the way.** One who passes between you and a sound takes a little of its treble. `tests/between.cjs` checks it.
