@@ -13,8 +13,8 @@ const PB3D=(()=>{
   const use=a=>{files=Promise.resolve([raw(a[0])]);a.slice(1).forEach((t,i)=>kept.set(heads[i],Promise.resolve(raw(t))));if(!kept.has(heads[FIRST]))FIRST=0};
   const addModule=async ctx=>{const u=new URL('pb3d-worklet.js',base);try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};
   /* the head's filters are worked out here, off the audio thread, then handed over */
-  async function table(rate,{profile=FIRST,ear=1}){const [f,p]=await Promise.all([get(),head(profile).catch(e=>{if(!profile)throw e;return head(0)})]),m=maker||=(async()=>{const x=(await WebAssembly.instantiate(f[0],{})).instance.exports;x._initialize?.();return x})(),x=await m,N=37*72;
-    new Float32Array(x.memory.buffer,x.packitd.value,N).set(new Float32Array(p,4,N));new Int16Array(x.memory.buffer,x.pack.value,N*128).set(new Int16Array(p,4+N*4,N*128));x.build(rate,ear,new Float32Array(p,0,1)[0]);return new Float32Array(x.memory.buffer,x.table.value,x.tablesize()).slice()}
+  async function table(rate,{profile=FIRST,ear=1,head:size=1}){const [f,p]=await Promise.all([get(),head(profile).catch(e=>{if(!profile)throw e;return head(0)})]),m=maker||=(async()=>{const x=(await WebAssembly.instantiate(f[0],{})).instance.exports;x._initialize?.();return x})(),x=await m,N=37*72;
+    new Float32Array(x.memory.buffer,x.packitd.value,N).set(new Float32Array(p,4,N));new Int16Array(x.memory.buffer,x.pack.value,N*128).set(new Int16Array(p,4+N*4,N*128));x.build(rate,ear,new Float32Array(p,0,1)[0]);x.join(rate,size);return new Float32Array(x.memory.buffer,x.table.value,x.tablesize()).slice()}
   const say=(ctx,m)=>{const s=at.get(ctx);if(!s)return;Object.assign(s.set,m);if(s.up)s.host.port.postMessage(m)};
   // AudioWorkletNodes emit silence for the rest of their life after a
   // processor error. Report a live failure once, scoped to this context.
@@ -31,7 +31,7 @@ const PB3D=(()=>{
       const n=st.host=new AudioWorkletNode(ctx,'pb3d-host',{numberOfInputs:0,numberOfOutputs:4,outputChannelCount:[2,2,2,2],processorOptions:{wasm:f[0]}});
       await new Promise((ok,no)=>{const k=setTimeout(()=>no(new Error('The 3D sound took too long to start')),8000);n.port.onmessage=()=>{clearTimeout(k);ok()};n.addEventListener('processorerror',()=>{clearTimeout(k);if(st.up)fail(ctx,st);else no(new Error('The 3D sound could not start'));},{once:true});n.port.postMessage({table:t,head:st.fit.head,ping:1},[t.buffer])});
       const mute=ctx.createGain();mute.gain.value=0;n.connect(mute);mute.connect(ctx.destination);
-      st.up=true;st.failed=failed;n.port.postMessage(st.set)})();
+      st.up=true;st.failed=failed;n.port.postMessage(st.set);if(st.turn!==undefined)heading(ctx,st.turn,0,true)})();
     at.set(ctx,st);st.ready.catch(()=>at.delete(ctx));return st.ready}
   const ready=ctx=>!!at.get(ctx)?.up;
   /* fit to the player: profile 0 to 9 (see heads), head .85-1.15 (time between the ears), ear .85-1.2 (size of the outer ear) */
@@ -42,7 +42,10 @@ const PB3D=(()=>{
   function room(ctx,{half=3,left=half,right=half,front=half*1.18,back=half*1.18,up=2.4,down=1.6,walls=.5,floor=walls,hz=7000}={}){const d=[left,right,front,back,up,down];say(ctx,{walls:[...d.map((v,i)=>v*ODD[i][0]),...d.flatMap((_,i)=>[250,1000,4000].map((f,c)=>(i===5?floor:walls)/Math.hypot(1,f/hz)*10**(ODD[i][c+1]/20)))],room:null})}
   /* the same, surface by surface: 6 distances (left, right, front, back, up, down), then for each what it gives back in bass, middle and treble (250 Hz, 1 kHz, 4 kHz), 0 to 1 */
   function walls(ctx,a){say(ctx,{walls:a,room:null})}
-  const heading=(ctx,h)=>say(ctx,{heading:h}),look=(ctx,yaw,pitch=0,roll=0)=>say(ctx,{look:[yaw,pitch,roll]}),echoes=(ctx,n)=>say(ctx,{order:n});
+  /* which way you face, radians, to the right. It glides there just as the places of sounds do (28 thousandths of a second): the two together say where a sound is in the room, and up to 2.56 the turn came 60 times a second in steps while the sounds glided, so every wall's echo shook as you turned. `ahead` is how much further you will have turned by the time it gets there, `snap` is at once */
+  function heading(ctx,h,ahead=0,snap){const s=at.get(ctx);if(!s)return;const p=s.host?.parameters?.get('heading'),t=ctx.currentTime,old=s.turn;s.turn=old===undefined?h:h-2*Math.PI*Math.round((h-old)/(2*Math.PI));if(!p||!s.up)return s.turn;if(old===undefined||snap){p.cancelScheduledValues(t);p.value=s.turn;p.setValueAtTime(s.turn,t)}else p.setTargetAtTime(s.turn+ahead,t,.028);return s.turn}
+  /* a tracked head, called as often as there is news of it. The sound glides after it by some 25 thousandths of a second, so it is told where the head is about to be: as far ahead as that, by how fast it turns, and never by more than an eighth of a turn */
+  const heads_=new WeakMap,look=(ctx,yaw,pitch=0,roll=0)=>{const to=[yaw,pitch,roll],t=globalThis.performance?.now()/1000||0,was=heads_.get(ctx),now=ctx.startRendering?ctx.currentTime:t,d=was?now-was.t:0;if(was&&d<=0)return say(ctx,{look:to});const turn=v=>v-2*Math.PI*Math.round(v/(2*Math.PI)),rate=was&&d<.12?to.map((v,i)=>was.rate[i]+(turn(v-was.to[i])/d-was.rate[i])*Math.min(1,d/.03)):[0,0,0];heads_.set(ctx,{t:now,to,rate});say(ctx,{look:to.map((v,i)=>v+Math.max(-.8,Math.min(.8,rate[i]*.025)))})},echoes=(ctx,n)=>say(ctx,{order:n});
   /* echoes and width leave by a shared path. It follows the first place a sound is connected to, so volume and muffling there still apply */
   function group(st,ctx,d){let g=st.dest.findIndex(e=>e.d===d);if(g<0){if(st.dest.length>3)return 3;g=st.dest.length;const v=ctx.createGain();v.gain.value=LEVEL;st.host.connect(v,g);v.connect(d);st.dest.push({d,v})}return g}
   function create(ctx){
