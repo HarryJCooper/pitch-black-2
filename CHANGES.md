@@ -1,3 +1,8 @@
+# Version 1.26.1 (31 December 2026)
+
+- **Engine 2.74.1.** The rooms no longer crackle: each place's turning part has a memory of its own.
+- No event, choice or ending has changed.
+
 # Version 1.26.0 (31 December 2026)
 
 - **Rooms hold still as you turn your head.** All 96 traced rooms are kept with the direction every echo comes from, and by a wall more of it comes from that wall.
