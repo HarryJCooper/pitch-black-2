@@ -1,0 +1,12 @@
+/* Somebody steps behind a pillar. Their voice goes dull, but the side walls are in plain view of you both and send back what they did.   node tests/pillar.cjs [ENGINE_ROOT] */
+const {chromium}=require('./pw.cjs'),http=require('http'),fs=require('fs'),path=require('path'),root=path.resolve(process.argv[2]||path.join(__dirname,'..')),type={'.js':'text/javascript','.wasm':'application/wasm'};
+const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','text/html');return r.end('<script src="pb3d/pb3d.js"></script><script src="pb3d/world.js"></script>')}fs.readFile(path.join(root,path.normalize(q.url.split('?')[0])),(e,b)=>{r.statusCode=e?404:200;r.setHeader('content-type',type[path.extname(q.url)]||'application/octet-stream');r.end(b)})}).listen(0,async()=>{
+ const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>{console.log('ERR',e.message);process.exitCode=1});await p.goto('http://127.0.0.1:'+srv.address().port);
+ const got=await p.evaluate(async()=>{const sr=48000,rows=[];
+  const go=async(pillar,echo,at)=>{const c=new OfflineAudioContext(2,14400,sr),w=await PBWorld.create(c,{push:0});w.load({rooms:{a:{x:[-4,4],z:[-9,9],high:5,wall:'stone',floor:'carpet',roof:'cloth'}},props:pillar?[{x:[-.7,.7],z:[-3.2,-2],high:5,mat:'stone'}]:[]});w.listener(0,at,0);for(let i=0;i<8;i++)w.frame(1/60);const k=c.createBuffer(1,480,sr);k.getChannelData(0)[0]=1;w.play(k,{x:0,z:-5.4,y:1.5,delay:.1,echo,wet:0,round:true});for(let i=0;i<3;i++)w.frame(1/60);await new Promise(o=>setTimeout(o,200));const y=await c.startRendering();return[0,1].map(i=>y.getChannelData(i))};
+  /* loudness by pitch, in decibels */
+  const loud=(Y,f)=>{let e=0;for(const y of Y){const w=2*Math.PI*f/sr,al=Math.sin(w)/2,a0=1+al,k=al/a0,a1=-2*Math.cos(w)/a0,a2=(1-al)/a0;let x1=0,x2=0,y1=0,y2=0;for(const x of y){const v=k*(x-x2)-a1*y1-a2*y2;x2=x1;x1=x;y2=y1;y1=v;e+=v*v}}return 10*Math.log10(e+1e-20)};
+  const all={};for(const pillar of [0,1]){const wet=await go(pillar,1,.5),dry=await go(pillar,0,.5);all[pillar]=[dry,wet.map((x,c)=>x.map((v,i)=>v-dry[c][i]))]}
+  for(const f of [250,1000,4000])rows.push([f,loud(all[1][0],f)-loud(all[0][0],f),loud(all[1][1],f)-loud(all[0][1],f)]);return rows});
+ for(const [f,voice,echo] of got){const ok=voice<-4&&echo>-5&&echo<2;if(!ok)process.exitCode=1;console.log(`${f} Hz: a pillar in the way takes ${(-voice).toFixed(1)} dB off the sound and ${(-echo).toFixed(1)} off what comes back from the walls${ok?'':'   NO'}`)}
+ console.log(process.exitCode?'FAIL':'ok');await b.close();srv.close()});

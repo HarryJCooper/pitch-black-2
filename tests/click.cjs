@@ -6,7 +6,7 @@ const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','
  const one=(p,world,at,o={},hiss=0,push=1)=>p.evaluate(async([world,at,o,hiss,push])=>{const sr=48000,S=1.4,c=new OfflineAudioContext(2,S*sr,sr),w=await PBWorld.create(c,{push,barriers:push});w.load(world);w.listener(...at);
    if(hiss){const n=c.createBuffer(1,S*sr,sr),d=n.getChannelData(0);let s=5;for(let i=0;i<d.length;i++){s=(Math.imul(1664525,s)+1013904223)>>>0;d[i]=(s/2147483648-1)*.2}w.play(n,{x:at[0]+2,z:at[1]+2,g:hiss})}
    w.frame(1/60);let R=null;const start=Math.round(.2*sr/128)*128/sr;for(let i=1;i<S*60;i++){const t=Math.round(i*sr/60/128)*128/sr;if(t<S)c.suspend(t).then(()=>{if(!R&&t>=start-1e-6)R={...w.click(o),t};w.frame(1/60);c.resume()})}
-   const r=await c.startRendering(),D=[r.getChannelData(0),r.getChannelData(1)],t0=R.t,
+   const r=await c.startRendering(),D=[r.getChannelData(0),r.getChannelData(1)],t0=R.t+.0021/* every sound waits so long for its closest echoes, from 2.75 */,
      /* energy in a third of an octave or so, or all of it */
      E=(k,a,z,f)=>{const i0=Math.round(a*sr),n=Math.round((z-a)*sr);if(!f){let e=0;for(let i=0;i<n;i++)e+=(D[k][i0+i]||0)**2;return e}let e=0;for(const g of [.9,1,1.1]){let x=0,y=0;for(let i=0;i<n;i++){const v=(D[k][i0+i]||0)*Math.sin(Math.PI*(i+.5)/n);x+=v*Math.cos(2*Math.PI*f*g*i/sr);y+=v*Math.sin(2*Math.PI*f*g*i/sr)}e+=(x*x+y*y)/n}return e},dB=x=>10*Math.log10(x+1e-14),both=(a,z,f)=>dB(E(0,a,z,f)+E(1,a,z,f));
    let peak=0;for(const d of D)for(const v of d)peak=Math.max(peak,Math.abs(v));
