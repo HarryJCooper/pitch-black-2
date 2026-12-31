@@ -21,7 +21,7 @@ const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','
    small:[R(room(4,5)),[0,0,0]],large:[R(room(10,14,{high:5})),[0,0,0]],expert:[board(-1.5),[0,0,0],{skill:1}],him:[R(room(6,8)),[0,2,0],{x:0,z:-2}],beside:[R(room(6,8,{wall:'stone',floor:'stone'})),[0,2,Math.PI/2],{x:0,z:1.4,ref:1.5}],
    /* out of sight, from a small dry room off a big stone one */nave:[{rooms:{a:{x:[-11,11],z:[-44,-6],high:18,wall:'stone',floor:'stone'},b:{x:[-4,4],z:[-53,-44],high:2.1,wall:'wood',floor:'wood'}},doors:[{a:'a',b:'b',x:0,z:-44,w:1.8}]},[-7.8,-33,.785],{x:0,z:-49.6,ref:6}],
    shutin:[{rooms:{a:{x:[-11,11],z:[-44,-6],high:18,wall:'stone',floor:'stone'},b:{x:[-4,4],z:[-53,-44],high:2.1,wall:'wood',floor:'wood'}},doors:[{a:'a',b:'b',x:0,z:-44,w:1.8}]},[-7.8,-33,.785],{x:0,z:-49.6,ref:6},0,0],
-   mild:[board(-1.5),[0,0,0],{easy:.3}],noisy:[board(-1.5),[0,0,0],{},.12],dark:[R({...hall,dead:true}),[0,0,0]]};
+   low:[R(room(10,14,{high:2.2})),[0,0,0]],tall:[R(room(10,14,{high:8})),[0,0,0]],mild:[board(-1.5),[0,0,0],{easy:.3}],noisy:[board(-1.5),[0,0,0],{},.12],dark:[R({...hall,dead:true}),[0,0,0]]};
  const O={},Q=Object.entries(jobs);await Promise.all(P.map(async p=>{while(Q.length){const [k,j]=Q.shift();O[k]=await one(p,...j)}}));
  const f=x=>x.toFixed(1);for(const [k,o] of Object.entries(O))console.log(k.padEnd(7),'warm',f(o.warm),'lean',f(o.lean),'then',f(o.side),'loudest after the click',f(o.split),'stands out',f(o.bump),'ring',f(o.ring),'highs',f(o.highs),o.A.map(a=>`| ${a.side} ${(a.wait*1000).toFixed(0)}ms ${f(a.plain)}`).join(' '));
  assert.deepEqual(bad,[]);
@@ -34,6 +34,7 @@ const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','
  assert(F('near').wait<F('wall').wait&&F('wall').wait<F('far').wait&&F('near').plain>F('wall').plain&&F('wall').plain>F('far').plain+3,'nearer is sooner and louder');for(const k of ['near','wall','far'])assert(Math.abs(F(k).wait-F(k).len/343)<1e-9,'at its real time');
  assert(F('wall').plain-F('life').plain>5,'more than in life');assert(F('wall').plain-F('soft').plain>8,'cloth hardly answers');
  assert(O.flat.warm-O.open.warm>.8&&F('flat').plain-F('open').plain>7.5,'an opening is hollow');assert(F('open').dull>F('flat').dull+5,'and duller');
+ /* the ceiling answers too, sooner and louder the lower it is, and leaves the walls as they are */{const up=k=>O[k].A.find(a=>a.side==='y+');for(const k of ['low','tall','large'])assert(up(k)&&up(k)===O[k].A[O[k].A.length-1],k+': a ceiling answers, after the walls');assert(Math.abs(up('low').len-1.2)<.01&&up('low').plain>up('large').plain+10&&up('large').plain>up('tall').plain+6,'a low ceiling is loud and close');assert(O.low.warm-O.tall.warm>5,'and makes a click full')}
  assert(O.large.ring>O.small.ring+6,'a big room rings on');
  assert(O.expert.peak>O.wall.peak*2,'an expert clicks louder');assert(O.dark.A.length===0,'no walls, no answer');
  for(const [k,o] of Object.entries(O))assert(o.highs<-3||['expert','him','dark'].includes(k),k+' has no harsh highs');
