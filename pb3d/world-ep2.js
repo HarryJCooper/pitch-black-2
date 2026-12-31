@@ -50,7 +50,7 @@
       m.last=t;if(t-m.t<2)return;
       m.late=t-m.t-(a-m.a)>.06?m.late+1:0;m.t=t;m.a=a;
       if(m.late<2)return;
-      m.late=0;speed--;
+      m.late=0;speed--;note(speed?'lighter':'off','cannot keep up');
       if(speed)this.setLight(true);else throw new Error('this device cannot keep up');
     }
     voice(){
@@ -134,7 +134,10 @@
     }
     end(){this.rain.stop(.4);}
   }
-  const failed=error=>{console.warn('Acoustic world:',error);PB.acoustics.failed=String(error?.message||error);leave();};
+  /* When the rooms become lighter or go plain, that is written down, on this device only and nowhere else: the last twenty times,
+     with the chapter, the place and why. Nobody is told while they play. */
+  function note(what,why){try{const k='pbnight.sound',L=JSON.parse(localStorage.getItem(k)||'[]');L.push({when:new Date().toISOString(),version:document.querySelector('footer span')?.textContent.split(' · ')[1],what,why,chapter:PB.state?.scene,place:place?.name,room:world?.here?.echo,sound:PBHRTF.selected});localStorage.setItem(k,JSON.stringify(L.slice(-20)));}catch{}}
+  const failed=error=>{if(speed)note('off',String(error?.message||error).slice(0,200));console.warn('Acoustic world:',error);PB.acoustics.failed=String(error?.message||error);leave();};
   const guard=fn=>(...a)=>{if(!world)return null;try{return fn(...a);}catch(error){failed(error);return null;}};
 
   /* the tank reverb runs in a worklet. Without it a tank is an ordinary long room */

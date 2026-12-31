@@ -1,3 +1,8 @@
+# Next version
+
+- When the rooms become lighter or go plain because a device can't keep up, the game writes that down on the device itself (`pbnight.sound`, the last twenty times). It is sent nowhere. `tests/noted.cjs` checks it.
+- No event, choice or ending has changed.
+
 # Version 1.27.0 (31 December 2026)
 
 - **Engine 2.77.** The first echoes come on time, off the walls that are really there, also at gaps and past pillars.
