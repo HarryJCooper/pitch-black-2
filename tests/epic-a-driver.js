@@ -70,6 +70,7 @@ window.epicQADrivers.a=({G,held,src,fresh,t,tap,set,release,PB,opts={}})=>{
    The opening also visits what can be found when EPIC_EXPLORE is set. */
 window.epicQuietWalk=({G,t,tap,set,release,PB},goal)=>{
   const w=G.world,q=w.quiet,d=window.__quietDriver ||= {last:-9};
+  if(d.last>t+1||d.free>t+1){d.last=-9;d.free=t;}   // the clock starts again with each chapter
   if(!goal){release();return;}
   if(G.goal?.confirm&&goal===G.goal&&PB.rel(G.goal.x,G.goal.z).d<G.goal.confirmRadius-.1){release();if(t-d.last>.5){tap('I');d.last=t;}return;}
   const to=PB.map.route(goal),p=PB.rel(to.x,to.z),still=q&&q.inside&&!q.covered&&(!q.guard||Math.hypot(q.guard.x-PB.me.x,q.guard.z-PB.me.z)<(q.masked===false?q.reach+1:Math.max(14,q.reach*.62)));

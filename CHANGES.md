@@ -1,3 +1,9 @@
+# Version 1.27.0 (31 December 2026)
+
+- **Engine 2.77.** The first echoes come on time, off the walls that are really there, also at gaps and past pillars.
+- The automatic test player no longer stands waiting for minutes when it plays several chapters in a row. The guards are as they were: `tests/padded.cjs` crosses the padded hall unheard, without throwing anything.
+- No event, choice or ending has changed.
+
 # Version 1.26.1 (31 December 2026)
 
 - **Engine 2.74.1.** The rooms no longer crackle: each place's turning part has a memory of its own.
