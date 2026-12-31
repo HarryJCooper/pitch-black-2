@@ -16,4 +16,5 @@ python3 whole/fl.py "$O"/*.pcm > "$O-repeats.txt" 2>&1 & python3 low.py "$O" > "
 python3 said.py "$O" --jobs 2 > "$O-said.txt" 2>&1; python3 whole/missed.py "$R" "$O-said.txt" > "$O-missed.txt"
 echo "Faults (must be empty):"; grep -ho "TypeError.\{0,120\}\|Acoustic world.\{0,120\}" "$O".log "$O"/*.log | sort | uniq -c
 echo "Crackle (jumps there: hundreds is a fault):"; python3 blocks.py "$O"/*.pcm
+echo "Acoustics turned down (must be empty; 1 lighter, 0 off):"; grep -H "^.clock..*acoustics [01]" "$O"/*.log | cut -c1-160; echo "slips of the audio clock: $(cat "$O"/*.log | grep -c "^.clock. .*slipped 0.[0-9]*[1-9]")"
 grep "recognised with\|buried" "$O-report.txt" | cut -c1-200; echo "guard rows not ok:"; grep -v "^ok" "$O-guards.txt"; head -1 "$O-said.txt"; echo "Then read $O-report.txt, delete $O/*.pcm"

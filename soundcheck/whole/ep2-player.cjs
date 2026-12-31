@@ -13,6 +13,8 @@ if(recordPath){
    if(seq!==audioSeq)throw Error('Missing or unordered audio chunk '+seq+' expected '+audioSeq);
    const bytes=Buffer.from(b64,'base64');fs.writeSync(audioFd,bytes);audioSeq++;audioBytes+=bytes.length;
  });
+ page.on('console',m=>{const t=m.text();if(t.startsWith('[clock]'))console.log(t)});
+ await page.addInitScript(()=>{let b=null,was='';setInterval(()=>{let P;try{P=PB}catch(e){return}const c=P.ctx;if(!c||c.state!=='running'){b=null;return;}const d=performance.now()/1000-c.currentTime;if(b===null)b=d;let q='?';try{q=P.acoustics.status().speed}catch(e){}if(d-b>.03||q!==was){console.log('[clock] '+c.currentTime.toFixed(1)+' s, slipped '+(d-b).toFixed(3)+' s, acoustics '+q);was=q;b=d;}else if(d<b)b=d;},250);}); // 2 all of it, 1 lighter, 0 off
  await page.addInitScript({path:require('path').resolve('tests/epic-record-init.js')});await page.exposeFunction('qaSight',l=>require('fs').appendFileSync((process.env.AUDIT||'/tmp/audit')+'-'+process.env.START+'.jsonl',l+'\n'));await page.addInitScript({path:'/home/user/pitch-black-2/soundcheck/sight-live.js'});await page.addInitScript('window.LOGNAME='+JSON.stringify(process.env.LOGNAME||'x'));await page.addInitScript({path:require('path').resolve('pass8/log-init.js')});await page.addInitScript(w=>{window.__choiceWait=w},+process.env.CHOICE_WAIT||0);
 }
 
