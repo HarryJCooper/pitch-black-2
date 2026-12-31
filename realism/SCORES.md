@@ -227,6 +227,13 @@ In the Listener's undercroft, first 80 s, it takes 5% more computing than 2.49. 
 
 **2.73, opening echo files** (609 stretches of a game's file, one core). 5.8 s of work before, .33 now, the same numbers to the last bit (tests/packed.cjs). Getting a room ready takes about 15% less time on the page. Not audible.
 
+**2.80, busy rooms cost a little less.** Nothing in it should be heard: the same .60, and .91 on the tuning rooms. Timed live in two rooms of episode 2's second chapter, eight or nine sounds and five or six rooms awake: the audio thread takes 5% less in one and 10% less in the other (44 to 42 and 49 to 44% of a core, four runs each, which differ by several points from run to run).
+- A room costs two to three times as much in a game as alone on a bench. Between two blocks its numbers have gone from the fast memory, and the sums hopped between up to eighty places in them at once, more than a processor can fetch ahead. Now two at a time are read from end to end. The same sums in the same order. A quarter off a room alone.
+- What plays the notes of small rooms is unplugged where no small room is near.
+- A room takes in its numbers a quarter faster than the sound needs them, not as fast as it can. No gain could be measured from this one: what fills the time as a place begins is mostly the browser's own work.
+- Tried and left out: leaving out treble that has died away in the late pieces (under 2% of a room), and keeping responses in half the space (right to 56 dB under the ring, and no faster in the game).
+- Where the rest goes: with every one of our programs doing nothing, the audio thread still takes 24% of a core of 43. About 140 volume controls, 40 filters, 3 convolvers and the calls to 17 programs. Rooms are 15, voices 4.
+
 **2.79, turning your head, and a whisper close up.** Three mends by the Antigravity thread, checked and taken in.
 - A still sound used to be told where it is as you face, some frames late, and slid there in a straight line. Now it is told where it is in the room and turned block by block where it is made (`still` in pb3d-worklet.js). Turning at 180 degrees a second it is .9 degrees behind, where it was 10. `tests/stays-put.cjs`. Turned right round in one frame, a sound ahead and to one side dips 4 dB for some hundredths of a second as it goes round you; nobody turns that fast. pb3d.js and pb3d-worklet.js have changed along with world.js: copy them together. A panner without `still` is told as before.
 - What a turn is aimed ahead by was taken away again in the same frame, so walls' echoes and rooms by direction ran late. Kept now.
