@@ -75,6 +75,13 @@ From 2.13 score.py counts four more things: corners against exact answers, doorw
 
 The ears column got worse on purpose. It rests on six clips from one hall, where the late echo at 250 Hz is .6 to .74 alike at the two ears. Eighteen places in three Cologne rooms say .29 to .44. 2.12 was .47 to .71 there. 2.13 sits between the two sets, at .39 to .65.
 
+**2.67, the bass of the ring is another one at the other end of the room.**
+- 2.65 and 2.66 made it worse, and by-step.py couldn't see it, as it looks no further than half a metre. Nine real rooms with 100 places (realism/far-apart.py): the ring's fine colour at two places metres apart is .29 alike at 125 Hz, .12 at 250 and .05 to .12 above. 2.64 had .31, .25 and .27 to .30, 2.66 .64, .48 and .24 to .27: with no start much louder than another (2.65) and none more than 20 cm sooner or later, long waves added up the same everywhere.
+- Each start is now held back by two swings: the one of 20 cm, and a slow one of 50. .32, .23 and .25: the bass as in life, and a quarter in common everywhere, which is what four starts can do.
+- The sound tools' real/reverb.py, which makes the same nine rooms and sets the whole echo beside the recordings: .91 (2.64 .97, 2.66 1.06; one run and the next can differ by some .04). score.py .59 for .58, which is chance.
+- To have room both ways the starts are held back by 2 ms on average. As much is now left off their front, where at most 2% of a start lies, so the ring begins when it should. In 2.65 and 2.66 it was .7 ms late.
+- Together the two swings change no faster than you walk. Quicker ones (.92) would have made a steady note waver by twice what it can in life, so they were left. by-step.py .15 (2.66 .17), by-turn.py .15 (.14; an ear now counts as 20 cm out).
+
 **2.66, the ring changes as you turn on the spot, as in life.**
 - Not measured before either. Turn a quarter round in a real room and your ears are 12 cm from where they were, with the head in another way: at 1 kHz next to nothing of the ring's fine colour at one ear is the same (.02), and at 4 kHz half has gone after 10 degrees (.53). Up to 2.65 ours was .88 and .99. realism/by-turn.py holds ours against sound from everywhere at once at the two ears of a measured head: worked out, not recorded, as we have no recording of a head turning in a room.
 - How much sooner or later each start gets the sound (2.65) is now worked out for the place of one of your ears, and not for the middle of your head: .57 at 4 kHz after 10 degrees, .36 at 1 kHz after a quarter turn. Off by .14 on average, 2.65 .49. A tracked head counts as well (`PB3D.looking`).

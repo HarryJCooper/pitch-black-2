@@ -688,7 +688,7 @@ typedef struct {
 static BandQueue g_bq;
 static void flush_band_queue(void);
 
-#define DR_H 64
+#define DR_H 384     /* the longest a start or a sound in it can be held back, and a little over */
 typedef struct {
   int used;
   size_t bytes, bytes_H, bytes_F, bytes_io, bytes_work;
@@ -1739,7 +1739,7 @@ static void dr_make(void) {
 API void room_drift(int id, float a, float b, float c, float d) {
   if (id < 0 || id >= MAX_ROOMS || !rooms[id].used) return;
   Room *r = &rooms[id]; const float v[4] = {a, b, c, d}; dr_make();
-  for (int i = 0; i < 4; i++) { r->late_to[i] = v[i] < 6 ? 6 : v[i] > 57 ? 57 : v[i]; if (!r->drift || r->asleep) r->late_now[i] = r->late_by[i] = r->late_to[i]; }
+  for (int i = 0; i < 4; i++) { r->late_to[i] = v[i] < 6 ? 6 : v[i] > DR_H - 7 ? DR_H - 7 : v[i]; if (!r->drift || r->asleep) r->late_now[i] = r->late_by[i] = r->late_to[i]; }
   r->drift = 1;
 }
 /* y gets b, read d0 to d1 samples late, times g0 to g1. b: the last DR_H samples and then this block. A whole number of samples that stays put needs no working out */
@@ -1758,7 +1758,7 @@ static void dr_add(float *y, const float *b, float d0, float d1, float g0, float
 static int dr_join(float *b, const float *x, float *hist, unsigned char *nz) {
   const int on = is_block_nonzero(x); if (!on && !*nz) return 0;
   memcpy(b, hist, DR_H * sizeof(float)); memcpy(b + DR_H, x, B * sizeof(float));
-  memcpy(hist, x + B - DR_H, DR_H * sizeof(float)); *nz = (unsigned char)is_block_nonzero_n(hist, DR_H); return 1;
+  memcpy(hist, b + B, DR_H * sizeof(float)); *nz = (unsigned char)is_block_nonzero_n(hist, DR_H); return 1;
 }
 static int dr_run(float *x, float *hist, unsigned char *nz, float d0, float d1) {
   _Alignas(16) float b[DR_H + B + 16]; if (!dr_join(b, x, hist, nz)) return 0;
@@ -1781,15 +1781,15 @@ static void drift(Room *r) {
 typedef struct { int used, moves; float g0[4], g1[4], to[4], d0[4], d1[4], by[4], late[4], k, hx[DR_H], hu[DR_H], hd[DR_H]; unsigned char nx, nu, nd; } Seat;
 static Seat seats[MAX_SOUNDS];
 API int seat_open(int sr_hz) {
-  for (int i = 0; i < MAX_SOUNDS; i++) if (!seats[i].used) { Seat *t = &seats[i]; memset(t, 0, sizeof(*t)); dr_make(); t->used = 1; t->k = 1 - expf(-(float)B / ((float)NEAR_TAU * sr_hz)); for (int c = 0; c < 4; c++) t->d0[c] = t->d1[c] = t->by[c] = t->late[c] = DR_H / 2; return i; }
+  for (int i = 0; i < MAX_SOUNDS; i++) if (!seats[i].used) { Seat *t = &seats[i]; memset(t, 0, sizeof(*t)); dr_make(); t->used = 1; t->k = 1 - expf(-(float)B / ((float)NEAR_TAU * sr_hz)); for (int c = 0; c < 4; c++) t->d0[c] = t->d1[c] = t->by[c] = t->late[c] = 32; return i; }
   return -1;
 }
 API void seat_close(int i) { if (i >= 0 && i < MAX_SOUNDS) { if (g_bq.cnt) flush_band_queue(); memset(&seats[i], 0, sizeof(Seat)); } }
-/* which: 0 to 3 how loud in each, 4 to 7 how late, in samples, 6 to 57 */
+/* which: 0 to 3 how loud in each, 4 to 7 how late, in samples, 6 to DR_H - 7 */
 API void seat_set(int i, int which, float v, int snap) {
   if (i < 0 || i >= MAX_SOUNDS || !seats[i].used || which < 0 || which > 7) return; Seat *t = &seats[i];
   if (which < 4) { t->to[which] = v; if (snap) t->g0[which] = t->g1[which] = v; }
-  else { const int c = which - 4; t->late[c] = v < 6 ? 6 : v > 57 ? 57 : v; if (snap) t->d0[c] = t->d1[c] = t->by[c] = t->late[c]; }
+  else { const int c = which - 4; t->late[c] = v < 6 ? 6 : v > DR_H - 7 ? DR_H - 7 : v; if (snap) t->d0[c] = t->d1[c] = t->by[c] = t->late[c]; }
 }
 static void seat_add(Seat *t, const float *x, float *hist, unsigned char *nz, float *y0, float *y1, float *y2, float *y3) {
   _Alignas(16) float b[DR_H + B + 16]; if (!dr_join(b, x, hist, nz)) return; float *y[4] = {y0, y1, y2, y3};
