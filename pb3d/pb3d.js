@@ -28,9 +28,9 @@ const PB3D=(()=>{
   function load(ctx,fitting={},failed){
     if(at.has(ctx))return at.get(ctx).ready;if(!ctx.audioWorklet)return Promise.reject(new Error('This browser has no AudioWorklet'));const st={set:{},dest:[],fit:{profile:FIRST,ear:1,head:1,...fitting}};
     st.ready=(async()=>{const [f,t]=await Promise.all([get(),table(ctx.sampleRate,st.fit),addModule(ctx)]);
-      const n=st.host=new AudioWorkletNode(ctx,'pb3d-host',{numberOfInputs:0,numberOfOutputs:4,outputChannelCount:[2,2,2,2],processorOptions:{wasm:f[0]}});
+      const n=st.host=new AudioWorkletNode(ctx,'pb3d-host',{numberOfInputs:0,numberOfOutputs:5,outputChannelCount:[2,2,2,2,1],processorOptions:{wasm:f[0]}});
       await new Promise((ok,no)=>{const k=setTimeout(()=>no(new Error('The 3D sound took too long to start')),8000);n.port.onmessage=()=>{clearTimeout(k);ok()};n.addEventListener('processorerror',()=>{clearTimeout(k);if(st.up)fail(ctx,st);else no(new Error('The 3D sound could not start'));},{once:true});n.port.postMessage({table:t,head:st.fit.head,ping:1},[t.buffer])});
-      const mute=ctx.createGain();mute.gain.value=0;n.connect(mute);mute.connect(ctx.destination);
+      const mute=ctx.createGain();mute.gain.value=0;n.connect(mute);n.connect(mute,4);mute.connect(ctx.destination);
       st.up=true;st.failed=failed;n.port.postMessage(st.set);if(st.turn!==undefined)heading(ctx,st.turn,0,true)})();
     at.set(ctx,st);st.ready.catch(()=>at.delete(ctx));return st.ready}
   const ready=ctx=>!!at.get(ctx)?.up;
@@ -50,12 +50,12 @@ const PB3D=(()=>{
   function group(st,ctx,d){let g=st.dest.findIndex(e=>e.d===d);if(g<0){if(st.dest.length>3)return 3;g=st.dest.length;const v=ctx.createGain();v.gain.value=LEVEL;st.host.connect(v,g);v.connect(d);st.dest.push({d,v})}return g}
   function create(ctx){
     const st=at.get(ctx);if(!st?.up)return null;const w=new AudioWorkletNode(ctx,'pb3d',{numberOfInputs:1,outputChannelCount:[2],channelCount:1,channelCountMode:'explicit',channelInterpretation:'speakers'}),out=ctx.createGain(),n={pb3d:true,input:w,output:out};
-    for(const k of ['positionX','positionY','positionZ','echo','width','travel'])n[k]=w.parameters.get(k);out.gain.value=LEVEL;w.connect(out);let dead=false,routed=false;
+    for(const k of ['positionX','positionY','positionZ','echo','width','travel','still'])n[k]=w.parameters.get(k);out.gain.value=LEVEL;w.connect(out);const turn=w.parameters.get('turn');st.host.connect(turn,4);let dead=false,routed=false;
     w.addEventListener('processorerror',()=>{if(!dead)fail(ctx,st);},{once:true});
     n.connect=(d,...a)=>{if(!routed){routed=true;w.port.postMessage({group:group(st,ctx,d)})}return out.connect(d,...a)};
     n.sides=v=>w.port.postMessage({sides:v}); // 18 numbers: what this sound sends to each surface in bass, middle and treble, next to what it sends to you. 0 where there is nothing to bounce off
     n.rest=()=>w.port.postMessage({rest:1}); // over, but kept for another sound: gives its place up and forgets its walls
-    n.disconnect=()=>{if(dead)return;dead=true;setTimeout(()=>{try{w.port.postMessage({end:1});w.disconnect();out.disconnect()}catch(e){}},220)}; // let the last echoes land
+    n.disconnect=()=>{if(dead)return;dead=true;setTimeout(()=>{try{w.port.postMessage({end:1});w.disconnect();out.disconnect();st.host.disconnect(turn,4)}catch(e){}},220)}; // let the last echoes land
     return n}
   /* the late part of a room, one ConvolverNode for everything: bass lasts longest, treble goes first, and the two ears agree only in the bass, as in real rooms. The same room always sounds the same */
   function tail(ctx,secs,dark=4000,pre=.02){
