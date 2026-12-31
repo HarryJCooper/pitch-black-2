@@ -4,7 +4,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright'),http=requi
 const [,,DIR,OUT,ONLY]=process.argv,type={'.js':'text/javascript','.wasm':'application/wasm'};fs.mkdirSync(OUT,{recursive:true});
 const NOTES=(process.env.NOTES||'331,997,2503,5003').split(',').map(Number);
 const stone={x:[-4,4],z:[-6,6],high:4,wall:'stone',floor:'stone'},tile={x:[-1.5,1.5],z:[-6,6],high:2.4,wall:'tile',floor:'tile'};
-const SC=['still','me','them','turn','spin','snap','door','many','stereo'].flatMap(k=>['stone','tile'].map(r=>[k,r])).filter(([k,r])=>!ONLY||ONLY.split(',').includes(k));
+const SC=['still','me','them','turn','spin','snap','door','many','stereo','front'].flatMap(k=>['stone','tile'].map(r=>[k,r])).filter(([k,r])=>!ONLY||ONLY.split(',').includes(k));
 const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','text/html');return r.end('<script src="pb3d/pb3d.js"></script><script src="pb3d/world.js"></script>')}
  fs.readFile(path.join(DIR,decodeURIComponent(q.url.split('?')[0]).replace(/^\/pb3d/,'')),(e,b)=>{r.statusCode=e?404:200;r.setHeader('content-type',type[path.extname(q.url)]||'application/octet-stream');r.end(b)})}).listen(0,async()=>{
  const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']}),rows=[];let next=0;
@@ -15,10 +15,11 @@ const srv=http.createServer((q,r)=>{if(q.url==='/'){r.setHeader('content-type','
    const wasm=await fetch('pb3d/late.wasm').then(r=>r.arrayBuffer()),w=await PBWorld.create(c,{out:cap,flat:cap,push:0,barriers:0});
    const [x0,x1]=room.x,world={rooms:{r:room,...k==='door'?{n:{x:[x1+.2,x1+5.2],z:[-3,3],high:3,wall:'plaster',floor:'wood'}}:{}},doors:k==='door'?[{id:'d',a:'r',b:'n',x:x1+.1,z:0,w:1,kind:'door',open:0,mat:'wood'}]:[]};
    await w.prepare(world);w.load(world);const me={x:x0*.5,z:k==='me'?-4:0,h:0},it={x:x1*.5,z:k==='them'?-4:k==='door'?-2:1.5};w.listener(me.x,me.z,me.h);
+   /* one walks through the line between you and the sound, then another is there all at once for a second */const one={x:.1,z:-3},two={x:.3,z:.9};
    /* the four notes repeat exactly in a second, so a loop has no seam */
    const tone=(ch=1,F=NOTES)=>{const B=c.createBuffer(ch,48000,48000);for(let q=0;q<ch;q++){const y=B.getChannelData(q);for(let i=0;i<48000;i++)y[i]=F.reduce((s,f,j)=>s+.05*Math.sin(2*Math.PI*f*i/48000+j+q),0)}return B};
    let t0=null;const at=()=>c.currentTime-t0,u=()=>t0===null?0:Math.min(1,Math.max(0,(at()-2)*1.4/8));
-   setInterval(()=>{if(k==='me')me.z=-4+8*u();if(k==='them')it.z=-4+8*u();if(t0!==null&&at()>2){const s=at()-2;if(k==='turn')me.h=Math.sin(s*1.5);if(k==='spin')me.h=1.6*Math.sin(s*4);if(k==='snap')me.h=(s*1.5|0)*Math.PI/4}w.listener(me.x,me.z,me.h);w.frame(1/60)},16);
+   setInterval(()=>{if(k==='me')me.z=-4+8*u();if(k==='them')it.z=-4+8*u();if(t0!==null&&at()>2){const s=at()-2;if(k==='turn')me.h=Math.sin(s*1.5);if(k==='spin')me.h=1.6*Math.sin(s*4);if(k==='snap')me.h=(s*1.5|0)*Math.PI/4}if(k==='front'){const s=t0===null?0:at();one.z=-3+1.4*Math.max(0,s-1.5);w.people=s>5.5&&s<6.5?[one,two]:[one]}w.listener(me.x,me.z,me.h);w.frame(1/60)},16);
    await nap(.3);const V=[];
    if(k==='many')for(let i=0;i<34;i++)V.push([.4+i*.18,i]);
    w.play(tone(k==='stereo'?2:1),{loop:true,follow:it,x:it.x,z:it.z,y:1.4,g:1,ref:1});t0=c.currentTime;
