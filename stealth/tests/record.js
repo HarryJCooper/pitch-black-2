@@ -24,13 +24,13 @@ srv.listen(0,async()=>{
       if(!tour)console.log('traced rooms',(Snd.traced||[]).length);const g=new Hush.Game({mixer:M,lines:D.lines,store:{...store,heard},caption:(who,text)=>logs.push({t:base+g.t,cap:who+': '+text})}),bot0=new Player(g,bot);let end=0,err=null;
       g.load(i).then(()=>end=g.t+1.7,e=>{err=e;end=g.t;});
       const dt=1536/48000,t0=performance.now();let stopAt;
-      const buf=await new Promise((ok,no)=>{
+      const buf=await new Promise(async(ok,no)=>{
         const step=async()=>{for(let q=0;q<6;q++)await null;if(err)console.log('ERR',err.stack);if(!end){if(!tour)bot0.update(dt);}else M.offT=1;g.frame(dt);for(let q=0;q<6;q++)await null;
           const next=ctx.currentTime+dt;if(end&&g.t>=end||next>=max-1){stopAt=ctx.currentTime;ok(null);return;}
           ctx.suspend(next).then(step);ctx.resume();};
         ctx.suspend(0).then(step);const w=ctx.createScriptProcessor?null:null;
         // The sound is tapped as it is made, so a level can stop when it is over.
-        ctx.startRendering().then(b=>ok(b),no);window.fin=()=>ctx.resume();
+        await new Promise(r=>setTimeout(r,150));/* the engine asks for a moment before drawing starts */ctx.startRendering().then(b=>ok(b),no);window.fin=()=>ctx.resume();
       });
       // Let it run dry and keep what was played.
       const whole=buf||await new Promise(r=>{ctx.oncomplete=e=>r(e.renderedBuffer);for(const s of [...M.srcs])s.stop(.01);M.sum.disconnect();ctx.resume();});
