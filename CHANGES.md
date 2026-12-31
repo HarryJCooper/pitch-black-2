@@ -1,4 +1,4 @@
-# Next version
+# Version 1.22.0 (31 December 2026)
 
 - **The archive under the church is a low strongroom full of files**, not a second church. It rang for 1.5 seconds and now rings for 0.65 (`handover/life-rooms-6.json`), and it no longer has a church's hum laid over it, or thuds from beyond the walls.
 - **The vault has a machine of its own.** The noise that hides your steps there was the crypt's water pump, so the two places sounded alike. It's now the machine that keeps the vault's papers dry, a real compressor recording (CC0, KingBowser, Freesound 253628), and the tunnels after it have moving air in place of the crypt's drips.
