@@ -190,6 +190,7 @@ A room can have small sounds of its own that no sum would give it, such as cups 
 | `world.outside(sound, {g, loop, clear})` | Only for what is outside the world: music, a narrator, the player's own earpiece. `play(…, {flat: true})` is the same |
 | `world.door(id, open, secs)` | 0 shut, 1 open |
 | `world.at(x, z)`, `world.ground(x, z)`, `world.clear(x, z)` | The room, the floor material, and whether a body fits |
+| `world.people = [guard, ...]` | Whoever can stand between the player and a sound: anything with `x` and `z` that you keep moving, such as what a guard's sounds `follow`. From 2.68 one who passes in between takes 1 to 2 dB off a sound at 1 kHz and 3 to 5 at 4 kHz, more the nearer they are to you or to it, and never off their own. `high` is how tall, 1.75 m if left out. Set it after `load`, which empties it |
 | `world.hears({x, z}, {from: {x, z}, loud})` | `{level, noise, heard, from}` for a guard. `from` is where it seemed to come from, often a doorway |
 | `world.path(source, listener)` | `{d, x, z, occ, shut}` |
 | `world.setLight(true)` | Fewer echoes and sounds at once. Happens by itself if the phone falls behind |
