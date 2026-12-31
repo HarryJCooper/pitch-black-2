@@ -195,7 +195,7 @@
     /* and the last few that made up their own: a cupboard behind one of three doors, and the niches up the tower */
     'ground-doors brick 1.5 x 1.4 x 2.2':{},'ground-doors metal 1.5 x 1.4 x 2.2':{},'ground-doors brick 1.4 x 1.5 x 2.2':{},'ground-doors metal 1.4 x 1.5 x 2.2':{},'Sheltered winch and radio niches':{},
     /* and the strongroom under the church, which rang like the church itself. It is low, and full of files on shelves */
-    'Stone archive':{high:2.9}};
+    'Stone archive':{high:2.9},'ground-door stone 3.2 x 4.2 x 3.1':{}};
   const again=r=>{const n=AGAIN[r.echo];if(n){Object.assign(r,n);r.echo+=' (2)';delete r.secs;}return r;};
   /* Everything a place needs before anyone is in it. ready() does the slow part of it beforehand, a room at a time between frames. */
   let coming=null;
@@ -357,10 +357,16 @@
      all of its treble. Never voices, whistles, radios, or anything that comes out of a horn. */
   const ROUND=/^(ball|bell|bolt_|boot|bump|cab|cart_|chain|chapel_(drops|key|slide|tap)|chime|cistern_|clang|clerk_bell|clunk|coat_|coins|crash|cylinder_|desk_|door|drip|duel_(clang|drop|draw|set|rattle)|ep_(bell|clockwork|cross|factory|flood|hatch|platform|rail|shutter|train|valve|water)|fall|fire|fountain|glass|grab|grate|intake|key_|last_(glass|water|case|shift)|lesson_door|lw_(creak|drip|grit|throw|vault)|medicine|ns3_(correction|flag|screen|shutter|wheel)|ns4_|ns5_|ns_(pipe|pump|rope)|pail_|pass_|pawl|pebble|pie_|ping|pipe_|platform_step|quad|queue_b|roller_|roof_|safe_|slap|sole_|st_|step|tick|timber|tin_|toolbox|tower_(brake|flag|knock|panel|pull|scrape)|tray_|valve_|ward_|warden_|worker_knock|works_)/;
   const isRound=s=>!s.voiceRole&&!s.radio&&s.mode!=='bed'&&(!!s.ownFoot||ROUND.test(s.asset||s.n));
-  function into(s,st){
+  /* the engine's own figures (`sent` in world.js): a made-up ring, a traced one, and a traced one whose bass is its own (2.62) */
+  function into(s,st,room){
     if(!isRound(s))return s.input;
-    if(!st.whole){const c=world.ctx,g=held(c.createGain()),f=st.whole=slow(held(c.createBiquadFilter()));f.type='highshelf';f.frequency.value=2500;f.gain.value=4.2;g.gain.value=1.1;s.input.connect(g);g.connect(f);f.from=g;}
-    return st.whole;
+    const c=world.ctx,told=!!room?.real&&PBSpace.TOLD.has(room.echo),k=told?PBSpace.bassy(room)?'deep':'told':'made',all=st.whole||={};
+    if(!all[k]){
+      const g=held(c.createGain()),f=slow(held(c.createBiquadFilter()));f.type='highshelf';f.frequency.value=told?3440:2500;f.gain.value=told?3.73:4.2;g.gain.value=told?1.027:1.1;s.input.connect(g);
+      const b=k==='deep'?slow(held(c.createBiquadFilter())):null;if(b){b.type='lowshelf';b.frequency.value=426;b.gain.value=-2.36;g.connect(b);b.connect(f);}else g.connect(f);
+      all[k]={f,g,b};
+    }
+    return all[k].f;
   }
   function feed(s,st,room,g,cut,snap){
     let send=st.sends.get(room);
@@ -368,7 +374,7 @@
       if(g<8e-4)return;
       send=held(world.ctx.createGain());send.gain.value=0;
       const lp=send.lp=slow(held(world.ctx.createBiquadFilter()));lp.type='lowpass';lp.Q.value=-3;lp.frequency.value=20000;
-      into(s,st).connect(lp);lp.connect(send);send.wait=send;const q=placeOf(s,st);send.mine=!q;world.room(room).rouse();world.room(room).take(send,spotOf(world,room,q),send.mine,s.s?.buffer?.numberOfChannels===1);
+      send.from=into(s,st,room);send.from.connect(lp);lp.connect(send);send.wait=send;const q=placeOf(s,st);send.mine=!q;world.room(room).rouse();world.room(room).take(send,spotOf(world,room,q),send.mine,s.s?.buffer?.numberOfChannels===1);
       st.sends.set(room,send);joined.add(s);snap=true;
     }
     world.set(send.gain,g,snap);world.set(send.lp.frequency,cut,snap);
@@ -434,7 +440,7 @@
       const c=w.ctx;st.mirror=[...Array(6)].map(()=>{const d=held(c.createDelay(.4)),lp=slow(held(c.createBiquadFilter())),m={d,lp,g:held(c.createGain()),to:new Map()};
         lp.type='highshelf';lp.frequency.value=2200;m.g.gain.value=0;s.input.connect(d);d.connect(lp);lp.connect(m.g);return m;});snap=true;joined.add(s);
     }
-    const e=w.ear,cos=Math.cos(e.h),sin=Math.sin(e.h),dx=p.x-e.x,dz=p.z-e.z,dy=y-(e.y??1.6),D=mine?0:Math.hypot(dx,dz,dy),S=w.sides||[['x',-1],['x',1],['z',-1],['z',1]].map(([ax,k],i)=>({ax,at:e[ax]+k*v[i]})),high=w.here.high,ring=w.ring();
+    const e=w.ear,cos=Math.cos(e.h),sin=Math.sin(e.h),dx=p.x-e.x,dz=p.z-e.z,dy=y-(e.y??1.6),D=mine?Math.abs(dy):Math.hypot(dx,dz,dy),S=w.sides||[['x',-1],['x',1],['z',-1],['z',1]].map(([ax,k],i)=>({ax,at:e[ax]+k*v[i]})),high=w.here.high,ring=w.ring();
     st.mirror.forEach((m,i)=>{
       let x=dx,h=dy,z=dz;
       if(i<4){const o=S[i];if(o.ax==='x')x=2*o.at-p.x-e.x;else z=2*o.at-p.z-e.z;}else h=(i===4?2*high-y:-y)-(e.y??1.6);
@@ -451,9 +457,9 @@
   function end(s){
     const st=states.get(s);joined.delete(s);if(!st)return;states.delete(s);
     if(s.pan?.echo&&!s.dead&&world)world.set(s.pan.echo,1);
-    for(const gain of st.sends.values()){try{(st.whole||st.input).disconnect(gain.lp);}catch{}gain.lp.disconnect();gain.disconnect();gain.spot?.forEach(l=>l.forEach(n=>n.disconnect()));}
+    for(const gain of st.sends.values()){try{gain.from.disconnect(gain.lp);}catch{}gain.lp.disconnect();gain.disconnect();gain.spot?.forEach(l=>l.forEach(n=>n.disconnect()));}
     unmirror(st);
-    if(st.whole){try{st.input.disconnect(st.whole.from);}catch{}st.whole.from.disconnect();st.whole.disconnect();}
+    for(const {f,g,b} of Object.values(st.whole||{})){try{st.input.disconnect(g);}catch{}g.disconnect();b?.disconnect();f.disconnect();}
   }
   function quiet(s,secs){
     if(!world)return;
