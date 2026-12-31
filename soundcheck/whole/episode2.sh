@@ -4,7 +4,7 @@
 # Needs about .7 GB free. Run nothing else beside it. Give full paths. PLAYWRIGHT_MODULE says where Playwright is.
 H="$(cd "$(dirname "$0")/.." && pwd)"; R=$1; O=$2; S=$3; shift 3; ALL="${*:-0 22 20 11 21 12 2 3 13 4 14 5 15 6 19 7 17 18 8 9 10}"
 [ "$S" = own ] && export PROFILE=pb3d
-rm -rf "$O" "$O-title"; mkdir -p "$O"; cd "$R"; export AUDIT="$O/audit" MAPS=1
+rm -rf "$O" "$O-title"; mkdir -p "$O"; cd "$R"; export REPO="$R" AUDIT="$O/audit" MAPS=1
 T=""; L=""; for c in $ALL; do case $c in 0|22) T="$T $c";; *) L="$L $c";; esac; done
 [ -n "$T" ] && JOBS=1 bash "$H/record-main.sh" "$O-title" $T > "$O-title.log" 2>&1 &
 [ -n "$L" ] && JOBS=4 DRIVER="$H/whole/ep2-player.cjs" EXTRA="ROUTE=seller HELP=1 ARCHIVE=1 EPIC_EXPLORE=1 EPIC_LATE_EXPLORE=1 CHOICE=${CHOICE:-R} CURIOUS=5" bash "$H/record-main.sh" "$O" $L > "$O.log" 2>&1

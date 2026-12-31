@@ -1,7 +1,8 @@
 #!/bin/bash
 # Records every chapter of episode 2 at real speed with a log of every sound, ready for check.py.
 #   soundcheck/record-main.sh OUTDIR [chapters...]        from the repo folder. About 12 minutes for all of them.
-set -e; R="$(cd "$(dirname "$0")/.." && pwd)"; O="${1:?output folder}"; shift || true; mkdir -p "$O/site"; O="$(cd "$O" && pwd)"
+#   REPO=/full/path/to/game records another checkout.
+set -e; R="${REPO:-$(cd "$(dirname "$0")/.." && pwd)}"; O="${1:?output folder}"; shift || true; mkdir -p "$O/site"; O="$(cd "$O" && pwd)"
 [ -d "$R/node_modules/playwright" ] && export PLAYWRIGHT_MODULE="$R/node_modules/playwright"
 rm -rf "$O/site"; mkdir -p "$O/site"; tar -C "$R" --exclude=./.git --exclude=./node_modules --exclude=./ios --exclude=./output --exclude=./overnight --exclude=./handover --exclude=./stealth -cf - . | tar -C "$O/site" -xf -
 cd "$O/site"
