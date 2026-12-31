@@ -78,7 +78,7 @@ The ears column got worse on purpose. It rests on six clips from one hall, where
 **2.71, a voice turned away.** Held against seven studies of how people's voices spread (realism/talkers.py; the newest has 13 people measured in every direction).
 - What was right already: how much quieter and duller a voice is from the side and from behind, within 1.5 dB up to 4 kHz in most places, and what a voice that says which way it faces sends round a room, 2.3 dB less at 1 kHz than what sounds all ways. The 13 people say 2.9, and 4.7 at 4 kHz.
 - What wasn't: from behind it was 1 to 1.5 dB too loud, 2 to 3 at 2 and 8 kHz, and a voice that doesn't say which way it faces filled a room 1.5 dB too much. Both mended. As it reaches you now in the open, from behind, at 125 Hz to 16 kHz: 5.4 5.5 6.0 7.3 10.8 16.9 22 26 dB less than from in front. The middle of the studies: 3.0 5.6 6.7 6.5 13.3 15.7 26 31.
-- Score .57 (.58).
+- Score .59 (.58), real/reverb.py .91 (.91): neither has a voice in it that turns, so they only say that nothing else moved.
 - The meeting room of UNSCORED.md still says turning away costs 4 dB at 1 kHz where ours says 1. That one is a studio loudspeaker, which throws its middle and treble forwards far more than a mouth, and what is left of it can't be told from the loudspeaker. No recording of a person turning in a known room, with a licence for commercial use, was found.
 
 **2.70, deep notes in larger rooms too.** Rooms under 150 cubic metres have had notes of their own since 2.47, loud in some places and gone in others. Larger ones had the same bass nearly everywhere, though a room of 200 to 450 cubic metres still answers in separate notes below 100 to 200 Hz. Now rooms up to 500 have them, traced ones included.
