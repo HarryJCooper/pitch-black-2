@@ -31,7 +31,7 @@ const PB3D=(()=>{
       const n=st.host=new AudioWorkletNode(ctx,'pb3d-host',{numberOfInputs:0,numberOfOutputs:4,outputChannelCount:[2,2,2,2],processorOptions:{wasm:f[0]}});
       await new Promise((ok,no)=>{const k=setTimeout(()=>no(new Error('The 3D sound took too long to start')),8000);n.port.onmessage=()=>{clearTimeout(k);ok()};n.addEventListener('processorerror',()=>{clearTimeout(k);if(st.up)fail(ctx,st);else no(new Error('The 3D sound could not start'));},{once:true});n.port.postMessage({table:t,head:st.fit.head,ping:1},[t.buffer])});
       const mute=ctx.createGain();mute.gain.value=0;n.connect(mute);mute.connect(ctx.destination);
-      st.up=true;st.failed=failed;n.port.postMessage(st.set)})();
+      st.up=true;st.failed=failed;n.port.postMessage(st.set);if(st.turn!==undefined)heading(ctx,st.turn,0,true)})();
     at.set(ctx,st);st.ready.catch(()=>at.delete(ctx));return st.ready}
   const ready=ctx=>!!at.get(ctx)?.up;
   /* fit to the player: profile 0 to 9 (see heads), head .85-1.15 (time between the ears), ear .85-1.2 (size of the outer ear) */
@@ -42,7 +42,9 @@ const PB3D=(()=>{
   function room(ctx,{half=3,left=half,right=half,front=half*1.18,back=half*1.18,up=2.4,down=1.6,walls=.5,floor=walls,hz=7000}={}){const d=[left,right,front,back,up,down];say(ctx,{walls:[...d.map((v,i)=>v*ODD[i][0]),...d.flatMap((_,i)=>[250,1000,4000].map((f,c)=>(i===5?floor:walls)/Math.hypot(1,f/hz)*10**(ODD[i][c+1]/20)))],room:null})}
   /* the same, surface by surface: 6 distances (left, right, front, back, up, down), then for each what it gives back in bass, middle and treble (250 Hz, 1 kHz, 4 kHz), 0 to 1 */
   function walls(ctx,a){say(ctx,{walls:a,room:null})}
-  const heading=(ctx,h)=>say(ctx,{heading:h}),look=(ctx,yaw,pitch=0,roll=0)=>say(ctx,{look:[yaw,pitch,roll]}),echoes=(ctx,n)=>say(ctx,{order:n});
+  /* which way you face, radians, to the right. It glides there just as the places of sounds do (28 thousandths of a second): the two together say where a sound is in the room, and up to 2.56 the turn came 60 times a second in steps while the sounds glided, so every wall's echo shook as you turned. `ahead` is how much further you will have turned by the time it gets there, `snap` is at once */
+  function heading(ctx,h,ahead=0,snap){const s=at.get(ctx);if(!s)return;const p=s.host?.parameters?.get('heading'),t=ctx.currentTime,old=s.turn;s.turn=old===undefined?h:h-2*Math.PI*Math.round((h-old)/(2*Math.PI));if(!p||!s.up)return s.turn;if(old===undefined||snap){p.cancelScheduledValues(t);p.value=s.turn;p.setValueAtTime(s.turn,t)}else p.setTargetAtTime(s.turn+ahead,t,.028);return s.turn}
+  const look=(ctx,yaw,pitch=0,roll=0)=>say(ctx,{look:[yaw,pitch,roll]}),echoes=(ctx,n)=>say(ctx,{order:n});
   /* echoes and width leave by a shared path. It follows the first place a sound is connected to, so volume and muffling there still apply */
   function group(st,ctx,d){let g=st.dest.findIndex(e=>e.d===d);if(g<0){if(st.dest.length>3)return 3;g=st.dest.length;const v=ctx.createGain();v.gain.value=LEVEL;st.host.connect(v,g);v.connect(d);st.dest.push({d,v})}return g}
   function create(ctx){
