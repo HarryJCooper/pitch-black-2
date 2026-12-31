@@ -5,12 +5,12 @@
 #include <string.h>
 #include <math.h>
 extern float n_in[],in[],out[],ir_in[],ears_ir[],dirs[];extern int load_info[];
-int dir_open(int,int,int,int,int),dir_run(int),room_load_next(int),room_load_step(int),room_need(int),room_pool_used(void),ears_run(float,float),room_open(int,int,int,int,int,int),room_run(int);void room_close(int),ears_set(void),dir_want(int,int),sound_run(int,int),sound_set(int,int,float,int),sound_close(int);int near_open(int,int),sound_open(int,int);
+int dir_open(int,int,int,int,int),dir_run(int),room_load_next(int),room_load_step(int),room_need(int),room_pool_used(void),ears_run(int,float,float),ears_open(void),room_open(int,int,int,int,int,int),room_run(int);void room_close(int),ears_set(int),ears_close(int),dir_want(int,int),sound_run(int,int),sound_set(int,int,float,int),sound_close(int);int near_open(int,int),sound_open(int,int);
 static double rnd(void){return rand()/(double)RAND_MAX*2-1;}
 enum{NB=130,N=NB*128};
 int main(void){int bad=0,was=room_pool_used();
  for(int t=0;t<8;t++){int R=t%2+1,P=t%4<2?4:3,len=t&4?7000:9600,id[2];static float h[2][8][4][9600],x[2][4][N];static double b[8][N],w[2][N],e[7][2][256];memset(b,0,sizeof b);memset(w,0,sizeof w);memset(x,0,sizeof x);
-  for(int c=0;c<7;c++)for(int s=0;s<2;s++)for(int i=0;i<256;i++)ears_ir[(2*c+s)*256+i]=e[c][s][i]=c<2*P-1?rnd()*exp(-i/30.):0;ears_set();
+  for(int c=0;c<7;c++)for(int s=0;s<2;s++)for(int i=0;i<256;i++)ears_ir[(2*c+s)*256+i]=e[c][s][i]=c<2*P-1?rnd()*exp(-i/30.):0;ears_open();ears_set(0);
   int other[7],o=t*3%7;for(int k=0;k<o;k++)other[k]=room_open(0,0,0,0,99,0);
   for(int r=0;r<R;r++){for(int c=0;c<8;c++)for(int s=0;s<4;s++)for(int i=0;i<9600;i++)h[r][c][s][i]=i<len&&c<2*P-1?rnd()*exp(-i/2500.):0;id[r]=dir_open(len,len,len,len,P);if(id[r]<0)return puts("no room"),1;for(int s=0;s<4;s++)for(int k=0;k<25;k++)x[r][s][k?rand()%(N*2/3):s]=rnd();}
   double g[NB+1][2],a[NB+1];for(int k=0;k<=NB;k++){g[k][0]=.5+.5*sin(k*.1);g[k][1]=k<40?0:1;a[k]=k<60?k*.05:3-.09*(k-60);}
@@ -21,8 +21,8 @@ int main(void){int bad=0,was=room_pool_used();
   for(int k=0;k<NB;k++){static float sum[1024];memset(sum,0,sizeof sum);for(int r=0;r<R;r++){for(int j=0;(j<8||room_need(id[r]))&&room_load_next(id[r]);j++){late+=j>=8&&k;int c=load_info[0]%5,q=load_info[0]/5,s=load_info[1],n=load_info[2];if(n)for(int u=0;u<2;u++)for(int i=0;i<n;i++)ir_in[u*n+i]=s+i<len?h[r][2*q+u][c][s+i]:0;room_load_step(id[r]);}
     for(int s=0;s<4;s++)memcpy(in+s*128,x[r][s]+k*128,512);memset(in+512,0,512);dir_run(id[r]);for(int c=0;c<7;c++)for(int i=0;i<128;i++)sum[c*128+i]+=dirs[c*128+i]*(g[k][r]+(g[k+1][r]-g[k][r])*i/128);}
    memcpy(dirs,sum,sizeof sum);
-   ears_run(a[k],a[k+1]);double be=0;for(int s=0;s<2;s++)for(int i=0;i<128;i++){double d=out[s*128+i]-w[s][k*128+i];be+=d*d;all+=w[s][k*128+i]*w[s][k*128+i];}err+=be;if(be>worst){worst=be;at=k;}}
-  double q=10*log10(err/all);int mem=0;for(int k=0;k<400;k++){memset(dirs,0,4096);ears_run(0,0);}mem=room_pool_used();for(int r=0;r<R;r++)room_close(id[r]);for(int k=0;k<o;k++)room_close(other[k]);
+   ears_run(0,a[k],a[k+1]);double be=0;for(int s=0;s<2;s++)for(int i=0;i<128;i++){double d=out[s*128+i]-w[s][k*128+i];be+=d*d;all+=w[s][k*128+i]*w[s][k*128+i];}err+=be;if(be>worst){worst=be;at=k;}}
+  double q=10*log10(err/all);int mem=0;for(int k=0;k<400;k++){memset(dirs,0,4096);ears_run(0,0,0);}ears_close(0);mem=room_pool_used();for(int r=0;r<R;r++)room_close(id[r]);for(int k=0;k<o;k++)room_close(other[k]);
   printf("%s case %d: %d room%s, %d channels, error %.1f dB, worst block %d, %d pieces at the last moment, %d KB a room\n",q<-115?"ok  ":"FAIL",t,R,R>1?"s":"",2*P-1,q,at,late,(mem-was)/R/1024);bad|=!(q<-115);}
  /* pairs left out for a while and taken up again: what was played throughout is untouched, nothing jumps, and a fifth of a second later all is as if they had never gone */
  {int id[2];static float y[2][300][1024];static const int turns[6][2]={{20,1},{61,4},{97,3},{140,4},{171,1},{190,3}};srand(5);for(int q=0;q<2;q++){id[q]=dir_open(9600,9000,9600,8000,4);srand(7);while(room_load_next(id[q])){int s=load_info[1],n=load_info[2];for(int i=0;i<2*n;i++)ir_in[i]=rnd()*exp(-(s+i%n)/2500.);room_load_step(id[q]);}}

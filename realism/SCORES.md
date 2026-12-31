@@ -227,6 +227,8 @@ In the Listener's undercroft, first 80 s, it takes 5% more computing than 2.49. 
 
 **2.73, opening echo files** (609 stretches of a game's file, one core). 5.8 s of work before, .33 now, the same numbers to the last bit (tests/packed.cjs). Getting a room ready takes about 15% less time on the page. Not audible.
 
+**2.74.1, a crackle.** Found by the sound tools in episode 2, played live: 3,236 steps at the edges of blocks in 70 s. It makes a new world for each place, and all worlds' ears (2.74) and deep notes (2.47 on) kept what they had in hand in one shared store, so an old place that still ran wrote over the new one. Each has its own now, and ears that are unplugged stop. `tests/two-places.cjs`: two places at once against each alone, added up, -135 and -92 dB (-7 and -9 in 2.74). The nave live, after two places had come and gone: no steps in 16 s, 2,184 before. Nothing else changed.
+
 **2.74, rooms that hold still as you turn** (files with `dirs`; without them nothing changes). What reaches each ear 10 to 40 ms after a sound, turned eight ways, against an exact calculation for that place and heading: 2.9 dB off in episode 2's nave where 2.73 is 5.1, and 3.5 for 4.3 in a church. Loudness of the whole within .35 dB. Turned right round, the first echoes swap ears. A walk with every room so takes about a quarter more computing (tests/turn.cjs, tests/lean.cjs).
 
 **2.74, getting a traced room ready**: up to a third less time than in 2.73 on a busy machine. The room's own deep notes no longer have its high ones worked out with them; what is left differs by less than -45 dB.
