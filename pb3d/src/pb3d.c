@@ -299,11 +299,16 @@ static void face(float h){ face_at=h; cy=cosf(h); sy=sinf(h); update_MR(); ver++
 API void set_heading(float h){ int heard=0; for(int i=0;i<NS;i++) heard|=S[i].on; face_to=h; if(!heard||!faced){ faced=1; face(h); } }          /* which way the listener faces inside the room, radians, to the right */
 API void set_order(int n){ order=n<0?0:n>18?18:n; ver++; }
 API void src_few(int i,int few){ if(i<0||i>=NS||S[i].few==few)return; S[i].few=few; S[i].ver=0; } /* only the walls themselves answer this sound, not the corners */
-API void set_head(float yaw,float pitch,float roll){                      /* tracked head on top of that: right, up, tilt to the right */
+static float head_to[3], head_at[3]; static int tracked;
+static void hold(float yaw,float pitch,float roll){                       /* tracked head on top of that: right, up, tilt to the right */
   float a=cosf(yaw),b=sinf(yaw),c=cosf(pitch),d=sinf(pitch),e=cosf(roll),f=sinf(roll);
   /* columns: the head's own right, up, back axes in the listener's frame; M is the inverse (transpose) */
   float r[3]={a,0,b},bk[3]={-b,0,a}; float u[3]={0,1,0}, fb[3]={bk[0]*c-u[0]*d*1,-d,bk[2]*c}, uu[3]={bk[0]*d,c,bk[2]*d};
   for(int i=0;i<3;i++){ M[i]=r[i]*e-uu[i]*f; M[3+i]=uu[i]*e+r[i]*f; M[6+i]=fb[i]; } update_MR(); ver++; head_ver++; geom_ver++; }
+/* it glides there, the short way round, as the heading does. Up to 2.60 it jumped, as often as the game had news of it, and a steady note was rough for it */
+API void set_head(float yaw,float pitch,float roll){ float to[3]={yaw,pitch,roll}; int heard=0; for(int i=0;i<NS;i++) heard|=S[i].on;
+  for(int i=0;i<3;i++){ float d=to[i]-head_to[i]; d-=6.2831853f*floorf(d/6.2831853f+.5f); head_to[i]+=d; }
+  if(!heard||!tracked){ tracked=1; for(int i=0;i<3;i++) head_at[i]=head_to[i]=to[i]; hold(yaw,pitch,roll); } }
 static void turn(float*p){ float x=p[0],y=p[1],z=p[2]; p[0]=M[0]*x+M[1]*y+M[2]*z; p[1]=M[3]*x+M[4]*y+M[5]*z; p[2]=M[6]*x+M[7]*y+M[8]*z; }
 API int src_new(void){ for(int i=0;i<NS;i++) if(!S[i].on){ memset(&S[i],0,sizeof(Src)); memset(rings[i],0,sizeof rings[i]); S[i].on=S[i].fresh=1; for(int k=0;k<18;k++) S[i].vis[0][k]=S[i].see[0][k]=1; return i; } return -1; }
 API void src_free(int i){ if(i>=0&&i<NS) S[i].on=0; }
@@ -1119,7 +1124,9 @@ static void full2_ola(Fz*z,float*go,float*rt){
   }
 }
 /* once per block: the shared directions filled during the previous block -> gout[group] */
-API void room(int half){ half&=1; if(face_to!=face_at){ static float k, at; if(at!=fs){ at=fs; k=1-expf(-B/(EASE*fs)); } float u=face_to-face_at; face(fabsf(u)<1e-5f?face_to:face_at+u*k); } { static float k; static float at; if(at!=fs){ at=fs; k=1-expf(-B/(.05f*fs)); } for(int i=0;i<6;i++) if(wall[i]!=goal[i]){ way[i]+=(goal[i]-way[i])*k; wall[i]+=(way[i]-wall[i])*k; if(fabsf(goal[i]-wall[i])+fabsf(goal[i]-way[i])<.002f) wall[i]=way[i]=goal[i]; ver++; geom_ver++; } }
+API void room(int half){ half&=1; if(face_to!=face_at){ static float k, at; if(at!=fs){ at=fs; k=1-expf(-B/(EASE*fs)); } float u=face_to-face_at; face(fabsf(u)<1e-5f?face_to:face_at+u*k); }
+  if(head_to[0]!=head_at[0]||head_to[1]!=head_at[1]||head_to[2]!=head_at[2]){ static float k, at; if(at!=fs){ at=fs; k=1-expf(-B/(EASE*fs)); } for(int i=0;i<3;i++){ float u=head_to[i]-head_at[i]; head_at[i]=fabsf(u)<1e-5f?head_to[i]:head_at[i]+u*k; } hold(head_at[0],head_at[1],head_at[2]); }
+  { static float k; static float at; if(at!=fs){ at=fs; k=1-expf(-B/(.05f*fs)); } for(int i=0;i<6;i++) if(wall[i]!=goal[i]){ way[i]+=(goal[i]-way[i])*k; wall[i]+=(way[i]-wall[i])*k; if(fabsf(goal[i]-wall[i])+fabsf(goal[i]-way[i])<.002f) wall[i]=way[i]=goal[i]; ver++; geom_ver++; } }
   if(room_sym){
     unsigned int gm[NG]; int any=0;
     for(int g=0;g<NG;g++){ gm[g]=used_mask[half][g]; used_mask[half][g]=0; if(gm[g]) any=1; }
