@@ -688,6 +688,7 @@ typedef struct {
 static BandQueue g_bq;
 static void flush_band_queue(void);
 
+#define DR_H 64
 typedef struct {
   int used;
   size_t bytes, bytes_H, bytes_F, bytes_io, bytes_work;
@@ -703,11 +704,14 @@ typedef struct {
   NearRoom *near;
   size_t near_bytes;
   int loaded_any;
+  /* how late each of the four starts gets the sound, in samples: now and where that is going (room_drift). hist: the last of what each input was, for in, V and D */
+  int drift; float late_now[4], late_by[4], late_to[4], hist[10][DR_H]; unsigned char hist_nz[10];
 } Room;
 
 static Room rooms[MAX_ROOMS];
 static int l_who = -1;   /* the room part way through loading a long piece */
 
+static int is_block_nonzero_n(const float *x, int n) { for (int i = 0; i < n; i++) if (x[i] != 0) return 1; return 0; }
 static int is_block_nonzero(const float *x) {
   f4 acc = {0, 0, 0, 0};
   for (int n = 0; n < B; n += 4) { f4 v = L4(x + n); acc += v * v; }
@@ -2853,12 +2857,59 @@ static void run_stage1_near(Room *r, Stage *st, NearRoom *nr, int nz_mask, int v
   }
 }
 
+/* ---- The way a ring changes with every step. In a room sound comes from everywhere, and as you walk it gets to you sooner from ahead and later from behind, so what adds up at one place cancels a hand's
+   width on. The four starts each stand for sound from some direction, and each is made as much sooner or later as it would be from there. In 41 places 5 cm apart in a real room the ring at 2 kHz has nothing in
+   common with itself 5 cm on. It goes into the inputs, so whatever rings already stays as it was ---- */
+#define DR_T 12
+#define DR_P 128
+static _Alignas(16) float dr_k[DR_P + 1][DR_T]; static int dr_made;
+static double dr_i0(double x) { double t = 1, s = 1; for (int k = 1; k < 24; k++) { t *= x * x / (4.0 * k * k); s += t; } return s; }
+static void dr_make(void) {
+  if (dr_made) return; dr_made = 1;
+  for (int p = 0; p <= DR_P; p++) { double sum = 0; for (int k = 0; k < DR_T; k++) {
+    double u = k - (DR_T / 2 - 1) - (double)p / DR_P, w = u / (DR_T / 2), v = fabs(w) >= 1 ? 1 / dr_i0(5) : dr_i0(5 * sqrt(1 - w * w)) / dr_i0(5), q = M_PI * u;
+    dr_k[p][k] = (float)(v * (fabs(q) < 1e-9 ? 1 : sin(q) / q)); sum += dr_k[p][k]; }
+    for (int k = 0; k < DR_T; k++) dr_k[p][k] /= (float)sum; }
+}
+/* four delays in samples, 6 to 57. A room that is still gets them at once */
+API void room_drift(int id, float a, float b, float c, float d) {
+  if (id < 0 || id >= MAX_ROOMS || !rooms[id].used) return;
+  Room *r = &rooms[id]; const float v[4] = {a, b, c, d}; dr_make();
+  for (int i = 0; i < 4; i++) { r->late_to[i] = v[i] < 6 ? 6 : v[i] > 57 ? 57 : v[i]; if (!r->drift || r->asleep) r->late_now[i] = r->late_by[i] = r->late_to[i]; }
+  r->drift = 1;
+}
+static int dr_run(float *x, float *hist, unsigned char *nz, float d0, float d1) {
+  const int on = is_block_nonzero(x); if (!on && !*nz) return 0;
+  _Alignas(16) float b[DR_H + B + 8]; memcpy(b, hist, DR_H * sizeof(float)); memcpy(b + DR_H, x, B * sizeof(float));
+  memcpy(hist, x + B - DR_H, DR_H * sizeof(float)); *nz = (unsigned char)is_block_nonzero_n(hist, DR_H);
+  const float step = (d1 - d0) / B; float d = d0;
+  for (int n = 0; n < B; n++) {
+    d += step; const float at = DR_H + n - d; const int i = (int)at; const float f = (at - i) * DR_P; const int p = (int)f; const f4 u = splat4(f - p);
+    const float *k = dr_k[p], *q = dr_k[p + 1], *s = b + i - (DR_T / 2 - 1);
+    f4 y = {0, 0, 0, 0}; for (int j = 0; j < DR_T; j += 4) y += (L4(k + j) + u * (L4(q + j) - L4(k + j))) * L4(s + j);
+    x[n] = y[0] + y[1] + y[2] + y[3];
+  }
+  return 1;
+}
+static void drift(Room *r) {
+  NearRoom *nr = r->near; if (nr && g_bq.cnt) flush_band_queue();
+  for (int i = 0; i < 4; i++) {
+    /* over some 30 ms, evenly, or the sixty steps a second of a game are heard as a buzz round a steady note */
+    const float d0 = r->late_now[i], by = r->late_by[i] += .15f * (r->late_to[i] - r->late_by[i]), d1 = fabsf(r->late_to[i] - d0) < 1e-3f ? r->late_to[i] : d0 + .15f * (by - d0);
+    if (r->len[i] > 0) dr_run(in + i * B, r->hist[i], &r->hist_nz[i], d0, d1);
+    if (nr) { if (dr_run(nr->bus_v[i], r->hist[4 + i], &r->hist_nz[4 + i], d0, d1)) nr->bus_dirty |= 1 << i;
+      if (i < 2 && dr_run(nr->bus_d[i], r->hist[8 + i], &r->hist_nz[8 + i], d0, d1)) nr->bus_dirty |= 1 << (4 + i); }
+    r->late_now[i] = d1;
+  }
+}
+
 API int room_run(int id) {
   if (id < 0 || id >= MAX_ROOMS || !rooms[id].used) {
     memset(out, 0, sizeof(out));
     return 0;
   }
   Room *r = &rooms[id];
+  if (r->drift) drift(r);
   int nz_mask = 0;
   for (int c = 0; c < 5; c++) {
     if (r->len[c] > 0 && is_block_nonzero(in + c * B)) nz_mask |= (1 << c);
