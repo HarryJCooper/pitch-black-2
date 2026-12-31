@@ -272,7 +272,7 @@ function engine() {
 /* one room, or several in one file: every part packed, unpacked again and compared, sample for sample */
 function pack(bin, rooms, depack) {
   const out = []; let at = 0;
-  for (const o of Object.values(rooms)) for (const p of o.parts) {
+  for (const o of Object.values(rooms)) for (const p of [...o.parts, ...(o.dirs || [])]) {
     const x = new Int16Array(bin.buffer.slice(bin.byteOffset + p[0], bin.byteOffset + p[0] + p[1] * 4)), b = encodePart(x, p[1]), y = depack(new Uint8Array(b), 0, p[1]);
     if (y.length !== x.length || x.some((v, i) => v !== y[i])) throw new Error('did not come back the same');
     p[0] = at; at += b.length; out.push(b);

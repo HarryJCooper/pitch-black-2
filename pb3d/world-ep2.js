@@ -30,7 +30,7 @@
 
   /* world.js draws its sounds with pb3d. Here they keep whichever 3D sound the player has chosen. */
   class Place extends PBWorld.World{
-    constructor(ctx,out,push){super(ctx,{out,push,barriers:BARRIERS,wasm:worklets.get(ctx)?.up?worklets.get(ctx).wasm:null});this.fps=30;/* and `dt` says how far a turn has gone by the next tick */this.dt=1/30;this.light=speed<2;}
+    constructor(ctx,out,push){super(ctx,{out,push,barriers:BARRIERS,wasm:worklets.get(ctx)?.up?worklets.get(ctx).wasm:null,turning:worklets.get(ctx)?.up?worklets.get(ctx).turning:null});this.fps=30;/* and `dt` says how far a turn has gone by the next tick */this.dt=1/30;this.light=speed<2;}
     pb3d(){return PBHRTF.selected==='pb3d'&&PB3D.ready(this.ctx);}
     near(){return this.pb3d()||!this.light;}
     turned(h,ahead,snap){if(this.pb3d())PB3D.heading(this.ctx,h,ahead,snap);}
@@ -84,7 +84,7 @@
       this.listener(e.x,e.z,e.h||0);this.turn++;this.around();this.playing(heardHere());this.rings(this.loudest(),true);
       this.shower?.frame();
     }
-    end(){this.shower?.end();this.load({});setTimeout(()=>{this.late.disconnect();this.out.disconnect();},400);}
+    end(){this.shower?.end();this.load({});setTimeout(()=>{this.ears?.disconnect();this.late.disconnect();this.out.disconnect();},400);}
   }
 
   /* The engine passes the ring of one room on into the next (2.48), and wakes the rooms that takes. It goes by a list of what is
@@ -145,6 +145,8 @@
       state.ready=(async()=>{
         /* plays a whole room in one go. Without it the browser's own convolvers do, and it sounds the same */
         state.wasm=await fetch(new URL('pb3d/late.wasm',document.baseURI)).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
+        /* and what makes two ears of a room kept by direction, which holds still as you turn (2.74) */
+        state.turning=await PBWorld.turning(ctx);
         try{await ctx.audioWorklet.addModule(url);}
         catch{
           const text=await (await fetch(url)).text(),blob=URL.createObjectURL(new Blob([text],{type:'text/javascript'}));
@@ -238,6 +240,8 @@
   async function ready(name,options){
     if(!PLACES[name]||!allowed(name.split('-')[0]))return;
     await traced();
+    /* the filters for rooms kept by direction have a say in how a room is made. A slow phone isn't waited for long */
+    await Promise.race([prepare(PB.ctx).ready,new Promise(r=>setTimeout(r,3000))]);
     try{const p=plan(name,options);await bring(Object.values(p.world.rooms));const stub={ctx:PB.ctx,push:PUSH,barriers:BARRIERS};await PBWorld.World.prototype.prepare.call(stub,p.spec,{rain:p.rain});
       coming={name,options,p,next:stub.next};}
     catch(error){coming=null;console.warn('Acoustic world, getting ready:',error);}
