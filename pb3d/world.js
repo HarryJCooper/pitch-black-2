@@ -96,8 +96,9 @@ const PBSpace=(()=>{
   /* the tangent of half the angle to a point n out from a line and l along it */
   const half=(n,l)=>{const r=Math.sqrt(n*n+l*l);return l<0?(r-l)/n:n/(r+l)};
   const endOf=(r,ax,s)=>{const m=r.ends?.[ax==='x'?s<0?'left':'right':s<0?'front':'back'];return m===true?'sky':m||r.wall};
+  let born=0;
   class Space{
-    constructor(world={},push=1,barriers=push){this.push=push;this.barriers=barriers;this.load(world)}
+    constructor(world={},push=1,barriers=push){this.push=push;this.barriers=barriers;/* no two maps ever share a number, as what was worked out for the last one is kept with you and with each sound. Up to 2.76, standing in a new map at the very spot you had stood on in the last one, the ways were still the last one's until you moved (tests/same-spot.cjs) */this.version=this.shape=born+=1e6;this.load(world)}
     load({rooms={},doors=[],props=[],patches=[],answers=[],stairs=[],curves=[],domes=[],dishes=[],rule=null,cover=null}={}){this.views=new WeakMap;this.shape=(this.shape||0)+1;
       this.cover=cover?.map(([a,b,c,d])=>({x:[Math.min(a,b),Math.max(a,b)],z:[Math.min(c,d),Math.max(c,d)]}))||null; /* for a map made of plain overlapping rectangles: where there is air at all. Rooms then say which part is which with test(x,z) */
       Object.assign(this,{stairs,curves,domes,dishes,rule,answers:answers.map((a,i)=>({id:'answer'+i,kind:'pipe',y:1,...a}))});
@@ -905,7 +906,7 @@ const PBWorld=(()=>{
     /* where a sound goes in */
     take(s,at,mine,mono){this.rouse();const c=this.w.ctx;if(!this.buses||this.buses.length<2){s.wait.connect(this.bus);return}/* with the player, everything is done in there: how loud and how late it is in each of the four, and its first answer */const moves=!!this.player&&!!this.drift();if(moves&&mono&&!this.w.light&&this.sit(s,at,mine,true)){s.wait.connect(this.deep);return}s.spot=this.buses.map((b,i)=>{const g=this.w.part('Gain'),p=this.w.part('StereoPanner');g.gain.value=g.gain.want=at[2*i];p.pan.value=p.pan.want=at[2*i+1];s.wait.connect(g);g.connect(p);p.connect(b);return[g,p]});s.wait.connect(this.deep);/* a browser's filter knows nothing of the drift, so a sound with no place left for it does without */if(this.first&&!this.w.light&&!moves&&!(mono&&this.sit(s,at,mine)))this.shape(s,mine)}
     /* With the player, all of what follows is worked out in there (src/late.c), and a sound needs one wire and a few numbers. The browser's own filters are for what it has no place left for, for two-channel sounds, and for where it can't run */
-    sit(s,at,mine,whole){if(!this.player||!this.w.seats)return false;const t=this.w.ctx.currentTime,P=this.places||=[];let k=0;while(k<NEAR&&P[k]&&!(P[k].gone<t-.1))k++;if(k===NEAR)return false;P[k]=s;s.k=k;s.id=this.count=(this.count||0)%1e6+1;s.whose=mine?1:0;s.most=6;s.said=[...at,0,0,1,0,0,1,...whole?[32,32,32,32]:[]];s.whole=whole;s.standing=true;
+    sit(s,at,mine,whole){if(!this.player||!this.w.seats||/* a room by direction whose file has no `around` has no places for them */this.player.numberOfInputs<4)return false;const t=this.w.ctx.currentTime,P=this.places||=[];let k=0;while(k<NEAR&&P[k]&&!(P[k].gone<t-.1))k++;if(k===NEAR)return false;P[k]=s;s.k=k;s.id=this.count=(this.count||0)%1e6+1;s.whose=mine?1:0;s.most=6;s.said=[...at,0,0,1,0,0,1,...whole?[32,32,32,32]:[]];s.whole=whole;s.standing=true;
       const off={disconnect:()=>{s.via?.disconnect();if(P[k]!==s)return;P[k]={gone:this.w.ctx.currentTime};s.letter?.disconnect();this.player?.port.postMessage([k,s.id])}};if(whole){off.gain=NOWT;s.spot=[[off,{pan:NOWT,disconnect(){}}]]}else s.spot[0].push(off);return true}
     /* A sound's first settings go as sound themselves, a few samples on an input of their own, started before it is and said over and over for two seconds, as a player that is only just made hears nothing yet. A message can come some hundredths of a second after the sound does */
     seat(s,over){const c=this.w.ctx,b=c.createBuffer(1,128,c.sampleRate),n=c.createBufferSource();b.getChannelData(0).set([s.id,s.whose,...s.said]);n.buffer=b;n.loop=true;n.connect(this.player,0,3+NEAR+s.k);s.letter?.disconnect();s.letter=n;n.onended=()=>n.disconnect();n.start();n.stop(c.currentTime+2);let from=s.wait;s.via?.disconnect();s.via=null;if(over){const g=s.via=held(c.createGain()),t=c.currentTime;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.03);s.wait.connect(g);from=g}from.connect(this.player,0,3+s.k);s.standing=false}
@@ -1256,6 +1257,6 @@ const PBWorld=(()=>{
   const turning=ctx=>fetch(new URL('heads/turn-'+PB3D.heads[PB3D.first]+'.bin',base)).then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&turnEars(b,ctx.sampleRate)).catch(()=>null);
   /* the filters that make two ears of a ring kept by direction (src/turn-ears.py), at this machine's own rate: for seven channels and for five */
   function turnEars(b,sr){if(sr>48000)return null;const x=new Float32Array(b),k=48000/sr,sets=[x.subarray(0,3584),x.subarray(3584)].map(s=>{if(k===1)return s.slice();const y=new Float32Array(s.length);for(let f=0;f<s.length;f+=256)for(let i=0;i<256;i++){let v=0;for(let j=0;j<256;j++){const u=(i*k-j)/k,w=Math.PI*u;if(Math.abs(u)<24)v+=s[f+j]*(Math.abs(w)<1e-6?1:Math.sin(w)/w)*Math.cos(w/48)**2}y[f+i]=v}return y});deep=x.subarray(0,256).reduce((a,v)=>a+v,0);return sets}
-  return{create,turning,World,ring,echoes,bring,keepEchoes,depack,quick,reply,wire,tongue,cutoff,version:'2.76'};
+  return{create,turning,World,ring,echoes,bring,keepEchoes,depack,quick,reply,wire,tongue,cutoff,version:'2.77'};
 })();
 globalThis.PBWorld=PBWorld;
