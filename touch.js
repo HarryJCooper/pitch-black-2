@@ -16,6 +16,7 @@ const move='Slide a finger to move. Up is forward, down is back, left and right 
 /* Finn has recorded every sentence below, in pass10/lines.json as rd_ lines. A changed
    sentence is spoken by the device until it is recorded: tests/voices.cjs lists those. */
 /* zones: keys from left to right across the screen. hold: they last while touched.
+   toggle: a tap starts it and another stops it; holding on works too, and lifting then stops it.
    stick: slide from wherever the finger lands. still: keep the finger still.
    say: the lesson, spoken once with the game held, and again from Pause. */
 const TOUCH={
@@ -60,6 +61,10 @@ const TOUCH={
   'epc-passage':{stick:{F:'F'},still:'F',stillMs:120,say:go},
   'epe-pull':{stick:{F:'F'},still:'F',stillMs:120,say:go},
   'epc-cross':{stick:{F:'F',B:'B'},say:'Slide a finger up to go forward, or down to go back. Lift it to stop.'},
+  road:{stick:{F:'F',B:'B'},say:'Slide a finger up to go forward, or down to go back. Lift it to stop.'},
+  'ease-door':{stick:{F:'F'},still:'F',stillMs:120,say:go},
+  doors:{zones:'LFR',toggle:true,say:thirds+' Tap once to start, and again to stop.'},
+  'three-bells':{zones:'LFR',late:true,say:thirds},
   'epD-record':{menu:true},
   choice:{pick:true}
 };
@@ -186,6 +191,7 @@ const pickers={
 
 // ------------------------------------------------------------------ every other scene
 const cache={};
+let since=0;   // when the touch that started a toggle came down
 function controls(){
   const c=TOUCH[mode];if(!c)return {id:mode,press(){}};
   if(c.menu||c.pick)return pickers;
@@ -194,7 +200,12 @@ function controls(){
   const h={id:mode,zones:keys.length||undefined,late:c.late,slides:c.hold,
     stick:c.stick,wait:c.wait,still:c.still,stillMs:c.stillMs,stillTurns:c.stillTurns,
     press,
-    zone(i,on,id){press(keys[i],on,id+':'+i);},
+    zone(i,on,id){
+      if(!c.toggle)return void press(keys[i],on,id+':'+i);
+      const k=keys[i],me=t=>'toggle:'+t;
+      if(on){const was=PB.held[k];for(const t of keys)press(t,false,me(t));since=was?0:performance.now();if(!was)press(k,true,me(k));}
+      else if(!since||performance.now()-since>400)press(k,false,me(k));
+    },
     tap(p){
       const k=c.zones?(c.late?keys[p.zone]:null):c.tap;
       if(k&&nowBut(k))tapKey(k);
