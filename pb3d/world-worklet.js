@@ -25,19 +25,23 @@ let LATE=null,turn=-1,left=0;
 const start=wasm=>{if(LATE)return;const m=new WebAssembly.Instance(new WebAssembly.Module(wasm),{}).exports;m._initialize?.();m.tails_init();LATE={m,of:null,see(){if(this.of!==m.memory.buffer){const b=this.of=m.memory.buffer,F=(p,n)=>new Float32Array(b,p.value,n);this.in=F(m.in,640);this.out=F(m.out,256);this.ir=F(m.ir_in,16384);this.near=F(m.n_in,128);this.info=new Int32Array(b,m.load_info.value,4)}return this}}};
 class Late extends AudioWorkletProcessor{
   constructor(o){super();const {wasm,parts,late,near,drift}=o.processorOptions;start(wasm);
-    this.m=LATE.m;this.parts=parts;this.id=this.m.room_open(...[0,1,2,3,4].map(i=>parts[i]?.[0].length||0),late);if(near)this.m.near_open(this.id,near);this.at=[];if(drift)this.m.room_drift(this.id,...drift);this.take(1e3,1024);
+    this.m=LATE.m;this.parts=parts;this.id=this.m.room_open(...[0,1,2,3,4].map(i=>parts[i]?.[0].length||0),late);if(near)this.m.near_open(this.id,near);this.at=[];this.sit=[];this.put=[];if(drift)this.m.room_drift(this.id,...drift);this.take(1e3,1024);
     /* A new sound is made known by samples, not by message: its number, whose it is (1 yours, 0 somebody else's) and its first settings, on an input beside its own, again and again for a while.
        1 is the end. A list is about one sound: its place, its number, and what is to change, each with which, how much and whether at once. Without any changes the place is given back. What comes before its sound waits for it */
-    this.who=[];this.wait=[];this.port.onmessage=({data:d})=>{if(this.end)return;if(d===1){this.m.room_close(this.id);this.end=1}else if(d.drift)this.m.room_drift(this.id,...d.drift);else if(this.who[d[0]]===d[1])this.told(d);else this.wait.push(d)}}
-  told(d){const {m,at}=this,k=d[0];if(!(at[k]>=0))return;if(d.length<3){m.sound_close(at[k]);at[k]=-1}else for(let i=2;i<d.length;i+=3)m.sound_set(at[k],d[i],d[i+1],d[i+2])}
-  meet(k,x){const {m,at}=this;if(at[k]>=0)m.sound_close(at[k]);const s=at[k]=m.sound_open(this.id,x[1]);this.who[k]=x[0];if(s<0)return;for(let i=0;i<10;i++)m.sound_set(s,i,x[2+i],1);
+    this.who=[];this.wait=[];this.port.onmessage=({data:d})=>{if(this.end)return;if(d===1){this.at.forEach((_,k)=>this.leave(k));this.m.room_close(this.id);this.end=1}else if(d.drift)this.m.room_drift(this.id,...d.drift);else if(this.who[d[0]]===d[1])this.told(d);else this.wait.push(d)}}
+  /* sit: the sound's own place in the four starts, put: how loud and to which side it is there, for each two, 0 to 3 of what is said about it; 10 to 13 is how late. The rest is about its first answer */
+  told(d){const k=d[0];if(d.length<3)this.leave(k);else for(let i=2;i<d.length;i+=3)this.say(k,d[i],d[i+1],d[i+2])}
+  leave(k){const {m,at,sit}=this;if(at[k]>=0)m.sound_close(at[k]);if(sit[k]>=0)m.seat_close(sit[k]);at[k]=sit[k]=-1}
+  say(k,i,v,snap){const {m}=this,s=this.at[k],q=this.sit[k];if(q>=0){if(i<4){const p=this.put[k],j=i&2,f=(p[i]=v,(Math.max(-1,Math.min(1,p[j+1]))+1)*Math.PI/4);m.seat_set(q,j,p[j]*Math.cos(f),snap);m.seat_set(q,j+1,p[j]*Math.sin(f),snap)}else if(i>9)m.seat_set(q,i-6,v,snap)}
+    if(s>=0&&i<10&&(i>3||q<0))m.sound_set(s,i,v,snap)}
+  meet(k,x){const {m,at,sit}=this;this.leave(k);this.who[k]=x[0];this.put[k]=[0,0,0,0];at[k]=m.sound_open(this.id,x[1]);if(x[12]>0){sit[k]=m.seat_open(sampleRate);if(at[k]>=0)m.sound_seat(at[k],sit[k])}for(let i=0;i<14;i++)this.say(k,i,x[2+i],1);
     if(this.wait.length){const w=this.wait;this.wait=[];for(const d of w)if(d[0]===k&&d[1]===x[0])this.told(d);else if(d[0]!==k)this.wait.push(d)}}
   /* take in up to so many pieces, stopping at any that starts later than `far` */
   take(n,far=1e9){const {m,id,parts}=this,{info,ir}=LATE.see();while(n-->0){if(!m.room_load_next(id)){this.parts=null;return}const [c,at,k]=info;if(at>=far)return;if(k)for(let e=0;e<2;e++){const x=parts[c][e],a=Math.max(0,-at),b=Math.min(k,x.length-at);ir.fill(0,e*k,e*k+k);if(b>a)ir.set(x.subarray(at+a,at+b),e*k+a)}m.room_load_step(id)}}
-  process(ins,[o]){if(this.end)return false;const [p,q,d]=ins,{m,id,at}=this,L=LATE.see(),x=L.in;let on=false;for(let i=0;i<4;i++){const c=(i<2?p:q)[i&1];if(c){x.set(c,i*128);on=true}else x.fill(0,i*128,i*128+128)}
+  process(ins,[o]){if(this.end)return false;const [p,q,d]=ins,{m,id,at,sit}=this,L=LATE.see(),x=L.in;let on=false;for(let i=0;i<4;i++){const c=(i<2?p:q)[i&1];if(c){x.set(c,i*128);on=true}else x.fill(0,i*128,i*128+128)}
     if(d[0]){const a=d[0],b=d[1]||a;for(let n=0;n<128;n++)x[512+n]=.5*(a[n]+b[n]);on=true}else x.fill(0,512,640);
     if(ins.length>3){const N=(ins.length-3)/2;for(let k=0;k<N;k++){const l=ins[3+N+k][0];if(l&&l[0]&&l[0]!==this.who[k])this.meet(k,l)}}
-    for(let k=0;k<at.length;k++)if(at[k]>=0){const c=ins[3+k][0];if(c){L.near.set(c);const b=ins[3+k][1];if(b)for(let i=0;i<128;i++)L.near[i]=.5*(c[i]+b[i]);on=true}m.sound_run(at[k],c?0:1)}
+    for(let k=0;k<at.length;k++)if(at[k]>=0||sit[k]>=0){const c=ins[3+k][0];if(c){L.near.set(c);const b=ins[3+k][1];if(b)for(let i=0;i<128;i++)L.near[i]=.5*(c[i]+b[i]);on=true}m.seat_run(sit[k],c?0:1);m.sound_run(at[k],c?0:1)}
     if(this.parts){if(turn!==currentFrame){turn=currentFrame;left=2}if(on)this.take(4);else if(left>0){left--;this.take(1)}while(this.parts&&m.room_need(id))this.take(1)}
     if(m.room_run(id)){const y=L.out;o[0].set(y.subarray(0,128));o[1].set(y.subarray(128))}return true}
 }
