@@ -6,6 +6,7 @@ const srv=http.createServer((q,r)=>{const p=q.url.split('?')[0],f=p==='/play.js'
   if(p==='/blank'){r.writeHead(200,{'content-type':'text/html'});return r.end(['pb3d/pb3d.js','pb3d/world.js','pb3d/rain.js','world.js','sound.js','data.js','game.js','levels.js','play.js'].map(x=>`<script src="/${x}"></script>`).join(''))}
   fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':T[path.extname(f)]||'application/octet-stream'});r.end(b)})}).listen(0,async()=>{
   const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']}),page=await b.newPage();page.on('pageerror',e=>console.log('PAGE',e.message));
+  page.on('console',m=>{if(m.text().startsWith('[shut off]'))console.log(m.text())});await page.addInitScript("{const N=window.AudioWorkletNode;window.AudioWorkletNode=class extends N{constructor(c,n,o){super(c,n,o);this.addEventListener('processorerror',e=>console.log('[shut off] '+n+' at '+c.currentTime.toFixed(1)+' s '+(e.message||'')))}}}");
   await page.goto(`http://localhost:${srv.address().port}/blank`);const fd=fs.openSync(out,'w');await page.exposeFunction('chunk',s=>{fs.writeSync(fd,Buffer.from(s,'base64'))});
   console.log(await page.evaluate(async({i,secs})=>{
     const D=HUSH_DATA,all=new Uint8Array(D.size);let o=0;for(const p of D.parts){const b=new Uint8Array(await(await fetch('/'+p)).arrayBuffer());all.set(b,o);o+=b.length}
