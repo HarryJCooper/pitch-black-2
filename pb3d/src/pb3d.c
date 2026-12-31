@@ -39,7 +39,7 @@ typedef int i4 __attribute__((vector_size(16)));
 #define TURN(a,b,c,d) { f4 l=__builtin_shufflevector(a,b,0,4,1,5),m=__builtin_shufflevector(a,b,2,6,3,7),n=__builtin_shufflevector(c,d,0,4,1,5),o=__builtin_shufflevector(c,d,2,6,3,7); a=__builtin_shufflevector(l,n,0,1,4,5); b=__builtin_shufflevector(l,n,2,3,6,7); c=__builtin_shufflevector(m,o,0,1,4,5); d=__builtin_shufflevector(m,o,2,3,6,7); }
 typedef struct { f4 lr,li,rr,ri; } Pz4;
 typedef struct { Pz4 v[32]; float l128, r128; } Pz; /* half-spectrum two-ear filter of one sound */
-typedef struct { int on, fresh, few, wr, idle, ver, fhver, erver, wvalid; unsigned int evalid_mask; float far, vel; int still, glide; int held, ci, hi; float lp1, lp2, p[5], sh[2][2], shz[2], dl[2]; float fx, fy, fz, fw, ft, fg[2][2]; float gx, gy, gz; float erx, ery, erz, eq[3], ewp[6], er[20], eair[20], ewfade[18]; float vis[6][3], see[6][3]; float h[2][2][B]; Pz c[2]; Echo e[NE]; } Src;
+typedef struct { int on, fresh, few, wr, idle, ver, fhver, erver, wvalid; unsigned int evalid_mask; float far, vel; int still, glide; int held, ci, hi; float lp1, lp2, p[5], sh[2][2], shz[2], dl[2]; float fx, fy, fz, fw, ft, fg[2][2]; float gx, gy, gz, all; float erx, ery, erz, eq[3], ewp[6], er[20], eair[20], ewfade[18]; float vis[6][3], see[6][3]; float h[2][2][B]; Pz c[2]; Echo e[NE]; } Src;
 typedef struct { float itd[EL][AZ], h[EL][AZ][T]; float near[NV][B]; } Head;
 typedef struct { f4 a0,a1,d0,d1; } Sinc4;
 static Src S[NS]; static float rings[NS][3][RSZ]; static float sinc[SQ+1][SP]; static Sinc4 sinc4[SQ+1];
@@ -870,7 +870,8 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
   float dist=sqrtf(x*x+y*y+z*z), go=travel*dist, off=go-s->far, dt=B/fs; if(s->fresh||fabsf(off)>12){ s->far=go; s->vel=0; off=0; } else { s->vel+=dt*25*(25*off-2*s->vel); s->far+=dt*s->vel; }
   if(fabsf(off)<.002f&&fabsf(s->vel)<.01f){ s->far=go; s->vel=0; }
   if(s->glide){ float k=1-expf(-B/(.05f*fs)); int more=0; for(int j=0;j<18;j++){ float u=s->see[0][j]-s->vis[0][j]; if(fabsf(u)<.004f) s->vis[0][j]=s->see[0][j]; else { s->vis[0][j]+=u*k; more=1; } } s->ver=0; s->glide=more; }
-  int slid=0; { float u=x-s->gx, v=y-s->gy, w=z-s->gz, m=fabsf(u)+fabsf(v)+fabsf(w); if(s->fresh||m>12||m<.0005f){ s->gx=x; s->gy=y; s->gz=z; } else { static float k, at; if(at!=fs){ at=fs; k=1-expf(-B/(EASE*fs)); } s->gx+=u*k; s->gy+=v*k; s->gz+=w*k; slid=1; } }
+  int slid=0; { float to=s->few?0:1; if(s->fresh) s->all=to; else if(s->all!=to){ static float k, at; if(at!=fs){ at=fs; k=B/(.08f*fs); } s->all=to>s->all?fminf(to,s->all+k):fmaxf(to,s->all-k); slid=1; s->ver=0; } } /* the corners' echoes go and come back over .08 s: in a crowd that is many times a second, and at once each was a tick */
+  { float u=x-s->gx, v=y-s->gy, w=z-s->gz, m=fabsf(u)+fabsf(v)+fabsf(w); if(s->fresh||m>12||m<.0005f){ s->gx=x; s->gy=y; s->gz=z; } else { static float k, at; if(at!=fs){ at=fs; k=1-expf(-B/(EASE*fs)); } s->gx+=u*k; s->gy+=v*k; s->gz+=w*k; slid=1; } }
   float now[5]={x,y,z,echo,width}; int first=s->fresh, still=!first&&!slid&&s->ver==ver&&s->far==go&&s->vel==0&&!memcmp(now,s->p,sizeof now)&&s->still==0&&!s->held, hold=!first&&!still&&!s->held; /* where a moving sound is, and how late, is worked out every block; which filters that calls for, every other one, fading in between: five thousandths of a second is far quicker than anyone can hear a direction change */ s->held=hold; s->still=s->far!=go||slid; s->fresh=0; s->ver=ver; memcpy(s->p,now,sizeof now);
   float d=dist; if(d<1e-3f){ d=1e-3f; x=y=0; z=-1e-3f; }
   if(width<0)width=0; if(width>1)width=1; float fly=s->far/343*fs; const float base=SP+44*fs/48000; if(fly>RING*.5f)fly=RING*.5f;
@@ -965,7 +966,7 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
       memcpy(s->ewp,wp,sizeof wp);
       s->erver=geom_ver; s->erx=ex; s->ery=ey; s->erz=ez; s->evalid_mask=0;
     }
-    const int most=s->few&&order>6?6:order; int ne_calc=most>0?most:0;
+    const int most=s->all==0&&order>6?6:order; int ne_calc=most>0?most:0;
     unsigned int need_mask=ne_calc?((1u<<ne_calc)-1u):0u;
     int need_sphere=(echo>0&&ne_calc>0&&!hold&&(s->evalid_mask&need_mask)!=need_mask);
     float hq0=0,hq1=0,hq2=0, dh[6][3];
@@ -986,7 +987,7 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
         int k0=pair[i][0], k1=pair[i][1];
         float r=s->er[i];
         to=to_exact(base,fly,r,ed,k_to);
-        g=i<most?echo*s->ewfade[i]:0;
+        g=i<most?echo*s->ewfade[i]*(i<6?1:s->all):0;
         if(g!=0){
           c3[0]=wc[k0][0]; c3[1]=wc[k0][1]; c3[2]=wc[k0][2];
           if(k1>=0){
