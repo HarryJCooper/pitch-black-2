@@ -20,6 +20,7 @@ Read as long extracts from the published pages, not cover to cover, unless it sa
 | Kolarik et al. 2016, Auditory distance perception (PMC4744263) | Loudness, direct against room sound, and dullness beyond 15 m tell distance | Room level and the gap before it now follow distance |
 | Fagerström et al. 2024, Dark velvet noise (arXiv 2403.20090) | Tails from sparse pulses, cheap to compute | Not used: our tails are worked out once at load, so there is nothing to save |
 | Abel and Huang 2006 (the measure only, from memory) | How to count echo thickness | The thickness column |
+| Poerschmann, voice directivity of 13 people and a workbook of older studies, 2023 (Zenodo 7834210, CC BY 4.0) | How a sentence spreads from people, all round | `TALK`, and what a voice sends round a room |
 | Speech directivity, 2026 (Acta Acustica, aacus260033, table B.3) | What men's and women's voices send to 16 directions in third octaves | The pattern behind `facing`, and what each wall gets from a turned voice |
 | Kouyoumjian and Pathak 1974, wedge diffraction, and the exact series for a hard wedge and a hard post (standard results) | Exact sound behind corners and pillars | corners.py checks the engine against them |
 | McKenzie, Schlecht and Pulkki 2021, Transitions between coupled rooms (recordings, doi 10.5281/zenodo.7848561, CC BY 4.0) | 101 steps through each of four real doorways, talker in sight and out of it | doors.json holds the levels only, doors.py compares |

@@ -11,7 +11,7 @@ const o=await p.evaluate(async()=>{const sr=48000,out={};let s=5;const rnd=()=>(
  const on=d=>.02,V=await go('new',8),R=await go('new',8,{round:true}),O=await go('old',8),N=await go('new',2.3),M=await go('old',2.3);out.high=e(R,on(8)+.05,.4)-e(V,on(8)+.05,.4);out.low=e(R,on(8)+.05,.4,1)-e(V,on(8)+.05,.4,1);
  out.first=e(V,on(8)+.006,on(8)+.025)-e(O,on(8)+.006,on(8)+.025);out.rest=e(V,on(8)+.06,.4)-e(O,on(8)+.06,.4);out.close=e(N,on(2.3)+.006,on(2.3)+.025)-e(M,on(2.3)+.006,on(2.3)+.025);
  const W=await go('new',3,{walls:1}),S=await go('soft',3,{walls:1});out.walls=e(S,on(3)+.02,.3,1)-e(W,on(3)+.02,.3,1);return out});
-say('a step or a bell gets a brighter answer than a voice, by 3 to 5 dB up high',o.high>2.5&&o.high<5.5,o.high);say('and in a large room a little less bass, as a mouth sends more of that',o.low>-2.4&&o.low<0,o.low);
+say('a step or a bell gets a brighter answer than a voice, by 4 to 6 dB up high',o.high>3.5&&o.high<6.5,o.high);say('and in a large room no more bass than the 1.5 dB it has at every pitch, as a mouth sends more of that',o.low>-.9&&o.low<1.5,o.low);
 say('for somebody eight metres off the floor and benches answer less',o.first<-3,o.first);say('while the rest of the hall stays',Math.abs(o.rest)<1.5,o.rest);say('and close by nothing changes',Math.abs(o.close)<1,o.close);
 say('walls that had to soak more send less back at once',o.walls<-1,o.walls);
 await b.close();srv.close();process.exit(bad?1:0)});
