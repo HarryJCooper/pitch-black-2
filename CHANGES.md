@@ -1,3 +1,8 @@
+# Version 1.28.1 (31 December 2026)
+
+- **Engine 2.81.1.** A big room no longer loses its ring for good when many sounds start at once.
+- Nothing else has changed.
+
 # Version 1.28.0 (31 December 2026)
 
 - **Engine 2.81.** Still sounds stay put while you turn, whispers close up no longer bring too much echo, and busy rooms take less computing.
