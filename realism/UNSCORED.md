@@ -64,3 +64,13 @@ Zenodo 21264202, CC BY-SA 4.0, for checking only. Hard board in an echo-free cha
 **Footsteps overhead** (29 December). Five homes recorded from the floor below (Freesound 210592, 108270, 451238, 630417, 616852, all CC0). A step, in octaves from 63 Hz to 4 kHz beside 250 Hz: middle one 6, 3, 0, -5, -18, -23, -20 dB, from -11, -1, 0, -10, -23, -34, -40 to 12, 6, 0, -3, -8, -12, -16. A recorded boot through our boards gave -23, -11, 0, -10, -20, -28, -38, and a second set -7, -3, 0, -4, 1, -17, -26: treble within what homes do, and next to no thud, because a recording of a shoe has no ceiling in it. A step (`impact`) from another storey now gets up to 10 dB more below 140 Hz, one figure set by eye from these five. Talk is left alone. How loud a step overhead should be is still not checked: none of the five says.
 
 **A shut door, roughly** (29 December). One clip of a bingo caller (Freesound 340015) starts behind a shut door that then opens. The middle second behind it is 8, 10, 14, 12, 16 and 14 dB under the middle second after it, 250 Hz to 8 kHz. Ours takes off 12, 16 and 22 at 250 Hz, 1 and 4 kHz. The caller doesn't speak evenly and the recorder moves, so it only shows that ours is not too little, which is the side Harry asked for.
+
+## dEchorate, one room with its walls turned over one at a time (31 December 2026)
+
+`python realism/panels.py` (engine 2.64). A real room of 5.7 by 6 by 2.36 metres whose ceiling and four walls each turn from soft to hard, with every distance known to a centimetre or two (Di Carlo and others 2021, CC BY 4.0). Ten ways of setting it, an all-round loudspeaker, ten places. How soft the panels are isn't published: it was worked out with the tracer from three of the ways, and the other seven are the test. The engine makes its own ring, nothing traced.
+
+- Seven ways never fitted, 500 Hz to 4 kHz: fades 16% off and levels .69 dB. The tracer: 18% and .79 dB. Engine 2.54: 18% and 1.31 dB.
+- So one hard side in a soft room, or one soft side in a hard one, comes out right, which no recording had shown before.
+- Off for both: with only the ceiling hard, real 500 Hz and 1 kHz last .59 and .42 s, ours .30 and .23. Sound goes on between floor and ceiling there. That is flutter, which the engine leaves out on purpose.
+- With all walls hard ours is 2 dB under at 1 and 2 kHz, the tracer 1: partly the panels as worked out.
+- 250 Hz isn't compared: the loudspeaker's own sound runs on into the echo in so narrow a band.
