@@ -24,11 +24,16 @@ registerProcessor('world-tank',Tank);
 let LATE=null,turn=-1,left=0;
 const start=wasm=>{if(LATE)return;const m=new WebAssembly.Instance(new WebAssembly.Module(wasm),{}).exports;m._initialize?.();m.tails_init();LATE={m,of:null,see(){if(this.of!==m.memory.buffer){const b=this.of=m.memory.buffer,F=(p,n)=>new Float32Array(b,p.value,n);this.in=F(m.in,640);this.out=F(m.out,256);this.ir=F(m.ir_in,16384);this.near=F(m.n_in,128);this.dirs=F(m.dirs,1024);this.ears=F(m.ears_ir,3584);this.info=new Int32Array(b,m.load_info.value,4)}return this}}};
 /* up to n pieces of a room, stopping at any that starts later than `far`. Whether there is more to come */
-const feed=(id,parts,n,far)=>{const m=LATE.m,{info,ir}=LATE.see();while(n-->0){if(!m.room_load_next(id))return false;const [c,at,k]=info;if(at>=far)return true;if(k)for(let e=0;e<2;e++){const x=parts[c][e],a=Math.max(0,-at),b=Math.min(k,x.length-at);ir.fill(0,e*k,e*k+k);if(b>a)ir.set(x.subarray(at+a,at+b),e*k+a)}m.room_load_step(id)}return true};
+const feed=(id,parts,n,far,late=0)=>{const m=LATE.m,{info,ir}=LATE.see();while(n-->0){if(!m.room_load_next(id))return false;const [c,at,k]=info;if(at+(c%5>3?late:0)>=far)return true;if(k)for(let e=0;e<2;e++){const x=parts[c][e],a=Math.max(0,-at),b=Math.min(k,x.length-at);ir.fill(0,e*k,e*k+k);if(b>a)ir.set(x.subarray(at+a,at+b),e*k+a)}m.room_load_step(id)}return true};
+/* A piece of a room is needed once that much sound has gone in, so it takes them in no more than a quarter faster than that, and rooms with nothing to do yet share what is over. Up to 2.79 each took in all it could at once,
+   and where five or six began together, as a new place does, that was more than there was time for: the sound stopped for a moment. `far`: how much of it may be wanted soon. What is wanted now is always taken in. Whether there is more to come */
+const keep=(id,parts,far,late)=>{if(turn!==currentFrame){turn=currentFrame;left=2}let more=far>0?feed(id,parts,6,far,late):true;if(more&&left-->0)more=feed(id,parts,1,1e9);while(more&&LATE.m.room_need(id))more=feed(id,parts,1,1e9);return more};
 /* A new sound is made known by samples, not by message: its number, whose it is (1 yours, 0 somebody else's) and its first settings, on an input beside its own, again and again for a while.
    1 is the end. A list is about one sound: its place, its number, and what is to change, each with which, how much and whether at once. Without any changes the place is given back. What comes before its sound waits for it */
 class Host extends AudioWorkletProcessor{
   open(m,id,close){this.m=m;this.id=id;this.at=[];this.sit=[];this.put=[];this.who=[];this.wait=[];this.port.onmessage=({data:d})=>{if(this.over)return;if(d===1){this.at.forEach((_,k)=>this.leave(k));close();this.over=1}else if(d.drift)m.room_drift(id,...d.drift);else if(this.who[d[0]]===d[1])this.told(d);else this.wait.push(d)}}
+  /* how much of its room a player should have by now, in samples: nothing before the first sound */
+  ahead(on){if(on||this.heard)this.heard++;return this.heard&&1024+160*this.heard}
   /* sit: the sound's own place in the four starts, put: how loud and to which side it is there, for each two, 0 to 3 of what is said about it; 10 to 13 is how late. The rest is about its first answer */
   told(d){const k=d[0];if(d.length<3)this.leave(k);else for(let i=2;i<d.length;i+=3)this.say(k,d[i],d[i+1],d[i+2])}
   leave(k){const {m,at,sit}=this;if(at[k]>=0)m.sound_close(at[k]);if(sit[k]>=0)m.seat_close(sit[k]);at[k]=sit[k]=-1}
@@ -37,34 +42,32 @@ class Host extends AudioWorkletProcessor{
   meet(k,x){const {m,at,sit}=this;this.leave(k);this.who[k]=x[0];this.put[k]=[0,0,0,0];at[k]=m.sound_open(this.id,x[1]);if(x[12]>0){sit[k]=m.seat_open(sampleRate);if(at[k]>=0)m.sound_seat(at[k],sit[k])}for(let i=0;i<14;i++)this.say(k,i,x[2+i],1);
     if(this.wait.length){const w=this.wait;this.wait=[];for(const d of w)if(d[0]===k&&d[1]===x[0])this.told(d);else if(d[0]!==k)this.wait.push(d)}}
   /* every sound that has a place here, this block. Whether there was any */
-  sounds(ins){const {m,at,sit}=this,{near}=LATE.see();let on=false;if(ins.length>3){const N=(ins.length-3)/2;for(let k=0;k<N;k++){const l=ins[3+N+k][0];if(l&&l[0]&&l[0]!==this.who[k])this.meet(k,l)}}
+  sounds(ins){const {m,at,sit}=this;let on=false;if(ins.length>3){const N=(ins.length-3)/2;for(let k=0;k<N;k++){const l=ins[3+N+k][0];if(l&&l[0]&&l[0]!==this.who[k])this.meet(k,l)}}
+    /* a new sound can need more memory, and then all that was held of the old is dead. Up to 2.82 a room went on with it, failed, and was silent from then on (tests/steady-room.cjs) */const {near}=LATE.see();
     for(let k=0;k<at.length;k++)if(at[k]>=0||sit[k]>=0){const c=ins[3+k][0];if(c){near.set(c);const b=ins[3+k][1];if(b)for(let i=0;i<128;i++)near[i]=.5*(c[i]+b[i]);on=true}m.seat_run(sit[k],c?0:1);m.sound_run(at[k],c?0:1)}return on}
 }
 class Late extends Host{
   constructor(o){super();const {wasm,parts,late,near,drift}=o.processorOptions;start(wasm);
-    const m=LATE.m,id=m.room_open(...[0,1,2,3,4].map(i=>parts[i]?.[0].length||0),late);this.parts=parts;if(near)m.near_open(id,near);this.open(m,id,()=>m.room_close(id));if(drift)m.room_drift(id,...drift);this.take(1e3,1024)}
-  /* take in up to so many pieces, stopping at any that starts later than `far` */
-  take(n,far=1e9){if(!feed(this.id,this.parts,n,far))this.parts=null}
-  process(ins,[o]){if(this.over)return false;const [p,q,d]=ins,{m,id}=this,L=LATE.see(),x=L.in;let on=false;for(let i=0;i<4;i++){const c=(i<2?p:q)[i&1];if(c){x.set(c,i*128);on=true}else x.fill(0,i*128,i*128+128)}
+    const m=LATE.m,id=m.room_open(...[0,1,2,3,4].map(i=>parts[i]?.[0].length||0),late);this.parts=parts;if(near)m.near_open(id,near);this.open(m,id,()=>m.room_close(id));if(drift)m.room_drift(id,...drift);this.late=late;this.heard=0}
+  process(ins,[o]){if(this.over)return false;const [p,q,d]=ins,{m,id}=this,L=LATE.see();let x=L.in,on=false;for(let i=0;i<4;i++){const c=(i<2?p:q)[i&1];if(c){x.set(c,i*128);on=true}else x.fill(0,i*128,i*128+128)}
     if(d[0]){const a=d[0],b=d[1]||a;for(let n=0;n<128;n++)x[512+n]=.5*(a[n]+b[n]);on=true}else x.fill(0,512,640);
-    if(this.sounds(ins))on=true;
-    if(this.parts){if(turn!==currentFrame){turn=currentFrame;left=2}if(on)this.take(4);else if(left>0){left--;this.take(1)}while(this.parts&&m.room_need(id))this.take(1)}
+    if(this.sounds(ins))on=true;x=LATE.see().in;
+    const far=this.ahead(on);if(this.parts&&!keep(id,this.parts,far,this.late))this.parts=null;
     if(m.room_run(id)){const y=L.out;o[0].set(y.subarray(0,128));o[1].set(y.subarray(128))}return true}
 }
 registerProcessor('world-late',Late);
-/* A room whose starts are kept by direction. Out: its long end, for two ears; its starts, seven channels that stay in the room; and what of them comes from no direction, for a doorway */
+/* A room whose starts are kept by direction. Out: its long end, for two ears; its starts, seven channels that stay in the room; what of them comes from no direction, for a doorway; and, once a doorway asks (`door`), the first bounces it hears besides */
 const NONE=new Float32Array(0);
 class Turn extends Host{
-  static get parameterDescriptors(){return['pairs','across','along'].map((name,i)=>({name,defaultValue:i?0:4,automationRate:'k-rate'}))}
-  constructor(o){super();const {wasm,starts,end,late,near,lean,drift}=o.processorOptions,K=starts[0].length+1>>1,m=start(wasm)||LATE.m,L=starts.map(x=>x[0].length);this.lean=lean&&[0,0];this.parts=[];for(let k=0;k<K;k++)for(let i=0;i<5;i++)this.parts.push(i<4?[starts[i][2*k],starts[i][2*k+1]||NONE]:null);
-    const id=m.dir_open(...L,K);if(near)m.near_open(id,near);if(drift)m.room_drift(id,...drift);this.open(m,id,()=>{m.room_close(id);if(this.end>=0)m.room_close(this.end)});this.end=end?m.room_open(0,0,0,0,end[0].length,late):-1;this.tail=end&&[,,,,end];feed(id,this.parts,1e3,1024)}
-  process(ins,[e,d,w],{pairs,across,along}){if(this.over)return false;const [p,q,s]=ins,{m,id,end}=this,L=LATE.see(),x=L.in;let on=false;for(let i=0;i<4;i++){const c=(i<2?p:q)[i&1];if(c){x.set(c,i*128);on=true}else x.fill(0,i*128,i*128+128)}
-    if(this.sounds(ins))on=true;x.fill(0,512,640);if(turn!==currentFrame){turn=currentFrame;left=2}
-    if(this.parts){if(on||left-->0)if(!feed(id,this.parts,on?6:1,1e9))this.parts=null;while(this.parts&&m.room_need(id))if(!feed(id,this.parts,1,1e9))this.parts=null}
-    else if(this.tail&&(on||left-->0)&&!feed(end,this.tail,on?4:1,1e9))this.tail=null;
+  static get parameterDescriptors(){return['pairs','across','along','door'].map((name,i)=>({name,defaultValue:i?0:4,automationRate:'k-rate'}))}
+  constructor(o){super();const {wasm,starts,end,late,near,lean,drift,first}=o.processorOptions,K=starts[0].length+1>>1,m=start(wasm)||LATE.m,L=starts.map(x=>x[0].length);this.lean=lean&&[0,0];this.parts=[];for(let k=0;k<K;k++)for(let i=0;i<5;i++)this.parts.push(i<4?[starts[i][2*k],starts[i][2*k+1]||NONE]:null);
+    const id=m.dir_open(...L,K);if(near)m.near_open(id,near);if(drift)m.room_drift(id,...drift);this.open(m,id,()=>{m.room_close(id);if(this.end>=0)m.room_close(this.end);if(this.hop>=0)m.room_close(this.hop)});this.hop=-1;this.first=first;this.end=end?m.room_open(0,0,0,0,end[0].length,late):-1;this.tail=end&&[,,,,end];this.late=late;this.heard=0}
+  process(ins,[e,d,w,f],{pairs,across,along,door}){if(this.over)return false;const [p,q,s]=ins,{m,id,end}=this,L=LATE.see();let x=L.in,on=false;for(let i=0;i<4;i++){const c=(i<2?p:q)[i&1];if(c){x.set(c,i*128);on=true}else x.fill(0,i*128,i*128+128)}
+    if(this.sounds(ins))on=true;x=LATE.see().in;x.fill(0,512,640);const far=this.ahead(on);if(this.parts&&!keep(id,this.parts,far))this.parts=null;
     m.dir_want(id,pairs[0]);if(m.dir_run(id)){const y=L.dirs;const g=this.lean;for(let c=0;c<7;c++){const k=g&&c===5?7:c;d[c].set(y.subarray(k*128,k*128+128))}w[0].set(d[0]);if(g)for(let c=0;c<2;c++){const z=(c?along:across)[0],by=(z-g[c])/128,o=d[c+1];if(z||g[c])for(let n=0;n<128;n++)o[n]+=(g[c]+=by)*y[640+n];g[c]=z}}
-    if(end<0)return true;x.fill(0,0,512);if(s[0]){const a=s[0],b=s[1]||a;for(let n=0;n<128;n++)x[512+n]=.5*(a[n]+b[n])}while(this.tail&&m.room_need(end))if(!feed(end,this.tail,1,1e9))this.tail=null;
-    if(m.room_run(end)){e[0].set(L.out.subarray(0,128));e[1].set(L.out.subarray(128))}return true}
+    const next=this.first&&door[0]>.5;if(end<0&&!next)return true;x.fill(0,0,512);if(s[0]){const a=s[0],b=s[1]||a;for(let n=0;n<128;n++)x[512+n]=.5*(a[n]+b[n])}if(this.tail&&!keep(end,this.tail,far,this.late))this.tail=null;
+    if(end>=0&&m.room_run(end)){e[0].set(L.out.subarray(0,128));e[1].set(L.out.subarray(128))}
+    if(next){if(this.hop<0){this.hop=m.room_open(0,0,0,0,this.first[0].length,0);this.bits=[,,,,this.first]}if(this.bits&&!keep(this.hop,this.bits,far))this.bits=null;if(m.room_run(this.hop)){const y=LATE.see().out;f[0].set(y.subarray(0,128));f[1].set(y.subarray(128))}}return true}
 }
 registerProcessor('world-turn',Turn);
 /* All such rooms together, turned against the head and made into two ears. The head's way is followed over about ten thousandths of a second, so that nothing steps */

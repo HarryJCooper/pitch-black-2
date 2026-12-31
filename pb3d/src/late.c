@@ -490,76 +490,43 @@ static void unpack_single_range(int N, const float *ar, const float *ai, X4 *ox,
   }
 }
 
-/* Fused MAC + stereo Hermitian pack directly into IFFT input buffers (ar, ai) */
-static void mac_multi_pack(const X4 *const *aF, const H4 *const *aH, int na,
-                           int N, float *ar, float *ai, int g0, int g1) {
-  const f4 z4 = {0, 0, 0, 0};
-  int g = g0;
-  if (g == 0 && g0 < g1) {
-    float dcL = 0.f, nyL = 0.f, dcR = 0.f, nyR = 0.f;
-    f4 lr = z4, li = z4, rr = z4, ri = z4;
-    for (int a = 0; a < na; a++) {
-      const X4 *x = aF[a];
-      const H4 *h = aH[a];
-      f4 xr = x->re, xi = x->im;
-      dcL += xr[0] * h->lr[0]; nyL += xi[0] * h->li[0];
-      dcR += xr[0] * h->rr[0]; nyR += xi[0] * h->ri[0];
-      xr[0] = 0.f; xi[0] = 0.f;
-      lr += xr * h->lr - xi * h->li;
-      li += xr * h->li + xi * h->lr;
-      rr += xr * h->rr - xi * h->ri;
-      ri += xr * h->ri + xi * h->rr;
+/* Every part of a response times its part of the sound, added up, and packed for the way back.
+   A few parts at a time, each from end to end: between two blocks a room's numbers have mostly gone from the fast memory, and the processor
+   fetches a few long runs ahead of time where it can't follow eighty short ones. The sums are the same, in the same order */
+#define RUNS 2
+#define MAC_G 512
+static _Alignas(16) H4 mac_a[MAC_G];
+static inline __attribute__((always_inline)) void mac_run(const X4 *const *aF, const H4 *const *aH, const int n, H4 *A, int g0, int g1, int first) {
+  const X4 *x[RUNS]; const H4 *h[RUNS]; for (int a = 0; a < n; a++) { x[a] = aF[a]; h[a] = aH[a]; }
+  for (int g = g0; g < g1; g++, A++) {
+    f4 lr, li, rr, ri; if (first) lr = li = rr = ri = (f4){0, 0, 0, 0}; else { lr = A->lr; li = A->li; rr = A->rr; ri = A->ri; }
+    for (int a = 0; a < n; a++) {
+      const f4 xr = x[a][g].re, xi = x[a][g].im, hlr = h[a][g].lr, hli = h[a][g].li, hrr = h[a][g].rr, hri = h[a][g].ri;
+      lr += xr * hlr - xi * hli; li += xr * hli + xi * hlr; rr += xr * hrr - xi * hri; ri += xr * hri + xi * hrr;
     }
-    f4 pr = lr - ri, pi = li + rr;
-    f4 mr = lr + ri, mi = rr - li;
-    ar[0]      = dcL; ai[0]      = dcR;
-    ar[N >> 1] = nyL; ai[N >> 1] = nyR;
-    for (int j = 1; j < 4; j++) {
-      ar[j] = pr[j]; ai[j] = pi[j];
-      ar[N - j] = mr[j]; ai[N - j] = mi[j];
-    }
-    g = 1;
+    A->lr = lr; A->li = li; A->rr = rr; A->ri = ri;
   }
-  for (; g + 1 < g1; g += 2) {
-    f4 lr0 = z4, li0 = z4, rr0 = z4, ri0 = z4;
-    f4 lr1 = z4, li1 = z4, rr1 = z4, ri1 = z4;
-    for (int a = 0; a < na; a++) {
-      const X4 *x = aF[a] + g;
-      const H4 *h = aH[a] + g;
-      f4 xr0 = x[0].re, xi0 = x[0].im;
-      lr0 += xr0 * h[0].lr - xi0 * h[0].li;
-      li0 += xr0 * h[0].li + xi0 * h[0].lr;
-      rr0 += xr0 * h[0].rr - xi0 * h[0].ri;
-      ri0 += xr0 * h[0].ri + xi0 * h[0].rr;
-      f4 xr1 = x[1].re, xi1 = x[1].im;
-      lr1 += xr1 * h[1].lr - xi1 * h[1].li;
-      li1 += xr1 * h[1].li + xi1 * h[1].lr;
-      rr1 += xr1 * h[1].rr - xi1 * h[1].ri;
-      ri1 += xr1 * h[1].ri + xi1 * h[1].rr;
+}
+static void mac_multi_pack(const X4 *const *aF, const H4 *const *aH, int na, int N, float *ar, float *ai, int g0, int g1) {
+  while (g0 < g1) {
+    const int g2 = g1 - g0 > MAC_G ? g0 + MAC_G : g1; int a = 0;
+    if (!na) memset(mac_a, 0, (size_t)(g2 - g0) * sizeof(H4));
+    for (; a + RUNS <= na; a += RUNS) { if (a) mac_run(aF + a, aH + a, RUNS, mac_a, g0, g2, 0); else mac_run(aF, aH, RUNS, mac_a, g0, g2, 1); }
+    for (; a < na; a++) { if (a) mac_run(aF + a, aH + a, 1, mac_a, g0, g2, 0); else mac_run(aF, aH, 1, mac_a, g0, g2, 1); }
+    int g = g0; const H4 *A = mac_a;
+    if (!g) {
+      /* the first of all is the lowest and the highest pitch in one place, and neither turns */
+      float dcL = 0, nyL = 0, dcR = 0, nyR = 0;
+      for (int b = 0; b < na; b++) { const X4 *x = aF[b]; const H4 *h = aH[b]; dcL += x->re[0] * h->lr[0]; nyL += x->im[0] * h->li[0]; dcR += x->re[0] * h->rr[0]; nyR += x->im[0] * h->ri[0]; }
+      const f4 pr = A->lr - A->ri, pi = A->li + A->rr, mr = A->lr + A->ri, mi = A->rr - A->li;
+      ar[0] = dcL; ai[0] = dcR; ar[N >> 1] = nyL; ai[N >> 1] = nyR;
+      for (int j = 1; j < 4; j++) { ar[j] = pr[j]; ai[j] = pi[j]; ar[N - j] = mr[j]; ai[N - j] = mi[j]; }
+      g++; A++;
     }
-    int k0 = g << 2, k1 = k0 + 4;
-    S4(ar + k0, lr0 - ri0); S4(ai + k0, li0 + rr0);
-    S4(ar + N - k0 - 3, REV4(lr0 + ri0));
-    S4(ai + N - k0 - 3, REV4(rr0 - li0));
-    S4(ar + k1, lr1 - ri1); S4(ai + k1, li1 + rr1);
-    S4(ar + N - k1 - 3, REV4(lr1 + ri1));
-    S4(ai + N - k1 - 3, REV4(rr1 - li1));
-  }
-  for (; g < g1; g++) {
-    f4 lr = z4, li = z4, rr = z4, ri = z4;
-    for (int a = 0; a < na; a++) {
-      const X4 *x = aF[a] + g;
-      const H4 *h = aH[a] + g;
-      f4 xr = x->re, xi = x->im;
-      lr += xr * h->lr - xi * h->li;
-      li += xr * h->li + xi * h->lr;
-      rr += xr * h->rr - xi * h->ri;
-      ri += xr * h->ri + xi * h->rr;
+    for (; g < g2; g++, A++) {
+      const int k = g << 2; S4(ar + k, A->lr - A->ri); S4(ai + k, A->li + A->rr); S4(ar + N - k - 3, REV4(A->lr + A->ri)); S4(ai + N - k - 3, REV4(A->rr - A->li));
     }
-    int k = g << 2;
-    S4(ar + k, lr - ri); S4(ai + k, li + rr);
-    S4(ar + N - k - 3, REV4(lr + ri));
-    S4(ai + N - k - 3, REV4(rr - li));
+    g0 = g2;
   }
 }
 

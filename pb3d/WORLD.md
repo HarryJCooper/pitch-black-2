@@ -133,6 +133,7 @@ One click brings back one answer from each surface in plain view: from where it 
 - An open doorway is not silent. The wall on either side still answers, about 14 dB weaker and duller, and whatever is through it answers later. A door easing open goes from one to the other.
 - Cloth sends back about 13 dB less than plaster. A room with `dead: true` sends back nothing.
 - The player's click goes where they face, so turning to a wall makes it louder.
+- The ceiling answers too (since 2.82), at its real height: a low one makes a click full and close, a high one lets it go. It comes last in `answers`, with `over: true` and `ax: 'y'`, and it isn't brought up as a wall beside you is, so the walls sound as they did. Under the open sky, and in a room with a dome, there is none.
 - A `round` room gathers its answers: up to 10 dB louder in the middle, from both sides at once. Under the middle of one of the `domes` a click comes straight back down.
 - What the room does afterwards is still there, underneath, and tells its size.
 
