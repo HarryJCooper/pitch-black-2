@@ -39,11 +39,11 @@ typedef int i4 __attribute__((vector_size(16)));
 #define TURN(a,b,c,d) { f4 l=__builtin_shufflevector(a,b,0,4,1,5),m=__builtin_shufflevector(a,b,2,6,3,7),n=__builtin_shufflevector(c,d,0,4,1,5),o=__builtin_shufflevector(c,d,2,6,3,7); a=__builtin_shufflevector(l,n,0,1,4,5); b=__builtin_shufflevector(l,n,2,3,6,7); c=__builtin_shufflevector(m,o,0,1,4,5); d=__builtin_shufflevector(m,o,2,3,6,7); }
 typedef struct { f4 lr,li,rr,ri; } Pz4;
 typedef struct { Pz4 v[32]; float l128, r128; } Pz; /* half-spectrum two-ear filter of one sound */
-typedef struct { int on, fresh, few, wr, idle, ver, fhver, erver, wvalid; unsigned int evalid_mask; float far, vel; int still, glide; int held, ci, hi; float lp1, lp2, p[5], sh[2][2], shz[2], dl[2]; float fx, fy, fz, fw, ft, fg[2][2]; float erx, ery, erz, eq[3], ewp[6], er[20], eair[20], ewfade[18]; float vis[6][3], see[6][3]; float h[2][2][B]; Pz c[2]; Echo e[NE]; } Src;
-typedef struct { float itd[EL][AZ], h[EL][AZ][T]; } Head;
+typedef struct { int on, fresh, few, wr, idle, ver, fhver, erver, wvalid; unsigned int evalid_mask; float far, vel; int still, glide; int held, ci, hi; float lp1, lp2, p[5], sh[2][2], shz[2], dl[2]; float fx, fy, fz, fw, ft, fg[2][2]; float gx, gy, gz, all; float erx, ery, erz, eq[3], ewp[6], er[20], eair[20], ewfade[18]; float vis[6][3], see[6][3]; float h[2][2][B]; Pz c[2]; Echo e[NE]; } Src;
+typedef struct { float itd[EL][AZ], h[EL][AZ][T]; float near[NV][B]; } Head;
 typedef struct { f4 a0,a1,d0,d1; } Sinc4;
 static Src S[NS]; static float rings[NS][3][RSZ]; static float sinc[SQ+1][SP]; static Sinc4 sinc4[SQ+1];
-static float V[NV][3]; static f4 Vx[8],Vy[8],Vz[8]; static float vf[2][NV][R]; static int vd[2][NV]; static float bus[2][NG][NV][B], rtail[NG][2*B]; static unsigned int used_mask[2][NG];
+static float V[NV][3]; static f4 Vx[8],Vy[8],Vz[8]; static float vf[2][NV][B]; static float bus[2][NG][NV][B], rtail[NG][2*B]; static unsigned int used_mask[2][NG];
 static int deep=24; static float upto[B]; /* 1 to 128 */ static float fs=48000, wall[6]={3,3,3,3,1.8f,1.6f}, goal[6]={3,3,3,3,1.8f,1.6f}, way[6]={3,3,3,3,1.8f,1.6f}, back[6][3], keepA=.09f, keepB=.3f, cA=.91f, cB=.7f, cA2=.8281f, cB2=.49f, sh_b, sh_l, sh_lb, sh_b2, cy=1, sy=0, M[9]={1,0,0,0,1,0,0,0,1}, MR[9]={1,0,0,0,1,0,0,0,1}, headsize=1; static f4 pA, pB, pS; static int ver=1, head_ver=1, geom_ver=1, order=18;
 API Head table[1]; API short pack[EL*AZ*T]; API float packitd[EL*AZ], in[B], out[2*B], gout[NG][2*B];
 API int tablesize(void){ return sizeof(Head)/4; }
@@ -186,24 +186,43 @@ static void half2_fade(Fz*z,const float*x0,const float*y0,float*o){
     *(f4u*)(o+B+64+j)=ly1+((b0-y2-x1+x3)-ly1)*u1;
   }
 }
+/* off the audio thread, after build: the left ear's filter for each shared direction, the right ear's being the mirror's.
+   An echo between shared directions is played from the few round it. With each one's own measured filter, their treble arrives out of step and cancels: 6 dB too little at 4 kHz, up to 9 for echoes off a floor.
+   Above 1.5 kHz the ear goes by how strong a sound is, not by the timing of its waves, so there the filters are chosen for the right strength in every direction, and their timing is left to fall where they add up
+   (least squares on magnitude: Schoerkhuber, Zaunschirm and Hoeldrich, 2018). size: as in start */
+#define NP2 150
+static void directions(void){ int k=0; for(int i=0;i<12;i++,k++){ float a=i*PI/6; V[k][0]=sinf(a);V[k][1]=0;V[k][2]=-cosf(a); } for(int s=-1;s<2;s+=2) for(int i=0;i<8;i++,k++){ float a=(i+.5f)*PI/4,c=.70710678f; V[k][0]=sinf(a)*c;V[k][1]=s*c;V[k][2]=-cosf(a)*c; } V[28][1]=1;V[29][1]=-1; }
+static int depth(float size){ float far=0; for(int e=0;e<EL;e++) for(int a=0;a<AZ;a++){ float d=fabsf(table->itd[e][a])*size*.5f; if(d>far) far=d; } return far>23?(int)far+2:24; }
+API void join(float rate,float size){
+  static float w[2*NP2][NV], a[NV][2*NP2], hr[2*NP2][B+1], hi[2*NP2][B+1], qr[NV][B+1], qi[NV][B+1]; static double g[NV][2*NV]; float co[N], si[N];
+  directions(); headsize=size; const int dp=depth(size); for(int n=0;n<N;n++){ co[n]=cosf(2*PI*n/N); si[n]=sinf(2*PI*n/N); }
+  for(int i=0;i<NP2;i++){ float y=1-(2*i+1.f)/NP2, r=sqrtf(1-y*y), t=2.3999632f*(i+.5f), x=r*cosf(t), z=r*sinf(t), l[2][T], d=aim(x,y,z,T,l[0],l[1]);
+    for(int e=0;e<2;e++){ int p=2*i+e; float sum=0; for(int v=0;v<NV;v++){ float c=(e?-x:x)*V[v][0]+y*V[v][1]+z*V[v][2]-.72f; w[p][v]=c>0?c*c:0; sum+=w[p][v]; } for(int v=0;v<NV;v++) w[p][v]/=sum;
+      for(int f=0;f<=B;f++){ float re=0,im=0; for(int n=0;n<T;n++){ int m=f*n&(N-1); re+=l[e][n]*co[m]; im-=l[e][n]*si[m]; } float o=-2*PI*f/N*(e?-d:d)*.5f, c=cosf(o), s=sinf(o); hr[p][f]=re*c-im*s; hi[p][f]=re*s+im*c; } } }
+  double tr=0; for(int u=0;u<NV;u++) for(int v=0;v<NV;v++){ double s=0; for(int p=0;p<2*NP2;p++) s+=(double)w[p][u]*w[p][v]; g[u][v]=s; g[u][NV+v]=u==v; if(u==v) tr+=s; } for(int u=0;u<NV;u++) g[u][u]+=.01*tr/NV;
+  for(int u=0;u<NV;u++){ double k=1/g[u][u]; for(int v=0;v<2*NV;v++) g[u][v]*=k; for(int o=0;o<NV;o++) if(o!=u){ double m=g[o][u]; for(int v=0;v<2*NV;v++) g[o][v]-=m*g[u][v]; } }
+  for(int u=0;u<NV;u++) for(int p=0;p<2*NP2;p++){ double s=0; for(int v=0;v<NV;v++) s+=g[u][NV+v]*w[p][v]; a[u][p]=s; }
+  for(int f=0;f<=B;f++){ int bass=f*rate/N<=1500; if(!bass) for(int v=0;v<NV;v++){ qr[v][f]=qr[v][f-1]; qi[v][f]=qi[v][f-1]; }
+    for(int it=0;it<(bass?1:5);it++){ static float tx[2*NP2], ty[2*NP2]; for(int p=0;p<2*NP2;p++){ float x=hr[p][f], y=hi[p][f]; if(!bass){ float m=sqrtf(x*x+y*y); x=y=0; for(int v=0;v<NV;v++){ x+=w[p][v]*qr[v][f]; y+=w[p][v]*qi[v][f]; } m/=sqrtf(x*x+y*y)+1e-12f; x*=m; y*=m; } tx[p]=x; ty[p]=y; }
+      for(int v=0;v<NV;v++){ float x=0,y=0; for(int p=0;p<2*NP2;p++){ x+=a[v][p]*tx[p]; y+=a[v][p]*ty[p]; } qr[v][f]=x; qi[v][f]=y; } } }
+  for(int v=0;v<NV;v++) for(int n=0;n<B;n++){ float s=qr[v][0]+((n-dp)&1?-qr[v][B]:qr[v][B]); for(int f=1;f<B;f++){ int m=f*(n-dp)&(N-1); s+=2*(qr[v][f]*co[m]-qi[v][f]*si[m]); } table->near[v][n]=s/N*(n<B-12?1:.5f+.5f*cosf(PI*(n-(B-12))/12)); }
+}
 static void shared(void){  /* filters for the 30 shared directions */
-  int k=0; for(int i=0;i<12;i++,k++){ float a=i*PI/6; V[k][0]=sinf(a);V[k][1]=0;V[k][2]=-cosf(a); } for(int s=-1;s<2;s+=2) for(int i=0;i<8;i++,k++){ float a=(i+.5f)*PI/4,c=.70710678f; V[k][0]=sinf(a)*c;V[k][1]=s*c;V[k][2]=-cosf(a)*c; } V[28][1]=1;V[29][1]=-1;
+  directions();
   memset(Vx,0,sizeof Vx); memset(Vy,0,sizeof Vy); memset(Vz,0,sizeof Vz);
   for(int v=0;v<NV;v++){ Vx[v>>2][v&3]=V[v][0]; Vy[v>>2][v&3]=V[v][1]; Vz[v>>2][v&3]=V[v][2]; }
-  for(int v=0;v<NV;v++){ float l[T],r[T],d=aim(V[v][0],V[v][1],V[v][2]?V[v][2]:-1e-6f,T,l,r); vd[0][v]=(int)(deep+d*.5f+.5f); vd[1][v]=(int)(deep-d*.5f+.5f); for(int n=0;n<R;n++){ float w=n<R-16?1:.5f+.5f*cosf(PI*(n-(R-16))/16); vf[0][v][n]=l[n]*w; vf[1][v][n]=r[n]*w; } }
+  for(int v=0;v<NV;v++){ int m=v; for(int u=0;u<NV;u++) if(V[u][0]*-V[v][0]+V[u][1]*V[v][1]+V[u][2]*V[v][2]>.999f) m=u; memcpy(vf[0][v],table->near[v],sizeof vf[0][v]); memcpy(vf[1][v],table->near[m],sizeof vf[1][v]); }
   plan();
   /* Check exact left-right symmetry of the 13 mirror pairs and 4 median directions */
   room_sym=1;
   for(int d=0;d<13&&room_sym;d++){
     int u=pair_dir[d][0], v=pair_dir[d][1];
-    if(vd[0][u]!=vd[1][v]||vd[1][u]!=vd[0][v]){ room_sym=0; break; }
-    for(int n=0;n<R;n++) if(fabsf(vf[0][u][n]-vf[1][v][n])>1e-6f||fabsf(vf[1][u][n]-vf[0][v][n])>1e-6f){ room_sym=0; break; }
+    for(int n=0;n<B;n++) if(fabsf(vf[0][u][n]-vf[1][v][n])>1e-6f||fabsf(vf[1][u][n]-vf[0][v][n])>1e-6f){ room_sym=0; break; }
   }
   for(int d=13;d<15&&room_sym;d++){
     for(int s=0;s<2;s++){
       int v=pair_dir[d][s];
-      if(vd[0][v]!=vd[1][v]){ room_sym=0; break; }
-      for(int n=0;n<R;n++) if(fabsf(vf[0][v][n]-vf[1][v][n])>1e-6f){ room_sym=0; break; }
+      for(int n=0;n<B;n++) if(fabsf(vf[0][v][n]-vf[1][v][n])>1e-6f){ room_sym=0; break; }
     }
   }
   if(room_sym){
@@ -211,7 +230,7 @@ static void shared(void){  /* filters for the 30 shared directions */
     for(int d=0;d<13;d++){
       int u=pair_dir[d][0];
       float hl[N]={0}, hr[N]={0};
-      for(int n=0;n<R;n++){ int a=vd[0][u]+n, b=vd[1][u]+n; if(a>=0&&a<=N/2) hl[a]+=vf[0][u][n]; if(b>=0&&b<=N/2) hr[b]+=vf[1][u][n]; }
+      for(int n=0;n<B;n++){ int a=n, b=n; hl[a]+=vf[0][u][n]; hr[b]+=vf[1][u][n]; }
       Fz hf; whole2(hl,hl+B,hr,hr+B,&hf);
       for(int j=0;j<32;j++){
         int idx=(j&~1)*2+(j&1);
@@ -225,7 +244,7 @@ static void shared(void){  /* filters for the 30 shared directions */
     for(int d=13;d<15;d++){
       int u=pair_dir[d][0], v=pair_dir[d][1];
       float hu[N]={0}, hv[N]={0};
-      for(int n=0;n<R;n++){ int a=vd[0][u]+n, b=vd[0][v]+n; if(a>=0&&a<=N/2) hu[a]+=vf[0][u][n]; if(b>=0&&b<=N/2) hv[b]+=vf[0][v][n]; }
+      for(int n=0;n<B;n++){ int a=n, b=n; hu[a]+=vf[0][u][n]; hv[b]+=vf[0][v][n]; }
       Fz hf; whole2(hu,hu+B,hv,hv+B,&hf);
       for(int j=0;j<32;j++){
         int idx=(j&~1)*2+(j&1);
@@ -237,7 +256,7 @@ static void shared(void){  /* filters for the 30 shared directions */
       H128[d][1]=hf.im[2][0]/N;
     }
   } else {
-    for(int p=0;p<NP;p++){ static Fq g[2]; memset(g,0,sizeof g); for(int v=p*8;v<p*8+8&&v<NV;v++) for(int n=0;n<R;n++){ int a=vd[0][v]+n,b=vd[1][v]+n; if(a>=0&&a<=N/2) g[v&1].re[a][(v&7)>>1]+=vf[0][v][n]; if(b>=0&&b<=N/2) g[v&1].im[b][(v&7)>>1]+=vf[1][v][n]; }
+    for(int p=0;p<NP;p++){ static Fq g[2]; memset(g,0,sizeof g); for(int v=p*8;v<p*8+8&&v<NV;v++) for(int n=0;n<B;n++){ int a=n, b=n; g[v&1].re[a][(v&7)>>1]+=vf[0][v][n]; g[v&1].im[b][(v&7)>>1]+=vf[1][v][n]; }
       there(g); there(g+1); const float kk=.5f/N;
       static const int self[2]={0,2};
       for(int s=0;s<2;s++){ int i=self[s]; PQ0[p][s].pr=(g[0].re[i]+g[1].im[i])*kk; PQ0[p][s].pi=(g[0].im[i]-g[1].re[i])*kk; PQ0[p][s].qr=(g[0].re[i]-g[1].im[i])*kk; PQ0[p][s].qi=(g[0].im[i]+g[1].re[i])*kk; }
@@ -246,7 +265,7 @@ static void shared(void){  /* filters for the 30 shared directions */
         PQP[p][j].pr1=(g[0].re[m]+g[1].im[m])*kk; PQP[p][j].pi1=(g[0].im[m]-g[1].re[m])*kk; PQP[p][j].qr1=(g[0].re[m]-g[1].im[m])*kk; PQP[p][j].qi1=(g[0].im[m]+g[1].re[m])*kk; } }
   }
 }
-API void start(float rate,float size){ for(int n=0;n<B;n++) upto[n]=n+1; { float far=0; for(int e=0;e<EL;e++) for(int a=0;a<AZ;a++){ float d=fabsf(table->itd[e][a])*size*.5f; if(d>far) far=d; } deep=far>23?(int)far+2:24; } fs=rate; headsize=size; keepA=1-expf(-2*PI*500/fs); keepB=1-expf(-2*PI*2000/fs);  /* after table is filled */
+API void start(float rate,float size){ for(int n=0;n<B;n++) upto[n]=n+1; fs=rate; headsize=size; deep=depth(size); keepA=1-expf(-2*PI*500/fs); keepB=1-expf(-2*PI*2000/fs);  /* after table is filled */
   cA=1-keepA; cB=1-keepB; cA2=cA*cA; cB2=cB*cB;
   pA=(f4){cA,cA2,cA2*cA,cA2*cA2}; pB=(f4){cB,cB2,cB2*cB,cB2*cB2};
   { float K=tanf(PI*1500/fs); sh_b=(1-K)/(1+K); sh_l=K/(1+K); sh_lb=sh_l*(1+sh_b); sh_b2=sh_b*sh_b;
@@ -273,7 +292,11 @@ static void update_MR(void){
     MR[3*r]=m0*cy-m2*sy; MR[3*r+1]=m1; MR[3*r+2]=m0*sy+m2*cy;
   }
 }
-API void set_heading(float h){ cy=cosf(h); sy=sinf(h); update_MR(); ver++; geom_ver++; }          /* which way the listener faces inside the room, radians, to the right */
+/* The walls' echoes follow you and the sound a little more smoothly still: a game says where things are 60 times a second, and after one glide a trace of that was left, 30 dB under a note at 4 kHz. Where a sound is and which way you face go through the very same glide (.025 s), because only together do they say where it is in the room */
+#define EASE .025f
+static float face_to, face_at; static int faced;
+static void face(float h){ face_at=h; cy=cosf(h); sy=sinf(h); update_MR(); ver++; geom_ver++; }
+API void set_heading(float h){ int heard=0; for(int i=0;i<NS;i++) heard|=S[i].on; face_to=h; if(!heard||!faced){ faced=1; face(h); } }          /* which way the listener faces inside the room, radians, to the right */
 API void set_order(int n){ order=n<0?0:n>18?18:n; ver++; }
 API void src_few(int i,int few){ if(i<0||i>=NS||S[i].few==few)return; S[i].few=few; S[i].ver=0; } /* only the walls themselves answer this sound, not the corners */
 API void set_head(float yaw,float pitch,float roll){                      /* tracked head on top of that: right, up, tilt to the right */
@@ -760,7 +783,7 @@ static inline int sphere_weights(float px,float py,float pz,unsigned char*wi,flo
       i4 gt=(c>z4);
       f4 pos=(f4)((i4)c&gt);
       f4 w2=pos*pos;
-      *(f4u*)(wb+k*4)=w2; vsum+=w2*w2;
+      *(f4u*)(wb+k*4)=w2; vsum+=w2;
       nmask|=(unsigned int)wasm_i32x4_bitmask(gt)<<(k<<2);
     }
   }
@@ -771,7 +794,7 @@ static inline int sphere_weights(float px,float py,float pz,unsigned char*wi,flo
       i4 gt=(c>z4);
       f4 pos=(f4)((i4)c&gt);
       f4 w2=pos*pos;
-      *(f4u*)(wb+k*4)=w2; vsum+=w2*w2;
+      *(f4u*)(wb+k*4)=w2; vsum+=w2;
       nmask|=(unsigned int)wasm_i32x4_bitmask(gt)<<(k<<2);
     }
   }
@@ -782,14 +805,14 @@ static inline int sphere_weights(float px,float py,float pz,unsigned char*wi,flo
       i4 gt=(c>z4);
       f4 pos=(f4)((i4)c&gt);
       f4 w2=pos*pos;
-      *(f4u*)(wb+k*4)=w2; vsum+=w2*w2;
+      *(f4u*)(wb+k*4)=w2; vsum+=w2;
       nmask|=(unsigned int)wasm_i32x4_bitmask(gt)<<(k<<2);
     }
   }
   float sum=(vsum[0]+vsum[1])+(vsum[2]+vsum[3]);
-  if(py>.72f){ float p=py-.72f, w2=p*p; wb[28]=w2; sum+=w2*w2; nmask|=1u<<28; }
-  else if(py<-.72f){ float p=-py-.72f, w2=p*p; wb[29]=w2; sum+=w2*w2; nmask|=1u<<29; }
-  float inv=1/sqrtf(sum+1e-20f);
+  if(py>.72f){ float p=py-.72f, w2=p*p; wb[28]=w2; sum+=w2; nmask|=1u<<28; }
+  else if(py<-.72f){ float p=-py-.72f, w2=p*p; wb[29]=w2; sum+=w2; nmask|=1u<<29; }
+  float inv=1/(sum+1e-20f); /* they add up to 1: the filters of join make that as loud as one sound */
   int nw=0; unsigned int m=nmask;
   while(m){ int v=__builtin_ctz(m); m&=m-1; wi[nw]=v; ww[nw++]=wb[v]*inv; }
   *omask=nmask;
@@ -847,7 +870,9 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
   float dist=sqrtf(x*x+y*y+z*z), go=travel*dist, off=go-s->far, dt=B/fs; if(s->fresh||fabsf(off)>12){ s->far=go; s->vel=0; off=0; } else { s->vel+=dt*25*(25*off-2*s->vel); s->far+=dt*s->vel; }
   if(fabsf(off)<.002f&&fabsf(s->vel)<.01f){ s->far=go; s->vel=0; }
   if(s->glide){ float k=1-expf(-B/(.05f*fs)); int more=0; for(int j=0;j<18;j++){ float u=s->see[0][j]-s->vis[0][j]; if(fabsf(u)<.004f) s->vis[0][j]=s->see[0][j]; else { s->vis[0][j]+=u*k; more=1; } } s->ver=0; s->glide=more; }
-  float now[5]={x,y,z,echo,width}; int first=s->fresh, still=!first&&s->ver==ver&&s->far==go&&s->vel==0&&!memcmp(now,s->p,sizeof now)&&s->still==0&&!s->held, hold=!first&&!still&&!s->held; /* where a moving sound is, and how late, is worked out every block; which filters that calls for, every other one, fading in between: five thousandths of a second is far quicker than anyone can hear a direction change */ s->held=hold; s->still=s->far!=go; s->fresh=0; s->ver=ver; memcpy(s->p,now,sizeof now);
+  int slid=0; { float to=s->few?0:1; if(s->fresh) s->all=to; else if(s->all!=to){ static float k, at; if(at!=fs){ at=fs; k=B/(.08f*fs); } s->all=to>s->all?fminf(to,s->all+k):fmaxf(to,s->all-k); slid=1; s->ver=0; } } /* the corners' echoes go and come back over .08 s: in a crowd that is many times a second, and at once each was a tick */
+  { float u=x-s->gx, v=y-s->gy, w=z-s->gz, m=fabsf(u)+fabsf(v)+fabsf(w); if(s->fresh||m>12||m<.0005f){ s->gx=x; s->gy=y; s->gz=z; } else { static float k, at; if(at!=fs){ at=fs; k=1-expf(-B/(EASE*fs)); } s->gx+=u*k; s->gy+=v*k; s->gz+=w*k; slid=1; } }
+  float now[5]={x,y,z,echo,width}; int first=s->fresh, still=!first&&!slid&&s->ver==ver&&s->far==go&&s->vel==0&&!memcmp(now,s->p,sizeof now)&&s->still==0&&!s->held, hold=!first&&!still&&!s->held; /* where a moving sound is, and how late, is worked out every block; which filters that calls for, every other one, fading in between: five thousandths of a second is far quicker than anyone can hear a direction change */ s->held=hold; s->still=s->far!=go||slid; s->fresh=0; s->ver=ver; memcpy(s->p,now,sizeof now);
   float d=dist; if(d<1e-3f){ d=1e-3f; x=y=0; z=-1e-3f; }
   if(width<0)width=0; if(width>1)width=1; float fly=s->far/343*fs; const float base=SP+44*fs/48000; if(fly>RING*.5f)fly=RING*.5f;
   int same_dir=!first&&s->fhver==head_ver&&x==s->fx&&y==s->fy&&z==s->fz&&width==s->fw;
@@ -908,9 +933,10 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
       wdir[4][0]=sin_az0*ce_p; wdir[4][1]=se_p; wdir[4][2]=-cos_az0*ce_p;
       wdir[5][0]=sin_az0*ce_m; wdir[5][1]=se_m; wdir[5][2]=-cos_az0*ce_m;
     }
-    int same_r=!first&&s->erver==geom_ver&&x==s->erx&&y==s->ery&&z==s->erz;
+    float ex=s->gx, ey=s->gy, ez=s->gz, ed=sqrtf(ex*ex+ey*ey+ez*ez); if(ed<1e-3f){ ed=1e-3f; ex=ey=0; ez=-1e-3f; }
+    int same_r=!first&&s->erver==geom_ver&&ex==s->erx&&ey==s->ery&&ez==s->erz;
     if(!same_r){
-      float q[3]={cy*x-sy*z,y,sy*x+cy*z};
+      float q[3]={cy*ex-sy*ez,ey,sy*ex+cy*ez};
       float wp[6], wp2[6], wfade[6];
       for(int k=0;k<6;k++){
         int ax=wax[k]; float sg=wsg[k], a=sg*q[ax], m=wall[k];
@@ -927,7 +953,7 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
         r2_add((f4){q02,q02,wp2[0],wp2[1]},(f4){wp2[5],wp2[5],wp2[4],wp2[4]},(f4){wp2[2],wp2[3],q22,q22}),
         r2_add((f4){q02,q02,1,1},(f4){wp2[4],wp2[4],0,0},(f4){wp2[2],wp2[3],0,0})
       };
-      const f4 vd={d,d,d,d}, v200={200,200,200,200}, vatt={-.0035f,-.0035f,-.0035f,-.0035f};
+      const f4 vd={ed,ed,ed,ed}, v200={200,200,200,200}, vatt={-.0035f,-.0035f,-.0035f,-.0035f};
       for(int i=0;i<18;i+=4){
         f4 vr=(f4)wasm_f32x4_sqrt(r2_v[i>>2]);
         *(f4u*)(s->er+i)=vr;
@@ -938,9 +964,9 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
       }
       s->eq[0]=q[0]; s->eq[1]=q[1]; s->eq[2]=q[2];
       memcpy(s->ewp,wp,sizeof wp);
-      s->erver=geom_ver; s->erx=x; s->ery=y; s->erz=z; s->evalid_mask=0;
+      s->erver=geom_ver; s->erx=ex; s->ery=ey; s->erz=ez; s->evalid_mask=0;
     }
-    const int most=s->few&&order>6?6:order; int ne_calc=most>0?most:0;
+    const int most=s->all==0&&order>6?6:order; int ne_calc=most>0?most:0;
     unsigned int need_mask=ne_calc?((1u<<ne_calc)-1u):0u;
     int need_sphere=(echo>0&&ne_calc>0&&!hold&&(s->evalid_mask&need_mask)!=need_mask);
     float hq0=0,hq1=0,hq2=0, dh[6][3];
@@ -960,8 +986,8 @@ API int run(int id,int group,int half,int silent,float x,float y,float z,float e
       if(i<18){
         int k0=pair[i][0], k1=pair[i][1];
         float r=s->er[i];
-        to=to_exact(base,fly,r,d,k_to);
-        g=i<most?echo*s->ewfade[i]:0;
+        to=to_exact(base,fly,r,ed,k_to);
+        g=i<most?echo*s->ewfade[i]*(i<6?1:s->all):0;
         if(g!=0){
           c3[0]=wc[k0][0]; c3[1]=wc[k0][1]; c3[2]=wc[k0][2];
           if(k1>=0){
@@ -1093,7 +1119,7 @@ static void full2_ola(Fz*z,float*go,float*rt){
   }
 }
 /* once per block: the shared directions filled during the previous block -> gout[group] */
-API void room(int half){ half&=1; { static float k; static float at; if(at!=fs){ at=fs; k=1-expf(-B/(.05f*fs)); } for(int i=0;i<6;i++) if(wall[i]!=goal[i]){ way[i]+=(goal[i]-way[i])*k; wall[i]+=(way[i]-wall[i])*k; if(fabsf(goal[i]-wall[i])+fabsf(goal[i]-way[i])<.002f) wall[i]=way[i]=goal[i]; ver++; geom_ver++; } }
+API void room(int half){ half&=1; if(face_to!=face_at){ static float k, at; if(at!=fs){ at=fs; k=1-expf(-B/(EASE*fs)); } float u=face_to-face_at; face(fabsf(u)<1e-5f?face_to:face_at+u*k); } { static float k; static float at; if(at!=fs){ at=fs; k=1-expf(-B/(.05f*fs)); } for(int i=0;i<6;i++) if(wall[i]!=goal[i]){ way[i]+=(goal[i]-way[i])*k; wall[i]+=(way[i]-wall[i])*k; if(fabsf(goal[i]-wall[i])+fabsf(goal[i]-way[i])<.002f) wall[i]=way[i]=goal[i]; ver++; geom_ver++; } }
   if(room_sym){
     unsigned int gm[NG]; int any=0;
     for(int g=0;g<NG;g++){ gm[g]=used_mask[half][g]; used_mask[half][g]=0; if(gm[g]) any=1; }
