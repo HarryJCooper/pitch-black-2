@@ -1,3 +1,8 @@
+# Next version
+
+- **One voice in the Examination Ward no longer repeats faintly off the ceiling.** The speaker stands closer to you in the last room, so the voice itself hides it.
+- No event, choice or ending has changed.
+
 # Version 1.23.0 (31 December 2026)
 
 - **Acoustic engine 2.67.** A room's echo changes with every step you take and as you turn, as it does in a real room.

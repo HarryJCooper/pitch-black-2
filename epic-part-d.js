@@ -189,7 +189,8 @@ PB.epicParts.push(api=>{
   async function record(q,i){
     const w=S.world;
     await wait(Math.min(3,Math.max(0,(S.passed||0)-PB.now())));   // anybody would let a gate finish clanging first
-    await say(q.statement,{fix:true,x:0,z:-.7,g:1.12,wet:.025});
+    // In the last room the flat ceiling is two metres over your head, and it answered a voice 70 cm off with a repeat 10 ms later. Closer, and so quieter, the voice hides it, as in life.
+    await say(q.statement,{fix:true,x:0,z:i===4?-.48:-.7,g:i===4?.77:1.12,wet:.025});
     w.phase='evidence';w.stage=i;
     const r=w.record={first:q.first,second:q.second,played:[],misses:0,reference:null,isolated:false};
     const expected=q.events.indexOf(q.first)<q.events.indexOf(q.second)?'L':'R';
