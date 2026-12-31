@@ -838,6 +838,7 @@ const PBWorld=(()=>{
 
   const plain=w=>{try{return JSON.stringify(w)}catch(e){return NaN}};
   const NOWT={value:0,want:0,cancelScheduledValues(){},setValueAtTime(){},setTargetAtTime(){}}; /* for whoever turns the two knobs a sound used to have for each pair of starts */
+  const EARS=.18; /* how far, in metres, an ear moves for each radian you turn, as the ring has it: what makes the ring change as it does at the two ears of a measured head in sound from all round (realism/by-turn.py). An ear is 9 cm out, but the head itself is in the way too, and four starts change more slowly than sound from everywhere */
   const DRIFT=[[[1.02,.42],[-.54,.96],[-.84,-.72],[.3,-1.08]],[[-.66,.9],[1.08,-.3],[-.36,-1.02],[.78,.78]]],late=(x,z,sr,of)=>{const A=Math.min(.2/343*sr,25);return DRIFT[of].map(([a,b],i)=>Math.round(A+6+A*Math.sin((x*a+z*b)/.2+i*1.7)))}; /* whole samples, 7 mm: then nothing need be worked out for whoever stands still */
   const NEAR=24; /* how many sounds a room's player can answer each from its own place */
   class Room{ /* one room's late sound: all round you when you are in it, out of its doorway when you are not */
@@ -851,8 +852,8 @@ const PBWorld=(()=>{
       if(old){old.into.forEach(([to,i],k)=>{const n=k<this.buses.length?this.buses[k]:this.deep;if(to&&!(k===1&&this.w.light))old.nodes.push(ramp(n,to,i,1,0))})}if(this.out)this.lend();
       /* one player for all of it, where the browser can (see world-worklet.js) */if(this.w.wasm&&t.starts.length===2){const v=this.player=t.player||this.play(t);v.connect(this.conv);for(const s of this.places||[])if(s?.wait&&!s.standing)this.seat(s,over);this.buses.forEach((b,i)=>{if(!i||!this.w.light)lead(b,v,i)});lead(this.deep,v,2);this.tail=null;return}
       this.tail=t;this.begin=this.buses.map((b,i)=>{const v=put();if(!i||!this.w.light)lead(b,v);return v});this.finish=this.after=null;if(t.end){this.after=held(c.createDelay(1));this.after.delayTime.value=t.late;this.finish=put();lead(this.deep,this.after);this.after.connect(this.finish)}}
-    /* How much sooner or later the sound of each start gets to where you are: each stands for sound from some direction of its own, and a hand's width further on it adds up quite differently (room_drift in src/late.c). It goes to and fro by 20 cm at most, as only the change is wanted */
-    drift(){if(this.w.unmoved||this.first&&!this.w.seats)return null;const e=this.w.ear;return late(e.x,e.z,this.w.ctx.sampleRate,0)}
+    /* How much sooner or later the sound of each start gets to where you are: each stands for sound from some direction of its own, and a hand's width further on it adds up quite differently (room_drift in src/late.c). It goes to and fro by 20 cm at most, as only the change is wanted. Turn your head and your ears are somewhere else as well, so it is worked out for the place of one of them (`EARS`) */
+    drift(){if(this.w.unmoved||this.first&&!this.w.seats)return null;const e=this.w.ear,h=this.turns?null:(e.h||0)+(globalThis.PB3D?.looking?.(this.w.ctx)||0),q=h===null?0:EARS;return late(e.x+q*Math.cos(h),e.z+q*Math.sin(h),this.w.ctx.sampleRate,0)}
     step(){const p=this.player;if(!p||!this.on)return;const d=this.drift(),was=this.drifted;if(!d||was&&was.p===p&&!d.some((v,i)=>v!==was.d[i]))return;this.drifted={p,d};p.port.postMessage({drift:d})}
     play(t){const c=this.w.ctx,ch=(b,i)=>[b.getChannelData(i),b.getChannelData(i+1)],v=new AudioWorkletNode(c,'world-late',{numberOfInputs:this.w.seats?3+2*NEAR:3,outputChannelCount:[2],channelCount:2,channelCountMode:'explicit',processorOptions:{wasm:this.w.wasm,parts:[ch(t.starts[0],0),ch(t.starts[0],2),ch(t.starts[1],0),ch(t.starts[1],2),t.end&&ch(t.end,0)],late:Math.round(t.late*c.sampleRate),drift:this.drift(),near:this.first&&this.w.seats?c.sampleRate:0}});return v}
     /* what has gone into the room rings out as it was, and what comes from now on rings in the new way. Both begin alike, so nothing is heard of the change itself */
@@ -1193,6 +1194,6 @@ const PBWorld=(()=>{
   }
   /* start it up: await PBWorld.create(ctx,{out, flat, bank:name=>AudioBuffer, push}) */
   async function create(ctx,o={}){const u=new URL('world-worklet.js',base),add=async()=>{try{await ctx.audioWorklet.addModule(u)}catch(e){const r=await fetch(u);if(!r.ok)throw e;const b=URL.createObjectURL(new Blob([await r.text()],{type:'text/javascript'}));await ctx.audioWorklet.addModule(b);URL.revokeObjectURL(b)}};const [wasm]=await Promise.all([o.late===false?null:fetch(new URL('late.wasm',base)).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null),PB3D.load(ctx,o.fit||{}),add()]);/* the clicks are made now, so that the first one in play costs no more than the rest */for(const k of [0,1]){const b=tongue(ctx,k);for(let i=0;i<3;i++)spreadOut(ctx,b,i)}return new World(ctx,{...o,wasm})}
-  return{create,World,ring,echoes,bring,keepEchoes,depack,reply,wire,tongue,cutoff,version:'2.65'};
+  return{create,World,ring,echoes,bring,keepEchoes,depack,reply,wire,tongue,cutoff,version:'2.66'};
 })();
 globalThis.PBWorld=PBWorld;

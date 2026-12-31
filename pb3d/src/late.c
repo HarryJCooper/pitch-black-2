@@ -1765,7 +1765,7 @@ static int dr_run(float *x, float *hist, unsigned char *nz, float d0, float d1) 
   memset(x, 0, B * sizeof(float)); dr_add(x, b, d0, d1, 1, 1); return 1;
 }
 /* over some 30 ms, evenly, or the sixty steps a second of a game are heard as a buzz round a steady note */
-static inline float dr_glide(float now, float *by, float to) { *by += .15f * (to - *by); return fabsf(to - now) < .01f && fabsf(to - *by) < .01f ? to : now + .15f * (*by - now); }
+static inline float dr_glide(float now, float *by, float to) { *by += .1f * (to - *by); return fabsf(to - now) < .01f && fabsf(to - *by) < .01f ? to : now + .1f * (*by - now); }
 static void drift(Room *r) {
   NearRoom *nr = r->near; if (nr && g_bq.cnt) flush_band_queue();
   for (int i = 0; i < 4; i++) {
