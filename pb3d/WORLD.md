@@ -37,7 +37,7 @@ A door with `swing: 'nave'` opens into that room (one of its two), and past half
 
 ## Outdoors
 
-`open: true` is a field: nothing comes back but what the other rooms and props send. Three places have a sound of their own, taken from recordings and measurements of real ones:
+`open: true` is a field: nothing comes back but what the other rooms and props send. Since 2.83 a place whose door stands open on it answers a sound made out there, your own steps and claps too. Three places have a sound of their own, taken from recordings and measurements of real ones:
 
 ### Rooms traced ahead of time
 
