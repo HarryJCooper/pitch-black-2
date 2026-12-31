@@ -1,5 +1,6 @@
 # Next version
 
+- **Rooms hold still as you turn your head.** All 96 traced rooms are kept with the direction every echo comes from, and by a wall more of it comes from that wall.
 - **Acoustic engine 2.74.** Rooms are ready sooner, and a new sound's echoes off the walls start in the right place. The first echoes of a sound reach both ears, as in life. A mouth sends less into the room than a bell does, and somebody turned away is as quiet as seven studies of real voices say.
 - **The bass changes as you walk about a room.** Rooms up to 500 cubic metres ring in low notes of their own, strong in some places and gone in others, for every sound in the room with you. `tests/deep.cjs` checks it.
 - **Guards on their rounds are in the way.** One who passes between you and a sound takes a little of its treble. `tests/between.cjs` checks it.
