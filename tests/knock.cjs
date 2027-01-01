@@ -33,9 +33,9 @@ phone(10,async({page,assert,wait,touch,mode,heard,state})=>{
       if(G.mode==='walk'&&G.goal&&(G.world?.phase==='quiet'||G.world?.phase==='hand-brace')){PB.me.x=G.goal.x;PB.me.z=G.goal.z+.5;document.getElementById('kI')?.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:9}));document.getElementById('kI')?.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerId:9}));}},400);});
     await mode('epc-passage');await touch('F');
     await wait(()=>PB.state.world?.phase==='hand-brace');await mode('epc-span');
-    // Hold it steady, let go after two knocks.
+    // Hold Forward and nothing else, as he says. Let go after two knocks.
     await page.evaluate(()=>{window.drive=setInterval(()=>{const w=PB.state.world,h=PB.held;if(w?.phase!=='hand-brace'){clearInterval(drive);h.F=h.L=h.R=false;return;}
-      h.F=!w.ready;h.L=!w.ready&&w.lean>.18;h.R=!w.ready&&w.lean<-.18;},30);});
+      h.F=!w.ready;},30);});
     await wait(()=>PB.state.world?.phase==='handrail');
     const taps=(await heard()).filter(s=>s.name==='pass_tap0'&&s.mode==='epc-span').slice(-2);
     assert.ok(Math.abs(taps[1].at-taps[0].at-(knock?gap/1000:.286))<.12,'he knocks your rhythm on the counterweight: '+(taps[1].at-taps[0].at));

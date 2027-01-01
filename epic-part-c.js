@@ -946,9 +946,10 @@ PB.epicParts.push(({arrive,into,prep,stand,around,manner,threeDoors,DOORWAYS,LIS
      }
      const brace=(held.R?1:0)-(held.L?1:0),pushing=!!held.F;
      if(pushing&&!engaged){engaged=true;pulse('ep_platform_creak',-.7,-.6,.55,.13);}
-     // The rail pulls left. A small counter-push steadies it. If
-     // released, the plate settles but stays in the last notch.
-     lean=clamp(lean-(pushing?.448:0)*dt+brace*1.61*dt,-1.12,1.12);
+     // The rail pulls left, and the plate comes to rest against it, so
+     // holding Forward is enough, as he says. A small counter-push
+     // steadies it. If released, it settles but stays in the last notch.
+     lean=clamp(lean-(pushing?.448+lean:0)*dt+brace*1.61*dt,-1.12,1.12);
      if(!pushing&&!brace)lean*=Math.pow(.021,dt);
      const steady=Math.abs(lean)<.63;
      if(pushing&&steady)weight=Math.min(1,weight+dt*.299);
