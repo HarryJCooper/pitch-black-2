@@ -4333,8 +4333,9 @@ SC.push({name:'Little brother',need:()=>[...ROAD,'tin_jostle0','tin_close','shau
     await say('nf_hand_before',null,{gap:.38});
     fx('last_offer',{...table,x:.09,z:-.35,g:.84});await wait(.55);
     await say('h5',{...w,x:-.42,z:-.32},{gap:.44});
-    // The glass is in front of you. Drink or leave it, nobody says which.
-    S.world={phase:'glass'};if(await listenHere('Drink the water',5.5)){fx('last_water',{...table,x:.05,y:-.2,z:-.3,g:.3});await wait(1.5);fx('last_glass',{...table,x:.09,z:-.35,g:.6});await wait(.7);}S.world=null;
+    // The glass is in front of you. Drink or leave it, nobody says which. Asking to hear him again, or keeping still, is not an answer.
+    // Both labels are lines that are already recorded, so they can be read out.
+    S.world={phase:'glass'};if(await choose('Have a little drink of water','Leave it in place')==='L'){fx('last_water',{...table,x:.05,y:-.2,z:-.3,g:.3});await wait(1.5);fx('last_glass',{...table,x:.09,z:-.35,g:.6});await wait(.7);}S.world=null;
     room.fade(.018,.38);room.stop(.40);await wait(.56);
   }else{
     await stand([.5,.1,5000,.03],[-16,16,-24,8],{high:6,surface:'grit',open:true});room=play('wind',{mode:'bed',loop:true,g:.12});
