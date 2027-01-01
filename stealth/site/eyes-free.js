@@ -107,7 +107,8 @@ EF.surface=(root,{handler,both,button,blip=()=>{}})=>{
     if(far>cap){f.ox=f.x-dx/far*cap;f.oy=f.y-dy/far*cap;dx=f.x-f.ox;dy=f.y-f.oy;}
     // Only a deliberate diagonal does two things together.
     const strong=(a,b)=>Math.abs(a)>MOVE&&(Math.abs(a)>=Math.abs(b)||(s.F||s.B)&&(s.L||s.R)&&Math.abs(a)>.62*Math.abs(b));
-    const x=(s.L||s.R)&&strong(dx,dy)?Math.sign(dx):0,y=(s.F||s.B)&&strong(dy,dx)?Math.sign(dy):0;
+    const x=(s.L||s.R)&&strong(dx,dy)?Math.sign(dx):0,y=(dy<0?s.F:s.B)&&strong(dy,dx)?Math.sign(dy):0; // a way that steers nothing doesn't claim the finger, so it can still be a flick
+    if(!s.B&&dy>MOVE&&dy>Math.abs(dx))clearTimeout(f.timer);
     if(x||y){
       f.steered=true;clearTimeout(f.timer);
       // Listening goes on while turning. Everything else ends it.
@@ -179,6 +180,8 @@ EF.surface=(root,{handler,both,button,blip=()=>{}})=>{
       if(b&&Math.abs(r.x+r.width/2-f.x)<3&&Math.abs(r.y+r.height/2-f.y)<3){button(b);return;}
     }
     if(far>FLICK&&ms<FLICK_MS+(f.h.wait||0)&&f.h.flick&&!held&&(!steered||!f.h.stick)){f.h.flick(direction(dx,dy));return;}
+    // Down steers nothing here, so a slide down is always a flick, however slow the hand.
+    if(f.h.flick&&f.h.stick&&!f.h.stick.B&&!held&&!steered&&dy>FLICK&&dy>Math.abs(dx)){f.h.flick('down');return;}
     // A slide has already begun under the thumb. A quick flick up or down still counts.
     if(f.h.quick&&far>FLICK&&ms<FLICK_MS&&Math.abs(dy)>1.6*Math.abs(dx)){f.h.quick(dy<0?'up':'down');return;}
     if(f.h.quick&&far<MOVE&&ms<TAP_MS){

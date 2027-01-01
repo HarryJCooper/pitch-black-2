@@ -90,7 +90,8 @@ class World{
     const o=this.L.over;if(!o)return 0;const k=p.room||this.roomAt(p.x,p.z);return k===o.up?1:k===o.stair?clamp((o.foot-p.z)/(o.foot-o.head),0,1):0;}
   below(p){const n=this.climb(p),o=this.L.over;return n?{...o.spot(n<1?{x:p.x,z:o.head-.5}:p),storey:n}:{x:p.x,z:p.z,storey:0};} // where somebody is, as heard from downstairs
   boards(a,b,foot){ // between somebody upstairs and somebody down: the same sums whichever of them listens. Only a foot on the boards shakes them
-    const up=this.climb(a)>this.climb(b),hi=up?a:b,lo=up?b:a,s=this.space;return Math.sqrt(s.level(s.from({x:lo.x,z:lo.z}),{...this.below(hi),impact:up&&!!foot},.2).e);}
+    const up=this.climb(a)>this.climb(b),hi=up?a:b,lo=up?b:a,s=this.space,at=this.below(hi),e=Math.sqrt(s.level(s.from({x:lo.x,z:lo.z}),{...at,impact:up&&!!foot},.2).e);
+    /* old boards on the same posts: a step downstairs creaks through to whoever stands over it, a few metres round. He only hears that while his own boots are still */return !up&&foot&&this.L.over.creak?Math.max(e,this.L.over.creak/Math.hypot(at.x-lo.x,at.z-lo.z,3)):e;}
   floors(a,b){const o=this.L.over;if(!o)return false;const A=this.climb(a),B=this.climb(b);return !A&&B>0||!B&&A>0;}
   // ---- being heard
   cover(at){ // how much louder noises hide a small one, at this pair of ears

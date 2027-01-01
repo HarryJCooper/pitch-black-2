@@ -110,7 +110,7 @@ EF.surface($('game'),{
   handler(e){
     if(!playing||paused||$('game').hidden||e.target.closest('#pause'))return null;
     if(game.frozen)return {id:'lesson',press(){},tap(){hushed();}};
-    return {id:'walk',stick:{F:'F',L:'L',R:'R'},wait:130,still:'Z',stillMs:330,stillTurns:true,
+    return {id:'walk',stick:{F:'F',L:'L',R:'R'},wait:game.w?.stones?250:130/* with a stone in hand a flick is a throw, so a slide has to last a little longer before it steers */,still:'Z',stillMs:330,stillTurns:true,
       press(k,on){game.keys[k]=on;if(k==='Z')game.keys.soft=on;},tap(){game.taps.push('I');},flick(d){game.taps.push({left:'Q',right:'E',up:'T',down:'C'}[d]);}};
   },
   both(w){if(w==='tap')pause(true);}
