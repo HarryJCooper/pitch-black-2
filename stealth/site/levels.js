@@ -108,11 +108,11 @@ S.push({title:'Under the boards',id:1,make(){
   L.hint=(g,hide)=>g.w.me.room==='press'&&g.G.pike.room==='beds'?'u_walk':hide?'h_wait':!g.open()?'h_dull':g.cycle(['o_here','o_here2']);
   L.under=g=>g.G.pike.room==='beds'&&!g.G.pike.off?.45:1;// the thing to listen to is over your head
   // While he walks he hears his own boots. When he stops, he hears you.
-  L.tick=g=>{const P=g.G.pike;if(!P.off&&P.room==='beds'&&P.state==='patrol')P.ears=P.pause>0?1.5:.3;else P.ears=.85;};
+  L.tick=g=>{const P=g.G.pike;if(!P.off&&P.room==='beds'&&P.state==='patrol')P.ears=P.pause>0?2.3:.3;else P.ears=.85;};
   L.script=async g=>{
     const m=g.w.me,G=g.guide,P=g.G.pike,mark=(x,z,h)=>{g.checks.push([x,z,h]);g.check=g.checks.length-1;};
     G.quiet=false;G.clicks=true;G.next=2;await g.meet();await g.wait(.6);await g.go(0,-8);await g.until(()=>m.room==='press');await g.wait(8);
-    P.off=P.startOff=false;await g.wait(7);await g.until(()=>!g.now);await g.say('u_up',{low:true});await g.wait(6);await g.meet(4);await g.say('u_walk',{low:true});await g.wait(1.5);mark(0,-7,0);
+    P.off=P.startOff=false;await g.wait(7);await g.until(()=>!g.now);await g.say('u_up',{low:true});await g.wait(6);await g.meet(4);await g.say('u_walk',{low:true});await g.wait(1.5);mark(0,-7,0);L.over.creak=.8;// from now on it is true: not before you have been told
     g.go(5.6,-15,1.3);await g.wait(9);await g.say('u_tell',{low:true});await g.meet();mark(5.6,-15,0);await g.wait(5);g.go(-6.6,-24.6,1.25);await g.meet();G.quiet=true;mark(-6,-24,0);await g.wait(3);
     // He finds your bed, and is sent down the only stair there is
     await g.until(()=>P.state==='patrol',20);await g.talk([['pk_u3',P,{g:3.4}]]);await g.wait(1.6);await g.radio(P,['sr_5','pk_5','sr_6'],3.6);
