@@ -1,3 +1,9 @@
+# Version 1.28.3 (1 January 2027)
+
+- **The counterweight.** Holding Forward is enough, as you are told. It used to stop part of the way, for good, unless you also pushed right. `tests/knock.cjs` now holds only Forward.
+- **The glass.** It is a choice with two answers, and it waits. Asking to hear somebody again, or resting a finger, used to count as an answer. `tests/glass.cjs` checks it.
+- No event or ending has changed.
+
 # Version 1.28.2 (1 January 2027)
 
 - **Touch.** The road, the slow door, the three doors and the bells under the credits had no gestures, so nobody could get past the first three by touch. Each has them now, and a spoken lesson the first time. `tests/gestures.cjs` fails if any way of playing has no gesture, and `tests/door-taps.cjs` tries the doors.
