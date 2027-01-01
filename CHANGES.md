@@ -1,3 +1,8 @@
+# Version 1.28.2 (1 January 2027)
+
+- **Touch.** The road, the slow door, the three doors and the bells under the credits had no gestures, so nobody could get past the first three by touch. Each has them now, and a spoken lesson the first time. `tests/gestures.cjs` fails if any way of playing has no gesture, and `tests/door-taps.cjs` tries the doors.
+- No event, choice or ending has changed.
+
 # Version 1.28.1 (31 December 2026)
 
 - **Engine 2.81.1.** A big room no longer loses its ring for good when many sounds start at once.

@@ -1,6 +1,6 @@
 {
   "name": "pitch-black-episode-2",
-  "version": "1.28.1",
+  "version": "1.28.2",
   "private": true,
   "scripts": {
     "start": "node pass8/serve.cjs 8771",
