@@ -85,8 +85,9 @@ S.push({title:'The undercroft',id:0,make(){
     /* the music stops: be still. Two clicks: come quietly, music or none. Taught here, with the radio still off, because from here on it is off for long stretches while you have to move */
     await g.say('g_on',{low:true});G.low=false;G.quiet=false;G.comes=true;g.go(-46,-107,1.4);G.next=g.t+3;await g.until(()=>m.room==='walk',14);g.dial('uneasy');G.mute=false;G.safe=9;
     await g.until(()=>g.t-t0>40);P.loud=1.2;await g.radio(P,['sr_3','pk_3'],2.2);P.home={x:-12.4,z:-86,i:0};L.onReset=()=>go(round,[1.4,3]);go(round,[1.4,3]);
+    const clear=(x,z)=>g.until(()=>G.on||g.w.ahead({x,z})<=.95,30);// moving on is a sign too, so he waits beside you until you could follow
     await g.until(()=>m.room==='walk');mark(-34.4,-92,-PI/2);
-    await g.meet();mark(-46,-106,-PI/2);g.go(-60.4,-103,1.4);await g.meet();mark(-59.6,-104,0);g.go(-66.6,-79.6,1.4);
+    await g.meet();mark(-46,-106,-PI/2);await clear(-60.4,-103);g.go(-60.4,-103,1.4);await g.meet();mark(-59.6,-104,0);await clear(-66.6,-79.6);g.go(-66.6,-79.6,1.4);
     await g.until(()=>m.room==='stairs');P.mutter=null;P.off=P.startOff=true;await g.meet();G.quiet=true;await g.wait(1.6);await g.say('f_stair',{low:true});L.pinned=true;
     for(let i=0;i<4;i++)g.own('st_wood'+i,.5,{delay:i*.62,cut:1300});await g.wait(3.4);
     const far={x:-61.4,z:-81.6,room:'walk',who:'pike',state:'script',facing:0};await g.talk([['sr_4',far,{radio:true,g:1.2,ref:6,guide:true}]]);await g.wait(.9);await g.talk([['pk_4',far,{g:1.1,ref:6,guide:true}]]);await g.wait(2.2);g.done();
