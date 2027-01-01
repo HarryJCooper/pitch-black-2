@@ -147,8 +147,8 @@ class Game{
     if(G.quiet||this.now||this.onAir||this.t<(G.hold||0))return;
     if(G.answer&&this.t>G.answer){G.answer=0;if(G.clicks){this.tongue(1,G,1.4);G.next=this.t+2.3;}return;}
     if(this.t<G.next)return;const d=hyp(G.x-m.x,G.z-m.z);
-    /* Once he has taught it, his radio off leaves two signs. Two clicks: come, quietly. Nothing at all: a step of yours would be heard now, so stay as you are */
-    if(G.comes&&G.clicks&&!G.on&&!G.dead&&d>=2.7){if(w.audible(w.stepLoud())>.85){G.next=this.t+.4;return;}this.tongue(2);G.next=this.t+4.2;return;}
+    /* Once he has taught it, his radio off leaves two signs. Two clicks: come, quietly. Nothing at all: a step of yours would be heard, now or in the next few seconds on the way to him, so stay as you are */
+    if(G.comes&&G.clicks&&!G.on&&!G.dead&&d>=2.3){if(w.audible(w.stepLoud())>.85||w.ahead(G)>.95){G.next=this.t+.4;return;}this.tongue(2);G.next=this.t+4.2;return;}
     if(G.clicks){this.tongue(1,G,1.4);G.next=this.t+(G.on?(d<2.7?14:9):d<2.7?6:G.way.length?1.7:2.4);if(!G.calls||(G.n=(G.n||0)+1)%6)return;}
     if(G.way.length||d<3||this.queue.length)return;if(G.near&&!G.on&&!G.dead){/* not a word with somebody near */if(!G.clicks)G.next=this.t+4;return;}const k=this.cycle(G.calls||['o_here','o_here2','o_here3']);this.now=this.speak(k);if(!G.clicks)G.next=this.now.end+(G.on?rnd(13,17):rnd(5.5,8));
   }

@@ -111,6 +111,21 @@ class World{
   audible(loud){ // for the test player: would anyone hear this now?
     let m=0;for(const g of this.guards)if(!g.off&&!g.deaf)m=Math.max(m,this.reach(this.me,g,loud));return m;
   }
+  /* Would somebody who walked to (to) from now on be heard on the way there, in the next (secs)? The guards go on with their rounds meanwhile. Above 1: yes. For the old man, who knows their rounds */
+  ahead(to,secs=6,v=1.1){
+    const m=this.me,on=(from,way,d)=>{let p=from;for(const q of way){const r=hyp(q.x-p.x,q.z-p.z);if(r>=d)return {x:p.x+(q.x-p.x)*d/r,z:p.z+(q.z-p.z)*d/r,f:Math.atan2(q.x-p.x,-(q.z-p.z))};d-=r;if(r>.01)p={x:q.x,z:q.z,f:Math.atan2(q.x-p.x,-(q.z-p.z))};}return p;};
+    const mine=this.route(m,to),who=this.guards.filter(g=>!g.off&&!g.deaf).map(g=>{
+      if(!['patrol','return'].includes(g.state)||g.state==='patrol'&&g.route.length<2)return {g,way:[],rest:secs};
+      const w=g.way.length?g.way:this.route(g,g.route[g.i]),last=w.at(-1)||g;
+      return {g,way:w,rest:g.pause>0?g.pause:0,then:g.state==='patrol'?this.route(last,g.route[(g.i+1)%g.route.length]):[]};});
+    let most=0;
+    for(let t=1.5;t<=secs;t+=1.5){const a=on(m,mine,v*t),at={x:a.x,z:a.z,room:this.roomAt(a.x,a.z,m.room),under:0},loud=this.stepLoud(a.x,a.z);
+      for(const q of who){const g=q.g,l=q.way.reduce((n,p)=>(n.d+=hyp(p.x-n.x,p.z-n.z),n.x=p.x,n.z=p.z,n),{d:0,x:g.x,z:g.z}).d;const d=Math.max(0,t-q.rest)*g.speed;
+        /* how long he stops at the next corner nobody knows, so it has to be all right if he is quick about it and if he is slow */
+        for(const stop of d>l&&q.then?g.wait:[0]){const b=d<=l||!q.then?on(g,q.way,d):on(q.way.at(-1)||g,q.then,Math.max(0,d-l-stop*g.speed)),
+        ear=Object.assign(Object.create(g),{x:b.x,z:b.z,facing:b.f??g.facing,room:this.roomAt(b.x,b.z,g.room)});most=Math.max(most,this.reach(at,ear,loud));if(most>1)return most;}}}
+    return most;
+  }
   stepLoud(x=this.me.x,z=this.me.z,hurry=false){return FLOORS[this.floorAt(x,z,this.me.room)]*this.boots*(hurry?1.8:1);}
   // ---- finding a way (for people who walk, and for the test player)
   cells(){
